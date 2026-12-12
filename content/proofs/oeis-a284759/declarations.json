@@ -1,0 +1,996 @@
+{
+  "proofId": "oeis-a284759",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.disproof",
+  "nodes": [
+    {
+      "id": "OMA.CubicBridge284759.blocks",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : AddCommMonoid R] (f : ℕ → R) (m k : ℕ),\n  ∑ i ∈ Finset.range (m * k), f i = ∑ j ∈ Finset.range k, ∑ i ∈ Finset.range m, f (m * j + i)",
+      "deps": []
+    },
+    {
+      "id": "OMA.CubicBridge284759.first_block",
+      "kind": "theorem",
+      "statement": "∀ {p m e : ℕ}, Odd p → Odd (e - 1) → ∑ i ∈ Finset.range (p * m), ↑i ^ e = ↑m * ∑ i ∈ Finset.range p, ↑i ^ e",
+      "deps": [
+        "OMA.CubicBridge284759.moments",
+        "OMA.CubicBridge284759.odd_range"
+      ]
+    },
+    {
+      "id": "OMA.CubicBridge284759.ico_range",
+      "kind": "theorem",
+      "statement": "∀ {f : ℕ → ℕ} {n : ℕ}, 0 < n → f 0 = 0 → ∑ i ∈ Finset.Ico 1 n, f i = ∑ i ∈ Finset.range n, f i",
+      "deps": []
+    },
+    {
+      "id": "OMA.CubicBridge284759.lift",
+      "kind": "theorem",
+      "statement": "∀ {n p e : ℕ}, p ∣ n → Odd p → Odd (e - 1) → ∑ i ∈ Finset.range p, ↑i ^ e = 0 → p ^ 2 ∣ ∑ i ∈ Finset.range n, i ^ e",
+      "deps": [
+        "OMA.CubicBridge284759.first_block"
+      ]
+    },
+    {
+      "id": "OMA.CubicBridge284759.mirror",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : AddCommMonoid R] (n : ℕ) (f : ℕ → R),\n  ∑ i ∈ Finset.Ico 1 n, f (n - i) = ∑ i ∈ Finset.Ico 1 n, f i",
+      "deps": []
+    },
+    {
+      "id": "OMA.CubicBridge284759.moments",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] (m k e : ℕ),\n  ↑m ^ 3 = 0 →\n    ∑ i ∈ Finset.range (m * k), ↑i ^ e =\n      ↑k * ∑ i ∈ Finset.range m, ↑i ^ e + (↑e * ↑m * ∑ j ∈ Finset.range k, ↑j) * ∑ i ∈ Finset.range m, ↑i ^ (e - 1) +\n        (↑(e.choose 2) * ↑m ^ 2 * ∑ j ∈ Finset.range k, ↑j ^ 2) * ∑ i ∈ Finset.range m, ↑i ^ (e - 2)",
+      "deps": [
+        "OMA.CubicBridge284759.blocks",
+        "OMA.CubicBridge284759.quad"
+      ]
+    },
+    {
+      "id": "OMA.CubicBridge284759.odd_range",
+      "kind": "theorem",
+      "statement": "∀ {n e : ℕ}, Odd n → Odd e → n ∣ ∑ i ∈ Finset.range n, i ^ e",
+      "deps": [
+        "OMA.CubicBridge284759.ico_range",
+        "OMA.CubicBridge284759.odd_sum"
+      ]
+    },
+    {
+      "id": "OMA.CubicBridge284759.odd_sum",
+      "kind": "theorem",
+      "statement": "∀ {n e : ℕ}, Odd n → Odd e → n ∣ ∑ i ∈ Finset.Ico 1 n, i ^ e",
+      "deps": [
+        "OMA.CubicBridge284759.mirror"
+      ]
+    },
+    {
+      "id": "OMA.CubicBridge284759.omit_zero",
+      "kind": "theorem",
+      "statement": "∀ {m e n : ℕ}, 0 < n → 0 < e → m ∣ ∑ i ∈ Finset.range n, i ^ e → m ∣ ∑ i ∈ Finset.Ico 1 n, i ^ e",
+      "deps": [
+        "OMA.CubicBridge284759.ico_range"
+      ]
+    },
+    {
+      "id": "OMA.CubicBridge284759.quad",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] (x y : R),\n  y ^ 3 = 0 → ∀ (e : ℕ), (x + y) ^ e = x ^ e + ↑e * x ^ (e - 1) * y + ↑(e.choose 2) * x ^ (e - 2) * y ^ 2",
+      "deps": []
+    },
+    {
+      "id": "OMA.CubicBridge284759.reflect3",
+      "kind": "theorem",
+      "statement": "∀ {n e : ℕ}, Odd n → Odd e → 3 ≤ e → 2 * ∑ i ∈ Finset.Ico 1 n, ↑i ^ e = ↑n * ↑e * ∑ i ∈ Finset.Ico 1 n, ↑i ^ (e - 1)",
+      "deps": [
+        "OMA.CubicBridge284759.mirror",
+        "OMA.CubicBridge284759.odd_sum",
+        "OMA.CubicBridge284759.quad"
+      ]
+    },
+    {
+      "id": "OMA.CubicBridge284759.witness",
+      "kind": "theorem",
+      "statement": "∑ i ∈ Finset.range 59, ↑i ^ 409407428 = 0 →\n  ∑ i ∈ Finset.range 1559, ↑i ^ 409407428 = 0 →\n    ∑ i ∈ Finset.range 4451, ↑i ^ 409407428 = 0 →\n      409407431 ^ 3 ∣ ∑ i ∈ Finset.Icc 1 (409407431 - 1), i ^ (409407431 - 2)",
+      "deps": [
+        "OMA.CubicBridge284759.lift",
+        "OMA.CubicBridge284759.omit_zero",
+        "OMA.CubicBridge284759.reflect3"
+      ]
+    },
+    {
+      "id": "OMA.CubicCertificate284759.batch",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ",
+      "deps": [
+        "OMA.CubicCertificate284759.value"
+      ]
+    },
+    {
+      "id": "OMA.CubicCertificate284759.batch_cast",
+      "kind": "theorem",
+      "statement": "∀ (m a n : ℕ), ↑(OMA.CubicCertificate284759.batch m a n) = ∑ i ∈ Finset.range n, ↑(a + i) ^ 409407428",
+      "deps": [
+        "OMA.CubicCertificate284759.batch",
+        "OMA.CubicCertificate284759.value",
+        "OMA.CubicCertificate284759.value_cast"
+      ]
+    },
+    {
+      "id": "OMA.CubicCertificate284759.finish",
+      "kind": "theorem",
+      "statement": "∀ {p f : ℕ}, OMA.CubicCertificate284759.tree (p ^ 2) f 0 p = 0 → ∑ i ∈ Finset.range p, ↑i ^ 409407428 = 0",
+      "deps": [
+        "OMA.CubicCertificate284759.tree",
+        "OMA.CubicCertificate284759.tree_cast"
+      ]
+    },
+    {
+      "id": "OMA.CubicCertificate284759.step",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.CubicCertificate284759.step_cast",
+      "kind": "theorem",
+      "statement": "∀ (m x a b t : ℕ), ↑a = ↑x ^ t → ↑(OMA.CubicCertificate284759.step m x a b) = ↑x ^ (t * 16 + b)",
+      "deps": [
+        "OMA.CubicCertificate284759.step"
+      ]
+    },
+    {
+      "id": "OMA.CubicCertificate284759.tree",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → ℕ",
+      "deps": [
+        "OMA.CubicCertificate284759.batch"
+      ]
+    },
+    {
+      "id": "OMA.CubicCertificate284759.tree_cast",
+      "kind": "theorem",
+      "statement": "∀ (m f a n : ℕ), ↑(OMA.CubicCertificate284759.tree m f a n) = ∑ i ∈ Finset.range n, ↑(a + i) ^ 409407428",
+      "deps": [
+        "OMA.CubicCertificate284759.batch",
+        "OMA.CubicCertificate284759.batch_cast",
+        "OMA.CubicCertificate284759.tree"
+      ]
+    },
+    {
+      "id": "OMA.CubicCertificate284759.value",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": [
+        "OMA.CubicCertificate284759.step"
+      ]
+    },
+    {
+      "id": "OMA.CubicCertificate284759.value_cast",
+      "kind": "theorem",
+      "statement": "∀ (m x : ℕ), ↑(OMA.CubicCertificate284759.value m x) = ↑x ^ 409407428",
+      "deps": [
+        "OMA.CubicCertificate284759.step",
+        "OMA.CubicCertificate284759.step_cast",
+        "OMA.CubicCertificate284759.value"
+      ]
+    },
+    {
+      "id": "OMA.CubicRows284759.r1559_0_0",
+      "kind": "theorem",
+      "statement": "OMA.CubicCertificate284759.tree 2430481 0 0 389 = 1089229",
+      "deps": [
+        "OMA.CubicCertificate284759.tree"
+      ]
+    },
+    {
+      "id": "OMA.CubicRows284759.r1559_0_1169",
+      "kind": "theorem",
+      "statement": "OMA.CubicCertificate284759.tree 2430481 0 1169 390 = 1037301",
+      "deps": [
+        "OMA.CubicCertificate284759.tree"
+      ]
+    },
+    {
+      "id": "OMA.CubicRows284759.r1559_0_389",
+      "kind": "theorem",
+      "statement": "OMA.CubicCertificate284759.tree 2430481 0 389 390 = 1794150",
+      "deps": [
+        "OMA.CubicCertificate284759.tree"
+      ]
+    },
+    {
+      "id": "OMA.CubicRows284759.r1559_0_779",
+      "kind": "theorem",
+      "statement": "OMA.CubicCertificate284759.tree 2430481 0 779 390 = 940282",
+      "deps": [
+        "OMA.CubicCertificate284759.tree"
+      ]
+    },
+    {
+      "id": "OMA.CubicRows284759.r1559_1_0",
+      "kind": "theorem",
+      "statement": "OMA.CubicCertificate284759.tree 2430481 1 0 779 = 452898",
+      "deps": [
+        "OMA.CubicCertificate284759.tree",
+        "OMA.CubicRows284759.r1559_0_0",
+        "OMA.CubicRows284759.r1559_0_389"
+      ]
+    },
+    {
+      "id": "OMA.CubicRows284759.r1559_1_779",
+      "kind": "theorem",
+      "statement": "OMA.CubicCertificate284759.tree 2430481 1 779 780 = 1977583",
+      "deps": [
+        "OMA.CubicCertificate284759.tree",
+        "OMA.CubicRows284759.r1559_0_1169",
+        "OMA.CubicRows284759.r1559_0_779"
+      ]
+    },
+    {
+      "id": "OMA.CubicRows284759.r1559_2_0",
+      "kind": "theorem",
+      "statement": "OMA.CubicCertificate284759.tree 2430481 2 0 1559 = 0",
+      "deps": [
+        "OMA.CubicCertificate284759.tree",
+        "OMA.CubicRows284759.r1559_1_0",
+        "OMA.CubicRows284759.r1559_1_779"
+      ]
+    },
+    {
+      "id": "OMA.CubicRows284759.r4451_0_0",
+      "kind": "theorem",
+      "statement": "OMA.CubicCertificate284759.tree 19811401 0 0 278 = 13569437",
+      "deps": [
+        "OMA.CubicCertificate284759.tree"
+      ]
+    },
+    {
+      "id": "OMA.CubicRows284759.r4451_0_1112",
+      "kind": "theorem",
+      "statement": "OMA.CubicCertificate284759.tree 19811401 0 1112 278 = 16427160",
+      "deps": [
+        "OMA.CubicCertificate284759.tree"
+      ]
+    },
+    {
+      "id": "OMA.CubicRows284759.r4451_0_1390",
+      "kind": "theorem",
+      "statement": "OMA.CubicCertificate284759.tree 19811401 0 1390 278 = 1979117",
+      "deps": [
+        "OMA.CubicCertificate284759.tree"
+      ]
+    },
+    {
+      "id": "OMA.CubicRows284759.r4451_0_1668",
+      "kind": "theorem",
+      "statement": "OMA.CubicCertificate284759.tree 19811401 0 1668 278 = 11573378",
+      "deps": [
+        "OMA.CubicCertificate284759.tree"
+      ]
+    },
+    {
+      "id": "OMA.CubicRows284759.r4451_0_1946",
+      "kind": "theorem",
+      "statement": "OMA.CubicCertificate284759.tree 19811401 0 1946 279 = 7204327",
+      "deps": [
+        "OMA.CubicCertificate284759.tree"
+      ]
+    },
+    {
+      "id": "OMA.CubicRows284759.r4451_0_2225",
+      "kind": "theorem",
+      "statement": "OMA.CubicCertificate284759.tree 19811401 0 2225 278 = 14813253",
+      "deps": [
+        "OMA.CubicCertificate284759.tree"
+      ]
+    },
+    {
+      "id": "OMA.CubicRows284759.r4451_0_2503",
+      "kind": "theorem",
+      "statement": "OMA.CubicCertificate284759.tree 19811401 0 2503 278 = 1184437",
+      "deps": [
+        "OMA.CubicCertificate284759.tree"
+      ]
+    },
+    {
+      "id": "OMA.CubicRows284759.r4451_0_278",
+      "kind": "theorem",
+      "statement": "OMA.CubicCertificate284759.tree 19811401 0 278 278 = 8576304",
+      "deps": [
+        "OMA.CubicCertificate284759.tree"
+      ]
+    },
+    {
+      "id": "OMA.CubicRows284759.r4451_0_2781",
+      "kind": "theorem",
+      "statement": "OMA.CubicCertificate284759.tree 19811401 0 2781 278 = 11590021",
+      "deps": [
+        "OMA.CubicCertificate284759.tree"
+      ]
+    },
+    {
+      "id": "OMA.CubicRows284759.r4451_0_3059",
+      "kind": "theorem",
+      "statement": "OMA.CubicCertificate284759.tree 19811401 0 3059 279 = 8721160",
+      "deps": [
+        "OMA.CubicCertificate284759.tree"
+      ]
+    },
+    {
+      "id": "OMA.CubicRows284759.r4451_0_3338",
+      "kind": "theorem",
+      "statement": "OMA.CubicCertificate284759.tree 19811401 0 3338 278 = 19636521",
+      "deps": [
+        "OMA.CubicCertificate284759.tree"
+      ]
+    },
+    {
+      "id": "OMA.CubicRows284759.r4451_0_3616",
+      "kind": "theorem",
+      "statement": "OMA.CubicCertificate284759.tree 19811401 0 3616 278 = 18643185",
+      "deps": [
+        "OMA.CubicCertificate284759.tree"
+      ]
+    },
+    {
+      "id": "OMA.CubicRows284759.r4451_0_3894",
+      "kind": "theorem",
+      "statement": "OMA.CubicCertificate284759.tree 19811401 0 3894 278 = 14008953",
+      "deps": [
+        "OMA.CubicCertificate284759.tree"
+      ]
+    },
+    {
+      "id": "OMA.CubicRows284759.r4451_0_4172",
+      "kind": "theorem",
+      "statement": "OMA.CubicCertificate284759.tree 19811401 0 4172 279 = 971270",
+      "deps": [
+        "OMA.CubicCertificate284759.tree"
+      ]
+    },
+    {
+      "id": "OMA.CubicRows284759.r4451_0_556",
+      "kind": "theorem",
+      "statement": "OMA.CubicCertificate284759.tree 19811401 0 556 278 = 1501239",
+      "deps": [
+        "OMA.CubicCertificate284759.tree"
+      ]
+    },
+    {
+      "id": "OMA.CubicRows284759.r4451_0_834",
+      "kind": "theorem",
+      "statement": "OMA.CubicCertificate284759.tree 19811401 0 834 278 = 8091446",
+      "deps": [
+        "OMA.CubicCertificate284759.tree"
+      ]
+    },
+    {
+      "id": "OMA.CubicRows284759.r4451_1_0",
+      "kind": "theorem",
+      "statement": "OMA.CubicCertificate284759.tree 19811401 1 0 556 = 2334340",
+      "deps": [
+        "OMA.CubicCertificate284759.tree",
+        "OMA.CubicRows284759.r4451_0_0",
+        "OMA.CubicRows284759.r4451_0_278"
+      ]
+    },
+    {
+      "id": "OMA.CubicRows284759.r4451_1_1112",
+      "kind": "theorem",
+      "statement": "OMA.CubicCertificate284759.tree 19811401 1 1112 556 = 18406277",
+      "deps": [
+        "OMA.CubicCertificate284759.tree",
+        "OMA.CubicRows284759.r4451_0_1112",
+        "OMA.CubicRows284759.r4451_0_1390"
+      ]
+    },
+    {
+      "id": "OMA.CubicRows284759.r4451_1_1668",
+      "kind": "theorem",
+      "statement": "OMA.CubicCertificate284759.tree 19811401 1 1668 557 = 18777705",
+      "deps": [
+        "OMA.CubicCertificate284759.tree",
+        "OMA.CubicRows284759.r4451_0_1668",
+        "OMA.CubicRows284759.r4451_0_1946"
+      ]
+    },
+    {
+      "id": "OMA.CubicRows284759.r4451_1_2225",
+      "kind": "theorem",
+      "statement": "OMA.CubicCertificate284759.tree 19811401 1 2225 556 = 15997690",
+      "deps": [
+        "OMA.CubicCertificate284759.tree",
+        "OMA.CubicRows284759.r4451_0_2225",
+        "OMA.CubicRows284759.r4451_0_2503"
+      ]
+    },
+    {
+      "id": "OMA.CubicRows284759.r4451_1_2781",
+      "kind": "theorem",
+      "statement": "OMA.CubicCertificate284759.tree 19811401 1 2781 557 = 499780",
+      "deps": [
+        "OMA.CubicCertificate284759.tree",
+        "OMA.CubicRows284759.r4451_0_2781",
+        "OMA.CubicRows284759.r4451_0_3059"
+      ]
+    },
+    {
+      "id": "OMA.CubicRows284759.r4451_1_3338",
+      "kind": "theorem",
+      "statement": "OMA.CubicCertificate284759.tree 19811401 1 3338 556 = 18468305",
+      "deps": [
+        "OMA.CubicCertificate284759.tree",
+        "OMA.CubicRows284759.r4451_0_3338",
+        "OMA.CubicRows284759.r4451_0_3616"
+      ]
+    },
+    {
+      "id": "OMA.CubicRows284759.r4451_1_3894",
+      "kind": "theorem",
+      "statement": "OMA.CubicCertificate284759.tree 19811401 1 3894 557 = 14980223",
+      "deps": [
+        "OMA.CubicCertificate284759.tree",
+        "OMA.CubicRows284759.r4451_0_3894",
+        "OMA.CubicRows284759.r4451_0_4172"
+      ]
+    },
+    {
+      "id": "OMA.CubicRows284759.r4451_1_556",
+      "kind": "theorem",
+      "statement": "OMA.CubicCertificate284759.tree 19811401 1 556 556 = 9592685",
+      "deps": [
+        "OMA.CubicCertificate284759.tree",
+        "OMA.CubicRows284759.r4451_0_556",
+        "OMA.CubicRows284759.r4451_0_834"
+      ]
+    },
+    {
+      "id": "OMA.CubicRows284759.r4451_2_0",
+      "kind": "theorem",
+      "statement": "OMA.CubicCertificate284759.tree 19811401 2 0 1112 = 11927025",
+      "deps": [
+        "OMA.CubicCertificate284759.tree",
+        "OMA.CubicRows284759.r4451_1_0",
+        "OMA.CubicRows284759.r4451_1_556"
+      ]
+    },
+    {
+      "id": "OMA.CubicRows284759.r4451_2_1112",
+      "kind": "theorem",
+      "statement": "OMA.CubicCertificate284759.tree 19811401 2 1112 1113 = 17372581",
+      "deps": [
+        "OMA.CubicCertificate284759.tree",
+        "OMA.CubicRows284759.r4451_1_1112",
+        "OMA.CubicRows284759.r4451_1_1668"
+      ]
+    },
+    {
+      "id": "OMA.CubicRows284759.r4451_2_2225",
+      "kind": "theorem",
+      "statement": "OMA.CubicCertificate284759.tree 19811401 2 2225 1113 = 16497470",
+      "deps": [
+        "OMA.CubicCertificate284759.tree",
+        "OMA.CubicRows284759.r4451_1_2225",
+        "OMA.CubicRows284759.r4451_1_2781"
+      ]
+    },
+    {
+      "id": "OMA.CubicRows284759.r4451_2_3338",
+      "kind": "theorem",
+      "statement": "OMA.CubicCertificate284759.tree 19811401 2 3338 1113 = 13637127",
+      "deps": [
+        "OMA.CubicCertificate284759.tree",
+        "OMA.CubicRows284759.r4451_1_3338",
+        "OMA.CubicRows284759.r4451_1_3894"
+      ]
+    },
+    {
+      "id": "OMA.CubicRows284759.r4451_3_0",
+      "kind": "theorem",
+      "statement": "OMA.CubicCertificate284759.tree 19811401 3 0 2225 = 9488205",
+      "deps": [
+        "OMA.CubicCertificate284759.tree",
+        "OMA.CubicRows284759.r4451_2_0",
+        "OMA.CubicRows284759.r4451_2_1112"
+      ]
+    },
+    {
+      "id": "OMA.CubicRows284759.r4451_3_2225",
+      "kind": "theorem",
+      "statement": "OMA.CubicCertificate284759.tree 19811401 3 2225 2226 = 10323196",
+      "deps": [
+        "OMA.CubicCertificate284759.tree",
+        "OMA.CubicRows284759.r4451_2_2225",
+        "OMA.CubicRows284759.r4451_2_3338"
+      ]
+    },
+    {
+      "id": "OMA.CubicRows284759.r4451_4_0",
+      "kind": "theorem",
+      "statement": "OMA.CubicCertificate284759.tree 19811401 4 0 4451 = 0",
+      "deps": [
+        "OMA.CubicCertificate284759.tree",
+        "OMA.CubicRows284759.r4451_3_0",
+        "OMA.CubicRows284759.r4451_3_2225"
+      ]
+    },
+    {
+      "id": "OMA.CubicRows284759.r59_0_0",
+      "kind": "theorem",
+      "statement": "OMA.CubicCertificate284759.tree 3481 0 0 59 = 0",
+      "deps": [
+        "OMA.CubicCertificate284759.tree"
+      ]
+    },
+    {
+      "id": "OMA.CubicRows284759.row1559",
+      "kind": "theorem",
+      "statement": "∑ i ∈ Finset.range 1559, ↑i ^ 409407428 = 0",
+      "deps": [
+        "OMA.CubicCertificate284759.finish",
+        "OMA.CubicRows284759.r1559_2_0"
+      ]
+    },
+    {
+      "id": "OMA.CubicRows284759.row4451",
+      "kind": "theorem",
+      "statement": "∑ i ∈ Finset.range 4451, ↑i ^ 409407428 = 0",
+      "deps": [
+        "OMA.CubicCertificate284759.finish",
+        "OMA.CubicRows284759.r4451_4_0"
+      ]
+    },
+    {
+      "id": "OMA.CubicRows284759.row59",
+      "kind": "theorem",
+      "statement": "∑ i ∈ Finset.range 59, ↑i ^ 409407428 = 0",
+      "deps": [
+        "OMA.CubicCertificate284759.finish",
+        "OMA.CubicRows284759.r59_0_0"
+      ]
+    },
+    {
+      "id": "OMA.disproof",
+      "kind": "theorem",
+      "statement": "¬∀ (n : ℕ), 1 < n → (n ^ 3 ∣ ∑ i ∈ Finset.Icc 1 (n - 1), i ^ (n - 2) ↔ OMA.S_oeis_a284759.IsWolstenholmePrime n)",
+      "deps": [
+        "OMA.CubicBridge284759.witness",
+        "OMA.CubicRows284759.row1559",
+        "OMA.CubicRows284759.row4451",
+        "OMA.CubicRows284759.row59"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelMonoid.toAddRightCancelMonoid",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid",
+    "AddCommMonoid.toAddCommSemigroup",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne",
+    "AddCommMonoidWithOne.toAddCommMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.toAddCancelMonoid",
+    "AddGroup.toSubNegMonoid",
+    "AddGroup.toSubtractionMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoid.toNSMul",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddRightCancelMonoid.toAddRightCancelSemigroup",
+    "AddRightCancelSemigroup.toIsRightCancelAdd",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.true",
+    "Classical.propDecidable",
+    "CommMagma.toMul",
+    "CommMonoid.toMonoid",
+    "CommRing",
+    "CommRing.toCommMonoid",
+    "CommRing.toCommSemiring",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemigroup.toCommMagma",
+    "CommSemiring.toSemiring",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "Dvd.dvd",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Even",
+    "Even.neg_pow",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "Finset",
+    "Finset.Icc",
+    "Finset.Ico",
+    "Finset.card",
+    "Finset.card_range",
+    "Finset.ext",
+    "Finset.instEmptyCollection",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.mem_Icc._simp_1",
+    "Finset.mem_Ico",
+    "Finset.mem_Ico._simp_1",
+    "Finset.mul_sum",
+    "Finset.range",
+    "Finset.sum",
+    "Finset.sum_add_distrib",
+    "Finset.sum_bij'",
+    "Finset.sum_comm",
+    "Finset.sum_congr",
+    "Finset.sum_const",
+    "Finset.sum_neg_distrib",
+    "Finset.sum_range_add",
+    "Finset.sum_range_add_sum_Ico",
+    "Finset.sum_range_succ",
+    "Finset.sum_singleton",
+    "Finset.sum_sub_distrib",
+    "GT.gt",
+    "HAdd.hAdd",
+    "HDiv.hDiv",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSMul.hSMul",
+    "HSub.hSub",
+    "HasDistribNeg.toInvolutiveNeg",
+    "Iff",
+    "Iff.mp",
+    "Iff.mpr",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.decLt",
+    "Int.instAdd",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instMod",
+    "Int.instMul",
+    "Int.instNegInt",
+    "Int.instSub",
+    "Int.lt_mul_ediv_self_add",
+    "Int.mul_ediv_self_le",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "InvolutiveNeg.toNeg",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "LE.le",
+    "LT.lt",
+    "LT.lt.le",
+    "LT.lt.ne'",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.and_not_or_not_and_of_not_iff",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_mul_nonneg",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.bmod_div_term",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "List.cons",
+    "List.decidableBAll",
+    "List.nil",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.instAtLeastTwo",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_natCast",
+    "Mathlib.Meta.NormNum.isNat_natSub",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Tactic.LinearCombination.eq_of_eq",
+    "Mathlib.Tactic.LinearCombination.eq_rearrange",
+    "Mathlib.Tactic.LinearCombination.mul_const_eq",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Membership.mem",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toMul",
+    "MulZeroClass.toZero",
+    "MulZeroClass.zero_mul",
+    "MulZeroOneClass.toMulOneClass",
+    "NPow.toPow",
+    "NSMul.toSMul",
+    "Nat",
+    "Nat.Coprime",
+    "Nat.Coprime.dvd_of_dvd_mul_left",
+    "Nat.Coprime.mul_dvd_of_dvd_of_dvd",
+    "Nat.Coprime.pow_left",
+    "Nat.ModEq",
+    "Nat.Prime",
+    "Nat.below",
+    "Nat.brecOn",
+    "Nat.casesAuxOn",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_mul",
+    "Nat.cast_one",
+    "Nat.cast_pow",
+    "Nat.cast_sub",
+    "Nat.cast_sum",
+    "Nat.cast_zero",
+    "Nat.choose",
+    "Nat.choose_one_right",
+    "Nat.choose_self",
+    "Nat.choose_succ_self",
+    "Nat.choose_succ_succ",
+    "Nat.coprime_two_right",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidable_dvd",
+    "Nat.gcd",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAddSemigroup",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCanonicallyOrderedAdd",
+    "Nat.instCharZero",
+    "Nat.instCommSemiring",
+    "Nat.instDecidableCoprime",
+    "Nat.instDecidablePredOdd",
+    "Nat.instDiv",
+    "Nat.instDvd",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instLocallyFiniteOrder",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMonoidWithZero",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNontrivial",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemiring",
+    "Nat.instZeroLEOneClass",
+    "Nat.le_of_not_lt",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.mul_dvd_mul_left",
+    "Nat.mul_succ",
+    "Nat.not_prime_of_dvd_of_lt",
+    "Nat.one_le_ofNat._simp_1",
+    "Nat.pow_succ'",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.sub_eq_zero_of_le",
+    "Nat.succ",
+    "Nat.succ_sub_succ_eq_sub",
+    "Ne",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocSemiring",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalCommRing.toNonUnitalCommSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalCommSemiring.toCommSemigroup",
+    "NonUnitalCommSemiring.toNonUnitalSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocRing.toHasDistribNeg",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toAddCommMonoid",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "NonUnitalSemiring.toSemigroupWithZero",
+    "Not",
+    "OMA.S_oeis_a284759.IsWolstenholmePrime",
+    "Odd",
+    "Odd._proof_1",
+    "Odd.neg_pow",
+    "Odd.pos",
+    "OfNat.ofNat",
+    "One.toOfNat1",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.elim",
+    "PartialOrder.toPreorder",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "Semigroup.toMul",
+    "SemigroupWithZero.toSemigroup",
+    "Semiring",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toMonoid",
+    "Semiring.toNonAssocSemiring",
+    "SetLike.instMembership",
+    "Singleton.singleton",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toNeg",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubNegZeroMonoid.toSubNegMonoid",
+    "SubtractionCommMonoid.toAddCommMonoid",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Trans.trans",
+    "True",
+    "Unit",
+    "Unit.unit",
+    "ZMod",
+    "ZMod.commRing",
+    "ZMod.natCast_eq_zero_iff",
+    "ZMod.natCast_mod",
+    "ZMod.natCast_self",
+    "Zero.toOfNat0",
+    "add_assoc",
+    "add_comm",
+    "add_zero",
+    "and_congr_right_iff._simp_1",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "eq_self",
+    "funext",
+    "id",
+    "inferInstance",
+    "instAddNat",
+    "instDecidableEqBool",
+    "instDecidableEqNat",
+    "instDecidableIff",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDistribOfSemiring",
+    "instHAdd",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSMul",
+    "instHSub",
+    "instLENat",
+    "instLTNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instNatPowNat",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instPowNat",
+    "instSubNat",
+    "instTransEq",
+    "le_of_le_of_eq",
+    "mul_assoc",
+    "mul_one",
+    "mul_pow",
+    "mul_right_comm",
+    "nsmul_eq_mul",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_mul",
+    "pow_add",
+    "pow_mul",
+    "pow_one",
+    "pow_succ",
+    "pow_two",
+    "pow_zero",
+    "rfl",
+    "sub_eq_neg_add",
+    "sub_zero",
+    "tsub_self",
+    "two_mul",
+    "zero_add",
+    "zero_pow",
+    "zero_sub",
+    "zero_tsub"
+  ]
+}
