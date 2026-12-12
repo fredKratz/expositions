@@ -1,0 +1,2286 @@
+{
+  "proofId": "oeis-a275027",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.S_oeis_a275027.a_eq_seq",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ}, 0 < n → OMA.S_oeis_a275027.a n = SunCubic.seq n",
+      "deps": [
+        "SunCubic.seq"
+      ]
+    },
+    {
+      "id": "OMA.Sun.block_coeff",
+      "kind": "theorem",
+      "statement": "∀ {d b : ℕ},\n  b < d →\n    ∀ {q : ℂ} (a c e : ℕ),\n      e < d →\n        ((1 + Polynomial.X ^ d) ^ a * OMA.Sun.gaussianProduct q b).coeff (c * d + e) =\n          ↑(a.choose c) * (OMA.Sun.gaussianProduct q b).coeff e",
+      "deps": [
+        "OMA.Sun.gaussianProduct",
+        "OMA.Sun.gaussianProduct_degree"
+      ]
+    },
+    {
+      "id": "OMA.Sun.gaussian",
+      "kind": "def",
+      "statement": "ℂ → ℕ → ℕ → ℂ",
+      "deps": [
+        "OMA.Sun.gaussianProduct"
+      ]
+    },
+    {
+      "id": "OMA.Sun.gaussianProduct",
+      "kind": "def",
+      "statement": "ℂ → ℕ → Polynomial ℂ",
+      "deps": []
+    },
+    {
+      "id": "OMA.Sun.gaussianProduct_degree",
+      "kind": "theorem",
+      "statement": "∀ (q : ℂ) (n : ℕ), (OMA.Sun.gaussianProduct q n).natDegree ≤ n",
+      "deps": [
+        "OMA.Sun.gaussianProduct"
+      ]
+    },
+    {
+      "id": "OMA.Sun.gaussian_blocks",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ},\n  Odd d →\n    ∀ {q : ℂ},\n      IsPrimitiveRoot q d →\n        ∀ (a b : ℕ), OMA.Sun.gaussianProduct q (a * d + b) = (1 + Polynomial.X ^ d) ^ a * OMA.Sun.gaussianProduct q b",
+      "deps": [
+        "OMA.Sun.gaussianProduct",
+        "OMA.Sun.gaussian_period"
+      ]
+    },
+    {
+      "id": "OMA.Sun.gaussian_lucas",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ},\n  Odd d →\n    ∀ {q : ℂ},\n      IsPrimitiveRoot q d →\n        ∀ (a b c e : ℕ),\n          b < d → e < d → OMA.Sun.gaussian q (a * d + b) (c * d + e) = ↑(a.choose c) * OMA.Sun.gaussian q b e",
+      "deps": [
+        "OMA.Sun.block_coeff",
+        "OMA.Sun.gaussian",
+        "OMA.Sun.gaussianProduct",
+        "OMA.Sun.gaussian_blocks",
+        "OMA.Sun.phase_period"
+      ]
+    },
+    {
+      "id": "OMA.Sun.gaussian_period",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ}, Odd d → ∀ {q : ℂ}, IsPrimitiveRoot q d → OMA.Sun.gaussianProduct q d = 1 + Polynomial.X ^ d",
+      "deps": [
+        "OMA.Sun.gaussianProduct"
+      ]
+    },
+    {
+      "id": "OMA.Sun.phase_period",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ}, Odd d → ∀ {q : ℂ}, IsPrimitiveRoot q d → ∀ (a e : ℕ), q ^ (a * d + e).choose 2 = q ^ e.choose 2",
+      "deps": []
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "∀ (p n : ℕ),\n  Nat.Prime p → 5 < p → 0 < n → ¬p ∣ ((↑(OMA.S_oeis_a275027.a (p * n)) - ↑(OMA.S_oeis_a275027.a n)) / (↑p * ↑n) ^ 3).den",
+      "deps": [
+        "OMA.S_oeis_a275027.a_eq_seq",
+        "SunCubic.denominator",
+        "SunCubic.seq"
+      ]
+    },
+    {
+      "id": "SunCubic.G_block_deriv",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ} {q : ℂ},\n  Odd d →\n    IsPrimitiveRoot q d →\n      ∀ {L a b : ℕ},\n        a < L →\n          0 < b →\n            b < d →\n              Polynomial.eval q (SunCubic.δ (SunQ.G Polynomial.X (L * d) (a * d + b))) =\n                -↑(L * d) * ↑((L - 1).choose a) * ((-1) ^ (b - 1) / q ^ ((b - 1).choose 2 + (b - 1))) / (1 - q ^ b)",
+      "deps": [
+        "SunCubic.delta_contiguous",
+        "SunCubic.pow_block",
+        "SunCubic.reflect_last",
+        "SunCubic.δ",
+        "SunQ.G",
+        "SunQ.gb_lucas"
+      ]
+    },
+    {
+      "id": "SunCubic.G_eval",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] (q : R) (n k : ℕ), Polynomial.eval q (SunQ.G Polynomial.X n k) = SunQ.G q n k",
+      "deps": [
+        "SunQ.G"
+      ]
+    },
+    {
+      "id": "SunCubic.G_hom",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} {S : Type u_2} [inst : CommRing R] [inst_1 : CommRing S] (f : R →+* S) (x : R) (n k : ℕ),\n  f (SunQ.G x n k) = SunQ.G (f x) n k",
+      "deps": [
+        "SunQ.G"
+      ]
+    },
+    {
+      "id": "SunCubic.G_multiple_same",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ} {z w : ℂ},\n  Odd d →\n    IsPrimitiveRoot z d → IsPrimitiveRoot w d → ∀ (a b : ℕ), SunCubic.Same z w (SunQ.G Polynomial.X (a * d) (b * d))",
+      "deps": [
+        "SunCubic.G_multiple_val",
+        "SunCubic.Same",
+        "SunCubic.Same.logs",
+        "SunCubic.geomP",
+        "SunCubic.log1",
+        "SunCubic.log1_mul",
+        "SunCubic.log2",
+        "SunCubic.log2_mul",
+        "SunCubic.log_row_diff",
+        "SunCubic.log_step",
+        "SunCubic.row",
+        "SunCubic.same_const",
+        "SunCubic.same_geom",
+        "SunCubic.same_of_logs",
+        "SunQ.G",
+        "SunQ.G_zero",
+        "SunQ.G_zero_of_lt"
+      ]
+    },
+    {
+      "id": "SunCubic.G_multiple_val",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ} {z : ℂ},\n  Odd d → IsPrimitiveRoot z d → ∀ (a b : ℕ), Polynomial.eval z (SunQ.G Polynomial.X (a * d) (b * d)) = ↑(a.choose b)",
+      "deps": [
+        "SunCubic.G_eval",
+        "SunQ.G",
+        "SunQ.G_self",
+        "SunQ.gb_lucas"
+      ]
+    },
+    {
+      "id": "SunCubic.G_step",
+      "kind": "theorem",
+      "statement": "∀ {d A B : ℕ},\n  0 < d →\n    B ≤ A →\n      SunQ.G Polynomial.X ((A + 1) * d) ((B + 1) * d) * SunCubic.row d B * SunCubic.geomP d (B + 1) =\n        SunQ.G Polynomial.X (A * d) (B * d) * SunCubic.row d A * SunCubic.geomP d (A + 1)",
+      "deps": [
+        "SunCubic.geomP",
+        "SunCubic.qfacX_ne",
+        "SunCubic.row",
+        "SunCubic.row_factor",
+        "SunQ.G",
+        "SunQ.G_mul_qfac",
+        "SunQ.qfac"
+      ]
+    },
+    {
+      "id": "SunCubic.J",
+      "kind": "def",
+      "statement": "{R : Type u_1} → [inst : CommRing R] → ℕ → Polynomial R",
+      "deps": []
+    },
+    {
+      "id": "SunCubic.P",
+      "kind": "def",
+      "statement": "{R : Type u_1} → [CommRing R] → R → ℕ → R",
+      "deps": [
+        "SunCubic.term"
+      ]
+    },
+    {
+      "id": "SunCubic.P_at_one",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ), Polynomial.eval 1 (SunCubic.P Polynomial.X N) = 5 * ↑(SunCubic.seq N)",
+      "deps": [
+        "SunCubic.P",
+        "SunCubic.P_map",
+        "SunCubic.P_root",
+        "SunCubic.seq"
+      ]
+    },
+    {
+      "id": "SunCubic.P_blocks",
+      "kind": "theorem",
+      "statement": "∀ (L d : ℕ),\n  0 < d →\n    SunCubic.P Polynomial.X (L * d) =\n      ∑ u ∈ Finset.range L, (SunCubic.block L d u + SunCubic.term Polynomial.X (L * d) (u * d))",
+      "deps": [
+        "SunCubic.P",
+        "SunCubic.block",
+        "SunCubic.sum_blocks",
+        "SunCubic.term"
+      ]
+    },
+    {
+      "id": "SunCubic.P_hom",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} {S : Type u_2} [inst : CommRing R] [inst_1 : CommRing S] (f : R →+* S) (x : R) (N : ℕ),\n  f (SunCubic.P x N) = SunCubic.P (f x) N",
+      "deps": [
+        "SunCubic.G_hom",
+        "SunCubic.P",
+        "SunQ.G"
+      ]
+    },
+    {
+      "id": "SunCubic.P_map",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ), Polynomial.map (Int.castRingHom ℂ) (SunCubic.P Polynomial.X N) = SunCubic.P Polynomial.X N",
+      "deps": [
+        "SunCubic.P",
+        "SunCubic.P_hom"
+      ]
+    },
+    {
+      "id": "SunCubic.P_root",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ} {z : ℂ},\n  Odd d → IsPrimitiveRoot z d → ∀ (L : ℕ), Polynomial.eval z (SunCubic.P Polynomial.X (L * d)) = 5 * ↑(SunCubic.seq L)",
+      "deps": [
+        "SunCubic.P",
+        "SunCubic.P_blocks",
+        "SunCubic.block",
+        "SunCubic.block_values",
+        "SunCubic.coeff",
+        "SunCubic.seq",
+        "SunCubic.term",
+        "SunCubic.val_multiple",
+        "SunCubic.δ",
+        "SunWZ.V"
+      ]
+    },
+    {
+      "id": "SunCubic.P_same",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ} {z w : ℂ},\n  Odd d → IsPrimitiveRoot z d → IsPrimitiveRoot w d → ∀ (L : ℕ), SunCubic.Same z w (SunCubic.P Polynomial.X (L * d))",
+      "deps": [
+        "SunCubic.P",
+        "SunCubic.P_blocks",
+        "SunCubic.Same",
+        "SunCubic.Same.add",
+        "SunCubic.block",
+        "SunCubic.block_values",
+        "SunCubic.coeff",
+        "SunCubic.mult_term_same",
+        "SunCubic.same_sum",
+        "SunCubic.term",
+        "SunCubic.δ",
+        "SunWZ.V",
+        "SunWZ.full_sum",
+        "SunWZ.sum_nontrivial"
+      ]
+    },
+    {
+      "id": "SunCubic.Same",
+      "kind": "def",
+      "statement": "ℂ → ℂ → Polynomial ℂ → Prop",
+      "deps": [
+        "SunCubic.δ"
+      ]
+    },
+    {
+      "id": "SunCubic.Same.add",
+      "kind": "theorem",
+      "statement": "∀ {z w : ℂ} {f g : Polynomial ℂ}, SunCubic.Same z w f → SunCubic.Same z w g → SunCubic.Same z w (f + g)",
+      "deps": [
+        "SunCubic.Same",
+        "SunCubic.delta_add",
+        "SunCubic.δ"
+      ]
+    },
+    {
+      "id": "SunCubic.Same.logs",
+      "kind": "theorem",
+      "statement": "∀ {z w : ℂ} {f : Polynomial ℂ},\n  SunCubic.Same z w f → SunCubic.log1 z f = SunCubic.log1 w f ∧ SunCubic.log2 z f = SunCubic.log2 w f",
+      "deps": [
+        "SunCubic.Same",
+        "SunCubic.log1",
+        "SunCubic.log2",
+        "SunCubic.δ"
+      ]
+    },
+    {
+      "id": "SunCubic.Same.mul",
+      "kind": "theorem",
+      "statement": "∀ {z w : ℂ} {f g : Polynomial ℂ}, SunCubic.Same z w f → SunCubic.Same z w g → SunCubic.Same z w (f * g)",
+      "deps": [
+        "SunCubic.Same",
+        "SunCubic.delta_add",
+        "SunCubic.delta_mul",
+        "SunCubic.δ"
+      ]
+    },
+    {
+      "id": "SunCubic.Same.pow",
+      "kind": "theorem",
+      "statement": "∀ {z w : ℂ} {f : Polynomial ℂ}, SunCubic.Same z w f → ∀ (i : ℕ), SunCubic.Same z w (f ^ i)",
+      "deps": [
+        "SunCubic.Same",
+        "SunCubic.Same.mul",
+        "SunCubic.same_const"
+      ]
+    },
+    {
+      "id": "SunCubic.bin_chain",
+      "kind": "theorem",
+      "statement": "∀ {d n i j : ℕ} {q : ℂ},\n  IsPrimitiveRoot q d → n < d → i + j ≤ n → SunQ.G q n i * SunQ.G q (n - i) j = SunQ.G q n (i + j) * SunQ.G q (i + j) j",
+      "deps": [
+        "SunQ.G",
+        "SunQ.G_mul_qfac",
+        "SunQ.fac_ne_zero",
+        "SunQ.qfac"
+      ]
+    },
+    {
+      "id": "SunCubic.block",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → Polynomial ℂ",
+      "deps": [
+        "SunCubic.term"
+      ]
+    },
+    {
+      "id": "SunCubic.block_values",
+      "kind": "theorem",
+      "statement": "∀ {L d u : ℕ} {q : ℂ},\n  Odd d →\n    IsPrimitiveRoot q d →\n      u < L →\n        Polynomial.eval q (SunCubic.block L d u) = 0 ∧\n          Polynomial.eval q (SunCubic.δ (SunCubic.block L d u)) = 0 ∧\n            Polynomial.eval q (SunCubic.δ (SunCubic.δ (SunCubic.block L d u))) =\n              SunCubic.coeff L d u * ∑ i ∈ Finset.range (d - 1), SunWZ.V q (i + 1)",
+      "deps": [
+        "SunCubic.block",
+        "SunCubic.coeff",
+        "SunCubic.delta_sum",
+        "SunCubic.residue",
+        "SunCubic.term",
+        "SunCubic.δ",
+        "SunWZ.V"
+      ]
+    },
+    {
+      "id": "SunCubic.central_step",
+      "kind": "theorem",
+      "statement": "∀ {d s : ℕ} {q : ℂ}, IsPrimitiveRoot q d → 0 < s → 2 * s < d → SunQ.G q (2 * s - 1) s = SunQ.G q (2 * s) s / (1 + q ^ s)",
+      "deps": [
+        "SunQ.G",
+        "SunQ.G_mul_qfac",
+        "SunQ.fac_ne_zero",
+        "SunQ.qfac",
+        "SunQ.qfac_succ"
+      ]
+    },
+    {
+      "id": "SunCubic.coeff",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℂ",
+      "deps": []
+    },
+    {
+      "id": "SunCubic.combo",
+      "kind": "def",
+      "statement": "{R : Type u_1} → [inst : CommRing R] → Polynomial R → Polynomial R",
+      "deps": [
+        "SunCubic.twist"
+      ]
+    },
+    {
+      "id": "SunCubic.combo_map",
+      "kind": "theorem",
+      "statement": "∀ (f : Polynomial ℤ),\n  Polynomial.map (Int.castRingHom ℂ) (SunCubic.combo f) = SunCubic.combo (Polynomial.map (Int.castRingHom ℂ) f)",
+      "deps": [
+        "SunCubic.combo"
+      ]
+    },
+    {
+      "id": "SunCubic.combo_prime",
+      "kind": "theorem",
+      "statement": "∀ {m p r : ℕ}, Nat.Prime p → 5 < p → SunCubic.J (p ^ (r + 1)) ^ 3 ∣ SunCubic.combo (SunCubic.diff m p r)",
+      "deps": [
+        "SunCubic.J",
+        "SunCubic.P",
+        "SunCubic.P_root",
+        "SunCubic.P_same",
+        "SunCubic.Same",
+        "SunCubic.combo",
+        "SunCubic.combo_zero",
+        "SunCubic.cube_dvd",
+        "SunCubic.diff",
+        "SunCubic.same_sub",
+        "SunCubic.same_twist",
+        "SunCubic.seq",
+        "SunCubic.twist",
+        "SunCubic.twist_val",
+        "SunCubic.δ"
+      ]
+    },
+    {
+      "id": "SunCubic.combo_zero",
+      "kind": "theorem",
+      "statement": "∀ {z : ℂ} {f : Polynomial ℂ},\n  Polynomial.eval z f = 0 →\n    SunCubic.Same z (z ^ 2) f →\n      SunCubic.Same z (z ^ 4) f →\n        Polynomial.eval z (SunCubic.combo f) = 0 ∧\n          Polynomial.eval z (SunCubic.δ (SunCubic.combo f)) = 0 ∧\n            Polynomial.eval z (SunCubic.δ (SunCubic.δ (SunCubic.combo f))) = 0",
+      "deps": [
+        "SunCubic.Same",
+        "SunCubic.combo",
+        "SunCubic.delta_add",
+        "SunCubic.delta_scale",
+        "SunCubic.delta_sub",
+        "SunCubic.delta_twist",
+        "SunCubic.twist",
+        "SunCubic.twist_val",
+        "SunCubic.δ"
+      ]
+    },
+    {
+      "id": "SunCubic.contiguous",
+      "kind": "theorem",
+      "statement": "∀ {n k : ℕ},\n  k ≤ n →\n    SunQ.G Polynomial.X (n + 1) (k + 1) * (1 - Polynomial.X ^ (k + 1)) =\n      SunQ.G Polynomial.X n k * (1 - Polynomial.X ^ (n + 1))",
+      "deps": [
+        "SunCubic.qfacX_ne",
+        "SunQ.G",
+        "SunQ.G_mul_qfac",
+        "SunQ.qfac",
+        "SunQ.qfac_succ"
+      ]
+    },
+    {
+      "id": "SunCubic.cube_dvd",
+      "kind": "theorem",
+      "statement": "∀ {t : ℕ},\n  0 < t →\n    ∀ (f : Polynomial ℂ),\n      (∀ (z : ℂ),\n          z ^ t = 1 →\n            z ≠ 1 →\n              Polynomial.eval z f = 0 ∧\n                Polynomial.eval z (SunCubic.δ f) = 0 ∧ Polynomial.eval z (SunCubic.δ (SunCubic.δ f)) = 0) →\n        SunCubic.J t ^ 3 ∣ f",
+      "deps": [
+        "SunCubic.J",
+        "SunCubic.δ"
+      ]
+    },
+    {
+      "id": "SunCubic.cubic_dvd",
+      "kind": "theorem",
+      "statement": "∀ {m p r : ℕ},\n  Nat.Prime p → 5 < p → (↑p ^ (r + 1)) ^ 3 ∣ ↑(SunCubic.seq (m * p ^ (r + 1))) - ↑(SunCubic.seq (m * p ^ r))",
+      "deps": [
+        "SunCubic.scaled_dvd",
+        "SunCubic.seq"
+      ]
+    },
+    {
+      "id": "SunCubic.delta_Xpow",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), SunCubic.δ (Polynomial.X ^ k) = Polynomial.C ↑k * Polynomial.X ^ k",
+      "deps": [
+        "SunCubic.δ"
+      ]
+    },
+    {
+      "id": "SunCubic.delta_add",
+      "kind": "theorem",
+      "statement": "∀ (a b : Polynomial ℂ), SunCubic.δ (a + b) = SunCubic.δ a + SunCubic.δ b",
+      "deps": [
+        "SunCubic.δ"
+      ]
+    },
+    {
+      "id": "SunCubic.delta_contiguous",
+      "kind": "theorem",
+      "statement": "∀ {n k : ℕ},\n  k ≤ n →\n    ∀ {z : ℂ},\n      z ^ (n + 1) = 1 →\n        1 - z ^ (k + 1) ≠ 0 →\n          Polynomial.eval z (SunCubic.δ (SunQ.G Polynomial.X (n + 1) (k + 1))) =\n            -↑(n + 1) * SunQ.G z n k / (1 - z ^ (k + 1))",
+      "deps": [
+        "SunCubic.G_eval",
+        "SunCubic.contiguous",
+        "SunCubic.delta_Xpow",
+        "SunCubic.delta_mul",
+        "SunCubic.delta_sub",
+        "SunCubic.δ",
+        "SunQ.G"
+      ]
+    },
+    {
+      "id": "SunCubic.delta_mul",
+      "kind": "theorem",
+      "statement": "∀ (a b : Polynomial ℂ), SunCubic.δ (a * b) = SunCubic.δ a * b + a * SunCubic.δ b",
+      "deps": [
+        "SunCubic.δ"
+      ]
+    },
+    {
+      "id": "SunCubic.delta_scale",
+      "kind": "theorem",
+      "statement": "∀ (a : ℂ) (f : Polynomial ℂ), SunCubic.δ (Polynomial.C a * f) = Polynomial.C a * SunCubic.δ f",
+      "deps": [
+        "SunCubic.δ"
+      ]
+    },
+    {
+      "id": "SunCubic.delta_sub",
+      "kind": "theorem",
+      "statement": "∀ (a b : Polynomial ℂ), SunCubic.δ (a - b) = SunCubic.δ a - SunCubic.δ b",
+      "deps": [
+        "SunCubic.δ"
+      ]
+    },
+    {
+      "id": "SunCubic.delta_sum",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} (s : Finset ι) (f : ι → Polynomial ℂ), SunCubic.δ (∑ i ∈ s, f i) = ∑ i ∈ s, SunCubic.δ (f i)",
+      "deps": [
+        "SunCubic.δ"
+      ]
+    },
+    {
+      "id": "SunCubic.delta_twist",
+      "kind": "theorem",
+      "statement": "∀ (f : Polynomial ℂ) (k : ℕ), SunCubic.δ (SunCubic.twist f k) = Polynomial.C ↑k * SunCubic.twist (SunCubic.δ f) k",
+      "deps": [
+        "SunCubic.delta_Xpow",
+        "SunCubic.twist",
+        "SunCubic.δ"
+      ]
+    },
+    {
+      "id": "SunCubic.denominator",
+      "kind": "theorem",
+      "statement": "∀ {p n : ℕ}, Nat.Prime p → 5 < p → 0 < n → ¬p ∣ ((↑(SunCubic.seq (p * n)) - ↑(SunCubic.seq n)) / (↑p * ↑n) ^ 3).den",
+      "deps": [
+        "SunCubic.cubic_dvd",
+        "SunCubic.seq"
+      ]
+    },
+    {
+      "id": "SunCubic.diff",
+      "kind": "def",
+      "statement": "{R : Type u_1} → [inst : CommRing R] → ℕ → ℕ → ℕ → Polynomial R",
+      "deps": [
+        "SunCubic.P",
+        "SunCubic.twist"
+      ]
+    },
+    {
+      "id": "SunCubic.diff_map",
+      "kind": "theorem",
+      "statement": "∀ (m p r : ℕ), Polynomial.map (Int.castRingHom ℂ) (SunCubic.diff m p r) = SunCubic.diff m p r",
+      "deps": [
+        "SunCubic.P",
+        "SunCubic.P_map",
+        "SunCubic.diff"
+      ]
+    },
+    {
+      "id": "SunCubic.ee",
+      "kind": "def",
+      "statement": "ℂ → ℂ",
+      "deps": []
+    },
+    {
+      "id": "SunCubic.eval_weight",
+      "kind": "theorem",
+      "statement": "∀ (q : ℂ) (k : ℕ), Polynomial.eval q (SunCubic.weight Polynomial.X k) = SunCubic.weight q k",
+      "deps": [
+        "SunCubic.weight"
+      ]
+    },
+    {
+      "id": "SunCubic.fac_reflect",
+      "kind": "theorem",
+      "statement": "∀ {q : ℂ} {d : ℕ},\n  IsPrimitiveRoot q d →\n    ∀ {j : ℕ}, j < d → SunQ.qfac q (d - 1) * q ^ (j.choose 2 + j) = SunQ.qfac q (d - 1 - j) * (-1) ^ j * SunQ.qfac q j",
+      "deps": [
+        "SunQ.qfac",
+        "SunQ.qfac_succ",
+        "SunQ.qfac_zero"
+      ]
+    },
+    {
+      "id": "SunCubic.ff",
+      "kind": "def",
+      "statement": "ℂ → ℂ",
+      "deps": []
+    },
+    {
+      "id": "SunCubic.geomP",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Polynomial ℂ",
+      "deps": []
+    },
+    {
+      "id": "SunCubic.geom_val",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ} {z : ℂ}, z ^ d = 1 → ∀ (a : ℕ), Polynomial.eval z (SunCubic.geomP d a) = ↑a",
+      "deps": [
+        "SunCubic.geomP"
+      ]
+    },
+    {
+      "id": "SunCubic.integer_cube",
+      "kind": "theorem",
+      "statement": "∀ {m p r : ℕ}, Nat.Prime p → 5 < p → SunCubic.J (p ^ (r + 1)) ^ 3 ∣ SunCubic.combo (SunCubic.diff m p r)",
+      "deps": [
+        "SunCubic.J",
+        "SunCubic.combo",
+        "SunCubic.combo_map",
+        "SunCubic.combo_prime",
+        "SunCubic.diff",
+        "SunCubic.diff_map"
+      ]
+    },
+    {
+      "id": "SunCubic.log1",
+      "kind": "def",
+      "statement": "ℂ → Polynomial ℂ → ℂ",
+      "deps": [
+        "SunCubic.δ"
+      ]
+    },
+    {
+      "id": "SunCubic.log1_mul",
+      "kind": "theorem",
+      "statement": "∀ {z : ℂ} {f g : Polynomial ℂ},\n  Polynomial.eval z f ≠ 0 → Polynomial.eval z g ≠ 0 → SunCubic.log1 z (f * g) = SunCubic.log1 z f + SunCubic.log1 z g",
+      "deps": [
+        "SunCubic.delta_mul",
+        "SunCubic.log1",
+        "SunCubic.δ"
+      ]
+    },
+    {
+      "id": "SunCubic.log2",
+      "kind": "def",
+      "statement": "ℂ → Polynomial ℂ → ℂ",
+      "deps": [
+        "SunCubic.log1",
+        "SunCubic.δ"
+      ]
+    },
+    {
+      "id": "SunCubic.log2_mul",
+      "kind": "theorem",
+      "statement": "∀ {z : ℂ} {f g : Polynomial ℂ},\n  Polynomial.eval z f ≠ 0 → Polynomial.eval z g ≠ 0 → SunCubic.log2 z (f * g) = SunCubic.log2 z f + SunCubic.log2 z g",
+      "deps": [
+        "SunCubic.delta_add",
+        "SunCubic.delta_mul",
+        "SunCubic.log1",
+        "SunCubic.log2",
+        "SunCubic.δ"
+      ]
+    },
+    {
+      "id": "SunCubic.log_factor",
+      "kind": "theorem",
+      "statement": "∀ {z : ℂ} (n : ℕ),\n  1 - z ^ n ≠ 0 →\n    SunCubic.log1 z (1 - Polynomial.X ^ n) = -↑n * SunCubic.ee (z ^ n) ∧\n      SunCubic.log2 z (1 - Polynomial.X ^ n) = -↑n ^ 2 * SunCubic.ff (z ^ n)",
+      "deps": [
+        "SunCubic.delta_Xpow",
+        "SunCubic.delta_mul",
+        "SunCubic.delta_sub",
+        "SunCubic.ee",
+        "SunCubic.ff",
+        "SunCubic.log1",
+        "SunCubic.log2",
+        "SunCubic.δ"
+      ]
+    },
+    {
+      "id": "SunCubic.log_prod",
+      "kind": "theorem",
+      "statement": "∀ {z : ℂ} {ι : Type u_1} (s : Finset ι) (f : ι → Polynomial ℂ),\n  (∀ i ∈ s, Polynomial.eval z (f i) ≠ 0) →\n    ∀ (L : ℂ → Polynomial ℂ → ℂ),\n      L z 1 = 0 →\n        (∀ {a b : Polynomial ℂ}, Polynomial.eval z a ≠ 0 → Polynomial.eval z b ≠ 0 → L z (a * b) = L z a + L z b) →\n          L z (∏ i ∈ s, f i) = ∑ i ∈ s, L z (f i)",
+      "deps": []
+    },
+    {
+      "id": "SunCubic.log_row",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ} {z : ℂ},\n  IsPrimitiveRoot z d →\n    ∀ (a : ℕ),\n      SunCubic.log1 z (SunCubic.row d a) = ∑ i ∈ Finset.range (d - 1), -↑(a * d + (i + 1)) * SunCubic.ee (z ^ (i + 1)) ∧\n        SunCubic.log2 z (SunCubic.row d a) =\n          ∑ i ∈ Finset.range (d - 1), -↑(a * d + (i + 1)) ^ 2 * SunCubic.ff (z ^ (i + 1))",
+      "deps": [
+        "SunCubic.ee",
+        "SunCubic.ff",
+        "SunCubic.log1",
+        "SunCubic.log1_mul",
+        "SunCubic.log2",
+        "SunCubic.log2_mul",
+        "SunCubic.log_factor",
+        "SunCubic.log_prod",
+        "SunCubic.nz_factor",
+        "SunCubic.pow_block",
+        "SunCubic.row",
+        "SunCubic.δ"
+      ]
+    },
+    {
+      "id": "SunCubic.log_row_diff",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ} {z w : ℂ},\n  0 < d →\n    IsPrimitiveRoot z d →\n      IsPrimitiveRoot w d →\n        ∀ (a b : ℕ),\n          SunCubic.log1 z (SunCubic.row d a) - SunCubic.log1 z (SunCubic.row d b) =\n              SunCubic.log1 w (SunCubic.row d a) - SunCubic.log1 w (SunCubic.row d b) ∧\n            SunCubic.log2 z (SunCubic.row d a) - SunCubic.log2 z (SunCubic.row d b) =\n              SunCubic.log2 w (SunCubic.row d a) - SunCubic.log2 w (SunCubic.row d b)",
+      "deps": [
+        "SunCubic.ee",
+        "SunCubic.ff",
+        "SunCubic.log1",
+        "SunCubic.log2",
+        "SunCubic.log_row",
+        "SunCubic.row",
+        "SunCubic.weighted",
+        "SunWZ.sum_nontrivial"
+      ]
+    },
+    {
+      "id": "SunCubic.log_step",
+      "kind": "theorem",
+      "statement": "∀ {d A B : ℕ} {z : ℂ},\n  Odd d →\n    IsPrimitiveRoot z d →\n      B ≤ A →\n        ∀ (L : ℂ → Polynomial ℂ → ℂ),\n          (∀ {f g : Polynomial ℂ}, Polynomial.eval z f ≠ 0 → Polynomial.eval z g ≠ 0 → L z (f * g) = L z f + L z g) →\n            L z (SunQ.G Polynomial.X ((A + 1) * d) ((B + 1) * d)) =\n              L z (SunQ.G Polynomial.X (A * d) (B * d)) + (L z (SunCubic.row d A) - L z (SunCubic.row d B)) +\n                (L z (SunCubic.geomP d (A + 1)) - L z (SunCubic.geomP d (B + 1)))",
+      "deps": [
+        "SunCubic.G_multiple_val",
+        "SunCubic.G_step",
+        "SunCubic.geomP",
+        "SunCubic.geom_val",
+        "SunCubic.nz_row",
+        "SunCubic.row",
+        "SunQ.G"
+      ]
+    },
+    {
+      "id": "SunCubic.mult_term_same",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ} {z w : ℂ},\n  Odd d →\n    IsPrimitiveRoot z d →\n      IsPrimitiveRoot w d → ∀ (L u : ℕ), SunCubic.Same z w (SunCubic.term Polynomial.X (L * d) (u * d))",
+      "deps": [
+        "SunCubic.G_multiple_same",
+        "SunCubic.Same",
+        "SunCubic.Same.mul",
+        "SunCubic.Same.pow",
+        "SunCubic.term",
+        "SunCubic.weight",
+        "SunCubic.weight_same",
+        "SunQ.G"
+      ]
+    },
+    {
+      "id": "SunCubic.normalized",
+      "kind": "theorem",
+      "statement": "∀ {d s : ℕ} {q : ℂ},\n  Odd d →\n    IsPrimitiveRoot q d →\n      0 < s →\n        2 * s < d →\n          SunCubic.weight q s * SunQ.G q (d - s) s *\n              ((-1) ^ (s - 1) / q ^ ((s - 1).choose 2 + (s - 1)) / (1 - q ^ s)) ^ 2 =\n            SunWZ.V q s",
+      "deps": [
+        "SunCubic.phase_square",
+        "SunCubic.reflect_central",
+        "SunCubic.weight",
+        "SunQ.G",
+        "SunWZ.V",
+        "SunWZ.no_neg",
+        "SunWZ.phase"
+      ]
+    },
+    {
+      "id": "SunCubic.nz_factor",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ} {z : ℂ},\n  IsPrimitiveRoot z d →\n    ∀ (a i : ℕ), i ∈ Finset.range (d - 1) → Polynomial.eval z (1 - Polynomial.X ^ (a * d + (i + 1))) ≠ 0",
+      "deps": [
+        "SunCubic.pow_block"
+      ]
+    },
+    {
+      "id": "SunCubic.nz_row",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ} {z : ℂ}, IsPrimitiveRoot z d → ∀ (a : ℕ), Polynomial.eval z (SunCubic.row d a) ≠ 0",
+      "deps": [
+        "SunCubic.nz_factor",
+        "SunCubic.row"
+      ]
+    },
+    {
+      "id": "SunCubic.phase_square",
+      "kind": "theorem",
+      "statement": "∀ (q : ℂ) {a : ℕ}, 0 < a → ((-1) ^ (a - 1) / q ^ ((a - 1).choose 2 + (a - 1))) ^ 2 = 1 / q ^ ((a - 1) * a)",
+      "deps": [
+        "SunCubic.twice_tri"
+      ]
+    },
+    {
+      "id": "SunCubic.pow_block",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ} {q : ℂ}, IsPrimitiveRoot q d → ∀ (a b : ℕ), q ^ (a * d + b) = q ^ b",
+      "deps": []
+    },
+    {
+      "id": "SunCubic.pow_mult",
+      "kind": "theorem",
+      "statement": "∀ {z : ℂ} {d : ℕ}, z ^ d = 1 → ∀ (u : ℕ), z ^ (u * d) = 1",
+      "deps": []
+    },
+    {
+      "id": "SunCubic.qfacX_ne",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), SunQ.qfac Polynomial.X n ≠ 0",
+      "deps": [
+        "SunQ.qfac"
+      ]
+    },
+    {
+      "id": "SunCubic.reflect_central",
+      "kind": "theorem",
+      "statement": "∀ {q : ℂ} {d s : ℕ},\n  IsPrimitiveRoot q d →\n    0 < s → 2 * s < d → SunQ.G q (d - s) s = (-1) ^ s / q ^ (s * s + s.choose 2) * SunQ.G q (2 * s) s / (1 + q ^ s)",
+      "deps": [
+        "SunCubic.bin_chain",
+        "SunCubic.central_step",
+        "SunCubic.reflect_last",
+        "SunCubic.twice_tri",
+        "SunQ.G"
+      ]
+    },
+    {
+      "id": "SunCubic.reflect_last",
+      "kind": "theorem",
+      "statement": "∀ {q : ℂ} {d j : ℕ}, IsPrimitiveRoot q d → j < d → SunQ.G q (d - 1) j = (-1) ^ j / q ^ (j.choose 2 + j)",
+      "deps": [
+        "SunCubic.fac_reflect",
+        "SunQ.G",
+        "SunQ.G_mul_qfac",
+        "SunQ.fac_ne_zero",
+        "SunQ.qfac"
+      ]
+    },
+    {
+      "id": "SunCubic.residue",
+      "kind": "theorem",
+      "statement": "∀ {L d u i : ℕ} {q : ℂ},\n  Odd d →\n    IsPrimitiveRoot q d →\n      u < L →\n        i + 1 < d →\n          Polynomial.eval q (SunCubic.term Polynomial.X (L * d) (u * d + (i + 1))) = 0 ∧\n            Polynomial.eval q (SunCubic.δ (SunCubic.term Polynomial.X (L * d) (u * d + (i + 1)))) = 0 ∧\n              Polynomial.eval q (SunCubic.δ (SunCubic.δ (SunCubic.term Polynomial.X (L * d) (u * d + (i + 1))))) =\n                SunCubic.coeff L d u * SunWZ.V q (i + 1)",
+      "deps": [
+        "SunCubic.G_block_deriv",
+        "SunCubic.G_eval",
+        "SunCubic.coeff",
+        "SunCubic.delta_add",
+        "SunCubic.delta_mul",
+        "SunCubic.eval_weight",
+        "SunCubic.normalized",
+        "SunCubic.tail_digits",
+        "SunCubic.term",
+        "SunCubic.weight",
+        "SunCubic.weight_block",
+        "SunCubic.δ",
+        "SunQ.G",
+        "SunQ.G_zero_of_lt",
+        "SunQ.gb_lucas",
+        "SunWZ.V",
+        "SunWZ.V_high"
+      ]
+    },
+    {
+      "id": "SunCubic.row",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Polynomial ℂ",
+      "deps": []
+    },
+    {
+      "id": "SunCubic.row_factor",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ},\n  0 < d →\n    ∀ (a : ℕ),\n      SunQ.qfac Polynomial.X ((a + 1) * d) =\n        SunQ.qfac Polynomial.X (a * d) * SunCubic.row d a * (1 - Polynomial.X ^ d) * SunCubic.geomP d (a + 1)",
+      "deps": [
+        "SunCubic.geomP",
+        "SunCubic.row",
+        "SunQ.qfac",
+        "SunQ.qfac_succ"
+      ]
+    },
+    {
+      "id": "SunCubic.same_Xpow",
+      "kind": "theorem",
+      "statement": "∀ {z w : ℂ} {k : ℕ}, z ^ k = w ^ k → SunCubic.Same z w (Polynomial.X ^ k)",
+      "deps": [
+        "SunCubic.Same",
+        "SunCubic.delta_Xpow",
+        "SunCubic.delta_mul",
+        "SunCubic.δ"
+      ]
+    },
+    {
+      "id": "SunCubic.same_const",
+      "kind": "theorem",
+      "statement": "∀ (z w a : ℂ), SunCubic.Same z w (Polynomial.C a)",
+      "deps": [
+        "SunCubic.Same",
+        "SunCubic.δ"
+      ]
+    },
+    {
+      "id": "SunCubic.same_geom",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ} {z w : ℂ}, z ^ d = w ^ d → ∀ (a : ℕ), SunCubic.Same z w (SunCubic.geomP d a)",
+      "deps": [
+        "SunCubic.Same",
+        "SunCubic.Same.pow",
+        "SunCubic.geomP",
+        "SunCubic.same_Xpow",
+        "SunCubic.same_sum"
+      ]
+    },
+    {
+      "id": "SunCubic.same_of_logs",
+      "kind": "theorem",
+      "statement": "∀ {z w : ℂ} {f : Polynomial ℂ},\n  Polynomial.eval z f = Polynomial.eval w f →\n    Polynomial.eval w f ≠ 0 →\n      SunCubic.log1 z f = SunCubic.log1 w f → SunCubic.log2 z f = SunCubic.log2 w f → SunCubic.Same z w f",
+      "deps": [
+        "SunCubic.Same",
+        "SunCubic.log1",
+        "SunCubic.log2",
+        "SunCubic.δ"
+      ]
+    },
+    {
+      "id": "SunCubic.same_sub",
+      "kind": "theorem",
+      "statement": "∀ {z w : ℂ} {f g : Polynomial ℂ}, SunCubic.Same z w f → SunCubic.Same z w g → SunCubic.Same z w (f - g)",
+      "deps": [
+        "SunCubic.Same",
+        "SunCubic.delta_sub",
+        "SunCubic.δ"
+      ]
+    },
+    {
+      "id": "SunCubic.same_sum",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} {z w : ℂ} (s : Finset ι) (f : ι → Polynomial ℂ),\n  (∀ i ∈ s, SunCubic.Same z w (f i)) → SunCubic.Same z w (∑ i ∈ s, f i)",
+      "deps": [
+        "SunCubic.Same",
+        "SunCubic.Same.add",
+        "SunCubic.same_const"
+      ]
+    },
+    {
+      "id": "SunCubic.same_twist",
+      "kind": "theorem",
+      "statement": "∀ {z w : ℂ} {f : Polynomial ℂ} {p : ℕ}, SunCubic.Same (z ^ p) (w ^ p) f → SunCubic.Same z w (SunCubic.twist f p)",
+      "deps": [
+        "SunCubic.Same",
+        "SunCubic.delta_scale",
+        "SunCubic.delta_twist",
+        "SunCubic.twist",
+        "SunCubic.twist_val",
+        "SunCubic.δ"
+      ]
+    },
+    {
+      "id": "SunCubic.scaled_dvd",
+      "kind": "theorem",
+      "statement": "∀ {m p r : ℕ},\n  Nat.Prime p → 5 < p → (↑p ^ (r + 1)) ^ 3 ∣ 15 * (↑(SunCubic.seq (m * p ^ (r + 1))) - ↑(SunCubic.seq (m * p ^ r)))",
+      "deps": [
+        "SunCubic.J",
+        "SunCubic.P",
+        "SunCubic.P_at_one",
+        "SunCubic.combo",
+        "SunCubic.diff",
+        "SunCubic.integer_cube",
+        "SunCubic.seq"
+      ]
+    },
+    {
+      "id": "SunCubic.seq",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "SunCubic.sum_blocks",
+      "kind": "theorem",
+      "statement": "∀ {M : Type u_1} [inst : AddCommMonoid M] (m d : ℕ) (f : ℕ → M),\n  ∑ i ∈ Finset.range (m * d), f i = ∑ a ∈ Finset.range m, ∑ b ∈ Finset.range d, f (a * d + b)",
+      "deps": []
+    },
+    {
+      "id": "SunCubic.tail_digits",
+      "kind": "theorem",
+      "statement": "∀ {L d u s : ℕ}, u < L → s ≤ d → L * d - (u * d + s) = (L - u - 1) * d + (d - s)",
+      "deps": []
+    },
+    {
+      "id": "SunCubic.term",
+      "kind": "def",
+      "statement": "{R : Type u_1} → [CommRing R] → R → ℕ → ℕ → R",
+      "deps": [
+        "SunCubic.weight",
+        "SunQ.G"
+      ]
+    },
+    {
+      "id": "SunCubic.twice_tri",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), 2 * k.choose 2 + k = k * k",
+      "deps": []
+    },
+    {
+      "id": "SunCubic.twist",
+      "kind": "def",
+      "statement": "{R : Type u_1} → [inst : CommRing R] → Polynomial R → ℕ → Polynomial R",
+      "deps": []
+    },
+    {
+      "id": "SunCubic.twist_val",
+      "kind": "theorem",
+      "statement": "∀ (f : Polynomial ℂ) (k : ℕ) (z : ℂ), Polynomial.eval z (SunCubic.twist f k) = Polynomial.eval (z ^ k) f",
+      "deps": [
+        "SunCubic.twist"
+      ]
+    },
+    {
+      "id": "SunCubic.val_multiple",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ} {z : ℂ},\n  Odd d →\n    IsPrimitiveRoot z d →\n      ∀ (L u : ℕ),\n        Polynomial.eval z (SunCubic.term Polynomial.X (L * d) (u * d)) = 5 * ↑(L.choose u ^ 2 * (L - u).choose u)",
+      "deps": [
+        "SunCubic.G_multiple_val",
+        "SunCubic.eval_weight",
+        "SunCubic.pow_mult",
+        "SunCubic.term",
+        "SunCubic.weight",
+        "SunQ.G"
+      ]
+    },
+    {
+      "id": "SunCubic.weight",
+      "kind": "def",
+      "statement": "{R : Type u_1} → [CommRing R] → R → ℕ → R",
+      "deps": []
+    },
+    {
+      "id": "SunCubic.weight_block",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ} {q : ℂ}, IsPrimitiveRoot q d → ∀ (u t : ℕ), SunCubic.weight q (u * d + (t + 1)) = SunCubic.weight q (t + 1)",
+      "deps": [
+        "SunCubic.pow_block",
+        "SunCubic.weight"
+      ]
+    },
+    {
+      "id": "SunCubic.weight_same",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ} {z w : ℂ}, z ^ d = 1 → w ^ d = 1 → ∀ (u : ℕ), SunCubic.Same z w (SunCubic.weight Polynomial.X (u * d))",
+      "deps": [
+        "SunCubic.Same",
+        "SunCubic.Same.add",
+        "SunCubic.Same.mul",
+        "SunCubic.Same.pow",
+        "SunCubic.pow_mult",
+        "SunCubic.same_Xpow",
+        "SunCubic.same_const",
+        "SunCubic.weight",
+        "SunCubic.δ"
+      ]
+    },
+    {
+      "id": "SunCubic.weighted",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ} {z : ℂ},\n  0 < d →\n    IsPrimitiveRoot z d →\n      2 * ∑ i ∈ Finset.range (d - 1), ↑(i + 1) * SunCubic.ff (z ^ (i + 1)) =\n        ↑d * ∑ i ∈ Finset.range (d - 1), SunCubic.ff (z ^ (i + 1))",
+      "deps": [
+        "SunCubic.ff"
+      ]
+    },
+    {
+      "id": "SunCubic.δ",
+      "kind": "def",
+      "statement": "Polynomial ℂ → Polynomial ℂ",
+      "deps": []
+    },
+    {
+      "id": "SunQ.G",
+      "kind": "def",
+      "statement": "{R : Type u_1} → [CommRing R] → R → ℕ → ℕ → R",
+      "deps": []
+    },
+    {
+      "id": "SunQ.G_mul_qfac",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] (Q : R) {n k : ℕ},\n  k ≤ n → SunQ.G Q n k * SunQ.qfac Q k * SunQ.qfac Q (n - k) = SunQ.qfac Q n",
+      "deps": [
+        "SunQ.G",
+        "SunQ.G_self",
+        "SunQ.G_zero",
+        "SunQ.qfac",
+        "SunQ.qfac_succ",
+        "SunQ.qfac_zero"
+      ]
+    },
+    {
+      "id": "SunQ.G_self",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] (Q : R) (n : ℕ), SunQ.G Q n n = 1",
+      "deps": [
+        "SunQ.G",
+        "SunQ.G_zero_of_lt"
+      ]
+    },
+    {
+      "id": "SunQ.G_zero",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] (Q : R) (n : ℕ), SunQ.G Q n 0 = 1",
+      "deps": [
+        "SunQ.G"
+      ]
+    },
+    {
+      "id": "SunQ.G_zero_of_lt",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] (Q : R) {n k : ℕ}, n < k → SunQ.G Q n k = 0",
+      "deps": [
+        "SunQ.G"
+      ]
+    },
+    {
+      "id": "SunQ.fac_ne_zero",
+      "kind": "theorem",
+      "statement": "∀ {Q : ℂ} {n d : ℕ}, IsPrimitiveRoot Q d → n < d → SunQ.qfac Q n ≠ 0",
+      "deps": [
+        "SunQ.qfac"
+      ]
+    },
+    {
+      "id": "SunQ.gaussianProduct_coeff",
+      "kind": "theorem",
+      "statement": "∀ (Q : ℂ) (n k : ℕ),\n  (∏ i ∈ Finset.range n, (1 + Polynomial.C (Q ^ i) * Polynomial.X)).coeff k = Q ^ k.choose 2 * SunQ.G Q n k",
+      "deps": [
+        "SunQ.G",
+        "SunQ.G_zero",
+        "SunQ.G_zero_of_lt"
+      ]
+    },
+    {
+      "id": "SunQ.gb_eq_gaussian",
+      "kind": "theorem",
+      "statement": "∀ {Q : ℂ}, Q ≠ 0 → ∀ (n k : ℕ), SunQ.G Q n k = OMA.Sun.gaussian Q n k",
+      "deps": [
+        "OMA.Sun.gaussian",
+        "OMA.Sun.gaussianProduct",
+        "SunQ.G",
+        "SunQ.gaussianProduct_coeff"
+      ]
+    },
+    {
+      "id": "SunQ.gb_lucas",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ},\n  Odd d →\n    ∀ {Q : ℂ},\n      IsPrimitiveRoot Q d →\n        ∀ (a b c e : ℕ), b < d → e < d → SunQ.G Q (a * d + b) (c * d + e) = ↑(a.choose c) * SunQ.G Q b e",
+      "deps": [
+        "OMA.Sun.gaussian",
+        "OMA.Sun.gaussian_lucas",
+        "SunQ.G",
+        "SunQ.gb_eq_gaussian"
+      ]
+    },
+    {
+      "id": "SunQ.qfac",
+      "kind": "def",
+      "statement": "{R : Type u_1} → [CommRing R] → R → ℕ → R",
+      "deps": []
+    },
+    {
+      "id": "SunQ.qfac_succ",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] (Q : R) (k : ℕ), SunQ.qfac Q (k + 1) = SunQ.qfac Q k * (1 - Q ^ (k + 1))",
+      "deps": [
+        "SunQ.qfac"
+      ]
+    },
+    {
+      "id": "SunQ.qfac_zero",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] (Q : R), SunQ.qfac Q 0 = 1",
+      "deps": [
+        "SunQ.qfac"
+      ]
+    },
+    {
+      "id": "SunWZ.R",
+      "kind": "def",
+      "statement": "ℂ → ℕ → ℕ → ℂ",
+      "deps": [
+        "SunQ.qfac",
+        "SunWZ.phase"
+      ]
+    },
+    {
+      "id": "SunWZ.R_vanish",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ} {q : ℂ}, IsPrimitiveRoot q d → 0 < d → ∀ {k : ℕ}, 0 < k → SunWZ.R q (d - 1) k = 0",
+      "deps": [
+        "SunQ.qfac",
+        "SunWZ.R",
+        "SunWZ.phase"
+      ]
+    },
+    {
+      "id": "SunWZ.U",
+      "kind": "def",
+      "statement": "ℂ → ℕ → ℕ → ℂ",
+      "deps": [
+        "SunQ.qfac",
+        "SunWZ.phase"
+      ]
+    },
+    {
+      "id": "SunWZ.V",
+      "kind": "def",
+      "statement": "ℂ → ℕ → ℂ",
+      "deps": [
+        "SunQ.G",
+        "SunWZ.phase"
+      ]
+    },
+    {
+      "id": "SunWZ.V_high",
+      "kind": "theorem",
+      "statement": "∀ {d k : ℕ} {q : ℂ}, Odd d → IsPrimitiveRoot q d → k < d → d ≤ 2 * k → SunWZ.V q k = 0",
+      "deps": [
+        "SunQ.G",
+        "SunQ.G_zero_of_lt",
+        "SunQ.gb_lucas",
+        "SunWZ.V",
+        "SunWZ.phase"
+      ]
+    },
+    {
+      "id": "SunWZ.boundary_diag",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ} {q : ℂ},\n  Odd d →\n    IsPrimitiveRoot q d → ∀ {n : ℕ}, n + 1 < d → SunWZ.R q (n + 1) (n + 1) + SunWZ.U q n (n + 1) = SunWZ.V q (n + 1)",
+      "deps": [
+        "SunQ.G",
+        "SunQ.G_mul_qfac",
+        "SunQ.fac_ne_zero",
+        "SunQ.qfac",
+        "SunQ.qfac_succ",
+        "SunQ.qfac_zero",
+        "SunWZ.R",
+        "SunWZ.U",
+        "SunWZ.V",
+        "SunWZ.no_neg",
+        "SunWZ.phase"
+      ]
+    },
+    {
+      "id": "SunWZ.boundary_left",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ} {q : ℂ}, IsPrimitiveRoot q d → ∀ {n : ℕ}, n + 1 < d → SunWZ.U q n 1 = -q ^ (n + 1) / (1 - q ^ (n + 1)) ^ 2",
+      "deps": [
+        "SunQ.fac_ne_zero",
+        "SunQ.qfac",
+        "SunQ.qfac_succ",
+        "SunWZ.U",
+        "SunWZ.phase"
+      ]
+    },
+    {
+      "id": "SunWZ.cert",
+      "kind": "theorem",
+      "statement": "∀ (a b : ℂ),\n  1 - a ≠ 0 →\n    b ≠ 0 →\n      1 + b ≠ 0 →\n        1 - b ≠ 0 →\n          (1 + b) / (1 - b) ^ 2 * (1 - a * b) * (1 - a / b) / (1 - a) ^ 2 - (1 + b) / (1 - b) ^ 2 =\n            -(a / b) / (1 - a) ^ 3 * (1 - a * b) - a / (1 - a) ^ 3 * (1 - a / b)",
+      "deps": []
+    },
+    {
+      "id": "SunWZ.full_sum",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ} {q : ℂ},\n  Odd d →\n    IsPrimitiveRoot q d →\n      ∑ i ∈ Finset.range (d - 1), SunWZ.V q (i + 1) = -∑ i ∈ Finset.range (d - 1), q ^ (i + 1) / (1 - q ^ (i + 1)) ^ 2",
+      "deps": [
+        "SunWZ.R",
+        "SunWZ.R_vanish",
+        "SunWZ.V",
+        "SunWZ.identity"
+      ]
+    },
+    {
+      "id": "SunWZ.identity",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ} {q : ℂ},\n  Odd d →\n    IsPrimitiveRoot q d →\n      ∀ n < d,\n        ∑ i ∈ Finset.range n, SunWZ.V q (i + 1) =\n          ∑ i ∈ Finset.range n, SunWZ.R q n (i + 1) - ∑ i ∈ Finset.range n, q ^ (i + 1) / (1 - q ^ (i + 1)) ^ 2",
+      "deps": [
+        "SunWZ.R",
+        "SunWZ.U",
+        "SunWZ.V",
+        "SunWZ.boundary_diag",
+        "SunWZ.boundary_left",
+        "SunWZ.wz"
+      ]
+    },
+    {
+      "id": "SunWZ.no_neg",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ} {q : ℂ}, Odd d → IsPrimitiveRoot q d → ∀ (k : ℕ), 1 + q ^ k ≠ 0",
+      "deps": []
+    },
+    {
+      "id": "SunWZ.phase",
+      "kind": "def",
+      "statement": "ℂ → ℕ → ℂ",
+      "deps": []
+    },
+    {
+      "id": "SunWZ.phase_succ",
+      "kind": "theorem",
+      "statement": "∀ {q : ℂ}, q ≠ 0 → ∀ (k : ℕ), SunWZ.phase q (k + 1) = -SunWZ.phase q k / q ^ k",
+      "deps": [
+        "SunWZ.phase"
+      ]
+    },
+    {
+      "id": "SunWZ.sum_nontrivial",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ},\n  0 < d →\n    ∀ {q w : ℂ},\n      IsPrimitiveRoot q d →\n        IsPrimitiveRoot w d →\n          ∀ (f : ℂ → ℂ), ∑ i ∈ Finset.range (d - 1), f (q ^ (i + 1)) = ∑ i ∈ Finset.range (d - 1), f (w ^ (i + 1))",
+      "deps": []
+    },
+    {
+      "id": "SunWZ.wz",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ} {q : ℂ},\n  Odd d →\n    IsPrimitiveRoot q d →\n      ∀ {n k : ℕ}, n + 1 < d → 0 < k → k ≤ n → SunWZ.R q (n + 1) k - SunWZ.R q n k = SunWZ.U q n (k + 1) - SunWZ.U q n k",
+      "deps": [
+        "SunQ.qfac",
+        "SunQ.qfac_succ",
+        "SunWZ.R",
+        "SunWZ.U",
+        "SunWZ.cert",
+        "SunWZ.no_neg",
+        "SunWZ.phase",
+        "SunWZ.phase_succ"
+      ]
+    }
+  ],
+  "premises": [
+    "Add",
+    "AddCancelCommMonoid.toAddCommMonoid",
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCancelMonoid.toAddRightCancelMonoid",
+    "AddCancelMonoid.toIsCancelAdd",
+    "AddCommGroup.toAddCancelCommMonoid",
+    "AddCommGroup.toAddGroup",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommGroupWithOne.toAddGroupWithOne",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddCommMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup",
+    "AddGroup.toAddCancelMonoid",
+    "AddGroup.toSubNegMonoid",
+    "AddGroup.toSubtractionMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddGroupWithOne.toIntCast",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoid.toNSMul",
+    "AddMonoidHomClass.toAddHomClass",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddRightCancelMonoid.toAddRightCancelSemigroup",
+    "AddRightCancelSemigroup.toIsRightCancelAdd",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.false",
+    "Bool.true",
+    "CStarAlgebra.toNormedRing",
+    "CharP.cast_eq_zero",
+    "CharP.ofCharZero",
+    "Classical.byContradiction",
+    "Classical.propDecidable",
+    "CommCStarAlgebra.toCStarAlgebra",
+    "CommGroupWithZero",
+    "CommGroupWithZero.toCommMonoidWithZero",
+    "CommGroupWithZero.toDivisionCommMonoid",
+    "CommGroupWithZero.toGroupWithZero",
+    "CommMagma.toMul",
+    "CommMonoid.toMonoid",
+    "CommMonoidWithZero.toCommMonoid",
+    "CommMonoidWithZero.toMonoidWithZero",
+    "CommRing",
+    "CommRing.toCommMonoid",
+    "CommRing.toCommSemiring",
+    "CommRing.toNonAssocCommRing",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemiring.toCommMonoid",
+    "CommSemiring.toCommMonoidWithZero",
+    "CommSemiring.toNonUnitalCommSemiring",
+    "CommSemiring.toSemiring",
+    "Complex",
+    "Complex.addCommGroup",
+    "Complex.addGroupWithOne",
+    "Complex.commRing",
+    "Complex.instAdd",
+    "Complex.instAddCommMonoid",
+    "Complex.instCharZero",
+    "Complex.instCommSemiring",
+    "Complex.instDecidableEq",
+    "Complex.instDivInvMonoid",
+    "Complex.instField",
+    "Complex.instInv",
+    "Complex.instMul",
+    "Complex.instNatCast",
+    "Complex.instNeg",
+    "Complex.instNonUnitalCommRing",
+    "Complex.instNontrivial",
+    "Complex.instNormedField",
+    "Complex.instOne",
+    "Complex.instRing",
+    "Complex.instSemiring",
+    "Complex.instSub",
+    "Complex.instZero",
+    "Complex.isAlgClosed",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "DFunLike.coe",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "Distrib.leftDistribClass",
+    "Distrib.rightDistribClass",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DistribMulActionSemiHomClass.toAddMonoidHomClass",
+    "DivInvMonoid.toDiv",
+    "DivInvMonoid.toInv",
+    "DivInvMonoid.toMonoid",
+    "DivInvOneMonoid.toInvOneClass",
+    "DivisionCommMonoid.toDivisionMonoid",
+    "DivisionMonoid.toDivInvMonoid",
+    "DivisionMonoid.toDivInvOneMonoid",
+    "DivisionRing.isSimpleRing",
+    "DivisionRing.toRing",
+    "DivisionSemiring.toGroupWithZero",
+    "DivisionSemiring.toSemiring",
+    "Dvd.dvd",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.casesOn",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Even",
+    "Even.neg_pow",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Field.toCommRing",
+    "Field.toDivisionRing",
+    "Field.toSemifield",
+    "Finset",
+    "Finset.card",
+    "Finset.card_range",
+    "Finset.ext",
+    "Finset.image",
+    "Finset.induction_on",
+    "Finset.instEmptyCollection",
+    "Finset.instInsert",
+    "Finset.instSetLike",
+    "Finset.mem_image",
+    "Finset.mem_insert_of_mem",
+    "Finset.mem_insert_self",
+    "Finset.mem_range",
+    "Finset.mul_sum",
+    "Finset.prod",
+    "Finset.prod_congr",
+    "Finset.prod_eq_zero",
+    "Finset.prod_insert",
+    "Finset.prod_ne_zero_iff",
+    "Finset.prod_range_add",
+    "Finset.prod_range_succ",
+    "Finset.range",
+    "Finset.sum",
+    "Finset.sum_add_distrib",
+    "Finset.sum_congr",
+    "Finset.sum_const",
+    "Finset.sum_const_zero",
+    "Finset.sum_eq_zero",
+    "Finset.sum_image",
+    "Finset.sum_insert",
+    "Finset.sum_le_sum",
+    "Finset.sum_range_add",
+    "Finset.sum_range_reflect",
+    "Finset.sum_range_sub",
+    "Finset.sum_range_succ",
+    "Finset.sum_range_succ'",
+    "Finset.sum_sub_distrib",
+    "FunLike",
+    "GT.gt",
+    "GroupWithZero",
+    "GroupWithZero.toDivInvMonoid",
+    "GroupWithZero.toDivisionMonoid",
+    "GroupWithZero.toMonoidWithZero",
+    "GroupWithZero.toNontrivial",
+    "HAdd.hAdd",
+    "HDiv.hDiv",
+    "HEq",
+    "HEq.refl",
+    "HMod.hMod",
+    "HMul",
+    "HMul.hMul",
+    "HPow",
+    "HPow.hPow",
+    "HSMul.hSMul",
+    "HSub.hSub",
+    "HasDistribNeg.toInvolutiveNeg",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Insert.insert",
+    "Int",
+    "Int.add_one_le_iff",
+    "Int.add_one_le_of_lt",
+    "Int.cast",
+    "Int.castRingHom",
+    "Int.cast_inj._simp_1",
+    "Int.cast_injective",
+    "Int.cast_mul",
+    "Int.cast_mul._simp_1",
+    "Int.cast_natCast",
+    "Int.cast_ofNat",
+    "Int.cast_pow",
+    "Int.cast_subNatNat._simp_1",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddCommSemigroup",
+    "Int.instAddGroup",
+    "Int.instAddLeftMono",
+    "Int.instAddMonoid",
+    "Int.instCharZero",
+    "Int.instCommRing",
+    "Int.instCommSemiring",
+    "Int.instConditionallyCompleteLinearOrder",
+    "Int.instDecidableEq",
+    "Int.instDvd",
+    "Int.instIsOrderedAddMonoid",
+    "Int.instIsStrictOrderedRing",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instLinearOrder",
+    "Int.instMod",
+    "Int.instMonoid",
+    "Int.instMul",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSemigroup",
+    "Int.instSemiring",
+    "Int.instStarOrderedRing",
+    "Int.instStarRing",
+    "Int.instSub",
+    "Int.natCast_add",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.natCast_succ",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.ofNat_dvd._simp_1",
+    "Int.ofNat_inj._simp_2",
+    "Int.ofNat_lt._simp_2",
+    "Int.rawCast",
+    "Int.subNatNat",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "Inv.inv",
+    "InvOneClass.toInv",
+    "InvOneClass.toOne",
+    "InvolutiveNeg.toNeg",
+    "IsAlgClosed.splits",
+    "IsCancelMulZero.toIsLeftCancelMulZero",
+    "IsCancelMulZero.toIsRightCancelMulZero",
+    "IsCoprime",
+    "IsCoprime.dvd_of_dvd_mul_left",
+    "IsCoprime.pow_left",
+    "IsDomain.of_isSimpleRing",
+    "IsDomain.toIsCancelMulZero",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsPrimitiveRoot",
+    "IsPrimitiveRoot.eq_pow_of_pow_eq_one",
+    "IsPrimitiveRoot.map_of_injective",
+    "IsPrimitiveRoot.ne_zero",
+    "IsPrimitiveRoot.one",
+    "IsPrimitiveRoot.orderOf",
+    "IsPrimitiveRoot.pow_eq_one",
+    "IsPrimitiveRoot.pow_eq_one_iff_dvd",
+    "IsPrimitiveRoot.pow_inj",
+    "IsPrimitiveRoot.pow_ne_one_of_pos_of_lt",
+    "IsPrimitiveRoot.pow_of_coprime",
+    "IsPrimitiveRoot.pow_of_dvd",
+    "IsReduced",
+    "IsRightCancelAdd",
+    "IsStrictOrderedRing.noZeroDivisors",
+    "IsStrictOrderedRing.toPosMulStrictMono",
+    "IsStrictOrderedRing.toZeroLEOneClass",
+    "LE.le",
+    "LE.le.trans",
+    "LT.lt",
+    "LT.lt.le",
+    "LT.lt.ne'",
+    "LT.lt.not_ge",
+    "Lattice.toSemilatticeInf",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_mul_nonneg",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.ofNat_sub_sub",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "LinearMap",
+    "LinearMap.instFunLike",
+    "LinearMap.semilinearMapClass",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "LinearOrderedCommMonoidWithZero.toPosMulStrictMono",
+    "List.cons",
+    "List.decidableBAll",
+    "List.nil",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNNRat.to_isNat",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.raw_refl",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_isNNRat",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne'",
+    "Mathlib.Meta.NormNum.instAtLeastTwo",
+    "Mathlib.Meta.NormNum.intPow_negOfNat_bit0",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_eq_false",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isInt_pow",
+    "Mathlib.Meta.NormNum.isNNRat_inv_pos",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_intCast",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.NormNum.one_natPow",
+    "Mathlib.Meta.Positivity.pos_of_isNat",
+    "Mathlib.Tactic.FieldSimp.NF.atom_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.cons",
+    "Mathlib.Tactic.FieldSimp.NF.cons_eq_div_of_eq_div",
+    "Mathlib.Tactic.FieldSimp.NF.cons_eq_div_of_eq_div'",
+    "Mathlib.Tactic.FieldSimp.NF.cons_ne_zero",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval₁",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval₂",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval₃",
+    "Mathlib.Tactic.FieldSimp.NF.eval",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_mul_eval",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_mul_eval_cons_neg",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_of_pow_eq_zero",
+    "Mathlib.Tactic.FieldSimp.NF.eval_mul_eval_cons",
+    "Mathlib.Tactic.FieldSimp.NF.eval_mul_eval_cons_zero",
+    "Mathlib.Tactic.FieldSimp.NF.inv_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₁",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₂",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₃",
+    "Mathlib.Tactic.FieldSimp.NF.one_div_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.one_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.pow_eq_eval",
+    "Mathlib.Tactic.FieldSimp.eq_div_of_eq_one_of_subst",
+    "Mathlib.Tactic.FieldSimp.eq_div_of_subst",
+    "Mathlib.Tactic.FieldSimp.eq_eq_cancel_eq",
+    "Mathlib.Tactic.FieldSimp.eq_mul_of_eq_eq_eq_mul",
+    "Mathlib.Tactic.FieldSimp.subst_add",
+    "Mathlib.Tactic.FieldSimp.subst_sub",
+    "Mathlib.Tactic.FieldSimp.zpow'",
+    "Mathlib.Tactic.FieldSimp.zpow'_ofNat",
+    "Mathlib.Tactic.FieldSimp.zpow'_one",
+    "Mathlib.Tactic.IntervalCases.of_le_right",
+    "Mathlib.Tactic.Linarith.add_lt_of_neg_of_le",
+    "Mathlib.Tactic.Linarith.eq_of_not_lt_of_not_gt",
+    "Mathlib.Tactic.Linarith.lt_irrefl",
+    "Mathlib.Tactic.Linarith.lt_of_lt_of_eq",
+    "Mathlib.Tactic.Linarith.mul_neg",
+    "Mathlib.Tactic.Linarith.mul_nonpos",
+    "Mathlib.Tactic.Linarith.sub_nonpos_of_le",
+    "Mathlib.Tactic.Linarith.zero_lt_one",
+    "Mathlib.Tactic.LinearCombination.add_eq_eq",
+    "Mathlib.Tactic.LinearCombination.eq_of_eq",
+    "Mathlib.Tactic.LinearCombination.eq_rearrange",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.atom_pf'",
+    "Mathlib.Tactic.Ring.Common.coeff_one",
+    "Mathlib.Tactic.Ring.Common.div_congr",
+    "Mathlib.Tactic.Ring.Common.div_pf",
+    "Mathlib.Tactic.Ring.Common.inv_congr",
+    "Mathlib.Tactic.Ring.Common.inv_mul",
+    "Mathlib.Tactic.Ring.Common.inv_single",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_bit0",
+    "Mathlib.Tactic.Ring.Common.pow_bit1",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_nat",
+    "Mathlib.Tactic.Ring.Common.pow_one",
+    "Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat",
+    "Mathlib.Tactic.Ring.Common.pow_prod_atom",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Membership.mem",
+    "Module.toDistribMulAction",
+    "Monoid",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MonoidHomClass",
+    "MonoidHomClass.toOneHomClass",
+    "MonoidWithZero",
+    "MonoidWithZero.toMonoid",
+    "MonoidWithZero.toMulZeroOneClass",
+    "MonoidWithZeroHomClass.toMonoidHomClass",
+    "MonoidWithZeroHomClass.toZeroHomClass",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toMul",
+    "MulZeroClass.toZero",
+    "MulZeroClass.zero_mul",
+    "MulZeroOneClass.toMulOneClass",
+    "MulZeroOneClass.toMulZeroClass",
+    "Multiset",
+    "Multiset.count",
+    "Multiset.count_eq_one_of_mem",
+    "Multiset.count_eq_zero",
+    "Multiset.count_nsmul",
+    "Multiset.decidableMem",
+    "Multiset.instAddCancelCommMonoid",
+    "Multiset.instMembership",
+    "Multiset.instPartialOrder",
+    "Multiset.le_iff_count",
+    "NPow.toPow",
+    "NSMul.toSMul",
+    "Nat",
+    "Nat.AtLeastTwo",
+    "Nat.Coprime",
+    "Nat.Coprime.isCoprime",
+    "Nat.Coprime.pow_left",
+    "Nat.Prime",
+    "Nat.Prime.coprime_iff_not_dvd",
+    "Nat.Prime.dvd_of_dvd_pow",
+    "Nat.Prime.ne_one",
+    "Nat.Prime.ne_zero",
+    "Nat.Prime.odd_of_ne_two",
+    "Nat.Prime.pos",
+    "Nat.add_assoc",
+    "Nat.add_eq_zero_iff._simp_1",
+    "Nat.add_mul",
+    "Nat.add_sub_cancel",
+    "Nat.add_sub_of_le",
+    "Nat.below",
+    "Nat.ble",
+    "Nat.brecOn",
+    "Nat.casesAuxOn",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_add._simp_1",
+    "Nat.cast_eq_zero._simp_1",
+    "Nat.cast_inj._simp_1",
+    "Nat.cast_mul",
+    "Nat.cast_one",
+    "Nat.cast_pos'",
+    "Nat.cast_pow",
+    "Nat.cast_pow._simp_1",
+    "Nat.cast_succ",
+    "Nat.cast_sum",
+    "Nat.cast_zero",
+    "Nat.choose",
+    "Nat.choose_eq_zero_of_lt",
+    "Nat.choose_one_right",
+    "Nat.choose_pos",
+    "Nat.choose_self",
+    "Nat.choose_succ_succ",
+    "Nat.choose_two_right",
+    "Nat.choose_zero_right",
+    "Nat.coprime_mul_iff_right",
+    "Nat.ctorIdx",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.dvd_prime_pow",
+    "Nat.exists_eq_pow_mul_and_not_dvd",
+    "Nat.exists_eq_succ_of_ne_zero",
+    "Nat.ge_of_not_lt",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCanonicallyOrderedAdd",
+    "Nat.instCharZero",
+    "Nat.instCommSemigroup",
+    "Nat.instCommSemiring",
+    "Nat.instDecidablePredEven",
+    "Nat.instDecidablePredOdd",
+    "Nat.instDiv",
+    "Nat.instDvd",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instIsStrictOrderedRing",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMonoid",
+    "Nat.instMonoidWithZero",
+    "Nat.instMulLeftMono",
+    "Nat.instMulOneClass",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNonAssocSemiring",
+    "Nat.instNonUnitalSemiring",
+    "Nat.instNontrivial",
+    "Nat.instOne",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemigroup",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.instZeroLEOneClass",
+    "Nat.isCoprime_iff_coprime._simp_1",
+    "Nat.iterate",
+    "Nat.le_of_not_lt",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.lt_succ_self",
+    "Nat.mul_comm",
+    "Nat.mul_div_cancel",
+    "Nat.mul_le_mul_right",
+    "Nat.mul_lt_mul_of_pos_right",
+    "Nat.mul_one",
+    "Nat.mul_pos",
+    "Nat.not_dvd_of_pos_of_lt",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.sub_add_cancel",
+    "Nat.sub_le_sub_right",
+    "Nat.sub_mul",
+    "Nat.sub_self",
+    "Nat.sub_sub",
+    "Nat.succ",
+    "Nat.succ_le_succ",
+    "Nat.succ_mul",
+    "Nat.succ_ne_zero",
+    "Nat.succ_pos",
+    "Nat.succ_sub_succ_eq_sub",
+    "Nat.zero",
+    "Nat.zero_le",
+    "Ne",
+    "Ne.symm",
+    "NeZero",
+    "NeZero.charZero_one",
+    "NeZero.mk",
+    "NeZero.one",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocCommRing.toNonAssocRing",
+    "NonAssocRing.toAddCommGroupWithOne",
+    "NonAssocRing.toNonAssocSemiring",
+    "NonAssocRing.toNonUnitalNonAssocRing",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toMulZeroOneClass",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalCommRing.toNonUnitalCommSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalCommSemiring.toNonUnitalNonAssocCommSemiring",
+    "NonUnitalCommSemiring.toNonUnitalSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocCommSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocCommSemiring.toCommMagma",
+    "NonUnitalNonAssocRing.toAddCommGroup",
+    "NonUnitalNonAssocRing.toHasDistribNeg",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toAddCommMonoid",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "NonUnitalRingHomClass.toMulHomClass",
+    "NonUnitalSemiring.toSemigroupWithZero",
+    "NormMulClass.toNoZeroDivisors",
+    "NormedDivisionRing.toNormMulClass",
+    "NormedField.toNormedDivisionRing",
+    "Not",
+    "Not.intro",
+    "OMA.S_oeis_a275027.a",
+    "Odd",
+    "Odd._proof_1",
+    "Odd.coprime_two_left",
+    "Odd.neg_one_pow",
+    "Odd.neg_pow",
+    "Odd.pow",
+    "OfNat.ofNat",
+    "OfNat.ofNat_ne_zero._simp_1",
+    "One.toOfNat1",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.elim",
+    "Or.resolve_right",
+    "PartialOrder",
+    "PartialOrder.toPreorder",
+    "Polynomial",
+    "Polynomial.C",
+    "Polynomial.C_injective",
+    "Polynomial.IsRoot",
+    "Polynomial.Monic",
+    "Polynomial.Monic.ne_zero",
+    "Polynomial.Monic.pow",
+    "Polynomial.Separable",
+    "Polynomial.Separable.of_dvd",
+    "Polynomial.Splits.dvd_of_roots_le_roots",
+    "Polynomial.X",
+    "Polynomial.X_comp",
+    "Polynomial.coeff",
+    "Polynomial.coeff_X_pow_mul",
+    "Polynomial.coeff_X_pow_mul'",
+    "Polynomial.coeff_add",
+    "Polynomial.coeff_eq_zero_of_natDegree_lt",
+    "Polynomial.coeff_mul_C",
+    "Polynomial.coeff_mul_X",
+    "Polynomial.coeff_mul_X_zero",
+    "Polynomial.coeff_one",
+    "Polynomial.commRing",
+    "Polynomial.commSemiring",
+    "Polynomial.comp",
+    "Polynomial.count_roots",
+    "Polynomial.derivative",
+    "Polynomial.derivative_C",
+    "Polynomial.derivative_X",
+    "Polynomial.derivative_X_pow_succ",
+    "Polynomial.derivative_add",
+    "Polynomial.derivative_comp",
+    "Polynomial.derivative_mul",
+    "Polynomial.derivative_natCast",
+    "Polynomial.derivative_ofNat",
+    "Polynomial.derivative_one",
+    "Polynomial.derivative_sub",
+    "Polynomial.derivative_zero",
+    "Polynomial.eval",
+    "Polynomial.eval_C",
+    "Polynomial.eval_X",
+    "Polynomial.eval_add",
+    "Polynomial.eval_comp",
+    "Polynomial.eval_finsetSum",
+    "Polynomial.eval_mul",
+    "Polynomial.eval_neg",
+    "Polynomial.eval_ofNat",
+    "Polynomial.eval_one",
+    "Polynomial.eval_one_map",
+    "Polynomial.eval_pow",
+    "Polynomial.eval_prod",
+    "Polynomial.eval_sub",
+    "Polynomial.eval_zero",
+    "Polynomial.instAdd",
+    "Polynomial.instDecidableEq",
+    "Polynomial.instIsDomainOfIsCancelAdd",
+    "Polynomial.instIsRightCancelMulZeroOfIsCancelAdd",
+    "Polynomial.instMul",
+    "Polynomial.instNatCast",
+    "Polynomial.instNeg",
+    "Polynomial.instNoZeroDivisors",
+    "Polynomial.instOne",
+    "Polynomial.instSub",
+    "Polynomial.instZero",
+    "Polynomial.lt_rootMultiplicity_of_isRoot_iterate_derivative",
+    "Polynomial.map",
+    "Polynomial.mapRingHom",
+    "Polynomial.map_C",
+    "Polynomial.map_X",
+    "Polynomial.map_add",
+    "Polynomial.map_comp",
+    "Polynomial.map_dvd_map",
+    "Polynomial.map_mul",
+    "Polynomial.map_pow",
+    "Polynomial.map_sub",
+    "Polynomial.map_sum",
+    "Polynomial.mem_nthRootsFinset",
+    "Polynomial.mem_roots",
+    "Polynomial.module",
+    "Polynomial.monic_geom_sum_X",
+    "Polynomial.mul_comp",
+    "Polynomial.natDegree",
+    "Polynomial.natDegree_C",
+    "Polynomial.natDegree_X",
+    "Polynomial.natDegree_add_le_of_degree_le",
+    "Polynomial.natDegree_mul_le",
+    "Polynomial.natDegree_one",
+    "Polynomial.natDegree_pow",
+    "Polynomial.natDegree_prod_le",
+    "Polynomial.nodup_roots",
+    "Polynomial.nontrivial",
+    "Polynomial.nthRootsFinset",
+    "Polynomial.ring",
+    "Polynomial.rootMultiplicity",
+    "Polynomial.roots",
+    "Polynomial.roots_pow",
+    "Polynomial.semiring",
+    "Polynomial.separable_X_pow_sub_C",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.snd",
+    "Rat",
+    "Rat.commGroupWithZero",
+    "Rat.commRing",
+    "Rat.commSemiring",
+    "Rat.den",
+    "Rat.den_dvd",
+    "Rat.divInt",
+    "Rat.divInt_eq_div",
+    "Rat.instAddLeftMono",
+    "Rat.instCharZero",
+    "Rat.instDiv",
+    "Rat.instDivisionRing",
+    "Rat.instIntCast",
+    "Rat.instIsStrictOrderedRing",
+    "Rat.instMul",
+    "Rat.instNatCast",
+    "Rat.instOfNat",
+    "Rat.instPartialOrder",
+    "Rat.instPowNat",
+    "Rat.instSub",
+    "Rat.instZeroLEOneClass",
+    "Rat.monoid",
+    "Rat.semiring",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "RingHom",
+    "RingHom.id",
+    "RingHom.instFunLike",
+    "RingHom.instRingHomClass",
+    "RingHomClass.toAddMonoidHomClass",
+    "RingHomClass.toMonoidWithZeroHomClass",
+    "RingHomClass.toNonUnitalRingHomClass",
+    "Semifield.toCommGroupWithZero",
+    "Semifield.toCommSemiring",
+    "Semifield.toDivisionSemiring",
+    "Semigroup.toMul",
+    "SemigroupWithZero.toSemigroup",
+    "SemilatticeInf.toPartialOrder",
+    "SemilinearMapClass.distribMulActionSemiHomClass",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toModule",
+    "Semiring.toMonoid",
+    "Semiring.toMonoidWithZero",
+    "Semiring.toNonAssocSemiring",
+    "Semiring.toNonUnitalSemiring",
+    "Set",
+    "Set.instMembership",
+    "SetLike.coe",
+    "SetLike.instMembership",
+    "StarOrderedRing.toExistsAddOfLE",
+    "StarOrderedRing.toIsOrderedRing",
+    "Std.le_refl._simp_1",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toNeg",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubtractionCommMonoid.toAddCommMonoid",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Trans.trans",
+    "True",
+    "True.intro",
+    "Unit",
+    "Unit.unit",
+    "X_pow_sub_C_eq_prod",
+    "Zero",
+    "Zero.toOfNat0",
+    "addRightReflectLE_of_addLeftReflectLE",
+    "add_le_add",
+    "add_left_inj",
+    "add_mul",
+    "add_zero",
+    "and_false",
+    "and_self",
+    "cast",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "congr_arg",
+    "congr_arg₂",
+    "contravariant_lt_of_covariant_le",
+    "covariant_swap_add_of_covariant_add",
+    "covariant_swap_mul_of_covariant_mul",
+    "dite",
+    "div_eq_mul_inv",
+    "div_left_inj'",
+    "div_one",
+    "div_pow",
+    "dvd_mul_left",
+    "dvd_trans",
+    "dvd_zero._simp_1",
+    "eq_div_iff",
+    "eq_false",
+    "eq_false'",
+    "eq_intCast",
+    "eq_of_heq",
+    "eq_self",
+    "eq_true",
+    "false_or",
+    "funext",
+    "geom_sum_mul",
+    "geom_sum_mul_neg",
+    "id",
+    "inferInstance",
+    "instAddNat",
+    "instCommCStarAlgebraComplex",
+    "instDecidableEqBool",
+    "instDecidableEqNat",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instHAdd",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSMul",
+    "instHSub",
+    "instIsCancelMulZero",
+    "instIsDomain",
+    "instIsRightCancelAddOfAddRightReflectLE",
+    "instLENat",
+    "instLTNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instNeZeroNatHAdd_1",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instReflLe",
+    "instSubNat",
+    "instTransEq",
+    "instTransEq_1",
+    "inv_mul_cancel₀",
+    "isReduced_of_noZeroDivisors",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "le_antisymm",
+    "le_of_le_of_eq",
+    "le_of_lt",
+    "le_refl",
+    "lt_of_le_of_lt",
+    "lt_self_iff_false._simp_1",
+    "lt_trans",
+    "map_add",
+    "map_mul",
+    "map_natCast",
+    "map_neg",
+    "map_ofNat",
+    "map_one",
+    "map_pow",
+    "map_sum",
+    "map_zero",
+    "mul_add",
+    "mul_assoc",
+    "mul_comm",
+    "mul_eq_zero",
+    "mul_eq_zero._simp_1",
+    "mul_inv_rev",
+    "mul_le_mul'",
+    "mul_left_cancel₀",
+    "mul_ne_zero",
+    "mul_neg",
+    "mul_one",
+    "mul_pow",
+    "mul_right_cancel₀",
+    "mul_sub",
+    "ne_of_gt",
+    "neg_div",
+    "neg_eq_zero",
+    "neg_inj._simp_1",
+    "neg_mul",
+    "neg_neg_of_pos",
+    "noConfusion_of_Nat",
+    "not_false_eq_true",
+    "nsmul_eq_mul",
+    "nsmul_one",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_div",
+    "one_mul",
+    "one_ne_zero",
+    "one_ne_zero._simp_1",
+    "one_pow",
+    "orderOf",
+    "pow_add",
+    "pow_mul",
+    "pow_ne_zero",
+    "pow_one",
+    "pow_pos",
+    "pow_succ",
+    "pow_succ'",
+    "pow_zero",
+    "propext",
+    "rfl",
+    "semigroupDvd",
+    "sq",
+    "sub_eq_of_eq_add",
+    "sub_eq_zero",
+    "sub_eq_zero_of_eq",
+    "sub_left_inj",
+    "sub_mul",
+    "sub_ne_zero",
+    "sub_neg_eq_add",
+    "sub_self",
+    "sub_zero",
+    "true_and",
+    "tsub_self",
+    "tsub_zero",
+    "two_mul",
+    "zero_add",
+    "zero_div",
+    "zero_le._simp_1",
+    "zero_ne_one._simp_1",
+    "zero_pow",
+    "zero_sub"
+  ]
+}
