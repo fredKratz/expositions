@@ -1,0 +1,3421 @@
+{
+  "proofId": "oeis-a333686",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "B",
+      "kind": "def",
+      "statement": "ℕ → Matrix (Fin 5) (Fin 5) ℤ",
+      "deps": [
+        "L",
+        "M_mid"
+      ]
+    },
+    {
+      "id": "B_eq_pow",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), B n = T ^ n * M_mid * T ^ n",
+      "deps": [
+        "B",
+        "L",
+        "M_mid",
+        "T"
+      ]
+    },
+    {
+      "id": "B_rec",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), B (n + 6) = 10 • B (n + 5) + 10 • B (n + 4) - 10 • B (n + 2) - 10 • B (n + 1) + B n",
+      "deps": [
+        "B",
+        "L",
+        "L_iter_add",
+        "L_iter_smul",
+        "L_iter_sub",
+        "L_rec0",
+        "M_mid"
+      ]
+    },
+    {
+      "id": "GoodEdges",
+      "kind": "def",
+      "statement": "(H : ℕ) → 0 < H → GridEdges H → Prop",
+      "deps": [
+        "GridEdges",
+        "GridEdges.ve",
+        "SiteF",
+        "hasEdge",
+        "siteDeg",
+        "topSite"
+      ]
+    },
+    {
+      "id": "GridEdges",
+      "kind": "other",
+      "statement": "ℕ → Type",
+      "deps": [
+        "GridEdges.mk"
+      ]
+    },
+    {
+      "id": "GridEdges.ext'",
+      "kind": "theorem",
+      "statement": "∀ {H : ℕ} {g₁ g₂ : GridEdges H}, g₁.he = g₂.he → g₁.ve = g₂.ve → g₁ = g₂",
+      "deps": [
+        "GridEdges",
+        "GridEdges.he",
+        "GridEdges.mk",
+        "GridEdges.ve"
+      ]
+    },
+    {
+      "id": "GridEdges.ext_edges",
+      "kind": "theorem",
+      "statement": "∀ {H : ℕ} (hH : 0 < H) {g₁ g₂ : GridEdges H},\n  (∀ (u v : SiteF H), hasEdge g₁ u v = hasEdge g₂ u v) →\n    (∀ (c : Fin 3), g₁.ve ⟨H - 1, ⋯⟩ c = g₂.ve ⟨H - 1, ⋯⟩ c) → g₁ = g₂",
+      "deps": [
+        "GridEdges",
+        "GridEdges.ext'",
+        "GridEdges.he",
+        "GridEdges.ve",
+        "SiteF",
+        "hasEdge"
+      ]
+    },
+    {
+      "id": "GridEdges.he",
+      "kind": "def",
+      "statement": "{H : ℕ} → GridEdges H → Fin H → Fin 2 → Bool",
+      "deps": [
+        "GridEdges"
+      ]
+    },
+    {
+      "id": "GridEdges.mk",
+      "kind": "other",
+      "statement": "{H : ℕ} → (Fin H → Fin 2 → Bool) → (Fin H → Fin 3 → Bool) → GridEdges H",
+      "deps": [
+        "GridEdges"
+      ]
+    },
+    {
+      "id": "GridEdges.ve",
+      "kind": "def",
+      "statement": "{H : ℕ} → GridEdges H → Fin H → Fin 3 → Bool",
+      "deps": [
+        "GridEdges"
+      ]
+    },
+    {
+      "id": "IsValidPrefix",
+      "kind": "def",
+      "statement": "(R : ℕ) → Fin 5 → GridEdges (R + 1) → Prop",
+      "deps": [
+        "GridEdges",
+        "GridEdges.ve",
+        "PrefCutOK",
+        "StateConn",
+        "topCut"
+      ]
+    },
+    {
+      "id": "L",
+      "kind": "def",
+      "statement": "Matrix (Fin 5) (Fin 5) ℤ → Matrix (Fin 5) (Fin 5) ℤ",
+      "deps": [
+        "T"
+      ]
+    },
+    {
+      "id": "L_add",
+      "kind": "theorem",
+      "statement": "∀ (X Y : Matrix (Fin 5) (Fin 5) ℤ), L (X + Y) = L X + L Y",
+      "deps": [
+        "L",
+        "T"
+      ]
+    },
+    {
+      "id": "L_iter_add",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (X Y : Matrix (Fin 5) (Fin 5) ℤ), L^[n] (X + Y) = L^[n] X + L^[n] Y",
+      "deps": [
+        "L",
+        "L_add"
+      ]
+    },
+    {
+      "id": "L_iter_smul",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (c : ℤ) (X : Matrix (Fin 5) (Fin 5) ℤ), L^[n] (c • X) = c • L^[n] X",
+      "deps": [
+        "L",
+        "L_smul"
+      ]
+    },
+    {
+      "id": "L_iter_sub",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (X Y : Matrix (Fin 5) (Fin 5) ℤ), L^[n] (X - Y) = L^[n] X - L^[n] Y",
+      "deps": [
+        "L",
+        "L_sub"
+      ]
+    },
+    {
+      "id": "L_rec0",
+      "kind": "theorem",
+      "statement": "L^[6] M_mid = 10 • L^[5] M_mid + 10 • L^[4] M_mid - 10 • L^[2] M_mid - 10 • L^[1] M_mid + M_mid",
+      "deps": [
+        "L",
+        "M_mid"
+      ]
+    },
+    {
+      "id": "L_smul",
+      "kind": "theorem",
+      "statement": "∀ (c : ℤ) (X : Matrix (Fin 5) (Fin 5) ℤ), L (c • X) = c • L X",
+      "deps": [
+        "L",
+        "T"
+      ]
+    },
+    {
+      "id": "L_sub",
+      "kind": "theorem",
+      "statement": "∀ (X Y : Matrix (Fin 5) (Fin 5) ℤ), L (X - Y) = L X - L Y",
+      "deps": [
+        "L",
+        "T"
+      ]
+    },
+    {
+      "id": "M_mid",
+      "kind": "def",
+      "statement": "Matrix (Fin 5) (Fin 5) ℤ",
+      "deps": []
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "(have x := PowerSeries.X;\n  PowerSeries.mk OMA.S_oeis_a333686.count * ((1 - x) * (1 + x) * (1 + x + x ^ 2) * (1 - 11 * x + x ^ 2)) =\n    (1 - 3 * x - x ^ 2) * (1 + 3 * x + x ^ 2 + x ^ 3)) ∧\n  ∀ (n : ℕ),\n    OMA.S_oeis_a333686.count (n + 6) =\n      10 * OMA.S_oeis_a333686.count (n + 5) + 10 * OMA.S_oeis_a333686.count (n + 4) -\n            10 * OMA.S_oeis_a333686.count (n + 2) -\n          10 * OMA.S_oeis_a333686.count (n + 1) +\n        OMA.S_oeis_a333686.count n",
+      "deps": [
+        "b",
+        "b_ogf",
+        "b_rec",
+        "count_eq_b"
+      ]
+    },
+    {
+      "id": "PGNode",
+      "kind": "def",
+      "statement": "ℕ → Type",
+      "deps": [
+        "SiteF"
+      ]
+    },
+    {
+      "id": "PrefCutOK",
+      "kind": "def",
+      "statement": "(R : ℕ) → GridEdges (R + 1) → Prop",
+      "deps": [
+        "GridEdges",
+        "GridEdges.ve",
+        "SiteF",
+        "botPort",
+        "pgReach",
+        "siteDeg",
+        "topNode"
+      ]
+    },
+    {
+      "id": "RowCfg",
+      "kind": "other",
+      "statement": "Type",
+      "deps": [
+        "RowCfg.mk"
+      ]
+    },
+    {
+      "id": "RowCfg.h01",
+      "kind": "def",
+      "statement": "RowCfg → Bool",
+      "deps": [
+        "RowCfg"
+      ]
+    },
+    {
+      "id": "RowCfg.h12",
+      "kind": "def",
+      "statement": "RowCfg → Bool",
+      "deps": [
+        "RowCfg"
+      ]
+    },
+    {
+      "id": "RowCfg.mk",
+      "kind": "other",
+      "statement": "Bool → Bool → Bool → Bool → Bool → RowCfg",
+      "deps": [
+        "RowCfg"
+      ]
+    },
+    {
+      "id": "RowCfg.v0",
+      "kind": "def",
+      "statement": "RowCfg → Bool",
+      "deps": [
+        "RowCfg"
+      ]
+    },
+    {
+      "id": "RowCfg.v1",
+      "kind": "def",
+      "statement": "RowCfg → Bool",
+      "deps": [
+        "RowCfg"
+      ]
+    },
+    {
+      "id": "RowCfg.v2",
+      "kind": "def",
+      "statement": "RowCfg → Bool",
+      "deps": [
+        "RowCfg"
+      ]
+    },
+    {
+      "id": "SiteF",
+      "kind": "def",
+      "statement": "ℕ → Type",
+      "deps": []
+    },
+    {
+      "id": "StateConn",
+      "kind": "def",
+      "statement": "(R : ℕ) → Fin 5 → GridEdges (R + 1) → Prop",
+      "deps": [
+        "GridEdges",
+        "botPort",
+        "pgReach",
+        "topNode"
+      ]
+    },
+    {
+      "id": "T",
+      "kind": "def",
+      "statement": "Matrix (Fin 5) (Fin 5) ℤ",
+      "deps": []
+    },
+    {
+      "id": "VPref",
+      "kind": "def",
+      "statement": "(R : ℕ) → ℕ → Fin 5 → Finset (GridEdges (R + 1))",
+      "deps": [
+        "GridEdges",
+        "IsValidPrefix",
+        "instFintypeGridEdges",
+        "siteDeg"
+      ]
+    },
+    {
+      "id": "VPref_card_ge",
+      "kind": "theorem",
+      "statement": "∀ (R n : ℕ), n ≤ R → ∀ (s : Fin 5), ↑(VPref R n s).card = (T ^ n * M_mid * T ^ (R - n)) 0 s",
+      "deps": [
+        "GridEdges",
+        "GridEdges.he",
+        "GridEdges.ve",
+        "IsValidPrefix",
+        "M_mid",
+        "PrefCutOK",
+        "RowCfg",
+        "RowCfg.h01",
+        "RowCfg.h12",
+        "RowCfg.v1",
+        "StateConn",
+        "T",
+        "VPref",
+        "VPref_card_lt",
+        "botCut",
+        "card_step_M_mid",
+        "card_step_T",
+        "cfgOfGrid0",
+        "cfgOfGrid0_grid0OfCfg",
+        "colDeg",
+        "exists_unique_state_of_prefCutOK",
+        "grid0OfCfg",
+        "grid0OfCfg_cfgOfGrid0",
+        "instFintypeRowCfg",
+        "lastCfg",
+        "lastCfg_snoc",
+        "mem_VPref",
+        "outStateOpt",
+        "restrict",
+        "restrict_prefCutOK",
+        "restrict_snoc",
+        "siteDeg",
+        "siteDeg_snoc_last",
+        "siteDeg_snoc_lt",
+        "snoc",
+        "snoc_restrict",
+        "snoc_validPrefix_iff",
+        "topCut",
+        "topCutG",
+        "validPrefix0_iff"
+      ]
+    },
+    {
+      "id": "VPref_card_lt",
+      "kind": "theorem",
+      "statement": "∀ (R n : ℕ), R < n → ∀ (s : Fin 5), ↑(VPref R n s).card = (T ^ (R + 1)) 0 s",
+      "deps": [
+        "GridEdges",
+        "GridEdges.ve",
+        "IsValidPrefix",
+        "PrefCutOK",
+        "RowCfg",
+        "StateConn",
+        "T",
+        "VPref",
+        "card_step_T",
+        "cfgOfGrid0",
+        "cfgOfGrid0_grid0OfCfg",
+        "exists_unique_state_of_prefCutOK",
+        "grid0OfCfg",
+        "grid0OfCfg_cfgOfGrid0",
+        "instFintypeRowCfg",
+        "lastCfg",
+        "lastCfg_snoc",
+        "mem_VPref",
+        "outStateOpt",
+        "restrict",
+        "restrict_prefCutOK",
+        "restrict_snoc",
+        "siteDeg",
+        "snoc",
+        "snoc_restrict",
+        "snoc_validPrefix_iff",
+        "topCut",
+        "validPrefix0_iff"
+      ]
+    },
+    {
+      "id": "adjF",
+      "kind": "def",
+      "statement": "{H : ℕ} → SiteF H → SiteF H → Bool",
+      "deps": [
+        "SiteF"
+      ]
+    },
+    {
+      "id": "b",
+      "kind": "def",
+      "statement": "ℕ → ℤ",
+      "deps": [
+        "B"
+      ]
+    },
+    {
+      "id": "b_init",
+      "kind": "theorem",
+      "statement": "[b 0, b 1, b 2, b 3, b 4, b 5] = [1, 10, 101, 1105, 12046, 131399]",
+      "deps": [
+        "b"
+      ]
+    },
+    {
+      "id": "b_ogf",
+      "kind": "theorem",
+      "statement": "have x := PowerSeries.X;\nPowerSeries.mk b * ((1 - x) * (1 + x) * (1 + x + x ^ 2) * (1 - 11 * x + x ^ 2)) =\n  (1 - 3 * x - x ^ 2) * (1 + 3 * x + x ^ 2 + x ^ 3)",
+      "deps": [
+        "b",
+        "b_init",
+        "b_rec",
+        "coeff_succ_mul_X_pow",
+        "coeff_zero_mul_X_pow"
+      ]
+    },
+    {
+      "id": "b_rec",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), b (n + 6) = 10 * b (n + 5) + 10 * b (n + 4) - 10 * b (n + 2) - 10 * b (n + 1) + b n",
+      "deps": [
+        "B",
+        "B_rec",
+        "b"
+      ]
+    },
+    {
+      "id": "botCut",
+      "kind": "def",
+      "statement": "RowCfg → Fin 3 → Bool",
+      "deps": [
+        "RowCfg",
+        "RowCfg.v0",
+        "RowCfg.v1",
+        "RowCfg.v2"
+      ]
+    },
+    {
+      "id": "botPort",
+      "kind": "def",
+      "statement": "{R : ℕ} → Fin 3 → PGNode R",
+      "deps": [
+        "PGNode",
+        "SiteF"
+      ]
+    },
+    {
+      "id": "botSite",
+      "kind": "def",
+      "statement": "{H : ℕ} → 0 < H → SiteF H",
+      "deps": [
+        "SiteF"
+      ]
+    },
+    {
+      "id": "botSite.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {H : ℕ} (hH : 0 < H), botSite hH = botSite hH",
+      "deps": [
+        "SiteF",
+        "botSite"
+      ]
+    },
+    {
+      "id": "card_filter_memEdge",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] {w : List α} {h l : α},\n  w.head? = some h →\n    w.getLast? = some l →\n      h ≠ l → w.Nodup → ∀ (u : α), {v | memEdge w u v}.card = if u ∉ w then 0 else if u = h ∨ u = l then 1 else 2",
+      "deps": [
+        "getLast?_mem",
+        "instDecidableMemEdgeOfDecidableEq",
+        "memEdge",
+        "memEdge_cons_cons",
+        "mem_of_memEdge",
+        "pairsOf"
+      ]
+    },
+    {
+      "id": "card_nbrs_eq",
+      "kind": "theorem",
+      "statement": "∀ {H : ℕ} (hH : 0 < H) (g : GridEdges H),\n  (∀ (c : Fin 3), g.ve ⟨H - 1, ⋯⟩ c = (c == 2)) →\n    ∀ (u : SiteF H),\n      (({v | hasEdge g u v = true}.card + if u = topSite hH then 1 else 0) + if u = botSite hH then 1 else 0) =\n        siteDeg g u.1 u.2",
+      "deps": [
+        "GridEdges",
+        "GridEdges.he",
+        "GridEdges.ve",
+        "SiteF",
+        "botSite",
+        "hasEdge",
+        "siteDeg",
+        "topCutG",
+        "topSite"
+      ]
+    },
+    {
+      "id": "card_nbrs_top",
+      "kind": "theorem",
+      "statement": "∀ {H : ℕ} (hH : 0 < H) {g : GridEdges H}, GoodEdges H hH g → {v | hasEdge g (topSite hH) v = true}.card = 1",
+      "deps": [
+        "GoodEdges",
+        "GridEdges",
+        "GridEdges.ve",
+        "SiteF",
+        "botSite",
+        "card_nbrs_eq",
+        "hasEdge",
+        "siteDeg",
+        "topSite",
+        "top_active_good"
+      ]
+    },
+    {
+      "id": "card_rowCfg_eq_countP",
+      "kind": "theorem",
+      "statement": "∀ (p : RowCfg → Bool), {cfg | p cfg = true}.card = List.countP (fun n => p (cfgOfFin n)) (List.finRange 32)",
+      "deps": [
+        "RowCfg",
+        "cfgOfFin",
+        "cfgOfFin_finOfCfg",
+        "finOfCfg",
+        "finOfCfg_cfgOfFin",
+        "instFintypeRowCfg",
+        "toFinset_filter_card"
+      ]
+    },
+    {
+      "id": "card_step_M_mid",
+      "kind": "theorem",
+      "statement": "∀ (s t : Fin 5), ↑{cfg | outStateOpt s cfg = some t ∧ colDeg s cfg 1 = 2}.card = M_mid s t",
+      "deps": [
+        "M_mid",
+        "RowCfg",
+        "card_rowCfg_eq_countP",
+        "cfgOfFin",
+        "check_M_mid_aux",
+        "colDeg",
+        "instFintypeRowCfg",
+        "outStateOpt"
+      ]
+    },
+    {
+      "id": "card_step_T",
+      "kind": "theorem",
+      "statement": "∀ (s t : Fin 5), ↑{cfg | outStateOpt s cfg = some t}.card = T s t",
+      "deps": [
+        "RowCfg",
+        "T",
+        "card_rowCfg_eq_countP",
+        "cfgOfFin",
+        "check_T_aux",
+        "instFintypeRowCfg",
+        "outStateOpt"
+      ]
+    },
+    {
+      "id": "cfgOfFin",
+      "kind": "def",
+      "statement": "Fin 32 → RowCfg",
+      "deps": [
+        "RowCfg",
+        "RowCfg.mk"
+      ]
+    },
+    {
+      "id": "cfgOfFin_finOfCfg",
+      "kind": "theorem",
+      "statement": "∀ (c : RowCfg), cfgOfFin (finOfCfg c) = c",
+      "deps": [
+        "RowCfg",
+        "RowCfg.mk",
+        "cfgOfFin",
+        "finOfCfg",
+        "instDecidableEqRowCfg"
+      ]
+    },
+    {
+      "id": "cfgOfGrid0",
+      "kind": "def",
+      "statement": "GridEdges 1 → RowCfg",
+      "deps": [
+        "GridEdges",
+        "GridEdges.he",
+        "GridEdges.ve",
+        "RowCfg",
+        "RowCfg.mk"
+      ]
+    },
+    {
+      "id": "cfgOfGrid0_grid0OfCfg",
+      "kind": "theorem",
+      "statement": "∀ (cfg : RowCfg), cfgOfGrid0 (grid0OfCfg cfg) = cfg",
+      "deps": [
+        "RowCfg",
+        "RowCfg.mk",
+        "cfgOfGrid0",
+        "grid0OfCfg"
+      ]
+    },
+    {
+      "id": "check_M_mid_aux",
+      "kind": "theorem",
+      "statement": "(Matrix.of fun s t =>\n    ↑(List.countP (fun n => outStateOpt s (cfgOfFin n) == some t && colDeg s (cfgOfFin n) 1 == 2) (List.finRange 32))) =\n  M_mid",
+      "deps": [
+        "M_mid",
+        "cfgOfFin",
+        "colDeg",
+        "outStateOpt"
+      ]
+    },
+    {
+      "id": "check_T_aux",
+      "kind": "theorem",
+      "statement": "(Matrix.of fun s t => ↑(List.countP (fun n => outStateOpt s (cfgOfFin n) == some t) (List.finRange 32))) = T",
+      "deps": [
+        "T",
+        "cfgOfFin",
+        "outStateOpt"
+      ]
+    },
+    {
+      "id": "check_always_five",
+      "kind": "theorem",
+      "statement": "∀ (s : Fin 5) (cfg : RowCfg), rowDegOk s cfg = true → exitsOk s cfg = true → (outStateOpt s cfg).isSome = true",
+      "deps": [
+        "RowCfg",
+        "cfgOfFin",
+        "cfgOfFin_finOfCfg",
+        "check_always_five_fin",
+        "exitsOk",
+        "finOfCfg",
+        "outStateOpt",
+        "rowDegOk"
+      ]
+    },
+    {
+      "id": "check_always_five_fin",
+      "kind": "theorem",
+      "statement": "∀ (s : Fin 5) (n : Fin 32),\n  rowDegOk s (cfgOfFin n) = true → exitsOk s (cfgOfFin n) = true → (outStateOpt s (cfgOfFin n)).isSome = true",
+      "deps": [
+        "cfgOfFin",
+        "exitsOk",
+        "outStateOpt",
+        "rowDegOk"
+      ]
+    },
+    {
+      "id": "coeff_succ_mul_X_pow",
+      "kind": "theorem",
+      "statement": "∀ (f : PowerSeries ℤ) (m k : ℕ),\n  (PowerSeries.coeff (m + 1)) (f * PowerSeries.X ^ (k + 1)) = (PowerSeries.coeff m) (f * PowerSeries.X ^ k)",
+      "deps": []
+    },
+    {
+      "id": "coeff_zero_mul_X_pow",
+      "kind": "theorem",
+      "statement": "∀ (f : PowerSeries ℤ) (k : ℕ), (PowerSeries.coeff 0) (f * PowerSeries.X ^ (k + 1)) = 0",
+      "deps": []
+    },
+    {
+      "id": "colDeg",
+      "kind": "def",
+      "statement": "Fin 5 → RowCfg → Fin 3 → ℕ",
+      "deps": [
+        "RowCfg",
+        "RowCfg.h01",
+        "RowCfg.h12",
+        "botCut",
+        "topCut"
+      ]
+    },
+    {
+      "id": "count_eq_b",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.S_oeis_a333686.count n = b n",
+      "deps": [
+        "B",
+        "B_eq_pow",
+        "GoodEdges",
+        "GridEdges",
+        "IsValidPrefix",
+        "M_mid",
+        "SiteF",
+        "T",
+        "VPref",
+        "VPref_card_ge",
+        "b",
+        "goodEdges_iff_validPrefix2",
+        "isWalkF",
+        "mem_VPref",
+        "siteDeg",
+        "walkF_equiv_goodEdges",
+        "walk_equiv_walkF"
+      ]
+    },
+    {
+      "id": "embed",
+      "kind": "def",
+      "statement": "{R : ℕ} → Fin 7 → PGNode (R + 1)",
+      "deps": [
+        "PGNode",
+        "SiteF",
+        "botPort",
+        "topNode"
+      ]
+    },
+    {
+      "id": "embed0",
+      "kind": "def",
+      "statement": "Fin 7 → PGNode 0",
+      "deps": [
+        "PGNode",
+        "SiteF",
+        "botPort",
+        "topNode"
+      ]
+    },
+    {
+      "id": "exists_unique_state_of_prefCutOK",
+      "kind": "theorem",
+      "statement": "∀ (R : ℕ) (g : GridEdges (R + 1)), PrefCutOK R g → ∃! s, IsValidPrefix R s g",
+      "deps": [
+        "GridEdges",
+        "IsValidPrefix",
+        "PrefCutOK",
+        "cfgOfGrid0",
+        "check_always_five",
+        "exitsOk",
+        "lastCfg",
+        "outStateOpt",
+        "pref0_cutOK_iff",
+        "restrict",
+        "restrict_prefCutOK",
+        "rowDegOk",
+        "snoc",
+        "snoc_prefCutOK_iff",
+        "snoc_restrict",
+        "snoc_validPrefix_iff",
+        "validPrefix0_iff"
+      ]
+    },
+    {
+      "id": "exitsOk",
+      "kind": "def",
+      "statement": "Fin 5 → RowCfg → Bool",
+      "deps": [
+        "RowCfg",
+        "RowCfg.v0",
+        "RowCfg.v1",
+        "RowCfg.v2",
+        "colDeg",
+        "symReach"
+      ]
+    },
+    {
+      "id": "fin3_cases",
+      "kind": "theorem",
+      "statement": "∀ (c : Fin 3), c = 0 ∨ c = 1 ∨ c = 2",
+      "deps": []
+    },
+    {
+      "id": "fin5_cases",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 5), t = 0 ∨ t = 1 ∨ t = 2 ∨ t = 3 ∨ t = 4",
+      "deps": []
+    },
+    {
+      "id": "finOfCfg",
+      "kind": "def",
+      "statement": "RowCfg → Fin 32",
+      "deps": [
+        "RowCfg",
+        "RowCfg.h01",
+        "RowCfg.h12",
+        "RowCfg.v0",
+        "RowCfg.v1",
+        "RowCfg.v2"
+      ]
+    },
+    {
+      "id": "finOfCfg_cfgOfFin",
+      "kind": "theorem",
+      "statement": "∀ (n : Fin 32), finOfCfg (cfgOfFin n) = n",
+      "deps": [
+        "cfgOfFin",
+        "finOfCfg"
+      ]
+    },
+    {
+      "id": "getLast?_mem",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} {l : List α} {x : α}, l.getLast? = some x → x ∈ l",
+      "deps": []
+    },
+    {
+      "id": "gluing_pgReach_iff",
+      "kind": "theorem",
+      "statement": "∀ {R : ℕ} {s : Fin 5} {g : GridEdges (R + 1)},\n  IsValidPrefix R s g →\n    ∀ (cfg : RowCfg) (u v : Fin 7), pgReach (snoc g cfg) (embed u) (embed v) ↔ symReach s cfg u v = true",
+      "deps": [
+        "GridEdges",
+        "GridEdges.he",
+        "GridEdges.mk",
+        "GridEdges.ve",
+        "IsValidPrefix",
+        "PGNode",
+        "PrefCutOK",
+        "RowCfg",
+        "RowCfg.h01",
+        "RowCfg.h12",
+        "RowCfg.v0",
+        "RowCfg.v1",
+        "RowCfg.v2",
+        "SiteF",
+        "StateConn",
+        "botCut",
+        "botPort",
+        "embed",
+        "hasEdge",
+        "hasEdge_snoc_lt_lt",
+        "pgAdj",
+        "pgReach",
+        "pgReach_lift",
+        "pgReach_symm",
+        "portToFin",
+        "snoc",
+        "stateConn_port_sym",
+        "symAdj",
+        "symAdj_spec",
+        "symReach",
+        "symReach_iff_reflTransGen",
+        "symReach_refl",
+        "symReach_step'",
+        "symReach_symm",
+        "symReach_trans",
+        "topCut",
+        "topNode"
+      ]
+    },
+    {
+      "id": "goodEdges_iff_validPrefix2",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (g : GridEdges (2 * n + 1)), GoodEdges (2 * n + 1) ⋯ g ↔ IsValidPrefix (2 * n) 2 g",
+      "deps": [
+        "GoodEdges",
+        "GridEdges",
+        "GridEdges.he",
+        "GridEdges.ve",
+        "IsValidPrefix",
+        "PGNode",
+        "PrefCutOK",
+        "SiteF",
+        "StateConn",
+        "botPort",
+        "botSite",
+        "hasEdge",
+        "pgAdj",
+        "pgReach",
+        "pgReach_inl_iff",
+        "pgReach_symm",
+        "siteDeg",
+        "topCut",
+        "topCut2_eq",
+        "topCutG",
+        "topNode",
+        "topSite"
+      ]
+    },
+    {
+      "id": "greedyNext",
+      "kind": "def",
+      "statement": "{H : ℕ} → GridEdges H → SiteF H → SiteF H → SiteF H",
+      "deps": [
+        "GridEdges",
+        "SiteF",
+        "hasEdge",
+        "siteList"
+      ]
+    },
+    {
+      "id": "greedyNext_spec",
+      "kind": "theorem",
+      "statement": "∀ {H : ℕ} (hH : 0 < H) {g : GridEdges H},\n  GoodEdges H hH g →\n    ∀ {prev cur : SiteF H},\n      hasEdge g prev cur = true →\n        cur ≠ topSite hH →\n          cur ≠ botSite hH →\n            hasEdge g cur (greedyNext g prev cur) = true ∧\n              greedyNext g prev cur ≠ prev ∧\n                ∀ (v : SiteF H), hasEdge g cur v = true ↔ v = prev ∨ v = greedyNext g prev cur",
+      "deps": [
+        "GoodEdges",
+        "GridEdges",
+        "GridEdges.ve",
+        "SiteF",
+        "botSite",
+        "card_nbrs_eq",
+        "greedyNext",
+        "hasEdge",
+        "hasEdge_symm",
+        "mem_siteList",
+        "siteDeg",
+        "siteList",
+        "topSite"
+      ]
+    },
+    {
+      "id": "grid0OfCfg",
+      "kind": "def",
+      "statement": "RowCfg → GridEdges 1",
+      "deps": [
+        "GridEdges",
+        "GridEdges.mk",
+        "RowCfg",
+        "RowCfg.h01",
+        "RowCfg.h12",
+        "botCut"
+      ]
+    },
+    {
+      "id": "grid0OfCfg_cfgOfGrid0",
+      "kind": "theorem",
+      "statement": "∀ (g : GridEdges 1), grid0OfCfg (cfgOfGrid0 g) = g",
+      "deps": [
+        "GridEdges",
+        "GridEdges.ext'",
+        "GridEdges.he",
+        "GridEdges.ve",
+        "cfgOfGrid0",
+        "grid0OfCfg"
+      ]
+    },
+    {
+      "id": "hasEdge",
+      "kind": "def",
+      "statement": "{H : ℕ} → GridEdges H → SiteF H → SiteF H → Bool",
+      "deps": [
+        "GridEdges",
+        "GridEdges.he",
+        "GridEdges.ve",
+        "SiteF"
+      ]
+    },
+    {
+      "id": "hasEdge_adj",
+      "kind": "theorem",
+      "statement": "∀ {H : ℕ} {g : GridEdges H} {u v : SiteF H}, hasEdge g u v = true → adjF u v = true",
+      "deps": [
+        "GridEdges",
+        "GridEdges.he",
+        "GridEdges.ve",
+        "SiteF",
+        "adjF",
+        "hasEdge"
+      ]
+    },
+    {
+      "id": "hasEdge_ne",
+      "kind": "theorem",
+      "statement": "∀ {H : ℕ} {g : GridEdges H} {u v : SiteF H}, hasEdge g u v = true → u ≠ v",
+      "deps": [
+        "GridEdges",
+        "SiteF",
+        "adjF",
+        "hasEdge",
+        "hasEdge_adj"
+      ]
+    },
+    {
+      "id": "hasEdge_snoc_lt_lt",
+      "kind": "theorem",
+      "statement": "∀ {R : ℕ} (g : GridEdges (R + 1)) (cfg : RowCfg) (u v : SiteF (R + 1)),\n  hasEdge (snoc g cfg) (u.1.castSucc, u.2) (v.1.castSucc, v.2) = hasEdge g u v",
+      "deps": [
+        "GridEdges",
+        "GridEdges.he",
+        "GridEdges.ve",
+        "RowCfg",
+        "RowCfg.h01",
+        "RowCfg.h12",
+        "SiteF",
+        "botCut",
+        "hasEdge",
+        "snoc"
+      ]
+    },
+    {
+      "id": "hasEdge_symm",
+      "kind": "theorem",
+      "statement": "∀ {H : ℕ} (g : GridEdges H) (u v : SiteF H), hasEdge g u v = hasEdge g v u",
+      "deps": [
+        "GridEdges",
+        "GridEdges.he",
+        "GridEdges.ve",
+        "SiteF",
+        "hasEdge"
+      ]
+    },
+    {
+      "id": "hasEdge_toEdges",
+      "kind": "theorem",
+      "statement": "∀ {H : ℕ} (hH : 0 < H) {w : List (SiteF H)},\n  isWalkF H hH w → ∀ (u v : SiteF H), hasEdge (toEdges hH w) u v = true ↔ memEdge w u v",
+      "deps": [
+        "GridEdges",
+        "GridEdges.he",
+        "GridEdges.mk",
+        "GridEdges.ve",
+        "SiteF",
+        "adjF",
+        "hasEdge",
+        "instDecidableMemEdgeOfDecidableEq",
+        "isWalkF",
+        "memEdge",
+        "memEdge_cons_cons",
+        "memEdge_singleton",
+        "memEdge_symm",
+        "pairsOf",
+        "toEdges"
+      ]
+    },
+    {
+      "id": "instDecidableEqGridEdges",
+      "kind": "def",
+      "statement": "{H : ℕ} → DecidableEq (GridEdges H)",
+      "deps": [
+        "GridEdges",
+        "instDecidableEqGridEdges.decEq"
+      ]
+    },
+    {
+      "id": "instDecidableEqGridEdges.decEq",
+      "kind": "def",
+      "statement": "{H : ℕ} → (x x_1 : GridEdges H) → Decidable (x = x_1)",
+      "deps": [
+        "GridEdges",
+        "GridEdges.mk"
+      ]
+    },
+    {
+      "id": "instDecidableEqRowCfg",
+      "kind": "def",
+      "statement": "DecidableEq RowCfg",
+      "deps": [
+        "RowCfg",
+        "instDecidableEqRowCfg.decEq"
+      ]
+    },
+    {
+      "id": "instDecidableEqRowCfg.decEq",
+      "kind": "def",
+      "statement": "(x x_1 : RowCfg) → Decidable (x = x_1)",
+      "deps": [
+        "RowCfg",
+        "RowCfg.mk"
+      ]
+    },
+    {
+      "id": "instDecidableMemEdgeOfDecidableEq",
+      "kind": "def",
+      "statement": "{α : Type u_1} → [DecidableEq α] → (w : List α) → (u v : α) → Decidable (memEdge w u v)",
+      "deps": [
+        "memEdge",
+        "pairsOf"
+      ]
+    },
+    {
+      "id": "instFintypeGridEdges",
+      "kind": "def",
+      "statement": "(H : ℕ) → Fintype (GridEdges H)",
+      "deps": [
+        "GridEdges",
+        "GridEdges.he",
+        "GridEdges.mk",
+        "GridEdges.ve"
+      ]
+    },
+    {
+      "id": "instFintypeRowCfg",
+      "kind": "def",
+      "statement": "Fintype RowCfg",
+      "deps": [
+        "RowCfg",
+        "cfgOfFin",
+        "cfgOfFin_finOfCfg",
+        "finOfCfg",
+        "finOfCfg_cfgOfFin"
+      ]
+    },
+    {
+      "id": "isChain_map_walk",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (l : List (SiteF (2 * n + 1))),\n  List.IsChain (fun a b => adjF a b = true) l →\n    List.IsChain OMA.S_oeis_a333686.adjacent (List.map (fun p => (↑p.1, ↑p.2)) l)",
+      "deps": [
+        "SiteF",
+        "adjF"
+      ]
+    },
+    {
+      "id": "isChain_pmap_walk",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (l : List OMA.S_oeis_a333686.Site) (hl : ∀ p ∈ l, p.1 < 2 * n + 1 ∧ p.2 < 3),\n  List.IsChain OMA.S_oeis_a333686.adjacent l →\n    List.IsChain (fun a b => adjF a b = true) (List.pmap (fun p hp => (⟨p.1, ⋯⟩, ⟨p.2, ⋯⟩)) l hl)",
+      "deps": [
+        "SiteF",
+        "adjF"
+      ]
+    },
+    {
+      "id": "isWalkF",
+      "kind": "def",
+      "statement": "(H : ℕ) → 0 < H → List (SiteF H) → Prop",
+      "deps": [
+        "SiteF",
+        "adjF"
+      ]
+    },
+    {
+      "id": "isWalkF.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ (H : ℕ) (hH : 0 < H) (w w_1 : List (SiteF H)), w = w_1 → isWalkF H hH w = isWalkF H hH w_1",
+      "deps": [
+        "SiteF",
+        "isWalkF"
+      ]
+    },
+    {
+      "id": "lastCfg",
+      "kind": "def",
+      "statement": "{R : ℕ} → GridEdges (R + 2) → RowCfg",
+      "deps": [
+        "GridEdges",
+        "GridEdges.he",
+        "GridEdges.ve",
+        "RowCfg",
+        "RowCfg.mk"
+      ]
+    },
+    {
+      "id": "lastCfg_snoc",
+      "kind": "theorem",
+      "statement": "∀ {R : ℕ} (g : GridEdges (R + 1)) (cfg : RowCfg), lastCfg (snoc g cfg) = cfg",
+      "deps": [
+        "GridEdges",
+        "GridEdges.he",
+        "GridEdges.mk",
+        "GridEdges.ve",
+        "RowCfg",
+        "RowCfg.h01",
+        "RowCfg.h12",
+        "RowCfg.mk",
+        "botCut",
+        "lastCfg",
+        "snoc"
+      ]
+    },
+    {
+      "id": "liftNode",
+      "kind": "def",
+      "statement": "{R : ℕ} → PGNode R → PGNode (R + 1)",
+      "deps": [
+        "PGNode",
+        "SiteF",
+        "topNode"
+      ]
+    },
+    {
+      "id": "memEdge",
+      "kind": "def",
+      "statement": "{α : Type u_1} → List α → α → α → Prop",
+      "deps": [
+        "pairsOf"
+      ]
+    },
+    {
+      "id": "memEdge_cons_cons",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} (a b : α) (tl : List α) (u v : α),\n  memEdge (a :: b :: tl) u v ↔ (u = a ∧ v = b ∨ u = b ∧ v = a) ∨ memEdge (b :: tl) u v",
+      "deps": [
+        "memEdge",
+        "pairsOf"
+      ]
+    },
+    {
+      "id": "memEdge_ne",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} {w : List α}, w.Nodup → ∀ {u v : α}, memEdge w u v → u ≠ v",
+      "deps": [
+        "memEdge",
+        "memEdge_cons_cons",
+        "memEdge_singleton",
+        "pairsOf"
+      ]
+    },
+    {
+      "id": "memEdge_singleton",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} (a u v : α), ¬memEdge [a] u v",
+      "deps": [
+        "memEdge",
+        "pairsOf"
+      ]
+    },
+    {
+      "id": "memEdge_symm",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} {w : List α} {u v : α}, memEdge w u v → memEdge w v u",
+      "deps": [
+        "memEdge",
+        "pairsOf"
+      ]
+    },
+    {
+      "id": "mem_VPref",
+      "kind": "theorem",
+      "statement": "∀ {R n : ℕ} {s : Fin 5} {g : GridEdges (R + 1)},\n  g ∈ VPref R n s ↔ IsValidPrefix R s g ∧ ∀ (hn : n ≤ R), siteDeg g ⟨n, ⋯⟩ 1 = 2",
+      "deps": [
+        "GridEdges",
+        "IsValidPrefix",
+        "VPref",
+        "instFintypeGridEdges",
+        "siteDeg"
+      ]
+    },
+    {
+      "id": "mem_of_memEdge",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} {w : List α} {u v : α}, memEdge w u v → u ∈ w ∧ v ∈ w",
+      "deps": [
+        "memEdge",
+        "pairsOf"
+      ]
+    },
+    {
+      "id": "mem_siteList",
+      "kind": "theorem",
+      "statement": "∀ {H : ℕ} (u : SiteF H), u ∈ siteList H",
+      "deps": [
+        "SiteF",
+        "siteList"
+      ]
+    },
+    {
+      "id": "orbit",
+      "kind": "def",
+      "statement": "{H : ℕ} → 0 < H → GridEdges H → ℕ → SiteF H × SiteF H",
+      "deps": [
+        "GridEdges",
+        "SiteF",
+        "greedyNext",
+        "startNbr",
+        "topSite"
+      ]
+    },
+    {
+      "id": "outStateOpt",
+      "kind": "def",
+      "statement": "Fin 5 → RowCfg → Option (Fin 5)",
+      "deps": [
+        "RowCfg",
+        "RowCfg.v0",
+        "RowCfg.v1",
+        "RowCfg.v2",
+        "exitsOk",
+        "rowDegOk",
+        "symReach"
+      ]
+    },
+    {
+      "id": "pairsOf",
+      "kind": "def",
+      "statement": "{α : Type u_1} → List α → List (α × α)",
+      "deps": []
+    },
+    {
+      "id": "pgAdj",
+      "kind": "def",
+      "statement": "{R : ℕ} → GridEdges (R + 1) → PGNode R → PGNode R → Prop",
+      "deps": [
+        "GridEdges",
+        "GridEdges.ve",
+        "PGNode",
+        "SiteF",
+        "hasEdge"
+      ]
+    },
+    {
+      "id": "pgAdj_lift",
+      "kind": "theorem",
+      "statement": "∀ {R : ℕ} (g : GridEdges (R + 1)) (cfg : RowCfg) {x y : PGNode R},\n  pgAdj g x y → pgAdj (snoc g cfg) (liftNode x) (liftNode y)",
+      "deps": [
+        "GridEdges",
+        "GridEdges.he",
+        "GridEdges.ve",
+        "PGNode",
+        "RowCfg",
+        "SiteF",
+        "botCut",
+        "hasEdge",
+        "hasEdge_snoc_lt_lt",
+        "liftNode",
+        "pgAdj",
+        "snoc"
+      ]
+    },
+    {
+      "id": "pgAdj_symm",
+      "kind": "theorem",
+      "statement": "∀ {R : ℕ} (g : GridEdges (R + 1)) {x y : PGNode R}, pgAdj g x y → pgAdj g y x",
+      "deps": [
+        "GridEdges",
+        "PGNode",
+        "SiteF",
+        "hasEdge",
+        "hasEdge_symm",
+        "pgAdj"
+      ]
+    },
+    {
+      "id": "pgReach",
+      "kind": "def",
+      "statement": "{R : ℕ} → GridEdges (R + 1) → PGNode R → PGNode R → Prop",
+      "deps": [
+        "GridEdges",
+        "PGNode",
+        "pgAdj"
+      ]
+    },
+    {
+      "id": "pgReach0_iff",
+      "kind": "theorem",
+      "statement": "∀ (g : GridEdges 1) (u v : Fin 7), pgReach g (embed0 u) (embed0 v) ↔ symReach 0 (cfgOfGrid0 g) u v = true",
+      "deps": [
+        "GridEdges",
+        "PGNode",
+        "SiteF",
+        "cfgOfGrid0",
+        "embed0",
+        "pgAdj",
+        "pgReach",
+        "symAdj",
+        "symAdj0_iff",
+        "symReach",
+        "symReach_iff_reflTransGen"
+      ]
+    },
+    {
+      "id": "pgReach_inl_iff",
+      "kind": "theorem",
+      "statement": "∀ {R : ℕ} (g : GridEdges (R + 1)) (u v : SiteF (R + 1)),\n  pgReach g (Sum.inl u) (Sum.inl v) ↔ Relation.ReflTransGen (fun a b => hasEdge g a b = true) u v",
+      "deps": [
+        "GridEdges",
+        "GridEdges.ve",
+        "PGNode",
+        "SiteF",
+        "hasEdge",
+        "pgAdj",
+        "pgReach"
+      ]
+    },
+    {
+      "id": "pgReach_lift",
+      "kind": "theorem",
+      "statement": "∀ {R : ℕ} (g : GridEdges (R + 1)) (cfg : RowCfg) {x y : PGNode R},\n  pgReach g x y → pgReach (snoc g cfg) (liftNode x) (liftNode y)",
+      "deps": [
+        "GridEdges",
+        "PGNode",
+        "RowCfg",
+        "liftNode",
+        "pgAdj",
+        "pgAdj_lift",
+        "pgReach",
+        "snoc"
+      ]
+    },
+    {
+      "id": "pgReach_symm",
+      "kind": "theorem",
+      "statement": "∀ {R : ℕ} {g : GridEdges (R + 1)} {x y : PGNode R}, pgReach g x y → pgReach g y x",
+      "deps": [
+        "GridEdges",
+        "PGNode",
+        "pgAdj",
+        "pgAdj_symm",
+        "pgReach"
+      ]
+    },
+    {
+      "id": "portToFin",
+      "kind": "def",
+      "statement": "Unit ⊕ Fin 3 → Fin 7",
+      "deps": []
+    },
+    {
+      "id": "pref0_cutOK_iff",
+      "kind": "theorem",
+      "statement": "∀ (g : GridEdges 1), PrefCutOK 0 g ↔ rowDegOk 0 (cfgOfGrid0 g) = true ∧ exitsOk 0 (cfgOfGrid0 g) = true",
+      "deps": [
+        "GridEdges",
+        "GridEdges.he",
+        "GridEdges.ve",
+        "PrefCutOK",
+        "RowCfg.v0",
+        "RowCfg.v1",
+        "RowCfg.v2",
+        "SiteF",
+        "botCut",
+        "botPort",
+        "cfgOfGrid0",
+        "colDeg",
+        "embed0",
+        "exitsOk",
+        "pgReach",
+        "pgReach0_iff",
+        "rowDegOk",
+        "siteDeg",
+        "symReach",
+        "topCut",
+        "topCutG",
+        "topNode"
+      ]
+    },
+    {
+      "id": "pt",
+      "kind": "def",
+      "statement": "{H : ℕ} → 0 < H → GridEdges H → ℕ → SiteF H",
+      "deps": [
+        "GridEdges",
+        "SiteF",
+        "orbit",
+        "topSite"
+      ]
+    },
+    {
+      "id": "pt.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {H : ℕ} (hH : 0 < H) (g g_1 : GridEdges H), g = g_1 → ∀ (k k_1 : ℕ), k = k_1 → pt hH g k = pt hH g_1 k_1",
+      "deps": [
+        "GridEdges",
+        "SiteF",
+        "pt"
+      ]
+    },
+    {
+      "id": "pt_add_two",
+      "kind": "theorem",
+      "statement": "∀ {H : ℕ} (hH : 0 < H) (g : GridEdges H) (k : ℕ), pt hH g (k + 2) = greedyNext g (pt hH g k) (pt hH g (k + 1))",
+      "deps": [
+        "GridEdges",
+        "SiteF",
+        "greedyNext",
+        "orbit",
+        "pt",
+        "pt_succ_orbit"
+      ]
+    },
+    {
+      "id": "pt_inj_of_no_bot",
+      "kind": "theorem",
+      "statement": "∀ {H : ℕ} (hH : 0 < H) {g : GridEdges H},\n  GoodEdges H hH g →\n    ∀ (M : ℕ), (∀ (r : ℕ), 1 ≤ r → r < M → pt hH g r ≠ botSite hH) → ∀ (i j : ℕ), i < j → j ≤ M → pt hH g i ≠ pt hH g j",
+      "deps": [
+        "GoodEdges",
+        "GridEdges",
+        "SiteF",
+        "adjF",
+        "botSite",
+        "greedyNext",
+        "greedyNext_spec",
+        "hasEdge",
+        "hasEdge_adj",
+        "hasEdge_ne",
+        "hasEdge_symm",
+        "pt",
+        "pt.congr_simp",
+        "pt_add_two",
+        "startNbr",
+        "startNbr_spec",
+        "topSite"
+      ]
+    },
+    {
+      "id": "pt_reaches_bot",
+      "kind": "theorem",
+      "statement": "∀ {H : ℕ} (hH : 0 < H) {g : GridEdges H}, GoodEdges H hH g → ∃ r, 1 ≤ r ∧ r ≤ 3 * H ∧ pt hH g r = botSite hH",
+      "deps": [
+        "GoodEdges",
+        "GridEdges",
+        "SiteF",
+        "botSite",
+        "pt",
+        "pt.congr_simp",
+        "pt_inj_of_no_bot"
+      ]
+    },
+    {
+      "id": "pt_succ_orbit",
+      "kind": "theorem",
+      "statement": "∀ {H : ℕ} (hH : 0 < H) (g : GridEdges H) (k : ℕ), orbit hH g k = (pt hH g k, pt hH g (k + 1))",
+      "deps": [
+        "GridEdges",
+        "SiteF",
+        "orbit",
+        "pt"
+      ]
+    },
+    {
+      "id": "restrict",
+      "kind": "def",
+      "statement": "{R : ℕ} → GridEdges (R + 2) → GridEdges (R + 1)",
+      "deps": [
+        "GridEdges",
+        "GridEdges.he",
+        "GridEdges.mk",
+        "GridEdges.ve"
+      ]
+    },
+    {
+      "id": "restrict_prefCutOK",
+      "kind": "theorem",
+      "statement": "∀ {R : ℕ} (g' : GridEdges (R + 2)), PrefCutOK (R + 1) g' → PrefCutOK R (restrict g')",
+      "deps": [
+        "GridEdges",
+        "GridEdges.he",
+        "GridEdges.mk",
+        "GridEdges.ve",
+        "PGNode",
+        "PrefCutOK",
+        "RowCfg",
+        "SiteF",
+        "botPort",
+        "hasEdge",
+        "hasEdge_snoc_lt_lt",
+        "lastCfg",
+        "pgAdj",
+        "pgReach",
+        "restrict",
+        "siteDeg",
+        "siteDeg_snoc_lt",
+        "snoc",
+        "snoc_restrict",
+        "topNode"
+      ]
+    },
+    {
+      "id": "restrict_snoc",
+      "kind": "theorem",
+      "statement": "∀ {R : ℕ} (g : GridEdges (R + 1)) (cfg : RowCfg), restrict (snoc g cfg) = g",
+      "deps": [
+        "GridEdges",
+        "GridEdges.ext'",
+        "GridEdges.he",
+        "GridEdges.mk",
+        "GridEdges.ve",
+        "RowCfg",
+        "RowCfg.h01",
+        "RowCfg.h12",
+        "botCut",
+        "restrict",
+        "snoc"
+      ]
+    },
+    {
+      "id": "rowDegOk",
+      "kind": "def",
+      "statement": "Fin 5 → RowCfg → Bool",
+      "deps": [
+        "RowCfg",
+        "colDeg"
+      ]
+    },
+    {
+      "id": "siteDeg",
+      "kind": "def",
+      "statement": "{H : ℕ} → GridEdges H → Fin H → Fin 3 → ℕ",
+      "deps": [
+        "GridEdges",
+        "GridEdges.he",
+        "GridEdges.ve",
+        "topCutG"
+      ]
+    },
+    {
+      "id": "siteDeg_snoc_last",
+      "kind": "theorem",
+      "statement": "∀ {R : ℕ} (g : GridEdges (R + 1)) (cfg : RowCfg) {s : Fin 5},\n  g.ve ⟨R, ⋯⟩ = topCut s → ∀ (c : Fin 3), siteDeg (snoc g cfg) ⟨R + 1, ⋯⟩ c = colDeg s cfg c",
+      "deps": [
+        "GridEdges",
+        "GridEdges.he",
+        "GridEdges.mk",
+        "GridEdges.ve",
+        "RowCfg",
+        "RowCfg.h01",
+        "RowCfg.h12",
+        "botCut",
+        "colDeg",
+        "siteDeg",
+        "snoc",
+        "topCut",
+        "topCutG"
+      ]
+    },
+    {
+      "id": "siteDeg_snoc_lt",
+      "kind": "theorem",
+      "statement": "∀ {R : ℕ} (g : GridEdges (R + 1)) (cfg : RowCfg) (i : Fin (R + 1)) (c : Fin 3),\n  siteDeg (snoc g cfg) i.castSucc c = siteDeg g i c",
+      "deps": [
+        "GridEdges",
+        "GridEdges.he",
+        "GridEdges.mk",
+        "GridEdges.ve",
+        "RowCfg",
+        "RowCfg.h01",
+        "RowCfg.h12",
+        "botCut",
+        "siteDeg",
+        "snoc",
+        "topCutG"
+      ]
+    },
+    {
+      "id": "siteDeg_toEdges",
+      "kind": "theorem",
+      "statement": "∀ {H : ℕ} (hH : 0 < H) {w : List (SiteF H)},\n  isWalkF H hH w → ∀ (u : SiteF H), siteDeg (toEdges hH w) u.1 u.2 = if u ∈ w then 2 else 0",
+      "deps": [
+        "GridEdges",
+        "GridEdges.mk",
+        "GridEdges.ve",
+        "SiteF",
+        "adjF",
+        "botSite",
+        "card_filter_memEdge",
+        "card_nbrs_eq",
+        "getLast?_mem",
+        "hasEdge",
+        "hasEdge_toEdges",
+        "instDecidableMemEdgeOfDecidableEq",
+        "isWalkF",
+        "memEdge",
+        "siteDeg",
+        "toEdges",
+        "topSite"
+      ]
+    },
+    {
+      "id": "siteList",
+      "kind": "def",
+      "statement": "(H : ℕ) → List (SiteF H)",
+      "deps": [
+        "SiteF"
+      ]
+    },
+    {
+      "id": "snoc",
+      "kind": "def",
+      "statement": "{R : ℕ} → GridEdges (R + 1) → RowCfg → GridEdges (R + 2)",
+      "deps": [
+        "GridEdges",
+        "GridEdges.he",
+        "GridEdges.mk",
+        "GridEdges.ve",
+        "RowCfg",
+        "RowCfg.h01",
+        "RowCfg.h12",
+        "botCut"
+      ]
+    },
+    {
+      "id": "snoc_prefCutOK_iff",
+      "kind": "theorem",
+      "statement": "∀ {R : ℕ} {s : Fin 5} {g : GridEdges (R + 1)},\n  IsValidPrefix R s g → ∀ (cfg : RowCfg), PrefCutOK (R + 1) (snoc g cfg) ↔ rowDegOk s cfg = true ∧ exitsOk s cfg = true",
+      "deps": [
+        "GridEdges",
+        "GridEdges.he",
+        "GridEdges.mk",
+        "GridEdges.ve",
+        "IsValidPrefix",
+        "PGNode",
+        "PrefCutOK",
+        "RowCfg",
+        "RowCfg.h01",
+        "RowCfg.h12",
+        "RowCfg.v0",
+        "RowCfg.v1",
+        "RowCfg.v2",
+        "SiteF",
+        "StateConn",
+        "botCut",
+        "botPort",
+        "colDeg",
+        "embed",
+        "exitsOk",
+        "fin3_cases",
+        "gluing_pgReach_iff",
+        "liftNode",
+        "pgAdj",
+        "pgReach",
+        "pgReach_lift",
+        "rowDegOk",
+        "siteDeg",
+        "siteDeg_snoc_last",
+        "siteDeg_snoc_lt",
+        "snoc",
+        "symReach",
+        "topCut",
+        "topNode"
+      ]
+    },
+    {
+      "id": "snoc_restrict",
+      "kind": "theorem",
+      "statement": "∀ {R : ℕ} (g' : GridEdges (R + 2)), snoc (restrict g') (lastCfg g') = g'",
+      "deps": [
+        "GridEdges",
+        "GridEdges.ext'",
+        "GridEdges.he",
+        "GridEdges.mk",
+        "GridEdges.ve",
+        "RowCfg.h01",
+        "RowCfg.h12",
+        "RowCfg.mk",
+        "botCut",
+        "lastCfg",
+        "restrict",
+        "snoc"
+      ]
+    },
+    {
+      "id": "snoc_validPrefix_iff",
+      "kind": "theorem",
+      "statement": "∀ {R : ℕ} {s : Fin 5} {g : GridEdges (R + 1)},\n  IsValidPrefix R s g → ∀ (cfg : RowCfg) (t : Fin 5), IsValidPrefix (R + 1) t (snoc g cfg) ↔ outStateOpt s cfg = some t",
+      "deps": [
+        "GridEdges",
+        "GridEdges.he",
+        "GridEdges.mk",
+        "GridEdges.ve",
+        "IsValidPrefix",
+        "PrefCutOK",
+        "RowCfg",
+        "RowCfg.h01",
+        "RowCfg.h12",
+        "RowCfg.v0",
+        "RowCfg.v1",
+        "RowCfg.v2",
+        "StateConn",
+        "botCut",
+        "botPort",
+        "embed",
+        "exitsOk",
+        "fin5_cases",
+        "gluing_pgReach_iff",
+        "outStateOpt",
+        "pgReach",
+        "rowDegOk",
+        "snoc",
+        "snoc_prefCutOK_iff",
+        "state3_disjoint",
+        "state4_disjoint",
+        "symReach",
+        "topCut",
+        "topNode"
+      ]
+    },
+    {
+      "id": "startNbr",
+      "kind": "def",
+      "statement": "{H : ℕ} → 0 < H → GridEdges H → SiteF H",
+      "deps": [
+        "GridEdges",
+        "SiteF",
+        "hasEdge",
+        "siteList",
+        "topSite"
+      ]
+    },
+    {
+      "id": "startNbr_spec",
+      "kind": "theorem",
+      "statement": "∀ {H : ℕ} (hH : 0 < H) {g : GridEdges H},\n  GoodEdges H hH g →\n    hasEdge g (topSite hH) (startNbr hH g) = true ∧ ∀ (v : SiteF H), hasEdge g (topSite hH) v = true ↔ v = startNbr hH g",
+      "deps": [
+        "GoodEdges",
+        "GridEdges",
+        "SiteF",
+        "card_nbrs_top",
+        "hasEdge",
+        "mem_siteList",
+        "siteList",
+        "startNbr",
+        "topSite"
+      ]
+    },
+    {
+      "id": "state3_disjoint",
+      "kind": "theorem",
+      "statement": "∀ (s : Fin 5) (cfg : RowCfg),\n  rowDegOk s cfg = true →\n    symReach s cfg 3 6 = true → symReach s cfg 4 5 = true → symReach s cfg 3 4 = false ∧ symReach s cfg 3 5 = false",
+      "deps": [
+        "RowCfg",
+        "cfgOfFin",
+        "cfgOfFin_finOfCfg",
+        "finOfCfg",
+        "rowDegOk",
+        "state3_disjoint_fin",
+        "symReach"
+      ]
+    },
+    {
+      "id": "state3_disjoint_fin",
+      "kind": "theorem",
+      "statement": "∀ (s : Fin 5) (n : Fin 32),\n  rowDegOk s (cfgOfFin n) = true →\n    symReach s (cfgOfFin n) 3 6 = true →\n      symReach s (cfgOfFin n) 4 5 = true → symReach s (cfgOfFin n) 3 4 = false ∧ symReach s (cfgOfFin n) 3 5 = false",
+      "deps": [
+        "cfgOfFin",
+        "rowDegOk",
+        "symReach"
+      ]
+    },
+    {
+      "id": "state4_disjoint",
+      "kind": "theorem",
+      "statement": "∀ (s : Fin 5) (cfg : RowCfg),\n  rowDegOk s cfg = true →\n    symReach s cfg 3 4 = true → symReach s cfg 5 6 = true → symReach s cfg 3 5 = false ∧ symReach s cfg 3 6 = false",
+      "deps": [
+        "RowCfg",
+        "cfgOfFin",
+        "cfgOfFin_finOfCfg",
+        "finOfCfg",
+        "rowDegOk",
+        "state4_disjoint_fin",
+        "symReach"
+      ]
+    },
+    {
+      "id": "state4_disjoint_fin",
+      "kind": "theorem",
+      "statement": "∀ (s : Fin 5) (n : Fin 32),\n  rowDegOk s (cfgOfFin n) = true →\n    symReach s (cfgOfFin n) 3 4 = true →\n      symReach s (cfgOfFin n) 5 6 = true → symReach s (cfgOfFin n) 3 5 = false ∧ symReach s (cfgOfFin n) 3 6 = false",
+      "deps": [
+        "cfgOfFin",
+        "rowDegOk",
+        "symReach"
+      ]
+    },
+    {
+      "id": "stateConn_port_sym",
+      "kind": "theorem",
+      "statement": "∀ {R : ℕ} {s : Fin 5} {g : GridEdges (R + 1)},\n  IsValidPrefix R s g →\n    ∀ (cfg : RowCfg) {p q : Unit ⊕ Fin 3},\n      (p = Sum.inl () ∨ ∃ c, topCut s c = true ∧ p = Sum.inr c) →\n        (q = Sum.inl () ∨ ∃ c, topCut s c = true ∧ q = Sum.inr c) →\n          pgReach g (Sum.inr p) (Sum.inr q) → symReach s cfg (portToFin p) (portToFin q) = true",
+      "deps": [
+        "GridEdges",
+        "GridEdges.ve",
+        "IsValidPrefix",
+        "PGNode",
+        "PrefCutOK",
+        "RowCfg",
+        "RowCfg.h01",
+        "RowCfg.h12",
+        "RowCfg.v0",
+        "RowCfg.v1",
+        "RowCfg.v2",
+        "SiteF",
+        "StateConn",
+        "botPort",
+        "pgAdj",
+        "pgReach",
+        "pgReach_symm",
+        "portToFin",
+        "symAdj",
+        "symReach",
+        "symReach_iff_reflTransGen",
+        "symReach_refl",
+        "symReach_symm",
+        "topCut",
+        "topNode"
+      ]
+    },
+    {
+      "id": "symAdj",
+      "kind": "def",
+      "statement": "Fin 5 → RowCfg → Fin 7 → Fin 7 → Bool",
+      "deps": [
+        "RowCfg",
+        "RowCfg.h01",
+        "RowCfg.h12",
+        "RowCfg.v0",
+        "RowCfg.v1",
+        "RowCfg.v2"
+      ]
+    },
+    {
+      "id": "symAdj0_iff",
+      "kind": "theorem",
+      "statement": "∀ (g : GridEdges 1) (u v : Fin 7), symAdj 0 (cfgOfGrid0 g) u v = true ↔ pgAdj g (embed0 u) (embed0 v)",
+      "deps": [
+        "GridEdges",
+        "GridEdges.he",
+        "GridEdges.ve",
+        "RowCfg.h01",
+        "RowCfg.h12",
+        "RowCfg.v0",
+        "RowCfg.v1",
+        "RowCfg.v2",
+        "SiteF",
+        "cfgOfGrid0",
+        "embed0",
+        "hasEdge",
+        "pgAdj",
+        "symAdj"
+      ]
+    },
+    {
+      "id": "symAdjExpl",
+      "kind": "def",
+      "statement": "Fin 5 → RowCfg → Fin 7 → Fin 7 → Bool",
+      "deps": [
+        "RowCfg",
+        "RowCfg.h01",
+        "RowCfg.h12",
+        "RowCfg.v0",
+        "RowCfg.v1",
+        "RowCfg.v2"
+      ]
+    },
+    {
+      "id": "symAdj_eq_expl_fin",
+      "kind": "theorem",
+      "statement": "∀ (s : Fin 5) (n : Fin 32) (a b : Fin 7), symAdj s (cfgOfFin n) a b = symAdjExpl s (cfgOfFin n) a b",
+      "deps": [
+        "cfgOfFin",
+        "symAdj",
+        "symAdjExpl"
+      ]
+    },
+    {
+      "id": "symAdj_spec",
+      "kind": "theorem",
+      "statement": "∀ (s : Fin 5) (cfg : RowCfg) (a b : Fin 7),\n  symAdj s cfg a b = true →\n    (a = 0 ∧ b = 1 ∨ a = 1 ∧ b = 0) ∧ (cfg.h01 = true ∨ s = 3) ∨\n      (a = 1 ∧ b = 2 ∨ a = 2 ∧ b = 1) ∧ (cfg.h12 = true ∨ s = 4) ∨\n        (a = 3 ∧ b = 0 ∨ a = 0 ∧ b = 3) ∧ (s = 0 ∨ s = 4) ∨\n          (a = 3 ∧ b = 1 ∨ a = 1 ∧ b = 3) ∧ s = 1 ∨\n            (a = 3 ∧ b = 2 ∨ a = 2 ∧ b = 3) ∧ (s = 2 ∨ s = 3) ∨\n              (a = 0 ∧ b = 4 ∨ a = 4 ∧ b = 0) ∧ cfg.v0 = true ∨\n                (a = 1 ∧ b = 5 ∨ a = 5 ∧ b = 1) ∧ cfg.v1 = true ∨ (a = 2 ∧ b = 6 ∨ a = 6 ∧ b = 2) ∧ cfg.v2 = true",
+      "deps": [
+        "RowCfg",
+        "RowCfg.h01",
+        "RowCfg.h12",
+        "RowCfg.v0",
+        "RowCfg.v1",
+        "RowCfg.v2",
+        "cfgOfFin",
+        "cfgOfFin_finOfCfg",
+        "finOfCfg",
+        "symAdj",
+        "symAdjExpl",
+        "symAdj_eq_expl_fin"
+      ]
+    },
+    {
+      "id": "symAdj_symm",
+      "kind": "theorem",
+      "statement": "∀ (s : Fin 5) (cfg : RowCfg) (u v : Fin 7), symAdj s cfg u v = symAdj s cfg v u",
+      "deps": [
+        "RowCfg",
+        "cfgOfFin",
+        "cfgOfFin_finOfCfg",
+        "finOfCfg",
+        "symAdj",
+        "symAdj_symm_fin"
+      ]
+    },
+    {
+      "id": "symAdj_symm_fin",
+      "kind": "theorem",
+      "statement": "∀ (s : Fin 5) (n : Fin 32) (u v : Fin 7), symAdj s (cfgOfFin n) u v = symAdj s (cfgOfFin n) v u",
+      "deps": [
+        "cfgOfFin",
+        "symAdj"
+      ]
+    },
+    {
+      "id": "symMask",
+      "kind": "def",
+      "statement": "Fin 5 → RowCfg → Fin 7 → ℕ",
+      "deps": [
+        "RowCfg",
+        "RowCfg.h01",
+        "RowCfg.h12",
+        "RowCfg.v0",
+        "RowCfg.v1",
+        "RowCfg.v2"
+      ]
+    },
+    {
+      "id": "symReach",
+      "kind": "def",
+      "statement": "Fin 5 → RowCfg → Fin 7 → Fin 7 → Bool",
+      "deps": [
+        "RowCfg",
+        "symReachMask"
+      ]
+    },
+    {
+      "id": "symReachMask",
+      "kind": "def",
+      "statement": "Fin 5 → RowCfg → Fin 7 → ℕ",
+      "deps": [
+        "RowCfg",
+        "symStep"
+      ]
+    },
+    {
+      "id": "symReachMask_fixed",
+      "kind": "theorem",
+      "statement": "∀ (s : Fin 5) (cfg : RowCfg) (u : Fin 7), symStep s cfg (symReachMask s cfg u) = symReachMask s cfg u",
+      "deps": [
+        "RowCfg",
+        "cfgOfFin",
+        "cfgOfFin_finOfCfg",
+        "finOfCfg",
+        "symReachMask",
+        "symReachMask_fixed_fin",
+        "symStep"
+      ]
+    },
+    {
+      "id": "symReachMask_fixed_fin",
+      "kind": "theorem",
+      "statement": "∀ (s : Fin 5) (n : Fin 32) (u : Fin 7),\n  symStep s (cfgOfFin n) (symReachMask s (cfgOfFin n) u) = symReachMask s (cfgOfFin n) u",
+      "deps": [
+        "cfgOfFin",
+        "symReachMask",
+        "symStep"
+      ]
+    },
+    {
+      "id": "symReach_iff_reflTransGen",
+      "kind": "theorem",
+      "statement": "∀ (s : Fin 5) (cfg : RowCfg) (u v : Fin 7),\n  symReach s cfg u v = true ↔ Relation.ReflTransGen (fun a b => symAdj s cfg a b = true) u v",
+      "deps": [
+        "RowCfg",
+        "symAdj",
+        "symReach",
+        "symReachMask",
+        "symReachMask_fixed",
+        "symReach_refl",
+        "symStep",
+        "symStep_testBit"
+      ]
+    },
+    {
+      "id": "symReach_refl",
+      "kind": "theorem",
+      "statement": "∀ (s : Fin 5) (cfg : RowCfg) (u : Fin 7), symReach s cfg u u = true",
+      "deps": [
+        "RowCfg",
+        "cfgOfFin",
+        "cfgOfFin_finOfCfg",
+        "finOfCfg",
+        "symReach",
+        "symReach_refl_fin"
+      ]
+    },
+    {
+      "id": "symReach_refl_fin",
+      "kind": "theorem",
+      "statement": "∀ (s : Fin 5) (n : Fin 32) (u : Fin 7), symReach s (cfgOfFin n) u u = true",
+      "deps": [
+        "cfgOfFin",
+        "symReach"
+      ]
+    },
+    {
+      "id": "symReach_step'",
+      "kind": "theorem",
+      "statement": "∀ {s : Fin 5} {cfg : RowCfg} {u v w : Fin 7},\n  symReach s cfg u v = true → symAdj s cfg v w = true → symReach s cfg u w = true",
+      "deps": [
+        "RowCfg",
+        "symAdj",
+        "symReach",
+        "symReach_iff_reflTransGen"
+      ]
+    },
+    {
+      "id": "symReach_symm",
+      "kind": "theorem",
+      "statement": "∀ {s : Fin 5} {cfg : RowCfg} {u v : Fin 7}, symReach s cfg u v = true → symReach s cfg v u = true",
+      "deps": [
+        "RowCfg",
+        "symAdj",
+        "symAdj_symm",
+        "symReach",
+        "symReach_iff_reflTransGen"
+      ]
+    },
+    {
+      "id": "symReach_trans",
+      "kind": "theorem",
+      "statement": "∀ {s : Fin 5} {cfg : RowCfg} {u v w : Fin 7},\n  symReach s cfg u v = true → symReach s cfg v w = true → symReach s cfg u w = true",
+      "deps": [
+        "RowCfg",
+        "symAdj",
+        "symReach",
+        "symReach_iff_reflTransGen"
+      ]
+    },
+    {
+      "id": "symStep",
+      "kind": "def",
+      "statement": "Fin 5 → RowCfg → ℕ → ℕ",
+      "deps": [
+        "RowCfg",
+        "symMask"
+      ]
+    },
+    {
+      "id": "symStep_testBit",
+      "kind": "theorem",
+      "statement": "∀ (s : Fin 5) (cfg : RowCfg) (m : ℕ) (v : Fin 7),\n  (symStep s cfg m).testBit ↑v = true ↔ m.testBit ↑v = true ∨ ∃ j, m.testBit ↑j = true ∧ symAdj s cfg j v = true",
+      "deps": [
+        "RowCfg",
+        "symAdj",
+        "symMask",
+        "symStep",
+        "testBit_symMask"
+      ]
+    },
+    {
+      "id": "testBit_symMask",
+      "kind": "theorem",
+      "statement": "∀ (s : Fin 5) (cfg : RowCfg) (u v : Fin 7), (symMask s cfg u).testBit ↑v = symAdj s cfg u v",
+      "deps": [
+        "RowCfg",
+        "cfgOfFin",
+        "cfgOfFin_finOfCfg",
+        "finOfCfg",
+        "symAdj",
+        "symMask",
+        "testBit_symMask_fin"
+      ]
+    },
+    {
+      "id": "testBit_symMask_fin",
+      "kind": "theorem",
+      "statement": "∀ (s : Fin 5) (n : Fin 32) (u v : Fin 7), (symMask s (cfgOfFin n) u).testBit ↑v = symAdj s (cfgOfFin n) u v",
+      "deps": [
+        "cfgOfFin",
+        "symAdj",
+        "symMask"
+      ]
+    },
+    {
+      "id": "toEdges",
+      "kind": "def",
+      "statement": "{H : ℕ} → 0 < H → List (SiteF H) → GridEdges H",
+      "deps": [
+        "GridEdges",
+        "GridEdges.mk",
+        "SiteF",
+        "instDecidableMemEdgeOfDecidableEq",
+        "memEdge"
+      ]
+    },
+    {
+      "id": "toEdges.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {H : ℕ} (_hH : 0 < H) (w w_1 : List (SiteF H)), w = w_1 → toEdges _hH w = toEdges _hH w_1",
+      "deps": [
+        "GridEdges",
+        "SiteF",
+        "toEdges"
+      ]
+    },
+    {
+      "id": "toEdges_good",
+      "kind": "theorem",
+      "statement": "∀ {H : ℕ} (hH : 0 < H) {w : List (SiteF H)}, isWalkF H hH w → GoodEdges H hH (toEdges hH w)",
+      "deps": [
+        "GoodEdges",
+        "GridEdges",
+        "GridEdges.mk",
+        "GridEdges.ve",
+        "SiteF",
+        "adjF",
+        "hasEdge",
+        "hasEdge_toEdges",
+        "instDecidableMemEdgeOfDecidableEq",
+        "isWalkF",
+        "memEdge",
+        "pairsOf",
+        "siteDeg",
+        "siteDeg_toEdges",
+        "toEdges",
+        "topSite"
+      ]
+    },
+    {
+      "id": "toEdges_toWalk",
+      "kind": "theorem",
+      "statement": "∀ {H : ℕ} (hH : 0 < H) {g : GridEdges H} (hg : GoodEdges H hH g), toEdges hH (toWalk hH hg) = g",
+      "deps": [
+        "GoodEdges",
+        "GridEdges",
+        "GridEdges.ext_edges",
+        "GridEdges.he",
+        "GridEdges.mk",
+        "GridEdges.ve",
+        "SiteF",
+        "botSite",
+        "card_nbrs_eq",
+        "greedyNext",
+        "greedyNext_spec",
+        "hasEdge",
+        "hasEdge_symm",
+        "hasEdge_toEdges",
+        "instDecidableMemEdgeOfDecidableEq",
+        "isWalkF",
+        "memEdge",
+        "memEdge_symm",
+        "mem_of_memEdge",
+        "pairsOf",
+        "pt",
+        "pt.congr_simp",
+        "pt_add_two",
+        "pt_inj_of_no_bot",
+        "pt_reaches_bot",
+        "siteDeg",
+        "startNbr",
+        "startNbr_spec",
+        "toEdges",
+        "toWalk",
+        "toWalk_isWalkF",
+        "topCutG",
+        "topSite"
+      ]
+    },
+    {
+      "id": "toFinset_filter_card",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} [inst : DecidableEq α] (p : α → Bool) (l : List α),\n  l.Nodup → {x ∈ l.toFinset | p x = true}.card = List.countP p l",
+      "deps": []
+    },
+    {
+      "id": "toWalk",
+      "kind": "def",
+      "statement": "{H : ℕ} → (hH : 0 < H) → {g : GridEdges H} → GoodEdges H hH g → List (SiteF H)",
+      "deps": [
+        "GoodEdges",
+        "GridEdges",
+        "SiteF",
+        "botSite",
+        "pt",
+        "pt_reaches_bot"
+      ]
+    },
+    {
+      "id": "toWalk.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {H : ℕ} (hH : 0 < H) {g g_1 : GridEdges H} (e_g : g = g_1) (hg : GoodEdges H hH g), toWalk hH hg = toWalk hH ⋯",
+      "deps": [
+        "GoodEdges",
+        "GridEdges",
+        "SiteF",
+        "toWalk"
+      ]
+    },
+    {
+      "id": "toWalk_isWalkF",
+      "kind": "theorem",
+      "statement": "∀ {H : ℕ} (hH : 0 < H) {g : GridEdges H} (hg : GoodEdges H hH g), isWalkF H hH (toWalk hH hg)",
+      "deps": [
+        "GoodEdges",
+        "GridEdges",
+        "SiteF",
+        "adjF",
+        "botSite",
+        "greedyNext",
+        "greedyNext_spec",
+        "hasEdge",
+        "hasEdge_adj",
+        "isWalkF",
+        "pt",
+        "pt.congr_simp",
+        "pt_add_two",
+        "pt_inj_of_no_bot",
+        "pt_reaches_bot",
+        "startNbr",
+        "startNbr_spec",
+        "toWalk",
+        "topSite"
+      ]
+    },
+    {
+      "id": "toWalk_toEdges",
+      "kind": "theorem",
+      "statement": "∀ {H : ℕ} (hH : 0 < H) {w : List (SiteF H)} (hw : isWalkF H hH w), toWalk hH ⋯ = w",
+      "deps": [
+        "GoodEdges",
+        "GridEdges",
+        "SiteF",
+        "adjF",
+        "botSite",
+        "greedyNext",
+        "greedyNext_spec",
+        "hasEdge",
+        "hasEdge_toEdges",
+        "isWalkF",
+        "memEdge",
+        "pairsOf",
+        "pt",
+        "pt.congr_simp",
+        "pt_add_two",
+        "pt_reaches_bot",
+        "startNbr",
+        "startNbr_spec",
+        "toEdges",
+        "toEdges_good",
+        "toWalk",
+        "topSite"
+      ]
+    },
+    {
+      "id": "topCut",
+      "kind": "def",
+      "statement": "Fin 5 → Fin 3 → Bool",
+      "deps": []
+    },
+    {
+      "id": "topCut2_eq",
+      "kind": "theorem",
+      "statement": "∀ (c : Fin 3), (c == 2) = topCut 2 c",
+      "deps": [
+        "topCut"
+      ]
+    },
+    {
+      "id": "topCutG",
+      "kind": "def",
+      "statement": "{H : ℕ} → GridEdges H → Fin H → Fin 3 → Bool",
+      "deps": [
+        "GridEdges",
+        "GridEdges.ve"
+      ]
+    },
+    {
+      "id": "topNode",
+      "kind": "def",
+      "statement": "{R : ℕ} → PGNode R",
+      "deps": [
+        "PGNode",
+        "SiteF"
+      ]
+    },
+    {
+      "id": "topSite",
+      "kind": "def",
+      "statement": "{H : ℕ} → 0 < H → SiteF H",
+      "deps": [
+        "SiteF"
+      ]
+    },
+    {
+      "id": "topSite.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {H : ℕ} (hH : 0 < H), topSite hH = topSite hH",
+      "deps": [
+        "SiteF",
+        "topSite"
+      ]
+    },
+    {
+      "id": "top_active_good",
+      "kind": "theorem",
+      "statement": "∀ {H : ℕ} (hH : 0 < H) {g : GridEdges H}, GoodEdges H hH g → siteDeg g (topSite hH).1 (topSite hH).2 = 2",
+      "deps": [
+        "GoodEdges",
+        "GridEdges",
+        "GridEdges.he",
+        "GridEdges.ve",
+        "SiteF",
+        "hasEdge",
+        "siteDeg",
+        "topCutG",
+        "topSite"
+      ]
+    },
+    {
+      "id": "validPrefix0_iff",
+      "kind": "theorem",
+      "statement": "∀ (g : GridEdges 1) (t : Fin 5), IsValidPrefix 0 t g ↔ outStateOpt 0 (cfgOfGrid0 g) = some t",
+      "deps": [
+        "GridEdges",
+        "GridEdges.ve",
+        "IsValidPrefix",
+        "PrefCutOK",
+        "RowCfg",
+        "RowCfg.v0",
+        "RowCfg.v1",
+        "RowCfg.v2",
+        "StateConn",
+        "botPort",
+        "cfgOfGrid0",
+        "embed0",
+        "exitsOk",
+        "fin5_cases",
+        "outStateOpt",
+        "pgReach",
+        "pgReach0_iff",
+        "pref0_cutOK_iff",
+        "rowDegOk",
+        "state3_disjoint",
+        "state4_disjoint",
+        "symReach",
+        "topCut",
+        "topNode"
+      ]
+    },
+    {
+      "id": "walkF_equiv_goodEdges",
+      "kind": "def",
+      "statement": "(n : ℕ) →\n  { w // isWalkF (2 * n + 1) ⋯ w ∧ (⟨n, ⋯⟩, 1) ∈ w } ≃ { g // GoodEdges (2 * n + 1) ⋯ g ∧ siteDeg g ⟨n, ⋯⟩ 1 = 2 }",
+      "deps": [
+        "GoodEdges",
+        "GridEdges",
+        "SiteF",
+        "isWalkF",
+        "siteDeg",
+        "siteDeg_toEdges",
+        "toEdges",
+        "toEdges_good",
+        "toEdges_toWalk",
+        "toWalk",
+        "toWalk_isWalkF",
+        "toWalk_toEdges"
+      ]
+    },
+    {
+      "id": "walk_equiv_walkF",
+      "kind": "def",
+      "statement": "(n : ℕ) →\n  { w // OMA.S_oeis_a333686.isWalk (2 * n + 1) 3 (0, 0) (2 * n, 2) w ∧ (n, 1) ∈ w } ≃\n    { w // isWalkF (2 * n + 1) ⋯ w ∧ (⟨n, ⋯⟩, 1) ∈ w }",
+      "deps": [
+        "SiteF",
+        "adjF",
+        "isChain_map_walk",
+        "isChain_pmap_walk",
+        "isWalkF"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCommGroup.toAddGroup",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommGroupWithOne.toAddGroupWithOne",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddCommMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.toSubNegMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddGroupWithOne.toIntCast",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "Algebra.id",
+    "Algebra.to_smulCommClass",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "BEq",
+    "BEq.beq",
+    "BEq.rfl",
+    "Bool",
+    "Bool.and",
+    "Bool.and_eq_true",
+    "Bool.and_false",
+    "Bool.and_self",
+    "Bool.and_true",
+    "Bool.casesOn",
+    "Bool.ctorIdx",
+    "Bool.eq_iff_iff",
+    "Bool.false",
+    "Bool.false_and",
+    "Bool.false_eq_true",
+    "Bool.false_or",
+    "Bool.fintype",
+    "Bool.if_true_left",
+    "Bool.if_true_right",
+    "Bool.not",
+    "Bool.not_eq_true",
+    "Bool.not_false",
+    "Bool.not_true",
+    "Bool.of_not_eq_true",
+    "Bool.or",
+    "Bool.or_eq_true",
+    "Bool.or_false",
+    "Bool.or_self",
+    "Bool.or_true",
+    "Bool.rec",
+    "Bool.toNat",
+    "Bool.true",
+    "Bool.true_and",
+    "Bool.true_or",
+    "Classical.byContradiction",
+    "Classical.choose",
+    "Classical.choose_spec",
+    "Classical.decPred",
+    "Classical.or_iff_not_imp_left",
+    "Classical.propDecidable",
+    "CommMagma.toMul",
+    "CommMonoid.toMonoid",
+    "CommRing.toNonAssocCommRing",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemiring.toNonUnitalCommSemiring",
+    "CommSemiring.toSemiring",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "DFunLike.coe",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "Decidable.decide.congr_simp",
+    "Decidable.isFalse",
+    "Decidable.isTrue",
+    "Decidable.not_and_iff_not_or_not'",
+    "Decidable.not_or_of_imp",
+    "DecidableEq",
+    "DecidablePred",
+    "Disjoint",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DistribMulAction.toDistribSMul",
+    "DistribMulActionSemiHomClass.toAddMonoidHomClass",
+    "DistribSMul.toSMulZeroClass",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.casesOn",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.mpr_prop",
+    "Eq.ndrec",
+    "Eq.ndrec_symm",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Equiv",
+    "Equiv.instEquivLike",
+    "Equiv.mk",
+    "Equiv.trans",
+    "EquivBEq.toReflBEq",
+    "EquivLike.toFunLike",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.choose",
+    "Exists.choose_spec",
+    "Exists.intro",
+    "ExistsUnique",
+    "ExistsUnique.unique",
+    "False",
+    "False.elim",
+    "Fin",
+    "Fin.casesOn",
+    "Fin.castSucc",
+    "Fin.ext",
+    "Fin.ext_iff",
+    "Fin.fintype",
+    "Fin.instCommMonoid",
+    "Fin.instLawfulEqOrd",
+    "Fin.instLinearOrder",
+    "Fin.instNeZeroHAddNatOfNat_mathlib_1",
+    "Fin.instNonUnitalCommRing",
+    "Fin.instOfNat",
+    "Fin.instTransOrd",
+    "Fin.isLt",
+    "Fin.is_lt._simp_1",
+    "Fin.mk",
+    "Fin.mk.congr_simp",
+    "Fin.mk.noConfusion",
+    "Fin.sum_univ_three",
+    "Fin.val",
+    "Fin.val_congr",
+    "Fin.val_eq_zero",
+    "Fin.val_eq_zero_iff._simp_1",
+    "Finset",
+    "Finset.Nonempty",
+    "Finset.Subtype.fintype",
+    "Finset.card",
+    "Finset.card_bij",
+    "Finset.card_eq_one",
+    "Finset.card_erase_of_mem",
+    "Finset.card_filter",
+    "Finset.card_filter_add_card_filter_not",
+    "Finset.card_insert_of_notMem",
+    "Finset.card_le_card",
+    "Finset.card_pair",
+    "Finset.card_pos",
+    "Finset.card_product",
+    "Finset.card_sigma",
+    "Finset.card_singleton",
+    "Finset.card_union_of_disjoint",
+    "Finset.disjoint_left",
+    "Finset.erase",
+    "Finset.ext",
+    "Finset.filter",
+    "Finset.filter_congr",
+    "Finset.filter_empty",
+    "Finset.instEmptyCollection",
+    "Finset.instInsert",
+    "Finset.instOrderBot",
+    "Finset.instPartialOrder",
+    "Finset.instSProd",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.instUnion",
+    "Finset.mem_erase",
+    "Finset.mem_filter",
+    "Finset.mem_filter._simp_1",
+    "Finset.mem_insert",
+    "Finset.mem_product",
+    "Finset.mem_sigma",
+    "Finset.mem_singleton",
+    "Finset.mem_singleton._simp_1",
+    "Finset.mem_singleton_self",
+    "Finset.mem_union",
+    "Finset.mem_univ",
+    "Finset.mem_univ._simp_1",
+    "Finset.notMem_empty",
+    "Finset.notMem_empty._simp_1",
+    "Finset.sigma",
+    "Finset.sum",
+    "Finset.sum_congr",
+    "Finset.univ",
+    "Fintype",
+    "Fintype.card",
+    "Fintype.card_coe",
+    "Fintype.card_fin",
+    "Fintype.card_prod",
+    "Fintype.complete",
+    "Fintype.decidablePiFintype",
+    "Fintype.elems",
+    "Fintype.ofEquiv",
+    "Function.Injective",
+    "Function.iterate_add_apply",
+    "Function.iterate_succ_apply'",
+    "GT.gt",
+    "GetElem.getElem",
+    "GetElem.getElem.congr_simp",
+    "HAdd.hAdd",
+    "HDiv.hDiv",
+    "HEq",
+    "HEq.refl",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HOr.hOr",
+    "HPow.hPow",
+    "HSMul.hSMul",
+    "HSub.hSub",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.of_eq",
+    "Insert.insert",
+    "Int",
+    "Int.add_one_le_iff",
+    "Int.add_one_le_of_lt",
+    "Int.cast",
+    "Int.cast_ofNat",
+    "Int.decLe",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddCommMonoid",
+    "Int.instAddGroup",
+    "Int.instAddMonoid",
+    "Int.instCommRing",
+    "Int.instCommSemiring",
+    "Int.instConditionallyCompleteLinearOrder",
+    "Int.instDecidableEq",
+    "Int.instIsOrderedAddMonoid",
+    "Int.instIsStrictOrderedRing",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instLinearOrder",
+    "Int.instMin",
+    "Int.instMonoid",
+    "Int.instMul",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSemiring",
+    "Int.instStarOrderedRing",
+    "Int.instStarRing",
+    "Int.instSub",
+    "Int.min_def",
+    "Int.natCast_add",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.natCast_succ",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "IsEmpty.forall_iff._simp_1",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsOrderedCancelAddMonoid.toAddLeftReflectLE",
+    "IsRightCancelAdd.addRightReflectLE_of_addRightReflectLT",
+    "IsScalarTower.right",
+    "LE.le",
+    "LT.lt",
+    "Lattice.toSemilatticeInf",
+    "LawfulBEq",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_min",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.and_not_not_of_not_or",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.ite_disjunction",
+    "Lean.Omega.tidy_sat",
+    "LinearMap",
+    "LinearMap.instFunLike",
+    "LinearMap.semilinearMapClass",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "List",
+    "List.IsChain",
+    "List.IsChain.nil._simp_1",
+    "List.IsChain.singleton._simp_1",
+    "List.Mem",
+    "List.Mem.casesOn",
+    "List.Mem.head",
+    "List.Mem.tail",
+    "List.Nodup",
+    "List.Nodup.length_le_card",
+    "List.Nodup.map",
+    "List.Nodup.pmap",
+    "List.below",
+    "List.brecOn",
+    "List.casesOn",
+    "List.cons",
+    "List.cons.injEq",
+    "List.cons.noConfusion",
+    "List.countP",
+    "List.countP_cons_of_neg",
+    "List.countP_cons_of_pos",
+    "List.ctorIdx",
+    "List.decidableBAll",
+    "List.ext_getElem",
+    "List.finRange",
+    "List.find?",
+    "List.find?_eq_none",
+    "List.find?_some",
+    "List.flatMap",
+    "List.forall_mem_cons",
+    "List.getElem_map",
+    "List.getElem_range",
+    "List.getElem_tail",
+    "List.getElem_tail._proof_1",
+    "List.getElem_zip",
+    "List.getLast",
+    "List.getLast?",
+    "List.getLast?_cons_cons",
+    "List.getLast?_eq_some_getLast",
+    "List.getLast_eq_getElem",
+    "List.getLast_eq_getElem._proof_3",
+    "List.getLast_map",
+    "List.getLast_mem",
+    "List.getLast_pmap",
+    "List.getLast_range",
+    "List.head",
+    "List.head?",
+    "List.head?_eq_some_head",
+    "List.head_eq_getElem",
+    "List.head_map._proof_1",
+    "List.head_pmap._proof_1",
+    "List.instDecidableMemOfLawfulBEq",
+    "List.instGetElemNatLtLength",
+    "List.instMembership",
+    "List.isChain_cons_cons",
+    "List.isChain_iff_getElem",
+    "List.isChain_iff_getElem._proof_2",
+    "List.length",
+    "List.length_map",
+    "List.length_pos_iff",
+    "List.length_range",
+    "List.length_tail",
+    "List.length_zip",
+    "List.lt_length_left_of_zip",
+    "List.lt_length_right_of_zip",
+    "List.map",
+    "List.map_cons",
+    "List.map_eq_nil_iff._simp_1",
+    "List.map_id'",
+    "List.map_nil",
+    "List.map_pmap",
+    "List.mem_cons",
+    "List.mem_cons._simp_1",
+    "List.mem_cons_of_mem",
+    "List.mem_cons_self",
+    "List.mem_finRange._simp_1",
+    "List.mem_flatMap._simp_1",
+    "List.mem_iff_getElem",
+    "List.mem_map",
+    "List.mem_map._simp_1",
+    "List.mem_map_of_mem",
+    "List.mem_of_mem_head?",
+    "List.mem_of_mem_tail",
+    "List.mem_pmap",
+    "List.mem_range",
+    "List.mem_toFinset",
+    "List.nil",
+    "List.nodup_cons",
+    "List.nodup_finRange",
+    "List.nodup_iff_injective_getElem",
+    "List.nodup_iff_injective_getElem._proof_2",
+    "List.nodup_nil._simp_1",
+    "List.not_mem_nil",
+    "List.not_mem_nil._simp_1",
+    "List.of_mem_zip",
+    "List.pmap",
+    "List.pmap.congr_simp",
+    "List.pmap_eq_map",
+    "List.pmap_eq_nil_iff._simp_1",
+    "List.pmap_eq_self",
+    "List.pmap_map",
+    "List.range",
+    "List.range_eq_nil._simp_1",
+    "List.rec",
+    "List.tail",
+    "List.toFinset",
+    "List.toFinset_finRange",
+    "List.zip",
+    "List.zip_nil_right",
+    "Mathlib.Meta.NormNum.IsInt.neg_to_eq",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.instAtLeastTwo",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isInt_sub",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_eq_false",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.NormNum.isNat_pow",
+    "Mathlib.Meta.NormNum.zero_natPow",
+    "Mathlib.Tactic.Linarith.add_lt_of_neg_of_le",
+    "Mathlib.Tactic.Linarith.eq_of_not_lt_of_not_gt",
+    "Mathlib.Tactic.Linarith.lt_irrefl",
+    "Mathlib.Tactic.Linarith.lt_of_lt_of_eq",
+    "Mathlib.Tactic.Linarith.sub_nonpos_of_le",
+    "Mathlib.Tactic.Linarith.zero_lt_one",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Matrix",
+    "Matrix.add",
+    "Matrix.addGroup",
+    "Matrix.add_mul",
+    "Matrix.decidableEq",
+    "Matrix.instAddGroupWithOne",
+    "Matrix.instHMulOfFintypeOfMulOfAddCommMonoid",
+    "Matrix.instNonAssocRing",
+    "Matrix.mul_add",
+    "Matrix.mul_apply",
+    "Matrix.mul_assoc",
+    "Matrix.mul_one",
+    "Matrix.mul_smul",
+    "Matrix.mul_sub",
+    "Matrix.of",
+    "Matrix.one",
+    "Matrix.one_mul",
+    "Matrix.semiring",
+    "Matrix.smul",
+    "Matrix.smul_mul",
+    "Matrix.sub",
+    "Matrix.sub_mul",
+    "Matrix.vecCons",
+    "Matrix.vecEmpty",
+    "Membership.mem",
+    "Min.min",
+    "Module.toDistribMulAction",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MonoidHomClass.toOneHomClass",
+    "MonoidWithZeroHomClass.toMonoidHomClass",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toZero",
+    "MulZeroOneClass.toMulOneClass",
+    "MvPowerSeries.instAddCommMonoid",
+    "MvPowerSeries.instAddGroup",
+    "MvPowerSeries.instAddMonoidWithOne",
+    "MvPowerSeries.instCommRing",
+    "MvPowerSeries.instCommSemiring",
+    "MvPowerSeries.instModule",
+    "MvPowerSeries.instMul",
+    "MvPowerSeries.instOne",
+    "MvPowerSeries.instSemiring",
+    "NPow.toPow",
+    "Nat",
+    "Nat.Internal.elimOffset",
+    "Nat.Simproc.add_eq_gt",
+    "Nat.Simproc.add_eq_le",
+    "Nat.add",
+    "Nat.add_eq_left._simp_1",
+    "Nat.add_eq_zero_iff._simp_1",
+    "Nat.add_left_cancel_iff._simp_1",
+    "Nat.add_lt_of_lt_sub",
+    "Nat.add_right_cancel_iff._simp_1",
+    "Nat.add_sub_cancel",
+    "Nat.below",
+    "Nat.brecOn",
+    "Nat.card",
+    "Nat.card_congr",
+    "Nat.card_eq_fintype_card",
+    "Nat.casesAuxOn",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.cast_mul",
+    "Nat.cast_one",
+    "Nat.cast_sum",
+    "Nat.ctorIdx",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableExistsLT",
+    "Nat.decidableForallFin",
+    "Nat.dist",
+    "Nat.dist_comm",
+    "Nat.dist_pos_of_ne",
+    "Nat.dist_self",
+    "Nat.exists_eq_add_of_le",
+    "Nat.find",
+    "Nat.find_min",
+    "Nat.find_min'",
+    "Nat.find_spec",
+    "Nat.hasNotBit",
+    "Nat.instAddCancelCommMonoid",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCanonicallyOrderedAdd",
+    "Nat.instCharZero",
+    "Nat.instCommSemiring",
+    "Nat.instDiv",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instIsOrderedCancelAddMonoid",
+    "Nat.instLattice",
+    "Nat.instLawfulBEq",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNoMaxOrder",
+    "Nat.instOne",
+    "Nat.instOrOp",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSuccAddOrder",
+    "Nat.instTransOrd",
+    "Nat.instZeroLEOneClass",
+    "Nat.iterate",
+    "Nat.land",
+    "Nat.le",
+    "Nat.le.casesOn",
+    "Nat.le.refl",
+    "Nat.le.step",
+    "Nat.le_of_lt",
+    "Nat.le_of_not_lt",
+    "Nat.le_refl",
+    "Nat.left_eq_add._simp_1",
+    "Nat.lt_of_not_le",
+    "Nat.lt_one_iff",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.lt_succ_of_le",
+    "Nat.lt_succ_of_lt",
+    "Nat.lt_succ_self",
+    "Nat.mod_succ",
+    "Nat.ne_of_beq_eq_false",
+    "Nat.not_ofNat_le_one._simp_1",
+    "Nat.one_le_ofNat._simp_1",
+    "Nat.one_mod",
+    "Nat.one_pos",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.shiftRight",
+    "Nat.strong_induction_on",
+    "Nat.sub_eq_zero_of_le",
+    "Nat.sub_lt",
+    "Nat.succ",
+    "Nat.succ_pos",
+    "Nat.testBit",
+    "Nat.testBit_lor",
+    "Nat.testBit_two_pow",
+    "Nat.testBit_zero",
+    "Nat.zero",
+    "Nat.zero_le",
+    "Nat.zero_testBit",
+    "NatCast",
+    "Ne",
+    "Ne.symm",
+    "NeZero",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocCommRing.toNonAssocRing",
+    "NonAssocRing.toAddCommGroupWithOne",
+    "NonAssocRing.toNonUnitalNonAssocRing",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toMulZeroOneClass",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalCommRing.toNonUnitalCommSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalCommSemiring.toNonUnitalNonAssocCommSemiring",
+    "NonUnitalCommSemiring.toNonUnitalSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocCommSemiring.toCommMagma",
+    "NonUnitalNonAssocRing.toAddCommGroup",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toAddCommMonoid",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "NonUnitalNonAssocSemiring.toMulZeroClass",
+    "NonUnitalSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalSemiring.toSemigroupWithZero",
+    "Not",
+    "Not.intro",
+    "OMA.S_oeis_a333686.Site",
+    "OMA.S_oeis_a333686.adjacent",
+    "OMA.S_oeis_a333686.count",
+    "OMA.S_oeis_a333686.isWalk",
+    "OfNat.ofNat",
+    "OfNat.ofNat_ne_one._simp_1",
+    "OfNat.ofNat_ne_zero._simp_1",
+    "OfNat.one_ne_ofNat._simp_1",
+    "OfNat.zero_ne_ofNat._simp_1",
+    "One.toOfNat1",
+    "Option",
+    "Option.casesOn",
+    "Option.ctorIdx",
+    "Option.getD",
+    "Option.instBEq",
+    "Option.instDecidableEq",
+    "Option.instLawfulBEq",
+    "Option.isSome",
+    "Option.ite_none_right_eq_some._simp_1",
+    "Option.none",
+    "Option.some",
+    "Option.some.inj",
+    "Option.some.injEq",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "Or.symm",
+    "Ord.compare",
+    "Order.lt_add_one_iff._simp_1",
+    "PUnit.casesOn",
+    "PUnit.unit",
+    "PartialOrder.toPreorder",
+    "Pi.instFintype",
+    "PowerSeries",
+    "PowerSeries.C",
+    "PowerSeries.X",
+    "PowerSeries.coeff",
+    "PowerSeries.coeff_C_mul",
+    "PowerSeries.coeff_X_pow",
+    "PowerSeries.coeff_mk",
+    "PowerSeries.coeff_mul_C",
+    "PowerSeries.coeff_one",
+    "PowerSeries.coeff_succ_mul_X",
+    "PowerSeries.coeff_zero_eq_constantCoeff",
+    "PowerSeries.coeff_zero_mul_X",
+    "PowerSeries.constantCoeff",
+    "PowerSeries.constantCoeff_X",
+    "PowerSeries.ext",
+    "PowerSeries.mk",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.casesOn",
+    "Prod.ext",
+    "Prod.ext_iff",
+    "Prod.fst",
+    "Prod.instLawfulBEq",
+    "Prod.mk",
+    "Prod.mk.injEq",
+    "Prod.snd",
+    "Relation.ReflTransGen",
+    "Relation.ReflTransGen.cases_head",
+    "Relation.ReflTransGen.head",
+    "Relation.ReflTransGen.rec",
+    "Relation.ReflTransGen.refl",
+    "Relation.ReflTransGen.single",
+    "Relation.ReflTransGen.tail",
+    "Relation.ReflTransGen.trans",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "RingHom",
+    "RingHom.id",
+    "RingHom.instFunLike",
+    "RingHom.instRingHomClass",
+    "RingHomClass.toMonoidWithZeroHomClass",
+    "SMulZeroClass.toSMul",
+    "SProd.sprod",
+    "Semigroup.toMul",
+    "SemigroupWithZero.toSemigroup",
+    "SemilatticeInf.toPartialOrder",
+    "SemilinearMapClass.distribMulActionSemiHomClass",
+    "SemilinearMapClass.toAddHomClass",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toModule",
+    "Semiring.toMonoid",
+    "Semiring.toNonAssocSemiring",
+    "Semiring.toNonUnitalSemiring",
+    "SetLike.instMembership",
+    "Sigma",
+    "Sigma.casesOn",
+    "Sigma.ext",
+    "Sigma.fst",
+    "Sigma.mk",
+    "Sigma.snd",
+    "Singleton.singleton",
+    "StarOrderedRing.toIsOrderedRing",
+    "Std.LawfulBCmp.toLawfulBEqCmp",
+    "Std.LawfulBEqOrd.equivBEq",
+    "Std.LawfulBEqOrd.lawfulBEq",
+    "Std.le_refl._simp_1",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toNeg",
+    "SubNegMonoid.toSub",
+    "SubNegMonoid.toZSMul",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Subtype",
+    "Subtype.casesOn",
+    "Subtype.ext",
+    "Subtype.mk",
+    "Subtype.val",
+    "Sum",
+    "Sum.casesOn",
+    "Sum.ctorIdx",
+    "Sum.inl",
+    "Sum.inl.injEq",
+    "Sum.inr",
+    "Sum.inr.injEq",
+    "Sum.rec",
+    "True",
+    "True.intro",
+    "Union.union",
+    "Unit",
+    "Unit.unit",
+    "ZSMul.toSMul",
+    "Zero.ofOfNat0",
+    "Zero.toOfNat0",
+    "absurd",
+    "addRightReflectLE_of_addLeftReflectLE",
+    "add_comm",
+    "add_le_iff_nonpos_right._simp_1",
+    "add_tsub_cancel_right",
+    "add_zero",
+    "and_false",
+    "and_self",
+    "and_true",
+    "beq_iff_eq",
+    "beq_iff_eq._simp_1",
+    "bne",
+    "bne_iff_ne",
+    "bne_iff_ne._simp_1",
+    "congr",
+    "congrArg",
+    "congrFun",
+    "congrFun'",
+    "contravariant_lt_of_covariant_le",
+    "contravariant_swap_add_of_contravariant_add",
+    "covariant_swap_add_of_covariant_add",
+    "decide_eq_true_eq",
+    "decide_false",
+    "decide_ite",
+    "decide_true",
+    "dif_neg",
+    "dif_pos",
+    "dite",
+    "dite.congr_simp",
+    "dite_cond_eq_false",
+    "dite_cond_eq_true",
+    "dite_congr",
+    "eagerReduce",
+    "eq_false",
+    "eq_false'",
+    "eq_false_of_decide",
+    "eq_of_heq",
+    "eq_or_lt_of_le",
+    "eq_self",
+    "eq_true",
+    "eq_true_of_decide",
+    "exists_eq._simp_1",
+    "exists_eq_right._simp_1",
+    "false_and",
+    "false_iff",
+    "false_or",
+    "forall_congr",
+    "forall_prop_decidable",
+    "funext",
+    "heq_of_eq",
+    "id",
+    "if_neg",
+    "if_pos",
+    "iff_false",
+    "iff_self",
+    "imp_self._simp_1",
+    "implies_congr",
+    "implies_true",
+    "inf_of_le_right",
+    "inferInstance",
+    "instAddNat",
+    "instBEqOfDecidableEq",
+    "instBEqProd",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqFin",
+    "instDecidableEqList",
+    "instDecidableEqNat",
+    "instDecidableEqProd",
+    "instDecidableFalse",
+    "instDecidableIte",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDecidableTrue",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instFintypeProd",
+    "instHAdd",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHOrOfOrOp",
+    "instHPow",
+    "instHSMul",
+    "instHSub",
+    "instIsEmptyFalse",
+    "instIsLeftCancelAddOfAddLeftReflectLE",
+    "instIsRightCancelAddOfAddRightReflectLE",
+    "instLENat",
+    "instLTNat",
+    "instLawfulBCmpCompare_mathlib",
+    "instLawfulBEq",
+    "instMinNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instNatPowNat",
+    "instNeZeroNatHAdd_1",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instOrdFin",
+    "instOrdNat",
+    "instPowNat",
+    "instReflLe",
+    "instSubNat",
+    "ite",
+    "ite.congr_simp",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "le_add_iff_nonneg_left._simp_1",
+    "le_add_iff_nonneg_right._simp_1",
+    "le_of_eq",
+    "le_of_le_of_eq",
+    "le_rfl",
+    "le_trans",
+    "lt_irrefl",
+    "lt_of_le_of_ne",
+    "lt_self_iff_false._simp_1",
+    "lt_trichotomy",
+    "map_add",
+    "map_ofNat",
+    "map_one",
+    "map_pow",
+    "map_sub",
+    "mul_assoc",
+    "mul_comm",
+    "mul_one",
+    "neg_eq_zero",
+    "neg_neg_of_pos",
+    "noConfusion_of_Nat",
+    "nonpos_iff_eq_zero._simp_1",
+    "not_and",
+    "not_exists",
+    "not_false_eq_true",
+    "not_or",
+    "not_true_eq_false",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_mul",
+    "one_ne_zero._simp_1",
+    "or_false",
+    "or_self",
+    "or_true",
+    "pow_one",
+    "pow_succ",
+    "pow_succ'",
+    "pow_zero",
+    "propext",
+    "rfl",
+    "sub_eq_zero_of_eq",
+    "sub_self",
+    "sub_zero",
+    "true_and",
+    "true_or",
+    "tsub_le_iff_right._simp_1",
+    "tsub_pos_iff_lt._simp_1",
+    "tsub_self",
+    "tsub_zero",
+    "zero_add",
+    "zero_le._simp_1",
+    "zero_ne_one._simp_1",
+    "zero_sub",
+    "zero_tsub",
+    "zsmul_eq_mul"
+  ]
+}
