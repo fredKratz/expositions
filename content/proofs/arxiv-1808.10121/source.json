@@ -1,0 +1,29 @@
+{
+  "id": "arxiv-1808.10121",
+  "upstream": {
+    "repo": "lefttosolve2/open-math-agents",
+    "commit": "7b9fa49cc227cce8ce6d7b900ae052e3457b3b4c"
+  },
+  "proofPath": "proofs/arxiv-1808.10121.lean",
+  "statementPath": "statements/arxiv-1808.10121.lean",
+  "verdict": {
+    "status": "confirmed",
+    "pr": 108906,
+    "reviewed": "2026-12-13",
+    "evidence": [
+      "https://arxiv.org/abs/1808.10121",
+      "https://arxiv.org/pdf/1808.10121",
+      "https://arxiv.org/pdf/1101.5838",
+      "https://projecteuclid.org/journals/annals-of-applied-probability/volume-23/issue-1/Adaptive-Gibbs-samplers-and-related-MCMC-methods/10.1214/11-AAP806.pdf"
+    ],
+    "note": "States the open conjecture in Definition 1.2 of Li-Rosenthal (arXiv:1808.10121), originally Remark 3.3 of Latuszynski-Roberts-Rosenthal (Ann. Appl. Probab. 2013, arXiv:1101.5838): there is a nondecreasing sequence a_n >= 8 tending to infinity such that the random walk on stairs (adaptive random-scan Gibbs sampler of Example 3.1 for pi(i,j) proportional to j^-2) tends to infinity with probability 1. The Lean encoding flattens the stair to N (index 2j-2 for (j,j), 2j-1 for (j+1,j)), takes forward direction probability 1/2+4/a and backward 1/2-4/a, times the Gibbs acceptance ratio; I checked this against Equation (4) of LRR and Lemma 4.1 of Li-Rosenthal (Definition 1.1's text in Li-Rosenthal swaps the purple-state labels, but Eq. (4) and Lemma 4.1 agree with the Lean). The walk's law is pinned down by all cylinder probabilities, so the conclusion is the genuine a.s. divergence. The paper proves only P >= sigma for each sigma < 1. The proof (658 lines, no sorry/axiom/native_decide) builds the walk from i.i.d. uniforms, shows for each constant b >= 8 a positive drift above height 2b and uniform-in-start eventual escape, then picks epochs with a = 8+i on epoch i, of lengths making failure probabilities summable (2^-(i+1)), giving a.s. divergence. Minor point: LRR wrote 8 < a_n, and the first epoch uses a = 8; the argument works verbatim with 9+i, and Li-Rosenthal state a_n >= 8. Web search (LRR follow-ups, Li-Rosenthal citations) found no prior resolution of the probability-1 case. No earlier proof found as of this review; corrections welcome."
+  },
+  "license": "Apache-2.0",
+  "fields": [
+    "Probability"
+  ],
+  "attention": {
+    "fame": 24,
+    "source": "arXiv abstracts (not formalized)"
+  }
+}
