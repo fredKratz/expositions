@@ -1,0 +1,1035 @@
+{
+  "proofId": "oeis-a335161",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.a_eq",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.S_oeis_a335161.a n = OMA.lift 256 OMA.dig (2 ^ n)",
+      "deps": [
+        "OMA.dig",
+        "OMA.lift",
+        "OMA.nimMul_16"
+      ]
+    },
+    {
+      "id": "OMA.a_rec",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), 7 < n → OMA.S_oeis_a335161.a n = 256 * OMA.S_oeis_a335161.a (n - 8)",
+      "deps": [
+        "OMA.a_eq",
+        "OMA.dig",
+        "OMA.dig_zero",
+        "OMA.lift",
+        "OMA.lift_step"
+      ]
+    },
+    {
+      "id": "OMA.a_small",
+      "kind": "theorem",
+      "statement": "∀ n < 8, OMA.S_oeis_a335161.a n = OMA.dig (2 ^ n)",
+      "deps": [
+        "OMA.a_eq",
+        "OMA.dig",
+        "OMA.dig_zero",
+        "OMA.lift",
+        "OMA.lift_step",
+        "OMA.lift_zero"
+      ]
+    },
+    {
+      "id": "OMA.a_val0",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a335161.a 0 = 16",
+      "deps": [
+        "OMA.a_small",
+        "OMA.dig"
+      ]
+    },
+    {
+      "id": "OMA.a_val1",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a335161.a 1 = 32",
+      "deps": [
+        "OMA.a_small",
+        "OMA.dig"
+      ]
+    },
+    {
+      "id": "OMA.a_val2",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a335161.a 2 = 64",
+      "deps": [
+        "OMA.a_small",
+        "OMA.dig"
+      ]
+    },
+    {
+      "id": "OMA.a_val3",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a335161.a 3 = 128",
+      "deps": [
+        "OMA.a_small",
+        "OMA.dig"
+      ]
+    },
+    {
+      "id": "OMA.a_val4",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a335161.a 4 = 24",
+      "deps": [
+        "OMA.a_small",
+        "OMA.dig"
+      ]
+    },
+    {
+      "id": "OMA.a_val5",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a335161.a 5 = 44",
+      "deps": [
+        "OMA.a_small",
+        "OMA.dig"
+      ]
+    },
+    {
+      "id": "OMA.a_val6",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a335161.a 6 = 75",
+      "deps": [
+        "OMA.a_small",
+        "OMA.dig"
+      ]
+    },
+    {
+      "id": "OMA.a_val7",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a335161.a 7 = 141",
+      "deps": [
+        "OMA.a_small",
+        "OMA.dig"
+      ]
+    },
+    {
+      "id": "OMA.all_range",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {p : ℕ → Bool}, (List.range n).all p = true → ∀ i < n, p i = true",
+      "deps": []
+    },
+    {
+      "id": "OMA.avoid16",
+      "kind": "theorem",
+      "statement": "∀ a < 16, ∀ a' < a, ∀ r < 16, ∀ r' < 16, r ≠ r' → OMA.mul16 a r ≠ OMA.mul16 a' r ^^^ OMA.mul16 a r' ^^^ OMA.mul16 a' r'",
+      "deps": [
+        "OMA.all_range",
+        "OMA.chk16Avoid_true",
+        "OMA.mul16"
+      ]
+    },
+    {
+      "id": "OMA.avoid256",
+      "kind": "theorem",
+      "statement": "∀ a' < 16, ∀ r < 256, ∀ r' < 256, r ≠ r' → OMA.dig r ≠ OMA.low a' r ^^^ OMA.dig r' ^^^ OMA.low a' r'",
+      "deps": [
+        "OMA.all_range",
+        "OMA.chkLeft_true",
+        "OMA.dig",
+        "OMA.low",
+        "OMA.solve",
+        "OMA.xor_move"
+      ]
+    },
+    {
+      "id": "OMA.chk16Avoid",
+      "kind": "def",
+      "statement": "Bool",
+      "deps": [
+        "OMA.mul16"
+      ]
+    },
+    {
+      "id": "OMA.chk16Avoid_true",
+      "kind": "theorem",
+      "statement": "OMA.chk16Avoid = true",
+      "deps": [
+        "OMA.chk16Avoid"
+      ]
+    },
+    {
+      "id": "OMA.chk16Lt",
+      "kind": "def",
+      "statement": "Bool",
+      "deps": [
+        "OMA.mul16"
+      ]
+    },
+    {
+      "id": "OMA.chk16Lt_true",
+      "kind": "theorem",
+      "statement": "OMA.chk16Lt = true",
+      "deps": [
+        "OMA.chk16Lt"
+      ]
+    },
+    {
+      "id": "OMA.chk16Min",
+      "kind": "def",
+      "statement": "Bool",
+      "deps": [
+        "OMA.mul16"
+      ]
+    },
+    {
+      "id": "OMA.chk16Min_true",
+      "kind": "theorem",
+      "statement": "OMA.chk16Min = true",
+      "deps": [
+        "OMA.chk16Min"
+      ]
+    },
+    {
+      "id": "OMA.chk16Surj",
+      "kind": "def",
+      "statement": "Bool",
+      "deps": [
+        "OMA.mul16"
+      ]
+    },
+    {
+      "id": "OMA.chk16Surj_true",
+      "kind": "theorem",
+      "statement": "OMA.chk16Surj = true",
+      "deps": [
+        "OMA.chk16Surj"
+      ]
+    },
+    {
+      "id": "OMA.chkDig",
+      "kind": "def",
+      "statement": "Bool",
+      "deps": [
+        "OMA.dig"
+      ]
+    },
+    {
+      "id": "OMA.chkDig_true",
+      "kind": "theorem",
+      "statement": "OMA.chkDig = true",
+      "deps": [
+        "OMA.chkDig"
+      ]
+    },
+    {
+      "id": "OMA.chkLeft",
+      "kind": "def",
+      "statement": "Bool",
+      "deps": [
+        "OMA.dig",
+        "OMA.low",
+        "OMA.solve"
+      ]
+    },
+    {
+      "id": "OMA.chkLeft_true",
+      "kind": "theorem",
+      "statement": "OMA.chkLeft = true",
+      "deps": [
+        "OMA.chkLeft"
+      ]
+    },
+    {
+      "id": "OMA.chkLow",
+      "kind": "def",
+      "statement": "Bool",
+      "deps": [
+        "OMA.low"
+      ]
+    },
+    {
+      "id": "OMA.chkLow_true",
+      "kind": "theorem",
+      "statement": "OMA.chkLow = true",
+      "deps": [
+        "OMA.chkLow"
+      ]
+    },
+    {
+      "id": "OMA.chkMin",
+      "kind": "def",
+      "statement": "Bool",
+      "deps": [
+        "OMA.dig",
+        "OMA.low",
+        "OMA.solve"
+      ]
+    },
+    {
+      "id": "OMA.chkMin_true",
+      "kind": "theorem",
+      "statement": "OMA.chkMin = true",
+      "deps": [
+        "OMA.chkMin"
+      ]
+    },
+    {
+      "id": "OMA.chkRight",
+      "kind": "def",
+      "statement": "Bool",
+      "deps": [
+        "OMA.dig",
+        "OMA.low",
+        "OMA.solve"
+      ]
+    },
+    {
+      "id": "OMA.chkRight_true",
+      "kind": "theorem",
+      "statement": "OMA.chkRight = true",
+      "deps": [
+        "OMA.chkRight"
+      ]
+    },
+    {
+      "id": "OMA.dig",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "OMA.mul16"
+      ]
+    },
+    {
+      "id": "OMA.dig_lt",
+      "kind": "theorem",
+      "statement": "∀ r < 256, OMA.dig r < 256",
+      "deps": [
+        "OMA.all_range",
+        "OMA.chkDig_true",
+        "OMA.dig"
+      ]
+    },
+    {
+      "id": "OMA.dig_zero",
+      "kind": "theorem",
+      "statement": "OMA.dig 0 = 0",
+      "deps": [
+        "OMA.dig"
+      ]
+    },
+    {
+      "id": "OMA.digit_inj",
+      "kind": "theorem",
+      "statement": "∀ {B x y x' y' : ℕ}, y < B → y' < B → B * x + y = B * x' + y' → x = x' ∧ y = y'",
+      "deps": []
+    },
+    {
+      "id": "OMA.inv16",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.lift",
+      "kind": "def",
+      "statement": "ℕ → (ℕ → ℕ) → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.lift16_step256",
+      "kind": "theorem",
+      "statement": "∀ a' < 16,\n  ∀ (q r : ℕ), r < 256 → OMA.lift 16 (OMA.mul16 a') (256 * q + r) = 256 * OMA.lift 16 (OMA.mul16 a') q + OMA.low a' r",
+      "deps": [
+        "OMA.lift",
+        "OMA.lift_step",
+        "OMA.low",
+        "OMA.mul16",
+        "OMA.mul16_zero"
+      ]
+    },
+    {
+      "id": "OMA.lift_step",
+      "kind": "theorem",
+      "statement": "∀ (B : ℕ), 2 ≤ B → ∀ (f : ℕ → ℕ), f 0 = 0 → ∀ (q r : ℕ), r < B → OMA.lift B f (B * q + r) = B * OMA.lift B f q + f r",
+      "deps": [
+        "OMA.lift"
+      ]
+    },
+    {
+      "id": "OMA.lift_zero",
+      "kind": "theorem",
+      "statement": "∀ (B : ℕ) (f : ℕ → ℕ), OMA.lift B f 0 = 0",
+      "deps": [
+        "OMA.lift"
+      ]
+    },
+    {
+      "id": "OMA.low",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": [
+        "OMA.mul16"
+      ]
+    },
+    {
+      "id": "OMA.low_lt",
+      "kind": "theorem",
+      "statement": "∀ a < 16, ∀ r < 256, OMA.low a r < 256",
+      "deps": [
+        "OMA.all_range",
+        "OMA.chkLow_true",
+        "OMA.low"
+      ]
+    },
+    {
+      "id": "OMA.mex_digits",
+      "kind": "theorem",
+      "statement": "∀ (w B A : ℕ),\n  B = 2 ^ w →\n    2 ≤ B →\n      ∀ (f : ℕ → ℕ) (g : ℕ → ℕ → ℕ) (F : ℕ → ℕ) (G : ℕ → ℕ → ℕ),\n        F 0 = 0 →\n          (∀ r < B, f r < B) →\n            (∀ a' < A, ∀ r < B, g a' r < B) →\n              (∀ (q r : ℕ), r < B → F (B * q + r) = B * F q + f r) →\n                (∀ a' < A, ∀ (q r : ℕ), r < B → G a' (B * q + r) = B * G a' q + g a' r) →\n                  (∀ a' < A, ∀ r < B, ∀ r' < B, r ≠ r' → f r ≠ g a' r ^^^ f r' ^^^ g a' r') →\n                    (∀ r < B, ∀ s < f r, ∃ a' < A, ∃ r' < r, s = g a' r ^^^ f r' ^^^ g a' r') →\n                      (∀ a' < A, ∀ t < B, ∃ r' < B, f r' ^^^ g a' r' = t) →\n                        ∀ (b : ℕ),\n                          (∀ a' < A, ∀ b' < b, F b ≠ G a' b ^^^ F b' ^^^ G a' b') ∧\n                            ∀ m < F b, ∃ a' < A, ∃ b' < b, m = G a' b ^^^ F b' ^^^ G a' b'",
+      "deps": [
+        "OMA.digit_inj",
+        "OMA.xor_digit",
+        "OMA.xor_mid",
+        "OMA.xor_solve"
+      ]
+    },
+    {
+      "id": "OMA.min16",
+      "kind": "theorem",
+      "statement": "∀ a < 16, ∀ r < 16, ∀ s < OMA.mul16 a r, ∃ a' < a, ∃ r' < r, s = OMA.mul16 a' r ^^^ OMA.mul16 a r' ^^^ OMA.mul16 a' r'",
+      "deps": [
+        "OMA.all_range",
+        "OMA.chk16Min_true",
+        "OMA.mul16"
+      ]
+    },
+    {
+      "id": "OMA.min256",
+      "kind": "theorem",
+      "statement": "∀ r < 256, ∀ s < OMA.dig r, ∃ a' < 16, ∃ r' < r, s = OMA.low a' r ^^^ OMA.dig r' ^^^ OMA.low a' r'",
+      "deps": [
+        "OMA.all_range",
+        "OMA.chkMin_true",
+        "OMA.dig",
+        "OMA.low",
+        "OMA.solve"
+      ]
+    },
+    {
+      "id": "OMA.mul16",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": [
+        "OMA.tab16"
+      ]
+    },
+    {
+      "id": "OMA.mul16_lt",
+      "kind": "theorem",
+      "statement": "∀ a < 16, ∀ r < 16, OMA.mul16 a r < 16",
+      "deps": [
+        "OMA.all_range",
+        "OMA.chk16Lt_true",
+        "OMA.mul16"
+      ]
+    },
+    {
+      "id": "OMA.mul16_zero",
+      "kind": "theorem",
+      "statement": "∀ a < 16, OMA.mul16 a 0 = 0",
+      "deps": [
+        "OMA.all_range",
+        "OMA.chk16Lt_true",
+        "OMA.mul16"
+      ]
+    },
+    {
+      "id": "OMA.nimMul_16",
+      "kind": "theorem",
+      "statement": "∀ (b : ℕ), OMA.S_oeis_a335161.nimMul 16 b = OMA.lift 256 OMA.dig b",
+      "deps": [
+        "OMA.avoid256",
+        "OMA.dig",
+        "OMA.dig_lt",
+        "OMA.dig_zero",
+        "OMA.lift",
+        "OMA.lift16_step256",
+        "OMA.lift_step",
+        "OMA.lift_zero",
+        "OMA.low",
+        "OMA.low_lt",
+        "OMA.mex_digits",
+        "OMA.min256",
+        "OMA.mul16",
+        "OMA.nimMul_lt16",
+        "OMA.surj256"
+      ]
+    },
+    {
+      "id": "OMA.nimMul_lt16",
+      "kind": "theorem",
+      "statement": "∀ a < 16, ∀ (b : ℕ), OMA.S_oeis_a335161.nimMul a b = OMA.lift 16 (OMA.mul16 a) b",
+      "deps": [
+        "OMA.avoid16",
+        "OMA.lift",
+        "OMA.lift_step",
+        "OMA.lift_zero",
+        "OMA.mex_digits",
+        "OMA.min16",
+        "OMA.mul16",
+        "OMA.mul16_lt",
+        "OMA.mul16_zero",
+        "OMA.surj16"
+      ]
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "(∀ (n : ℕ), 7 < n → OMA.S_oeis_a335161.a n = 256 * OMA.S_oeis_a335161.a (n - 8)) ∧\n  ((1 - 2 * PowerSeries.X) * (1 + 2 * PowerSeries.X) * (1 + 4 * PowerSeries.X ^ 2) * (1 + 16 * PowerSeries.X ^ 4) *\n      PowerSeries.mk fun n => ↑(OMA.S_oeis_a335161.a n)) =\n    16 + 32 * PowerSeries.X + 64 * PowerSeries.X ^ 2 + 128 * PowerSeries.X ^ 3 + 24 * PowerSeries.X ^ 4 +\n          44 * PowerSeries.X ^ 5 +\n        75 * PowerSeries.X ^ 6 +\n      141 * PowerSeries.X ^ 7",
+      "deps": [
+        "OMA.a_rec",
+        "OMA.a_val0",
+        "OMA.a_val1",
+        "OMA.a_val2",
+        "OMA.a_val3",
+        "OMA.a_val4",
+        "OMA.a_val5",
+        "OMA.a_val6",
+        "OMA.a_val7"
+      ]
+    },
+    {
+      "id": "OMA.solve",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": [
+        "OMA.mul16",
+        "OMA.solveHi"
+      ]
+    },
+    {
+      "id": "OMA.solveHi",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": [
+        "OMA.inv16",
+        "OMA.mul16"
+      ]
+    },
+    {
+      "id": "OMA.surj16",
+      "kind": "theorem",
+      "statement": "∀ a < 16, ∀ a' < a, ∀ t < 16, ∃ r' < 16, OMA.mul16 a r' ^^^ OMA.mul16 a' r' = t",
+      "deps": [
+        "OMA.all_range",
+        "OMA.chk16Surj_true",
+        "OMA.mul16"
+      ]
+    },
+    {
+      "id": "OMA.surj256",
+      "kind": "theorem",
+      "statement": "∀ a' < 16, ∀ t < 256, ∃ r' < 256, OMA.dig r' ^^^ OMA.low a' r' = t",
+      "deps": [
+        "OMA.all_range",
+        "OMA.chkRight_true",
+        "OMA.dig",
+        "OMA.low",
+        "OMA.solve"
+      ]
+    },
+    {
+      "id": "OMA.tab16",
+      "kind": "def",
+      "statement": "List (List ℕ)",
+      "deps": []
+    },
+    {
+      "id": "OMA.xor_digit",
+      "kind": "theorem",
+      "statement": "∀ (w x y r s : ℕ), r < 2 ^ w → s < 2 ^ w → 2 ^ w * x + r ^^^ 2 ^ w * y + s = 2 ^ w * (x ^^^ y) + (r ^^^ s)",
+      "deps": []
+    },
+    {
+      "id": "OMA.xor_mid",
+      "kind": "theorem",
+      "statement": "∀ (x y : ℕ), x = y ^^^ x ^^^ y",
+      "deps": []
+    },
+    {
+      "id": "OMA.xor_move",
+      "kind": "theorem",
+      "statement": "∀ {a b c d : ℕ}, a = b ^^^ c ^^^ d → a ^^^ b = c ^^^ d",
+      "deps": []
+    },
+    {
+      "id": "OMA.xor_solve",
+      "kind": "theorem",
+      "statement": "∀ {s g x y : ℕ}, x ^^^ y = s ^^^ g → s = g ^^^ x ^^^ y",
+      "deps": []
+    }
+  ],
+  "premises": [
+    "AddCommGroup.toAddGroup",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommGroupWithOne.toAddGroupWithOne",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddGroup.toSubNegMonoid",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddGroupWithOne.toIntCast",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoidWithOne.toNatCast",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "BEq",
+    "BEq.beq",
+    "Bool",
+    "Bool.and",
+    "Bool.and_eq_true",
+    "Bool.casesOn",
+    "Bool.false",
+    "Bool.or",
+    "Bool.or_eq_true",
+    "Bool.true",
+    "Bool.xor",
+    "CommRing.toNonAssocCommRing",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemiring.toSemiring",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompleteLinearOrderBot.toConditionallyCompleteLinearOrder",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderInf",
+    "ConditionallyCompletePartialOrderInf.toPartialOrder",
+    "DFunLike.coe",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribMulActionSemiHomClass.toAddMonoidHomClass",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "GT.gt",
+    "HAdd.hAdd",
+    "HDiv.hDiv",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSub.hSub",
+    "HXor.hXor",
+    "Iff.mp",
+    "Iff.mpr",
+    "InfSet.sInf",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.cast",
+    "Int.cast_ofNat",
+    "Int.decLt",
+    "Int.emod_def",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddCommMonoid",
+    "Int.instAddGroup",
+    "Int.instAddMonoid",
+    "Int.instCommRing",
+    "Int.instCommSemiring",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instMod",
+    "Int.instMul",
+    "Int.instNatPow",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSemiring",
+    "Int.instSub",
+    "Int.lt_mul_ediv_self_add",
+    "Int.mul_ediv_self_le",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_emod",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "IsLeast.csInf_eq",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsStrictOrderedRing.toPosMulStrictMono",
+    "IsStrictOrderedRing.toZeroLEOneClass",
+    "LE.le",
+    "LT.lt",
+    "LawfulBEq",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_mul_nonneg",
+    "Lean.Omega.Int.ofNat_pow",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "LinearMap",
+    "LinearMap.instFunLike",
+    "LinearMap.semilinearMapClass",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "List",
+    "List.all",
+    "List.all_eq_true",
+    "List.any",
+    "List.any_eq_true",
+    "List.cons",
+    "List.decidableBAll",
+    "List.getD",
+    "List.instMembership",
+    "List.map",
+    "List.map_cons",
+    "List.map_nil",
+    "List.mem_range",
+    "List.nil",
+    "List.range",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit0",
+    "Mathlib.Meta.NormNum.IsNatPowT.run",
+    "Mathlib.Meta.NormNum.IsNatPowT.trans",
+    "Mathlib.Meta.NormNum.instAtLeastTwo",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_le_true",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.NormNum.isNat_pow",
+    "Mathlib.Meta.Positivity.pos_of_isNat",
+    "Mathlib.Tactic.IntervalCases.of_lt_right",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Membership.mem",
+    "Module.toDistribMulAction",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toZero",
+    "MulZeroOneClass.toMulOneClass",
+    "MvPowerSeries.instAddCommMonoid",
+    "MvPowerSeries.instAddGroup",
+    "MvPowerSeries.instAddMonoidWithOne",
+    "MvPowerSeries.instCommRing",
+    "MvPowerSeries.instCommSemiring",
+    "MvPowerSeries.instModule",
+    "MvPowerSeries.instMul",
+    "MvPowerSeries.instOne",
+    "MvPowerSeries.instRing",
+    "MvPowerSeries.instSemiring",
+    "NPow.toPow",
+    "Nat",
+    "Nat.add_zero",
+    "Nat.ble",
+    "Nat.cast",
+    "Nat.cast_mul",
+    "Nat.cast_one",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.digits",
+    "Nat.digits_def'",
+    "Nat.digits_zero",
+    "Nat.div_add_mod",
+    "Nat.div_eq_of_lt",
+    "Nat.eq_of_testBit_eq",
+    "Nat.eq_zero_or_pos",
+    "Nat.ge_of_not_lt",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCharZero",
+    "Nat.instCommSemiring",
+    "Nat.instConditionallyCompleteLinearOrderBot",
+    "Nat.instDiv",
+    "Nat.instInfSet",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instIsStrictOrderedRing",
+    "Nat.instLawfulBEq",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNontrivial",
+    "Nat.instOne",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.instXorOp",
+    "Nat.instZeroLEOneClass",
+    "Nat.le_of_not_lt",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_eq_of_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.mod_eq_of_lt",
+    "Nat.mod_lt",
+    "Nat.mul_add",
+    "Nat.mul_add_div",
+    "Nat.mul_add_mod",
+    "Nat.mul_le_mul_left",
+    "Nat.mul_le_mul_right",
+    "Nat.mul_one",
+    "Nat.mul_zero",
+    "Nat.not_ofNat_le_one._simp_1",
+    "Nat.ofDigits",
+    "Nat.ofDigits_cons",
+    "Nat.pos_of_ne_zero",
+    "Nat.pow",
+    "Nat.pow_lt_pow_right",
+    "Nat.rawCast",
+    "Nat.strong_induction_on",
+    "Nat.succ_ne_self._simp_1",
+    "Nat.testBit",
+    "Nat.testBit_two_pow_mul_add",
+    "Nat.testBit_xor",
+    "Nat.xor_assoc",
+    "Nat.xor_lt_two_pow",
+    "Nat.zero_add",
+    "Nat.zero_le",
+    "Ne",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NonAssocCommRing.toNonAssocRing",
+    "NonAssocRing.toAddCommGroupWithOne",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalCommRing.toNonUnitalCommSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalCommSemiring.toNonUnitalSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocRing.toAddCommGroup",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "NonUnitalSemiring.toSemigroupWithZero",
+    "Not",
+    "OMA.S_oeis_a335161.a",
+    "OMA.S_oeis_a335161.nimMul",
+    "OMA.S_oeis_a335161.nimMul.eq_def",
+    "OfNat.ofNat",
+    "OfNat.ofNat_ne_one._simp_1",
+    "OfNat.ofNat_ne_zero._simp_1",
+    "OfNat.one_ne_ofNat._simp_1",
+    "OfNat.zero_ne_ofNat._simp_1",
+    "One.toOfNat1",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "PartialOrder.toPreorder",
+    "PowerSeries",
+    "PowerSeries.C",
+    "PowerSeries.X",
+    "PowerSeries.coeff",
+    "PowerSeries.coeff_C_mul",
+    "PowerSeries.coeff_C_mul_X_pow",
+    "PowerSeries.coeff_X_pow_mul'",
+    "PowerSeries.coeff_mk",
+    "PowerSeries.ext",
+    "PowerSeries.mk",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "RingHom",
+    "RingHom.id",
+    "RingHom.instFunLike",
+    "RingHom.instRingHomClass",
+    "Semigroup.toMul",
+    "SemigroupWithZero.toSemigroup",
+    "SemilinearMapClass.distribMulActionSemiHomClass",
+    "SemilinearMapClass.toAddHomClass",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toModule",
+    "Semiring.toMonoid",
+    "Semiring.toMonoidWithZero",
+    "Semiring.toNonAssocSemiring",
+    "Set",
+    "Set.instMembership",
+    "Set.ofPred",
+    "StarOrderedRing.toIsOrderedRing",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Trans.trans",
+    "True",
+    "True.intro",
+    "Unit",
+    "Zero.toOfNat0",
+    "absurd",
+    "add_zero",
+    "beq_iff_eq",
+    "bne",
+    "bne_iff_ne",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "decide_eq_true_eq",
+    "dite",
+    "eq_false",
+    "eq_false_of_decide",
+    "eq_intCast",
+    "eq_self",
+    "eq_true",
+    "id",
+    "if_pos",
+    "inferInstance",
+    "instAddNat",
+    "instBEqOfDecidableEq",
+    "instDecidableEqBool",
+    "instDecidableEqNat",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDistribOfSemiring",
+    "instHAdd",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSub",
+    "instHXorOfXorOp",
+    "instLENat",
+    "instLTNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instNatPowNat",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instPowNat",
+    "instSubNat",
+    "instTransEq_1",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "le_antisymm",
+    "le_of_le_of_eq",
+    "lowerBounds",
+    "lt_irrefl",
+    "lt_of_not_ge",
+    "lt_or_ge",
+    "lt_trans",
+    "map_add",
+    "map_sub",
+    "mul_assoc",
+    "mul_one",
+    "nonpos_iff_eq_zero._simp_1",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_mul",
+    "one_ne_zero._simp_1",
+    "pow_add",
+    "pow_one",
+    "pow_pos",
+    "pow_zero",
+    "propext",
+    "rfl",
+    "sub_mul",
+    "sub_self",
+    "sub_zero",
+    "zero_add",
+    "zero_ne_one._simp_1"
+  ]
+}
