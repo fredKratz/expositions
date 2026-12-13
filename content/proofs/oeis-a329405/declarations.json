@@ -1,0 +1,591 @@
+{
+  "proofId": "oeis-a329405",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.A329405Proof.P",
+      "kind": "def",
+      "statement": "ℕ → Finset ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.A329405Proof.S",
+      "kind": "def",
+      "statement": "List ℕ → ℕ → Set ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.A329405Proof.S_bound",
+      "kind": "theorem",
+      "statement": "∀ (l : List ℕ) (n : ℕ), l.length = n → ∃ k ∈ OMA.A329405Proof.S l n, k ≤ 6 * n + 11",
+      "deps": [
+        "OMA.A329405Proof.S",
+        "OMA.A329405Proof.cand_good",
+        "OMA.A329405Proof.exists_cand",
+        "OMA.A329405Proof.mem_S",
+        "OMA.A329405Proof.two_elems"
+      ]
+    },
+    {
+      "id": "OMA.A329405Proof.a_inj",
+      "kind": "theorem",
+      "statement": "∀ (i j : ℕ), 1 ≤ i → 1 ≤ j → OMA.S_oeis_a329405.a i = OMA.S_oeis_a329405.a j → i = j",
+      "deps": [
+        "OMA.A329405Proof.a_ne"
+      ]
+    },
+    {
+      "id": "OMA.A329405Proof.a_le",
+      "kind": "theorem",
+      "statement": "∀ (i : ℕ), OMA.S_oeis_a329405.a i ≤ 6 * i + 5",
+      "deps": [
+        "OMA.A329405Proof.a_succ_bound"
+      ]
+    },
+    {
+      "id": "OMA.A329405Proof.a_ne",
+      "kind": "theorem",
+      "statement": "∀ (i j : ℕ), 1 ≤ i → i < j → OMA.S_oeis_a329405.a i ≠ OMA.S_oeis_a329405.a j",
+      "deps": [
+        "OMA.A329405Proof.S",
+        "OMA.A329405Proof.a_succ_mem",
+        "OMA.A329405Proof.mem_S",
+        "OMA.A329405Proof.mem_pre"
+      ]
+    },
+    {
+      "id": "OMA.A329405Proof.a_pos",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), 1 ≤ n → 1 ≤ OMA.S_oeis_a329405.a n",
+      "deps": [
+        "OMA.A329405Proof.S",
+        "OMA.A329405Proof.a_succ_mem",
+        "OMA.A329405Proof.mem_S"
+      ]
+    },
+    {
+      "id": "OMA.A329405Proof.a_succ",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.S_oeis_a329405.a (n + 1) = sInf (OMA.A329405Proof.S (OMA.S_oeis_a329405.pre n) n)",
+      "deps": [
+        "OMA.A329405Proof.S",
+        "OMA.A329405Proof.pre_succ"
+      ]
+    },
+    {
+      "id": "OMA.A329405Proof.a_succ_bound",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.S_oeis_a329405.a (n + 1) ≤ 6 * n + 11",
+      "deps": [
+        "OMA.A329405Proof.S",
+        "OMA.A329405Proof.S_bound",
+        "OMA.A329405Proof.a_succ_le",
+        "OMA.A329405Proof.length_pre"
+      ]
+    },
+    {
+      "id": "OMA.A329405Proof.a_succ_le",
+      "kind": "theorem",
+      "statement": "∀ (n k : ℕ), k ∈ OMA.A329405Proof.S (OMA.S_oeis_a329405.pre n) n → OMA.S_oeis_a329405.a (n + 1) ≤ k",
+      "deps": [
+        "OMA.A329405Proof.S",
+        "OMA.A329405Proof.a_succ"
+      ]
+    },
+    {
+      "id": "OMA.A329405Proof.a_succ_mem",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.S_oeis_a329405.a (n + 1) ∈ OMA.A329405Proof.S (OMA.S_oeis_a329405.pre n) n",
+      "deps": [
+        "OMA.A329405Proof.S",
+        "OMA.A329405Proof.S_bound",
+        "OMA.A329405Proof.a_succ",
+        "OMA.A329405Proof.length_pre"
+      ]
+    },
+    {
+      "id": "OMA.A329405Proof.block",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ),\n  1 ≤ m →\n    (∀ (n : ℕ), 1 ≤ n → OMA.S_oeis_a329405.a n ≠ m) →\n      ∀ (n : ℕ),\n        ¬Nat.Prime (OMA.S_oeis_a329405.a (n + 1) + m) →\n          ¬Nat.Prime (OMA.S_oeis_a329405.a (n + 2) + m) → OMA.S_oeis_a329405.a (n + 3) < m",
+      "deps": [
+        "OMA.A329405Proof.S",
+        "OMA.A329405Proof.a_succ_le",
+        "OMA.A329405Proof.drop_pre_two",
+        "OMA.A329405Proof.mem_S",
+        "OMA.A329405Proof.mem_pre"
+      ]
+    },
+    {
+      "id": "OMA.A329405Proof.cand_good",
+      "kind": "theorem",
+      "statement": "∀ (x y j z : ℕ), z = x ∨ z = y → ¬Nat.Prime (z + ((3 * x + 8 * y) % 6 + 6 * (j + 1)))",
+      "deps": []
+    },
+    {
+      "id": "OMA.A329405Proof.drop_app",
+      "kind": "theorem",
+      "statement": "∀ (l₁ l₂ : List ℕ), List.drop l₁.length (l₁ ++ l₂) = l₂",
+      "deps": []
+    },
+    {
+      "id": "OMA.A329405Proof.drop_pre_two",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  List.drop (n + 2 - 2) (OMA.S_oeis_a329405.pre (n + 2)) = [OMA.S_oeis_a329405.a (n + 1), OMA.S_oeis_a329405.a (n + 2)]",
+      "deps": [
+        "OMA.A329405Proof.drop_app",
+        "OMA.A329405Proof.length_pre",
+        "OMA.A329405Proof.pre_two"
+      ]
+    },
+    {
+      "id": "OMA.A329405Proof.exists_cand",
+      "kind": "theorem",
+      "statement": "∀ (l : List ℕ) (c : ℕ), ∃ j ≤ l.length, c + 6 * (j + 1) ∉ l",
+      "deps": []
+    },
+    {
+      "id": "OMA.A329405Proof.idx",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.A329405Proof.idx_ge",
+      "kind": "theorem",
+      "statement": "∀ (m t : ℕ), 2 * t + 1 ≤ OMA.A329405Proof.idx m t",
+      "deps": [
+        "OMA.A329405Proof.idx"
+      ]
+    },
+    {
+      "id": "OMA.A329405Proof.idx_le",
+      "kind": "theorem",
+      "statement": "∀ (m t : ℕ), OMA.A329405Proof.idx m t ≤ 2 * t + 2",
+      "deps": [
+        "OMA.A329405Proof.idx"
+      ]
+    },
+    {
+      "id": "OMA.A329405Proof.idx_not_prime",
+      "kind": "theorem",
+      "statement": "∀ (m t : ℕ),\n  ¬Nat.Prime (OMA.S_oeis_a329405.a (OMA.A329405Proof.idx m t) + m) →\n    ¬Nat.Prime (OMA.S_oeis_a329405.a (2 * t + 1) + m) ∧ ¬Nat.Prime (OMA.S_oeis_a329405.a (2 * t + 2) + m)",
+      "deps": [
+        "OMA.A329405Proof.idx"
+      ]
+    },
+    {
+      "id": "OMA.A329405Proof.large_count",
+      "kind": "theorem",
+      "statement": "∀ (x T : ℕ), T = 4 ^ 13 → ∀ s ⊆ OMA.A329405Proof.P x, (∀ p ∈ s, T ≤ p) → 13 * s.card ≤ x",
+      "deps": [
+        "OMA.A329405Proof.P",
+        "OMA.A329405Proof.mem_P",
+        "OMA.A329405Proof.prod_P"
+      ]
+    },
+    {
+      "id": "OMA.A329405Proof.length_pre",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), (OMA.S_oeis_a329405.pre n).length = n",
+      "deps": [
+        "OMA.A329405Proof.S",
+        "OMA.A329405Proof.pre_succ"
+      ]
+    },
+    {
+      "id": "OMA.A329405Proof.mem_P",
+      "kind": "theorem",
+      "statement": "∀ {x p : ℕ}, p ∈ OMA.A329405Proof.P x ↔ p < x + 1 ∧ Nat.Prime p",
+      "deps": [
+        "OMA.A329405Proof.P"
+      ]
+    },
+    {
+      "id": "OMA.A329405Proof.mem_S",
+      "kind": "theorem",
+      "statement": "∀ {l : List ℕ} {n k : ℕ}, k ∈ OMA.A329405Proof.S l n ↔ 1 ≤ k ∧ k ∉ l ∧ ∀ x ∈ List.drop (n - 2) l, ¬Nat.Prime (x + k)",
+      "deps": [
+        "OMA.A329405Proof.S"
+      ]
+    },
+    {
+      "id": "OMA.A329405Proof.mem_pre",
+      "kind": "theorem",
+      "statement": "∀ (n k : ℕ), k ∈ OMA.S_oeis_a329405.pre n ↔ ∃ j, 1 ≤ j ∧ j ≤ n ∧ OMA.S_oeis_a329405.a j = k",
+      "deps": [
+        "OMA.A329405Proof.pre_eq_map"
+      ]
+    },
+    {
+      "id": "OMA.A329405Proof.pre_eq_map",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.S_oeis_a329405.pre n = List.map (fun i => OMA.S_oeis_a329405.a (i + 1)) (List.range n)",
+      "deps": [
+        "OMA.A329405Proof.S",
+        "OMA.A329405Proof.a_succ",
+        "OMA.A329405Proof.pre_succ"
+      ]
+    },
+    {
+      "id": "OMA.A329405Proof.pre_succ",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  OMA.S_oeis_a329405.pre (n + 1) = OMA.S_oeis_a329405.pre n ++ [sInf (OMA.A329405Proof.S (OMA.S_oeis_a329405.pre n) n)]",
+      "deps": [
+        "OMA.A329405Proof.S"
+      ]
+    },
+    {
+      "id": "OMA.A329405Proof.pre_two",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  OMA.S_oeis_a329405.pre (n + 2) =\n    OMA.S_oeis_a329405.pre n ++ [OMA.S_oeis_a329405.a (n + 1), OMA.S_oeis_a329405.a (n + 2)]",
+      "deps": [
+        "OMA.A329405Proof.S",
+        "OMA.A329405Proof.a_succ",
+        "OMA.A329405Proof.pre_succ"
+      ]
+    },
+    {
+      "id": "OMA.A329405Proof.prime_count",
+      "kind": "theorem",
+      "statement": "∀ (x : ℕ), 13 * (OMA.A329405Proof.P x).card ≤ x + 13 * (4 ^ 13 + 1)",
+      "deps": [
+        "OMA.A329405Proof.P",
+        "OMA.A329405Proof.large_count"
+      ]
+    },
+    {
+      "id": "OMA.A329405Proof.prod_P",
+      "kind": "theorem",
+      "statement": "∀ (x : ℕ), ∏ p ∈ OMA.A329405Proof.P x, p ≤ 4 ^ x",
+      "deps": [
+        "OMA.A329405Proof.P"
+      ]
+    },
+    {
+      "id": "OMA.A329405Proof.surj",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), 1 ≤ m → ∃ n, 1 ≤ n ∧ OMA.S_oeis_a329405.a n = m",
+      "deps": [
+        "OMA.A329405Proof.P",
+        "OMA.A329405Proof.a_inj",
+        "OMA.A329405Proof.a_le",
+        "OMA.A329405Proof.block",
+        "OMA.A329405Proof.idx",
+        "OMA.A329405Proof.idx_ge",
+        "OMA.A329405Proof.idx_le",
+        "OMA.A329405Proof.idx_not_prime",
+        "OMA.A329405Proof.mem_P",
+        "OMA.A329405Proof.prime_count"
+      ]
+    },
+    {
+      "id": "OMA.A329405Proof.two_elems",
+      "kind": "theorem",
+      "statement": "∀ (L : List ℕ), L.length ≤ 2 → ∃ x y, ∀ z ∈ L, z = x ∨ z = y",
+      "deps": []
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "(∀ (n : ℕ), 1 ≤ n → 1 ≤ OMA.S_oeis_a329405.a n) ∧\n  (∀ (i j : ℕ), 1 ≤ i → 1 ≤ j → OMA.S_oeis_a329405.a i = OMA.S_oeis_a329405.a j → i = j) ∧\n    ∀ (m : ℕ), 1 ≤ m → ∃ n, 1 ≤ n ∧ OMA.S_oeis_a329405.a n = m",
+      "deps": [
+        "OMA.A329405Proof.a_inj",
+        "OMA.A329405Proof.a_pos",
+        "OMA.A329405Proof.surj"
+      ]
+    }
+  ],
+  "premises": [
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.false",
+    "Bool.true",
+    "Classical.byContradiction",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.casesOn",
+    "Decidable.decide",
+    "Dvd.dvd",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Finset",
+    "Finset.card",
+    "Finset.card_image_of_injective",
+    "Finset.card_le_card",
+    "Finset.card_le_card_of_injOn",
+    "Finset.card_range",
+    "Finset.card_union_le",
+    "Finset.filter",
+    "Finset.image",
+    "Finset.instPartialOrder",
+    "Finset.instSetLike",
+    "Finset.instUnion",
+    "Finset.mem_filter",
+    "Finset.mem_image",
+    "Finset.mem_range",
+    "Finset.mem_union",
+    "Finset.pow_card_le_prod",
+    "Finset.prod",
+    "Finset.prod_le_prod_of_subset_of_one_le'",
+    "Finset.range",
+    "Function.Injective",
+    "GT.gt",
+    "HAdd.hAdd",
+    "HAppend.hAppend",
+    "HDiv.hDiv",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSub.hSub",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.rfl",
+    "InfSet.sInf",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.decLt",
+    "Int.emod_def",
+    "Int.instAdd",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instMod",
+    "Int.instMul",
+    "Int.instNatPow",
+    "Int.instNegInt",
+    "Int.instSub",
+    "Int.lt_mul_ediv_self_add",
+    "Int.mul_ediv_self_le",
+    "Int.natCast_add",
+    "Int.natCast_emod",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "LE.le",
+    "LT.lt",
+    "LT.lt.le",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.length",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_mul_nonneg",
+    "Lean.Omega.Int.ofNat_pow",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.bmod_div_term",
+    "Lean.Omega.bmod_sat",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toPosMulStrictMono",
+    "List",
+    "List.append_assoc",
+    "List.casesOn",
+    "List.cons",
+    "List.decidableBAll",
+    "List.drop",
+    "List.getLast?",
+    "List.getLast?_append",
+    "List.getLastD",
+    "List.getLastD_eq_getLast?",
+    "List.instAppend",
+    "List.instDecidableMemOfLawfulBEq",
+    "List.instMembership",
+    "List.length",
+    "List.length_append",
+    "List.length_drop",
+    "List.length_singleton",
+    "List.map",
+    "List.map_append",
+    "List.map_cons",
+    "List.map_nil",
+    "List.mem_cons",
+    "List.mem_cons._simp_1",
+    "List.mem_map",
+    "List.mem_range",
+    "List.mem_toFinset",
+    "List.nil",
+    "List.not_mem_nil._simp_1",
+    "List.range",
+    "List.range_succ",
+    "List.rec",
+    "List.toFinset",
+    "List.toFinset_card_le",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Membership.mem",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MonoidWithZero.toMulZeroOneClass",
+    "MulOne.toMul",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.toZero",
+    "MulZeroOneClass.toMulZeroClass",
+    "NPow.toPow",
+    "Nat",
+    "Nat.Prime",
+    "Nat.Prime.eq_one_or_self_of_dvd",
+    "Nat.Prime.one_lt",
+    "Nat.add_sub_cancel",
+    "Nat.casesAuxOn",
+    "Nat.cast",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableExistsLE",
+    "Nat.decidablePrime",
+    "Nat.decidable_dvd",
+    "Nat.emod_pos_of_not_dvd",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instCharZero",
+    "Nat.instCommMonoid",
+    "Nat.instCommSemiring",
+    "Nat.instDvd",
+    "Nat.instInfSet",
+    "Nat.instLawfulBEq",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMonoidWithZero",
+    "Nat.instMulLeftMono",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.instZeroLEOneClass",
+    "Nat.le_of_not_lt",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.mod_eq_zero_of_dvd",
+    "Nat.pow_le_pow_right",
+    "Nat.recAux",
+    "Nat.sInf_le",
+    "Nat.sInf_mem",
+    "Nat.sub_add_cancel",
+    "Nat.succ",
+    "Ne",
+    "Neg.neg",
+    "Not",
+    "OMA.S_oeis_a329405.a",
+    "OMA.S_oeis_a329405.pre",
+    "OfNat.ofNat",
+    "Option",
+    "Option.getD",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "PartialOrder.toPreorder",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Set",
+    "Set.InjOn",
+    "Set.instMembership",
+    "Set.ofPred",
+    "SetLike.coe",
+    "SetLike.instMembership",
+    "StarOrderedRing.toIsOrderedRing",
+    "True",
+    "Union.union",
+    "Zero.toOfNat0",
+    "absurd",
+    "congrArg",
+    "congrFun'",
+    "dite",
+    "eq_self",
+    "id",
+    "if_neg",
+    "if_pos",
+    "instAddNat",
+    "instBEqOfDecidableEq",
+    "instDecidableEqBool",
+    "instDecidableEqNat",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instHAdd",
+    "instHAppendOfAppend",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSub",
+    "instLENat",
+    "instLTNat",
+    "instMulNat",
+    "instNatCastInt",
+    "instNatPowNat",
+    "instOfNat",
+    "instOfNatNat",
+    "instPowNat",
+    "instSubNat",
+    "ite",
+    "le_of_le_of_eq",
+    "le_trans",
+    "lt_trichotomy",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "or_false",
+    "or_self",
+    "pow_mul",
+    "pow_pos",
+    "pow_succ",
+    "primorial_le_four_pow",
+    "propext",
+    "rfl"
+  ]
+}
