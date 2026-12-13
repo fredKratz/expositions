@@ -1,0 +1,583 @@
+{
+  "proofId": "oeis-a327464",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.S_oeis_a327464.advance",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ",
+      "deps": [
+        "OMA.S_oeis_a327464.step"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a327464.advance_sound",
+      "kind": "theorem",
+      "statement": "∀ (k i : ℕ), 1 ≤ i → OMA.S_oeis_a327464.advance i (OMA.S_oeis_a327464.fast i) k = OMA.S_oeis_a327464.fast (i + k)",
+      "deps": [
+        "OMA.S_oeis_a327464.advance",
+        "OMA.S_oeis_a327464.fast",
+        "OMA.S_oeis_a327464.step",
+        "OMA.S_oeis_a327464.step_fast"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a327464.agrees",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.S_oeis_a327464.a n = OMA.S_oeis_a327464.fast n",
+      "deps": [
+        "OMA.S_oeis_a327464.candidate",
+        "OMA.S_oeis_a327464.fast",
+        "OMA.S_oeis_a327464.fast_bound",
+        "OMA.S_oeis_a327464.least_candidate",
+        "OMA.S_oeis_a327464.primeFlag",
+        "OMA.S_oeis_a327464.primeFlag_eq_decide",
+        "OMA.S_oeis_a327464.qualifies"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a327464.candidate",
+      "kind": "def",
+      "statement": "Bool → ℕ → ℕ",
+      "deps": [
+        "OMA.S_oeis_a327464.compositeTable",
+        "OMA.S_oeis_a327464.primeTable"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a327464.certificates",
+      "kind": "theorem",
+      "statement": "∀ (j : Fin 42),\n  OMA.S_oeis_a327464.advance (1 + 21 * ↑j) (OMA.S_oeis_a327464.checkpoint ↑j) 21 =\n      OMA.S_oeis_a327464.checkpoint (↑j + 1) ∧\n    OMA.S_oeis_a327464.scan (1 + 21 * ↑j) (OMA.S_oeis_a327464.checkpoint ↑j) 20 = true",
+      "deps": [
+        "OMA.S_oeis_a327464.advance",
+        "OMA.S_oeis_a327464.checkpoint",
+        "OMA.S_oeis_a327464.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a327464.checkEntry",
+      "kind": "def",
+      "statement": "ℕ → Bool → Bool",
+      "deps": [
+        "OMA.S_oeis_a327464.candidate",
+        "OMA.S_oeis_a327464.instDecidableQualifies",
+        "OMA.S_oeis_a327464.qualifies"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a327464.checkpoint",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a327464.compositeTable",
+      "kind": "def",
+      "statement": "List ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a327464.earlier",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), 1 ≤ n → n < 883 → OMA.S_oeis_a327464.fast n < 107",
+      "deps": [
+        "OMA.S_oeis_a327464.advance",
+        "OMA.S_oeis_a327464.certificates",
+        "OMA.S_oeis_a327464.checkpoint",
+        "OMA.S_oeis_a327464.fast",
+        "OMA.S_oeis_a327464.fast_checkpoint",
+        "OMA.S_oeis_a327464.scan",
+        "OMA.S_oeis_a327464.scan_sound"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a327464.fast",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "OMA.S_oeis_a327464.step"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a327464.fast_bound",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.S_oeis_a327464.fast n ≤ 107",
+      "deps": [
+        "OMA.S_oeis_a327464.fast",
+        "OMA.S_oeis_a327464.fast_valid",
+        "OMA.S_oeis_a327464.state_bound"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a327464.fast_checkpoint",
+      "kind": "theorem",
+      "statement": "∀ j ≤ 42, OMA.S_oeis_a327464.fast (1 + 21 * j) = OMA.S_oeis_a327464.checkpoint j",
+      "deps": [
+        "OMA.S_oeis_a327464.advance",
+        "OMA.S_oeis_a327464.advance_sound",
+        "OMA.S_oeis_a327464.certificates",
+        "OMA.S_oeis_a327464.checkpoint",
+        "OMA.S_oeis_a327464.fast",
+        "OMA.S_oeis_a327464.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a327464.fast_valid",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), OMA.S_oeis_a327464.fast (m + 4) ∈ OMA.S_oeis_a327464.states ((m + 4) % 6)",
+      "deps": [
+        "OMA.S_oeis_a327464.candidate",
+        "OMA.S_oeis_a327464.fast",
+        "OMA.S_oeis_a327464.primeFlag",
+        "OMA.S_oeis_a327464.primeFlag_eq_decide",
+        "OMA.S_oeis_a327464.prime_case",
+        "OMA.S_oeis_a327464.state_bound",
+        "OMA.S_oeis_a327464.states",
+        "OMA.S_oeis_a327464.step",
+        "OMA.S_oeis_a327464.step_fast",
+        "OMA.S_oeis_a327464.transition"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a327464.instDecidableQualifies",
+      "kind": "def",
+      "statement": "(b : Bool) → (m k : ℕ) → Decidable (OMA.S_oeis_a327464.qualifies b m k)",
+      "deps": [
+        "OMA.S_oeis_a327464.qualifies"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a327464.least_candidate",
+      "kind": "theorem",
+      "statement": "∀ (b : Bool), ∀ m ≤ 107, sInf {k | OMA.S_oeis_a327464.qualifies b m k} = OMA.S_oeis_a327464.candidate b m",
+      "deps": [
+        "OMA.S_oeis_a327464.candidate",
+        "OMA.S_oeis_a327464.qualifies",
+        "OMA.S_oeis_a327464.tables_correct"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a327464.primeFlag",
+      "kind": "def",
+      "statement": "ℕ → Bool",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a327464.primeFlag_eq_decide",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.S_oeis_a327464.primeFlag n = decide (Nat.Prime n)",
+      "deps": [
+        "OMA.S_oeis_a327464.primeFlag",
+        "OMA.S_oeis_a327464.primeFlag_true"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a327464.primeFlag_true",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.S_oeis_a327464.primeFlag n = true ↔ Nat.Prime n",
+      "deps": [
+        "OMA.S_oeis_a327464.primeFlag"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a327464.primeTable",
+      "kind": "def",
+      "statement": "List ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a327464.prime_case",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), 4 ≤ n → Nat.Prime (n + 1) → n % 6 = 0 ∨ n % 6 = 4",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a327464.qualifies",
+      "kind": "def",
+      "statement": "Bool → ℕ → ℕ → Prop",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a327464.reaches",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a327464.fast 883 = 107",
+      "deps": [
+        "OMA.S_oeis_a327464.checkpoint",
+        "OMA.S_oeis_a327464.fast",
+        "OMA.S_oeis_a327464.fast_checkpoint"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a327464.scan",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → Bool",
+      "deps": [
+        "OMA.S_oeis_a327464.step"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a327464.scan_sound",
+      "kind": "theorem",
+      "statement": "∀ (k i : ℕ),\n  1 ≤ i →\n    OMA.S_oeis_a327464.scan i (OMA.S_oeis_a327464.fast i) k = true → ∀ j ≤ k, OMA.S_oeis_a327464.fast (i + j) < 107",
+      "deps": [
+        "OMA.S_oeis_a327464.fast",
+        "OMA.S_oeis_a327464.scan",
+        "OMA.S_oeis_a327464.step",
+        "OMA.S_oeis_a327464.step_fast"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a327464.state_bound",
+      "kind": "theorem",
+      "statement": "∀ (r v : ℕ), r < 6 → v ∈ OMA.S_oeis_a327464.states r → v ≤ 107",
+      "deps": [
+        "OMA.S_oeis_a327464.states",
+        "OMA.S_oeis_a327464.states_bounded"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a327464.states",
+      "kind": "def",
+      "statement": "ℕ → List ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a327464.states_bounded",
+      "kind": "theorem",
+      "statement": "∀ (r : Fin 6), ((OMA.S_oeis_a327464.states ↑r).all fun v => decide (v ≤ 107)) = true",
+      "deps": [
+        "OMA.S_oeis_a327464.states"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a327464.step",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": [
+        "OMA.S_oeis_a327464.candidate",
+        "OMA.S_oeis_a327464.primeFlag"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a327464.step_fast",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), 1 ≤ n → OMA.S_oeis_a327464.fast (n + 1) = OMA.S_oeis_a327464.step (n + 1) (OMA.S_oeis_a327464.fast n)",
+      "deps": [
+        "OMA.S_oeis_a327464.fast",
+        "OMA.S_oeis_a327464.step"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a327464.tables_checked",
+      "kind": "theorem",
+      "statement": "((List.range 108).all fun m => OMA.S_oeis_a327464.checkEntry m false && OMA.S_oeis_a327464.checkEntry m true) = true",
+      "deps": [
+        "OMA.S_oeis_a327464.checkEntry"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a327464.tables_correct",
+      "kind": "theorem",
+      "statement": "∀ (b : Bool) (m : Fin 108),\n  OMA.S_oeis_a327464.qualifies b (↑m) (OMA.S_oeis_a327464.candidate b ↑m) ∧\n    ∀ (gap : Fin (OMA.S_oeis_a327464.candidate b ↑m - (↑m + 1))), ¬OMA.S_oeis_a327464.qualifies b (↑m) (↑m + 1 + ↑gap)",
+      "deps": [
+        "OMA.S_oeis_a327464.candidate",
+        "OMA.S_oeis_a327464.checkEntry",
+        "OMA.S_oeis_a327464.instDecidableQualifies",
+        "OMA.S_oeis_a327464.qualifies",
+        "OMA.S_oeis_a327464.tables_checked"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a327464.transition",
+      "kind": "theorem",
+      "statement": "∀ (r : Fin 6) (m : Fin 108) (b : Bool),\n  ↑m ∈ OMA.S_oeis_a327464.states ↑r →\n    (b = true → ↑r = 0 ∨ ↑r = 4) →\n      OMA.S_oeis_a327464.rev5 (OMA.S_oeis_a327464.candidate b ↑m) ∈ OMA.S_oeis_a327464.states ((↑r + 1) % 6)",
+      "deps": [
+        "OMA.S_oeis_a327464.candidate",
+        "OMA.S_oeis_a327464.states",
+        "OMA.S_oeis_a327464.transition_table"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a327464.transition_table",
+      "kind": "theorem",
+      "statement": "∀ (r : Fin 6),\n  ((OMA.S_oeis_a327464.states ↑r).all fun m =>\n      decide\n        (OMA.S_oeis_a327464.rev5 (OMA.S_oeis_a327464.candidate false m) ∈ OMA.S_oeis_a327464.states ((↑r + 1) % 6) ∧\n          (↑r = 0 ∨ ↑r = 4 →\n            OMA.S_oeis_a327464.rev5 (OMA.S_oeis_a327464.candidate true m) ∈\n              OMA.S_oeis_a327464.states ((↑r + 1) % 6)))) =\n    true",
+      "deps": [
+        "OMA.S_oeis_a327464.candidate",
+        "OMA.S_oeis_a327464.states"
+      ]
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "(∀ (n : ℕ), 1 ≤ n → OMA.S_oeis_a327464.a n ≤ 107) ∧\n  OMA.S_oeis_a327464.a 883 = 107 ∧ ∀ (n : ℕ), 1 ≤ n → n < 883 → OMA.S_oeis_a327464.a n < 107",
+      "deps": [
+        "OMA.S_oeis_a327464.agrees",
+        "OMA.S_oeis_a327464.earlier",
+        "OMA.S_oeis_a327464.fast",
+        "OMA.S_oeis_a327464.fast_bound",
+        "OMA.S_oeis_a327464.reaches"
+      ]
+    }
+  ],
+  "premises": [
+    "AddMonoid.toAddZeroClass",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.and",
+    "Bool.and_eq_true",
+    "Bool.casesOn",
+    "Bool.ctorIdx",
+    "Bool.false",
+    "Bool.not",
+    "Bool.not_eq_eq_eq_not._simp_1",
+    "Bool.not_true",
+    "Bool.true",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "Decidable.decide.congr_simp",
+    "Dvd.dvd",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.ndrec_symm",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Fin",
+    "Fin.fintype",
+    "Fin.isLt",
+    "Fin.mk",
+    "Fin.val",
+    "Finset",
+    "Finset.instSetLike",
+    "Fintype.complete",
+    "Fintype.elems",
+    "GT.gt",
+    "GetElem?.getElem?",
+    "HAdd.hAdd",
+    "HDiv.hDiv",
+    "HEq",
+    "HEq.refl",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HSub.hSub",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "InfSet.sInf",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.decLt",
+    "Int.emod_def",
+    "Int.instAdd",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instMod",
+    "Int.instMul",
+    "Int.instNegInt",
+    "Int.instSub",
+    "Int.lt_mul_ediv_self_add",
+    "Int.mul_ediv_self_le",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_emod",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "LE.le",
+    "LT.lt",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.length",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_mul_nonneg",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.and_not_not_of_not_or",
+    "Lean.Omega.bmod_div_term",
+    "Lean.Omega.bmod_sat",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "List",
+    "List.Mem",
+    "List.Mem.casesOn",
+    "List.Mem.head",
+    "List.Mem.tail",
+    "List.all",
+    "List.all_eq_true",
+    "List.cons",
+    "List.cons.noConfusion",
+    "List.ctorIdx",
+    "List.decidableBAll",
+    "List.finRange",
+    "List.instDecidableMemOfLawfulBEq",
+    "List.instGetElem?NatLtLength",
+    "List.instMembership",
+    "List.length",
+    "List.mem_range",
+    "List.nil",
+    "List.range",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Tactic.IntervalCases.of_not_le_left",
+    "Membership.mem",
+    "Nat",
+    "Nat.Prime",
+    "Nat.below",
+    "Nat.brecOn",
+    "Nat.casesAuxOn",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableForallFin",
+    "Nat.decidablePrime",
+    "Nat.dvd_iff_mod_eq_zero",
+    "Nat.emod_pos_of_not_dvd",
+    "Nat.ge_of_not_lt",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instDiv",
+    "Nat.instDvd",
+    "Nat.instInfSet",
+    "Nat.instLawfulBEq",
+    "Nat.instMod",
+    "Nat.instPartialOrder",
+    "Nat.le_of_lt",
+    "Nat.le_of_not_lt",
+    "Nat.le_refl",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.mod_eq_zero_of_dvd",
+    "Nat.mod_lt",
+    "Nat.prime_def_le_sqrt",
+    "Nat.prime_dvd_prime_iff_eq",
+    "Nat.prime_three",
+    "Nat.prime_two",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.sInf_le",
+    "Nat.sInf_mem",
+    "Nat.sqrt",
+    "Nat.succ",
+    "Nat.zero_le",
+    "Ne",
+    "Neg.neg",
+    "Not",
+    "OMA.S_oeis_a327464.a",
+    "OMA.S_oeis_a327464.nextComposite",
+    "OMA.S_oeis_a327464.nextPrime",
+    "OMA.S_oeis_a327464.rev5",
+    "OfNat.ofNat",
+    "Option.getD",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "Or.resolve_left",
+    "PartialOrder.toPreorder",
+    "Preorder.toLE",
+    "Set",
+    "Set.Nonempty",
+    "Set.instMembership",
+    "Set.ofPred",
+    "SetLike.instMembership",
+    "True",
+    "Unit",
+    "Unit.unit",
+    "add_zero",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "decide_eq_false_iff_not._simp_1",
+    "decide_eq_true_eq",
+    "decide_false",
+    "decide_true",
+    "dite",
+    "eq_false",
+    "eq_of_heq",
+    "eq_self",
+    "eq_true",
+    "forall_congr",
+    "forall_prop_decidable",
+    "gt_iff_lt._simp_1",
+    "id",
+    "if_false",
+    "if_true",
+    "implies_congr",
+    "inferInstance",
+    "instAddNat",
+    "instBEqOfDecidableEq",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqNat",
+    "instDecidableFalse",
+    "instDecidableIte",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDecidableTrue",
+    "instHAdd",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHSub",
+    "instLENat",
+    "instLTNat",
+    "instMulNat",
+    "instNatCastInt",
+    "instOfNat",
+    "instOfNatNat",
+    "instSubNat",
+    "ite",
+    "ite_congr",
+    "le_antisymm",
+    "le_of_le_of_eq",
+    "noConfusion_of_Nat",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "propext",
+    "rfl"
+  ]
+}
