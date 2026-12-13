@@ -1,0 +1,2820 @@
+{
+  "proofId": "oeis-a310040",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "GalCert.Base",
+      "kind": "other",
+      "statement": "ℕ → Type",
+      "deps": [
+        "GalCert.Base.mk"
+      ]
+    },
+    {
+      "id": "GalCert.Base.dflt",
+      "kind": "def",
+      "statement": "{m : ℕ} → [NeZero m] → GalCert.Base m",
+      "deps": [
+        "GalCert.Base",
+        "GalCert.Base.mk",
+        "GalCert.Rule"
+      ]
+    },
+    {
+      "id": "GalCert.Base.i",
+      "kind": "def",
+      "statement": "{m : ℕ} → GalCert.Base m → Fin m",
+      "deps": [
+        "GalCert.Base"
+      ]
+    },
+    {
+      "id": "GalCert.Base.mk",
+      "kind": "other",
+      "statement": "{m : ℕ} → ℤ → ℤ → Fin m → ℕ → List (List GalCert.Rule) → List GalCert.Rule → GalCert.Base m",
+      "deps": [
+        "GalCert.Base",
+        "GalCert.Rule"
+      ]
+    },
+    {
+      "id": "GalCert.Base.out",
+      "kind": "def",
+      "statement": "{m : ℕ} → GalCert.Base m → List (List GalCert.Rule)",
+      "deps": [
+        "GalCert.Base",
+        "GalCert.Rule"
+      ]
+    },
+    {
+      "id": "GalCert.Base.pred",
+      "kind": "def",
+      "statement": "{m : ℕ} → GalCert.Base m → List GalCert.Rule",
+      "deps": [
+        "GalCert.Base",
+        "GalCert.Rule"
+      ]
+    },
+    {
+      "id": "GalCert.Base.v",
+      "kind": "def",
+      "statement": "{m : ℕ} → GalCert.Base m → ℕ",
+      "deps": [
+        "GalCert.Base"
+      ]
+    },
+    {
+      "id": "GalCert.Base.x",
+      "kind": "def",
+      "statement": "{m : ℕ} → GalCert.Base m → ℤ",
+      "deps": [
+        "GalCert.Base"
+      ]
+    },
+    {
+      "id": "GalCert.Base.y",
+      "kind": "def",
+      "statement": "{m : ℕ} → GalCert.Base m → ℤ",
+      "deps": [
+        "GalCert.Base"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg",
+      "kind": "other",
+      "statement": "ℕ → Type",
+      "deps": [
+        "GalCert.Cfg.mk"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.A",
+      "kind": "def",
+      "statement": "{m : ℕ} → [NeZero m] → GalCert.Cfg m → ℕ → ℕ",
+      "deps": [
+        "GalCert.Base",
+        "GalCert.Cfg",
+        "GalCert.Cfg.pcard",
+        "GalCert.Cfg.reg",
+        "GalCert.Cfg.regs",
+        "GalCert.Region",
+        "GalCert.Region.bases"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.A.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} [inst : NeZero m] (C C_1 : GalCert.Cfg m), C = C_1 → ∀ (n n_1 : ℕ), n = n_1 → C.A n = C_1.A n_1",
+      "deps": [
+        "GalCert.Cfg",
+        "GalCert.Cfg.A"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.A_rec",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} [inst : NeZero m] {C : GalCert.Cfg m},\n  C.check = true →\n    ∀ {V : ℕ},\n      (∀ r < C.regs.length, ∀ b < (C.reg r).bases.length, (C.bas r b).v ≤ V) →\n        ∀ {n : ℕ}, V < n → C.A (n + 2 * C.L) + C.A n = 2 * C.A (n + C.L)",
+      "deps": [
+        "GalCert.Base",
+        "GalCert.Base.v",
+        "GalCert.Cfg",
+        "GalCert.Cfg.A",
+        "GalCert.Cfg.Facts",
+        "GalCert.Cfg.Facts.Lpos",
+        "GalCert.Cfg.L",
+        "GalCert.Cfg.bas",
+        "GalCert.Cfg.check",
+        "GalCert.Cfg.facts",
+        "GalCert.Cfg.pcard",
+        "GalCert.Cfg.pcard_rec",
+        "GalCert.Cfg.reg",
+        "GalCert.Cfg.regs",
+        "GalCert.Region",
+        "GalCert.Region.bases"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.Facts",
+      "kind": "other",
+      "statement": "{m : ℕ} → [NeZero m] → GalCert.Cfg m → Prop",
+      "deps": [
+        "GalCert.Cfg",
+        "GalCert.Cfg.Facts.mk"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.Facts.Lpos",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} [inst : NeZero m] {C : GalCert.Cfg m}, C.Facts → 0 < C.L",
+      "deps": [
+        "GalCert.Cfg",
+        "GalCert.Cfg.Facts",
+        "GalCert.Cfg.L"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.Facts.b0",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} [inst : NeZero m] {C : GalCert.Cfg m}, C.Facts → C.b0 < (C.reg C.r0).bases.length",
+      "deps": [
+        "GalCert.Base",
+        "GalCert.Cfg",
+        "GalCert.Cfg.Facts",
+        "GalCert.Cfg.b0",
+        "GalCert.Cfg.r0",
+        "GalCert.Cfg.reg",
+        "GalCert.Region.bases"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.Facts.base",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} [inst : NeZero m] {C : GalCert.Cfg m},\n  C.Facts → ∀ r < C.regs.length, ∀ b < (C.reg r).bases.length, C.okBase r b = true",
+      "deps": [
+        "GalCert.Base",
+        "GalCert.Cfg",
+        "GalCert.Cfg.Facts",
+        "GalCert.Cfg.okBase",
+        "GalCert.Cfg.reg",
+        "GalCert.Cfg.regs",
+        "GalCert.Region",
+        "GalCert.Region.bases"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.Facts.cert",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} [inst : NeZero m] {C : GalCert.Cfg m},\n  C.Facts → ∀ r1 < C.regs.length, ∀ r2 < C.regs.length, r1 ≠ r2 → C.hasCert r1 r2 = true",
+      "deps": [
+        "GalCert.Cfg",
+        "GalCert.Cfg.Facts",
+        "GalCert.Cfg.hasCert",
+        "GalCert.Cfg.regs",
+        "GalCert.Region"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.Facts.d0",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} [inst : NeZero m] {C : GalCert.Cfg m}, C.Facts → C.dec C.r0 C.b0 0 0 = C.x0",
+      "deps": [
+        "GalCert.Cfg",
+        "GalCert.Cfg.Facts",
+        "GalCert.Cfg.b0",
+        "GalCert.Cfg.dec",
+        "GalCert.Cfg.r0",
+        "GalCert.Cfg.x0"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.Facts.mk",
+      "kind": "other",
+      "statement": "∀ {m : ℕ} [inst : NeZero m] {C : GalCert.Cfg m},\n  0 < C.L →\n    C.r0 < C.regs.length →\n      C.b0 < (C.reg C.r0).bases.length →\n        (C.bas C.r0 C.b0).v = 0 →\n          C.dec C.r0 C.b0 0 0 = C.x0 →\n            (∀ r < C.regs.length, GalCert.Cfg.okRegCoord (C.reg r) = true) →\n              (∀ r < C.regs.length, ∀ b < (C.reg r).bases.length, C.okBase r b = true) →\n                (∀ r1 < C.regs.length, ∀ r2 < C.regs.length, r1 ≠ r2 → C.hasCert r1 r2 = true) → C.Facts",
+      "deps": [
+        "GalCert.Base",
+        "GalCert.Base.v",
+        "GalCert.Cfg",
+        "GalCert.Cfg.Facts",
+        "GalCert.Cfg.L",
+        "GalCert.Cfg.b0",
+        "GalCert.Cfg.bas",
+        "GalCert.Cfg.dec",
+        "GalCert.Cfg.hasCert",
+        "GalCert.Cfg.okBase",
+        "GalCert.Cfg.okRegCoord",
+        "GalCert.Cfg.r0",
+        "GalCert.Cfg.reg",
+        "GalCert.Cfg.regs",
+        "GalCert.Cfg.x0",
+        "GalCert.Region",
+        "GalCert.Region.bases"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.Facts.r0",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} [inst : NeZero m] {C : GalCert.Cfg m}, C.Facts → C.r0 < C.regs.length",
+      "deps": [
+        "GalCert.Cfg",
+        "GalCert.Cfg.Facts",
+        "GalCert.Cfg.r0",
+        "GalCert.Cfg.regs",
+        "GalCert.Region"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.Facts.reg",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} [inst : NeZero m] {C : GalCert.Cfg m}, C.Facts → ∀ r < C.regs.length, GalCert.Cfg.okRegCoord (C.reg r) = true",
+      "deps": [
+        "GalCert.Cfg",
+        "GalCert.Cfg.Facts",
+        "GalCert.Cfg.okRegCoord",
+        "GalCert.Cfg.reg",
+        "GalCert.Cfg.regs",
+        "GalCert.Region"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.Facts.v0",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} [inst : NeZero m] {C : GalCert.Cfg m}, C.Facts → (C.bas C.r0 C.b0).v = 0",
+      "deps": [
+        "GalCert.Base.v",
+        "GalCert.Cfg",
+        "GalCert.Cfg.Facts",
+        "GalCert.Cfg.b0",
+        "GalCert.Cfg.bas",
+        "GalCert.Cfg.r0"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.L",
+      "kind": "def",
+      "statement": "{m : ℕ} → GalCert.Cfg m → ℕ",
+      "deps": [
+        "GalCert.Cfg"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.Sph",
+      "kind": "def",
+      "statement": "{m : ℕ} → [NeZero m] → GalCert.Cfg m → ℕ → Finset (ℕ × ℕ × ℕ × ℕ)",
+      "deps": [
+        "GalCert.Base",
+        "GalCert.Cfg",
+        "GalCert.Cfg.piece",
+        "GalCert.Cfg.reg",
+        "GalCert.Cfg.regs",
+        "GalCert.Region",
+        "GalCert.Region.bases"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.Valid",
+      "kind": "def",
+      "statement": "{m : ℕ} → GalCert.Cfg m → ℕ → ℕ → ℕ → ℕ → Prop",
+      "deps": [
+        "GalCert.Base",
+        "GalCert.Cfg",
+        "GalCert.Cfg.reg",
+        "GalCert.Cfg.regs",
+        "GalCert.Region",
+        "GalCert.Region.bases",
+        "GalCert.Region.kind"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.adj",
+      "kind": "def",
+      "statement": "{m : ℕ} → GalCert.Cfg m → Fin m → List (ℤ × ℤ × Fin m)",
+      "deps": [
+        "GalCert.Cfg"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.aff_eq",
+      "kind": "theorem",
+      "statement": "∀ {vB vB' L ka kb kc ja jb jc kk jj K1 J1 : ℕ},\n  L * (ka + ja) = L * kk →\n    L * (kb + jb) = L * jj →\n      vB' + L * (kc + jc) + 1 = vB + L * (kk + jj) →\n        vB' + L * (ka * K1 + kb * J1 + kc + (ja * K1 + jb * J1 + jc)) + 1 = vB + L * (kk * K1 + kk + (jj * J1 + jj))",
+      "deps": []
+    },
+    {
+      "id": "GalCert.Cfg.aff_le",
+      "kind": "theorem",
+      "statement": "∀ {vB vB' L ka kb kc ja jb jc kk jj K1 J1 : ℕ},\n  L * (ka + ja) ≤ L * kk →\n    L * (kb + jb) ≤ L * jj →\n      vB' + L * (kc + jc) ≤ vB + L * (kk + jj) + 1 →\n        vB' + L * (ka * K1 + kb * J1 + kc + (ja * K1 + jb * J1 + jc)) ≤ vB + L * (kk * K1 + kk + (jj * J1 + jj)) + 1",
+      "deps": []
+    },
+    {
+      "id": "GalCert.Cfg.all_range",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ → Bool} {n : ℕ}, (List.range n).all p = true → ∀ {i : ℕ}, i < n → p i = true",
+      "deps": []
+    },
+    {
+      "id": "GalCert.Cfg.b0",
+      "kind": "def",
+      "statement": "{m : ℕ} → GalCert.Cfg m → ℕ",
+      "deps": [
+        "GalCert.Cfg"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.ball_iff",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} [inst : NeZero m] {C : GalCert.Cfg m},\n  C.check = true →\n    ∀ (n : ℕ) (x : ℤ × ℤ × Fin m),\n      x ∈ GalCert.ball C.adj C.x0 n ↔ ∃ r b k j, C.Valid r b k j ∧ C.val r b k j ≤ n ∧ C.dec r b k j = x",
+      "deps": [
+        "GalCert.Base",
+        "GalCert.Base.i",
+        "GalCert.Base.v",
+        "GalCert.Cfg",
+        "GalCert.Cfg.Facts",
+        "GalCert.Cfg.Facts.b0",
+        "GalCert.Cfg.Facts.d0",
+        "GalCert.Cfg.Facts.r0",
+        "GalCert.Cfg.Facts.v0",
+        "GalCert.Cfg.L",
+        "GalCert.Cfg.Valid",
+        "GalCert.Cfg.adj",
+        "GalCert.Cfg.b0",
+        "GalCert.Cfg.bas",
+        "GalCert.Cfg.check",
+        "GalCert.Cfg.dec",
+        "GalCert.Cfg.facts",
+        "GalCert.Cfg.mem_nbrs",
+        "GalCert.Cfg.out_sound",
+        "GalCert.Cfg.pred_sound",
+        "GalCert.Cfg.r0",
+        "GalCert.Cfg.reg",
+        "GalCert.Cfg.regs",
+        "GalCert.Cfg.val",
+        "GalCert.Cfg.val_zero",
+        "GalCert.Cfg.x0",
+        "GalCert.Region",
+        "GalCert.Region.bases",
+        "GalCert.Region.kind",
+        "GalCert.ball",
+        "GalCert.edflt",
+        "GalCert.nbrs",
+        "GalCert.sh"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.ball_mono",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} [NeZero m] {C : GalCert.Cfg m} (n : ℕ), GalCert.ball C.adj C.x0 n ⊆ GalCert.ball C.adj C.x0 (n + 1)",
+      "deps": [
+        "GalCert.Cfg",
+        "GalCert.Cfg.adj",
+        "GalCert.Cfg.x0",
+        "GalCert.ball",
+        "GalCert.nbrs"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.bas",
+      "kind": "def",
+      "statement": "{m : ℕ} → [NeZero m] → GalCert.Cfg m → ℕ → ℕ → GalCert.Base m",
+      "deps": [
+        "GalCert.Base",
+        "GalCert.Base.dflt",
+        "GalCert.Cfg",
+        "GalCert.Cfg.reg",
+        "GalCert.Region.bases"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.bas.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} [inst : NeZero m] (C C_1 : GalCert.Cfg m),\n  C = C_1 → ∀ (r r_1 : ℕ), r = r_1 → ∀ (b b_1 : ℕ), b = b_1 → C.bas r b = C_1.bas r_1 b_1",
+      "deps": [
+        "GalCert.Base",
+        "GalCert.Cfg",
+        "GalCert.Cfg.bas"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.card_Sph",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} [inst : NeZero m] {C : GalCert.Cfg m}, 0 < C.L → ∀ (n : ℕ), (C.Sph n).card = C.A n",
+      "deps": [
+        "GalCert.Base",
+        "GalCert.Cfg",
+        "GalCert.Cfg.A",
+        "GalCert.Cfg.L",
+        "GalCert.Cfg.Sph",
+        "GalCert.Cfg.card_piece",
+        "GalCert.Cfg.lsum_range",
+        "GalCert.Cfg.pcard",
+        "GalCert.Cfg.piece",
+        "GalCert.Cfg.piece_fst",
+        "GalCert.Cfg.reg",
+        "GalCert.Cfg.regs",
+        "GalCert.Region",
+        "GalCert.Region.bases"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.card_piece",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} [inst : NeZero m] {C : GalCert.Cfg m} (r b n : ℕ), (C.piece r b n).card = C.pcard r b n",
+      "deps": [
+        "GalCert.Base.v",
+        "GalCert.Cfg",
+        "GalCert.Cfg.L",
+        "GalCert.Cfg.bas",
+        "GalCert.Cfg.emb_inj",
+        "GalCert.Cfg.pcard",
+        "GalCert.Cfg.piece",
+        "GalCert.Cfg.reg",
+        "GalCert.Region.kind"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.card_step",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} [inst : NeZero m] {C : GalCert.Cfg m},\n  C.check = true →\n    ∀ (n : ℕ), ↑(GalCert.ball C.adj C.x0 (n + 1)).card - ↑(GalCert.ball C.adj C.x0 n).card = ↑(C.A (n + 1))",
+      "deps": [
+        "GalCert.Cfg",
+        "GalCert.Cfg.A",
+        "GalCert.Cfg.Facts",
+        "GalCert.Cfg.Facts.Lpos",
+        "GalCert.Cfg.Sph",
+        "GalCert.Cfg.Valid",
+        "GalCert.Cfg.adj",
+        "GalCert.Cfg.ball_mono",
+        "GalCert.Cfg.card_Sph",
+        "GalCert.Cfg.check",
+        "GalCert.Cfg.dec",
+        "GalCert.Cfg.dec_inj",
+        "GalCert.Cfg.facts",
+        "GalCert.Cfg.mem_Sph",
+        "GalCert.Cfg.sphere_eq",
+        "GalCert.Cfg.val",
+        "GalCert.Cfg.x0",
+        "GalCert.ball"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.cert_sum",
+      "kind": "theorem",
+      "statement": "∀ (x y : ℤ) (l : List (Bool × ℕ × ℕ)) (tf : Bool → ℕ → ℤ × ℤ × ℤ),\n  (∀ t ∈ l, (tf t.1 t.2.1).2.2 ≤ (tf t.1 t.2.1).1 * x + (tf t.1 t.2.1).2.1 * y) →\n    (List.map (fun t => ↑t.2.2 * (tf t.1 t.2.1).2.2) l).sum ≤\n      x * (List.map (fun t => ↑t.2.2 * (tf t.1 t.2.1).1) l).sum +\n        y * (List.map (fun t => ↑t.2.2 * (tf t.1 t.2.1).2.1) l).sum",
+      "deps": []
+    },
+    {
+      "id": "GalCert.Cfg.certs",
+      "kind": "def",
+      "statement": "{m : ℕ} → GalCert.Cfg m → List (List (List (Bool × ℕ × ℕ)))",
+      "deps": [
+        "GalCert.Cfg"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.check",
+      "kind": "def",
+      "statement": "{m : ℕ} → [NeZero m] → GalCert.Cfg m → Bool",
+      "deps": [
+        "GalCert.Base",
+        "GalCert.Base.v",
+        "GalCert.Cfg",
+        "GalCert.Cfg.L",
+        "GalCert.Cfg.b0",
+        "GalCert.Cfg.bas",
+        "GalCert.Cfg.dec",
+        "GalCert.Cfg.hasCert",
+        "GalCert.Cfg.okBase",
+        "GalCert.Cfg.okRegCoord",
+        "GalCert.Cfg.r0",
+        "GalCert.Cfg.reg",
+        "GalCert.Cfg.regs",
+        "GalCert.Cfg.x0",
+        "GalCert.Region",
+        "GalCert.Region.bases"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.check.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} [inst : NeZero m] (C C_1 : GalCert.Cfg m), C = C_1 → C.check = C_1.check",
+      "deps": [
+        "GalCert.Cfg",
+        "GalCert.Cfg.check"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.ci",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "GalCert.Cfg.ci_lt",
+      "kind": "theorem",
+      "statement": "∀ {K k j : ℕ}, K ≤ 2 → 1 ≤ K ∨ k = 0 → 2 ≤ K ∨ j = 0 → GalCert.Cfg.ci k j < GalCert.Cfg.ncases K",
+      "deps": [
+        "GalCert.Cfg.ci",
+        "GalCert.Cfg.ncases"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.coord_unique",
+      "kind": "theorem",
+      "statement": "∀ {a a' c M : ℤ} {k k' : ℕ}, 0 < M → c ≤ a → a < c + M → c ≤ a' → a' < c + M → a + ↑k * M = a' + ↑k' * M → k = k'",
+      "deps": []
+    },
+    {
+      "id": "GalCert.Cfg.dec",
+      "kind": "def",
+      "statement": "{m : ℕ} → [NeZero m] → GalCert.Cfg m → ℕ → ℕ → ℕ → ℕ → ℤ × ℤ × Fin m",
+      "deps": [
+        "GalCert.Base.i",
+        "GalCert.Base.x",
+        "GalCert.Base.y",
+        "GalCert.Cfg",
+        "GalCert.Cfg.bas",
+        "GalCert.Cfg.reg",
+        "GalCert.Region.Tx",
+        "GalCert.Region.Ty",
+        "GalCert.Region.Ux",
+        "GalCert.Region.Uy"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.dec.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} [inst : NeZero m] (C C_1 : GalCert.Cfg m),\n  C = C_1 →\n    ∀ (r r_1 : ℕ),\n      r = r_1 →\n        ∀ (b b_1 : ℕ),\n          b = b_1 → ∀ (k k_1 : ℕ), k = k_1 → ∀ (j j_1 : ℕ), j = j_1 → C.dec r b k j = C_1.dec r_1 b_1 k_1 j_1",
+      "deps": [
+        "GalCert.Cfg",
+        "GalCert.Cfg.dec"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.dec_inj",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} [inst : NeZero m] {C : GalCert.Cfg m},\n  C.check = true →\n    ∀ {r b k j r' b' k' j' : ℕ},\n      C.Valid r b k j → C.Valid r' b' k' j' → C.dec r b k j = C.dec r' b' k' j' → r = r' ∧ b = b' ∧ k = k' ∧ j = j'",
+      "deps": [
+        "GalCert.Base",
+        "GalCert.Base.i",
+        "GalCert.Base.out",
+        "GalCert.Base.pred",
+        "GalCert.Base.v",
+        "GalCert.Base.x",
+        "GalCert.Base.y",
+        "GalCert.Cfg",
+        "GalCert.Cfg.Facts",
+        "GalCert.Cfg.Facts.base",
+        "GalCert.Cfg.Facts.reg",
+        "GalCert.Cfg.Valid",
+        "GalCert.Cfg.adj",
+        "GalCert.Cfg.bas",
+        "GalCert.Cfg.check",
+        "GalCert.Cfg.coord_unique",
+        "GalCert.Cfg.dec",
+        "GalCert.Cfg.expOut",
+        "GalCert.Cfg.expPred",
+        "GalCert.Cfg.facts",
+        "GalCert.Cfg.jjOf",
+        "GalCert.Cfg.kkOf",
+        "GalCert.Cfg.ncases",
+        "GalCert.Cfg.no_two_zones",
+        "GalCert.Cfg.okBase_parts",
+        "GalCert.Cfg.okCoord",
+        "GalCert.Cfg.okOut",
+        "GalCert.Cfg.okPred",
+        "GalCert.Cfg.okRegCoord",
+        "GalCert.Cfg.okZone",
+        "GalCert.Cfg.reg",
+        "GalCert.Cfg.regs",
+        "GalCert.Cfg.x0",
+        "GalCert.Cfg.zone_sound",
+        "GalCert.Region",
+        "GalCert.Region.Tx",
+        "GalCert.Region.Ty",
+        "GalCert.Region.Ux",
+        "GalCert.Region.Uy",
+        "GalCert.Region.bases",
+        "GalCert.Region.kind",
+        "GalCert.Region.pM",
+        "GalCert.Region.pc",
+        "GalCert.Region.px",
+        "GalCert.Region.py",
+        "GalCert.Region.qM",
+        "GalCert.Region.qc",
+        "GalCert.Region.qx",
+        "GalCert.Region.qy",
+        "GalCert.Region.tests",
+        "GalCert.Rule",
+        "GalCert.Rule.f",
+        "GalCert.Tgt.dflt",
+        "GalCert.edflt"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.emb_inj",
+      "kind": "theorem",
+      "statement": "∀ (r b : ℕ), Function.Injective fun p => (r, b, p.1, p.2)",
+      "deps": []
+    },
+    {
+      "id": "GalCert.Cfg.expOut",
+      "kind": "def",
+      "statement": "{m : ℕ} → [NeZero m] → ℕ → GalCert.Region m → GalCert.Base m → ℤ × ℤ × Fin m → ℕ → ℕ → GalCert.Rule → GalCert.Tgt",
+      "deps": [
+        "GalCert.Base",
+        "GalCert.Base.dflt",
+        "GalCert.Base.x",
+        "GalCert.Base.y",
+        "GalCert.Cfg.offs",
+        "GalCert.Region",
+        "GalCert.Region.Tx",
+        "GalCert.Region.Ty",
+        "GalCert.Region.Ux",
+        "GalCert.Region.Uy",
+        "GalCert.Region.bases",
+        "GalCert.Rule",
+        "GalCert.Rule.f",
+        "GalCert.Rule.s",
+        "GalCert.Tgt",
+        "GalCert.Tgt.mk"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.expOut.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} [inst : NeZero m] (r r_1 : ℕ),\n  r = r_1 →\n    ∀ (R R_1 : GalCert.Region m),\n      R = R_1 →\n        ∀ (B B_1 : GalCert.Base m),\n          B = B_1 →\n            ∀ (d d_1 : ℤ × ℤ × Fin m),\n              d = d_1 →\n                ∀ (kk kk_1 : ℕ),\n                  kk = kk_1 →\n                    ∀ (jj jj_1 : ℕ),\n                      jj = jj_1 →\n                        ∀ (a a_1 : GalCert.Rule),\n                          a = a_1 →\n                            GalCert.Cfg.expOut r R B d kk jj a = GalCert.Cfg.expOut r_1 R_1 B_1 d_1 kk_1 jj_1 a_1",
+      "deps": [
+        "GalCert.Base",
+        "GalCert.Cfg.expOut",
+        "GalCert.Region",
+        "GalCert.Rule",
+        "GalCert.Tgt"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.expPred",
+      "kind": "def",
+      "statement": "{m : ℕ} → [NeZero m] → GalCert.Cfg m → ℕ → GalCert.Region m → GalCert.Base m → ℕ → ℕ → GalCert.Rule → GalCert.Tgt",
+      "deps": [
+        "GalCert.Base",
+        "GalCert.Base.dflt",
+        "GalCert.Base.i",
+        "GalCert.Base.x",
+        "GalCert.Base.y",
+        "GalCert.Cfg",
+        "GalCert.Cfg.adj",
+        "GalCert.Cfg.offs",
+        "GalCert.Region",
+        "GalCert.Region.Tx",
+        "GalCert.Region.Ty",
+        "GalCert.Region.Ux",
+        "GalCert.Region.Uy",
+        "GalCert.Region.bases",
+        "GalCert.Rule",
+        "GalCert.Rule.f",
+        "GalCert.Rule.s",
+        "GalCert.Tgt",
+        "GalCert.Tgt.mk",
+        "GalCert.edflt"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.expPred.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} [inst : NeZero m] (C C_1 : GalCert.Cfg m),\n  C = C_1 →\n    ∀ (r r_1 : ℕ),\n      r = r_1 →\n        ∀ (R R_1 : GalCert.Region m),\n          R = R_1 →\n            ∀ (B B_1 : GalCert.Base m),\n              B = B_1 →\n                ∀ (kk kk_1 : ℕ),\n                  kk = kk_1 →\n                    ∀ (jj jj_1 : ℕ),\n                      jj = jj_1 →\n                        ∀ (a a_1 : GalCert.Rule),\n                          a = a_1 → C.expPred r R B kk jj a = C_1.expPred r_1 R_1 B_1 kk_1 jj_1 a_1",
+      "deps": [
+        "GalCert.Base",
+        "GalCert.Cfg",
+        "GalCert.Cfg.expPred",
+        "GalCert.Region",
+        "GalCert.Rule",
+        "GalCert.Tgt"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.facts",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} [inst : NeZero m] (C : GalCert.Cfg m), C.check = true → C.Facts",
+      "deps": [
+        "GalCert.Base",
+        "GalCert.Base.v",
+        "GalCert.Cfg",
+        "GalCert.Cfg.Facts",
+        "GalCert.Cfg.Facts.mk",
+        "GalCert.Cfg.L",
+        "GalCert.Cfg.all_range",
+        "GalCert.Cfg.b0",
+        "GalCert.Cfg.bas",
+        "GalCert.Cfg.check",
+        "GalCert.Cfg.dec",
+        "GalCert.Cfg.hasCert",
+        "GalCert.Cfg.okBase",
+        "GalCert.Cfg.okRegCoord",
+        "GalCert.Cfg.r0",
+        "GalCert.Cfg.reg",
+        "GalCert.Cfg.regs",
+        "GalCert.Cfg.x0",
+        "GalCert.Region",
+        "GalCert.Region.bases"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.getD_test",
+      "kind": "theorem",
+      "statement": "∀ {l : List (ℤ × ℤ × ℤ)} {x y : ℤ},\n  (∀ f ∈ l, f.2.2 ≤ f.1 * x + f.2.1 * y) →\n    ∀ (i : ℕ), (l.getD i (0, 0, 0)).2.2 ≤ (l.getD i (0, 0, 0)).1 * x + (l.getD i (0, 0, 0)).2.1 * y",
+      "deps": []
+    },
+    {
+      "id": "GalCert.Cfg.gf_from",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} [inst : NeZero m] {C : GalCert.Cfg m},\n  C.check = true →\n    ∀ {V : ℕ},\n      C.vbound V = true →\n        ∀ (a : ℕ → ℤ),\n          (∀ (n : ℕ), 1 ≤ n → a n = ↑(C.A n)) →\n            ∀ (dl pl : List ℤ) (M : ℕ),\n              dl.length ≤ M →\n                pl.length ≤ M →\n                  (∀ n < V + 2 * C.L, (List.map (fun p => p.1 * ↑(C.A (n + p.2))) (GalCert.csOf dl)).sum = 0) →\n                    (∀ n < M, GalCert.conv a dl n = pl.getD n 0) →\n                      PowerSeries.mk a * GalCert.polyOf dl = GalCert.polyOf pl",
+      "deps": [
+        "GalCert.Cfg",
+        "GalCert.Cfg.A",
+        "GalCert.Cfg.L",
+        "GalCert.Cfg.check",
+        "GalCert.Cfg.lin_zero",
+        "GalCert.Cfg.vbound",
+        "GalCert.conv",
+        "GalCert.conv_cs",
+        "GalCert.csOf",
+        "GalCert.csOf_pos",
+        "GalCert.gf_of_conv",
+        "GalCert.polyOf"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.gf_from_s",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} [inst : NeZero m] {C : GalCert.Cfg m},\n  C.check = true →\n    ∀ {V : ℕ},\n      C.vbound V = true →\n        ∀ (a : ℕ → ℤ),\n          (∀ (n : ℕ), 1 ≤ n → a n = ↑(C.A n)) →\n            ∀ (dl pl : List ℤ) (M s : ℕ),\n              dl.length + s = M →\n                pl.length ≤ M →\n                  (∀ n < V + 2 * C.L,\n                      (List.map (fun p => p.1 * ↑(C.A (n + p.2)))\n                            (List.map (fun p => (p.1, p.2 + s)) (GalCert.csOf dl))).sum =\n                        0) →\n                    (∀ n < M, GalCert.conv a dl n = pl.getD n 0) →\n                      PowerSeries.mk a * GalCert.polyOf dl = GalCert.polyOf pl",
+      "deps": [
+        "GalCert.Cfg",
+        "GalCert.Cfg.A",
+        "GalCert.Cfg.L",
+        "GalCert.Cfg.check",
+        "GalCert.Cfg.lin_zero",
+        "GalCert.Cfg.vbound",
+        "GalCert.conv",
+        "GalCert.conv_cs",
+        "GalCert.csOf",
+        "GalCert.csOf_pos",
+        "GalCert.gf_of_conv",
+        "GalCert.polyOf"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.hasCert",
+      "kind": "def",
+      "statement": "{m : ℕ} → GalCert.Cfg m → ℕ → ℕ → Bool",
+      "deps": [
+        "GalCert.Cfg",
+        "GalCert.Cfg.certs",
+        "GalCert.Cfg.okCert"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.jjOf",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "GalCert.Cfg.jj_ci",
+      "kind": "theorem",
+      "statement": "∀ (k j : ℕ), GalCert.Cfg.jjOf (GalCert.Cfg.ci k j) = if j = 0 then 0 else 1",
+      "deps": [
+        "GalCert.Cfg.ci",
+        "GalCert.Cfg.jjOf"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.kkOf",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "GalCert.Cfg.kk_ci",
+      "kind": "theorem",
+      "statement": "∀ (k j : ℕ), GalCert.Cfg.kkOf (GalCert.Cfg.ci k j) = if k = 0 then 0 else 1",
+      "deps": [
+        "GalCert.Cfg.ci",
+        "GalCert.Cfg.kkOf"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.kk_eq",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), ↑k = ↑(if k = 0 then 0 else 1) * ↑(k - 1) + ↑(if k = 0 then 0 else 1)",
+      "deps": []
+    },
+    {
+      "id": "GalCert.Cfg.kk_eqN",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), k = (if k = 0 then 0 else 1) * (k - 1) + if k = 0 then 0 else 1",
+      "deps": []
+    },
+    {
+      "id": "GalCert.Cfg.lin_rec",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} [inst : NeZero m] {C : GalCert.Cfg m},\n  C.check = true →\n    ∀ {V : ℕ},\n      C.vbound V = true →\n        ∀ (cs : List (ℤ × ℕ)),\n          (∀ p ∈ cs, 1 ≤ p.2) →\n            ∀ (n : ℕ),\n              V ≤ n →\n                (List.map (fun p => p.1 * ↑(C.A (n + 2 * C.L + p.2))) cs).sum +\n                    (List.map (fun p => p.1 * ↑(C.A (n + p.2))) cs).sum =\n                  2 * (List.map (fun p => p.1 * ↑(C.A (n + C.L + p.2))) cs).sum",
+      "deps": [
+        "GalCert.Cfg",
+        "GalCert.Cfg.A",
+        "GalCert.Cfg.A_rec",
+        "GalCert.Cfg.L",
+        "GalCert.Cfg.check",
+        "GalCert.Cfg.vbound",
+        "GalCert.Cfg.vbound_spec"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.lin_zero",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} [inst : NeZero m] {C : GalCert.Cfg m},\n  C.check = true →\n    ∀ {V : ℕ},\n      C.vbound V = true →\n        ∀ (cs : List (ℤ × ℕ)),\n          (∀ p ∈ cs, 1 ≤ p.2) →\n            (∀ n < V + 2 * C.L, (List.map (fun p => p.1 * ↑(C.A (n + p.2))) cs).sum = 0) →\n              ∀ (n : ℕ), (List.map (fun p => p.1 * ↑(C.A (n + p.2))) cs).sum = 0",
+      "deps": [
+        "GalCert.Cfg",
+        "GalCert.Cfg.A",
+        "GalCert.Cfg.Facts",
+        "GalCert.Cfg.Facts.Lpos",
+        "GalCert.Cfg.L",
+        "GalCert.Cfg.check",
+        "GalCert.Cfg.facts",
+        "GalCert.Cfg.lin_rec",
+        "GalCert.Cfg.vbound",
+        "GalCert.zero_of_window"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.lsum_range",
+      "kind": "theorem",
+      "statement": "∀ (f : ℕ → ℕ) (n : ℕ), (List.map f (List.range n)).sum = ∑ i ∈ Finset.range n, f i",
+      "deps": []
+    },
+    {
+      "id": "GalCert.Cfg.mem_Sph",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} [inst : NeZero m] {C : GalCert.Cfg m},\n  0 < C.L → ∀ {n r b k j : ℕ}, (r, b, k, j) ∈ C.Sph n ↔ C.Valid r b k j ∧ C.val r b k j = n",
+      "deps": [
+        "GalCert.Base",
+        "GalCert.Cfg",
+        "GalCert.Cfg.L",
+        "GalCert.Cfg.Sph",
+        "GalCert.Cfg.Valid",
+        "GalCert.Cfg.mem_piece",
+        "GalCert.Cfg.piece",
+        "GalCert.Cfg.reg",
+        "GalCert.Cfg.regs",
+        "GalCert.Cfg.val",
+        "GalCert.Region",
+        "GalCert.Region.bases",
+        "GalCert.Region.kind"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.mem_nbrs",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} [inst : NeZero m] {adj : Fin m → List (ℤ × ℤ × Fin m)} {x y : ℤ × ℤ × Fin m},\n  y ∈ GalCert.nbrs adj x ↔ ∃ e < (adj x.2.2).length, y = GalCert.sh x ((adj x.2.2).getD e GalCert.edflt)",
+      "deps": [
+        "GalCert.edflt",
+        "GalCert.nbrs",
+        "GalCert.sh"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.mem_piece",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} [inst : NeZero m] {C : GalCert.Cfg m},\n  0 < C.L →\n    ∀ {r b n r' b' k j : ℕ},\n      (r', b', k, j) ∈ C.piece r b n ↔\n        r' = r ∧ b' = b ∧ (1 ≤ (C.reg r).kind ∨ k = 0) ∧ (2 ≤ (C.reg r).kind ∨ j = 0) ∧ C.val r b k j = n",
+      "deps": [
+        "GalCert.Base.v",
+        "GalCert.Cfg",
+        "GalCert.Cfg.L",
+        "GalCert.Cfg.bas",
+        "GalCert.Cfg.emb_inj",
+        "GalCert.Cfg.piece",
+        "GalCert.Cfg.reg",
+        "GalCert.Cfg.val",
+        "GalCert.Cfg.val_iff",
+        "GalCert.Region.kind"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.mk",
+      "kind": "other",
+      "statement": "{m : ℕ} →\n  (Fin m → List (ℤ × ℤ × Fin m)) →\n    ℤ × ℤ × Fin m → ℕ → List (GalCert.Region m) → List (List (List (Bool × ℕ × ℕ))) → ℕ → ℕ → GalCert.Cfg m",
+      "deps": [
+        "GalCert.Cfg",
+        "GalCert.Region"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.ncases",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "GalCert.Cfg.no_two_zones",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} [inst : NeZero m] {C : GalCert.Cfg m},\n  C.check = true →\n    ∀ {r1 r2 : ℕ},\n      r1 < C.regs.length →\n        r2 < C.regs.length →\n          r1 ≠ r2 →\n            ∀ (x y : ℤ),\n              (∀ f ∈ (C.reg r1).tests, f.2.2 ≤ f.1 * x + f.2.1 * y) →\n                (∀ f ∈ (C.reg r2).tests, f.2.2 ≤ f.1 * x + f.2.1 * y) → False",
+      "deps": [
+        "GalCert.Cfg",
+        "GalCert.Cfg.Facts",
+        "GalCert.Cfg.Facts.cert",
+        "GalCert.Cfg.cert_sum",
+        "GalCert.Cfg.certs",
+        "GalCert.Cfg.check",
+        "GalCert.Cfg.facts",
+        "GalCert.Cfg.getD_test",
+        "GalCert.Cfg.hasCert",
+        "GalCert.Cfg.reg",
+        "GalCert.Cfg.regs",
+        "GalCert.Cfg.testOf",
+        "GalCert.Region",
+        "GalCert.Region.tests"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.offs",
+      "kind": "def",
+      "statement": "{m : ℕ} → GalCert.Region m → ℤ → ℤ → ℕ × ℕ",
+      "deps": [
+        "GalCert.Region",
+        "GalCert.Region.kind",
+        "GalCert.Region.pM",
+        "GalCert.Region.px",
+        "GalCert.Region.py",
+        "GalCert.Region.qM",
+        "GalCert.Region.qx",
+        "GalCert.Region.qy"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.okBase",
+      "kind": "def",
+      "statement": "{m : ℕ} → [NeZero m] → GalCert.Cfg m → ℕ → ℕ → Bool",
+      "deps": [
+        "GalCert.Base",
+        "GalCert.Base.i",
+        "GalCert.Base.out",
+        "GalCert.Base.pred",
+        "GalCert.Base.v",
+        "GalCert.Base.x",
+        "GalCert.Base.y",
+        "GalCert.Cfg",
+        "GalCert.Cfg.adj",
+        "GalCert.Cfg.bas",
+        "GalCert.Cfg.dec",
+        "GalCert.Cfg.expOut",
+        "GalCert.Cfg.expPred",
+        "GalCert.Cfg.jjOf",
+        "GalCert.Cfg.kkOf",
+        "GalCert.Cfg.ncases",
+        "GalCert.Cfg.okCoord",
+        "GalCert.Cfg.okOut",
+        "GalCert.Cfg.okPred",
+        "GalCert.Cfg.okZone",
+        "GalCert.Cfg.reg",
+        "GalCert.Cfg.x0",
+        "GalCert.Region",
+        "GalCert.Region.bases",
+        "GalCert.Region.kind",
+        "GalCert.Rule",
+        "GalCert.Rule.f",
+        "GalCert.Tgt.dflt",
+        "GalCert.edflt"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.okBase.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} [inst : NeZero m] (C C_1 : GalCert.Cfg m),\n  C = C_1 → ∀ (r r_1 : ℕ), r = r_1 → ∀ (b b_1 : ℕ), b = b_1 → C.okBase r b = C_1.okBase r_1 b_1",
+      "deps": [
+        "GalCert.Cfg",
+        "GalCert.Cfg.okBase"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.okBase_parts",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} [inst : NeZero m] {C : GalCert.Cfg m} {r b : ℕ},\n  C.okBase r b = true →\n    GalCert.Cfg.okZone (C.reg r) (C.bas r b) = true ∧\n      GalCert.Cfg.okCoord (C.reg r) (C.bas r b) = true ∧\n        (C.reg r).kind ≤ 2 ∧\n          ((C.bas r b).v = 0 → C.dec r b 0 0 = C.x0) ∧\n            (∀ e < (C.adj (C.bas r b).i).length,\n                ∀ c < GalCert.Cfg.ncases (C.reg r).kind,\n                  C.okOut (C.reg r) (C.bas r b) ((C.adj (C.bas r b).i).getD e GalCert.edflt) (GalCert.Cfg.kkOf c)\n                      (GalCert.Cfg.jjOf c)\n                      (GalCert.Cfg.expOut r (C.reg r) (C.bas r b) ((C.adj (C.bas r b).i).getD e GalCert.edflt)\n                        (GalCert.Cfg.kkOf c) (GalCert.Cfg.jjOf c)\n                        (((C.bas r b).out.getD e []).getD c (GalCert.Rule.f GalCert.Tgt.dflt))) =\n                    true) ∧\n              (∀ c < GalCert.Cfg.ncases (C.reg r).kind,\n                  GalCert.Cfg.kkOf c = 0 ∧ GalCert.Cfg.jjOf c = 0 ∧ (C.bas r b).v = 0 ∨\n                    C.okPred (C.reg r) (C.bas r b) (GalCert.Cfg.kkOf c) (GalCert.Cfg.jjOf c)\n                        (C.expPred r (C.reg r) (C.bas r b) (GalCert.Cfg.kkOf c) (GalCert.Cfg.jjOf c)\n                          ((C.bas r b).pred.getD c (GalCert.Rule.f GalCert.Tgt.dflt))) =\n                      true) ∧\n                ∀ b2 < (C.reg r).bases.length,\n                  (C.bas r b2).x = (C.bas r b).x →\n                    (C.bas r b2).y = (C.bas r b).y → (C.bas r b2).i = (C.bas r b).i → b2 = b",
+      "deps": [
+        "GalCert.Base",
+        "GalCert.Base.i",
+        "GalCert.Base.out",
+        "GalCert.Base.pred",
+        "GalCert.Base.v",
+        "GalCert.Base.x",
+        "GalCert.Base.y",
+        "GalCert.Cfg",
+        "GalCert.Cfg.adj",
+        "GalCert.Cfg.all_range",
+        "GalCert.Cfg.bas",
+        "GalCert.Cfg.dec",
+        "GalCert.Cfg.expOut",
+        "GalCert.Cfg.expPred",
+        "GalCert.Cfg.jjOf",
+        "GalCert.Cfg.kkOf",
+        "GalCert.Cfg.ncases",
+        "GalCert.Cfg.okBase",
+        "GalCert.Cfg.okCoord",
+        "GalCert.Cfg.okOut",
+        "GalCert.Cfg.okPred",
+        "GalCert.Cfg.okZone",
+        "GalCert.Cfg.reg",
+        "GalCert.Cfg.x0",
+        "GalCert.Region",
+        "GalCert.Region.bases",
+        "GalCert.Region.kind",
+        "GalCert.Rule",
+        "GalCert.Rule.f",
+        "GalCert.Tgt.dflt",
+        "GalCert.edflt"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.okCert",
+      "kind": "def",
+      "statement": "{m : ℕ} → GalCert.Cfg m → ℕ → ℕ → List (Bool × ℕ × ℕ) → Bool",
+      "deps": [
+        "GalCert.Cfg",
+        "GalCert.Cfg.testOf"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.okCoord",
+      "kind": "def",
+      "statement": "{m : ℕ} → GalCert.Region m → GalCert.Base m → Bool",
+      "deps": [
+        "GalCert.Base",
+        "GalCert.Base.x",
+        "GalCert.Base.y",
+        "GalCert.Region",
+        "GalCert.Region.kind",
+        "GalCert.Region.pM",
+        "GalCert.Region.pc",
+        "GalCert.Region.px",
+        "GalCert.Region.py",
+        "GalCert.Region.qM",
+        "GalCert.Region.qc",
+        "GalCert.Region.qx",
+        "GalCert.Region.qy"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.okOut",
+      "kind": "def",
+      "statement": "{m : ℕ} → [NeZero m] → GalCert.Cfg m → GalCert.Region m → GalCert.Base m → ℤ × ℤ × Fin m → ℕ → ℕ → GalCert.Tgt → Bool",
+      "deps": [
+        "GalCert.Base",
+        "GalCert.Base.i",
+        "GalCert.Base.v",
+        "GalCert.Base.x",
+        "GalCert.Base.y",
+        "GalCert.Cfg",
+        "GalCert.Cfg.L",
+        "GalCert.Cfg.bas",
+        "GalCert.Cfg.reg",
+        "GalCert.Cfg.regs",
+        "GalCert.Region",
+        "GalCert.Region.Tx",
+        "GalCert.Region.Ty",
+        "GalCert.Region.Ux",
+        "GalCert.Region.Uy",
+        "GalCert.Region.bases",
+        "GalCert.Region.kind",
+        "GalCert.Tgt",
+        "GalCert.Tgt.b",
+        "GalCert.Tgt.ja",
+        "GalCert.Tgt.jb",
+        "GalCert.Tgt.jc",
+        "GalCert.Tgt.ka",
+        "GalCert.Tgt.kb",
+        "GalCert.Tgt.kc",
+        "GalCert.Tgt.r"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.okOut.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} [inst : NeZero m] (C C_1 : GalCert.Cfg m),\n  C = C_1 →\n    ∀ (R R_1 : GalCert.Region m),\n      R = R_1 →\n        ∀ (B B_1 : GalCert.Base m),\n          B = B_1 →\n            ∀ (d d_1 : ℤ × ℤ × Fin m),\n              d = d_1 →\n                ∀ (kk kk_1 : ℕ),\n                  kk = kk_1 →\n                    ∀ (jj jj_1 : ℕ),\n                      jj = jj_1 →\n                        ∀ (t t_1 : GalCert.Tgt), t = t_1 → C.okOut R B d kk jj t = C_1.okOut R_1 B_1 d_1 kk_1 jj_1 t_1",
+      "deps": [
+        "GalCert.Base",
+        "GalCert.Cfg",
+        "GalCert.Cfg.okOut",
+        "GalCert.Region",
+        "GalCert.Tgt"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.okPred",
+      "kind": "def",
+      "statement": "{m : ℕ} → [NeZero m] → GalCert.Cfg m → GalCert.Region m → GalCert.Base m → ℕ → ℕ → GalCert.Tgt → Bool",
+      "deps": [
+        "GalCert.Base",
+        "GalCert.Base.i",
+        "GalCert.Base.v",
+        "GalCert.Base.x",
+        "GalCert.Base.y",
+        "GalCert.Cfg",
+        "GalCert.Cfg.L",
+        "GalCert.Cfg.adj",
+        "GalCert.Cfg.bas",
+        "GalCert.Cfg.reg",
+        "GalCert.Cfg.regs",
+        "GalCert.Region",
+        "GalCert.Region.Tx",
+        "GalCert.Region.Ty",
+        "GalCert.Region.Ux",
+        "GalCert.Region.Uy",
+        "GalCert.Region.bases",
+        "GalCert.Region.kind",
+        "GalCert.Tgt",
+        "GalCert.Tgt.b",
+        "GalCert.Tgt.e",
+        "GalCert.Tgt.ja",
+        "GalCert.Tgt.jb",
+        "GalCert.Tgt.jc",
+        "GalCert.Tgt.ka",
+        "GalCert.Tgt.kb",
+        "GalCert.Tgt.kc",
+        "GalCert.Tgt.r",
+        "GalCert.edflt"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.okPred.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} [inst : NeZero m] (C C_1 : GalCert.Cfg m),\n  C = C_1 →\n    ∀ (R R_1 : GalCert.Region m),\n      R = R_1 →\n        ∀ (B B_1 : GalCert.Base m),\n          B = B_1 →\n            ∀ (kk kk_1 : ℕ),\n              kk = kk_1 →\n                ∀ (jj jj_1 : ℕ),\n                  jj = jj_1 → ∀ (t t_1 : GalCert.Tgt), t = t_1 → C.okPred R B kk jj t = C_1.okPred R_1 B_1 kk_1 jj_1 t_1",
+      "deps": [
+        "GalCert.Base",
+        "GalCert.Cfg",
+        "GalCert.Cfg.okPred",
+        "GalCert.Region",
+        "GalCert.Tgt"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.okRegCoord",
+      "kind": "def",
+      "statement": "{m : ℕ} → GalCert.Region m → Bool",
+      "deps": [
+        "GalCert.Region",
+        "GalCert.Region.Tx",
+        "GalCert.Region.Ty",
+        "GalCert.Region.Ux",
+        "GalCert.Region.Uy",
+        "GalCert.Region.kind",
+        "GalCert.Region.pM",
+        "GalCert.Region.px",
+        "GalCert.Region.py",
+        "GalCert.Region.qM",
+        "GalCert.Region.qx",
+        "GalCert.Region.qy"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.okZone",
+      "kind": "def",
+      "statement": "{m : ℕ} → GalCert.Region m → GalCert.Base m → Bool",
+      "deps": [
+        "GalCert.Base",
+        "GalCert.Base.x",
+        "GalCert.Base.y",
+        "GalCert.Region",
+        "GalCert.Region.Tx",
+        "GalCert.Region.Ty",
+        "GalCert.Region.Ux",
+        "GalCert.Region.Uy",
+        "GalCert.Region.kind",
+        "GalCert.Region.tests"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.out_sound",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} [inst : NeZero m] {C : GalCert.Cfg m},\n  C.check = true →\n    ∀ {r b k j : ℕ},\n      C.Valid r b k j →\n        ∀ {e : ℕ},\n          e < (C.adj (C.bas r b).i).length →\n            ∃ r' b' k' j',\n              C.Valid r' b' k' j' ∧\n                C.dec r' b' k' j' = GalCert.sh (C.dec r b k j) ((C.adj (C.bas r b).i).getD e GalCert.edflt) ∧\n                  C.val r' b' k' j' ≤ C.val r b k j + 1",
+      "deps": [
+        "GalCert.Base",
+        "GalCert.Base.i",
+        "GalCert.Base.out",
+        "GalCert.Base.pred",
+        "GalCert.Base.v",
+        "GalCert.Base.x",
+        "GalCert.Base.y",
+        "GalCert.Cfg",
+        "GalCert.Cfg.Facts",
+        "GalCert.Cfg.Facts.base",
+        "GalCert.Cfg.L",
+        "GalCert.Cfg.Valid",
+        "GalCert.Cfg.adj",
+        "GalCert.Cfg.aff_le",
+        "GalCert.Cfg.bas",
+        "GalCert.Cfg.check",
+        "GalCert.Cfg.ci",
+        "GalCert.Cfg.ci_lt",
+        "GalCert.Cfg.dec",
+        "GalCert.Cfg.expOut",
+        "GalCert.Cfg.expPred",
+        "GalCert.Cfg.facts",
+        "GalCert.Cfg.jjOf",
+        "GalCert.Cfg.jj_ci",
+        "GalCert.Cfg.kkOf",
+        "GalCert.Cfg.kk_ci",
+        "GalCert.Cfg.kk_eq",
+        "GalCert.Cfg.kk_eqN",
+        "GalCert.Cfg.ncases",
+        "GalCert.Cfg.okBase_parts",
+        "GalCert.Cfg.okCoord",
+        "GalCert.Cfg.okOut",
+        "GalCert.Cfg.okPred",
+        "GalCert.Cfg.okZone",
+        "GalCert.Cfg.reg",
+        "GalCert.Cfg.regs",
+        "GalCert.Cfg.val",
+        "GalCert.Cfg.x0",
+        "GalCert.Region",
+        "GalCert.Region.Tx",
+        "GalCert.Region.Ty",
+        "GalCert.Region.Ux",
+        "GalCert.Region.Uy",
+        "GalCert.Region.bases",
+        "GalCert.Region.kind",
+        "GalCert.Rule",
+        "GalCert.Rule.f",
+        "GalCert.Tgt",
+        "GalCert.Tgt.b",
+        "GalCert.Tgt.dflt",
+        "GalCert.Tgt.ja",
+        "GalCert.Tgt.jb",
+        "GalCert.Tgt.jc",
+        "GalCert.Tgt.ka",
+        "GalCert.Tgt.kb",
+        "GalCert.Tgt.kc",
+        "GalCert.Tgt.r",
+        "GalCert.edflt",
+        "GalCert.sh"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.pcard",
+      "kind": "def",
+      "statement": "{m : ℕ} → [NeZero m] → GalCert.Cfg m → ℕ → ℕ → ℕ → ℕ",
+      "deps": [
+        "GalCert.Base.v",
+        "GalCert.Cfg",
+        "GalCert.Cfg.L",
+        "GalCert.Cfg.bas",
+        "GalCert.Cfg.reg",
+        "GalCert.Region.kind"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.pcard_rec",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} [inst : NeZero m] {C : GalCert.Cfg m},\n  0 < C.L → ∀ {r b n : ℕ}, (C.bas r b).v < n → C.pcard r b (n + 2 * C.L) + C.pcard r b n = 2 * C.pcard r b (n + C.L)",
+      "deps": [
+        "GalCert.Base.v",
+        "GalCert.Cfg",
+        "GalCert.Cfg.L",
+        "GalCert.Cfg.bas",
+        "GalCert.Cfg.pcard",
+        "GalCert.Cfg.reg",
+        "GalCert.Region.kind"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.piece",
+      "kind": "def",
+      "statement": "{m : ℕ} → [NeZero m] → GalCert.Cfg m → ℕ → ℕ → ℕ → Finset (ℕ × ℕ × ℕ × ℕ)",
+      "deps": [
+        "GalCert.Base.v",
+        "GalCert.Cfg",
+        "GalCert.Cfg.L",
+        "GalCert.Cfg.bas",
+        "GalCert.Cfg.emb_inj",
+        "GalCert.Cfg.reg",
+        "GalCert.Region.kind"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.piece.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} [inst : NeZero m] (C C_1 : GalCert.Cfg m),\n  C = C_1 →\n    ∀ (r r_1 : ℕ), r = r_1 → ∀ (b b_1 : ℕ), b = b_1 → ∀ (n n_1 : ℕ), n = n_1 → C.piece r b n = C_1.piece r_1 b_1 n_1",
+      "deps": [
+        "GalCert.Cfg",
+        "GalCert.Cfg.piece"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.piece_fst",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} [inst : NeZero m] {C : GalCert.Cfg m},\n  0 < C.L → ∀ {r b n : ℕ} {c : ℕ × ℕ × ℕ × ℕ}, c ∈ C.piece r b n → c.1 = r ∧ c.2.1 = b",
+      "deps": [
+        "GalCert.Cfg",
+        "GalCert.Cfg.L",
+        "GalCert.Cfg.mem_piece",
+        "GalCert.Cfg.piece",
+        "GalCert.Cfg.reg",
+        "GalCert.Cfg.val",
+        "GalCert.Region.kind"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.pred_sound",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} [inst : NeZero m] {C : GalCert.Cfg m},\n  C.check = true →\n    ∀ {r b k j : ℕ},\n      C.Valid r b k j →\n        0 < C.val r b k j →\n          ∃ r' b' k' j',\n            C.Valid r' b' k' j' ∧\n              C.val r' b' k' j' + 1 = C.val r b k j ∧ C.dec r b k j ∈ GalCert.nbrs C.adj (C.dec r' b' k' j')",
+      "deps": [
+        "GalCert.Base",
+        "GalCert.Base.i",
+        "GalCert.Base.out",
+        "GalCert.Base.pred",
+        "GalCert.Base.v",
+        "GalCert.Base.x",
+        "GalCert.Base.y",
+        "GalCert.Cfg",
+        "GalCert.Cfg.Facts",
+        "GalCert.Cfg.Facts.base",
+        "GalCert.Cfg.L",
+        "GalCert.Cfg.Valid",
+        "GalCert.Cfg.adj",
+        "GalCert.Cfg.aff_eq",
+        "GalCert.Cfg.bas",
+        "GalCert.Cfg.check",
+        "GalCert.Cfg.ci",
+        "GalCert.Cfg.ci_lt",
+        "GalCert.Cfg.dec",
+        "GalCert.Cfg.expOut",
+        "GalCert.Cfg.expPred",
+        "GalCert.Cfg.facts",
+        "GalCert.Cfg.jjOf",
+        "GalCert.Cfg.jj_ci",
+        "GalCert.Cfg.kkOf",
+        "GalCert.Cfg.kk_ci",
+        "GalCert.Cfg.kk_eq",
+        "GalCert.Cfg.kk_eqN",
+        "GalCert.Cfg.ncases",
+        "GalCert.Cfg.okBase_parts",
+        "GalCert.Cfg.okCoord",
+        "GalCert.Cfg.okOut",
+        "GalCert.Cfg.okPred",
+        "GalCert.Cfg.okZone",
+        "GalCert.Cfg.reg",
+        "GalCert.Cfg.regs",
+        "GalCert.Cfg.val",
+        "GalCert.Cfg.x0",
+        "GalCert.Region",
+        "GalCert.Region.Tx",
+        "GalCert.Region.Ty",
+        "GalCert.Region.Ux",
+        "GalCert.Region.Uy",
+        "GalCert.Region.bases",
+        "GalCert.Region.kind",
+        "GalCert.Rule",
+        "GalCert.Rule.f",
+        "GalCert.Tgt",
+        "GalCert.Tgt.b",
+        "GalCert.Tgt.dflt",
+        "GalCert.Tgt.e",
+        "GalCert.Tgt.ja",
+        "GalCert.Tgt.jb",
+        "GalCert.Tgt.jc",
+        "GalCert.Tgt.ka",
+        "GalCert.Tgt.kb",
+        "GalCert.Tgt.kc",
+        "GalCert.Tgt.r",
+        "GalCert.edflt",
+        "GalCert.nbrs"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.r0",
+      "kind": "def",
+      "statement": "{m : ℕ} → GalCert.Cfg m → ℕ",
+      "deps": [
+        "GalCert.Cfg"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.reg",
+      "kind": "def",
+      "statement": "{m : ℕ} → GalCert.Cfg m → ℕ → GalCert.Region m",
+      "deps": [
+        "GalCert.Cfg",
+        "GalCert.Cfg.regs",
+        "GalCert.Region",
+        "GalCert.Region.dflt"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.regs",
+      "kind": "def",
+      "statement": "{m : ℕ} → GalCert.Cfg m → List (GalCert.Region m)",
+      "deps": [
+        "GalCert.Cfg",
+        "GalCert.Region"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.sphere_eq",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} [inst : NeZero m] {C : GalCert.Cfg m},\n  C.check = true →\n    ∀ (n : ℕ),\n      GalCert.ball C.adj C.x0 (n + 1) \\ GalCert.ball C.adj C.x0 n =\n        Finset.image (fun c => C.dec c.1 c.2.1 c.2.2.1 c.2.2.2) (C.Sph (n + 1))",
+      "deps": [
+        "GalCert.Cfg",
+        "GalCert.Cfg.Facts",
+        "GalCert.Cfg.Facts.Lpos",
+        "GalCert.Cfg.Sph",
+        "GalCert.Cfg.Valid",
+        "GalCert.Cfg.adj",
+        "GalCert.Cfg.ball_iff",
+        "GalCert.Cfg.check",
+        "GalCert.Cfg.dec",
+        "GalCert.Cfg.dec_inj",
+        "GalCert.Cfg.facts",
+        "GalCert.Cfg.mem_Sph",
+        "GalCert.Cfg.val",
+        "GalCert.Cfg.x0",
+        "GalCert.ball"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.testOf",
+      "kind": "def",
+      "statement": "{m : ℕ} → GalCert.Cfg m → ℕ → Bool → ℕ → ℕ → ℤ × ℤ × ℤ",
+      "deps": [
+        "GalCert.Cfg",
+        "GalCert.Cfg.reg",
+        "GalCert.Region.tests"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.tst",
+      "kind": "def",
+      "statement": "ℤ × ℤ × ℤ → ℤ → ℤ → Prop",
+      "deps": []
+    },
+    {
+      "id": "GalCert.Cfg.val",
+      "kind": "def",
+      "statement": "{m : ℕ} → [NeZero m] → GalCert.Cfg m → ℕ → ℕ → ℕ → ℕ → ℕ",
+      "deps": [
+        "GalCert.Base.v",
+        "GalCert.Cfg",
+        "GalCert.Cfg.L",
+        "GalCert.Cfg.bas"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.val.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} [inst : NeZero m] (C C_1 : GalCert.Cfg m),\n  C = C_1 →\n    ∀ (r r_1 : ℕ),\n      r = r_1 →\n        ∀ (b b_1 : ℕ),\n          b = b_1 → ∀ (k k_1 : ℕ), k = k_1 → ∀ (j j_1 : ℕ), j = j_1 → C.val r b k j = C_1.val r_1 b_1 k_1 j_1",
+      "deps": [
+        "GalCert.Cfg",
+        "GalCert.Cfg.val"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.val_iff",
+      "kind": "theorem",
+      "statement": "∀ {v L s n : ℕ}, 0 < L → (v + L * s = n ↔ v ≤ n ∧ L ∣ n - v ∧ s = (n - v) / L)",
+      "deps": []
+    },
+    {
+      "id": "GalCert.Cfg.val_zero",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} [inst : NeZero m] {C : GalCert.Cfg m},\n  C.check = true → ∀ {r b k j : ℕ}, C.Valid r b k j → C.val r b k j = 0 → C.dec r b k j = C.x0",
+      "deps": [
+        "GalCert.Base",
+        "GalCert.Base.i",
+        "GalCert.Base.out",
+        "GalCert.Base.pred",
+        "GalCert.Base.v",
+        "GalCert.Base.x",
+        "GalCert.Base.y",
+        "GalCert.Cfg",
+        "GalCert.Cfg.Facts",
+        "GalCert.Cfg.Facts.Lpos",
+        "GalCert.Cfg.Facts.base",
+        "GalCert.Cfg.L",
+        "GalCert.Cfg.Valid",
+        "GalCert.Cfg.adj",
+        "GalCert.Cfg.bas",
+        "GalCert.Cfg.check",
+        "GalCert.Cfg.dec",
+        "GalCert.Cfg.expOut",
+        "GalCert.Cfg.expPred",
+        "GalCert.Cfg.facts",
+        "GalCert.Cfg.jjOf",
+        "GalCert.Cfg.kkOf",
+        "GalCert.Cfg.ncases",
+        "GalCert.Cfg.okBase_parts",
+        "GalCert.Cfg.okCoord",
+        "GalCert.Cfg.okOut",
+        "GalCert.Cfg.okPred",
+        "GalCert.Cfg.okZone",
+        "GalCert.Cfg.reg",
+        "GalCert.Cfg.regs",
+        "GalCert.Cfg.val",
+        "GalCert.Cfg.x0",
+        "GalCert.Region",
+        "GalCert.Region.bases",
+        "GalCert.Region.kind",
+        "GalCert.Rule",
+        "GalCert.Rule.f",
+        "GalCert.Tgt.dflt",
+        "GalCert.edflt"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.vbound",
+      "kind": "def",
+      "statement": "{m : ℕ} → [NeZero m] → GalCert.Cfg m → ℕ → Bool",
+      "deps": [
+        "GalCert.Base",
+        "GalCert.Base.v",
+        "GalCert.Cfg",
+        "GalCert.Cfg.bas",
+        "GalCert.Cfg.reg",
+        "GalCert.Cfg.regs",
+        "GalCert.Region",
+        "GalCert.Region.bases"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.vbound_spec",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} [inst : NeZero m] {C : GalCert.Cfg m} {V : ℕ},\n  C.vbound V = true → ∀ r < C.regs.length, ∀ b < (C.reg r).bases.length, (C.bas r b).v ≤ V",
+      "deps": [
+        "GalCert.Base",
+        "GalCert.Base.v",
+        "GalCert.Cfg",
+        "GalCert.Cfg.all_range",
+        "GalCert.Cfg.bas",
+        "GalCert.Cfg.reg",
+        "GalCert.Cfg.regs",
+        "GalCert.Cfg.vbound",
+        "GalCert.Region",
+        "GalCert.Region.bases"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.x0",
+      "kind": "def",
+      "statement": "{m : ℕ} → GalCert.Cfg m → ℤ × ℤ × Fin m",
+      "deps": [
+        "GalCert.Cfg"
+      ]
+    },
+    {
+      "id": "GalCert.Cfg.zone_sound",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} [inst : NeZero m] {C : GalCert.Cfg m},\n  C.check = true →\n    ∀ {r b k j : ℕ},\n      C.Valid r b k j → ∀ f ∈ (C.reg r).tests, f.2.2 ≤ f.1 * (C.dec r b k j).1 + f.2.1 * (C.dec r b k j).2.1",
+      "deps": [
+        "GalCert.Base",
+        "GalCert.Base.i",
+        "GalCert.Base.out",
+        "GalCert.Base.pred",
+        "GalCert.Base.v",
+        "GalCert.Base.x",
+        "GalCert.Base.y",
+        "GalCert.Cfg",
+        "GalCert.Cfg.Facts",
+        "GalCert.Cfg.Facts.base",
+        "GalCert.Cfg.Valid",
+        "GalCert.Cfg.adj",
+        "GalCert.Cfg.bas",
+        "GalCert.Cfg.check",
+        "GalCert.Cfg.dec",
+        "GalCert.Cfg.expOut",
+        "GalCert.Cfg.expPred",
+        "GalCert.Cfg.facts",
+        "GalCert.Cfg.jjOf",
+        "GalCert.Cfg.kkOf",
+        "GalCert.Cfg.ncases",
+        "GalCert.Cfg.okBase_parts",
+        "GalCert.Cfg.okCoord",
+        "GalCert.Cfg.okOut",
+        "GalCert.Cfg.okPred",
+        "GalCert.Cfg.okZone",
+        "GalCert.Cfg.reg",
+        "GalCert.Cfg.regs",
+        "GalCert.Cfg.x0",
+        "GalCert.Region",
+        "GalCert.Region.Tx",
+        "GalCert.Region.Ty",
+        "GalCert.Region.Ux",
+        "GalCert.Region.Uy",
+        "GalCert.Region.bases",
+        "GalCert.Region.kind",
+        "GalCert.Region.tests",
+        "GalCert.Rule",
+        "GalCert.Rule.f",
+        "GalCert.Tgt.dflt",
+        "GalCert.edflt"
+      ]
+    },
+    {
+      "id": "GalCert.Region",
+      "kind": "other",
+      "statement": "ℕ → Type",
+      "deps": [
+        "GalCert.Region.mk"
+      ]
+    },
+    {
+      "id": "GalCert.Region.Tx",
+      "kind": "def",
+      "statement": "{m : ℕ} → GalCert.Region m → ℤ",
+      "deps": [
+        "GalCert.Region"
+      ]
+    },
+    {
+      "id": "GalCert.Region.Ty",
+      "kind": "def",
+      "statement": "{m : ℕ} → GalCert.Region m → ℤ",
+      "deps": [
+        "GalCert.Region"
+      ]
+    },
+    {
+      "id": "GalCert.Region.Ux",
+      "kind": "def",
+      "statement": "{m : ℕ} → GalCert.Region m → ℤ",
+      "deps": [
+        "GalCert.Region"
+      ]
+    },
+    {
+      "id": "GalCert.Region.Uy",
+      "kind": "def",
+      "statement": "{m : ℕ} → GalCert.Region m → ℤ",
+      "deps": [
+        "GalCert.Region"
+      ]
+    },
+    {
+      "id": "GalCert.Region.bases",
+      "kind": "def",
+      "statement": "{m : ℕ} → GalCert.Region m → List (GalCert.Base m)",
+      "deps": [
+        "GalCert.Base",
+        "GalCert.Region"
+      ]
+    },
+    {
+      "id": "GalCert.Region.dflt",
+      "kind": "def",
+      "statement": "{m : ℕ} → GalCert.Region m",
+      "deps": [
+        "GalCert.Base",
+        "GalCert.Region",
+        "GalCert.Region.mk"
+      ]
+    },
+    {
+      "id": "GalCert.Region.kind",
+      "kind": "def",
+      "statement": "{m : ℕ} → GalCert.Region m → ℕ",
+      "deps": [
+        "GalCert.Region"
+      ]
+    },
+    {
+      "id": "GalCert.Region.mk",
+      "kind": "other",
+      "statement": "{m : ℕ} →\n  ℕ → ℤ → ℤ → ℤ → ℤ → List (ℤ × ℤ × ℤ) → ℤ → ℤ → ℤ → ℤ → ℤ → ℤ → ℤ → ℤ → List (GalCert.Base m) → GalCert.Region m",
+      "deps": [
+        "GalCert.Base",
+        "GalCert.Region"
+      ]
+    },
+    {
+      "id": "GalCert.Region.pM",
+      "kind": "def",
+      "statement": "{m : ℕ} → GalCert.Region m → ℤ",
+      "deps": [
+        "GalCert.Region"
+      ]
+    },
+    {
+      "id": "GalCert.Region.pc",
+      "kind": "def",
+      "statement": "{m : ℕ} → GalCert.Region m → ℤ",
+      "deps": [
+        "GalCert.Region"
+      ]
+    },
+    {
+      "id": "GalCert.Region.px",
+      "kind": "def",
+      "statement": "{m : ℕ} → GalCert.Region m → ℤ",
+      "deps": [
+        "GalCert.Region"
+      ]
+    },
+    {
+      "id": "GalCert.Region.py",
+      "kind": "def",
+      "statement": "{m : ℕ} → GalCert.Region m → ℤ",
+      "deps": [
+        "GalCert.Region"
+      ]
+    },
+    {
+      "id": "GalCert.Region.qM",
+      "kind": "def",
+      "statement": "{m : ℕ} → GalCert.Region m → ℤ",
+      "deps": [
+        "GalCert.Region"
+      ]
+    },
+    {
+      "id": "GalCert.Region.qc",
+      "kind": "def",
+      "statement": "{m : ℕ} → GalCert.Region m → ℤ",
+      "deps": [
+        "GalCert.Region"
+      ]
+    },
+    {
+      "id": "GalCert.Region.qx",
+      "kind": "def",
+      "statement": "{m : ℕ} → GalCert.Region m → ℤ",
+      "deps": [
+        "GalCert.Region"
+      ]
+    },
+    {
+      "id": "GalCert.Region.qy",
+      "kind": "def",
+      "statement": "{m : ℕ} → GalCert.Region m → ℤ",
+      "deps": [
+        "GalCert.Region"
+      ]
+    },
+    {
+      "id": "GalCert.Region.tests",
+      "kind": "def",
+      "statement": "{m : ℕ} → GalCert.Region m → List (ℤ × ℤ × ℤ)",
+      "deps": [
+        "GalCert.Region"
+      ]
+    },
+    {
+      "id": "GalCert.Rule",
+      "kind": "other",
+      "statement": "Type",
+      "deps": [
+        "GalCert.Rule.f",
+        "GalCert.Rule.s"
+      ]
+    },
+    {
+      "id": "GalCert.Rule.ctorElimType",
+      "kind": "def",
+      "statement": "{motive : GalCert.Rule → Sort u} → ℕ → Sort (max 1 u)",
+      "deps": [
+        "GalCert.Rule",
+        "GalCert.Rule.f",
+        "GalCert.Rule.s",
+        "GalCert.Tgt"
+      ]
+    },
+    {
+      "id": "GalCert.Rule.f",
+      "kind": "other",
+      "statement": "GalCert.Tgt → GalCert.Rule",
+      "deps": [
+        "GalCert.Rule",
+        "GalCert.Tgt"
+      ]
+    },
+    {
+      "id": "GalCert.Rule.s",
+      "kind": "other",
+      "statement": "ℕ → ℕ → GalCert.Rule",
+      "deps": [
+        "GalCert.Rule"
+      ]
+    },
+    {
+      "id": "GalCert.Tgt",
+      "kind": "other",
+      "statement": "Type",
+      "deps": [
+        "GalCert.Tgt.mk"
+      ]
+    },
+    {
+      "id": "GalCert.Tgt.b",
+      "kind": "def",
+      "statement": "GalCert.Tgt → ℕ",
+      "deps": [
+        "GalCert.Tgt"
+      ]
+    },
+    {
+      "id": "GalCert.Tgt.dflt",
+      "kind": "def",
+      "statement": "GalCert.Tgt",
+      "deps": [
+        "GalCert.Tgt",
+        "GalCert.Tgt.mk"
+      ]
+    },
+    {
+      "id": "GalCert.Tgt.e",
+      "kind": "def",
+      "statement": "GalCert.Tgt → ℕ",
+      "deps": [
+        "GalCert.Tgt"
+      ]
+    },
+    {
+      "id": "GalCert.Tgt.ja",
+      "kind": "def",
+      "statement": "GalCert.Tgt → ℕ",
+      "deps": [
+        "GalCert.Tgt"
+      ]
+    },
+    {
+      "id": "GalCert.Tgt.jb",
+      "kind": "def",
+      "statement": "GalCert.Tgt → ℕ",
+      "deps": [
+        "GalCert.Tgt"
+      ]
+    },
+    {
+      "id": "GalCert.Tgt.jc",
+      "kind": "def",
+      "statement": "GalCert.Tgt → ℕ",
+      "deps": [
+        "GalCert.Tgt"
+      ]
+    },
+    {
+      "id": "GalCert.Tgt.ka",
+      "kind": "def",
+      "statement": "GalCert.Tgt → ℕ",
+      "deps": [
+        "GalCert.Tgt"
+      ]
+    },
+    {
+      "id": "GalCert.Tgt.kb",
+      "kind": "def",
+      "statement": "GalCert.Tgt → ℕ",
+      "deps": [
+        "GalCert.Tgt"
+      ]
+    },
+    {
+      "id": "GalCert.Tgt.kc",
+      "kind": "def",
+      "statement": "GalCert.Tgt → ℕ",
+      "deps": [
+        "GalCert.Tgt"
+      ]
+    },
+    {
+      "id": "GalCert.Tgt.mk",
+      "kind": "other",
+      "statement": "ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → GalCert.Tgt",
+      "deps": [
+        "GalCert.Tgt"
+      ]
+    },
+    {
+      "id": "GalCert.Tgt.r",
+      "kind": "def",
+      "statement": "GalCert.Tgt → ℕ",
+      "deps": [
+        "GalCert.Tgt"
+      ]
+    },
+    {
+      "id": "GalCert.ball",
+      "kind": "def",
+      "statement": "{m : ℕ} → (Fin m → List (ℤ × ℤ × Fin m)) → ℤ × ℤ × Fin m → ℕ → Finset (ℤ × ℤ × Fin m)",
+      "deps": [
+        "GalCert.nbrs"
+      ]
+    },
+    {
+      "id": "GalCert.coeff_mul_polyOf",
+      "kind": "theorem",
+      "statement": "∀ (a : ℕ → ℤ) (l : List ℤ) (n : ℕ), (PowerSeries.coeff n) (PowerSeries.mk a * GalCert.polyOf l) = GalCert.conv a l n",
+      "deps": [
+        "GalCert.conv",
+        "GalCert.polyOf"
+      ]
+    },
+    {
+      "id": "GalCert.coeff_polyOf",
+      "kind": "theorem",
+      "statement": "∀ (l : List ℤ) (n : ℕ), (PowerSeries.coeff n) (GalCert.polyOf l) = l.getD n 0",
+      "deps": [
+        "GalCert.polyOf"
+      ]
+    },
+    {
+      "id": "GalCert.conv",
+      "kind": "def",
+      "statement": "(ℕ → ℤ) → List ℤ → ℕ → ℤ",
+      "deps": []
+    },
+    {
+      "id": "GalCert.conv_cs",
+      "kind": "theorem",
+      "statement": "∀ (a : ℕ → ℤ) (l : List ℤ) (k : ℕ),\n  GalCert.conv a l (k + l.length) = (List.map (fun i => l.getD i 0 * a (k + l.length - i)) (List.range l.length)).sum",
+      "deps": [
+        "GalCert.conv"
+      ]
+    },
+    {
+      "id": "GalCert.csOf",
+      "kind": "def",
+      "statement": "List ℤ → List (ℤ × ℕ)",
+      "deps": []
+    },
+    {
+      "id": "GalCert.csOf_pos",
+      "kind": "theorem",
+      "statement": "∀ (l : List ℤ), ∀ p ∈ GalCert.csOf l, 1 ≤ p.2",
+      "deps": [
+        "GalCert.csOf"
+      ]
+    },
+    {
+      "id": "GalCert.edflt",
+      "kind": "def",
+      "statement": "{m : ℕ} → [NeZero m] → ℤ × ℤ × Fin m",
+      "deps": []
+    },
+    {
+      "id": "GalCert.edflt.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} [inst : NeZero m], GalCert.edflt = GalCert.edflt",
+      "deps": [
+        "GalCert.edflt"
+      ]
+    },
+    {
+      "id": "GalCert.gf_of_conv",
+      "kind": "theorem",
+      "statement": "∀ (a : ℕ → ℤ) (dl pl : List ℤ),\n  (∀ (n : ℕ), GalCert.conv a dl n = pl.getD n 0) → PowerSeries.mk a * GalCert.polyOf dl = GalCert.polyOf pl",
+      "deps": [
+        "GalCert.coeff_mul_polyOf",
+        "GalCert.coeff_polyOf",
+        "GalCert.conv",
+        "GalCert.polyOf"
+      ]
+    },
+    {
+      "id": "GalCert.nbrs",
+      "kind": "def",
+      "statement": "{m : ℕ} → (Fin m → List (ℤ × ℤ × Fin m)) → ℤ × ℤ × Fin m → Finset (ℤ × ℤ × Fin m)",
+      "deps": []
+    },
+    {
+      "id": "GalCert.polyOf",
+      "kind": "def",
+      "statement": "List ℤ → PowerSeries ℤ",
+      "deps": []
+    },
+    {
+      "id": "GalCert.sh",
+      "kind": "def",
+      "statement": "{m : ℕ} → ℤ × ℤ × Fin m → ℤ × ℤ × Fin m → ℤ × ℤ × Fin m",
+      "deps": []
+    },
+    {
+      "id": "GalCert.zero_of_window",
+      "kind": "theorem",
+      "statement": "∀ {g : ℕ → ℤ} {L N : ℕ},\n  0 < L →\n    (∀ (n : ℕ), N ≤ n → g (n + 2 * L) + g n = 2 * g (n + L)) →\n      (∀ (n : ℕ), N ≤ n → n < N + 2 * L → g n = 0) → ∀ (n : ℕ), N ≤ n → g n = 0",
+      "deps": []
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "(∀ (n : ℕ),\n    16 < n →\n      OMA.S_oeis_a310040.a n =\n        2 * OMA.S_oeis_a310040.a (n - 1) - 3 * OMA.S_oeis_a310040.a (n - 2) + 4 * OMA.S_oeis_a310040.a (n - 3) -\n                              5 * OMA.S_oeis_a310040.a (n - 4) +\n                            6 * OMA.S_oeis_a310040.a (n - 5) -\n                          7 * OMA.S_oeis_a310040.a (n - 6) +\n                        8 * OMA.S_oeis_a310040.a (n - 7) -\n                      7 * OMA.S_oeis_a310040.a (n - 8) +\n                    6 * OMA.S_oeis_a310040.a (n - 9) -\n                  5 * OMA.S_oeis_a310040.a (n - 10) +\n                4 * OMA.S_oeis_a310040.a (n - 11) -\n              3 * OMA.S_oeis_a310040.a (n - 12) +\n            2 * OMA.S_oeis_a310040.a (n - 13) -\n          OMA.S_oeis_a310040.a (n - 14)) ∧\n  PowerSeries.mk OMA.S_oeis_a310040.a *\n      ((PowerSeries.X - 1) ^ 2 * (PowerSeries.X ^ 2 + 1) ^ 2 * (PowerSeries.X ^ 4 + 1) ^ 2) =\n    -2 * PowerSeries.X ^ 16 + 4 * PowerSeries.X ^ 15 - 3 * PowerSeries.X ^ 14 + 5 * PowerSeries.X ^ 13 -\n                              4 * PowerSeries.X ^ 12 +\n                            12 * PowerSeries.X ^ 11 -\n                          2 * PowerSeries.X ^ 10 +\n                        13 * PowerSeries.X ^ 9 -\n                      PowerSeries.X ^ 8 +\n                    10 * PowerSeries.X ^ 7 +\n                  PowerSeries.X ^ 6 +\n                9 * PowerSeries.X ^ 5 +\n              4 * PowerSeries.X ^ 4 +\n            4 * PowerSeries.X ^ 3 +\n          2 * PowerSeries.X ^ 2 +\n        PowerSeries.X +\n      1",
+      "deps": [
+        "GalCert.Cfg.A",
+        "GalCert.Cfg.gf_from_s",
+        "GalCert.polyOf",
+        "P310040.cfg",
+        "P310040.hV",
+        "P310040.ha",
+        "P310040.hc",
+        "P310040.hgfw",
+        "P310040.hrec",
+        "P310040.hsmall"
+      ]
+    },
+    {
+      "id": "P310040.certsData",
+      "kind": "def",
+      "statement": "List (List (List (Bool × ℕ × ℕ)))",
+      "deps": []
+    },
+    {
+      "id": "P310040.cfg",
+      "kind": "def",
+      "statement": "GalCert.Cfg 18",
+      "deps": [
+        "GalCert.Cfg",
+        "GalCert.Cfg.mk",
+        "P310040.certsData",
+        "P310040.regsData"
+      ]
+    },
+    {
+      "id": "P310040.hV",
+      "kind": "theorem",
+      "statement": "P310040.cfg.vbound 30 = true",
+      "deps": [
+        "GalCert.Cfg.vbound",
+        "P310040.cfg"
+      ]
+    },
+    {
+      "id": "P310040.ha",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), 1 ≤ n → OMA.S_oeis_a310040.a n = ↑(P310040.cfg.A n)",
+      "deps": [
+        "GalCert.Cfg.A",
+        "GalCert.Cfg.adj",
+        "GalCert.Cfg.card_step",
+        "GalCert.Cfg.x0",
+        "GalCert.ball",
+        "P310040.cfg",
+        "P310040.hball",
+        "P310040.hc"
+      ]
+    },
+    {
+      "id": "P310040.hball",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.S_oeis_a310040.ball n = GalCert.ball P310040.cfg.adj P310040.cfg.x0 n",
+      "deps": [
+        "GalCert.Cfg.adj",
+        "GalCert.Cfg.x0",
+        "GalCert.ball",
+        "GalCert.nbrs",
+        "P310040.cfg"
+      ]
+    },
+    {
+      "id": "P310040.hc",
+      "kind": "theorem",
+      "statement": "P310040.cfg.check = true",
+      "deps": [
+        "GalCert.Cfg.check",
+        "P310040.cfg"
+      ]
+    },
+    {
+      "id": "P310040.hgfw",
+      "kind": "theorem",
+      "statement": "∀ n < 30 + 2 * P310040.cfg.L,\n  (List.map (fun p => p.1 * ↑(P310040.cfg.A (n + p.2)))\n        (List.map (fun p => (p.1, p.2 + 2)) (GalCert.csOf [1, -2, 3, -4, 5, -6, 7, -8, 7, -6, 5, -4, 3, -2, 1]))).sum =\n    0",
+      "deps": [
+        "GalCert.Cfg.A",
+        "GalCert.Cfg.L",
+        "GalCert.csOf",
+        "P310040.cfg"
+      ]
+    },
+    {
+      "id": "P310040.hrec",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ),\n  (List.map (fun p => p.1 * ↑(P310040.cfg.A (k + p.2)))\n        [(1, 17), (-2, 16), (3, 15), (-4, 14), (5, 13), (-6, 12), (7, 11), (-8, 10), (7, 9), (-6, 8), (5, 7), (-4, 6),\n          (3, 5), (-2, 4), (1, 3)]).sum =\n    0",
+      "deps": [
+        "GalCert.Cfg.A",
+        "GalCert.Cfg.L",
+        "GalCert.Cfg.lin_zero",
+        "P310040.cfg",
+        "P310040.hV",
+        "P310040.hc"
+      ]
+    },
+    {
+      "id": "P310040.hsmall",
+      "kind": "theorem",
+      "statement": "∀ n < 17,\n  GalCert.conv OMA.S_oeis_a310040.a [1, -2, 3, -4, 5, -6, 7, -8, 7, -6, 5, -4, 3, -2, 1] n =\n    [1, 1, 2, 4, 4, 9, 1, 10, -1, 13, -2, 12, -4, 5, -3, 4, -2].getD n 0",
+      "deps": [
+        "GalCert.Cfg.A",
+        "GalCert.conv",
+        "P310040.cfg",
+        "P310040.ha"
+      ]
+    },
+    {
+      "id": "P310040.regsData",
+      "kind": "def",
+      "statement": "List (GalCert.Region 18)",
+      "deps": [
+        "GalCert.Base",
+        "GalCert.Base.mk",
+        "GalCert.Region",
+        "GalCert.Region.mk",
+        "GalCert.Rule",
+        "GalCert.Rule.f",
+        "GalCert.Rule.s",
+        "GalCert.Tgt.mk"
+      ]
+    }
+  ],
+  "premises": [
+    "Add",
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCancelMonoid.toAddRightCancelMonoid",
+    "AddCommGroup.toAddCancelCommMonoid",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommGroupWithOne.toAddGroupWithOne",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.toAddCancelMonoid",
+    "AddGroup.toSubNegMonoid",
+    "AddGroup.toSubtractionMonoid",
+    "AddGroupWithOne",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddGroupWithOne.toIntCast",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoidHomClass.toAddHomClass",
+    "AddMonoidHomClass.toZeroHomClass",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddRightCancelMonoid.toAddRightCancelSemigroup",
+    "AddRightCancelSemigroup.toIsRightCancelAdd",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "BEq",
+    "BEq.beq",
+    "Bool",
+    "Bool.and",
+    "Bool.and_eq_true",
+    "Bool.false",
+    "Bool.not",
+    "Bool.not_eq_true'",
+    "Bool.or",
+    "Bool.or_eq_true",
+    "Bool.true",
+    "CharP.cast_eq_zero",
+    "CharP.ofCharZero",
+    "Classical.propDecidable",
+    "CommMagma.toMul",
+    "CommRing.toNonAssocCommRing",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemigroup.toCommMagma",
+    "CommSemiring.toSemiring",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "DFunLike.coe",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "DecidableEq",
+    "Disjoint",
+    "Distrib.leftDistribClass",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DistribMulActionSemiHomClass.toAddMonoidHomClass",
+    "Dvd.dvd",
+    "Dvd.intro",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.le",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Fin",
+    "Fin.instOfNat",
+    "Fin.val",
+    "Finset",
+    "Finset.HasAntidiagonal.antidiagonal",
+    "Finset.HasAntidiagonal.mem_antidiagonal",
+    "Finset.Nat.card_antidiagonal",
+    "Finset.Nat.instHasAntidiagonal",
+    "Finset.biUnion",
+    "Finset.card",
+    "Finset.card_biUnion",
+    "Finset.card_image_of_injOn",
+    "Finset.card_map",
+    "Finset.card_sdiff_add_card_eq_card",
+    "Finset.card_singleton",
+    "Finset.disjoint_left",
+    "Finset.ext",
+    "Finset.image",
+    "Finset.instEmptyCollection",
+    "Finset.instOrderBot",
+    "Finset.instPartialOrder",
+    "Finset.instSDiff",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.instUnion",
+    "Finset.map",
+    "Finset.mem_biUnion",
+    "Finset.mem_image",
+    "Finset.mem_map",
+    "Finset.mem_range",
+    "Finset.mem_sdiff",
+    "Finset.mem_singleton",
+    "Finset.mem_union",
+    "Finset.notMem_empty",
+    "Finset.range",
+    "Finset.sum",
+    "Finset.sum_congr",
+    "Finset.sum_range_succ",
+    "Function.Embedding",
+    "Function.Embedding.mk",
+    "Function.Embedding.mk.congr_simp",
+    "Function.Injective",
+    "Function.comp",
+    "Function.instFunLikeEmbedding",
+    "Function.onFun",
+    "Function.onFun.eq_1",
+    "GE.ge",
+    "GT.gt",
+    "GetElem.getElem",
+    "GetElem?.getElem?",
+    "HAdd",
+    "HAdd.hAdd",
+    "HAppend.hAppend",
+    "HDiv.hDiv",
+    "HMod.hMod",
+    "HMul",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSub.hSub",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Int",
+    "Int.add_one_le_iff",
+    "Int.add_one_le_of_lt",
+    "Int.cast",
+    "Int.decLe",
+    "Int.decLt",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddCommMonoid",
+    "Int.instAddCommSemigroup",
+    "Int.instAddGroup",
+    "Int.instAddLeftMono",
+    "Int.instAddMonoid",
+    "Int.instCharZero",
+    "Int.instCommRing",
+    "Int.instCommSemiring",
+    "Int.instConditionallyCompleteLinearOrder",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instIsOrderedAddMonoid",
+    "Int.instIsStrictOrderedRing",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instLinearOrder",
+    "Int.instMod",
+    "Int.instMul",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSemiring",
+    "Int.instStarOrderedRing",
+    "Int.instStarRing",
+    "Int.instSub",
+    "Int.instZeroLEOneClass",
+    "Int.lt_or_gt_of_ne",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_emod",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.natCast_succ",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.ofNat_lt._simp_2",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "Int.toNat",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsOrderedRing.toMulPosMono",
+    "IsOrderedRing.toPosMulMono",
+    "IsRightCancelAdd.addRightReflectLE_of_addRightReflectLT",
+    "IsRightCancelAdd.addRightStrictMono_of_addRightMono",
+    "LE.le",
+    "LT.lt",
+    "Lattice.toSemilatticeInf",
+    "LawfulBEq",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.or_not_not_of_not_and",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_mul_nonneg",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.ofNat_sub_sub",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "LinearMap",
+    "LinearMap.instFunLike",
+    "LinearMap.semilinearMapClass",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "List",
+    "List.all",
+    "List.all_eq_true",
+    "List.below",
+    "List.brecOn",
+    "List.casesOn",
+    "List.cons",
+    "List.decidableBAll",
+    "List.getD",
+    "List.getD_cons_succ",
+    "List.getD_cons_zero",
+    "List.getD_eq_default",
+    "List.getD_eq_getElem",
+    "List.getD_eq_getElem?_getD",
+    "List.getElem_mem",
+    "List.getElem_of_mem",
+    "List.instAppend",
+    "List.instGetElem?NatLtLength",
+    "List.instGetElemNatLtLength",
+    "List.instLawfulGetElemNatLtLength",
+    "List.instMembership",
+    "List.length",
+    "List.length_cons",
+    "List.map",
+    "List.map_append",
+    "List.map_congr_left",
+    "List.map_cons",
+    "List.map_map",
+    "List.map_nil",
+    "List.mem_cons_of_mem",
+    "List.mem_cons_self",
+    "List.mem_map",
+    "List.mem_range",
+    "List.mem_toFinset",
+    "List.nil",
+    "List.range",
+    "List.range_succ",
+    "List.range_succ_eq_map",
+    "List.rec",
+    "List.sum",
+    "List.sum_append",
+    "List.sum_cons",
+    "List.sum_map_add",
+    "List.sum_map_mul_left",
+    "List.toFinset",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.instAtLeastTwo",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Tactic.Linarith.add_lt_of_neg_of_le",
+    "Mathlib.Tactic.Linarith.eq_of_not_lt_of_not_gt",
+    "Mathlib.Tactic.Linarith.lt_irrefl",
+    "Mathlib.Tactic.Linarith.lt_of_lt_of_eq",
+    "Mathlib.Tactic.Linarith.sub_nonpos_of_le",
+    "Mathlib.Tactic.Linarith.zero_lt_one",
+    "Mathlib.Tactic.LinearCombination.add_eq_eq",
+    "Mathlib.Tactic.LinearCombination.eq_of_eq",
+    "Mathlib.Tactic.LinearCombination.eq_rearrange",
+    "Mathlib.Tactic.LinearCombination.mul_const_eq",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.coeff_one",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_bit0",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_nat",
+    "Mathlib.Tactic.Ring.Common.pow_one",
+    "Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Membership.mem",
+    "Module.toDistribMulAction",
+    "Monoid.toNPow",
+    "MonoidHomClass.toOneHomClass",
+    "MonoidWithZeroHomClass.toMonoidHomClass",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toZero",
+    "MulZeroClass.zero_mul",
+    "MulZeroOneClass.toMulOneClass",
+    "MvPowerSeries.instAddCommGroup",
+    "MvPowerSeries.instAddCommMonoid",
+    "MvPowerSeries.instAddGroup",
+    "MvPowerSeries.instAddMonoidWithOne",
+    "MvPowerSeries.instCommRing",
+    "MvPowerSeries.instCommSemiring",
+    "MvPowerSeries.instModule",
+    "MvPowerSeries.instMul",
+    "MvPowerSeries.instOne",
+    "MvPowerSeries.instSemiring",
+    "MvPowerSeries.instZero",
+    "NPow.toPow",
+    "Nat",
+    "Nat.add_eq_zero_iff._simp_1",
+    "Nat.add_le_add",
+    "Nat.add_left_cancel_iff._simp_1",
+    "Nat.add_mul_div_left",
+    "Nat.below",
+    "Nat.ble",
+    "Nat.brecOn",
+    "Nat.casesAuxOn",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_add._simp_1",
+    "Nat.cast_inj._simp_1",
+    "Nat.cast_le._simp_1",
+    "Nat.cast_mul",
+    "Nat.cast_mul._simp_1",
+    "Nat.cast_nonneg'",
+    "Nat.cast_one",
+    "Nat.cast_sub",
+    "Nat.cast_zero",
+    "Nat.ctorIdx",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableBallLT",
+    "Nat.decidable_dvd",
+    "Nat.div_self",
+    "Nat.dvd_add_left",
+    "Nat.emod_pos_of_not_dvd",
+    "Nat.eq_zero_or_pos",
+    "Nat.instAddCancelCommMonoid",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAssociativeHAdd",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCanonicallyOrderedAdd",
+    "Nat.instCommSemiring",
+    "Nat.instDiv",
+    "Nat.instDvd",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instLawfulBEq",
+    "Nat.instLawfulIdentityHAddOfNat",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMod",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNoMaxOrder",
+    "Nat.instNonUnitalNonAssocSemiring",
+    "Nat.instOne",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemigroup",
+    "Nat.instSuccAddOrder",
+    "Nat.le_of_not_lt",
+    "Nat.le_zero",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_ge",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.mod_eq_zero_of_dvd",
+    "Nat.mod_self",
+    "Nat.mod_succ",
+    "Nat.mul_div_cancel'",
+    "Nat.mul_div_cancel_left",
+    "Nat.mul_eq_zero",
+    "Nat.mul_le_mul_left",
+    "Nat.one_le_iff_ne_zero",
+    "Nat.pos_iff_ne_zero",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.strong_induction_on",
+    "Nat.succ",
+    "Nat.zero_div",
+    "Ne",
+    "NeZero",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocCommRing.toNonAssocRing",
+    "NonAssocRing.toAddCommGroupWithOne",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toMulZeroOneClass",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalCommRing.toNonUnitalCommSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalCommSemiring.toCommSemigroup",
+    "NonUnitalCommSemiring.toNonUnitalSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocCommSemiring",
+    "NonUnitalNonAssocCommSemiring.toCommMagma",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "NonUnitalNonAssocSemiring.toMulZeroClass",
+    "NonUnitalRingHomClass.toMulHomClass",
+    "Not",
+    "Not.intro",
+    "OMA.S_oeis_a310040.Vertex",
+    "OMA.S_oeis_a310040.a",
+    "OMA.S_oeis_a310040.adj",
+    "OMA.S_oeis_a310040.ball",
+    "OMA.S_oeis_a310040.neighbors",
+    "OfNat.ofNat",
+    "One.toOfNat1",
+    "Option",
+    "Option.getD",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "Or.resolve_left",
+    "Order.lt_add_one_iff._simp_1",
+    "Order.lt_two_iff._simp_1",
+    "PULift",
+    "PartialOrder.toPreorder",
+    "PowerSeries",
+    "PowerSeries.C",
+    "PowerSeries.X",
+    "PowerSeries.coeff",
+    "PowerSeries.coeff_C",
+    "PowerSeries.coeff_C_mul",
+    "PowerSeries.coeff_mk",
+    "PowerSeries.coeff_succ_X_mul",
+    "PowerSeries.coeff_zero_eq_constantCoeff",
+    "PowerSeries.constantCoeff",
+    "PowerSeries.constantCoeff_X",
+    "PowerSeries.ext",
+    "PowerSeries.mk",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.casesOn",
+    "Prod.ext",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.mk.eta",
+    "Prod.mk.injEq",
+    "Prod.snd",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "RingHom",
+    "RingHom.id",
+    "RingHom.instFunLike",
+    "RingHom.instRingHomClass",
+    "RingHomClass.toAddMonoidHomClass",
+    "RingHomClass.toMonoidWithZeroHomClass",
+    "RingHomClass.toNonUnitalRingHomClass",
+    "SDiff.sdiff",
+    "Semigroup.toMul",
+    "SemilatticeInf.toPartialOrder",
+    "SemilinearMapClass.distribMulActionSemiHomClass",
+    "SemilinearMapClass.toAddHomClass",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toModule",
+    "Semiring.toMonoid",
+    "Semiring.toNonAssocSemiring",
+    "Set",
+    "Set.instMembership",
+    "SetLike.coe",
+    "SetLike.instMembership",
+    "Singleton.singleton",
+    "StarOrderedRing.toExistsAddOfLE",
+    "StarOrderedRing.toIsOrderedRing",
+    "Std.LawfulIdentity.toLawfulLeftIdentity",
+    "Std.le_refl._simp_1",
+    "SubNegMonoid.toNeg",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "True",
+    "Union.union",
+    "Unit",
+    "Unit.unit",
+    "Zero",
+    "Zero.ofOfNat0",
+    "Zero.toOfNat0",
+    "absurd",
+    "addRightReflectLE_of_addLeftReflectLE",
+    "add_zero",
+    "and_false",
+    "and_self",
+    "beq_iff_eq",
+    "cast",
+    "cond",
+    "congr",
+    "congrArg",
+    "congrFun",
+    "congrFun'",
+    "contravariant_lt_of_covariant_le",
+    "contravariant_swap_add_of_contravariant_add",
+    "covariant_swap_add_of_covariant_add",
+    "decide_eq_false_iff_not",
+    "decide_eq_true_eq",
+    "dite",
+    "eq_false",
+    "eq_false'",
+    "eq_intCast",
+    "eq_self",
+    "eq_true",
+    "false_iff",
+    "funext",
+    "ge_iff_le._simp_1",
+    "getElem?_neg",
+    "getElem?_pos",
+    "id",
+    "if_false",
+    "if_neg",
+    "if_pos",
+    "if_true",
+    "inferInstance",
+    "instAddNat",
+    "instBEqOfDecidableEq",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqFin",
+    "instDecidableEqNat",
+    "instDecidableEqProd",
+    "instDecidableFalse",
+    "instDecidableOr",
+    "instDecidableTrue",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instHAdd",
+    "instHAppendOfAppend",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSub",
+    "instIsRightCancelAddOfAddRightReflectLE",
+    "instLENat",
+    "instLTNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instNatCastInt",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instReflLe",
+    "instSubNat",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_congr",
+    "le_of_le_of_eq",
+    "le_of_not_gt",
+    "lt_add_iff_pos_left._simp_1",
+    "lt_of_le_of_lt",
+    "lt_or_ge",
+    "lt_self_iff_false._simp_1",
+    "map_add",
+    "map_intCast",
+    "map_mul",
+    "map_neg",
+    "map_ofNat",
+    "map_one",
+    "map_zero",
+    "mul_add",
+    "mul_comm",
+    "mul_le_mul_of_nonneg_left",
+    "mul_left_comm",
+    "mul_nonneg",
+    "mul_nonneg_of_nonpos_of_nonpos",
+    "neg_eq_zero",
+    "neg_neg_of_pos",
+    "noConfusion_of_Nat",
+    "not_false_eq_true",
+    "not_lt_zero._simp_1",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_ne_zero._simp_1",
+    "propext",
+    "rfl",
+    "sub_eq_zero_of_eq",
+    "zero_add",
+    "zero_le._simp_1",
+    "zero_tsub"
+  ]
+}
