@@ -1,0 +1,2766 @@
+{
+  "proofId": "arxiv-2311.01750",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.disproof",
+  "nodes": [
+    {
+      "id": "BlockAgreement.agree",
+      "kind": "def",
+      "statement": "{A : Type u_1} → {B : Type u_2} → [Fintype A] → [DecidableEq B] → (A → B) → (A → B) → Finset A",
+      "deps": []
+    },
+    {
+      "id": "BlockAgreement.agree.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} {B : Type u_2} [inst : Fintype A] {inst_1 : DecidableEq B} [inst_2 : DecidableEq B] (f f_1 : A → B),\n  f = f_1 → ∀ (g g_1 : A → B), g = g_1 → BlockAgreement.agree f g = BlockAgreement.agree f_1 g_1",
+      "deps": [
+        "BlockAgreement.agree"
+      ]
+    },
+    {
+      "id": "BlockAgreement.block_subset",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} {B : Type u_2} {V : Type u_3} [DecidableEq A] [DecidableEq V] (γ : A × B ↪ V) (f g : A → B)\n  (S T : Finset A),\n  map (BlockAgreement.vectorEmbedding γ f) S ⊆ map (BlockAgreement.vectorEmbedding γ g) T ↔ S ⊆ T ∧ ∀ x ∈ S, f x = g x",
+      "deps": [
+        "BlockAgreement.vectorEmbedding"
+      ]
+    },
+    {
+      "id": "BlockAgreement.fibre_card_le",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} {B : Type u_2} [inst : Fintype A] [inst_1 : Fintype B] [inst_2 : DecidableEq A]\n  [inst_3 : DecidableEq B] (f : A → B) (T : Finset A),\n  Fintype.card { g // BlockAgreement.agree f g = T } ≤ Fintype.card B ^ (Fintype.card A - #T)",
+      "deps": [
+        "BlockAgreement.agree"
+      ]
+    },
+    {
+      "id": "BlockAgreement.sum_weight_le",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} {B : Type u_2} [inst : Fintype A] [inst_1 : Fintype B] [inst_2 : DecidableEq A]\n  [inst_3 : DecidableEq B] (f : A → B) (w : Finset A → ℝ),\n  (∀ (T : Finset A), 0 ≤ w T) → ∑ g, w (BlockAgreement.agree f g) ≤ ∑ T, ↑(Fintype.card B) ^ (Fintype.card A - #T) * w T",
+      "deps": [
+        "BlockAgreement.agree",
+        "BlockAgreement.fibre_card_le"
+      ]
+    },
+    {
+      "id": "BlockAgreement.vectorEmbedding",
+      "kind": "def",
+      "statement": "{A : Type u_1} → {B : Type u_2} → {V : Type u_3} → (A × B ↪ V) → (A → B) → A ↪ V",
+      "deps": []
+    },
+    {
+      "id": "ExpandedSixOverlap.card_cliqueVertex",
+      "kind": "theorem",
+      "statement": "Fintype.card (RamseyExpansionTemplate.CliqueVertex 6) = 21",
+      "deps": [
+        "RamseyExpansionTemplate.CliqueVertex",
+        "RamseyExpansionTemplate.Pair",
+        "RamseyExpansionTemplate.pairEquiv"
+      ]
+    },
+    {
+      "id": "ExpandedSixOverlap.completed",
+      "kind": "def",
+      "statement": "Finset (RamseyExpansionTemplate.CliqueVertex 6) → Finset (RamseyExpansionTemplate.Pair 6)",
+      "deps": [
+        "RamseyExpansionTemplate.CliqueVertex",
+        "RamseyExpansionTemplate.Pair"
+      ]
+    },
+    {
+      "id": "ExpandedSixOverlap.completed_le_choose",
+      "kind": "theorem",
+      "statement": "∀ (T : Finset (RamseyExpansionTemplate.CliqueVertex 6)), #(ExpandedSixOverlap.completed T) ≤ (#T.toLeft).choose 2",
+      "deps": [
+        "ExpandedSixOverlap.completed",
+        "RamseyExpansionTemplate.CliqueVertex",
+        "RamseyExpansionTemplate.Pair"
+      ]
+    },
+    {
+      "id": "ExpandedSixOverlap.completed_le_leaves",
+      "kind": "theorem",
+      "statement": "∀ (T : Finset (RamseyExpansionTemplate.CliqueVertex 6)), #(ExpandedSixOverlap.completed T) ≤ #T.toRight",
+      "deps": [
+        "ExpandedSixOverlap.completed",
+        "RamseyExpansionTemplate.CliqueVertex",
+        "RamseyExpansionTemplate.Pair"
+      ]
+    },
+    {
+      "id": "ExpandedSixOverlap.exponent_margin",
+      "kind": "theorem",
+      "statement": "∀ (k e : ℕ), 0 < e → 4 * e + 3 ≤ 3 * k → 601 / 600 ≤ 199 / 200 * ↑k - 33 / 25 * ↑e",
+      "deps": []
+    },
+    {
+      "id": "ExpandedSixOverlap.mem_completed",
+      "kind": "theorem",
+      "statement": "∀ (T : Finset (RamseyExpansionTemplate.CliqueVertex 6)) (s : RamseyExpansionTemplate.Pair 6),\n  s ∈ ExpandedSixOverlap.completed T ↔ RamseyExpansionTemplate.expandedEdge s ⊆ T",
+      "deps": [
+        "ExpandedSixOverlap.completed",
+        "RamseyExpansionTemplate.CliqueVertex",
+        "RamseyExpansionTemplate.Pair",
+        "RamseyExpansionTemplate.expandedEdge"
+      ]
+    },
+    {
+      "id": "ExpandedSixOverlap.overlap_bound",
+      "kind": "theorem",
+      "statement": "∀ (T : Finset (RamseyExpansionTemplate.CliqueVertex 6)),\n  (ExpandedSixOverlap.completed T).Nonempty → 4 * #(ExpandedSixOverlap.completed T) + 3 ≤ 3 * #T",
+      "deps": [
+        "ExpandedSixOverlap.completed",
+        "ExpandedSixOverlap.completed_le_choose",
+        "ExpandedSixOverlap.completed_le_leaves",
+        "RamseyExpansionTemplate.CliqueVertex",
+        "RamseyExpansionTemplate.Pair"
+      ]
+    },
+    {
+      "id": "ExpandedSixOverlap.overlap_exponent",
+      "kind": "theorem",
+      "statement": "∀ (T : Finset (RamseyExpansionTemplate.CliqueVertex 6)),\n  (ExpandedSixOverlap.completed T).Nonempty →\n    601 / 600 ≤ 199 / 200 * ↑(#T) - 33 / 25 * ↑(#(ExpandedSixOverlap.completed T))",
+      "deps": [
+        "ExpandedSixOverlap.completed",
+        "ExpandedSixOverlap.exponent_margin",
+        "ExpandedSixOverlap.overlap_bound",
+        "RamseyExpansionTemplate.CliqueVertex",
+        "RamseyExpansionTemplate.Pair"
+      ]
+    },
+    {
+      "id": "FiniteRamseyTuran.expanded_six_of_budgets",
+      "kind": "theorem",
+      "statement": "∀ (n N a m t₁ t₂ : ℕ),\n  0 < n →\n    7 ≤ N →\n      N + 7 ≤ a →\n        0 < t₁ →\n          0 < t₂ →\n            ∀ (E : Finset (Finset (Fin n))),\n              (∀ e ∈ E, #e = 3) →\n                (∀ (U : Finset (Fin n)), N ≤ #U → ∃ e ∈ E, e ⊆ U) →\n                  (a * (n * n) ^ t₁ + n.choose 7 * m ^ t₁) * n ^ (t₁ - 1) ≤ #E ^ t₁ →\n                    (a * n ^ t₂ + n.choose 7 * a ^ t₂) * n ^ (t₂ - 1) ≤ m ^ t₂ →\n                      ∃ g, ∀ (s : RamseyExpansionTemplate.Pair 6), map g (RamseyExpansionTemplate.expandedEdge s) ∈ E",
+      "deps": [
+        "FiniteRamseyTuran.joint_incidence",
+        "FiniteRamseyTuran.ordered_incidence_ge",
+        "RamseyExpansionTemplate.CliqueVertex",
+        "RamseyExpansionTemplate.Pair",
+        "RamseyExpansionTemplate.expandedEdge",
+        "RamseyExpansionTemplate.expanded_six_of_template",
+        "RelationalDRC.common",
+        "RelationalDRC.degree",
+        "RelationalDRC.exists_good_set_of_incidence",
+        "SevenSlots.extend_triple"
+      ]
+    },
+    {
+      "id": "FiniteRamseyTuran.joint_incidence",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (E : Finset (Finset V)) (A : Finset V),\n  #(RelationalDRC.common (fun a yz => {a, yz.1, yz.2} ∈ E) A) =\n    ∑ b, RelationalDRC.degree (fun b c => ∀ a ∈ A, {a, b, c} ∈ E) b",
+      "deps": [
+        "RelationalDRC.common",
+        "RelationalDRC.degree"
+      ]
+    },
+    {
+      "id": "FiniteRamseyTuran.ordered_incidence_ge",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (E : Finset (Finset V)),\n  (∀ e ∈ E, #e = 3) → #E ≤ ∑ x, RelationalDRC.degree (fun x yz => {x, yz.1, yz.2} ∈ E) x",
+      "deps": [
+        "RelationalDRC.degree"
+      ]
+    },
+    {
+      "id": "OMA.disproof",
+      "kind": "theorem",
+      "statement": "¬∀ (t : ℕ),\n    6 ≤ t →\n      Even t →\n        ∃ d c,\n          0 < d ∧\n            0 < c ∧\n              ∃ H,\n                (∀ᶠ (n : ℕ) in Filter.atTop, d * ↑n ^ 3 ≤ ↑(#(H n))) ∧\n                  ∀ (p : ℕ → ℝ),\n                    (∀ (n : ℕ), p n ∈ Set.Icc 0 1) →\n                      (∀ᶠ (n : ℕ) in Filter.atTop, p n ≤ c * ↑n ^ (-1 / OMA.S_arxiv_2311_01750.asymmetricDensity t)) →\n                        Filter.Tendsto (fun n => OMA.S_arxiv_2311_01750.ramseyProbability (H n) t (p n)) Filter.atTop\n                          (nhds 0)",
+      "deps": [
+        "RamseyRoot.root_disproof"
+      ]
+    },
+    {
+      "id": "RamseyAsymBasics.ceil_rpow_le",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), 1 ≤ n → ∀ (b : ℝ), 0 ≤ b → ↑⌈↑n ^ b⌉₊ ≤ 2 * ↑n ^ b",
+      "deps": []
+    },
+    {
+      "id": "RamseyAsymBasics.eventually_mul_rpow_le",
+      "kind": "theorem",
+      "statement": "∀ (a b C : ℝ), a < b → ∀ᶠ (n : ℕ) in Filter.atTop, C * ↑n ^ a ≤ ↑n ^ b",
+      "deps": []
+    },
+    {
+      "id": "RamseyAsymBasics.eventually_two_terms_le",
+      "kind": "theorem",
+      "statement": "∀ (a b c C D E : ℝ), a < c → b < c → 0 < E → ∀ᶠ (n : ℕ) in Filter.atTop, C * ↑n ^ a + D * ↑n ^ b ≤ E * ↑n ^ c",
+      "deps": [
+        "RamseyAsymBasics.eventually_mul_rpow_le"
+      ]
+    },
+    {
+      "id": "RamseyAsymBasics.reciprocal_overlap_bound",
+      "kind": "theorem",
+      "statement": "∀ (x r : ℝ),\n  1 ≤ x →\n    x ^ (199 / 200) / 42 ≤ r →\n      ∀ (k e : ℕ),\n        k ≤ 21 →\n          601 / 600 ≤ 199 / 200 * ↑k - 33 / 25 * ↑e → 1 / (r ^ k * (x ^ (-33 / 25)) ^ e) ≤ 42 ^ 21 * x ^ (-601 / 600)",
+      "deps": [
+        "RamseyAsymBasics.rpow_pow_nat"
+      ]
+    },
+    {
+      "id": "RamseyAsymBasics.rpow_pow_nat",
+      "kind": "theorem",
+      "statement": "∀ (x : ℝ), 0 ≤ x → ∀ (b : ℝ) (k : ℕ), (x ^ b) ^ k = x ^ (b * ↑k)",
+      "deps": []
+    },
+    {
+      "id": "RamseyBudget.ceilPow",
+      "kind": "def",
+      "statement": "ℝ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "RamseyBudget.eventually_graph_budget",
+      "kind": "theorem",
+      "statement": "∀ (b q : ℝ) (t : ℕ),\n  0 ≤ b →\n    0 ≤ q →\n      b + ↑t + ↑(t - 1) < q * ↑t →\n        7 + b * ↑t + ↑(t - 1) < q * ↑t →\n          ∀ᶠ (n : ℕ) in Filter.atTop,\n            RamseyBudget.leftBudget n (RamseyBudget.ceilPow b n) (RamseyBudget.ceilPow b n) 1 t ≤\n              RamseyBudget.ceilPow q n ^ t",
+      "deps": [
+        "RamseyAsymBasics.eventually_two_terms_le",
+        "RamseyAsymBasics.rpow_pow_nat",
+        "RamseyBudget.ceilPow",
+        "RamseyBudget.leftBudget",
+        "RamseyBudget.leftBudget_bound"
+      ]
+    },
+    {
+      "id": "RamseyBudget.eventually_hyper_budget",
+      "kind": "theorem",
+      "statement": "∀ (b q d : ℝ) (t : ℕ),\n  0 ≤ b →\n    0 ≤ q →\n      0 < t →\n        0 < d →\n          b + 2 * ↑t + ↑(t - 1) < 3 * ↑t →\n            7 + q * ↑t + ↑(t - 1) < 3 * ↑t →\n              ∀ᶠ (n : ℕ) in Filter.atTop,\n                ∀ (E : ℕ),\n                  d * ↑n ^ 3 ≤ ↑E →\n                    RamseyBudget.leftBudget n (RamseyBudget.ceilPow b n) (RamseyBudget.ceilPow q n) 2 t ≤ E ^ t",
+      "deps": [
+        "RamseyAsymBasics.eventually_two_terms_le",
+        "RamseyAsymBasics.rpow_pow_nat",
+        "RamseyBudget.ceilPow",
+        "RamseyBudget.leftBudget",
+        "RamseyBudget.leftBudget_bound"
+      ]
+    },
+    {
+      "id": "RamseyBudget.leftBudget",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "RamseyBudget.leftBudget_bound",
+      "kind": "theorem",
+      "statement": "∀ (n v t : ℕ),\n  1 ≤ n →\n    ∀ (b q : ℝ),\n      0 ≤ b →\n        0 ≤ q →\n          ↑(RamseyBudget.leftBudget n (RamseyBudget.ceilPow b n) (RamseyBudget.ceilPow q n) v t) ≤\n            2 * ↑n ^ (b + ↑v * ↑t + ↑(t - 1)) + 2 ^ t * ↑n ^ (7 + q * ↑t + ↑(t - 1))",
+      "deps": [
+        "RamseyAsymBasics.ceil_rpow_le",
+        "RamseyAsymBasics.rpow_pow_nat",
+        "RamseyBudget.ceilPow",
+        "RamseyBudget.leftBudget"
+      ]
+    },
+    {
+      "id": "RamseyCanonicalBridge.Qualifying",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Type",
+      "deps": []
+    },
+    {
+      "id": "RamseyCanonicalBridge.coloured",
+      "kind": "def",
+      "statement": "{n : ℕ} →\n  OMA.S_arxiv_2311_01750.Hypergraph n → (OMA.S_arxiv_2311_01750.Triple n → Bool) → Bool → Finset (Finset (Fin n))",
+      "deps": []
+    },
+    {
+      "id": "RamseyCanonicalBridge.coloured_card",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (Q : OMA.S_arxiv_2311_01750.Hypergraph n) (color : OMA.S_arxiv_2311_01750.Triple n → Bool) (b : Bool),\n  #(RamseyCanonicalBridge.coloured Q color b) = #({e ∈ Q | color e = b})",
+      "deps": [
+        "RamseyCanonicalBridge.coloured"
+      ]
+    },
+    {
+      "id": "RamseyCanonicalBridge.coloured_size",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (Q : OMA.S_arxiv_2311_01750.Hypergraph n) (color : OMA.S_arxiv_2311_01750.Triple n → Bool) (b : Bool),\n  ∀ e ∈ RamseyCanonicalBridge.coloured Q color b, #e = 3",
+      "deps": [
+        "RamseyCanonicalBridge.coloured"
+      ]
+    },
+    {
+      "id": "RamseyCanonicalBridge.exists_majority",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (H R : OMA.S_arxiv_2311_01750.Hypergraph n) (color : OMA.S_arxiv_2311_01750.Triple n → Bool),\n  ∃ b, #H ≤ 2 * #(RamseyCanonicalBridge.coloured (H ∪ R) color b)",
+      "deps": [
+        "RamseyCanonicalBridge.coloured",
+        "RamseyCanonicalBridge.coloured_card"
+      ]
+    },
+    {
+      "id": "RamseyCanonicalBridge.isRamsey_of_block_good",
+      "kind": "theorem",
+      "statement": "∀ (n N a m w t₁ t₂ : ℕ),\n  0 < n →\n    7 ≤ N →\n      N + 7 ≤ a →\n        0 < t₁ →\n          0 < t₂ →\n            ∀ (H R : OMA.S_arxiv_2311_01750.Hypergraph n)\n              (γ : RamseyCanonicalBridge.Qualifying n N → RamseyCopyFamily.W × Fin w ↪ Fin n),\n              (∀ (U : RamseyCanonicalBridge.Qualifying n N) (x : RamseyCopyFamily.W × Fin w), (γ U) x ∈ ↑U) →\n                (∀ (U : RamseyCanonicalBridge.Qualifying n N), ∃ f, RamseyCopyFamily.copy (γ U) f ⊆ R) →\n                  (∀ (k : ℕ), #H ≤ 2 * k → (a * (n * n) ^ t₁ + n.choose 7 * m ^ t₁) * n ^ (t₁ - 1) ≤ k ^ t₁) →\n                    (a * n ^ t₂ + n.choose 7 * a ^ t₂) * n ^ (t₂ - 1) ≤ m ^ t₂ →\n                      OMA.S_arxiv_2311_01750.IsRamsey (H ∪ R) 6",
+      "deps": [
+        "BlockAgreement.vectorEmbedding",
+        "FiniteRamseyTuran.expanded_six_of_budgets",
+        "RamseyCanonicalBridge.Qualifying",
+        "RamseyCanonicalBridge.coloured",
+        "RamseyCanonicalBridge.coloured_size",
+        "RamseyCanonicalBridge.exists_majority",
+        "RamseyCopyFamily.Triple",
+        "RamseyCopyFamily.W",
+        "RamseyCopyFamily.copy",
+        "RamseyCopyFamily.edgeOf",
+        "RamseyExpansionTemplate.CliqueVertex",
+        "RamseyExpansionTemplate.Pair",
+        "RamseyExpansionTemplate.expandedEdge"
+      ]
+    },
+    {
+      "id": "RamseyCopyFamily.Triple",
+      "kind": "def",
+      "statement": "ℕ → Type",
+      "deps": []
+    },
+    {
+      "id": "RamseyCopyFamily.W",
+      "kind": "def",
+      "statement": "Type",
+      "deps": [
+        "RamseyExpansionTemplate.CliqueVertex"
+      ]
+    },
+    {
+      "id": "RamseyCopyFamily.copy",
+      "kind": "def",
+      "statement": "{n m : ℕ} → (RamseyCopyFamily.W × Fin m ↪ Fin n) → (RamseyCopyFamily.W → Fin m) → Finset (RamseyCopyFamily.Triple n)",
+      "deps": [
+        "RamseyCopyFamily.Triple",
+        "RamseyCopyFamily.W",
+        "RamseyCopyFamily.edgeOf",
+        "RamseyExpansionTemplate.Pair"
+      ]
+    },
+    {
+      "id": "RamseyCopyFamily.copy_card",
+      "kind": "theorem",
+      "statement": "∀ {n m : ℕ} (γ : RamseyCopyFamily.W × Fin m ↪ Fin n) (f : RamseyCopyFamily.W → Fin m), #(RamseyCopyFamily.copy γ f) = 15",
+      "deps": [
+        "RamseyCopyFamily.Triple",
+        "RamseyCopyFamily.W",
+        "RamseyCopyFamily.copy",
+        "RamseyCopyFamily.edgeOf",
+        "RamseyCopyFamily.edgeOf_injective",
+        "RamseyExpansionTemplate.Pair",
+        "RamseyExpansionTemplate.pairEquiv"
+      ]
+    },
+    {
+      "id": "RamseyCopyFamily.copy_inter",
+      "kind": "theorem",
+      "statement": "∀ {n m : ℕ} (γ : RamseyCopyFamily.W × Fin m ↪ Fin n) (f g : RamseyCopyFamily.W → Fin m),\n  RamseyCopyFamily.copy γ f ∩ RamseyCopyFamily.copy γ g =\n    image (RamseyCopyFamily.edgeOf γ f) (ExpandedSixOverlap.completed (BlockAgreement.agree f g))",
+      "deps": [
+        "BlockAgreement.agree",
+        "ExpandedSixOverlap.completed",
+        "ExpandedSixOverlap.mem_completed",
+        "RamseyCopyFamily.Triple",
+        "RamseyCopyFamily.W",
+        "RamseyCopyFamily.copy",
+        "RamseyCopyFamily.edgeOf",
+        "RamseyCopyFamily.edgeOf_eq_iff",
+        "RamseyExpansionTemplate.CliqueVertex",
+        "RamseyExpansionTemplate.Pair",
+        "RamseyExpansionTemplate.expandedEdge"
+      ]
+    },
+    {
+      "id": "RamseyCopyFamily.copy_inter_card",
+      "kind": "theorem",
+      "statement": "∀ {n m : ℕ} (γ : RamseyCopyFamily.W × Fin m ↪ Fin n) (f g : RamseyCopyFamily.W → Fin m),\n  #(RamseyCopyFamily.copy γ f ∩ RamseyCopyFamily.copy γ g) = #(ExpandedSixOverlap.completed (BlockAgreement.agree f g))",
+      "deps": [
+        "BlockAgreement.agree",
+        "ExpandedSixOverlap.completed",
+        "RamseyCopyFamily.Triple",
+        "RamseyCopyFamily.W",
+        "RamseyCopyFamily.copy",
+        "RamseyCopyFamily.copy_inter",
+        "RamseyCopyFamily.edgeOf",
+        "RamseyCopyFamily.edgeOf_injective",
+        "RamseyExpansionTemplate.CliqueVertex",
+        "RamseyExpansionTemplate.Pair"
+      ]
+    },
+    {
+      "id": "RamseyCopyFamily.copy_union_card",
+      "kind": "theorem",
+      "statement": "∀ {n m : ℕ} (γ : RamseyCopyFamily.W × Fin m ↪ Fin n) (f g : RamseyCopyFamily.W → Fin m),\n  #(RamseyCopyFamily.copy γ f ∪ RamseyCopyFamily.copy γ g) =\n    30 - #(ExpandedSixOverlap.completed (BlockAgreement.agree f g))",
+      "deps": [
+        "BlockAgreement.agree",
+        "ExpandedSixOverlap.completed",
+        "RamseyCopyFamily.Triple",
+        "RamseyCopyFamily.W",
+        "RamseyCopyFamily.copy",
+        "RamseyCopyFamily.copy_card",
+        "RamseyCopyFamily.copy_inter_card",
+        "RamseyExpansionTemplate.CliqueVertex",
+        "RamseyExpansionTemplate.Pair"
+      ]
+    },
+    {
+      "id": "RamseyCopyFamily.edgeOf",
+      "kind": "def",
+      "statement": "{n m : ℕ} →\n  (RamseyCopyFamily.W × Fin m ↪ Fin n) →\n    (RamseyCopyFamily.W → Fin m) → RamseyExpansionTemplate.Pair 6 → RamseyCopyFamily.Triple n",
+      "deps": [
+        "BlockAgreement.vectorEmbedding",
+        "RamseyCopyFamily.Triple",
+        "RamseyCopyFamily.W",
+        "RamseyCopyFamily.expandedEdge_card",
+        "RamseyExpansionTemplate.CliqueVertex",
+        "RamseyExpansionTemplate.Pair",
+        "RamseyExpansionTemplate.expandedEdge"
+      ]
+    },
+    {
+      "id": "RamseyCopyFamily.edgeOf_eq_iff",
+      "kind": "theorem",
+      "statement": "∀ {n m : ℕ} (γ : RamseyCopyFamily.W × Fin m ↪ Fin n) (f g : RamseyCopyFamily.W → Fin m)\n  (s t : RamseyExpansionTemplate.Pair 6),\n  RamseyCopyFamily.edgeOf γ f s = RamseyCopyFamily.edgeOf γ g t ↔\n    s = t ∧ RamseyExpansionTemplate.expandedEdge s ⊆ BlockAgreement.agree f g",
+      "deps": [
+        "BlockAgreement.agree",
+        "BlockAgreement.block_subset",
+        "BlockAgreement.vectorEmbedding",
+        "RamseyCopyFamily.Triple",
+        "RamseyCopyFamily.W",
+        "RamseyCopyFamily.edgeOf",
+        "RamseyCopyFamily.expandedEdge_injective",
+        "RamseyExpansionTemplate.CliqueVertex",
+        "RamseyExpansionTemplate.Pair",
+        "RamseyExpansionTemplate.expandedEdge"
+      ]
+    },
+    {
+      "id": "RamseyCopyFamily.edgeOf_injective",
+      "kind": "theorem",
+      "statement": "∀ {n m : ℕ} (γ : RamseyCopyFamily.W × Fin m ↪ Fin n) (f : RamseyCopyFamily.W → Fin m),\n  Function.Injective (RamseyCopyFamily.edgeOf γ f)",
+      "deps": [
+        "BlockAgreement.vectorEmbedding",
+        "RamseyCopyFamily.Triple",
+        "RamseyCopyFamily.W",
+        "RamseyCopyFamily.edgeOf",
+        "RamseyCopyFamily.expandedEdge_injective",
+        "RamseyExpansionTemplate.Pair",
+        "RamseyExpansionTemplate.expandedEdge"
+      ]
+    },
+    {
+      "id": "RamseyCopyFamily.expandedEdge_card",
+      "kind": "theorem",
+      "statement": "∀ (s : RamseyExpansionTemplate.Pair 6), #(RamseyExpansionTemplate.expandedEdge s) = 3",
+      "deps": [
+        "RamseyExpansionTemplate.CliqueVertex",
+        "RamseyExpansionTemplate.Pair",
+        "RamseyExpansionTemplate.expandedEdge"
+      ]
+    },
+    {
+      "id": "RamseyCopyFamily.expandedEdge_injective",
+      "kind": "theorem",
+      "statement": "Function.Injective RamseyExpansionTemplate.expandedEdge",
+      "deps": [
+        "RamseyExpansionTemplate.CliqueVertex",
+        "RamseyExpansionTemplate.Pair",
+        "RamseyExpansionTemplate.expandedEdge"
+      ]
+    },
+    {
+      "id": "RamseyCopyFamily.nonempty_completed_of_not_disjoint",
+      "kind": "theorem",
+      "statement": "∀ {n m : ℕ} (γ : RamseyCopyFamily.W × Fin m ↪ Fin n) (f g : RamseyCopyFamily.W → Fin m),\n  ¬Disjoint (RamseyCopyFamily.copy γ f) (RamseyCopyFamily.copy γ g) →\n    (ExpandedSixOverlap.completed (BlockAgreement.agree f g)).Nonempty",
+      "deps": [
+        "BlockAgreement.agree",
+        "ExpandedSixOverlap.completed",
+        "RamseyCopyFamily.Triple",
+        "RamseyCopyFamily.W",
+        "RamseyCopyFamily.copy",
+        "RamseyCopyFamily.copy_inter_card",
+        "RamseyExpansionTemplate.CliqueVertex",
+        "RamseyExpansionTemplate.Pair"
+      ]
+    },
+    {
+      "id": "RamseyCopyProbability.dependence_bound",
+      "kind": "theorem",
+      "statement": "∀ {n m : ℕ} (γ : RamseyCopyFamily.W × Fin m ↪ Fin n) {p : ℝ},\n  0 < m →\n    0 < p →\n      RamseyJansonAny.dependence univ p (RamseyCopyFamily.copy γ) ≤\n        RamseyJansonAny.mass univ p (RamseyCopyFamily.copy γ) ^ 2 * RamseyCopyProbability.score m p",
+      "deps": [
+        "BlockAgreement.agree",
+        "BlockAgreement.sum_weight_le",
+        "ExpandedSixOverlap.card_cliqueVertex",
+        "ExpandedSixOverlap.completed",
+        "RamseyCopyFamily.Triple",
+        "RamseyCopyFamily.W",
+        "RamseyCopyFamily.copy",
+        "RamseyCopyFamily.nonempty_completed_of_not_disjoint",
+        "RamseyCopyProbability.joint_copy_probability",
+        "RamseyCopyProbability.mass_copy",
+        "RamseyCopyProbability.monomial_identity",
+        "RamseyCopyProbability.score",
+        "RamseyExpansionTemplate.CliqueVertex",
+        "RamseyExpansionTemplate.Pair",
+        "RamseyExpansionTemplate.pairEquiv",
+        "RamseyJansonAny.dependence",
+        "RamseyJansonAny.mass",
+        "Sunflower.pBiased"
+      ]
+    },
+    {
+      "id": "RamseyCopyProbability.joint_copy_probability",
+      "kind": "theorem",
+      "statement": "∀ {n m : ℕ} (γ : RamseyCopyFamily.W × Fin m ↪ Fin n) (p : ℝ) (f g : RamseyCopyFamily.W → Fin m),\n  (Sunflower.pBiased univ p fun R => RamseyCopyFamily.copy γ f ⊆ R ∧ RamseyCopyFamily.copy γ g ⊆ R) =\n    p ^ (30 - #(ExpandedSixOverlap.completed (BlockAgreement.agree f g)))",
+      "deps": [
+        "BlockAgreement.agree",
+        "ExpandedSixOverlap.completed",
+        "RamseyCopyFamily.Triple",
+        "RamseyCopyFamily.W",
+        "RamseyCopyFamily.copy",
+        "RamseyCopyFamily.copy_union_card",
+        "RamseyExpansionTemplate.CliqueVertex",
+        "RamseyExpansionTemplate.Pair",
+        "Sunflower.pBiased",
+        "Sunflower.pBiased_congr",
+        "Sunflower.pBiased_superset"
+      ]
+    },
+    {
+      "id": "RamseyCopyProbability.mass_copy",
+      "kind": "theorem",
+      "statement": "∀ {n m : ℕ} (γ : RamseyCopyFamily.W × Fin m ↪ Fin n) (p : ℝ),\n  RamseyJansonAny.mass univ p (RamseyCopyFamily.copy γ) = ↑m ^ 21 * p ^ 15",
+      "deps": [
+        "ExpandedSixOverlap.card_cliqueVertex",
+        "RamseyCopyFamily.Triple",
+        "RamseyCopyFamily.W",
+        "RamseyCopyFamily.copy",
+        "RamseyCopyFamily.copy_card",
+        "RamseyExpansionTemplate.Pair",
+        "RamseyJansonAny.mass",
+        "Sunflower.pBiased",
+        "Sunflower.pBiased_superset"
+      ]
+    },
+    {
+      "id": "RamseyCopyProbability.monomial_identity",
+      "kind": "theorem",
+      "statement": "∀ {r p : ℝ},\n  0 < r →\n    0 < p →\n      ∀ {k e : ℕ},\n        k ≤ 21 → e ≤ 30 → r ^ 21 * (r ^ (21 - k) * p ^ (30 - e)) = (r ^ 21 * p ^ 15) ^ 2 * (1 / (r ^ k * p ^ e))",
+      "deps": []
+    },
+    {
+      "id": "RamseyCopyProbability.no_copy_probability",
+      "kind": "theorem",
+      "statement": "∀ {n m : ℕ} (γ : RamseyCopyFamily.W × Fin m ↪ Fin n) {p : ℝ},\n  0 < m →\n    0 < p →\n      p ≤ 1 →\n        (Sunflower.pBiased univ p fun R => ∀ (f : RamseyCopyFamily.W → Fin m), ¬RamseyCopyFamily.copy γ f ⊆ R) ≤\n          Real.exp (-1 / (8 * RamseyCopyProbability.score m p))",
+      "deps": [
+        "RamseyCopyFamily.Triple",
+        "RamseyCopyFamily.W",
+        "RamseyCopyFamily.copy",
+        "RamseyCopyFamily.copy_card",
+        "RamseyCopyProbability.dependence_bound",
+        "RamseyCopyProbability.mass_copy",
+        "RamseyCopyProbability.score",
+        "RamseyExpansionTemplate.Pair",
+        "RamseyJansonAny.mass",
+        "RamseyJansonAny.no_copy_le_score",
+        "Sunflower.pBiased"
+      ]
+    },
+    {
+      "id": "RamseyCopyProbability.score",
+      "kind": "def",
+      "statement": "ℕ → ℝ → ℝ",
+      "deps": [
+        "ExpandedSixOverlap.completed",
+        "RamseyCopyFamily.W",
+        "RamseyExpansionTemplate.Pair"
+      ]
+    },
+    {
+      "id": "RamseyDensity.asymmetric_ge",
+      "kind": "theorem",
+      "statement": "∀ (t : ℕ),\n  ∀ F ⊆ OMA.S_arxiv_2311_01750.expandedClique t,\n    F.Nonempty →\n      ↑(#F) /\n          (↑(OMA.S_arxiv_2311_01750.supportCard F) - 3 +\n            1 / OMA.S_arxiv_2311_01750.maxThreeDensity (OMA.S_arxiv_2311_01750.expandedClique (t / 2))) ≤\n        OMA.S_arxiv_2311_01750.asymmetricDensity t",
+      "deps": []
+    },
+    {
+      "id": "RamseyDensity.asymmetric_six",
+      "kind": "theorem",
+      "statement": "10 / 13 ≤ OMA.S_arxiv_2311_01750.asymmetricDensity 6",
+      "deps": [
+        "RamseyDensity.asymmetric_ge",
+        "RamseyDensity.clique_card",
+        "RamseyDensity.max_three_three",
+        "RamseyDensity.support_card_clique"
+      ]
+    },
+    {
+      "id": "RamseyDensity.clique_card",
+      "kind": "theorem",
+      "statement": "∀ (t : ℕ), #(OMA.S_arxiv_2311_01750.expandedClique t) = t.choose 2",
+      "deps": [
+        "RamseyDensity.edge_injective",
+        "RamseyDensity.pair_card"
+      ]
+    },
+    {
+      "id": "RamseyDensity.clique_support",
+      "kind": "theorem",
+      "statement": "∀ (t : ℕ), 2 ≤ t → (OMA.S_arxiv_2311_01750.expandedClique t).biUnion id = univ",
+      "deps": []
+    },
+    {
+      "id": "RamseyDensity.edge_injective",
+      "kind": "theorem",
+      "statement": "∀ (t : ℕ), Function.Injective OMA.S_arxiv_2311_01750.expandedEdge",
+      "deps": []
+    },
+    {
+      "id": "RamseyDensity.max_three_ge",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} (H F : Finset (Finset V)),\n  F ⊆ H → OMA.S_arxiv_2311_01750.threeDensity F ≤ OMA.S_arxiv_2311_01750.maxThreeDensity H",
+      "deps": []
+    },
+    {
+      "id": "RamseyDensity.max_three_three",
+      "kind": "theorem",
+      "statement": "2 / 3 ≤ OMA.S_arxiv_2311_01750.maxThreeDensity (OMA.S_arxiv_2311_01750.expandedClique 3)",
+      "deps": [
+        "RamseyDensity.clique_card",
+        "RamseyDensity.max_three_ge",
+        "RamseyDensity.support_card_clique"
+      ]
+    },
+    {
+      "id": "RamseyDensity.pair_card",
+      "kind": "theorem",
+      "statement": "∀ (t : ℕ), Fintype.card (OMA.S_arxiv_2311_01750.Pair t) = t.choose 2",
+      "deps": []
+    },
+    {
+      "id": "RamseyDensity.support_card_clique",
+      "kind": "theorem",
+      "statement": "∀ (t : ℕ), 2 ≤ t → OMA.S_arxiv_2311_01750.supportCard (OMA.S_arxiv_2311_01750.expandedClique t) = t + t.choose 2",
+      "deps": [
+        "RamseyDensity.clique_support"
+      ]
+    },
+    {
+      "id": "RamseyExpansionTemplate.CliqueVertex",
+      "kind": "def",
+      "statement": "ℕ → Type",
+      "deps": [
+        "RamseyExpansionTemplate.Pair"
+      ]
+    },
+    {
+      "id": "RamseyExpansionTemplate.Pair",
+      "kind": "def",
+      "statement": "ℕ → Type",
+      "deps": []
+    },
+    {
+      "id": "RamseyExpansionTemplate.coreEmbedding",
+      "kind": "def",
+      "statement": "Fin 6 ↪ Fin 3 × Fin 7",
+      "deps": [
+        "RamseyExpansionTemplate.coreSlot"
+      ]
+    },
+    {
+      "id": "RamseyExpansionTemplate.coreSlot",
+      "kind": "def",
+      "statement": "Fin 6 → Fin 3 × Fin 7",
+      "deps": []
+    },
+    {
+      "id": "RamseyExpansionTemplate.edgeSlots",
+      "kind": "def",
+      "statement": "Fin 15 → Finset (Fin 3 × Fin 7)",
+      "deps": []
+    },
+    {
+      "id": "RamseyExpansionTemplate.expandedEdge",
+      "kind": "def",
+      "statement": "{t : ℕ} → RamseyExpansionTemplate.Pair t → Finset (RamseyExpansionTemplate.CliqueVertex t)",
+      "deps": [
+        "RamseyExpansionTemplate.CliqueVertex",
+        "RamseyExpansionTemplate.Pair"
+      ]
+    },
+    {
+      "id": "RamseyExpansionTemplate.expanded_six_of_template",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : DecidableEq V] (f : Fin 3 × Fin 7 ↪ V) (J : Finset V → Prop),\n  (∀ (i : Fin 3), J {f (i, 0), f (i, 1), f (i, 2)}) →\n    (∀ (a b c : Fin 7), J {f (0, a), f (1, b), f (2, c)}) →\n      ∃ g, ∀ (s : RamseyExpansionTemplate.Pair 6), J (map g (RamseyExpansionTemplate.expandedEdge s))",
+      "deps": [
+        "RamseyExpansionTemplate.CliqueVertex",
+        "RamseyExpansionTemplate.Pair",
+        "RamseyExpansionTemplate.edgeSlots",
+        "RamseyExpansionTemplate.expandedEdge",
+        "RamseyExpansionTemplate.layout",
+        "RamseyExpansionTemplate.layout_edges",
+        "RamseyExpansionTemplate.pairs",
+        "RamseyExpansionTemplate.pairs_bijective"
+      ]
+    },
+    {
+      "id": "RamseyExpansionTemplate.layout",
+      "kind": "def",
+      "statement": "RamseyExpansionTemplate.CliqueVertex 6 ↪ Fin 3 × Fin 7",
+      "deps": [
+        "RamseyExpansionTemplate.CliqueVertex",
+        "RamseyExpansionTemplate.Pair",
+        "RamseyExpansionTemplate.pairEquiv",
+        "RamseyExpansionTemplate.slots"
+      ]
+    },
+    {
+      "id": "RamseyExpansionTemplate.layout_core",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 6), RamseyExpansionTemplate.layout (Sum.inl i) = RamseyExpansionTemplate.coreSlot i",
+      "deps": [
+        "RamseyExpansionTemplate.CliqueVertex",
+        "RamseyExpansionTemplate.Pair",
+        "RamseyExpansionTemplate.coreSlot",
+        "RamseyExpansionTemplate.layout"
+      ]
+    },
+    {
+      "id": "RamseyExpansionTemplate.layout_edges",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 15),\n  map RamseyExpansionTemplate.layout (RamseyExpansionTemplate.expandedEdge (RamseyExpansionTemplate.pairs i)) =\n    RamseyExpansionTemplate.edgeSlots i",
+      "deps": [
+        "RamseyExpansionTemplate.CliqueVertex",
+        "RamseyExpansionTemplate.coreEmbedding",
+        "RamseyExpansionTemplate.edgeSlots",
+        "RamseyExpansionTemplate.expandedEdge",
+        "RamseyExpansionTemplate.layout",
+        "RamseyExpansionTemplate.leafSlot",
+        "RamseyExpansionTemplate.map_expandedEdge",
+        "RamseyExpansionTemplate.pairs"
+      ]
+    },
+    {
+      "id": "RamseyExpansionTemplate.layout_leaf",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 15),\n  RamseyExpansionTemplate.layout (Sum.inr (RamseyExpansionTemplate.pairs i)) = RamseyExpansionTemplate.leafSlot i",
+      "deps": [
+        "RamseyExpansionTemplate.CliqueVertex",
+        "RamseyExpansionTemplate.Pair",
+        "RamseyExpansionTemplate.layout",
+        "RamseyExpansionTemplate.leafSlot",
+        "RamseyExpansionTemplate.pairEquiv",
+        "RamseyExpansionTemplate.pairs"
+      ]
+    },
+    {
+      "id": "RamseyExpansionTemplate.leafSlot",
+      "kind": "def",
+      "statement": "Fin 15 → Fin 3 × Fin 7",
+      "deps": []
+    },
+    {
+      "id": "RamseyExpansionTemplate.map_expandedEdge",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 15),\n  map RamseyExpansionTemplate.layout (RamseyExpansionTemplate.expandedEdge (RamseyExpansionTemplate.pairs i)) =\n    insert (RamseyExpansionTemplate.leafSlot i)\n      (map RamseyExpansionTemplate.coreEmbedding ↑(RamseyExpansionTemplate.pairs i))",
+      "deps": [
+        "RamseyExpansionTemplate.CliqueVertex",
+        "RamseyExpansionTemplate.Pair",
+        "RamseyExpansionTemplate.coreEmbedding",
+        "RamseyExpansionTemplate.expandedEdge",
+        "RamseyExpansionTemplate.layout",
+        "RamseyExpansionTemplate.layout_leaf",
+        "RamseyExpansionTemplate.leafSlot",
+        "RamseyExpansionTemplate.pairs"
+      ]
+    },
+    {
+      "id": "RamseyExpansionTemplate.pairEquiv",
+      "kind": "def",
+      "statement": "Fin 15 ≃ RamseyExpansionTemplate.Pair 6",
+      "deps": [
+        "RamseyExpansionTemplate.Pair",
+        "RamseyExpansionTemplate.pairs",
+        "RamseyExpansionTemplate.pairs_bijective"
+      ]
+    },
+    {
+      "id": "RamseyExpansionTemplate.pairs",
+      "kind": "def",
+      "statement": "Fin 15 → RamseyExpansionTemplate.Pair 6",
+      "deps": [
+        "RamseyExpansionTemplate.Pair"
+      ]
+    },
+    {
+      "id": "RamseyExpansionTemplate.pairs_bijective",
+      "kind": "theorem",
+      "statement": "Function.Bijective RamseyExpansionTemplate.pairs",
+      "deps": [
+        "RamseyExpansionTemplate.Pair",
+        "RamseyExpansionTemplate.pairs"
+      ]
+    },
+    {
+      "id": "RamseyExpansionTemplate.slots",
+      "kind": "def",
+      "statement": "Fin 6 ⊕ Fin 15 ↪ Fin 3 × Fin 7",
+      "deps": [
+        "RamseyExpansionTemplate.coreSlot",
+        "RamseyExpansionTemplate.leafSlot"
+      ]
+    },
+    {
+      "id": "RamseyFiniteProbability.probability_eq",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (H : OMA.S_arxiv_2311_01750.Hypergraph n) (p : ℝ),\n  OMA.S_arxiv_2311_01750.ramseyProbability H 6 p =\n    Sunflower.pBiased univ p fun R => OMA.S_arxiv_2311_01750.IsRamsey (H ∪ R) 6",
+      "deps": [
+        "Sunflower.pBiased"
+      ]
+    },
+    {
+      "id": "RamseyFiniteProbability.probability_lower_bound",
+      "kind": "theorem",
+      "statement": "∀ (n N a M w t₁ t₂ : ℕ),\n  0 < n →\n    7 ≤ N →\n      N + 7 ≤ a →\n        0 < t₁ →\n          0 < t₂ →\n            21 * w ≤ N →\n              0 < w →\n                ∀ (H : OMA.S_arxiv_2311_01750.Hypergraph n) {p : ℝ},\n                  0 < p →\n                    p ≤ 1 →\n                      (∀ (k : ℕ), #H ≤ 2 * k → (a * (n * n) ^ t₁ + n.choose 7 * M ^ t₁) * n ^ (t₁ - 1) ≤ k ^ t₁) →\n                        (a * n ^ t₂ + n.choose 7 * a ^ t₂) * n ^ (t₂ - 1) ≤ M ^ t₂ →\n                          1 - 2 ^ n * Real.exp (-1 / (8 * RamseyCopyProbability.score w p)) ≤\n                            OMA.S_arxiv_2311_01750.ramseyProbability H 6 p",
+      "deps": [
+        "ExpandedSixOverlap.card_cliqueVertex",
+        "RamseyCanonicalBridge.Qualifying",
+        "RamseyCanonicalBridge.isRamsey_of_block_good",
+        "RamseyCopyFamily.Triple",
+        "RamseyCopyFamily.W",
+        "RamseyCopyFamily.copy",
+        "RamseyCopyProbability.no_copy_probability",
+        "RamseyCopyProbability.score",
+        "RamseyExpansionTemplate.Pair",
+        "RamseyFiniteProbability.probability_eq",
+        "RamseyFiniteProbability.qualifying_card_le",
+        "Sunflower.pBiased",
+        "Sunflower.pBiased_add_not",
+        "Sunflower.pBiased_and_exists_le_sum",
+        "Sunflower.pBiased_mono"
+      ]
+    },
+    {
+      "id": "RamseyFiniteProbability.qualifying_card_le",
+      "kind": "theorem",
+      "statement": "∀ (n N : ℕ), Fintype.card (RamseyCanonicalBridge.Qualifying n N) ≤ 2 ^ n",
+      "deps": [
+        "RamseyCanonicalBridge.Qualifying"
+      ]
+    },
+    {
+      "id": "RamseyJanson.delta",
+      "kind": "def",
+      "statement": "{α : Type u_1} → [DecidableEq α] → {n : ℕ} → Finset α → ℝ → (Fin n → Finset α) → ℝ",
+      "deps": [
+        "Sunflower.pBiased"
+      ]
+    },
+    {
+      "id": "RamseyJanson.delta.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} {inst : DecidableEq α} [inst_1 : DecidableEq α] {n : ℕ} (X X_1 : Finset α),\n  X = X_1 →\n    ∀ (p p_1 : ℝ),\n      p = p_1 → ∀ (S S_1 : Fin n → Finset α), S = S_1 → RamseyJanson.delta X p S = RamseyJanson.delta X_1 p_1 S_1",
+      "deps": [
+        "RamseyJanson.delta"
+      ]
+    },
+    {
+      "id": "RamseyJanson.delta_nonneg",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} [inst : DecidableEq α] {n : ℕ} {X : Finset α} {p : ℝ},\n  0 ≤ p → p ≤ 1 → ∀ (S : Fin n → Finset α), 0 ≤ RamseyJanson.delta X p S",
+      "deps": [
+        "RamseyJanson.delta",
+        "Sunflower.pBiased",
+        "Sunflower.pBiased_nonneg"
+      ]
+    },
+    {
+      "id": "RamseyJanson.mu",
+      "kind": "def",
+      "statement": "{α : Type u_1} → {n : ℕ} → Finset α → ℝ → (Fin n → Finset α) → ℝ",
+      "deps": [
+        "Sunflower.pBiased"
+      ]
+    },
+    {
+      "id": "RamseyJanson.no_copy_le_exp",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} [inst : DecidableEq α] {n : ℕ} {X : Finset α} {p : ℝ},\n  0 ≤ p →\n    p ≤ 1 →\n      ∀ {S : Fin n → Finset α},\n        (∀ (i : Fin n), S i ⊆ X) →\n          0 < RamseyJanson.mu X p S →\n            (Sunflower.pBiased X p fun R => ∀ (i : Fin n), ¬S i ⊆ R) ≤\n              Real.exp (-RamseyJanson.mu X p S ^ 2 / (4 * (RamseyJanson.mu X p S + RamseyJanson.delta X p S)))",
+      "deps": [
+        "RamseyJanson.delta",
+        "RamseyJanson.delta_nonneg",
+        "RamseyJanson.mu",
+        "RamseyJanson.ordered_delta_le",
+        "Sunflower.depBelow",
+        "Sunflower.janson_ext_q",
+        "Sunflower.pBiased"
+      ]
+    },
+    {
+      "id": "RamseyJanson.ordered_delta_le",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} [inst : DecidableEq α] {n : ℕ} {X : Finset α} {p : ℝ},\n  0 ≤ p →\n    p ≤ 1 →\n      ∀ (S : Fin n → Finset α),\n        (∑ i, ∑ j ∈ Sunflower.depBelow S univ (↑i) i, Sunflower.pBiased X p fun R => S i ⊆ R ∧ S j ⊆ R) ≤\n          RamseyJanson.delta X p S",
+      "deps": [
+        "RamseyJanson.delta",
+        "Sunflower.depBelow",
+        "Sunflower.pBiased",
+        "Sunflower.pBiased_nonneg"
+      ]
+    },
+    {
+      "id": "RamseyJansonAny.dependence",
+      "kind": "def",
+      "statement": "{α : Type u_1} → {I : Type u_2} → [DecidableEq α] → [Fintype I] → Finset α → ℝ → (I → Finset α) → ℝ",
+      "deps": [
+        "Sunflower.pBiased"
+      ]
+    },
+    {
+      "id": "RamseyJansonAny.dependence.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} {I : Type u_2} {inst : DecidableEq α} [inst_1 : DecidableEq α] [inst_2 : Fintype I] (X X_1 : Finset α),\n  X = X_1 →\n    ∀ (p p_1 : ℝ),\n      p = p_1 →\n        ∀ (S S_1 : I → Finset α), S = S_1 → RamseyJansonAny.dependence X p S = RamseyJansonAny.dependence X_1 p_1 S_1",
+      "deps": [
+        "RamseyJansonAny.dependence"
+      ]
+    },
+    {
+      "id": "RamseyJansonAny.mass",
+      "kind": "def",
+      "statement": "{α : Type u_1} → {I : Type u_2} → [Fintype I] → Finset α → ℝ → (I → Finset α) → ℝ",
+      "deps": [
+        "Sunflower.pBiased"
+      ]
+    },
+    {
+      "id": "RamseyJansonAny.mass_le_dependence",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} {I : Type u_2} [inst : DecidableEq α] [inst_1 : Fintype I] {X : Finset α} {p : ℝ},\n  0 ≤ p →\n    p ≤ 1 →\n      ∀ {S : I → Finset α}, (∀ (i : I), (S i).Nonempty) → RamseyJansonAny.mass X p S ≤ RamseyJansonAny.dependence X p S",
+      "deps": [
+        "RamseyJansonAny.dependence",
+        "RamseyJansonAny.mass",
+        "Sunflower.pBiased",
+        "Sunflower.pBiased_nonneg"
+      ]
+    },
+    {
+      "id": "RamseyJansonAny.no_copy_le_exp",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} {I : Type u_2} [inst : DecidableEq α] [inst_1 : Fintype I] {X : Finset α} {p : ℝ},\n  0 ≤ p →\n    p ≤ 1 →\n      ∀ {S : I → Finset α},\n        (∀ (i : I), S i ⊆ X) →\n          0 < RamseyJansonAny.mass X p S →\n            (Sunflower.pBiased X p fun R => ∀ (i : I), ¬S i ⊆ R) ≤\n              Real.exp\n                (-RamseyJansonAny.mass X p S ^ 2 /\n                  (4 * (RamseyJansonAny.mass X p S + RamseyJansonAny.dependence X p S)))",
+      "deps": [
+        "RamseyJanson.delta",
+        "RamseyJanson.mu",
+        "RamseyJanson.no_copy_le_exp",
+        "RamseyJansonAny.dependence",
+        "RamseyJansonAny.mass",
+        "Sunflower.pBiased",
+        "Sunflower.pBiased_congr"
+      ]
+    },
+    {
+      "id": "RamseyJansonAny.no_copy_le_score",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} {I : Type u_2} [inst : DecidableEq α] [inst_1 : Fintype I] {X : Finset α} {p B : ℝ},\n  0 ≤ p →\n    p ≤ 1 →\n      ∀ {S : I → Finset α},\n        (∀ (i : I), S i ⊆ X) →\n          (∀ (i : I), (S i).Nonempty) →\n            0 < RamseyJansonAny.mass X p S →\n              RamseyJansonAny.dependence X p S ≤ RamseyJansonAny.mass X p S ^ 2 * B →\n                (Sunflower.pBiased X p fun R => ∀ (i : I), ¬S i ⊆ R) ≤ Real.exp (-1 / (8 * B))",
+      "deps": [
+        "RamseyJansonAny.dependence",
+        "RamseyJansonAny.mass",
+        "RamseyJansonAny.mass_le_dependence",
+        "RamseyJansonAny.no_copy_le_exp",
+        "Sunflower.pBiased"
+      ]
+    },
+    {
+      "id": "RamseyParameters.C",
+      "kind": "def",
+      "statement": "ℝ",
+      "deps": []
+    },
+    {
+      "id": "RamseyParameters.M",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "RamseyBudget.ceilPow",
+        "RamseyParameters.q"
+      ]
+    },
+    {
+      "id": "RamseyParameters.N",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "RamseyBudget.ceilPow",
+        "RamseyParameters.alpha"
+      ]
+    },
+    {
+      "id": "RamseyParameters.a",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "RamseyBudget.ceilPow",
+        "RamseyParameters.beta"
+      ]
+    },
+    {
+      "id": "RamseyParameters.alpha",
+      "kind": "def",
+      "statement": "ℝ",
+      "deps": []
+    },
+    {
+      "id": "RamseyParameters.beta",
+      "kind": "def",
+      "statement": "ℝ",
+      "deps": []
+    },
+    {
+      "id": "RamseyParameters.eventually_bad_le_half",
+      "kind": "theorem",
+      "statement": "∀ᶠ (n : ℕ) in Filter.atTop,\n  2 ^ n * Real.exp (-1 / (8 * RamseyCopyProbability.score (RamseyParameters.w n) (↑n ^ (-33 / 25)))) ≤ 1 / 2",
+      "deps": [
+        "RamseyAsymBasics.eventually_mul_rpow_le",
+        "RamseyCopyProbability.score",
+        "RamseyParameters.C",
+        "RamseyParameters.N",
+        "RamseyParameters.a",
+        "RamseyParameters.alpha",
+        "RamseyParameters.eventually_sizes",
+        "RamseyParameters.kappa",
+        "RamseyParameters.score_positive",
+        "RamseyParameters.score_upper",
+        "RamseyParameters.w"
+      ]
+    },
+    {
+      "id": "RamseyParameters.eventually_budgets",
+      "kind": "theorem",
+      "statement": "∀ (d : ℝ),\n  0 < d →\n    ∀ᶠ (n : ℕ) in Filter.atTop,\n      (∀ (E : ℕ),\n          d * ↑n ^ 3 ≤ ↑E →\n            RamseyBudget.leftBudget n (RamseyParameters.a n) (RamseyParameters.M n) 2 RamseyParameters.tHyper ≤\n              E ^ RamseyParameters.tHyper) ∧\n        RamseyBudget.leftBudget n (RamseyParameters.a n) (RamseyParameters.a n) 1 RamseyParameters.tGraph ≤\n          RamseyParameters.M n ^ RamseyParameters.tGraph",
+      "deps": [
+        "RamseyBudget.ceilPow",
+        "RamseyBudget.eventually_graph_budget",
+        "RamseyBudget.eventually_hyper_budget",
+        "RamseyBudget.leftBudget",
+        "RamseyParameters.M",
+        "RamseyParameters.a",
+        "RamseyParameters.beta",
+        "RamseyParameters.q",
+        "RamseyParameters.tGraph",
+        "RamseyParameters.tHyper"
+      ]
+    },
+    {
+      "id": "RamseyParameters.eventually_sizes",
+      "kind": "theorem",
+      "statement": "∀ᶠ (n : ℕ) in Filter.atTop,\n  0 < n ∧\n    7 ≤ RamseyParameters.N n ∧\n      RamseyParameters.N n + 7 ≤ RamseyParameters.a n ∧\n        21 * RamseyParameters.w n ≤ RamseyParameters.N n ∧ 0 < RamseyParameters.w n",
+      "deps": [
+        "RamseyAsymBasics.ceil_rpow_le",
+        "RamseyAsymBasics.eventually_mul_rpow_le",
+        "RamseyParameters.N",
+        "RamseyParameters.a",
+        "RamseyParameters.alpha",
+        "RamseyParameters.beta",
+        "RamseyParameters.w"
+      ]
+    },
+    {
+      "id": "RamseyParameters.kappa",
+      "kind": "def",
+      "statement": "ℝ",
+      "deps": []
+    },
+    {
+      "id": "RamseyParameters.q",
+      "kind": "def",
+      "statement": "ℝ",
+      "deps": []
+    },
+    {
+      "id": "RamseyParameters.score_positive",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), 0 < m → ∀ (p : ℝ), 0 < p → 0 < RamseyCopyProbability.score m p",
+      "deps": [
+        "ExpandedSixOverlap.completed",
+        "ExpandedSixOverlap.mem_completed",
+        "RamseyCopyFamily.W",
+        "RamseyCopyProbability.score",
+        "RamseyExpansionTemplate.CliqueVertex",
+        "RamseyExpansionTemplate.Pair",
+        "RamseyExpansionTemplate.expandedEdge",
+        "RamseyExpansionTemplate.pairs"
+      ]
+    },
+    {
+      "id": "RamseyParameters.score_upper",
+      "kind": "theorem",
+      "statement": "∀ (n m : ℕ),\n  1 ≤ n →\n    ↑n ^ RamseyParameters.alpha / 42 ≤ ↑m →\n      RamseyCopyProbability.score m (↑n ^ (-33 / 25)) ≤ RamseyParameters.C * ↑n ^ (-RamseyParameters.kappa)",
+      "deps": [
+        "ExpandedSixOverlap.card_cliqueVertex",
+        "ExpandedSixOverlap.completed",
+        "ExpandedSixOverlap.overlap_exponent",
+        "RamseyAsymBasics.reciprocal_overlap_bound",
+        "RamseyCopyFamily.W",
+        "RamseyCopyProbability.score",
+        "RamseyExpansionTemplate.Pair",
+        "RamseyParameters.C",
+        "RamseyParameters.alpha",
+        "RamseyParameters.kappa"
+      ]
+    },
+    {
+      "id": "RamseyParameters.tGraph",
+      "kind": "def",
+      "statement": "ℕ",
+      "deps": []
+    },
+    {
+      "id": "RamseyParameters.tHyper",
+      "kind": "def",
+      "statement": "ℕ",
+      "deps": []
+    },
+    {
+      "id": "RamseyParameters.w",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "RamseyParameters.alpha"
+      ]
+    },
+    {
+      "id": "RamseyRoot.Target",
+      "kind": "def",
+      "statement": "Prop",
+      "deps": []
+    },
+    {
+      "id": "RamseyRoot.root_disproof",
+      "kind": "theorem",
+      "statement": "¬RamseyRoot.Target",
+      "deps": [
+        "RamseyAsymBasics.eventually_mul_rpow_le",
+        "RamseyBudget.leftBudget",
+        "RamseyCopyProbability.score",
+        "RamseyDensity.asymmetric_six",
+        "RamseyFiniteProbability.probability_lower_bound",
+        "RamseyParameters.M",
+        "RamseyParameters.N",
+        "RamseyParameters.a",
+        "RamseyParameters.eventually_bad_le_half",
+        "RamseyParameters.eventually_budgets",
+        "RamseyParameters.eventually_sizes",
+        "RamseyParameters.tGraph",
+        "RamseyParameters.tHyper",
+        "RamseyParameters.w",
+        "RamseyRoot.Target"
+      ]
+    },
+    {
+      "id": "RelationalDRC.card_tuples",
+      "kind": "theorem",
+      "statement": "∀ {Y : Type u_2} [inst : Fintype Y] (S : Finset Y) (t : ℕ), #{u | ∀ (i : Fin t), u i ∈ S} = #S ^ t",
+      "deps": []
+    },
+    {
+      "id": "RelationalDRC.common",
+      "kind": "def",
+      "statement": "{X : Type u_1} → {Y : Type u_2} → [Fintype X] → [Fintype Y] → (X → Y → Prop) → Finset X → Finset Y",
+      "deps": []
+    },
+    {
+      "id": "RelationalDRC.degree",
+      "kind": "def",
+      "statement": "{X : Type u_1} → {Y : Type u_2} → [Fintype Y] → (X → Y → Prop) → X → ℕ",
+      "deps": []
+    },
+    {
+      "id": "RelationalDRC.exists_good_set",
+      "kind": "theorem",
+      "statement": "∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype X] [inst_1 : Fintype Y] [Nonempty Y] (R : X → Y → Prop) (a m r t : ℕ),\n  0 < r →\n    a * Fintype.card Y ^ t + (Fintype.card X).choose r * m ^ t ≤ ∑ x, RelationalDRC.degree R x ^ t →\n      ∃ U, a ≤ #U ∧ ∀ S ⊆ U, #S = r → m ≤ #(RelationalDRC.common R S)",
+      "deps": [
+        "RelationalDRC.common",
+        "RelationalDRC.degree",
+        "RelationalDRC.remove_bad",
+        "RelationalDRC.sample",
+        "RelationalDRC.sum_bad_samples",
+        "RelationalDRC.sum_samples"
+      ]
+    },
+    {
+      "id": "RelationalDRC.exists_good_set_of_incidence",
+      "kind": "theorem",
+      "statement": "∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype X] [inst_1 : Fintype Y] [Nonempty Y] (R : X → Y → Prop) (a m r t E : ℕ),\n  0 < r →\n    0 < t →\n      0 < Fintype.card X →\n        E ≤ ∑ x, RelationalDRC.degree R x →\n          (a * Fintype.card Y ^ t + (Fintype.card X).choose r * m ^ t) * Fintype.card X ^ (t - 1) ≤ E ^ t →\n            ∃ U, a ≤ #U ∧ ∀ S ⊆ U, #S = r → m ≤ #(RelationalDRC.common R S)",
+      "deps": [
+        "RelationalDRC.common",
+        "RelationalDRC.degree",
+        "RelationalDRC.exists_good_set"
+      ]
+    },
+    {
+      "id": "RelationalDRC.remove_bad",
+      "kind": "theorem",
+      "statement": "∀ {X : Type u_1} [Fintype X] [DecidableEq X] (A : Finset X) (B : Finset (Finset X)),\n  (∀ S ∈ B, S.Nonempty) → ∃ U ⊆ A, (∀ S ∈ B, ¬S ⊆ U) ∧ #A ≤ #U + #B",
+      "deps": []
+    },
+    {
+      "id": "RelationalDRC.sample",
+      "kind": "def",
+      "statement": "{X : Type u_1} → {Y : Type u_2} → [Fintype X] → (X → Y → Prop) → {t : ℕ} → (Fin t → Y) → Finset X",
+      "deps": []
+    },
+    {
+      "id": "RelationalDRC.sum_bad_samples",
+      "kind": "theorem",
+      "statement": "∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype X] [inst_1 : Fintype Y] (R : X → Y → Prop) (B : Finset (Finset X))\n  (t : ℕ), ∑ u, #({S ∈ B | S ⊆ RelationalDRC.sample R u}) = ∑ S ∈ B, #(RelationalDRC.common R S) ^ t",
+      "deps": [
+        "RelationalDRC.card_tuples",
+        "RelationalDRC.common",
+        "RelationalDRC.sample"
+      ]
+    },
+    {
+      "id": "RelationalDRC.sum_samples",
+      "kind": "theorem",
+      "statement": "∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype X] [inst_1 : Fintype Y] (R : X → Y → Prop) (t : ℕ),\n  ∑ u, #(RelationalDRC.sample R u) = ∑ x, RelationalDRC.degree R x ^ t",
+      "deps": [
+        "RelationalDRC.card_tuples",
+        "RelationalDRC.degree",
+        "RelationalDRC.sample"
+      ]
+    },
+    {
+      "id": "SevenSlots.extend_triple",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : DecidableEq V] (U e : Finset V),\n  e ⊆ U → #e = 3 → 7 ≤ #U → ∃ f, (∀ (i : Fin 7), f i ∈ U) ∧ {f 0, f 1, f 2} = e",
+      "deps": []
+    },
+    {
+      "id": "Sunflower.Decreasing",
+      "kind": "def",
+      "statement": "{α : Type u_1} → (Finset α → Prop) → Prop",
+      "deps": []
+    },
+    {
+      "id": "Sunflower.Increasing",
+      "kind": "def",
+      "statement": "{α : Type u_1} → (Finset α → Prop) → Prop",
+      "deps": []
+    },
+    {
+      "id": "Sunflower.NoneBelow",
+      "kind": "def",
+      "statement": "{α : Type u_1} → {n : ℕ} → (Fin n → Finset α) → Finset (Fin n) → ℕ → Finset α → Prop",
+      "deps": []
+    },
+    {
+      "id": "Sunflower.depBelow",
+      "kind": "def",
+      "statement": "{α : Type u_1} → [DecidableEq α] → {n : ℕ} → (Fin n → Finset α) → Finset (Fin n) → ℕ → Fin n → Finset (Fin n)",
+      "deps": []
+    },
+    {
+      "id": "Sunflower.depBelow.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} {inst : DecidableEq α} [inst_1 : DecidableEq α] {n : ℕ} (S S_1 : Fin n → Finset α),\n  S = S_1 →\n    ∀ (T T_1 : Finset (Fin n)),\n      T = T_1 →\n        ∀ (k k_1 : ℕ),\n          k = k_1 → ∀ (k' k'_1 : Fin n), k' = k'_1 → Sunflower.depBelow S T k k' = Sunflower.depBelow S_1 T_1 k_1 k'_1",
+      "deps": [
+        "Sunflower.depBelow"
+      ]
+    },
+    {
+      "id": "Sunflower.exists_le_of_wt_avg",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_2} [inst : DecidableEq ι] (V : Finset ι) {q : ℝ},\n  0 ≤ q →\n    q ≤ 1 → ∀ (f : Finset ι → ℝ) {M : ℝ}, ∑ T ∈ V.powerset, Sunflower.wt V q T * f T = M → ∃ T ∈ V.powerset, f T ≤ M",
+      "deps": [
+        "Sunflower.sum_wt",
+        "Sunflower.wt",
+        "Sunflower.wt_nonneg"
+      ]
+    },
+    {
+      "id": "Sunflower.infs_powerset_self",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} [inst : DecidableEq α] (X : Finset α), X.powerset ⊼ X.powerset = X.powerset",
+      "deps": []
+    },
+    {
+      "id": "Sunflower.instDecidablePredFinsetNoneBelow",
+      "kind": "def",
+      "statement": "{α : Type u_1} →\n  [DecidableEq α] →\n    {n : ℕ} → (S : Fin n → Finset α) → (T : Finset (Fin n)) → (k : ℕ) → DecidablePred (Sunflower.NoneBelow S T k)",
+      "deps": [
+        "Sunflower.NoneBelow"
+      ]
+    },
+    {
+      "id": "Sunflower.janson",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} [inst : DecidableEq α] {n : ℕ} {X : Finset α} {p : ℝ},\n  0 ≤ p →\n    p ≤ 1 →\n      ∀ {S : Fin n → Finset α},\n        (∀ (i : Fin n), S i ⊆ X) →\n          (Sunflower.pBiased X p fun R => ∀ (i : Fin n), ¬S i ⊆ R) ≤\n            Real.exp\n              ((-∑ i, Sunflower.pBiased X p fun R => S i ⊆ R) +\n                ∑ i, ∑ j ∈ Sunflower.depBelow S univ (↑i) i, Sunflower.pBiased X p fun R => S i ⊆ R ∧ S j ⊆ R)",
+      "deps": [
+        "Sunflower.depBelow",
+        "Sunflower.janson_on",
+        "Sunflower.pBiased",
+        "Sunflower.pBiased_congr"
+      ]
+    },
+    {
+      "id": "Sunflower.jansonFactor",
+      "kind": "def",
+      "statement": "{α : Type u_1} → [DecidableEq α] → {n : ℕ} → Finset α → ℝ → (Fin n → Finset α) → Finset (Fin n) → ℕ → Fin n → ℝ",
+      "deps": [
+        "Sunflower.depBelow",
+        "Sunflower.pBiased"
+      ]
+    },
+    {
+      "id": "Sunflower.jansonFactor_nonneg",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} [inst : DecidableEq α] {n : ℕ} {X : Finset α} {p : ℝ},\n  0 ≤ p →\n    p ≤ 1 → ∀ (S : Fin n → Finset α) (T : Finset (Fin n)) (k : ℕ) (k' : Fin n), 0 ≤ Sunflower.jansonFactor X p S T k k'",
+      "deps": [
+        "Sunflower.depBelow",
+        "Sunflower.jansonFactor",
+        "Sunflower.pBiased",
+        "Sunflower.pBiased_le_one",
+        "Sunflower.pBiased_nonneg"
+      ]
+    },
+    {
+      "id": "Sunflower.janson_ext",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} [inst : DecidableEq α] {n : ℕ} {X : Finset α} {p : ℝ},\n  0 ≤ p →\n    p ≤ 1 →\n      ∀ {S : Fin n → Finset α},\n        (∀ (i : Fin n), S i ⊆ X) →\n          (0 < ∑ i, ∑ j ∈ Sunflower.depBelow S univ (↑i) i, Sunflower.pBiased X p fun R => S i ⊆ R ∧ S j ⊆ R) →\n            ((∑ i, Sunflower.pBiased X p fun R => S i ⊆ R) ≤\n                2 * ∑ i, ∑ j ∈ Sunflower.depBelow S univ (↑i) i, Sunflower.pBiased X p fun R => S i ⊆ R ∧ S j ⊆ R) →\n              (Sunflower.pBiased X p fun R => ∀ (i : Fin n), ¬S i ⊆ R) ≤\n                Real.exp\n                  (-((∑ i, Sunflower.pBiased X p fun R => S i ⊆ R) ^ 2 /\n                      (4 *\n                        ∑ i, ∑ j ∈ Sunflower.depBelow S univ (↑i) i, Sunflower.pBiased X p fun R => S i ⊆ R ∧ S j ⊆ R)))",
+      "deps": [
+        "Sunflower.depBelow",
+        "Sunflower.janson_ext_q",
+        "Sunflower.pBiased",
+        "Sunflower.pBiased_nonneg"
+      ]
+    },
+    {
+      "id": "Sunflower.janson_ext_q",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} [inst : DecidableEq α] {n : ℕ} {X : Finset α} {p : ℝ},\n  0 ≤ p →\n    p ≤ 1 →\n      ∀ {S : Fin n → Finset α},\n        (∀ (i : Fin n), S i ⊆ X) →\n          ∀ {q : ℝ},\n            0 ≤ q →\n              q ≤ 1 →\n                (Sunflower.pBiased X p fun R => ∀ (i : Fin n), ¬S i ⊆ R) ≤\n                  Real.exp\n                    (-(q * ∑ i, Sunflower.pBiased X p fun R => S i ⊆ R) +\n                      q ^ 2 *\n                        ∑ i, ∑ j ∈ Sunflower.depBelow S univ (↑i) i, Sunflower.pBiased X p fun R => S i ⊆ R ∧ S j ⊆ R)",
+      "deps": [
+        "Sunflower.depBelow",
+        "Sunflower.exists_le_of_wt_avg",
+        "Sunflower.janson_on",
+        "Sunflower.pBiased",
+        "Sunflower.pBiased_eq_sum_wt",
+        "Sunflower.pBiased_mem",
+        "Sunflower.pBiased_mem_pair",
+        "Sunflower.pBiased_mono",
+        "Sunflower.wt"
+      ]
+    },
+    {
+      "id": "Sunflower.janson_on",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} [inst : DecidableEq α] {n : ℕ} {X : Finset α} {p : ℝ},\n  0 ≤ p →\n    p ≤ 1 →\n      ∀ {S : Fin n → Finset α},\n        (∀ (i : Fin n), S i ⊆ X) →\n          ∀ (T : Finset (Fin n)),\n            (Sunflower.pBiased X p fun R => ∀ i ∈ T, ¬S i ⊆ R) ≤\n              Real.exp\n                ((-∑ i ∈ T, Sunflower.pBiased X p fun R => S i ⊆ R) +\n                  ∑ i ∈ T, ∑ j ∈ Sunflower.depBelow S T (↑i) i, Sunflower.pBiased X p fun R => S i ⊆ R ∧ S j ⊆ R)",
+      "deps": [
+        "Sunflower.NoneBelow",
+        "Sunflower.depBelow",
+        "Sunflower.instDecidablePredFinsetNoneBelow",
+        "Sunflower.jansonFactor",
+        "Sunflower.jansonFactor_nonneg",
+        "Sunflower.janson_prod",
+        "Sunflower.pBiased",
+        "Sunflower.pBiased_congr"
+      ]
+    },
+    {
+      "id": "Sunflower.janson_prod",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} [inst : DecidableEq α] {n : ℕ} {X : Finset α} {p : ℝ},\n  0 ≤ p →\n    p ≤ 1 →\n      ∀ {S : Fin n → Finset α},\n        (∀ (i : Fin n), S i ⊆ X) →\n          ∀ (T : Finset (Fin n)),\n            ∀ k ≤ n,\n              Sunflower.pBiased X p (Sunflower.NoneBelow S T k) ≤\n                ∏ i ∈ T with ↑i < k, Sunflower.jansonFactor X p S T (↑i) i",
+      "deps": [
+        "Sunflower.NoneBelow",
+        "Sunflower.instDecidablePredFinsetNoneBelow",
+        "Sunflower.jansonFactor",
+        "Sunflower.jansonFactor_nonneg",
+        "Sunflower.janson_step",
+        "Sunflower.pBiased",
+        "Sunflower.pBiased_congr",
+        "Sunflower.pBiased_true"
+      ]
+    },
+    {
+      "id": "Sunflower.janson_step",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} [inst : DecidableEq α] {n : ℕ} {X : Finset α} {p : ℝ},\n  0 ≤ p →\n    p ≤ 1 →\n      ∀ {S : Fin n → Finset α},\n        (∀ (i : Fin n), S i ⊆ X) →\n          ∀ (T : Finset (Fin n)) (k : ℕ),\n            ∀ k' ∈ T,\n              ↑k' = k →\n                Sunflower.pBiased X p (Sunflower.NoneBelow S T (k + 1)) ≤\n                  Sunflower.pBiased X p (Sunflower.NoneBelow S T k) * Sunflower.jansonFactor X p S T k k'",
+      "deps": [
+        "Sunflower.Decreasing",
+        "Sunflower.Increasing",
+        "Sunflower.NoneBelow",
+        "Sunflower.depBelow",
+        "Sunflower.instDecidablePredFinsetNoneBelow",
+        "Sunflower.jansonFactor",
+        "Sunflower.pBiased",
+        "Sunflower.pBiased_and_exists_le_sum",
+        "Sunflower.pBiased_and_le_mul",
+        "Sunflower.pBiased_and_of_indep",
+        "Sunflower.pBiased_congr",
+        "Sunflower.pBiased_mono",
+        "Sunflower.pBiased_nonneg",
+        "Sunflower.pBiased_split"
+      ]
+    },
+    {
+      "id": "Sunflower.pBiased",
+      "kind": "def",
+      "statement": "{α : Type u_1} → Finset α → ℝ → (Finset α → Prop) → ℝ",
+      "deps": []
+    },
+    {
+      "id": "Sunflower.pBiasedWeight_nonneg",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} {p : ℝ}, 0 ≤ p → p ≤ 1 → ∀ (R : Finset α) (n : ℕ), 0 ≤ p ^ #R * (1 - p) ^ (n - #R)",
+      "deps": []
+    },
+    {
+      "id": "Sunflower.pBiased_add_not",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} [DecidableEq α] (X : Finset α) (p : ℝ) (P : Finset α → Prop),\n  (Sunflower.pBiased X p P + Sunflower.pBiased X p fun R => ¬P R) = 1",
+      "deps": [
+        "Sunflower.pBiased",
+        "Sunflower.sum_pBiasedWeight"
+      ]
+    },
+    {
+      "id": "Sunflower.pBiased_and_exists_le_sum",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} [DecidableEq α] {X : Finset α} {p : ℝ},\n  0 ≤ p →\n    p ≤ 1 →\n      ∀ {ι : Type u_2} [DecidableEq ι] (s : Finset ι) (U : Finset α → Prop) (f : ι → Finset α → Prop) [DecidablePred U]\n        [(i : ι) → DecidablePred (f i)],\n        (Sunflower.pBiased X p fun R => U R ∧ ∃ i ∈ s, f i R) ≤ ∑ i ∈ s, Sunflower.pBiased X p fun R => U R ∧ f i R",
+      "deps": [
+        "Sunflower.pBiased",
+        "Sunflower.pBiased_eq_sum_wt",
+        "Sunflower.wt",
+        "Sunflower.wt_nonneg"
+      ]
+    },
+    {
+      "id": "Sunflower.pBiased_and_le_mul",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} [DecidableEq α] {X : Finset α} {p : ℝ},\n  0 ≤ p →\n    p ≤ 1 →\n      ∀ {P Q : Finset α → Prop} [DecidablePred P] [DecidablePred Q],\n        Sunflower.Increasing P →\n          Sunflower.Decreasing Q →\n            (Sunflower.pBiased X p fun R => P R ∧ Q R) ≤ Sunflower.pBiased X p P * Sunflower.pBiased X p Q",
+      "deps": [
+        "Sunflower.Decreasing",
+        "Sunflower.Increasing",
+        "Sunflower.pBiased",
+        "Sunflower.pBiased_add_not",
+        "Sunflower.pBiased_mul_le_pBiased_and"
+      ]
+    },
+    {
+      "id": "Sunflower.pBiased_and_of_indep",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} [inst : DecidableEq α] {X Y : Finset α},\n  Y ⊆ X →\n    ∀ {p : ℝ} {P Q : Finset α → Prop} [DecidablePred P] [DecidablePred Q],\n      (∀ (R : Finset α), P R ↔ P (R ∩ Y)) →\n        (∀ (R : Finset α), Q R ↔ Q (R \\ Y)) →\n          (Sunflower.pBiased X p fun R => P R ∧ Q R) = Sunflower.pBiased X p P * Sunflower.pBiased X p Q",
+      "deps": [
+        "Sunflower.pBiased",
+        "Sunflower.pBiased_eq_sum_wt",
+        "Sunflower.sum_powerset_split",
+        "Sunflower.sum_wt",
+        "Sunflower.wt",
+        "Sunflower.wt_split"
+      ]
+    },
+    {
+      "id": "Sunflower.pBiased_congr",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} (X : Finset α) (p : ℝ) {P Q : Finset α → Prop} [DecidablePred P] [DecidablePred Q],\n  (∀ (R : Finset α), P R ↔ Q R) → Sunflower.pBiased X p P = Sunflower.pBiased X p Q",
+      "deps": [
+        "Sunflower.pBiased"
+      ]
+    },
+    {
+      "id": "Sunflower.pBiased_eq_sum_wt",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} [inst : DecidableEq α] (X : Finset α) (p : ℝ) (P : Finset α → Prop) [inst_1 : DecidablePred P],\n  Sunflower.pBiased X p P = ∑ R ∈ X.powerset, Sunflower.wt X p R * if P R then 1 else 0",
+      "deps": [
+        "Sunflower.pBiased",
+        "Sunflower.wt",
+        "Sunflower.wt_of_subset"
+      ]
+    },
+    {
+      "id": "Sunflower.pBiased_le_one",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} [DecidableEq α] {X : Finset α} {p : ℝ},\n  0 ≤ p → p ≤ 1 → ∀ (P : Finset α → Prop) [DecidablePred P], Sunflower.pBiased X p P ≤ 1",
+      "deps": [
+        "Sunflower.pBiased",
+        "Sunflower.pBiased_mono",
+        "Sunflower.pBiased_true"
+      ]
+    },
+    {
+      "id": "Sunflower.pBiased_mem",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_2} [DecidableEq ι] {V : Finset ι} {i : ι}, i ∈ V → ∀ (q : ℝ), (Sunflower.pBiased V q fun T => i ∈ T) = q",
+      "deps": [
+        "Sunflower.pBiased",
+        "Sunflower.pBiased_congr",
+        "Sunflower.pBiased_superset"
+      ]
+    },
+    {
+      "id": "Sunflower.pBiased_mem_pair",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_2} [DecidableEq ι] {V : Finset ι} {i j : ι},\n  i ∈ V → j ∈ V → i ≠ j → ∀ (q : ℝ), (Sunflower.pBiased V q fun T => i ∈ T ∧ j ∈ T) = q ^ 2",
+      "deps": [
+        "Sunflower.pBiased",
+        "Sunflower.pBiased_congr",
+        "Sunflower.pBiased_superset"
+      ]
+    },
+    {
+      "id": "Sunflower.pBiased_mono",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} {p : ℝ},\n  0 ≤ p →\n    p ≤ 1 →\n      ∀ (X : Finset α) {P Q : Finset α → Prop},\n        (∀ (R : Finset α), P R → Q R) → Sunflower.pBiased X p P ≤ Sunflower.pBiased X p Q",
+      "deps": [
+        "Sunflower.pBiased",
+        "Sunflower.pBiasedWeight_nonneg"
+      ]
+    },
+    {
+      "id": "Sunflower.pBiased_mul_le_pBiased_and",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} [DecidableEq α] {X : Finset α} {p : ℝ},\n  0 ≤ p →\n    p ≤ 1 →\n      ∀ {P Q : Finset α → Prop} [DecidablePred P] [DecidablePred Q],\n        Sunflower.Increasing P →\n          Sunflower.Increasing Q →\n            Sunflower.pBiased X p P * Sunflower.pBiased X p Q ≤ Sunflower.pBiased X p fun R => P R ∧ Q R",
+      "deps": [
+        "Sunflower.Increasing",
+        "Sunflower.infs_powerset_self",
+        "Sunflower.pBiased",
+        "Sunflower.pBiased_eq_sum_wt",
+        "Sunflower.sum_wt",
+        "Sunflower.sups_powerset_self",
+        "Sunflower.wt",
+        "Sunflower.wt_mul_le",
+        "Sunflower.wt_nonneg"
+      ]
+    },
+    {
+      "id": "Sunflower.pBiased_nonneg",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} {p : ℝ}, 0 ≤ p → p ≤ 1 → ∀ (X : Finset α) (P : Finset α → Prop), 0 ≤ Sunflower.pBiased X p P",
+      "deps": [
+        "Sunflower.pBiased",
+        "Sunflower.pBiasedWeight_nonneg"
+      ]
+    },
+    {
+      "id": "Sunflower.pBiased_split",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} (X : Finset α) (p : ℝ) (P Q : Finset α → Prop) [DecidablePred P] [DecidablePred Q],\n  Sunflower.pBiased X p P = (Sunflower.pBiased X p fun R => P R ∧ Q R) + Sunflower.pBiased X p fun R => P R ∧ ¬Q R",
+      "deps": [
+        "Sunflower.pBiased"
+      ]
+    },
+    {
+      "id": "Sunflower.pBiased_superset",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} [DecidableEq α] {X Y : Finset α}, Y ⊆ X → ∀ (p : ℝ), (Sunflower.pBiased X p fun R => Y ⊆ R) = p ^ #Y",
+      "deps": [
+        "Sunflower.pBiased",
+        "Sunflower.pBiased_eq_sum_wt",
+        "Sunflower.sum_powerset_split",
+        "Sunflower.sum_wt",
+        "Sunflower.wt",
+        "Sunflower.wt_of_subset",
+        "Sunflower.wt_split"
+      ]
+    },
+    {
+      "id": "Sunflower.pBiased_true",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} [DecidableEq α] (X : Finset α) (p : ℝ), (Sunflower.pBiased X p fun x => True) = 1",
+      "deps": [
+        "Sunflower.pBiased",
+        "Sunflower.pBiased_eq_sum_wt",
+        "Sunflower.sum_wt",
+        "Sunflower.wt"
+      ]
+    },
+    {
+      "id": "Sunflower.sum_pBiasedWeight",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} [DecidableEq α] (X : Finset α) (p : ℝ), ∑ R ∈ X.powerset, p ^ #R * (1 - p) ^ (#X - #R) = 1",
+      "deps": []
+    },
+    {
+      "id": "Sunflower.sum_powerset_split",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} [inst : DecidableEq α] {X Y : Finset α},\n  Y ⊆ X →\n    ∀ (F : Finset α → Finset α → ℝ),\n      ∑ R ∈ X.powerset, F (R ∩ Y) (R \\ Y) = ∑ A ∈ Y.powerset, ∑ B ∈ (X \\ Y).powerset, F A B",
+      "deps": []
+    },
+    {
+      "id": "Sunflower.sum_wt",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} [inst : DecidableEq α] (X : Finset α) (p : ℝ), ∑ R ∈ X.powerset, Sunflower.wt X p R = 1",
+      "deps": [
+        "Sunflower.sum_pBiasedWeight",
+        "Sunflower.wt",
+        "Sunflower.wt_of_subset"
+      ]
+    },
+    {
+      "id": "Sunflower.sups_powerset_self",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} [inst : DecidableEq α] (X : Finset α), X.powerset ⊻ X.powerset = X.powerset",
+      "deps": []
+    },
+    {
+      "id": "Sunflower.wt",
+      "kind": "def",
+      "statement": "{α : Type u_1} → [DecidableEq α] → Finset α → ℝ → Finset α → ℝ",
+      "deps": []
+    },
+    {
+      "id": "Sunflower.wt.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} {inst : DecidableEq α} [inst_1 : DecidableEq α] (X X_1 : Finset α),\n  X = X_1 → ∀ (p p_1 : ℝ), p = p_1 → ∀ (R R_1 : Finset α), R = R_1 → Sunflower.wt X p R = Sunflower.wt X_1 p_1 R_1",
+      "deps": [
+        "Sunflower.wt"
+      ]
+    },
+    {
+      "id": "Sunflower.wt_mul_le",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} [inst : DecidableEq α] {X : Finset α} {p : ℝ},\n  0 ≤ p →\n    p ≤ 1 →\n      ∀ (a b : Finset α), Sunflower.wt X p a * Sunflower.wt X p b ≤ Sunflower.wt X p (a ⊓ b) * Sunflower.wt X p (a ⊔ b)",
+      "deps": [
+        "Sunflower.wt",
+        "Sunflower.wt_nonneg",
+        "Sunflower.wt_of_subset"
+      ]
+    },
+    {
+      "id": "Sunflower.wt_nonneg",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} [inst : DecidableEq α] {X : Finset α} {p : ℝ}, 0 ≤ p → p ≤ 1 → ∀ (R : Finset α), 0 ≤ Sunflower.wt X p R",
+      "deps": [
+        "Sunflower.wt"
+      ]
+    },
+    {
+      "id": "Sunflower.wt_of_subset",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} [inst : DecidableEq α] {X : Finset α} {p : ℝ} {R : Finset α},\n  R ⊆ X → Sunflower.wt X p R = p ^ #R * (1 - p) ^ (#X - #R)",
+      "deps": [
+        "Sunflower.wt"
+      ]
+    },
+    {
+      "id": "Sunflower.wt_split",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} [inst : DecidableEq α] {X Y : Finset α},\n  Y ⊆ X →\n    ∀ {p : ℝ} {R : Finset α}, R ⊆ X → Sunflower.wt X p R = Sunflower.wt Y p (R ∩ Y) * Sunflower.wt (X \\ Y) p (R \\ Y)",
+      "deps": [
+        "Sunflower.wt",
+        "Sunflower.wt_of_subset"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelMonoid.toAddRightCancelMonoid",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddCommMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.addLeftReflectLE_of_addLeftMono",
+    "AddGroup.toAddCancelMonoid",
+    "AddGroup.toSubNegMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoid.toNSMul",
+    "AddMonoidWithOne",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddRightCancelMonoid.toAddRightCancelSemigroup",
+    "AddRightCancelSemigroup.toIsRightCancelAdd",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.casesOn",
+    "Bool.false",
+    "Bool.false_eq_true",
+    "Bool.instDecidableExistsOfDecidablePred",
+    "Bool.not",
+    "Bool.not_false",
+    "Bool.not_true",
+    "Bool.true",
+    "Bool.true_eq_false",
+    "Classical.choose",
+    "Classical.choose_spec",
+    "Classical.propDecidable",
+    "CommGroupWithZero",
+    "CommGroupWithZero.toDivisionCommMonoid",
+    "CommGroupWithZero.toGroupWithZero",
+    "CommMagma.toMul",
+    "CommMonoid.toMonoid",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemiring.toCommMonoid",
+    "CommSemiring.toSemiring",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "DFunLike.coe",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.casesOn",
+    "Decidable.decide",
+    "DecidableEq",
+    "DecidablePred",
+    "Disjoint",
+    "Disjoint.symm",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DivInvMonoid.toDiv",
+    "DivInvMonoid.toInv",
+    "DivInvMonoid.toMonoid",
+    "DivInvOneMonoid.toInvOneClass",
+    "DivisionCommMonoid.toDivisionMonoid",
+    "DivisionMonoid.toDivInvMonoid",
+    "DivisionMonoid.toDivInvOneMonoid",
+    "DivisionRing.toDivInvMonoid",
+    "DivisionRing.toDivisionSemiring",
+    "DivisionRing.toRing",
+    "DivisionSemiring.toGroupWithZero",
+    "DivisionSemiring.toSemiring",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Equiv",
+    "Equiv.instEquivLike",
+    "Equiv.mk",
+    "Equiv.ofBijective",
+    "Equiv.refl",
+    "Equiv.sumCongr",
+    "Equiv.sum_comp",
+    "Equiv.surjective",
+    "Equiv.symm",
+    "Equiv.symm_apply_apply",
+    "Equiv.toEmbedding",
+    "EquivLike.toFunLike",
+    "Even",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Field.toCommRing",
+    "Field.toDivisionRing",
+    "Field.toSemifield",
+    "Filter.Eventually",
+    "Filter.Eventually.and",
+    "Filter.Eventually.exists",
+    "Filter.Tendsto",
+    "Filter.Tendsto.comp",
+    "Filter.Tendsto.eventually",
+    "Filter.atTop",
+    "Filter.atTop_neBot",
+    "Filter.eventually_ge_atTop",
+    "Filter.mp_mem",
+    "Filter.univ_mem'",
+    "Fin",
+    "Fin.ext",
+    "Fin.fintype",
+    "Fin.instInhabited",
+    "Fin.instOfNat",
+    "Fin.isLt",
+    "Fin.is_lt._simp_1",
+    "Fin.mk",
+    "Fin.val",
+    "Fin.val_congr",
+    "Finset",
+    "Finset.Nonempty",
+    "Finset.Subset.antisymm",
+    "Finset.Subset.refl",
+    "Finset.Subset.rfl",
+    "Finset.Subtype.fintype",
+    "Finset.attach",
+    "Finset.biUnion",
+    "Finset.card",
+    "Finset.card_attach",
+    "Finset.card_eq_iff_eq_univ",
+    "Finset.card_eq_three",
+    "Finset.card_filter",
+    "Finset.card_filter_add_card_filter_not",
+    "Finset.card_filter_le",
+    "Finset.card_image_le",
+    "Finset.card_image_of_injective",
+    "Finset.card_insert_of_notMem",
+    "Finset.card_inter_add_card_union",
+    "Finset.card_le_card",
+    "Finset.card_map",
+    "Finset.card_pair",
+    "Finset.card_pos",
+    "Finset.card_powersetCard",
+    "Finset.card_sdiff_add_card_eq_card",
+    "Finset.card_sdiff_add_card_inter",
+    "Finset.card_sdiff_of_subset",
+    "Finset.card_singleton",
+    "Finset.card_toLeft_add_card_toRight",
+    "Finset.card_triple_eq_three_iff",
+    "Finset.card_union_add_card_inter",
+    "Finset.card_univ",
+    "Finset.decidableDisjoint",
+    "Finset.decidableEq",
+    "Finset.decidableExistsAndFinsetCoe",
+    "Finset.decidableMem",
+    "Finset.decidableNonempty",
+    "Finset.disjoint_left",
+    "Finset.eq_univ_iff_forall",
+    "Finset.ext",
+    "Finset.filter",
+    "Finset.filter_congr",
+    "Finset.filter_false",
+    "Finset.filter_true",
+    "Finset.finite_toSet",
+    "Finset.fintype",
+    "Finset.hasInfs",
+    "Finset.hasSups",
+    "Finset.image",
+    "Finset.inf_eq_inter",
+    "Finset.insert_subset_iff",
+    "Finset.instDecidableLE",
+    "Finset.instDistribLattice",
+    "Finset.instEmptyCollection",
+    "Finset.instInsert",
+    "Finset.instInter",
+    "Finset.instLattice",
+    "Finset.instOrderBot",
+    "Finset.instPartialOrder",
+    "Finset.instSDiff",
+    "Finset.instSProd",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.instUnion",
+    "Finset.inter_subset_left",
+    "Finset.inter_subset_right",
+    "Finset.map",
+    "Finset.map_injective",
+    "Finset.map_insert",
+    "Finset.map_map",
+    "Finset.map_singleton",
+    "Finset.mem_attach",
+    "Finset.mem_biUnion",
+    "Finset.mem_filter",
+    "Finset.mem_filter._simp_1",
+    "Finset.mem_image",
+    "Finset.mem_infs",
+    "Finset.mem_insert",
+    "Finset.mem_insert._simp_1",
+    "Finset.mem_inter",
+    "Finset.mem_map",
+    "Finset.mem_map._simp_1",
+    "Finset.mem_powerset",
+    "Finset.mem_powersetCard",
+    "Finset.mem_product",
+    "Finset.mem_sdiff",
+    "Finset.mem_sdiff._simp_1",
+    "Finset.mem_singleton",
+    "Finset.mem_singleton._simp_1",
+    "Finset.mem_sups",
+    "Finset.mem_toLeft",
+    "Finset.mem_toRight",
+    "Finset.mem_union",
+    "Finset.mem_univ",
+    "Finset.mem_univ._simp_1",
+    "Finset.mul_sum",
+    "Finset.notMem_empty._simp_1",
+    "Finset.not_disjoint_iff",
+    "Finset.powerset",
+    "Finset.powersetCard",
+    "Finset.powerset_univ",
+    "Finset.prod",
+    "Finset.prod_add",
+    "Finset.prod_congr",
+    "Finset.prod_const",
+    "Finset.prod_empty",
+    "Finset.prod_insert",
+    "Finset.prod_le_prod",
+    "Finset.sdiff_subset",
+    "Finset.sdiff_union_inter",
+    "Finset.single_le_sum",
+    "Finset.singleton_subset_iff",
+    "Finset.subset_iff",
+    "Finset.subset_inter",
+    "Finset.subset_union_left",
+    "Finset.subset_union_right",
+    "Finset.subset_univ",
+    "Finset.sum",
+    "Finset.sum_add_distrib",
+    "Finset.sum_comm",
+    "Finset.sum_congr",
+    "Finset.sum_const",
+    "Finset.sum_const_zero",
+    "Finset.sum_eq_single",
+    "Finset.sum_eq_zero",
+    "Finset.sum_eq_zero_iff_of_nonneg",
+    "Finset.sum_filter",
+    "Finset.sum_ite_eq",
+    "Finset.sum_ite_mem",
+    "Finset.sum_le_sum",
+    "Finset.sum_le_sum_of_subset_of_nonneg",
+    "Finset.sum_lt_sum",
+    "Finset.sum_lt_sum_of_nonempty",
+    "Finset.sum_mul",
+    "Finset.sum_mul_sum",
+    "Finset.sum_nbij'",
+    "Finset.sum_nonneg",
+    "Finset.sum_product'",
+    "Finset.sum_sub_distrib",
+    "Finset.sup_eq_union",
+    "Finset.toLeft",
+    "Finset.toRight",
+    "Finset.union_comm",
+    "Finset.union_subset",
+    "Finset.union_subset_iff",
+    "Finset.univ",
+    "Finset.univ_inter",
+    "Finset.univ_nonempty",
+    "Fintype",
+    "Fintype.card",
+    "Fintype.card_coe",
+    "Fintype.card_congr",
+    "Fintype.card_fin",
+    "Fintype.card_finset",
+    "Fintype.card_finset_len",
+    "Fintype.card_fun",
+    "Fintype.card_le_of_injective",
+    "Fintype.card_pi",
+    "Fintype.card_prod",
+    "Fintype.card_subtype",
+    "Fintype.card_sum",
+    "Fintype.complete",
+    "Fintype.decidableBijectiveFintype",
+    "Fintype.decidableExistsFintype",
+    "Fintype.decidableForallFintype",
+    "Fintype.decidableInjectiveFintype",
+    "Fintype.elems",
+    "Fintype.equivFin",
+    "Fintype.equivFinOfCardEq",
+    "Fintype.sum_equiv",
+    "Fintype.sum_prod_type",
+    "FloorRing.toFloorSemiring",
+    "FloorSemiring.instCharZero",
+    "Function.Bijective",
+    "Function.Bijective.surjective",
+    "Function.Embedding",
+    "Function.Embedding.exists_of_card_le_finset",
+    "Function.Embedding.fintype",
+    "Function.Embedding.injective",
+    "Function.Embedding.mk",
+    "Function.Embedding.subtype",
+    "Function.Embedding.trans",
+    "Function.Injective",
+    "Function.comp",
+    "Function.instFunLikeEmbedding",
+    "GT.gt",
+    "GroupWithZero",
+    "GroupWithZero.toDivInvMonoid",
+    "GroupWithZero.toDivisionMonoid",
+    "GroupWithZero.toMonoidWithZero",
+    "GroupWithZero.toNontrivial",
+    "HAdd.hAdd",
+    "HDiv.hDiv",
+    "HEq",
+    "HEq.refl",
+    "HMul.hMul",
+    "HPow",
+    "HPow.hPow",
+    "HSMul.hSMul",
+    "HSub.hSub",
+    "HasDistribNeg.toInvolutiveNeg",
+    "HasInfs.infs",
+    "HasSolidNorm.orderClosedTopology",
+    "HasSups.sups",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.of_eq",
+    "Iff.symm",
+    "Iio_mem_nhds",
+    "Insert.insert",
+    "Int",
+    "Int.add_one_le_iff",
+    "Int.add_one_le_of_lt",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddCommSemigroup",
+    "Int.instAddGroup",
+    "Int.instAddLeftMono",
+    "Int.instAddMonoid",
+    "Int.instCommRing",
+    "Int.instCommSemiring",
+    "Int.instConditionallyCompleteLinearOrder",
+    "Int.instDecidableEq",
+    "Int.instIsOrderedAddMonoid",
+    "Int.instIsStrictOrderedRing",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instLinearOrder",
+    "Int.instMul",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSemiring",
+    "Int.instStarOrderedRing",
+    "Int.instStarRing",
+    "Int.instSub",
+    "Int.mul",
+    "Int.natCast_add",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.ofNat_le._simp_2",
+    "Int.ofNat_lt._simp_2",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "Inter.inter",
+    "Inv.inv",
+    "InvOneClass.toInv",
+    "InvOneClass.toOne",
+    "InvolutiveNeg.toNeg",
+    "IsCancelMulZero.toIsLeftCancelMulZero",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsLeftCancelAdd.addLeftStrictMono_of_addLeftMono",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsOrderedCancelAddMonoid.toAddLeftReflectLE",
+    "IsOrderedRing.toMulPosMono",
+    "IsOrderedRing.toPosMulMono",
+    "IsOrderedRing.toZeroLEOneClass",
+    "IsRightCancelAdd.addRightReflectLE_of_addRightReflectLT",
+    "IsStrictOrderedRing.toMulPosStrictMono",
+    "IsStrictOrderedRing.toPosMulStrictMono",
+    "IsStrictOrderedRing.toZeroLEOneClass",
+    "LE.le",
+    "LE.le.trans",
+    "LE.le.trans_eq",
+    "LT.lt",
+    "LT.lt.le",
+    "LT.lt.ne'",
+    "Lattice.toSemilatticeInf",
+    "Lattice.toSemilatticeSup",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "LinearOrder",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "List",
+    "List.Mem",
+    "List.Mem.casesOn",
+    "List.Mem.head",
+    "List.Mem.tail",
+    "List.cons",
+    "List.cons.noConfusion",
+    "List.ctorIdx",
+    "List.decidableBAll",
+    "List.finRange",
+    "List.nil",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_isRat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNNRat.den_nz",
+    "Mathlib.Meta.NormNum.IsNNRat.of_raw",
+    "Mathlib.Meta.NormNum.IsNNRat.to_eq",
+    "Mathlib.Meta.NormNum.IsNNRat.to_isNat",
+    "Mathlib.Meta.NormNum.IsNNRat.to_isRat",
+    "Mathlib.Meta.NormNum.IsNNRat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.raw_refl",
+    "Mathlib.Meta.NormNum.IsNat.rpow_isNNRat",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_isNNRat",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit0",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit1",
+    "Mathlib.Meta.NormNum.IsNatPowT.run",
+    "Mathlib.Meta.NormNum.IsNatPowT.trans",
+    "Mathlib.Meta.NormNum.IsRat.neg_to_eq",
+    "Mathlib.Meta.NormNum.IsRat.to_isNNRat",
+    "Mathlib.Meta.NormNum.IsRat.to_raw_eq",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne'",
+    "Mathlib.Meta.NormNum.instAtLeastTwo",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isInt_sub",
+    "Mathlib.Meta.NormNum.isNNRat_add",
+    "Mathlib.Meta.NormNum.isNNRat_div",
+    "Mathlib.Meta.NormNum.isNNRat_eq_true",
+    "Mathlib.Meta.NormNum.isNNRat_inv_pos",
+    "Mathlib.Meta.NormNum.isNNRat_lt_true",
+    "Mathlib.Meta.NormNum.isNNRat_mul",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_eq_false",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_inv_zero",
+    "Mathlib.Meta.NormNum.isNat_le_true",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_natCast",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.NormNum.isNat_pow",
+    "Mathlib.Meta.NormNum.isRat_div",
+    "Mathlib.Meta.NormNum.isRat_le_true",
+    "Mathlib.Meta.NormNum.isRat_mul",
+    "Mathlib.Meta.NormNum.isRat_neg",
+    "Mathlib.Meta.NormNum.isRat_sub",
+    "Mathlib.Meta.NormNum.one_natPow",
+    "Mathlib.Meta.NormNum.rpow_isRat_eq_inv_rpow",
+    "Mathlib.Meta.NormNum.zero_natPow",
+    "Mathlib.Meta.Positivity.div_nonneg_of_nonneg_of_pos",
+    "Mathlib.Meta.Positivity.ite_nonneg_of_pos_of_nonneg",
+    "Mathlib.Meta.Positivity.nonneg_of_isNat",
+    "Mathlib.Meta.Positivity.pos_of_isNNRat",
+    "Mathlib.Meta.Positivity.pos_of_isNat",
+    "Mathlib.Tactic.CancelDenoms.add_subst",
+    "Mathlib.Tactic.CancelDenoms.derive_trans",
+    "Mathlib.Tactic.CancelDenoms.div_subst",
+    "Mathlib.Tactic.CancelDenoms.mul_subst",
+    "Mathlib.Tactic.CancelDenoms.neg_subst",
+    "Mathlib.Tactic.CancelDenoms.pow_subst",
+    "Mathlib.Tactic.CancelDenoms.sub_subst",
+    "Mathlib.Tactic.FieldSimp.NF.atom_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.cons",
+    "Mathlib.Tactic.FieldSimp.NF.cons_eq_div_of_eq_div",
+    "Mathlib.Tactic.FieldSimp.NF.cons_eq_div_of_eq_div'",
+    "Mathlib.Tactic.FieldSimp.NF.cons_pos",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval₁",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval₃",
+    "Mathlib.Tactic.FieldSimp.NF.eval",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_eq_eval_of_eq_of_eq",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_mul_eval",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_mul_eval_cons_neg",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_of_pow_eq_zero",
+    "Mathlib.Tactic.FieldSimp.NF.eval_mul_eval_cons",
+    "Mathlib.Tactic.FieldSimp.NF.eval_mul_eval_cons_zero",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₁",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₂",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₃",
+    "Mathlib.Tactic.FieldSimp.NF.one_div_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.pow_eq_eval",
+    "Mathlib.Tactic.FieldSimp.eq_div_of_eq_one_of_subst",
+    "Mathlib.Tactic.FieldSimp.eq_div_of_subst",
+    "Mathlib.Tactic.FieldSimp.eq_eq_cancel_eq",
+    "Mathlib.Tactic.FieldSimp.eq_mul_of_eq_eq_eq_mul",
+    "Mathlib.Tactic.FieldSimp.le_eq_cancel_le",
+    "Mathlib.Tactic.FieldSimp.subst_add",
+    "Mathlib.Tactic.FieldSimp.subst_sub",
+    "Mathlib.Tactic.FieldSimp.zpow'",
+    "Mathlib.Tactic.FieldSimp.zpow'_ofNat",
+    "Mathlib.Tactic.FieldSimp.zpow'_one",
+    "Mathlib.Tactic.IntervalCases.of_le_left",
+    "Mathlib.Tactic.IntervalCases.of_le_right",
+    "Mathlib.Tactic.Linarith.add_lt_of_le_of_neg",
+    "Mathlib.Tactic.Linarith.add_lt_of_neg_of_le",
+    "Mathlib.Tactic.Linarith.add_neg",
+    "Mathlib.Tactic.Linarith.add_nonpos",
+    "Mathlib.Tactic.Linarith.eq_of_not_lt_of_not_gt",
+    "Mathlib.Tactic.Linarith.le_of_eq_of_le",
+    "Mathlib.Tactic.Linarith.le_of_le_of_eq",
+    "Mathlib.Tactic.Linarith.lt_irrefl",
+    "Mathlib.Tactic.Linarith.lt_of_eq_of_lt",
+    "Mathlib.Tactic.Linarith.mul_neg",
+    "Mathlib.Tactic.Linarith.mul_nonpos",
+    "Mathlib.Tactic.Linarith.sub_neg_of_lt",
+    "Mathlib.Tactic.Linarith.sub_nonpos_of_le",
+    "Mathlib.Tactic.Linarith.without_one_mul",
+    "Mathlib.Tactic.Linarith.zero_lt_one",
+    "Mathlib.Tactic.Push.not_and_eq",
+    "Mathlib.Tactic.Push.not_exists._simp_1",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.atom_pf'",
+    "Mathlib.Tactic.Ring.Common.div_congr",
+    "Mathlib.Tactic.Ring.Common.div_pf",
+    "Mathlib.Tactic.Ring.Common.inv_mul",
+    "Mathlib.Tactic.Ring.Common.inv_single",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_atom",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_prod_atom",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Mathlib.Tactic.RingNF.add_assoc_rev",
+    "Mathlib.Tactic.RingNF.int_rawCast_neg",
+    "Mathlib.Tactic.RingNF.mul_assoc_rev",
+    "Mathlib.Tactic.RingNF.mul_neg",
+    "Mathlib.Tactic.RingNF.nat_rawCast_1",
+    "Matrix.vecCons",
+    "Matrix.vecEmpty",
+    "Max.max",
+    "Membership.mem",
+    "Min.min",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MonoidWithZero.toMonoid",
+    "MonoidWithZero.toMulZeroOneClass",
+    "Mul",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulPosReflectLE.toMulPosReflectLT",
+    "MulPosStrictMono.toMulPosReflectLE",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toMul",
+    "MulZeroClass.toZero",
+    "MulZeroClass.zero_mul",
+    "MulZeroOneClass.toMulOneClass",
+    "MulZeroOneClass.toMulZeroClass",
+    "NNRat.rawCast",
+    "NPow.toPow",
+    "NSMul.toSMul",
+    "Nat",
+    "Nat.AtLeastTwo",
+    "Nat.add_left_cancel_iff._simp_1",
+    "Nat.ble",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_add._simp_1",
+    "Nat.cast_ite",
+    "Nat.cast_le._simp_1",
+    "Nat.cast_lt._simp_1",
+    "Nat.cast_mul",
+    "Nat.cast_mul._simp_1",
+    "Nat.cast_nonneg'",
+    "Nat.cast_one",
+    "Nat.cast_pos'",
+    "Nat.cast_pow",
+    "Nat.cast_pow._simp_1",
+    "Nat.cast_sum",
+    "Nat.cast_zero",
+    "Nat.ceil",
+    "Nat.ceil_lt_add_one",
+    "Nat.choose",
+    "Nat.choose_le_pow",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableExistsFin",
+    "Nat.decidableForallFin",
+    "Nat.ge_of_not_lt",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCanonicallyOrderedAdd",
+    "Nat.instCharZero",
+    "Nat.instCommMonoid",
+    "Nat.instCommSemiring",
+    "Nat.instDiv",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instIsOrderedCancelAddMonoid",
+    "Nat.instIsStrictOrderedRing",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMonoid",
+    "Nat.instMulOneClass",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNonUnitalSemiring",
+    "Nat.instNontrivial",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.instTransLe",
+    "Nat.le_ceil",
+    "Nat.le_of_lt",
+    "Nat.le_of_not_lt",
+    "Nat.le_refl",
+    "Nat.lt_of_not_ge",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.lt_succ_iff_lt_or_eq",
+    "Nat.mul",
+    "Nat.mul_comm",
+    "Nat.mul_le_mul_right",
+    "Nat.not_lt_zero",
+    "Nat.pow",
+    "Nat.pow_le_pow_left",
+    "Nat.pow_le_pow_right",
+    "Nat.pow_pos",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.sub_add_cancel",
+    "Nat.succ",
+    "Nat.zero_le",
+    "NatCast.natCast",
+    "Ne",
+    "Ne.symm",
+    "NeZero",
+    "NeZero.charZero_one",
+    "NeZero.one",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalCommRing.toNonUnitalCommSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalCommSemiring.toNonUnitalSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocCommSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocCommSemiring.toCommMagma",
+    "NonUnitalNonAssocRing.toHasDistribNeg",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toAddCommMonoid",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "Nonempty",
+    "Nonempty.intro",
+    "NormMulClass.toNoZeroDivisors",
+    "NormedCommRing.toNormedRing",
+    "NormedDivisionRing.toNormMulClass",
+    "NormedField.toNormedDivisionRing",
+    "Not",
+    "Not.intro",
+    "OMA.S_arxiv_2311_01750.CliqueVertex",
+    "OMA.S_arxiv_2311_01750.Hypergraph",
+    "OMA.S_arxiv_2311_01750.IsRamsey",
+    "OMA.S_arxiv_2311_01750.Pair",
+    "OMA.S_arxiv_2311_01750.Triple",
+    "OMA.S_arxiv_2311_01750.asymmetricDensity",
+    "OMA.S_arxiv_2311_01750.expandedClique",
+    "OMA.S_arxiv_2311_01750.expandedEdge",
+    "OMA.S_arxiv_2311_01750.expandedEdge._proof_1",
+    "OMA.S_arxiv_2311_01750.maxThreeDensity",
+    "OMA.S_arxiv_2311_01750.ramseyProbability",
+    "OMA.S_arxiv_2311_01750.supportCard",
+    "OMA.S_arxiv_2311_01750.threeDensity",
+    "OMA.S_arxiv_2311_01750.threeDensity._proof_1",
+    "OfNat.ofNat",
+    "OfNat.ofNat_ne_one._simp_1",
+    "OfNat.ofNat_ne_zero._simp_1",
+    "One.toOfNat1",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "PartialOrder",
+    "PartialOrder.toPreorder",
+    "Pi.hasLe",
+    "Pi.instFintype",
+    "Pi.instNonempty",
+    "Pi.instSubsingleton",
+    "Pi.instZero",
+    "PosMulReflectLE.toPosMulReflectLT",
+    "PosMulReflectLT",
+    "PosMulStrictMono.toPosMulMono",
+    "PosMulStrictMono.toPosMulReflectLE",
+    "Preorder",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.casesOn",
+    "Prod.ext",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.mk.injEq",
+    "Prod.snd",
+    "PseudoMetricSpace.toUniformSpace",
+    "Rat.rawCast",
+    "Real",
+    "Real.add_one_le_exp",
+    "Real.commRing",
+    "Real.decidableLE",
+    "Real.decidableLT",
+    "Real.exp",
+    "Real.exp_add",
+    "Real.exp_le_exp",
+    "Real.exp_log",
+    "Real.exp_nat_mul",
+    "Real.exp_neg",
+    "Real.exp_nonneg",
+    "Real.exp_sum",
+    "Real.instAdd",
+    "Real.instAddCommGroup",
+    "Real.instAddCommMonoid",
+    "Real.instAddCommSemigroup",
+    "Real.instAddGroup",
+    "Real.instAddLeftCancelSemigroup",
+    "Real.instAddMonoid",
+    "Real.instArchimedean",
+    "Real.instCommMonoid",
+    "Real.instCommMonoidWithZero",
+    "Real.instCommSemiring",
+    "Real.instConditionallyCompleteLinearOrder",
+    "Real.instDivInvMonoid",
+    "Real.instDivisionRing",
+    "Real.instField",
+    "Real.instFloorRing",
+    "Real.instInhabited",
+    "Real.instInv",
+    "Real.instIsOrderedAddMonoid",
+    "Real.instIsOrderedCancelAddMonoid",
+    "Real.instIsOrderedRing",
+    "Real.instIsStrictOrderedRing",
+    "Real.instLE",
+    "Real.instLT",
+    "Real.instMonoid",
+    "Real.instMonoidWithZero",
+    "Real.instMul",
+    "Real.instNatCast",
+    "Real.instNeg",
+    "Real.instNontrivial",
+    "Real.instOne",
+    "Real.instPow",
+    "Real.instPreorder",
+    "Real.instRing",
+    "Real.instStarOrderedRing",
+    "Real.instSub",
+    "Real.instZero",
+    "Real.instZeroLEOneClass",
+    "Real.lattice",
+    "Real.linearOrder",
+    "Real.log",
+    "Real.log_pos",
+    "Real.normedAddCommGroup",
+    "Real.normedCommRing",
+    "Real.normedField",
+    "Real.one_le_rpow",
+    "Real.partialOrder",
+    "Real.pseudoMetricSpace",
+    "Real.rpow_add",
+    "Real.rpow_le_one_of_one_le_of_nonpos",
+    "Real.rpow_le_rpow_of_exponent_le",
+    "Real.rpow_mul",
+    "Real.rpow_natCast",
+    "Real.rpow_neg",
+    "Real.rpow_nonneg",
+    "Real.rpow_one",
+    "Real.rpow_pos_of_pos",
+    "Real.semiring",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "SDiff.sdiff",
+    "SProd.sprod",
+    "Semifield.toCommGroupWithZero",
+    "Semifield.toDivisionSemiring",
+    "SemilatticeInf.toMin",
+    "SemilatticeInf.toPartialOrder",
+    "SemilatticeSup.toMax",
+    "SemilatticeSup.toPartialOrder",
+    "Semiring",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toMonoid",
+    "Semiring.toMonoidWithZero",
+    "Semiring.toNonAssocSemiring",
+    "Set",
+    "Set.Finite",
+    "Set.Finite.bddAbove",
+    "Set.Finite.image",
+    "Set.Finite.subset",
+    "Set.Icc",
+    "Set.image",
+    "Set.instLE",
+    "Set.instMembership",
+    "Set.ofPred",
+    "Set.range",
+    "SetLike.coe",
+    "SetLike.instMembership",
+    "Singleton.singleton",
+    "StarOrderedRing.toExistsAddOfLE",
+    "StarOrderedRing.toIsOrderedRing",
+    "Std.le_refl._simp_1",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "Subsingleton.elim",
+    "SubtractionCommMonoid.toAddCommMonoid",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Subtype",
+    "Subtype.ext",
+    "Subtype.fintype",
+    "Subtype.instDecidableEq",
+    "Subtype.mk",
+    "Subtype.property",
+    "Subtype.val",
+    "Subtype.val_injective",
+    "Sum",
+    "Sum.casesOn",
+    "Sum.ctorIdx",
+    "Sum.elim",
+    "Sum.inl",
+    "Sum.inl.injEq",
+    "Sum.inl_injective",
+    "Sum.inr",
+    "Sum.inr.injEq",
+    "Trans.trans",
+    "True",
+    "True.intro",
+    "UniformSpace.toTopologicalSpace",
+    "Union.union",
+    "Zero",
+    "Zero.ofOfNat0",
+    "Zero.toOfNat0",
+    "absurd",
+    "addRightReflectLE_of_addLeftReflectLE",
+    "add_le_add",
+    "add_pos'",
+    "add_pos_of_pos_of_nonneg",
+    "add_zero",
+    "and_false",
+    "and_self",
+    "and_true",
+    "binderNameHint",
+    "cast",
+    "congr",
+    "congrArg",
+    "congrFun",
+    "congrFun'",
+    "congr_arg",
+    "congr_arg₂",
+    "contravariant_lt_of_covariant_le",
+    "contravariant_swap_add_of_contravariant_add",
+    "covariant_swap_add_of_covariant_add",
+    "dite",
+    "div_eq_mul_inv",
+    "div_le_div_iff₀",
+    "div_le_iff₀",
+    "div_le_one",
+    "div_mul_eq_mul_div",
+    "div_one",
+    "div_pos",
+    "div_pow",
+    "eq_div_iff",
+    "eq_false",
+    "eq_false'",
+    "eq_of_heq",
+    "eq_self",
+    "eq_true",
+    "exists_const._simp_1",
+    "exists_false._simp_1",
+    "false_and",
+    "finSumFinEquiv",
+    "forall_congr",
+    "forall_prop_decidable",
+    "four_functions_theorem",
+    "funext",
+    "ge_iff_le._simp_1",
+    "id",
+    "if_neg",
+    "if_pos",
+    "iff_self",
+    "implies_congr",
+    "inf_idem",
+    "inferInstance",
+    "instAddNat",
+    "instArchimedeanNat",
+    "instClosedIciTopology",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqFin",
+    "instDecidableEqNat",
+    "instDecidableEqProd",
+    "instDecidableEqSum",
+    "instDecidableFalse",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDecidableTrue",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instFintypeProd",
+    "instFintypeSum",
+    "instHAdd",
+    "instHDiv",
+    "instHMul",
+    "instHPow",
+    "instHSMul",
+    "instHSub",
+    "instHasSolidNormReal",
+    "instInhabitedNat",
+    "instIsCancelMulZero",
+    "instIsDirectedOrder",
+    "instIsLeftCancelAddOfAddLeftReflectLE",
+    "instIsRightCancelAddOfAddRightReflectLE",
+    "instLENat",
+    "instLTNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instNatPowNat",
+    "instNeZeroNatHAdd_1",
+    "instNonemptyOfInhabited",
+    "instNonemptyProd",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instPowNat",
+    "instReflLe",
+    "instStarRingReal",
+    "instSubNat",
+    "instSubsingletonDecidable",
+    "instTransEq",
+    "instTransEq_1",
+    "instTransLE",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "ite_self",
+    "le_antisymm",
+    "le_csSup",
+    "le_div_iff₀",
+    "le_mul_of_one_le_left",
+    "le_of_eq",
+    "le_of_le_of_eq",
+    "le_of_lt",
+    "le_of_not_gt",
+    "le_or_gt",
+    "le_refl",
+    "le_rfl",
+    "le_trans",
+    "lt_irrefl",
+    "lt_of_lt_of_le",
+    "lt_of_not_ge",
+    "lt_self_iff_false._simp_1",
+    "mul_comm",
+    "mul_eq_zero",
+    "mul_ite",
+    "mul_le_mul",
+    "mul_le_mul_iff_of_pos_left",
+    "mul_le_mul_of_nonneg_left",
+    "mul_le_mul_of_nonneg_right",
+    "mul_neg",
+    "mul_nonneg",
+    "mul_nonneg_of_nonpos_of_nonpos",
+    "mul_nonpos_of_nonneg_of_nonpos",
+    "mul_one",
+    "mul_one_div",
+    "mul_pos",
+    "mul_pow",
+    "ne_of_gt",
+    "neg_div",
+    "neg_eq_zero",
+    "neg_le_neg",
+    "neg_mul",
+    "neg_neg_of_pos",
+    "nhds",
+    "noConfusion_of_Nat",
+    "not_exists",
+    "not_false",
+    "not_false_eq_true",
+    "not_le",
+    "not_le._simp_1",
+    "not_lt._simp_1",
+    "not_lt_zero._simp_1",
+    "not_true_eq_false",
+    "nsmul_eq_mul",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_mul",
+    "one_ne_zero",
+    "one_pow",
+    "or_false",
+    "or_true",
+    "pow_add",
+    "pow_le_pow_left₀",
+    "pow_nonneg",
+    "pow_one",
+    "pow_pos",
+    "pow_sum_le_card_mul_sum_pow",
+    "pow_two",
+    "pow_zero",
+    "propext",
+    "rfl",
+    "sq_nonneg",
+    "sub_eq_zero_of_eq",
+    "sup_idem",
+    "tendsto_natCast_atTop_atTop",
+    "tendsto_rpow_atTop",
+    "trivial",
+    "true_and",
+    "true_or",
+    "tsub_self",
+    "zero_add",
+    "zero_lt_one"
+  ]
+}
