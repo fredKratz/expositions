@@ -1,0 +1,2977 @@
+{
+  "proofId": "oeis-a346126",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ) (s : ℝ) (p : ℕ → OMA.S_oeis_a346126.Site) (o : OMA.S_oeis_a346126.Center),\n  2 ≤ m →\n    OMA.S_oeis_a346126.valid m p →\n      OMA.S_oeis_a346126.fits m p o s →\n        (∀ (t : ℝ), OMA.S_oeis_a346126.attainable m t → s ≤ t) → ¬OMA.S_oeis_a346126.attainable (m + 1) s → p 0 = p m",
+      "deps": [
+        "OeisA346126.main_proof"
+      ]
+    },
+    {
+      "id": "OeisA346126.C12",
+      "kind": "def",
+      "statement": "List OMA.S_oeis_a346126.Site",
+      "deps": []
+    },
+    {
+      "id": "OeisA346126.ConnS",
+      "kind": "def",
+      "statement": "Finset OMA.S_oeis_a346126.Site → Prop",
+      "deps": [
+        "OeisA346126.ReachIn"
+      ]
+    },
+    {
+      "id": "OeisA346126.D13",
+      "kind": "def",
+      "statement": "OMA.S_oeis_a346126.Site → Finset OMA.S_oeis_a346126.Site",
+      "deps": [
+        "OeisA346126.D13Offsets",
+        "OeisA346126.addS"
+      ]
+    },
+    {
+      "id": "OeisA346126.D13Offsets",
+      "kind": "def",
+      "statement": "List OMA.S_oeis_a346126.Site",
+      "deps": []
+    },
+    {
+      "id": "OeisA346126.D13_card",
+      "kind": "theorem",
+      "statement": "∀ (v : OMA.S_oeis_a346126.Site), (OeisA346126.D13 v).card = 13",
+      "deps": [
+        "OeisA346126.D13",
+        "OeisA346126.D13Offsets",
+        "OeisA346126.addS",
+        "OeisA346126.addS_inj"
+      ]
+    },
+    {
+      "id": "OeisA346126.HasHamCycle",
+      "kind": "def",
+      "statement": "Finset OMA.S_oeis_a346126.Site → Prop",
+      "deps": [
+        "OeisA346126.IsHamCycle"
+      ]
+    },
+    {
+      "id": "OeisA346126.HorizConvex",
+      "kind": "def",
+      "statement": "Finset OMA.S_oeis_a346126.Site → Prop",
+      "deps": []
+    },
+    {
+      "id": "OeisA346126.IsAdjPair",
+      "kind": "def",
+      "statement": "Finset OMA.S_oeis_a346126.Site → Prop",
+      "deps": []
+    },
+    {
+      "id": "OeisA346126.IsArcGeTwo",
+      "kind": "def",
+      "statement": "(ZMod 6 → Prop) → Prop",
+      "deps": []
+    },
+    {
+      "id": "OeisA346126.IsHamCycle",
+      "kind": "def",
+      "statement": "Finset OMA.S_oeis_a346126.Site → List OMA.S_oeis_a346126.Site → Prop",
+      "deps": []
+    },
+    {
+      "id": "OeisA346126.LocallyConn",
+      "kind": "def",
+      "statement": "Finset OMA.S_oeis_a346126.Site → Prop",
+      "deps": [
+        "OeisA346126.IsArcGeTwo",
+        "OeisA346126.addS",
+        "OeisA346126.e"
+      ]
+    },
+    {
+      "id": "OeisA346126.OnionProp",
+      "kind": "def",
+      "statement": "Finset OMA.S_oeis_a346126.Site → Prop",
+      "deps": [
+        "OeisA346126.D13",
+        "OeisA346126.HasHamCycle",
+        "OeisA346126.IsAdjPair"
+      ]
+    },
+    {
+      "id": "OeisA346126.P13Offsets",
+      "kind": "def",
+      "statement": "List OMA.S_oeis_a346126.Site",
+      "deps": []
+    },
+    {
+      "id": "OeisA346126.Q",
+      "kind": "def",
+      "statement": "ℝ × ℝ → ℝ",
+      "deps": []
+    },
+    {
+      "id": "OeisA346126.QZ",
+      "kind": "def",
+      "statement": "OMA.S_oeis_a346126.Site → ℤ",
+      "deps": []
+    },
+    {
+      "id": "OeisA346126.QZ_e",
+      "kind": "theorem",
+      "statement": "∀ (d : ZMod 6), OeisA346126.QZ (OeisA346126.e d) = 1",
+      "deps": [
+        "OeisA346126.QZ",
+        "OeisA346126.e"
+      ]
+    },
+    {
+      "id": "OeisA346126.QZ_eq_one_iff",
+      "kind": "theorem",
+      "statement": "∀ (v : OMA.S_oeis_a346126.Site), OeisA346126.QZ v = 1 ↔ ∃ d, v = OeisA346126.e d",
+      "deps": [
+        "OeisA346126.QZ",
+        "OeisA346126.QZ_e",
+        "OeisA346126.e"
+      ]
+    },
+    {
+      "id": "OeisA346126.Q_cauchy",
+      "kind": "theorem",
+      "statement": "∀ (u v : ℝ × ℝ), (2 * u.1 * v.1 + u.1 * v.2 + u.2 * v.1 + 2 * u.2 * v.2) ^ 2 ≤ 4 * OeisA346126.Q u * OeisA346126.Q v",
+      "deps": [
+        "OeisA346126.Q"
+      ]
+    },
+    {
+      "id": "OeisA346126.Q_convex",
+      "kind": "theorem",
+      "statement": "∀ {u v : ℝ × ℝ} {t R : ℝ},\n  0 ≤ t →\n    t ≤ 1 →\n      OeisA346126.Q u ≤ R →\n        OeisA346126.Q v ≤ R → OeisA346126.Q (OeisA346126.addR (OeisA346126.smulR (1 - t) u) (OeisA346126.smulR t v)) ≤ R",
+      "deps": [
+        "OeisA346126.Q",
+        "OeisA346126.Q_nonneg",
+        "OeisA346126.addR",
+        "OeisA346126.smulR",
+        "OeisA346126.subR"
+      ]
+    },
+    {
+      "id": "OeisA346126.Q_e",
+      "kind": "theorem",
+      "statement": "∀ (d : ZMod 6), OeisA346126.Q (OeisA346126.toR (OeisA346126.e d)) = 1",
+      "deps": [
+        "OeisA346126.Q",
+        "OeisA346126.QZ",
+        "OeisA346126.QZ_e",
+        "OeisA346126.Q_toR",
+        "OeisA346126.e",
+        "OeisA346126.toR"
+      ]
+    },
+    {
+      "id": "OeisA346126.Q_eq_zero_iff",
+      "kind": "theorem",
+      "statement": "∀ (u : ℝ × ℝ), OeisA346126.Q u = 0 ↔ u.1 = 0 ∧ u.2 = 0",
+      "deps": [
+        "OeisA346126.Q"
+      ]
+    },
+    {
+      "id": "OeisA346126.Q_neg",
+      "kind": "theorem",
+      "statement": "∀ (u : ℝ × ℝ), OeisA346126.Q (-u.1, -u.2) = OeisA346126.Q u",
+      "deps": [
+        "OeisA346126.Q"
+      ]
+    },
+    {
+      "id": "OeisA346126.Q_nonneg",
+      "kind": "theorem",
+      "statement": "∀ (u : ℝ × ℝ), 0 ≤ OeisA346126.Q u",
+      "deps": [
+        "OeisA346126.Q"
+      ]
+    },
+    {
+      "id": "OeisA346126.Q_parallelogram",
+      "kind": "theorem",
+      "statement": "∀ (u v : ℝ × ℝ),\n  OeisA346126.Q (OeisA346126.addR u v) + OeisA346126.Q (OeisA346126.subR u v) =\n    2 * OeisA346126.Q u + 2 * OeisA346126.Q v",
+      "deps": [
+        "OeisA346126.Q",
+        "OeisA346126.addR",
+        "OeisA346126.subR"
+      ]
+    },
+    {
+      "id": "OeisA346126.Q_rotR",
+      "kind": "theorem",
+      "statement": "∀ (u : ℝ × ℝ), OeisA346126.Q (OeisA346126.rotR u) = OeisA346126.Q u",
+      "deps": [
+        "OeisA346126.Q",
+        "OeisA346126.rotR"
+      ]
+    },
+    {
+      "id": "OeisA346126.Q_sub_le",
+      "kind": "theorem",
+      "statement": "∀ (u v : ℝ × ℝ), OeisA346126.Q (OeisA346126.subR u v) ≤ 2 * OeisA346126.Q u + 2 * OeisA346126.Q v",
+      "deps": [
+        "OeisA346126.Q",
+        "OeisA346126.Q_nonneg",
+        "OeisA346126.Q_parallelogram",
+        "OeisA346126.addR",
+        "OeisA346126.subR"
+      ]
+    },
+    {
+      "id": "OeisA346126.Q_tauR",
+      "kind": "theorem",
+      "statement": "∀ (u : ℝ × ℝ), OeisA346126.Q (OeisA346126.tauR u) = OeisA346126.Q u",
+      "deps": [
+        "OeisA346126.Q",
+        "OeisA346126.tauR"
+      ]
+    },
+    {
+      "id": "OeisA346126.Q_toR",
+      "kind": "theorem",
+      "statement": "∀ (p : OMA.S_oeis_a346126.Site), OeisA346126.Q (OeisA346126.toR p) = ↑(OeisA346126.QZ p)",
+      "deps": [
+        "OeisA346126.Q",
+        "OeisA346126.QZ",
+        "OeisA346126.toR"
+      ]
+    },
+    {
+      "id": "OeisA346126.ReachIn",
+      "kind": "def",
+      "statement": "Finset OMA.S_oeis_a346126.Site → OMA.S_oeis_a346126.Site → OMA.S_oeis_a346126.Site → Prop",
+      "deps": []
+    },
+    {
+      "id": "OeisA346126.addR",
+      "kind": "def",
+      "statement": "ℝ × ℝ → ℝ × ℝ → ℝ × ℝ",
+      "deps": []
+    },
+    {
+      "id": "OeisA346126.addS",
+      "kind": "def",
+      "statement": "OMA.S_oeis_a346126.Site → OMA.S_oeis_a346126.Site → OMA.S_oeis_a346126.Site",
+      "deps": []
+    },
+    {
+      "id": "OeisA346126.addS_addS_e",
+      "kind": "theorem",
+      "statement": "∀ (u : OMA.S_oeis_a346126.Site) (a b : ZMod 6),\n  OeisA346126.addS (OeisA346126.addS u (OeisA346126.e a)) (OeisA346126.e b) =\n    OeisA346126.addS u (OeisA346126.addS (OeisA346126.e a) (OeisA346126.e b))",
+      "deps": [
+        "OeisA346126.addS",
+        "OeisA346126.e"
+      ]
+    },
+    {
+      "id": "OeisA346126.addS_assoc",
+      "kind": "theorem",
+      "statement": "∀ (a b c : OMA.S_oeis_a346126.Site),\n  OeisA346126.addS (OeisA346126.addS a b) c = OeisA346126.addS a (OeisA346126.addS b c)",
+      "deps": [
+        "OeisA346126.addS"
+      ]
+    },
+    {
+      "id": "OeisA346126.addS_inj",
+      "kind": "theorem",
+      "statement": "∀ (v : OMA.S_oeis_a346126.Site), Function.Injective (OeisA346126.addS v)",
+      "deps": [
+        "OeisA346126.addS"
+      ]
+    },
+    {
+      "id": "OeisA346126.attainable_of_cycle",
+      "kind": "theorem",
+      "statement": "∀ {L : List OMA.S_oeis_a346126.Site} {o : OMA.S_oeis_a346126.Center} {s : ℝ} {k : ℕ} (hL3 : 3 ≤ L.length),\n  L.Nodup →\n    (∀ (i : ℕ) (hi : i < L.length), OMA.S_oeis_a346126.unitStep L[i] L[(i + 1) % L.length]) →\n      (∀ x ∈ L, OeisA346126.Q (OeisA346126.subR (OeisA346126.toR x) o) ≤ s) →\n        2 ≤ k → k ≤ L.length → OMA.S_oeis_a346126.attainable k s",
+      "deps": [
+        "OeisA346126.Q",
+        "OeisA346126.subR",
+        "OeisA346126.toR"
+      ]
+    },
+    {
+      "id": "OeisA346126.bdyDir",
+      "kind": "def",
+      "statement": "Finset OMA.S_oeis_a346126.Site → OMA.S_oeis_a346126.Site → ZMod 6",
+      "deps": [
+        "OeisA346126.addS",
+        "OeisA346126.e"
+      ]
+    },
+    {
+      "id": "OeisA346126.bdyDir_eq_of",
+      "kind": "theorem",
+      "statement": "∀ {S : Finset OMA.S_oeis_a346126.Site},\n  OeisA346126.LocallyConn S →\n    ∀ {u : OMA.S_oeis_a346126.Site},\n      u ∈ S →\n        ∀ {d : ZMod 6},\n          OeisA346126.addS u (OeisA346126.e d) ∈ S →\n            OeisA346126.addS u (OeisA346126.e (d - 1)) ∉ S → OeisA346126.bdyDir S u = d",
+      "deps": [
+        "OeisA346126.LocallyConn",
+        "OeisA346126.addS",
+        "OeisA346126.bdyDir",
+        "OeisA346126.bdyDir_spec",
+        "OeisA346126.bdyS",
+        "OeisA346126.e",
+        "OeisA346126.mem_bdyS"
+      ]
+    },
+    {
+      "id": "OeisA346126.bdyDir_spec",
+      "kind": "theorem",
+      "statement": "∀ {S : Finset OMA.S_oeis_a346126.Site},\n  OeisA346126.LocallyConn S →\n    ∀ {u : OMA.S_oeis_a346126.Site},\n      u ∈ OeisA346126.bdyS S →\n        OeisA346126.addS u (OeisA346126.e (OeisA346126.bdyDir S u)) ∈ S ∧\n          OeisA346126.addS u (OeisA346126.e (OeisA346126.bdyDir S u - 1)) ∉ S",
+      "deps": [
+        "OeisA346126.LocallyConn",
+        "OeisA346126.addS",
+        "OeisA346126.bdyDir",
+        "OeisA346126.bdyS",
+        "OeisA346126.e",
+        "OeisA346126.isArcGeTwo_exists_entry",
+        "OeisA346126.mem_bdyS"
+      ]
+    },
+    {
+      "id": "OeisA346126.bdyS",
+      "kind": "def",
+      "statement": "Finset OMA.S_oeis_a346126.Site → Finset OMA.S_oeis_a346126.Site",
+      "deps": [
+        "OeisA346126.intS"
+      ]
+    },
+    {
+      "id": "OeisA346126.boundary_hasHamCycle",
+      "kind": "theorem",
+      "statement": "∀ {S : Finset OMA.S_oeis_a346126.Site},\n  S.Nonempty →\n    OeisA346126.ConnS S →\n      OeisA346126.HorizConvex S →\n        OeisA346126.LocallyConn S →\n          ∃ C,\n            OeisA346126.IsHamCycle (OeisA346126.bdyS S) C ∧\n              ∀ u ∈ OeisA346126.bdyS S,\n                ∃ i, ∃ (hi : i < C.length), C[i] = u ∧ C[(i + 1) % C.length] = OeisA346126.phi S u",
+      "deps": [
+        "OeisA346126.ConnS",
+        "OeisA346126.HorizConvex",
+        "OeisA346126.IsHamCycle",
+        "OeisA346126.LocallyConn",
+        "OeisA346126.addS",
+        "OeisA346126.bdyDir",
+        "OeisA346126.bdyS",
+        "OeisA346126.e",
+        "OeisA346126.exists_lexMin",
+        "OeisA346126.exists_min_period",
+        "OeisA346126.iter_mem_of_maps",
+        "OeisA346126.iter_mod_period",
+        "OeisA346126.lexLt",
+        "OeisA346126.mem_bdyS",
+        "OeisA346126.orbit_contains_global_lexMin",
+        "OeisA346126.phi",
+        "OeisA346126.phi_injOn",
+        "OeisA346126.phi_mem_bdyS",
+        "OeisA346126.phi_ne_self",
+        "OeisA346126.phi_phi_ne_self",
+        "OeisA346126.unitStep_addS_e"
+      ]
+    },
+    {
+      "id": "OeisA346126.c12_attainable",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ}, 2 ≤ m → m ≤ 12 → OMA.S_oeis_a346126.attainable m (7 / 3)",
+      "deps": [
+        "OeisA346126.C12",
+        "OeisA346126.Q",
+        "OeisA346126.attainable_of_cycle",
+        "OeisA346126.subR",
+        "OeisA346126.toR"
+      ]
+    },
+    {
+      "id": "OeisA346126.core_classify",
+      "kind": "theorem",
+      "statement": "∀ {o : OMA.S_oeis_a346126.Center} {r : ℝ} {q : ℕ},\n  0 ≤ r → r < ↑q + 1 → OeisA346126.OnionProp (OeisA346126.layerFinset o r q)",
+      "deps": [
+        "OeisA346126.D13",
+        "OeisA346126.HasHamCycle",
+        "OeisA346126.IsAdjPair",
+        "OeisA346126.IsHamCycle",
+        "OeisA346126.OnionProp",
+        "OeisA346126.Q",
+        "OeisA346126.QZ",
+        "OeisA346126.Q_eq_zero_iff",
+        "OeisA346126.Q_toR",
+        "OeisA346126.addS",
+        "OeisA346126.core_no_sqrt3_tri",
+        "OeisA346126.core_pair_QZ",
+        "OeisA346126.core_rhombus_complete",
+        "OeisA346126.e",
+        "OeisA346126.layerFinset",
+        "OeisA346126.mem_layerFinset_rot",
+        "OeisA346126.rotR",
+        "OeisA346126.rotS",
+        "OeisA346126.rotS_iter_e",
+        "OeisA346126.rotS_iter_inj",
+        "OeisA346126.rotS_pow6",
+        "OeisA346126.subS",
+        "OeisA346126.toR",
+        "OeisA346126.unitStep_e_iff",
+        "OeisA346126.unitStep_iff_exists_dir",
+        "OeisA346126.unitStep_rotS_iter"
+      ]
+    },
+    {
+      "id": "OeisA346126.core_linear_bounds",
+      "kind": "theorem",
+      "statement": "∀ {o : OMA.S_oeis_a346126.Center} {r : ℝ} {q : ℕ} {p : OMA.S_oeis_a346126.Site},\n  0 ≤ r →\n    r < ↑q + 1 →\n      p ∈ OeisA346126.layerFinset o r q →\n        |2 * (↑p.1 - o.1) + (↑p.2 - o.2)| < 2 ∧ |↑p.1 - o.1 + 2 * (↑p.2 - o.2)| < 2 ∧ |↑p.1 - o.1 - (↑p.2 - o.2)| < 2",
+      "deps": [
+        "OeisA346126.Q",
+        "OeisA346126.Q_cauchy",
+        "OeisA346126.Q_e",
+        "OeisA346126.addR",
+        "OeisA346126.e",
+        "OeisA346126.inKS",
+        "OeisA346126.layerFinset",
+        "OeisA346126.mem_layerFinset",
+        "OeisA346126.smulR",
+        "OeisA346126.subR",
+        "OeisA346126.toR"
+      ]
+    },
+    {
+      "id": "OeisA346126.core_no_sqrt3_tri",
+      "kind": "theorem",
+      "statement": "∀ {o : OMA.S_oeis_a346126.Center} {r : ℝ} {q : ℕ} {a : OMA.S_oeis_a346126.Site},\n  0 ≤ r →\n    r < ↑q + 1 →\n      a ∈ OeisA346126.layerFinset o r q →\n        OeisA346126.addS a (1, 1) ∈ OeisA346126.layerFinset o r q →\n          OeisA346126.addS a (-1, 2) ∉ OeisA346126.layerFinset o r q ∧\n            OeisA346126.addS a (2, -1) ∉ OeisA346126.layerFinset o r q",
+      "deps": [
+        "OeisA346126.Q",
+        "OeisA346126.Q_nonneg",
+        "OeisA346126.addR",
+        "OeisA346126.addS",
+        "OeisA346126.e",
+        "OeisA346126.inKS",
+        "OeisA346126.layerFinset",
+        "OeisA346126.mem_layerFinset",
+        "OeisA346126.smulR",
+        "OeisA346126.subR",
+        "OeisA346126.toR"
+      ]
+    },
+    {
+      "id": "OeisA346126.core_pair_QZ",
+      "kind": "theorem",
+      "statement": "∀ {o : OMA.S_oeis_a346126.Center} {r : ℝ} {q : ℕ} {p₁ p₂ : OMA.S_oeis_a346126.Site},\n  0 ≤ r →\n    r < ↑q + 1 →\n      p₁ ∈ OeisA346126.layerFinset o r q →\n        p₂ ∈ OeisA346126.layerFinset o r q →\n          have v := OeisA346126.subS p₂ p₁;\n          |2 * v.1 + v.2| ≤ 3 ∧\n            |v.1 + 2 * v.2| ≤ 3 ∧ |v.1 - v.2| ≤ 3 ∧ (OeisA346126.QZ v = 0 ∨ OeisA346126.QZ v = 1 ∨ OeisA346126.QZ v = 3)",
+      "deps": [
+        "OeisA346126.QZ",
+        "OeisA346126.core_linear_bounds",
+        "OeisA346126.layerFinset",
+        "OeisA346126.subS"
+      ]
+    },
+    {
+      "id": "OeisA346126.core_rhombus_complete",
+      "kind": "theorem",
+      "statement": "∀ {o : OMA.S_oeis_a346126.Center} {r : ℝ} {q : ℕ} {a : OMA.S_oeis_a346126.Site},\n  0 ≤ r →\n    r < ↑q + 1 →\n      a ∈ OeisA346126.layerFinset o r q →\n        OeisA346126.addS a (1, 1) ∈ OeisA346126.layerFinset o r q →\n          OeisA346126.addS a (1, 0) ∈ OeisA346126.layerFinset o r q ∧\n            OeisA346126.addS a (0, 1) ∈ OeisA346126.layerFinset o r q",
+      "deps": [
+        "OeisA346126.Q",
+        "OeisA346126.addR",
+        "OeisA346126.addS",
+        "OeisA346126.core_linear_bounds",
+        "OeisA346126.e",
+        "OeisA346126.inKS",
+        "OeisA346126.layerFinset",
+        "OeisA346126.mem_layerFinset",
+        "OeisA346126.smulR",
+        "OeisA346126.subR",
+        "OeisA346126.toR"
+      ]
+    },
+    {
+      "id": "OeisA346126.d13_radius_ge_three",
+      "kind": "theorem",
+      "statement": "∀ {o : OMA.S_oeis_a346126.Center} {r s : ℝ} {v : OMA.S_oeis_a346126.Site},\n  r ^ 2 = s → OeisA346126.layerFinset o r 0 = OeisA346126.D13 v → 3 ≤ s",
+      "deps": [
+        "OeisA346126.D13",
+        "OeisA346126.Q",
+        "OeisA346126.Q_nonneg",
+        "OeisA346126.addS",
+        "OeisA346126.e",
+        "OeisA346126.inKS",
+        "OeisA346126.inKS_zero_iff",
+        "OeisA346126.layerFinset",
+        "OeisA346126.mem_D13_iff",
+        "OeisA346126.mem_layerFinset",
+        "OeisA346126.subR",
+        "OeisA346126.toR"
+      ]
+    },
+    {
+      "id": "OeisA346126.disk_ham_or_D13",
+      "kind": "theorem",
+      "statement": "∀ (o : OMA.S_oeis_a346126.Center) {r : ℝ},\n  0 ≤ r →\n    3 ≤ (OeisA346126.layerFinset o r 0).card →\n      OeisA346126.HasHamCycle (OeisA346126.layerFinset o r 0) ∨ ∃ v, OeisA346126.layerFinset o r 0 = OeisA346126.D13 v",
+      "deps": [
+        "OeisA346126.D13",
+        "OeisA346126.HasHamCycle",
+        "OeisA346126.IsAdjPair",
+        "OeisA346126.OnionProp",
+        "OeisA346126.layerFinset",
+        "OeisA346126.onion_induction"
+      ]
+    },
+    {
+      "id": "OeisA346126.e",
+      "kind": "def",
+      "statement": "ZMod 6 → OMA.S_oeis_a346126.Site",
+      "deps": []
+    },
+    {
+      "id": "OeisA346126.e_add_four_eq_sub_one",
+      "kind": "theorem",
+      "statement": "∀ (d : ZMod 6), OeisA346126.addS (OeisA346126.e d) (OeisA346126.e (d + 4)) = OeisA346126.e (d - 1)",
+      "deps": [
+        "OeisA346126.addS",
+        "OeisA346126.e"
+      ]
+    },
+    {
+      "id": "OeisA346126.e_add_three",
+      "kind": "theorem",
+      "statement": "∀ (d : ZMod 6), OeisA346126.e (d + 3) = (-(OeisA346126.e d).1, -(OeisA346126.e d).2)",
+      "deps": [
+        "OeisA346126.e"
+      ]
+    },
+    {
+      "id": "OeisA346126.e_add_three_cancel",
+      "kind": "theorem",
+      "statement": "∀ (u : OMA.S_oeis_a346126.Site) (d : ZMod 6),\n  OeisA346126.addS (OeisA346126.addS u (OeisA346126.e d)) (OeisA346126.e (d + 3)) = u",
+      "deps": [
+        "OeisA346126.addS",
+        "OeisA346126.addS_addS_e",
+        "OeisA346126.e"
+      ]
+    },
+    {
+      "id": "OeisA346126.e_add_three_five",
+      "kind": "theorem",
+      "statement": "∀ (d : ZMod 6), OeisA346126.addS (OeisA346126.e (d + 3)) (OeisA346126.e (d + 5)) = OeisA346126.e (d + 4)",
+      "deps": [
+        "OeisA346126.addS",
+        "OeisA346126.e"
+      ]
+    },
+    {
+      "id": "OeisA346126.e_add_two_eq",
+      "kind": "theorem",
+      "statement": "∀ (d : ZMod 6), OeisA346126.addS (OeisA346126.e d) (OeisA346126.e (d + 2)) = OeisA346126.e (d + 1)",
+      "deps": [
+        "OeisA346126.addS",
+        "OeisA346126.e"
+      ]
+    },
+    {
+      "id": "OeisA346126.e_injective",
+      "kind": "theorem",
+      "statement": "Function.Injective OeisA346126.e",
+      "deps": [
+        "OeisA346126.e"
+      ]
+    },
+    {
+      "id": "OeisA346126.e_sub_next",
+      "kind": "theorem",
+      "statement": "∀ (d : ZMod 6), OeisA346126.subS (OeisA346126.e (d - 1)) (OeisA346126.e d) = OeisA346126.e (d + 4)",
+      "deps": [
+        "OeisA346126.e",
+        "OeisA346126.subS"
+      ]
+    },
+    {
+      "id": "OeisA346126.exists_d6_fundamental",
+      "kind": "theorem",
+      "statement": "∀ (u : ℝ × ℝ),\n  ∃ n flip,\n    have v := if flip = true then OeisA346126.tauR (OeisA346126.rotR^[↑n] u) else OeisA346126.rotR^[↑n] u;\n    0 ≤ v.2 ∧ v.2 ≤ v.1",
+      "deps": [
+        "OeisA346126.exists_rot_first_quadrant",
+        "OeisA346126.rotR",
+        "OeisA346126.tauR"
+      ]
+    },
+    {
+      "id": "OeisA346126.exists_lexMin",
+      "kind": "theorem",
+      "statement": "∀ {T : Finset OMA.S_oeis_a346126.Site}, T.Nonempty → ∃ u ∈ T, ∀ v ∈ T, v ≠ u → OeisA346126.lexLt u v",
+      "deps": [
+        "OeisA346126.lexLt"
+      ]
+    },
+    {
+      "id": "OeisA346126.exists_min_period",
+      "kind": "theorem",
+      "statement": "∀ {T : Finset OMA.S_oeis_a346126.Site} {f : OMA.S_oeis_a346126.Site → OMA.S_oeis_a346126.Site},\n  (∀ x ∈ T, f x ∈ T) →\n    Set.InjOn f ↑T →\n      ∀ {x : OMA.S_oeis_a346126.Site},\n        x ∈ T → ∃ p, 1 ≤ p ∧ p ≤ T.card ∧ f^[p] x = x ∧ ∀ (a b : ℕ), a < p → b < p → f^[a] x = f^[b] x → a = b",
+      "deps": [
+        "OeisA346126.iter_cancel_inj",
+        "OeisA346126.iter_mem_of_maps"
+      ]
+    },
+    {
+      "id": "OeisA346126.exists_rot_first_quadrant",
+      "kind": "theorem",
+      "statement": "∀ (u : ℝ × ℝ), ∃ n, 0 ≤ (OeisA346126.rotR^[↑n] u).1 ∧ 0 ≤ (OeisA346126.rotR^[↑n] u).2",
+      "deps": [
+        "OeisA346126.rotR"
+      ]
+    },
+    {
+      "id": "OeisA346126.inKR",
+      "kind": "def",
+      "statement": "OMA.S_oeis_a346126.Center → ℝ → ℕ → ℝ × ℝ → Prop",
+      "deps": [
+        "OeisA346126.Q",
+        "OeisA346126.addR",
+        "OeisA346126.e",
+        "OeisA346126.smulR",
+        "OeisA346126.subR",
+        "OeisA346126.toR"
+      ]
+    },
+    {
+      "id": "OeisA346126.inKR_Q_le",
+      "kind": "theorem",
+      "statement": "∀ {o : OMA.S_oeis_a346126.Center} {r : ℝ} {k : ℕ} {x : ℝ × ℝ},\n  OeisA346126.inKR o r k x → OeisA346126.Q (OeisA346126.subR x o) ≤ r ^ 2",
+      "deps": [
+        "OeisA346126.Q",
+        "OeisA346126.addR",
+        "OeisA346126.e",
+        "OeisA346126.inKR",
+        "OeisA346126.smulR",
+        "OeisA346126.subR",
+        "OeisA346126.toR"
+      ]
+    },
+    {
+      "id": "OeisA346126.inKR_convex",
+      "kind": "theorem",
+      "statement": "∀ {o : OMA.S_oeis_a346126.Center} {r : ℝ} {k : ℕ} {x y : ℝ × ℝ} {t : ℝ},\n  0 ≤ t →\n    t ≤ 1 →\n      OeisA346126.inKR o r k x →\n        OeisA346126.inKR o r k y →\n          OeisA346126.inKR o r k (OeisA346126.addR (OeisA346126.smulR (1 - t) x) (OeisA346126.smulR t y))",
+      "deps": [
+        "OeisA346126.Q",
+        "OeisA346126.Q_convex",
+        "OeisA346126.addR",
+        "OeisA346126.e",
+        "OeisA346126.inKR",
+        "OeisA346126.smulR",
+        "OeisA346126.subR",
+        "OeisA346126.toR"
+      ]
+    },
+    {
+      "id": "OeisA346126.inKR_rot_iff",
+      "kind": "theorem",
+      "statement": "∀ (r : ℝ) (k : ℕ) (u : ℝ × ℝ), OeisA346126.inKR (0, 0) r k (OeisA346126.rotR u) ↔ OeisA346126.inKR (0, 0) r k u",
+      "deps": [
+        "OeisA346126.Q",
+        "OeisA346126.Q_rotR",
+        "OeisA346126.addR",
+        "OeisA346126.e",
+        "OeisA346126.inKR",
+        "OeisA346126.rotR",
+        "OeisA346126.rotR_add",
+        "OeisA346126.rotR_smul",
+        "OeisA346126.rotR_toR",
+        "OeisA346126.rotS",
+        "OeisA346126.rotS_e",
+        "OeisA346126.smulR",
+        "OeisA346126.subR",
+        "OeisA346126.toR"
+      ]
+    },
+    {
+      "id": "OeisA346126.inKR_rot_iter_iff",
+      "kind": "theorem",
+      "statement": "∀ (r : ℝ) (k n : ℕ) (u : ℝ × ℝ), OeisA346126.inKR (0, 0) r k (OeisA346126.rotR^[n] u) ↔ OeisA346126.inKR (0, 0) r k u",
+      "deps": [
+        "OeisA346126.inKR",
+        "OeisA346126.inKR_rot_iff",
+        "OeisA346126.rotR"
+      ]
+    },
+    {
+      "id": "OeisA346126.inKR_shift_zero",
+      "kind": "theorem",
+      "statement": "∀ (o : OMA.S_oeis_a346126.Center) (r : ℝ) (k : ℕ) (x : ℝ × ℝ),\n  OeisA346126.inKR o r k x ↔ OeisA346126.inKR (0, 0) r k (OeisA346126.subR x o)",
+      "deps": [
+        "OeisA346126.Q",
+        "OeisA346126.addR",
+        "OeisA346126.e",
+        "OeisA346126.inKR",
+        "OeisA346126.smulR",
+        "OeisA346126.subR",
+        "OeisA346126.toR"
+      ]
+    },
+    {
+      "id": "OeisA346126.inKR_tau_iff",
+      "kind": "theorem",
+      "statement": "∀ (r : ℝ) (k : ℕ) (u : ℝ × ℝ), OeisA346126.inKR (0, 0) r k (OeisA346126.tauR u) ↔ OeisA346126.inKR (0, 0) r k u",
+      "deps": [
+        "OeisA346126.Q",
+        "OeisA346126.Q_tauR",
+        "OeisA346126.addR",
+        "OeisA346126.e",
+        "OeisA346126.inKR",
+        "OeisA346126.smulR",
+        "OeisA346126.subR",
+        "OeisA346126.tauDir",
+        "OeisA346126.tauDir_invol",
+        "OeisA346126.tauR",
+        "OeisA346126.tauR_add",
+        "OeisA346126.tauR_smul",
+        "OeisA346126.tauR_toR",
+        "OeisA346126.tauS",
+        "OeisA346126.tauS_e",
+        "OeisA346126.toR"
+      ]
+    },
+    {
+      "id": "OeisA346126.inKS",
+      "kind": "def",
+      "statement": "OMA.S_oeis_a346126.Center → ℝ → ℕ → OMA.S_oeis_a346126.Site → Prop",
+      "deps": [
+        "OeisA346126.inKR",
+        "OeisA346126.toR"
+      ]
+    },
+    {
+      "id": "OeisA346126.inKS_of_Q_le_one",
+      "kind": "theorem",
+      "statement": "∀ {o : OMA.S_oeis_a346126.Center} {r : ℝ} {k : ℕ} {p : OMA.S_oeis_a346126.Site},\n  ↑k + 1 ≤ r → OeisA346126.Q (OeisA346126.subR (OeisA346126.toR p) o) ≤ 1 → OeisA346126.inKS o r k p",
+      "deps": [
+        "OeisA346126.Q",
+        "OeisA346126.Q_cauchy",
+        "OeisA346126.Q_e",
+        "OeisA346126.addR",
+        "OeisA346126.e",
+        "OeisA346126.inKS",
+        "OeisA346126.smulR",
+        "OeisA346126.subR",
+        "OeisA346126.toR"
+      ]
+    },
+    {
+      "id": "OeisA346126.inKS_zero_iff",
+      "kind": "theorem",
+      "statement": "∀ (o : OMA.S_oeis_a346126.Center) (r : ℝ) (p : OMA.S_oeis_a346126.Site),\n  OeisA346126.inKS o r 0 p ↔ OeisA346126.Q (OeisA346126.subR (OeisA346126.toR p) o) ≤ r ^ 2",
+      "deps": [
+        "OeisA346126.Q",
+        "OeisA346126.addR",
+        "OeisA346126.e",
+        "OeisA346126.inKR",
+        "OeisA346126.inKS",
+        "OeisA346126.smulR",
+        "OeisA346126.subR",
+        "OeisA346126.toR"
+      ]
+    },
+    {
+      "id": "OeisA346126.intS",
+      "kind": "def",
+      "statement": "Finset OMA.S_oeis_a346126.Site → Finset OMA.S_oeis_a346126.Site",
+      "deps": [
+        "OeisA346126.addS",
+        "OeisA346126.e"
+      ]
+    },
+    {
+      "id": "OeisA346126.isArcGeTwo_entry_ne_exit",
+      "kind": "theorem",
+      "statement": "∀ {A : ZMod 6 → Prop}, OeisA346126.IsArcGeTwo A → ∀ {d a : ZMod 6}, A d → ¬A (d - 1) → A a → ¬A (a + 1) → d ≠ a",
+      "deps": [
+        "OeisA346126.IsArcGeTwo",
+        "OeisA346126.isArcGeTwo_step_false",
+        "OeisA346126.zmod6_shift_cases"
+      ]
+    },
+    {
+      "id": "OeisA346126.isArcGeTwo_exists_entry",
+      "kind": "theorem",
+      "statement": "∀ {A : ZMod 6 → Prop}, OeisA346126.IsArcGeTwo A → (∃ d, ¬A d) → ∃ d, A d ∧ ¬A (d - 1)",
+      "deps": [
+        "OeisA346126.IsArcGeTwo",
+        "OeisA346126.zmod6_shift_cases"
+      ]
+    },
+    {
+      "id": "OeisA346126.isArcGeTwo_of_sector",
+      "kind": "theorem",
+      "statement": "∀ (A : ZMod 6 → Prop), A 3 → A 4 → (A 0 → A 5) → (A 1 → A 2) → OeisA346126.IsArcGeTwo A",
+      "deps": [
+        "OeisA346126.IsArcGeTwo"
+      ]
+    },
+    {
+      "id": "OeisA346126.isArcGeTwo_shift",
+      "kind": "theorem",
+      "statement": "∀ {A : ZMod 6 → Prop}, OeisA346126.IsArcGeTwo A → ∀ (s : ZMod 6), OeisA346126.IsArcGeTwo fun d => A (d + s)",
+      "deps": [
+        "OeisA346126.IsArcGeTwo"
+      ]
+    },
+    {
+      "id": "OeisA346126.isArcGeTwo_step_false",
+      "kind": "theorem",
+      "statement": "∀ {A : ZMod 6 → Prop},\n  OeisA346126.IsArcGeTwo A → ∀ {x : ZMod 6}, A x → ¬A (x - 1) → ∀ {c : ZMod 6}, c ≠ x → ¬A (c - 1) → ¬A c",
+      "deps": [
+        "OeisA346126.IsArcGeTwo"
+      ]
+    },
+    {
+      "id": "OeisA346126.isArcGeTwo_unique_exit",
+      "kind": "theorem",
+      "statement": "∀ {A : ZMod 6 → Prop}, OeisA346126.IsArcGeTwo A → ∀ {a₁ a₂ : ZMod 6}, A a₁ → ¬A (a₁ + 1) → A a₂ → ¬A (a₂ + 1) → a₁ = a₂",
+      "deps": [
+        "OeisA346126.IsArcGeTwo",
+        "OeisA346126.isArcGeTwo_shift",
+        "OeisA346126.isArcGeTwo_step_false",
+        "OeisA346126.zmod6_cases"
+      ]
+    },
+    {
+      "id": "OeisA346126.isHamCycle_card_eq",
+      "kind": "theorem",
+      "statement": "∀ {S : Finset OMA.S_oeis_a346126.Site} {L : List OMA.S_oeis_a346126.Site},\n  OeisA346126.IsHamCycle S L → L.length = S.card",
+      "deps": [
+        "OeisA346126.IsHamCycle"
+      ]
+    },
+    {
+      "id": "OeisA346126.isHamCycle_rotCycle",
+      "kind": "theorem",
+      "statement": "∀ {S : Finset OMA.S_oeis_a346126.Site} {C : List OMA.S_oeis_a346126.Site} (hC : OeisA346126.IsHamCycle S C) (k : ℕ),\n  OeisA346126.IsHamCycle S (OeisA346126.rotCycle C ⋯ k)",
+      "deps": [
+        "OeisA346126.IsHamCycle",
+        "OeisA346126.mod_add_cancel",
+        "OeisA346126.rotCycle",
+        "OeisA346126.rotCycle_getElem",
+        "OeisA346126.rotCycle_length"
+      ]
+    },
+    {
+      "id": "OeisA346126.iter_cancel_inj",
+      "kind": "theorem",
+      "statement": "∀ {T : Finset OMA.S_oeis_a346126.Site} {f : OMA.S_oeis_a346126.Site → OMA.S_oeis_a346126.Site},\n  (∀ x ∈ T, f x ∈ T) →\n    Set.InjOn f ↑T → ∀ (k : ℕ) {x y : OMA.S_oeis_a346126.Site}, x ∈ T → y ∈ T → f^[k] x = f^[k] y → x = y",
+      "deps": [
+        "OeisA346126.iter_mem_of_maps"
+      ]
+    },
+    {
+      "id": "OeisA346126.iter_mem_of_maps",
+      "kind": "theorem",
+      "statement": "∀ {T : Finset OMA.S_oeis_a346126.Site} {f : OMA.S_oeis_a346126.Site → OMA.S_oeis_a346126.Site},\n  (∀ x ∈ T, f x ∈ T) → ∀ (k : ℕ) {x : OMA.S_oeis_a346126.Site}, x ∈ T → f^[k] x ∈ T",
+      "deps": []
+    },
+    {
+      "id": "OeisA346126.iter_mod_period",
+      "kind": "theorem",
+      "statement": "∀ {f : OMA.S_oeis_a346126.Site → OMA.S_oeis_a346126.Site} {x : OMA.S_oeis_a346126.Site} {p : ℕ},\n  0 < p → f^[p] x = x → ∀ (m : ℕ), f^[m] x = f^[m % p] x",
+      "deps": []
+    },
+    {
+      "id": "OeisA346126.layerFinset",
+      "kind": "def",
+      "statement": "OMA.S_oeis_a346126.Center → ℝ → ℕ → Finset OMA.S_oeis_a346126.Site",
+      "deps": [
+        "OeisA346126.inKS"
+      ]
+    },
+    {
+      "id": "OeisA346126.layer_connS",
+      "kind": "theorem",
+      "statement": "∀ {o : OMA.S_oeis_a346126.Center} {r : ℝ} {k : ℕ}, ↑k + 1 ≤ r → OeisA346126.ConnS (OeisA346126.layerFinset o r k)",
+      "deps": [
+        "OeisA346126.ConnS",
+        "OeisA346126.Q",
+        "OeisA346126.ReachIn",
+        "OeisA346126.layerFinset",
+        "OeisA346126.layer_reach_unitDisk",
+        "OeisA346126.reachIn_symm",
+        "OeisA346126.reachIn_unitDisk",
+        "OeisA346126.subR",
+        "OeisA346126.toR"
+      ]
+    },
+    {
+      "id": "OeisA346126.layer_horizConvex",
+      "kind": "theorem",
+      "statement": "∀ (o : OMA.S_oeis_a346126.Center) (r : ℝ) (k : ℕ), OeisA346126.HorizConvex (OeisA346126.layerFinset o r k)",
+      "deps": [
+        "OeisA346126.HorizConvex",
+        "OeisA346126.addR",
+        "OeisA346126.inKR",
+        "OeisA346126.inKR_convex",
+        "OeisA346126.inKS",
+        "OeisA346126.layerFinset",
+        "OeisA346126.mem_layerFinset",
+        "OeisA346126.smulR",
+        "OeisA346126.toR"
+      ]
+    },
+    {
+      "id": "OeisA346126.layer_locallyConn",
+      "kind": "theorem",
+      "statement": "∀ {o : OMA.S_oeis_a346126.Center} {r : ℝ} {k : ℕ}, ↑k + 1 ≤ r → OeisA346126.LocallyConn (OeisA346126.layerFinset o r k)",
+      "deps": [
+        "OeisA346126.IsArcGeTwo",
+        "OeisA346126.LocallyConn",
+        "OeisA346126.addR",
+        "OeisA346126.addS",
+        "OeisA346126.e",
+        "OeisA346126.exists_rot_first_quadrant",
+        "OeisA346126.inKR",
+        "OeisA346126.inKR_rot_iter_iff",
+        "OeisA346126.inKR_shift_zero",
+        "OeisA346126.inKR_tau_iff",
+        "OeisA346126.inKS",
+        "OeisA346126.isArcGeTwo_of_sector",
+        "OeisA346126.layerFinset",
+        "OeisA346126.mem_layerFinset",
+        "OeisA346126.rotR",
+        "OeisA346126.rotR_iter_add",
+        "OeisA346126.rotR_iter_toR",
+        "OeisA346126.rotS",
+        "OeisA346126.rotS_iter_e",
+        "OeisA346126.sector_inward_e3",
+        "OeisA346126.sector_lateral_e0_to_e5",
+        "OeisA346126.subR",
+        "OeisA346126.tauDir",
+        "OeisA346126.tauR",
+        "OeisA346126.tauR_add",
+        "OeisA346126.tauR_toR",
+        "OeisA346126.tauS",
+        "OeisA346126.tauS_e",
+        "OeisA346126.toR"
+      ]
+    },
+    {
+      "id": "OeisA346126.layer_reach_unitDisk",
+      "kind": "theorem",
+      "statement": "∀ {o : OMA.S_oeis_a346126.Center} {r : ℝ} {k : ℕ},\n  ↑k + 1 ≤ r →\n    ∀ p ∈ OeisA346126.layerFinset o r k,\n      ∃ p₀,\n        OeisA346126.Q (OeisA346126.subR (OeisA346126.toR p₀) o) ≤ 1 ∧\n          OeisA346126.ReachIn (OeisA346126.layerFinset o r k) p p₀",
+      "deps": [
+        "OeisA346126.Q",
+        "OeisA346126.ReachIn",
+        "OeisA346126.layerFinset",
+        "OeisA346126.layer_step_closer",
+        "OeisA346126.subR",
+        "OeisA346126.toR"
+      ]
+    },
+    {
+      "id": "OeisA346126.layer_step_closer",
+      "kind": "theorem",
+      "statement": "∀ {o : OMA.S_oeis_a346126.Center} {r : ℝ} {k : ℕ},\n  ↑k + 1 ≤ r →\n    ∀ {p : OMA.S_oeis_a346126.Site},\n      p ∈ OeisA346126.layerFinset o r k →\n        1 < OeisA346126.Q (OeisA346126.subR (OeisA346126.toR p) o) →\n          ∃ p' ∈ OeisA346126.layerFinset o r k,\n            OMA.S_oeis_a346126.unitStep p p' ∧\n              OeisA346126.Q (OeisA346126.subR (OeisA346126.toR p') o) <\n                OeisA346126.Q (OeisA346126.subR (OeisA346126.toR p) o)",
+      "deps": [
+        "OeisA346126.Q",
+        "OeisA346126.Q_tauR",
+        "OeisA346126.addR",
+        "OeisA346126.addS",
+        "OeisA346126.e",
+        "OeisA346126.exists_d6_fundamental",
+        "OeisA346126.inKR",
+        "OeisA346126.inKR_rot_iter_iff",
+        "OeisA346126.inKR_shift_zero",
+        "OeisA346126.inKR_tau_iff",
+        "OeisA346126.inKS",
+        "OeisA346126.layerFinset",
+        "OeisA346126.mem_layerFinset",
+        "OeisA346126.rotR",
+        "OeisA346126.rotR_iter_Q",
+        "OeisA346126.rotR_iter_add",
+        "OeisA346126.rotR_iter_toR",
+        "OeisA346126.rotS",
+        "OeisA346126.rotS_iter_e",
+        "OeisA346126.sector_inward_e3",
+        "OeisA346126.subR",
+        "OeisA346126.tauDir",
+        "OeisA346126.tauDir_invol",
+        "OeisA346126.tauR",
+        "OeisA346126.tauR_add",
+        "OeisA346126.tauR_toR",
+        "OeisA346126.tauS",
+        "OeisA346126.tauS_e",
+        "OeisA346126.toR",
+        "OeisA346126.unitStep_addS_e"
+      ]
+    },
+    {
+      "id": "OeisA346126.layer_succ_eq_int",
+      "kind": "theorem",
+      "statement": "∀ (o : OMA.S_oeis_a346126.Center) (r : ℝ) (k : ℕ),\n  OeisA346126.layerFinset o r (k + 1) = OeisA346126.intS (OeisA346126.layerFinset o r k)",
+      "deps": [
+        "OeisA346126.Q",
+        "OeisA346126.Q_convex",
+        "OeisA346126.addR",
+        "OeisA346126.addS",
+        "OeisA346126.e",
+        "OeisA346126.e_add_three",
+        "OeisA346126.inKS",
+        "OeisA346126.intS",
+        "OeisA346126.layerFinset",
+        "OeisA346126.mem_intS",
+        "OeisA346126.mem_layerFinset",
+        "OeisA346126.smulR",
+        "OeisA346126.subR",
+        "OeisA346126.toR"
+      ]
+    },
+    {
+      "id": "OeisA346126.lexLt",
+      "kind": "def",
+      "statement": "OMA.S_oeis_a346126.Site → OMA.S_oeis_a346126.Site → Prop",
+      "deps": []
+    },
+    {
+      "id": "OeisA346126.lexLt_antisymm",
+      "kind": "theorem",
+      "statement": "∀ {a b : OMA.S_oeis_a346126.Site}, OeisA346126.lexLt a b → OeisA346126.lexLt b a → False",
+      "deps": [
+        "OeisA346126.lexLt"
+      ]
+    },
+    {
+      "id": "OeisA346126.lexLt_e_iff",
+      "kind": "theorem",
+      "statement": "∀ (u : OMA.S_oeis_a346126.Site) (d : ZMod 6),\n  OeisA346126.lexLt u (OeisA346126.addS u (OeisA346126.e d)) ↔ d = 0 ∨ d = 1 ∨ d = 2",
+      "deps": [
+        "OeisA346126.addS",
+        "OeisA346126.e",
+        "OeisA346126.lexLt"
+      ]
+    },
+    {
+      "id": "OeisA346126.lexLt_irrefl",
+      "kind": "theorem",
+      "statement": "∀ (a : OMA.S_oeis_a346126.Site), ¬OeisA346126.lexLt a a",
+      "deps": [
+        "OeisA346126.lexLt"
+      ]
+    },
+    {
+      "id": "OeisA346126.main_proof",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ) (s : ℝ) (p : ℕ → OMA.S_oeis_a346126.Site) (o : OMA.S_oeis_a346126.Center),\n  2 ≤ m →\n    OMA.S_oeis_a346126.valid m p →\n      OMA.S_oeis_a346126.fits m p o s →\n        (∀ (t : ℝ), OMA.S_oeis_a346126.attainable m t → s ≤ t) → ¬OMA.S_oeis_a346126.attainable (m + 1) s → p 0 = p m",
+      "deps": [
+        "OeisA346126.D13",
+        "OeisA346126.D13_card",
+        "OeisA346126.HasHamCycle",
+        "OeisA346126.IsHamCycle",
+        "OeisA346126.Q",
+        "OeisA346126.Q_nonneg",
+        "OeisA346126.attainable_of_cycle",
+        "OeisA346126.c12_attainable",
+        "OeisA346126.d13_radius_ge_three",
+        "OeisA346126.disk_ham_or_D13",
+        "OeisA346126.inKS",
+        "OeisA346126.inKS_zero_iff",
+        "OeisA346126.isHamCycle_card_eq",
+        "OeisA346126.layerFinset",
+        "OeisA346126.mem_layerFinset",
+        "OeisA346126.subR",
+        "OeisA346126.toR"
+      ]
+    },
+    {
+      "id": "OeisA346126.mem_D13_iff",
+      "kind": "theorem",
+      "statement": "∀ (v p : OMA.S_oeis_a346126.Site),\n  p ∈ OeisA346126.D13 v ↔\n    p = v ∨\n      (∃ d, p = OeisA346126.addS v (OeisA346126.e d)) ∨\n        ∃ d, p = OeisA346126.addS v (OeisA346126.addS (OeisA346126.e d) (OeisA346126.e (d + 1)))",
+      "deps": [
+        "OeisA346126.D13",
+        "OeisA346126.D13Offsets",
+        "OeisA346126.addS",
+        "OeisA346126.e",
+        "OeisA346126.rotS",
+        "OeisA346126.rotS_e"
+      ]
+    },
+    {
+      "id": "OeisA346126.mem_bdyS",
+      "kind": "theorem",
+      "statement": "∀ {S : Finset OMA.S_oeis_a346126.Site} {p : OMA.S_oeis_a346126.Site},\n  p ∈ OeisA346126.bdyS S ↔ p ∈ S ∧ ∃ d, OeisA346126.addS p (OeisA346126.e d) ∉ S",
+      "deps": [
+        "OeisA346126.addS",
+        "OeisA346126.bdyS",
+        "OeisA346126.e",
+        "OeisA346126.intS",
+        "OeisA346126.mem_intS"
+      ]
+    },
+    {
+      "id": "OeisA346126.mem_intS",
+      "kind": "theorem",
+      "statement": "∀ {S : Finset OMA.S_oeis_a346126.Site} {p : OMA.S_oeis_a346126.Site},\n  p ∈ OeisA346126.intS S ↔ p ∈ S ∧ ∀ (d : ZMod 6), OeisA346126.addS p (OeisA346126.e d) ∈ S",
+      "deps": [
+        "OeisA346126.addS",
+        "OeisA346126.e",
+        "OeisA346126.intS"
+      ]
+    },
+    {
+      "id": "OeisA346126.mem_layerFinset",
+      "kind": "theorem",
+      "statement": "∀ (o : OMA.S_oeis_a346126.Center) (r : ℝ) (k : ℕ) (p : OMA.S_oeis_a346126.Site),\n  p ∈ OeisA346126.layerFinset o r k ↔ OeisA346126.inKS o r k p",
+      "deps": [
+        "OeisA346126.Q",
+        "OeisA346126.inKR_Q_le",
+        "OeisA346126.inKS",
+        "OeisA346126.layerFinset",
+        "OeisA346126.subR",
+        "OeisA346126.toR"
+      ]
+    },
+    {
+      "id": "OeisA346126.mem_layerFinset_rot",
+      "kind": "theorem",
+      "statement": "∀ (o : OMA.S_oeis_a346126.Center) (r : ℝ) (q n : ℕ) (p : OMA.S_oeis_a346126.Site),\n  OeisA346126.rotS^[n] p ∈ OeisA346126.layerFinset (OeisA346126.rotR^[n] o) r q ↔ p ∈ OeisA346126.layerFinset o r q",
+      "deps": [
+        "OeisA346126.inKR",
+        "OeisA346126.inKR_rot_iter_iff",
+        "OeisA346126.inKR_shift_zero",
+        "OeisA346126.inKS",
+        "OeisA346126.layerFinset",
+        "OeisA346126.mem_layerFinset",
+        "OeisA346126.rotR",
+        "OeisA346126.rotR_iter_sub",
+        "OeisA346126.rotR_iter_toR",
+        "OeisA346126.rotS",
+        "OeisA346126.subR",
+        "OeisA346126.toR"
+      ]
+    },
+    {
+      "id": "OeisA346126.merge_D13",
+      "kind": "theorem",
+      "statement": "∀ {S : Finset OMA.S_oeis_a346126.Site} {v : OMA.S_oeis_a346126.Site},\n  OeisA346126.ConnS S →\n    OeisA346126.HorizConvex S →\n      OeisA346126.LocallyConn S → OeisA346126.intS S = OeisA346126.D13 v → OeisA346126.HasHamCycle S",
+      "deps": [
+        "OeisA346126.ConnS",
+        "OeisA346126.D13",
+        "OeisA346126.D13Offsets",
+        "OeisA346126.HasHamCycle",
+        "OeisA346126.HorizConvex",
+        "OeisA346126.IsHamCycle",
+        "OeisA346126.LocallyConn",
+        "OeisA346126.P13Offsets",
+        "OeisA346126.addS",
+        "OeisA346126.addS_inj",
+        "OeisA346126.bdyDir",
+        "OeisA346126.bdyDir_eq_of",
+        "OeisA346126.bdyS",
+        "OeisA346126.boundary_hasHamCycle",
+        "OeisA346126.e",
+        "OeisA346126.intS",
+        "OeisA346126.mem_D13_iff",
+        "OeisA346126.mem_intS",
+        "OeisA346126.phi",
+        "OeisA346126.splice_path_into_cycle"
+      ]
+    },
+    {
+      "id": "OeisA346126.merge_HamCycle",
+      "kind": "theorem",
+      "statement": "∀ {S : Finset OMA.S_oeis_a346126.Site},\n  OeisA346126.ConnS S →\n    OeisA346126.HorizConvex S →\n      OeisA346126.LocallyConn S → OeisA346126.HasHamCycle (OeisA346126.intS S) → OeisA346126.HasHamCycle S",
+      "deps": [
+        "OeisA346126.ConnS",
+        "OeisA346126.HasHamCycle",
+        "OeisA346126.HorizConvex",
+        "OeisA346126.IsHamCycle",
+        "OeisA346126.LocallyConn",
+        "OeisA346126.addS",
+        "OeisA346126.addS_addS_e",
+        "OeisA346126.bdyS",
+        "OeisA346126.boundary_hasHamCycle",
+        "OeisA346126.e",
+        "OeisA346126.exists_lexMin",
+        "OeisA346126.intS",
+        "OeisA346126.lexLt",
+        "OeisA346126.lexLt_e_iff",
+        "OeisA346126.mem_intS",
+        "OeisA346126.mod_add_cancel",
+        "OeisA346126.not_unitStep_self",
+        "OeisA346126.path_of_cycle_edge",
+        "OeisA346126.path_reverse",
+        "OeisA346126.phi",
+        "OeisA346126.rhombus_bridge",
+        "OeisA346126.splice_path_into_cycle",
+        "OeisA346126.unitStep_iff_exists_dir",
+        "OeisA346126.unitStep_symm"
+      ]
+    },
+    {
+      "id": "OeisA346126.merge_K2",
+      "kind": "theorem",
+      "statement": "∀ {S : Finset OMA.S_oeis_a346126.Site},\n  OeisA346126.ConnS S →\n    OeisA346126.HorizConvex S →\n      OeisA346126.LocallyConn S → OeisA346126.IsAdjPair (OeisA346126.intS S) → OeisA346126.HasHamCycle S",
+      "deps": [
+        "OeisA346126.ConnS",
+        "OeisA346126.HasHamCycle",
+        "OeisA346126.HorizConvex",
+        "OeisA346126.IsAdjPair",
+        "OeisA346126.IsHamCycle",
+        "OeisA346126.LocallyConn",
+        "OeisA346126.QZ",
+        "OeisA346126.QZ_e",
+        "OeisA346126.addS",
+        "OeisA346126.bdyS",
+        "OeisA346126.boundary_hasHamCycle",
+        "OeisA346126.e",
+        "OeisA346126.e_injective",
+        "OeisA346126.intS",
+        "OeisA346126.mem_intS",
+        "OeisA346126.phi",
+        "OeisA346126.rhombus_bridge",
+        "OeisA346126.splice_path_into_cycle",
+        "OeisA346126.unitStep_iff_exists_dir"
+      ]
+    },
+    {
+      "id": "OeisA346126.mod_add_cancel",
+      "kind": "theorem",
+      "statement": "∀ {n i j k : ℕ}, i < n → j < n → (i + k) % n = (j + k) % n → i = j",
+      "deps": []
+    },
+    {
+      "id": "OeisA346126.no_vertex_below_of_row_barrier",
+      "kind": "theorem",
+      "statement": "∀ {S : Finset OMA.S_oeis_a346126.Site},\n  OeisA346126.ConnS S →\n    OeisA346126.HorizConvex S →\n      ∀ {xL xR yS : ℤ},\n        xL ≤ xR →\n          (xL, yS) ∈ S →\n            (xL - 1, yS) ∉ S →\n              (xR + 1, yS) ∉ S →\n                (∀ (x : ℤ), xL ≤ x → x ≤ xR → (x, yS - 1) ∉ S ∧ (x + 1, yS - 1) ∉ S) →\n                  (∀ p ∈ S, yS ≤ p.2) ∧ ∀ p ∈ S, p.2 = yS → xL ≤ p.1",
+      "deps": [
+        "OeisA346126.ConnS",
+        "OeisA346126.HorizConvex",
+        "OeisA346126.ReachIn",
+        "OeisA346126.addS",
+        "OeisA346126.e",
+        "OeisA346126.unitStep_iff_exists_dir"
+      ]
+    },
+    {
+      "id": "OeisA346126.not_unitStep_self",
+      "kind": "theorem",
+      "statement": "∀ (p : OMA.S_oeis_a346126.Site), ¬OMA.S_oeis_a346126.unitStep p p",
+      "deps": []
+    },
+    {
+      "id": "OeisA346126.onion_induction",
+      "kind": "theorem",
+      "statement": "∀ (o : OMA.S_oeis_a346126.Center) {r : ℝ}, 0 ≤ r → OeisA346126.OnionProp (OeisA346126.layerFinset o r 0)",
+      "deps": [
+        "OeisA346126.ConnS",
+        "OeisA346126.D13",
+        "OeisA346126.HasHamCycle",
+        "OeisA346126.HorizConvex",
+        "OeisA346126.IsAdjPair",
+        "OeisA346126.IsHamCycle",
+        "OeisA346126.LocallyConn",
+        "OeisA346126.OnionProp",
+        "OeisA346126.Q",
+        "OeisA346126.bdyS",
+        "OeisA346126.boundary_hasHamCycle",
+        "OeisA346126.core_classify",
+        "OeisA346126.inKS",
+        "OeisA346126.inKS_of_Q_le_one",
+        "OeisA346126.intS",
+        "OeisA346126.layerFinset",
+        "OeisA346126.layer_connS",
+        "OeisA346126.layer_horizConvex",
+        "OeisA346126.layer_locallyConn",
+        "OeisA346126.layer_succ_eq_int",
+        "OeisA346126.mem_layerFinset",
+        "OeisA346126.merge_D13",
+        "OeisA346126.merge_HamCycle",
+        "OeisA346126.merge_K2",
+        "OeisA346126.phi",
+        "OeisA346126.splice_K1",
+        "OeisA346126.subR",
+        "OeisA346126.toR",
+        "OeisA346126.unitDisk_three_sites"
+      ]
+    },
+    {
+      "id": "OeisA346126.orbit_contains_global_lexMin",
+      "kind": "theorem",
+      "statement": "∀ {S : Finset OMA.S_oeis_a346126.Site},\n  OeisA346126.ConnS S →\n    OeisA346126.HorizConvex S →\n      OeisA346126.LocallyConn S →\n        ∀ {O : Finset OMA.S_oeis_a346126.Site},\n          O.Nonempty →\n            O ⊆ OeisA346126.bdyS S →\n              (∀ u ∈ O, OeisA346126.phi S u ∈ O) →\n                (∀ u ∈ O, ∃ w ∈ O, OeisA346126.phi S w = u) →\n                  ∀ {uMin : OMA.S_oeis_a346126.Site},\n                    uMin ∈ S → (∀ v ∈ S, v ≠ uMin → OeisA346126.lexLt uMin v) → uMin ∈ O",
+      "deps": [
+        "OeisA346126.ConnS",
+        "OeisA346126.HorizConvex",
+        "OeisA346126.LocallyConn",
+        "OeisA346126.addS",
+        "OeisA346126.bdyDir",
+        "OeisA346126.bdyDir_eq_of",
+        "OeisA346126.bdyDir_spec",
+        "OeisA346126.bdyS",
+        "OeisA346126.e",
+        "OeisA346126.exists_lexMin",
+        "OeisA346126.isArcGeTwo_entry_ne_exit",
+        "OeisA346126.isArcGeTwo_step_false",
+        "OeisA346126.lexLt",
+        "OeisA346126.lexLt_e_iff",
+        "OeisA346126.mem_bdyS",
+        "OeisA346126.no_vertex_below_of_row_barrier",
+        "OeisA346126.phi",
+        "OeisA346126.phi_in_exit",
+        "OeisA346126.phi_ne_self",
+        "OeisA346126.zmod6_cases"
+      ]
+    },
+    {
+      "id": "OeisA346126.path_of_cycle_edge",
+      "kind": "theorem",
+      "statement": "∀ {I : Finset OMA.S_oeis_a346126.Site} {C : List OMA.S_oeis_a346126.Site} (hC : OeisA346126.IsHamCycle I C) (j : ℕ)\n  (hj : j < C.length),\n  ∃ P,\n    ∃ (hP : 0 < P.length),\n      P.Nodup ∧\n        (∀ (x : OMA.S_oeis_a346126.Site), x ∈ P ↔ x ∈ I) ∧\n          (∀ (t : ℕ) (ht : t + 1 < P.length), OMA.S_oeis_a346126.unitStep P[t] P[t + 1]) ∧\n            P[0] = C[(j + 1) % C.length] ∧ P[P.length - 1] = C[j]",
+      "deps": [
+        "OeisA346126.IsHamCycle",
+        "OeisA346126.isHamCycle_rotCycle",
+        "OeisA346126.rotCycle",
+        "OeisA346126.rotCycle_getElem",
+        "OeisA346126.rotCycle_length"
+      ]
+    },
+    {
+      "id": "OeisA346126.path_reverse",
+      "kind": "theorem",
+      "statement": "∀ {I : Finset OMA.S_oeis_a346126.Site} {P : List OMA.S_oeis_a346126.Site} (hpos : 0 < P.length),\n  P.Nodup →\n    (∀ (x : OMA.S_oeis_a346126.Site), x ∈ P ↔ x ∈ I) →\n      (∀ (t : ℕ) (ht : t + 1 < P.length), OMA.S_oeis_a346126.unitStep P[t] P[t + 1]) →\n        0 < P.reverse.length ∧\n          P.reverse.Nodup ∧\n            (∀ (x : OMA.S_oeis_a346126.Site), x ∈ P.reverse ↔ x ∈ I) ∧\n              (∀ (t : ℕ) (ht : t + 1 < P.reverse.length), OMA.S_oeis_a346126.unitStep P.reverse[t] P.reverse[t + 1]) ∧\n                P.reverse[0] = P[P.length - 1] ∧ P.reverse[P.reverse.length - 1] = P[0]",
+      "deps": [
+        "OeisA346126.unitStep_symm"
+      ]
+    },
+    {
+      "id": "OeisA346126.phi",
+      "kind": "def",
+      "statement": "Finset OMA.S_oeis_a346126.Site → OMA.S_oeis_a346126.Site → OMA.S_oeis_a346126.Site",
+      "deps": [
+        "OeisA346126.addS",
+        "OeisA346126.bdyDir",
+        "OeisA346126.e"
+      ]
+    },
+    {
+      "id": "OeisA346126.phi_in_exit",
+      "kind": "theorem",
+      "statement": "∀ {S : Finset OMA.S_oeis_a346126.Site},\n  OeisA346126.LocallyConn S →\n    ∀ {u : OMA.S_oeis_a346126.Site},\n      u ∈ OeisA346126.bdyS S →\n        u = OeisA346126.addS (OeisA346126.phi S u) (OeisA346126.e (OeisA346126.bdyDir S u + 3)) ∧\n          OeisA346126.addS (OeisA346126.phi S u) (OeisA346126.e (OeisA346126.bdyDir S u + 3)) ∈ S ∧\n            OeisA346126.addS (OeisA346126.phi S u) (OeisA346126.e (OeisA346126.bdyDir S u + 3 + 1)) ∉ S",
+      "deps": [
+        "OeisA346126.LocallyConn",
+        "OeisA346126.addS",
+        "OeisA346126.addS_addS_e",
+        "OeisA346126.bdyDir",
+        "OeisA346126.bdyDir_spec",
+        "OeisA346126.bdyS",
+        "OeisA346126.e",
+        "OeisA346126.e_add_four_eq_sub_one",
+        "OeisA346126.e_add_three_cancel",
+        "OeisA346126.mem_bdyS",
+        "OeisA346126.phi"
+      ]
+    },
+    {
+      "id": "OeisA346126.phi_injOn",
+      "kind": "theorem",
+      "statement": "∀ {S : Finset OMA.S_oeis_a346126.Site}, OeisA346126.LocallyConn S → Set.InjOn (OeisA346126.phi S) ↑(OeisA346126.bdyS S)",
+      "deps": [
+        "OeisA346126.LocallyConn",
+        "OeisA346126.addS",
+        "OeisA346126.bdyDir",
+        "OeisA346126.bdyS",
+        "OeisA346126.e",
+        "OeisA346126.isArcGeTwo_unique_exit",
+        "OeisA346126.mem_bdyS",
+        "OeisA346126.phi",
+        "OeisA346126.phi_in_exit",
+        "OeisA346126.phi_mem_bdyS"
+      ]
+    },
+    {
+      "id": "OeisA346126.phi_mem_bdyS",
+      "kind": "theorem",
+      "statement": "∀ {S : Finset OMA.S_oeis_a346126.Site},\n  OeisA346126.LocallyConn S →\n    ∀ {u : OMA.S_oeis_a346126.Site}, u ∈ OeisA346126.bdyS S → OeisA346126.phi S u ∈ OeisA346126.bdyS S",
+      "deps": [
+        "OeisA346126.LocallyConn",
+        "OeisA346126.addS",
+        "OeisA346126.addS_addS_e",
+        "OeisA346126.bdyDir",
+        "OeisA346126.bdyDir_spec",
+        "OeisA346126.bdyS",
+        "OeisA346126.e",
+        "OeisA346126.e_add_four_eq_sub_one",
+        "OeisA346126.mem_bdyS",
+        "OeisA346126.phi"
+      ]
+    },
+    {
+      "id": "OeisA346126.phi_ne_self",
+      "kind": "theorem",
+      "statement": "∀ {S : Finset OMA.S_oeis_a346126.Site} (u : OMA.S_oeis_a346126.Site), OeisA346126.phi S u ≠ u",
+      "deps": [
+        "OeisA346126.QZ",
+        "OeisA346126.QZ_e",
+        "OeisA346126.addS",
+        "OeisA346126.bdyDir",
+        "OeisA346126.e",
+        "OeisA346126.phi"
+      ]
+    },
+    {
+      "id": "OeisA346126.phi_phi_ne_self",
+      "kind": "theorem",
+      "statement": "∀ {S : Finset OMA.S_oeis_a346126.Site},\n  OeisA346126.LocallyConn S →\n    ∀ {u : OMA.S_oeis_a346126.Site}, u ∈ OeisA346126.bdyS S → OeisA346126.phi S (OeisA346126.phi S u) ≠ u",
+      "deps": [
+        "OeisA346126.LocallyConn",
+        "OeisA346126.addS",
+        "OeisA346126.bdyDir",
+        "OeisA346126.bdyDir_spec",
+        "OeisA346126.bdyS",
+        "OeisA346126.e",
+        "OeisA346126.e_injective",
+        "OeisA346126.isArcGeTwo_entry_ne_exit",
+        "OeisA346126.mem_bdyS",
+        "OeisA346126.phi",
+        "OeisA346126.phi_in_exit",
+        "OeisA346126.phi_mem_bdyS"
+      ]
+    },
+    {
+      "id": "OeisA346126.reachIn_symm",
+      "kind": "theorem",
+      "statement": "∀ {S : Finset OMA.S_oeis_a346126.Site} {a b : OMA.S_oeis_a346126.Site},\n  OeisA346126.ReachIn S a b → OeisA346126.ReachIn S b a",
+      "deps": [
+        "OeisA346126.ReachIn",
+        "OeisA346126.unitStep_symm"
+      ]
+    },
+    {
+      "id": "OeisA346126.reachIn_unitDisk",
+      "kind": "theorem",
+      "statement": "∀ {o : OMA.S_oeis_a346126.Center} {r : ℝ} {k : ℕ},\n  ↑k + 1 ≤ r →\n    ∀ {p₁ p₂ : OMA.S_oeis_a346126.Site},\n      OeisA346126.Q (OeisA346126.subR (OeisA346126.toR p₁) o) ≤ 1 →\n        OeisA346126.Q (OeisA346126.subR (OeisA346126.toR p₂) o) ≤ 1 →\n          OeisA346126.ReachIn (OeisA346126.layerFinset o r k) p₁ p₂",
+      "deps": [
+        "OeisA346126.Q",
+        "OeisA346126.QZ",
+        "OeisA346126.QZ_eq_one_iff",
+        "OeisA346126.Q_convex",
+        "OeisA346126.Q_eq_zero_iff",
+        "OeisA346126.Q_sub_le",
+        "OeisA346126.Q_toR",
+        "OeisA346126.ReachIn",
+        "OeisA346126.addR",
+        "OeisA346126.addS",
+        "OeisA346126.e",
+        "OeisA346126.inKS",
+        "OeisA346126.inKS_of_Q_le_one",
+        "OeisA346126.layerFinset",
+        "OeisA346126.mem_layerFinset",
+        "OeisA346126.rotS",
+        "OeisA346126.rotS_e",
+        "OeisA346126.smulR",
+        "OeisA346126.smulS",
+        "OeisA346126.subR",
+        "OeisA346126.subS",
+        "OeisA346126.toR",
+        "OeisA346126.unitStep_addS_e",
+        "OeisA346126.unitStep_iff_exists_dir"
+      ]
+    },
+    {
+      "id": "OeisA346126.rhombus_bridge",
+      "kind": "theorem",
+      "statement": "∀ {S : Finset OMA.S_oeis_a346126.Site},\n  OeisA346126.LocallyConn S →\n    ∀ {v₀ v₁ : OMA.S_oeis_a346126.Site} {d : ZMod 6},\n      v₀ ∈ OeisA346126.intS S →\n        v₁ ∈ OeisA346126.intS S →\n          v₁ = OeisA346126.addS v₀ (OeisA346126.e d) →\n            OeisA346126.addS v₀ (OeisA346126.e (d - 1)) ∉ OeisA346126.intS S →\n              ∃ u ∈ OeisA346126.bdyS S,\n                OMA.S_oeis_a346126.unitStep u v₀ ∧ OMA.S_oeis_a346126.unitStep v₁ (OeisA346126.phi S u)",
+      "deps": [
+        "OeisA346126.LocallyConn",
+        "OeisA346126.addS",
+        "OeisA346126.addS_addS_e",
+        "OeisA346126.bdyDir",
+        "OeisA346126.bdyDir_eq_of",
+        "OeisA346126.bdyS",
+        "OeisA346126.e",
+        "OeisA346126.intS",
+        "OeisA346126.mem_bdyS",
+        "OeisA346126.mem_intS",
+        "OeisA346126.phi",
+        "OeisA346126.unitStep_addS_e",
+        "OeisA346126.unitStep_symm",
+        "OeisA346126.zmod6_shift_cases",
+        "OeisA346126.zmod6_sub_one_eq_add_five"
+      ]
+    },
+    {
+      "id": "OeisA346126.rotCycle",
+      "kind": "def",
+      "statement": "(C : List OMA.S_oeis_a346126.Site) → 0 < C.length → ℕ → List OMA.S_oeis_a346126.Site",
+      "deps": []
+    },
+    {
+      "id": "OeisA346126.rotCycle.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ (C C_1 : List OMA.S_oeis_a346126.Site) (e_C : C = C_1) (hC : 0 < C.length) (k k_1 : ℕ),\n  k = k_1 → OeisA346126.rotCycle C hC k = OeisA346126.rotCycle C_1 ⋯ k_1",
+      "deps": [
+        "OeisA346126.rotCycle"
+      ]
+    },
+    {
+      "id": "OeisA346126.rotCycle_getElem",
+      "kind": "theorem",
+      "statement": "∀ (C : List OMA.S_oeis_a346126.Site) (hC : 0 < C.length) (k i : ℕ) (hi : i < (OeisA346126.rotCycle C hC k).length),\n  (OeisA346126.rotCycle C hC k)[i] = C[(i + k) % C.length]",
+      "deps": [
+        "OeisA346126.rotCycle"
+      ]
+    },
+    {
+      "id": "OeisA346126.rotCycle_length",
+      "kind": "theorem",
+      "statement": "∀ (C : List OMA.S_oeis_a346126.Site) (hC : 0 < C.length) (k : ℕ), (OeisA346126.rotCycle C hC k).length = C.length",
+      "deps": [
+        "OeisA346126.rotCycle"
+      ]
+    },
+    {
+      "id": "OeisA346126.rotR",
+      "kind": "def",
+      "statement": "ℝ × ℝ → ℝ × ℝ",
+      "deps": []
+    },
+    {
+      "id": "OeisA346126.rotR_add",
+      "kind": "theorem",
+      "statement": "∀ (u v : ℝ × ℝ), OeisA346126.rotR (OeisA346126.addR u v) = OeisA346126.addR (OeisA346126.rotR u) (OeisA346126.rotR v)",
+      "deps": [
+        "OeisA346126.addR",
+        "OeisA346126.rotR"
+      ]
+    },
+    {
+      "id": "OeisA346126.rotR_iter_Q",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (u : ℝ × ℝ), OeisA346126.Q (OeisA346126.rotR^[n] u) = OeisA346126.Q u",
+      "deps": [
+        "OeisA346126.Q",
+        "OeisA346126.Q_rotR",
+        "OeisA346126.rotR"
+      ]
+    },
+    {
+      "id": "OeisA346126.rotR_iter_add",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (u v : ℝ × ℝ),\n  OeisA346126.rotR^[n] (OeisA346126.addR u v) = OeisA346126.addR (OeisA346126.rotR^[n] u) (OeisA346126.rotR^[n] v)",
+      "deps": [
+        "OeisA346126.addR",
+        "OeisA346126.rotR",
+        "OeisA346126.rotR_add"
+      ]
+    },
+    {
+      "id": "OeisA346126.rotR_iter_smul",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (c : ℝ) (u : ℝ × ℝ),\n  OeisA346126.rotR^[n] (OeisA346126.smulR c u) = OeisA346126.smulR c (OeisA346126.rotR^[n] u)",
+      "deps": [
+        "OeisA346126.rotR",
+        "OeisA346126.rotR_smul",
+        "OeisA346126.smulR"
+      ]
+    },
+    {
+      "id": "OeisA346126.rotR_iter_sub",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (u v : ℝ × ℝ),\n  OeisA346126.rotR^[n] (OeisA346126.subR u v) = OeisA346126.subR (OeisA346126.rotR^[n] u) (OeisA346126.rotR^[n] v)",
+      "deps": [
+        "OeisA346126.rotR",
+        "OeisA346126.rotR_sub",
+        "OeisA346126.subR"
+      ]
+    },
+    {
+      "id": "OeisA346126.rotR_iter_toR",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (p : OMA.S_oeis_a346126.Site),\n  OeisA346126.rotR^[n] (OeisA346126.toR p) = OeisA346126.toR (OeisA346126.rotS^[n] p)",
+      "deps": [
+        "OeisA346126.rotR",
+        "OeisA346126.rotR_toR",
+        "OeisA346126.rotS",
+        "OeisA346126.toR"
+      ]
+    },
+    {
+      "id": "OeisA346126.rotR_pow6",
+      "kind": "theorem",
+      "statement": "∀ (u : ℝ × ℝ), OeisA346126.rotR^[6] u = u",
+      "deps": [
+        "OeisA346126.rotR"
+      ]
+    },
+    {
+      "id": "OeisA346126.rotR_smul",
+      "kind": "theorem",
+      "statement": "∀ (c : ℝ) (u : ℝ × ℝ), OeisA346126.rotR (OeisA346126.smulR c u) = OeisA346126.smulR c (OeisA346126.rotR u)",
+      "deps": [
+        "OeisA346126.rotR",
+        "OeisA346126.smulR"
+      ]
+    },
+    {
+      "id": "OeisA346126.rotR_sub",
+      "kind": "theorem",
+      "statement": "∀ (u v : ℝ × ℝ), OeisA346126.rotR (OeisA346126.subR u v) = OeisA346126.subR (OeisA346126.rotR u) (OeisA346126.rotR v)",
+      "deps": [
+        "OeisA346126.rotR",
+        "OeisA346126.subR"
+      ]
+    },
+    {
+      "id": "OeisA346126.rotR_toR",
+      "kind": "theorem",
+      "statement": "∀ (p : OMA.S_oeis_a346126.Site), OeisA346126.rotR (OeisA346126.toR p) = OeisA346126.toR (OeisA346126.rotS p)",
+      "deps": [
+        "OeisA346126.rotR",
+        "OeisA346126.rotS",
+        "OeisA346126.toR"
+      ]
+    },
+    {
+      "id": "OeisA346126.rotS",
+      "kind": "def",
+      "statement": "OMA.S_oeis_a346126.Site → OMA.S_oeis_a346126.Site",
+      "deps": []
+    },
+    {
+      "id": "OeisA346126.rotS_e",
+      "kind": "theorem",
+      "statement": "∀ (d : ZMod 6), OeisA346126.rotS (OeisA346126.e d) = OeisA346126.e (d + 1)",
+      "deps": [
+        "OeisA346126.e",
+        "OeisA346126.rotS"
+      ]
+    },
+    {
+      "id": "OeisA346126.rotS_iter_e",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (d : ZMod 6), OeisA346126.rotS^[n] (OeisA346126.e d) = OeisA346126.e (d + ↑n)",
+      "deps": [
+        "OeisA346126.e",
+        "OeisA346126.rotS",
+        "OeisA346126.rotS_e"
+      ]
+    },
+    {
+      "id": "OeisA346126.rotS_iter_inj",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), Function.Injective OeisA346126.rotS^[n]",
+      "deps": [
+        "OeisA346126.rotS",
+        "OeisA346126.rotS_pow6"
+      ]
+    },
+    {
+      "id": "OeisA346126.rotS_pow6",
+      "kind": "theorem",
+      "statement": "∀ (p : OMA.S_oeis_a346126.Site), OeisA346126.rotS^[6] p = p",
+      "deps": [
+        "OeisA346126.rotS"
+      ]
+    },
+    {
+      "id": "OeisA346126.sector_inward_e3",
+      "kind": "theorem",
+      "statement": "∀ {r : ℝ} {k : ℕ} {q : ℝ × ℝ},\n  ↑k + 1 ≤ r →\n    0 ≤ q.1 →\n      0 ≤ q.2 →\n        OeisA346126.inKR (0, 0) r k q →\n          OeisA346126.inKR (0, 0) r k (OeisA346126.addR q (OeisA346126.toR (OeisA346126.e 3)))",
+      "deps": [
+        "OeisA346126.Q",
+        "OeisA346126.Q_convex",
+        "OeisA346126.addR",
+        "OeisA346126.e",
+        "OeisA346126.inKR",
+        "OeisA346126.smulR",
+        "OeisA346126.subR",
+        "OeisA346126.toR"
+      ]
+    },
+    {
+      "id": "OeisA346126.sector_lateral_e0_to_e5",
+      "kind": "theorem",
+      "statement": "∀ {r : ℝ} {k : ℕ} {q : ℝ × ℝ},\n  0 ≤ q.1 →\n    0 ≤ q.2 →\n      OeisA346126.inKR (0, 0) r k q →\n        OeisA346126.inKR (0, 0) r k (OeisA346126.addR q (OeisA346126.toR (OeisA346126.e 0))) →\n          OeisA346126.inKR (0, 0) r k (OeisA346126.addR q (OeisA346126.toR (OeisA346126.e 5)))",
+      "deps": [
+        "OeisA346126.Q",
+        "OeisA346126.Q_convex",
+        "OeisA346126.addR",
+        "OeisA346126.e",
+        "OeisA346126.inKR",
+        "OeisA346126.smulR",
+        "OeisA346126.subR",
+        "OeisA346126.toR"
+      ]
+    },
+    {
+      "id": "OeisA346126.smulR",
+      "kind": "def",
+      "statement": "ℝ → ℝ × ℝ → ℝ × ℝ",
+      "deps": []
+    },
+    {
+      "id": "OeisA346126.smulS",
+      "kind": "def",
+      "statement": "ℤ → OMA.S_oeis_a346126.Site → OMA.S_oeis_a346126.Site",
+      "deps": []
+    },
+    {
+      "id": "OeisA346126.splice_K1",
+      "kind": "theorem",
+      "statement": "∀ {S : Finset OMA.S_oeis_a346126.Site} {v : OMA.S_oeis_a346126.Site},\n  OeisA346126.ConnS S →\n    OeisA346126.HorizConvex S →\n      OeisA346126.LocallyConn S → OeisA346126.intS S = {v} → S ≠ OeisA346126.D13 v → OeisA346126.HasHamCycle S",
+      "deps": [
+        "OeisA346126.ConnS",
+        "OeisA346126.D13",
+        "OeisA346126.HasHamCycle",
+        "OeisA346126.HorizConvex",
+        "OeisA346126.IsHamCycle",
+        "OeisA346126.LocallyConn",
+        "OeisA346126.ReachIn",
+        "OeisA346126.addS",
+        "OeisA346126.addS_addS_e",
+        "OeisA346126.bdyDir",
+        "OeisA346126.bdyDir_eq_of",
+        "OeisA346126.bdyS",
+        "OeisA346126.boundary_hasHamCycle",
+        "OeisA346126.e",
+        "OeisA346126.e_add_four_eq_sub_one",
+        "OeisA346126.e_add_three_cancel",
+        "OeisA346126.e_add_two_eq",
+        "OeisA346126.intS",
+        "OeisA346126.isArcGeTwo_step_false",
+        "OeisA346126.mem_D13_iff",
+        "OeisA346126.mem_intS",
+        "OeisA346126.phi",
+        "OeisA346126.splice_path_into_cycle",
+        "OeisA346126.tip_add_e2",
+        "OeisA346126.tip_add_e3",
+        "OeisA346126.tip_add_e4",
+        "OeisA346126.tip_add_e5",
+        "OeisA346126.unitStep_addS_e",
+        "OeisA346126.unitStep_iff_exists_dir",
+        "OeisA346126.unitStep_symm",
+        "OeisA346126.zmod6_shift_cases",
+        "OeisA346126.zmod6_sub_one_eq_add_five"
+      ]
+    },
+    {
+      "id": "OeisA346126.splice_path_into_cycle",
+      "kind": "theorem",
+      "statement": "∀ {B I : Finset OMA.S_oeis_a346126.Site} {C P : List OMA.S_oeis_a346126.Site},\n  Disjoint B I →\n    ∀ (hC : OeisA346126.IsHamCycle B C) (idx : ℕ) (hidx : idx < C.length) (hP_pos : 0 < P.length),\n      P.Nodup →\n        (∀ (x : OMA.S_oeis_a346126.Site), x ∈ P ↔ x ∈ I) →\n          (∀ (j : ℕ) (hj : j + 1 < P.length), OMA.S_oeis_a346126.unitStep P[j] P[j + 1]) →\n            OMA.S_oeis_a346126.unitStep C[idx] P[0] →\n              OMA.S_oeis_a346126.unitStep P[P.length - 1] C[(idx + 1) % C.length] → OeisA346126.HasHamCycle (B ∪ I)",
+      "deps": [
+        "OeisA346126.HasHamCycle",
+        "OeisA346126.IsHamCycle",
+        "OeisA346126.isHamCycle_rotCycle",
+        "OeisA346126.rotCycle",
+        "OeisA346126.rotCycle_getElem",
+        "OeisA346126.rotCycle_length"
+      ]
+    },
+    {
+      "id": "OeisA346126.subR",
+      "kind": "def",
+      "statement": "ℝ × ℝ → ℝ × ℝ → ℝ × ℝ",
+      "deps": []
+    },
+    {
+      "id": "OeisA346126.subS",
+      "kind": "def",
+      "statement": "OMA.S_oeis_a346126.Site → OMA.S_oeis_a346126.Site → OMA.S_oeis_a346126.Site",
+      "deps": []
+    },
+    {
+      "id": "OeisA346126.tauDir",
+      "kind": "def",
+      "statement": "ZMod 6 → ZMod 6",
+      "deps": []
+    },
+    {
+      "id": "OeisA346126.tauDir_invol",
+      "kind": "theorem",
+      "statement": "∀ (d : ZMod 6), OeisA346126.tauDir (OeisA346126.tauDir d) = d",
+      "deps": [
+        "OeisA346126.tauDir"
+      ]
+    },
+    {
+      "id": "OeisA346126.tauR",
+      "kind": "def",
+      "statement": "ℝ × ℝ → ℝ × ℝ",
+      "deps": []
+    },
+    {
+      "id": "OeisA346126.tauR_add",
+      "kind": "theorem",
+      "statement": "∀ (u v : ℝ × ℝ), OeisA346126.tauR (OeisA346126.addR u v) = OeisA346126.addR (OeisA346126.tauR u) (OeisA346126.tauR v)",
+      "deps": [
+        "OeisA346126.addR",
+        "OeisA346126.tauR"
+      ]
+    },
+    {
+      "id": "OeisA346126.tauR_smul",
+      "kind": "theorem",
+      "statement": "∀ (c : ℝ) (u : ℝ × ℝ), OeisA346126.tauR (OeisA346126.smulR c u) = OeisA346126.smulR c (OeisA346126.tauR u)",
+      "deps": [
+        "OeisA346126.smulR",
+        "OeisA346126.tauR"
+      ]
+    },
+    {
+      "id": "OeisA346126.tauR_sub",
+      "kind": "theorem",
+      "statement": "∀ (u v : ℝ × ℝ), OeisA346126.tauR (OeisA346126.subR u v) = OeisA346126.subR (OeisA346126.tauR u) (OeisA346126.tauR v)",
+      "deps": [
+        "OeisA346126.subR",
+        "OeisA346126.tauR"
+      ]
+    },
+    {
+      "id": "OeisA346126.tauR_toR",
+      "kind": "theorem",
+      "statement": "∀ (p : OMA.S_oeis_a346126.Site), OeisA346126.tauR (OeisA346126.toR p) = OeisA346126.toR (OeisA346126.tauS p)",
+      "deps": [
+        "OeisA346126.tauR",
+        "OeisA346126.tauS",
+        "OeisA346126.toR"
+      ]
+    },
+    {
+      "id": "OeisA346126.tauS",
+      "kind": "def",
+      "statement": "OMA.S_oeis_a346126.Site → OMA.S_oeis_a346126.Site",
+      "deps": []
+    },
+    {
+      "id": "OeisA346126.tauS_e",
+      "kind": "theorem",
+      "statement": "∀ (d : ZMod 6), OeisA346126.tauS (OeisA346126.e d) = OeisA346126.e (OeisA346126.tauDir d)",
+      "deps": [
+        "OeisA346126.e",
+        "OeisA346126.tauDir",
+        "OeisA346126.tauS"
+      ]
+    },
+    {
+      "id": "OeisA346126.tip_add_e2",
+      "kind": "theorem",
+      "statement": "∀ (v : OMA.S_oeis_a346126.Site) (d : ZMod 6),\n  OeisA346126.addS (OeisA346126.addS v (OeisA346126.addS (OeisA346126.e d) (OeisA346126.e (d + 1))))\n      (OeisA346126.e (d + 2)) =\n    OeisA346126.addS v (OeisA346126.addS (OeisA346126.e (d + 1)) (OeisA346126.e (d + 1)))",
+      "deps": [
+        "OeisA346126.addS",
+        "OeisA346126.addS_assoc",
+        "OeisA346126.e"
+      ]
+    },
+    {
+      "id": "OeisA346126.tip_add_e3",
+      "kind": "theorem",
+      "statement": "∀ (v : OMA.S_oeis_a346126.Site) (d : ZMod 6),\n  OeisA346126.addS (OeisA346126.addS v (OeisA346126.addS (OeisA346126.e d) (OeisA346126.e (d + 1))))\n      (OeisA346126.e (d + 3)) =\n    OeisA346126.addS v (OeisA346126.e (d + 1))",
+      "deps": [
+        "OeisA346126.addS",
+        "OeisA346126.addS_assoc",
+        "OeisA346126.e"
+      ]
+    },
+    {
+      "id": "OeisA346126.tip_add_e4",
+      "kind": "theorem",
+      "statement": "∀ (v : OMA.S_oeis_a346126.Site) (d : ZMod 6),\n  OeisA346126.addS (OeisA346126.addS v (OeisA346126.addS (OeisA346126.e d) (OeisA346126.e (d + 1))))\n      (OeisA346126.e (d + 4)) =\n    OeisA346126.addS v (OeisA346126.e d)",
+      "deps": [
+        "OeisA346126.addS",
+        "OeisA346126.addS_assoc",
+        "OeisA346126.e"
+      ]
+    },
+    {
+      "id": "OeisA346126.tip_add_e5",
+      "kind": "theorem",
+      "statement": "∀ (v : OMA.S_oeis_a346126.Site) (d : ZMod 6),\n  OeisA346126.addS (OeisA346126.addS v (OeisA346126.addS (OeisA346126.e d) (OeisA346126.e (d + 1))))\n      (OeisA346126.e (d + 5)) =\n    OeisA346126.addS v (OeisA346126.addS (OeisA346126.e d) (OeisA346126.e d))",
+      "deps": [
+        "OeisA346126.addS",
+        "OeisA346126.addS_assoc",
+        "OeisA346126.e"
+      ]
+    },
+    {
+      "id": "OeisA346126.toR",
+      "kind": "def",
+      "statement": "OMA.S_oeis_a346126.Site → ℝ × ℝ",
+      "deps": []
+    },
+    {
+      "id": "OeisA346126.unitDisk_three_sites",
+      "kind": "theorem",
+      "statement": "∀ (o : OMA.S_oeis_a346126.Center),\n  ∃ p₁ p₂ p₃,\n    p₁ ≠ p₂ ∧\n      p₁ ≠ p₃ ∧\n        p₂ ≠ p₃ ∧\n          OeisA346126.Q (OeisA346126.subR (OeisA346126.toR p₁) o) ≤ 1 ∧\n            OeisA346126.Q (OeisA346126.subR (OeisA346126.toR p₂) o) ≤ 1 ∧\n              OeisA346126.Q (OeisA346126.subR (OeisA346126.toR p₃) o) ≤ 1",
+      "deps": [
+        "OeisA346126.Q",
+        "OeisA346126.subR",
+        "OeisA346126.toR"
+      ]
+    },
+    {
+      "id": "OeisA346126.unitStep_addS_e",
+      "kind": "theorem",
+      "statement": "∀ (p : OMA.S_oeis_a346126.Site) (d : ZMod 6), OMA.S_oeis_a346126.unitStep p (OeisA346126.addS p (OeisA346126.e d))",
+      "deps": [
+        "OeisA346126.addS",
+        "OeisA346126.e",
+        "OeisA346126.unitStep_iff_exists_dir"
+      ]
+    },
+    {
+      "id": "OeisA346126.unitStep_e_iff",
+      "kind": "theorem",
+      "statement": "∀ (a b : ZMod 6), OMA.S_oeis_a346126.unitStep (OeisA346126.e a) (OeisA346126.e b) ↔ b = a + 1 ∨ b = a - 1",
+      "deps": [
+        "OeisA346126.e"
+      ]
+    },
+    {
+      "id": "OeisA346126.unitStep_iff_exists_dir",
+      "kind": "theorem",
+      "statement": "∀ (p q : OMA.S_oeis_a346126.Site), OMA.S_oeis_a346126.unitStep p q ↔ ∃ d, q = OeisA346126.addS p (OeisA346126.e d)",
+      "deps": [
+        "OeisA346126.QZ",
+        "OeisA346126.QZ_e",
+        "OeisA346126.QZ_eq_one_iff",
+        "OeisA346126.addS",
+        "OeisA346126.e",
+        "OeisA346126.subS"
+      ]
+    },
+    {
+      "id": "OeisA346126.unitStep_rotS",
+      "kind": "theorem",
+      "statement": "∀ (p q : OMA.S_oeis_a346126.Site),\n  OMA.S_oeis_a346126.unitStep (OeisA346126.rotS p) (OeisA346126.rotS q) ↔ OMA.S_oeis_a346126.unitStep p q",
+      "deps": [
+        "OeisA346126.rotS"
+      ]
+    },
+    {
+      "id": "OeisA346126.unitStep_rotS_iter",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (p q : OMA.S_oeis_a346126.Site),\n  OMA.S_oeis_a346126.unitStep (OeisA346126.rotS^[n] p) (OeisA346126.rotS^[n] q) ↔ OMA.S_oeis_a346126.unitStep p q",
+      "deps": [
+        "OeisA346126.rotS",
+        "OeisA346126.unitStep_rotS"
+      ]
+    },
+    {
+      "id": "OeisA346126.unitStep_symm",
+      "kind": "theorem",
+      "statement": "∀ {p q : OMA.S_oeis_a346126.Site}, OMA.S_oeis_a346126.unitStep p q → OMA.S_oeis_a346126.unitStep q p",
+      "deps": []
+    },
+    {
+      "id": "OeisA346126.zmod6_cases",
+      "kind": "theorem",
+      "statement": "∀ (z : ZMod 6), z = 0 ∨ z = 1 ∨ z = 2 ∨ z = 3 ∨ z = 4 ∨ z = 5",
+      "deps": []
+    },
+    {
+      "id": "OeisA346126.zmod6_shift_cases",
+      "kind": "theorem",
+      "statement": "∀ (c d : ZMod 6), c = d ∨ c = d + 1 ∨ c = d + 2 ∨ c = d + 3 ∨ c = d + 4 ∨ c = d + 5",
+      "deps": [
+        "OeisA346126.zmod6_cases"
+      ]
+    },
+    {
+      "id": "OeisA346126.zmod6_sub_one_eq_add_five",
+      "kind": "theorem",
+      "statement": "∀ (d : ZMod 6), d - 1 = d + 5",
+      "deps": []
+    }
+  ],
+  "premises": [
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCancelMonoid.toAddRightCancelMonoid",
+    "AddCommGroup.toAddGroup",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommGroupWithOne.toAddGroupWithOne",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid.toAddCommSemigroup",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.addLeftReflectLE_of_addLeftMono",
+    "AddGroup.toAddCancelMonoid",
+    "AddGroup.toSubNegMonoid",
+    "AddGroup.toSubtractionMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddGroupWithOne.toIntCast",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoidWithOne",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddRightCancelMonoid.toAddRightCancelSemigroup",
+    "AddRightCancelSemigroup.toIsRightCancelAdd",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.casesOn",
+    "Bool.false",
+    "Bool.false_eq_true",
+    "Bool.true",
+    "CharP.cast_eq_zero",
+    "CharP.ofCharZero",
+    "Classical.byContradiction",
+    "Classical.choose",
+    "Classical.choose_spec",
+    "Classical.not_forall",
+    "Classical.propDecidable",
+    "CommGroupWithZero",
+    "CommGroupWithZero.toDivisionCommMonoid",
+    "CommGroupWithZero.toGroupWithZero",
+    "CommRing.toCommSemiring",
+    "CommRing.toNonAssocCommRing",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemiring.toSemiring",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "Decidable.not_or_of_imp",
+    "DecidableEq",
+    "DecidablePred",
+    "Disjoint",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DivInvMonoid.toDiv",
+    "DivInvMonoid.toInv",
+    "DivInvMonoid.toMonoid",
+    "DivInvOneMonoid.toInvOneClass",
+    "DivisionCommMonoid.toDivisionMonoid",
+    "DivisionMonoid.toDivInvMonoid",
+    "DivisionMonoid.toDivInvOneMonoid",
+    "DivisionRing.toDivInvMonoid",
+    "DivisionRing.toDivisionSemiring",
+    "DivisionRing.toRing",
+    "DivisionSemiring.toGroupWithZero",
+    "DivisionSemiring.toSemiring",
+    "Dvd.dvd",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.casesOn",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Field.toCommRing",
+    "Field.toDivisionRing",
+    "Field.toSemifield",
+    "Fin",
+    "Fin.casesOn",
+    "Fin.ext",
+    "Fin.instOfNat",
+    "Fin.mk",
+    "Fin.val",
+    "Finset",
+    "Finset.Icc",
+    "Finset.Nonempty",
+    "Finset.Subset.antisymm",
+    "Finset.card",
+    "Finset.card_eq_one",
+    "Finset.card_eq_three",
+    "Finset.card_eq_two",
+    "Finset.card_eq_zero",
+    "Finset.card_erase_of_mem",
+    "Finset.card_image_of_injOn",
+    "Finset.card_image_of_injective",
+    "Finset.card_le_card",
+    "Finset.card_lt_card",
+    "Finset.card_pair",
+    "Finset.card_pos",
+    "Finset.card_range",
+    "Finset.decidableEq",
+    "Finset.decidableExistsAndFinsetCoe",
+    "Finset.decidableMem",
+    "Finset.disjoint_left",
+    "Finset.erase",
+    "Finset.exists_min_image",
+    "Finset.exists_ne_map_eq_of_card_lt_of_maps_to",
+    "Finset.ext",
+    "Finset.filter",
+    "Finset.filter_subset",
+    "Finset.image",
+    "Finset.instEmptyCollection",
+    "Finset.instGeneralizedBooleanAlgebra",
+    "Finset.instInsert",
+    "Finset.instOrderBot",
+    "Finset.instPartialOrder",
+    "Finset.instSDiff",
+    "Finset.instSProd",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.instUnion",
+    "Finset.le_max'",
+    "Finset.max'",
+    "Finset.max'_mem",
+    "Finset.mem_Icc",
+    "Finset.mem_coe",
+    "Finset.mem_erase",
+    "Finset.mem_filter",
+    "Finset.mem_filter._simp_1",
+    "Finset.mem_image",
+    "Finset.mem_insert",
+    "Finset.mem_insert._simp_1",
+    "Finset.mem_product",
+    "Finset.mem_range",
+    "Finset.mem_sdiff",
+    "Finset.mem_singleton",
+    "Finset.mem_singleton._simp_1",
+    "Finset.mem_union",
+    "Finset.min'",
+    "Finset.min'_le",
+    "Finset.min'_mem",
+    "Finset.range",
+    "Finset.sdiff_empty",
+    "Finset.sdiff_union_of_subset",
+    "Finset.ssubset_iff_of_subset",
+    "Fintype.complete",
+    "Fintype.decidableExistsFintype",
+    "Fintype.decidableForallFintype",
+    "Fintype.elems",
+    "FloorRing.toFloorSemiring",
+    "FloorSemiring.instCharZero",
+    "Function.Injective",
+    "Function.iterate_add_apply",
+    "Function.iterate_one",
+    "Function.iterate_succ_apply'",
+    "GE.ge",
+    "GT.gt",
+    "GetElem",
+    "GetElem.getElem",
+    "GetElem.getElem.congr_simp",
+    "GroupWithZero",
+    "GroupWithZero.toDivInvMonoid",
+    "GroupWithZero.toDivisionMonoid",
+    "GroupWithZero.toMonoidWithZero",
+    "GroupWithZero.toNontrivial",
+    "HAdd.hAdd",
+    "HAppend.hAppend",
+    "HDiv.hDiv",
+    "HEq",
+    "HEq.casesOn",
+    "HEq.refl",
+    "HMod",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSub.hSub",
+    "HasDistribNeg.toInvolutiveNeg",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.rfl",
+    "Insert.insert",
+    "Int",
+    "Int.add_one_le_iff",
+    "Int.add_one_le_of_lt",
+    "Int.cast",
+    "Int.cast_add",
+    "Int.cast_add._simp_1",
+    "Int.cast_inj._simp_1",
+    "Int.cast_le._simp_1",
+    "Int.cast_lt._simp_1",
+    "Int.cast_mul",
+    "Int.cast_mul._simp_1",
+    "Int.cast_neg",
+    "Int.cast_neg._simp_1",
+    "Int.cast_negSucc._simp_1",
+    "Int.cast_ofNat",
+    "Int.cast_one",
+    "Int.cast_pow",
+    "Int.cast_sub",
+    "Int.cast_sub._simp_1",
+    "Int.cast_zero",
+    "Int.ceil",
+    "Int.ctorIdx",
+    "Int.decLe",
+    "Int.decLt",
+    "Int.emod_def",
+    "Int.floor",
+    "Int.floor_le",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddCommSemigroup",
+    "Int.instAddGroup",
+    "Int.instAddLeftMono",
+    "Int.instAddMonoid",
+    "Int.instCharZero",
+    "Int.instCommRing",
+    "Int.instCommSemiring",
+    "Int.instConditionallyCompleteLinearOrder",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instIsOrderedAddMonoid",
+    "Int.instIsStrictOrderedRing",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instLawfulBEq",
+    "Int.instLinearOrder",
+    "Int.instLocallyFiniteOrder",
+    "Int.instMax",
+    "Int.instMod",
+    "Int.instMonoid",
+    "Int.instMul",
+    "Int.instNeZeroOfNatOfNat",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSemiring",
+    "Int.instStarOrderedRing",
+    "Int.instStarRing",
+    "Int.instSub",
+    "Int.le_ceil",
+    "Int.le_sub_one_of_not_le",
+    "Int.lt_floor_add_one",
+    "Int.lt_mul_ediv_self_add",
+    "Int.lt_or_gt_of_ne",
+    "Int.max_def",
+    "Int.mul",
+    "Int.mul_ediv_self_le",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_emod",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.negOfNat",
+    "Int.negSucc",
+    "Int.ofNat",
+    "Int.ofNat_inj._simp_2",
+    "Int.ofNat_lt._simp_2",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "Int.toNat",
+    "Int.toNat_eq_max",
+    "Inv.inv",
+    "InvOneClass.toInv",
+    "InvOneClass.toOne",
+    "InvolutiveNeg.toNeg",
+    "IsCancelMulZero.toIsLeftCancelMulZero",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsLeftCancelAdd.addLeftStrictMono_of_addLeftMono",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsOrderedCancelAddMonoid.toAddLeftReflectLE",
+    "IsOrderedRing.toMulPosMono",
+    "IsOrderedRing.toPosMulMono",
+    "IsRightCancelAdd.addRightReflectLE_of_addRightReflectLT",
+    "IsRightCancelAdd.addRightStrictMono_of_addRightMono",
+    "IsStrictOrderedRing.toMulPosStrictMono",
+    "IsStrictOrderedRing.toPosMulStrictMono",
+    "LE.le",
+    "LT.lt",
+    "Lattice.toSemilatticeInf",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.or_not_not_of_not_and",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.le_of_not_lt",
+    "Lean.Omega.Int.lt_of_not_le",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.ofNat_sub_sub",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.Prod.fst_mk",
+    "Lean.Omega.Prod.snd_mk",
+    "Lean.Omega.and_not_not_of_not_or",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.ite_disjunction",
+    "Lean.Omega.tidy_sat",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "List",
+    "List.Mem",
+    "List.Mem.casesOn",
+    "List.Mem.head",
+    "List.Mem.tail",
+    "List.Nodup",
+    "List.Nodup.getElem_inj_iff",
+    "List.Nodup.map",
+    "List.cons",
+    "List.cons.noConfusion",
+    "List.ctorIdx",
+    "List.decidableBAll",
+    "List.finRange",
+    "List.getElem_append_left",
+    "List.getElem_append_right",
+    "List.getElem_append_right._proof_1",
+    "List.getElem_map",
+    "List.getElem_mem",
+    "List.getElem_ofFn",
+    "List.getElem_ofFn._proof_1",
+    "List.getElem_reverse",
+    "List.getElem_reverse._proof_1",
+    "List.instAppend",
+    "List.instDecidableMemOfLawfulBEq",
+    "List.instGetElemNatLtLength",
+    "List.instMembership",
+    "List.length",
+    "List.length_append",
+    "List.length_map",
+    "List.length_ofFn",
+    "List.length_reverse",
+    "List.map",
+    "List.map_cons",
+    "List.map_nil",
+    "List.mem_append",
+    "List.mem_cons",
+    "List.mem_cons._simp_1",
+    "List.mem_iff_getElem",
+    "List.mem_map",
+    "List.mem_ofFn",
+    "List.mem_reverse",
+    "List.mem_toFinset",
+    "List.mem_toFinset._simp_1",
+    "List.nil",
+    "List.nodupDecidable",
+    "List.nodup_append",
+    "List.nodup_cons",
+    "List.nodup_cons._simp_1",
+    "List.nodup_nil",
+    "List.nodup_nil._simp_1",
+    "List.nodup_ofFn",
+    "List.nodup_reverse",
+    "List.not_mem_nil",
+    "List.not_mem_nil._simp_1",
+    "List.ofFn",
+    "List.reverse",
+    "List.toFinset",
+    "List.toFinset_card_of_nodup",
+    "LocallyFiniteOrder",
+    "Mathlib.Meta.NormNum.IsInt.neg_to_eq",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_isRat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNNRat.den_nz",
+    "Mathlib.Meta.NormNum.IsNNRat.of_raw",
+    "Mathlib.Meta.NormNum.IsNNRat.to_eq",
+    "Mathlib.Meta.NormNum.IsNNRat.to_isNat",
+    "Mathlib.Meta.NormNum.IsNNRat.to_isRat",
+    "Mathlib.Meta.NormNum.IsNNRat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.raw_refl",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_isNNRat",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit0",
+    "Mathlib.Meta.NormNum.IsNatPowT.run",
+    "Mathlib.Meta.NormNum.IsRat.den_nz",
+    "Mathlib.Meta.NormNum.IsRat.neg_to_eq",
+    "Mathlib.Meta.NormNum.IsRat.of_raw",
+    "Mathlib.Meta.NormNum.IsRat.to_isInt",
+    "Mathlib.Meta.NormNum.IsRat.to_isNNRat",
+    "Mathlib.Meta.NormNum.IsRat.to_raw_eq",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne'",
+    "Mathlib.Meta.NormNum.instAtLeastTwo",
+    "Mathlib.Meta.NormNum.intPow_negOfNat_bit0",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_eq_false",
+    "Mathlib.Meta.NormNum.isInt_eq_true",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isInt_pow",
+    "Mathlib.Meta.NormNum.isInt_sub",
+    "Mathlib.Meta.NormNum.isNNRat_add",
+    "Mathlib.Meta.NormNum.isNNRat_div",
+    "Mathlib.Meta.NormNum.isNNRat_inv_pos",
+    "Mathlib.Meta.NormNum.isNNRat_mul",
+    "Mathlib.Meta.NormNum.isNNRat_pow",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_eq_false",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_intCast",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_natCast",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.NormNum.isNat_pow",
+    "Mathlib.Meta.NormNum.isRat_add",
+    "Mathlib.Meta.NormNum.isRat_le_true",
+    "Mathlib.Meta.NormNum.isRat_mul",
+    "Mathlib.Meta.NormNum.isRat_neg",
+    "Mathlib.Meta.NormNum.isRat_pow",
+    "Mathlib.Meta.NormNum.isRat_sub",
+    "Mathlib.Meta.NormNum.isintCast",
+    "Mathlib.Meta.NormNum.natPow_one",
+    "Mathlib.Meta.NormNum.one_natPow",
+    "Mathlib.Meta.NormNum.zero_natPow",
+    "Mathlib.Meta.Positivity.div_nonneg_of_nonneg_of_pos",
+    "Mathlib.Meta.Positivity.pos_of_isNat",
+    "Mathlib.Tactic.CancelDenoms.add_subst",
+    "Mathlib.Tactic.CancelDenoms.derive_trans",
+    "Mathlib.Tactic.CancelDenoms.div_subst",
+    "Mathlib.Tactic.CancelDenoms.mul_subst",
+    "Mathlib.Tactic.CancelDenoms.neg_subst",
+    "Mathlib.Tactic.CancelDenoms.sub_subst",
+    "Mathlib.Tactic.FieldSimp.NF.atom_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.cons",
+    "Mathlib.Tactic.FieldSimp.NF.cons_eq_div_of_eq_div",
+    "Mathlib.Tactic.FieldSimp.NF.cons_ne_zero",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval₃",
+    "Mathlib.Tactic.FieldSimp.NF.eval",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_mul_eval",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_mul_eval_cons_neg",
+    "Mathlib.Tactic.FieldSimp.NF.eval_mul_eval_cons",
+    "Mathlib.Tactic.FieldSimp.NF.inv_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₁",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₃",
+    "Mathlib.Tactic.FieldSimp.NF.one_div_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.one_eq_eval",
+    "Mathlib.Tactic.FieldSimp.eq_div_of_eq_one_of_subst",
+    "Mathlib.Tactic.FieldSimp.eq_eq_cancel_eq",
+    "Mathlib.Tactic.FieldSimp.eq_mul_of_eq_eq_eq_mul",
+    "Mathlib.Tactic.FieldSimp.subst_add",
+    "Mathlib.Tactic.FieldSimp.subst_sub",
+    "Mathlib.Tactic.FieldSimp.zpow'",
+    "Mathlib.Tactic.FieldSimp.zpow'_one",
+    "Mathlib.Tactic.IntervalCases.of_le_left",
+    "Mathlib.Tactic.IntervalCases.of_le_right",
+    "Mathlib.Tactic.IntervalCases.of_lt_right",
+    "Mathlib.Tactic.Linarith.add_lt_of_le_of_neg",
+    "Mathlib.Tactic.Linarith.add_lt_of_neg_of_le",
+    "Mathlib.Tactic.Linarith.add_neg",
+    "Mathlib.Tactic.Linarith.add_nonpos",
+    "Mathlib.Tactic.Linarith.eq_of_not_lt_of_not_gt",
+    "Mathlib.Tactic.Linarith.le_of_eq_of_le",
+    "Mathlib.Tactic.Linarith.le_of_le_of_eq",
+    "Mathlib.Tactic.Linarith.lt_irrefl",
+    "Mathlib.Tactic.Linarith.lt_of_eq_of_lt",
+    "Mathlib.Tactic.Linarith.lt_of_lt_of_eq",
+    "Mathlib.Tactic.Linarith.mul_eq",
+    "Mathlib.Tactic.Linarith.mul_neg",
+    "Mathlib.Tactic.Linarith.mul_nonpos",
+    "Mathlib.Tactic.Linarith.mul_zero_eq",
+    "Mathlib.Tactic.Linarith.natCast_nonneg",
+    "Mathlib.Tactic.Linarith.sub_neg_of_lt",
+    "Mathlib.Tactic.Linarith.sub_nonpos_of_le",
+    "Mathlib.Tactic.Linarith.zero_lt_one",
+    "Mathlib.Tactic.Linarith.zero_mul_eq",
+    "Mathlib.Tactic.LinearCombination.eq_of_eq",
+    "Mathlib.Tactic.LinearCombination.eq_rearrange",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.coeff_one",
+    "Mathlib.Tactic.Ring.Common.const_pos",
+    "Mathlib.Tactic.Ring.Common.div_congr",
+    "Mathlib.Tactic.Ring.Common.div_pf",
+    "Mathlib.Tactic.Ring.Common.inv_single",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_bit0",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_nat",
+    "Mathlib.Tactic.Ring.Common.pow_one",
+    "Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.Common.zero_pow",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Mathlib.Tactic.RingNF.add_assoc_rev",
+    "Mathlib.Tactic.RingNF.nat_rawCast_1",
+    "Max.max",
+    "Membership.mem",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "Monoid.toSemigroup",
+    "MonoidWithZero.toMulZeroOneClass",
+    "Mul",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toMul",
+    "MulZeroClass.toZero",
+    "MulZeroClass.zero_mul",
+    "MulZeroOneClass.toMulOneClass",
+    "MulZeroOneClass.toMulZeroClass",
+    "NNRat.rawCast",
+    "NPow.toPow",
+    "Nat",
+    "Nat.AtLeastTwo",
+    "Nat.Internal.elimOffset",
+    "Nat.add",
+    "Nat.add_eq_zero_iff._simp_1",
+    "Nat.add_left_cancel_iff._simp_1",
+    "Nat.add_mod",
+    "Nat.add_mod_right",
+    "Nat.ble",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_le._simp_1",
+    "Nat.cast_lt._simp_1",
+    "Nat.cast_mul",
+    "Nat.cast_nonneg",
+    "Nat.cast_nonneg'",
+    "Nat.cast_one",
+    "Nat.cast_pos'",
+    "Nat.cast_zero",
+    "Nat.ctorIdx",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableBallLE",
+    "Nat.decidableBallLT",
+    "Nat.div_add_mod",
+    "Nat.floor",
+    "Nat.floor_le",
+    "Nat.ge_of_not_lt",
+    "Nat.instAddCancelCommMonoid",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAddSemigroup",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCanonicallyOrderedAdd",
+    "Nat.instCharZero",
+    "Nat.instCommSemiring",
+    "Nat.instDiv",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instIsOrderedCancelAddMonoid",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instLocallyFiniteOrder",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNoMaxOrder",
+    "Nat.instNontrivial",
+    "Nat.instOne",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.instSuccAddOrder",
+    "Nat.iterate",
+    "Nat.le",
+    "Nat.le.casesOn",
+    "Nat.le.refl",
+    "Nat.le.step",
+    "Nat.le_of_lt",
+    "Nat.le_of_not_lt",
+    "Nat.le_refl",
+    "Nat.lt_floor_add_one",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.mod_eq_of_lt",
+    "Nat.mod_lt",
+    "Nat.mod_mod",
+    "Nat.mod_mod_of_dvd",
+    "Nat.mod_self",
+    "Nat.mul",
+    "Nat.mul_mod_right",
+    "Nat.ofNat_pos._simp_1",
+    "Nat.pos_of_ne_zero",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.sub_one_sub_lt_of_lt",
+    "Nat.sub_self",
+    "Nat.succ",
+    "Nat.succ_eq_add_one",
+    "Nat.zero",
+    "Nat.zero_le",
+    "Nat.zero_mod",
+    "Ne",
+    "Ne.symm",
+    "NeZero",
+    "NeZero.charZero_one",
+    "NeZero.one",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocCommRing.toNonAssocRing",
+    "NonAssocRing.toAddCommGroupWithOne",
+    "NonAssocRing.toNonUnitalNonAssocRing",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalCommRing.toNonUnitalCommSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalCommSemiring.toNonUnitalSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocRing.toAddCommGroup",
+    "NonUnitalNonAssocRing.toHasDistribNeg",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "Not",
+    "Not.intro",
+    "OMA.S_oeis_a346126.Center",
+    "OMA.S_oeis_a346126.Site",
+    "OMA.S_oeis_a346126.attainable",
+    "OMA.S_oeis_a346126.fits",
+    "OMA.S_oeis_a346126.unitStep",
+    "OMA.S_oeis_a346126.valid",
+    "OfNat.ofNat",
+    "OfNat.ofNat_ne_one._simp_1",
+    "OfNat.ofNat_ne_zero._simp_1",
+    "OfNat.one_ne_ofNat._simp_1",
+    "OfNat.zero_ne_ofNat._simp_1",
+    "One.toOfNat1",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "Or.symm",
+    "Order.lt_one_iff._simp_1",
+    "Order.lt_two_iff._simp_1",
+    "PartialOrder",
+    "PartialOrder.toPreorder",
+    "PosMulReflectLE.toPosMulReflectLT",
+    "PosMulStrictMono.toPosMulReflectLE",
+    "Preorder",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.casesOn",
+    "Prod.ext",
+    "Prod.fst",
+    "Prod.instLawfulBEq",
+    "Prod.mk",
+    "Prod.mk.eta",
+    "Prod.mk.injEq",
+    "Prod.snd",
+    "Rat.rawCast",
+    "Real",
+    "Real.commRing",
+    "Real.decidableLE",
+    "Real.decidableLT",
+    "Real.instAdd",
+    "Real.instAddCommGroup",
+    "Real.instAddCommMonoid",
+    "Real.instAddCommSemigroup",
+    "Real.instAddGroup",
+    "Real.instAddLeftCancelSemigroup",
+    "Real.instAddMonoid",
+    "Real.instCommSemiring",
+    "Real.instDivInvMonoid",
+    "Real.instDivisionRing",
+    "Real.instField",
+    "Real.instFloorRing",
+    "Real.instIntCast",
+    "Real.instIsOrderedAddMonoid",
+    "Real.instIsOrderedRing",
+    "Real.instIsStrictOrderedRing",
+    "Real.instLE",
+    "Real.instLT",
+    "Real.instMonoid",
+    "Real.instMul",
+    "Real.instNatCast",
+    "Real.instNeg",
+    "Real.instNontrivial",
+    "Real.instOne",
+    "Real.instPreorder",
+    "Real.instRing",
+    "Real.instStarOrderedRing",
+    "Real.instSub",
+    "Real.instZero",
+    "Real.instZeroLEOneClass",
+    "Real.lattice",
+    "Real.linearOrder",
+    "Real.partialOrder",
+    "Real.semiring",
+    "Real.sq_sqrt",
+    "Real.sqrt",
+    "Real.sqrt_nonneg",
+    "Relation.ReflTransGen",
+    "Relation.ReflTransGen.head",
+    "Relation.ReflTransGen.rec",
+    "Relation.ReflTransGen.refl",
+    "Relation.ReflTransGen.single",
+    "Relation.ReflTransGen.trans",
+    "Right.add_pos_of_nonneg_of_pos",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "SDiff.sdiff",
+    "SProd.sprod",
+    "Semifield.toCommGroupWithZero",
+    "Semifield.toDivisionSemiring",
+    "SemilatticeInf.toPartialOrder",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toMonoid",
+    "Semiring.toMonoidWithZero",
+    "Semiring.toNonAssocSemiring",
+    "Set",
+    "Set.InjOn",
+    "Set.instMembership",
+    "SetLike.coe",
+    "SetLike.instMembership",
+    "Singleton.singleton",
+    "StarOrderedRing.toExistsAddOfLE",
+    "StarOrderedRing.toIsOrderedRing",
+    "Std.le_refl._simp_1",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Trans.trans",
+    "True",
+    "True.intro",
+    "Union.union",
+    "ZMod",
+    "ZMod.commRing",
+    "ZMod.decidableEq",
+    "ZMod.fintype",
+    "ZMod.inhabited",
+    "ZMod.val",
+    "Zero",
+    "Zero.ofOfNat0",
+    "Zero.toOfNat0",
+    "abs",
+    "abs_le",
+    "abs_lt",
+    "abs_nonneg",
+    "absurd",
+    "addRightReflectLE_of_addLeftReflectLE",
+    "add_assoc",
+    "add_comm",
+    "add_le_iff_nonpos_left._simp_1",
+    "add_lt_add_iff_right._simp_1",
+    "add_neg_cancel",
+    "add_neg_lt_iff_lt_add._simp_1",
+    "add_right_cancel",
+    "add_right_comm",
+    "add_sub_cancel_left",
+    "add_sub_cancel_right",
+    "add_sub_right_comm",
+    "add_zero",
+    "and_false",
+    "and_iff_right_iff_imp",
+    "and_self",
+    "and_true",
+    "cast",
+    "congr",
+    "congrArg",
+    "congrFun",
+    "congrFun'",
+    "congr_arg",
+    "congr_arg₂",
+    "contravariant_lt_of_covariant_le",
+    "contravariant_swap_add_of_contravariant_add",
+    "covariant_swap_add_of_covariant_add",
+    "dif_pos",
+    "disjoint_sdiff_self_left",
+    "dite",
+    "div_le_one",
+    "div_nonneg",
+    "div_one",
+    "div_pos",
+    "dvd_refl._simp_1",
+    "eq_add_of_sub_eq'",
+    "eq_false",
+    "eq_false'",
+    "eq_of_heq",
+    "eq_self",
+    "eq_true",
+    "eq_true_of_decide",
+    "forall_congr",
+    "forall_const._simp_1",
+    "funext",
+    "ge_iff_le._simp_1",
+    "gt_iff_lt._simp_1",
+    "id",
+    "iff_of_false",
+    "iff_of_true",
+    "iff_self",
+    "implies_congr",
+    "inferInstance",
+    "instAddNat",
+    "instBEqOfDecidableEq",
+    "instBEqProd",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqNat",
+    "instDecidableEqProd",
+    "instDecidableFalse",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDecidableTrue",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instHAdd",
+    "instHAppendOfAppend",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSub",
+    "instIsBotZeroClass",
+    "instIsCancelMulZero",
+    "instIsLeftCancelAddOfAddLeftReflectLE",
+    "instIsRightCancelAddOfAddRightReflectLE",
+    "instLENat",
+    "instLTNat",
+    "instLatticeInt",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instNeZeroNatHAdd_1",
+    "instNonemptyOfInhabited",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instReflLe",
+    "instStarRingReal",
+    "instSubNat",
+    "instTransEq",
+    "ite",
+    "ite.congr_simp",
+    "ite_congr",
+    "le_abs_self",
+    "le_antisymm",
+    "le_of_le_of_eq",
+    "le_of_lt",
+    "le_of_not_gt",
+    "le_refl",
+    "le_rfl",
+    "lt_add_iff_pos_right._simp_1",
+    "lt_of_le_of_ne'",
+    "lt_of_not_ge",
+    "lt_or_gt_of_ne",
+    "lt_self_iff_false._simp_1",
+    "lt_trans",
+    "mul_inv_rev",
+    "mul_neg",
+    "mul_nonneg",
+    "mul_nonneg_of_nonpos_of_nonpos",
+    "mul_one",
+    "mul_pos",
+    "mul_pos_of_neg_of_neg",
+    "ne_of_gt",
+    "neg_abs_le",
+    "neg_add_cancel",
+    "neg_add_lt_iff_lt_add._simp_1",
+    "neg_eq_zero",
+    "neg_eq_zero._simp_1",
+    "neg_inj._simp_1",
+    "neg_neg",
+    "neg_neg_of_pos",
+    "neg_sub",
+    "neg_zero",
+    "noConfusion_of_Nat",
+    "nonpos_iff_eq_zero._simp_1",
+    "not_and",
+    "not_false",
+    "not_false_eq_true",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_div",
+    "one_mul",
+    "one_ne_zero",
+    "one_ne_zero._simp_1",
+    "or_false",
+    "or_self",
+    "or_true",
+    "outParam",
+    "pow_one",
+    "propext",
+    "rfl",
+    "semigroupDvd",
+    "sq_abs",
+    "sq_nonneg",
+    "sub_add_cancel",
+    "sub_eq_zero",
+    "sub_eq_zero_of_eq",
+    "sub_left_inj",
+    "sub_self",
+    "sub_zero",
+    "true_or",
+    "tsub_self",
+    "tsub_zero",
+    "zero_add",
+    "zero_eq_neg._simp_1",
+    "zero_le",
+    "zero_le._simp_1",
+    "zero_ne_one._simp_1",
+    "zero_pow"
+  ]
+}
