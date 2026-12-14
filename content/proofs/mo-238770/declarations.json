@@ -1,0 +1,3749 @@
+{
+  "proofId": "mo-238770",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "∃ K G H x x_1 x_2,\n  Infinite K ∧\n    Finite G ∧\n      Finite H ∧\n        ¬Nonempty (G ≃* H) ∧\n          ∃ f g, Function.Injective ⇑f ∧ Function.Injective ⇑g ∧ IsIntegralHomologyEquiv f ∧ IsIntegralHomologyEquiv g",
+      "deps": [
+        "Twin.A",
+        "Twin.C",
+        "Twin.H",
+        "Twin.M",
+        "Twin.N",
+        "Twin.T",
+        "Twin.X",
+        "Twin.Y",
+        "Twin.ambient",
+        "Twin.compare",
+        "Twin.distinct",
+        "Twin.finitePair",
+        "Twin.j",
+        "Twin.k",
+        "Twin.minus",
+        "Twin.pair",
+        "Twin.plus",
+        "Twin.q",
+        "Twin.rotation"
+      ]
+    },
+    {
+      "id": "Twin.A",
+      "kind": "def",
+      "statement": "Type",
+      "deps": [
+        "Twin.X",
+        "Twin.Y"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Copies",
+      "kind": "other",
+      "statement": "{D E : Type} → [inst : Group D] → [inst_1 : Group E] → (D →* E) → Type",
+      "deps": [
+        "Twin.Bar.Copies.mk"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Copies.commute",
+      "kind": "theorem",
+      "statement": "∀ {D E : Type} [inst : Group D] [inst_1 : Group E] {f : D →* E} (self : Bar.Copies f) (d : D) (y : E),\n  Commute (f d) (self.tail y)",
+      "deps": [
+        "Twin.Bar.Copies",
+        "Twin.Bar.Copies.tail"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Copies.mk",
+      "kind": "other",
+      "statement": "{D E : Type} →\n  [inst : Group D] →\n    [inst_1 : Group E] →\n      {f : D →* E} →\n        (tail : E →* E) →\n          (repeatMap : D →* E) →\n            (shift : E) →\n              (∀ (d : D) (y : E), Commute (f d) (tail y)) →\n                (∀ (d : D), shift * tail (repeatMap d) = f d * tail (repeatMap d) * shift) → Bar.Copies f",
+      "deps": [
+        "Twin.Bar.Copies"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Copies.move",
+      "kind": "theorem",
+      "statement": "∀ {D E : Type} [inst : Group D] [inst_1 : Group E] {f : D →* E} (self : Bar.Copies f) (d : D),\n  self.shift * self.tail (self.repeatMap d) = f d * self.tail (self.repeatMap d) * self.shift",
+      "deps": [
+        "Twin.Bar.Copies",
+        "Twin.Bar.Copies.repeatMap",
+        "Twin.Bar.Copies.shift",
+        "Twin.Bar.Copies.tail"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Copies.repeatMap",
+      "kind": "def",
+      "statement": "{D E : Type} → [inst : Group D] → [inst_1 : Group E] → {f : D →* E} → Bar.Copies f → D →* E",
+      "deps": [
+        "Twin.Bar.Copies"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Copies.shift",
+      "kind": "def",
+      "statement": "{D E : Type} → [inst : Group D] → [inst_1 : Group E] → {f : D →* E} → Bar.Copies f → E",
+      "deps": [
+        "Twin.Bar.Copies"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Copies.tail",
+      "kind": "def",
+      "statement": "{D E : Type} → [inst : Group D] → [inst_1 : Group E] → {f : D →* E} → Bar.Copies f → E →* E",
+      "deps": [
+        "Twin.Bar.Copies"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Cov",
+      "kind": "def",
+      "statement": "{D E : Type} →\n  [inst : Group D] →\n    [inst_1 : Group E] →\n      {n m : ℕ} → {E' : Type} → [inst_2 : Group E'] → (D →* E) → (D →* E') → (Bar.L E n →ₗ[ℤ] Bar.L E' m) → Prop",
+      "deps": [
+        "Twin.Bar.L",
+        "Twin.Bar.tr"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Cov.rel",
+      "kind": "theorem",
+      "statement": "∀ {D E : Type} [inst : Group D] [inst_1 : Group E] {n m : ℕ} {E' : Type} [inst_2 : Group E'] {f : D →* E} {g : D →* E'}\n  {w : Bar.L E n →ₗ[ℤ] Bar.L E' m}, Bar.Cov f g w → ∀ {x : Bar.L E n}, x ∈ Bar.R f n → w x ∈ Bar.R g m",
+      "deps": [
+        "Twin.Bar.Cov",
+        "Twin.Bar.L",
+        "Twin.Bar.R",
+        "Twin.Bar.Rmap",
+        "Twin.Bar.diff",
+        "Twin.Bar.tr"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Hit",
+      "kind": "def",
+      "statement": "{D : Type} → [inst : Group D] → {n : ℕ} → Bar.L D (n + 2) → ↑(H D (n + 1)) → Prop",
+      "deps": [
+        "Twin.Bar.L",
+        "Twin.Bar.V",
+        "Twin.Bar.dec",
+        "Twin.H"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Hit.cycle",
+      "kind": "theorem",
+      "statement": "∀ {D : Type} [inst : Group D] {n : ℕ} {x : Bar.L D (n + 2)} {z : ↑(H D (n + 1))}, Bar.Hit x z → Bar.Z (MonoidHom.id D) x",
+      "deps": [
+        "Twin.Bar.Hit",
+        "Twin.Bar.L",
+        "Twin.Bar.U",
+        "Twin.Bar.V",
+        "Twin.Bar.Z",
+        "Twin.Bar.barD",
+        "Twin.Bar.bd",
+        "Twin.Bar.dec",
+        "Twin.Bar.dec_bd",
+        "Twin.Bar.dec_zero",
+        "Twin.H"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Hit.inc",
+      "kind": "theorem",
+      "statement": "∀ {D E : Type} [inst : Group D] [inst_1 : Group E] {n : ℕ} {x : Bar.L D (n + 2)} {z : ↑(H D (n + 1))},\n  Bar.Hit x z → ∀ (f : D →* E), Bar.Z f ((Bar.send ⇑f) x)",
+      "deps": [
+        "Twin.Bar.Hit",
+        "Twin.Bar.Hit.cycle",
+        "Twin.Bar.L",
+        "Twin.Bar.Z",
+        "Twin.Bar.Z.send",
+        "Twin.Bar.send",
+        "Twin.H"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Hit.null",
+      "kind": "theorem",
+      "statement": "∀ {D : Type} [inst : Group D] {n : ℕ} {x : Bar.L D (n + 2)} {z : ↑(H D (n + 1))},\n  Bar.Hit x z → (z = 0 ↔ Bar.Null (MonoidHom.id D) x)",
+      "deps": [
+        "Twin.Bar.Hit",
+        "Twin.Bar.L",
+        "Twin.Bar.Null",
+        "Twin.Bar.R",
+        "Twin.Bar.U",
+        "Twin.Bar.V",
+        "Twin.Bar.barD",
+        "Twin.Bar.bd",
+        "Twin.Bar.dec",
+        "Twin.Bar.dec_bd",
+        "Twin.Bar.dec_enc",
+        "Twin.Bar.dec_zero",
+        "Twin.Bar.enc",
+        "Twin.H"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Hit.send",
+      "kind": "theorem",
+      "statement": "∀ {D E : Type} [inst : Group D] [inst_1 : Group E] {n : ℕ} {x : Bar.L D (n + 2)} {z : ↑(H D (n + 1))},\n  Bar.Hit x z → ∀ (f : D →* E), Bar.Hit ((Bar.send ⇑f) x) ((ConcreteCategory.hom (M f (n + 1))) z)",
+      "deps": [
+        "Twin.Bar.Hit",
+        "Twin.Bar.L",
+        "Twin.Bar.V",
+        "Twin.Bar.cm",
+        "Twin.Bar.dec",
+        "Twin.Bar.dec_send",
+        "Twin.Bar.send",
+        "Twin.H",
+        "Twin.M"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Hit.smul",
+      "kind": "theorem",
+      "statement": "∀ {D : Type} [inst : Group D] {n : ℕ} {x : Bar.L D (n + 2)} {z : ↑(H D (n + 1))},\n  Bar.Hit x z → ∀ (a : ℕ), Bar.Hit (a • x) (a • z)",
+      "deps": [
+        "Twin.Bar.Hit",
+        "Twin.Bar.L",
+        "Twin.Bar.V",
+        "Twin.Bar.dec",
+        "Twin.H"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Hit.sub",
+      "kind": "theorem",
+      "statement": "∀ {D : Type} [inst : Group D] {n : ℕ} {x y : Bar.L D (n + 2)} {z w : ↑(H D (n + 1))},\n  Bar.Hit x z → Bar.Hit y w → Bar.Hit (x - y) (z - w)",
+      "deps": [
+        "Twin.Bar.Hit",
+        "Twin.Bar.L",
+        "Twin.Bar.V",
+        "Twin.Bar.dec",
+        "Twin.H"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Join",
+      "kind": "other",
+      "statement": "{D E F : Type} →\n  [inst : Group D] →\n    [inst_1 : Group E] →\n      [inst_2 : Group F] → {D' : Type} → [inst_3 : Group D'] → (D' →* D) → (D' →* F) → (D →* E) → (F →* E) → Prop",
+      "deps": [
+        "Twin.Bar.Join.mk"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Join.generate",
+      "kind": "theorem",
+      "statement": "∀ {D E F : Type} [inst : Group D] [inst_1 : Group E] [inst_2 : Group F] {n : ℕ} {D' : Type} [inst_3 : Group D']\n  {i : D →* E} {o : F →* E} {j' : D' →* D} {k' : D' →* F},\n  Bar.Join j' k' i o →\n    ∀ (r : D →* D'),\n      (∀ (x : D'), r (j' x) = x) →\n        ∀ (z : ↑(H E (n + 1))),\n          ∃ a c, (ConcreteCategory.hom (M i (n + 1))) a = z - (ConcreteCategory.hom (M o (n + 1))) c",
+      "deps": [
+        "Twin.Bar.Hit",
+        "Twin.Bar.Hit.cycle",
+        "Twin.Bar.Hit.null",
+        "Twin.Bar.Hit.send",
+        "Twin.Bar.Hit.sub",
+        "Twin.Bar.Join",
+        "Twin.Bar.Join.glue",
+        "Twin.Bar.Join.inf",
+        "Twin.Bar.Join.left",
+        "Twin.Bar.Join.right",
+        "Twin.Bar.Join.sup",
+        "Twin.Bar.L",
+        "Twin.Bar.Null",
+        "Twin.Bar.Null.add",
+        "Twin.Bar.Null.up",
+        "Twin.Bar.R",
+        "Twin.Bar.Rin",
+        "Twin.Bar.Z",
+        "Twin.Bar.hit_surj",
+        "Twin.Bar.represent",
+        "Twin.Bar.send",
+        "Twin.Bar.split_cycle",
+        "Twin.H",
+        "Twin.M"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Join.glue",
+      "kind": "theorem",
+      "statement": "∀ {D E F : Type} [inst : Group D] [inst_1 : Group E] [inst_2 : Group F] {D' : Type} [inst_3 : Group D'] {j : D' →* D}\n  {k : D' →* F} {i : D →* E} {o : F →* E}, Bar.Join j k i o → i.comp j = o.comp k",
+      "deps": [
+        "Twin.Bar.Join"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Join.ind",
+      "kind": "theorem",
+      "statement": "∀ {D E F : Type} [inst : Group D] [inst_1 : Group E] [inst_2 : Group F] {D' : Type} [inst_3 : Group D'] {j : D' →* D}\n  {k : D' →* F} {i : D →* E} {o : F →* E},\n  Bar.Join j k i o →\n    ∀ (P : E → Prop),\n      (∀ (a : D), P (i a)) → (∀ (c : F), P (o c)) → (∀ (a c : E), P a → P c → P (a * c)) → ∀ (x : E), P x",
+      "deps": [
+        "Twin.Bar.Join"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Join.inf",
+      "kind": "theorem",
+      "statement": "∀ {D E F : Type} [inst : Group D] [inst_1 : Group E] [inst_2 : Group F] {D' : Type} [inst_3 : Group D'] {i : D →* E}\n  {o : F →* E} {j' : D' →* D} {k' : D' →* F},\n  Bar.Join j' k' i o → ∀ (n : ℕ), Bar.R i n ⊓ Bar.R o n ≤ Bar.R (i.comp j') n",
+      "deps": [
+        "Twin.Bar.Join",
+        "Twin.Bar.Join.potential",
+        "Twin.Bar.L",
+        "Twin.Bar.R",
+        "Twin.Bar.Rzero",
+        "Twin.Bar.b",
+        "Twin.Bar.diff",
+        "Twin.Bar.extL",
+        "Twin.Bar.extend",
+        "Twin.Bar.extend_b",
+        "Twin.Bar.tr",
+        "Twin.Bar.tr_b",
+        "Twin.Bar.tr_tr"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Join.kernel",
+      "kind": "theorem",
+      "statement": "∀ {D E F : Type} [inst : Group D] [inst_1 : Group E] [inst_2 : Group F] {n : ℕ} {D' : Type} [inst_3 : Group D']\n  {i : D →* E} {o : F →* E} {j' : D' →* D} {k' : D' →* F},\n  Bar.Join j' k' i o →\n    Function.Injective ⇑j' →\n      ∀ (a : ↑(H D (n + 1))),\n        (ConcreteCategory.hom (M i (n + 1))) a = 0 →\n          ∃ t, a = (ConcreteCategory.hom (M j' (n + 1))) t ∧ (ConcreteCategory.hom (M k' (n + 1))) t = 0",
+      "deps": [
+        "Twin.Bar.Hit",
+        "Twin.Bar.Hit.cycle",
+        "Twin.Bar.Hit.inc",
+        "Twin.Bar.Hit.null",
+        "Twin.Bar.Hit.send",
+        "Twin.Bar.Hit.sub",
+        "Twin.Bar.Join",
+        "Twin.Bar.Join.glue",
+        "Twin.Bar.Join.inf",
+        "Twin.Bar.Join.left",
+        "Twin.Bar.Join.right",
+        "Twin.Bar.Join.sup",
+        "Twin.Bar.L",
+        "Twin.Bar.Null",
+        "Twin.Bar.R",
+        "Twin.Bar.Rbd",
+        "Twin.Bar.Rin",
+        "Twin.Bar.Z",
+        "Twin.Bar.bd",
+        "Twin.Bar.bd_bd",
+        "Twin.Bar.hit_surj",
+        "Twin.Bar.hom_retract",
+        "Twin.Bar.represent",
+        "Twin.Bar.send",
+        "Twin.Bar.send_send",
+        "Twin.H",
+        "Twin.M"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Join.left",
+      "kind": "theorem",
+      "statement": "∀ {D E F : Type} [inst : Group D] [inst_1 : Group E] [inst_2 : Group F] {D' : Type} [inst_3 : Group D'] {j : D' →* D}\n  {k : D' →* F} {i : D →* E} {o : F →* E}, Bar.Join j k i o → Function.Injective ⇑i",
+      "deps": [
+        "Twin.Bar.Join"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Join.lift",
+      "kind": "theorem",
+      "statement": "∀ {D E F : Type} [inst : Group D] [inst_1 : Group E] [inst_2 : Group F] {D' : Type} [inst_3 : Group D'] {j : D' →* D}\n  {k : D' →* F} {i : D →* E} {o : F →* E},\n  Bar.Join j k i o →\n    ∀ (W : Type) [inst_4 : Group W] (a : D →* W) (c : F →* W),\n      a.comp j = c.comp k → ∃ t, (∀ (x : D), t (i x) = a x) ∧ ∀ (x : F), t (o x) = c x",
+      "deps": [
+        "Twin.Bar.Join"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Join.mk",
+      "kind": "other",
+      "statement": "∀ {D E F : Type} [inst : Group D] [inst_1 : Group E] [inst_2 : Group F] {D' : Type} [inst_3 : Group D'] {j : D' →* D}\n  {k : D' →* F} {i : D →* E} {o : F →* E},\n  Function.Injective ⇑i →\n    Function.Injective ⇑o →\n      i.comp j = o.comp k →\n        (∀ (P : E → Prop),\n            (∀ (a : D), P (i a)) → (∀ (c : F), P (o c)) → (∀ (a c : E), P a → P c → P (a * c)) → ∀ (x : E), P x) →\n          (∀ (W : Type) [inst_4 : Group W] (a : D →* W) (c : F →* W),\n              a.comp j = c.comp k → ∃ t, (∀ (x : D), t (i x) = a x) ∧ ∀ (x : F), t (o x) = c x) →\n            Bar.Join j k i o",
+      "deps": [
+        "Twin.Bar.Join"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Join.potential",
+      "kind": "theorem",
+      "statement": "∀ {D E F : Type} [inst : Group D] [inst_1 : Group E] [inst_2 : Group F] {D' : Type} [inst_3 : Group D'] {i : D →* E}\n  {o : F →* E} {j' : D' →* D} {k' : D' →* F},\n  Bar.Join j' k' i o →\n    ∀ {V : Type} [inst_4 : AddCommGroup V] (w : E → V),\n      (∀ (d : D') (t : E), w ((i.comp j') d * t) = w t) →\n        ∃ u, (∀ (d : D) (t : E), u (i d * t) = u t + w (i d * t) - w t) ∧ ∀ (c : F) (t : E), u (o c * t) = u t",
+      "deps": [
+        "Twin.Bar.Join",
+        "Twin.Bar.Join.glue",
+        "Twin.Bar.Join.ind",
+        "Twin.Bar.Join.lift",
+        "Twin.Bar.slide"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Join.right",
+      "kind": "theorem",
+      "statement": "∀ {D E F : Type} [inst : Group D] [inst_1 : Group E] [inst_2 : Group F] {D' : Type} [inst_3 : Group D'] {j : D' →* D}\n  {k : D' →* F} {i : D →* E} {o : F →* E}, Bar.Join j k i o → Function.Injective ⇑o",
+      "deps": [
+        "Twin.Bar.Join"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Join.sup",
+      "kind": "theorem",
+      "statement": "∀ {D E F : Type} [inst : Group D] [inst_1 : Group E] [inst_2 : Group F] {D' : Type} [inst_3 : Group D'] {i : D →* E}\n  {o : F →* E} {j' : D' →* D} {k' : D' →* F}, Bar.Join j' k' i o → ∀ (n : ℕ), Bar.U E n ≤ Bar.R i n ⊔ Bar.R o n",
+      "deps": [
+        "Twin.Bar.Join",
+        "Twin.Bar.Join.ind",
+        "Twin.Bar.L",
+        "Twin.Bar.R",
+        "Twin.Bar.U",
+        "Twin.Bar.diff",
+        "Twin.Bar.tr",
+        "Twin.Bar.tr_tr"
+      ]
+    },
+    {
+      "id": "Twin.Bar.L",
+      "kind": "def",
+      "statement": "Type → ℕ → Type",
+      "deps": []
+    },
+    {
+      "id": "Twin.Bar.Null",
+      "kind": "def",
+      "statement": "{D E : Type} → [inst : Group D] → [inst_1 : Group E] → {n : ℕ} → (D →* E) → Bar.L E (n + 1) → Prop",
+      "deps": [
+        "Twin.Bar.L",
+        "Twin.Bar.R",
+        "Twin.Bar.bd"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Null.add",
+      "kind": "theorem",
+      "statement": "∀ {D E : Type} [inst : Group D] [inst_1 : Group E] {n : ℕ} {f : D →* E} {x y : Bar.L E (n + 1)},\n  Bar.Null f x → Bar.Null f y → Bar.Null f (x + y)",
+      "deps": [
+        "Twin.Bar.L",
+        "Twin.Bar.Null",
+        "Twin.Bar.R",
+        "Twin.Bar.bd"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Null.of_mem",
+      "kind": "theorem",
+      "statement": "∀ {D E : Type} [inst : Group D] [inst_1 : Group E] {n : ℕ} {f : D →* E} {x : Bar.L E (n + 1)},\n  x ∈ Bar.R f (n + 1) → Bar.Null f x",
+      "deps": [
+        "Twin.Bar.L",
+        "Twin.Bar.Null",
+        "Twin.Bar.R",
+        "Twin.Bar.bd"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Null.send",
+      "kind": "theorem",
+      "statement": "∀ {D E : Type} [inst : Group D] [inst_1 : Group E] {n : ℕ} {D' E' : Type} [inst_2 : Group D'] [inst_3 : Group E']\n  {f : D →* E} {g : D' →* E'} {a : E → E'} {x : Bar.L E (n + 1)},\n  Bar.Null f x → (∀ (d : D), ∃ d', ∀ (t : E), a (f d * t) = g d' * a t) → Bar.Null g ((Bar.send a) x)",
+      "deps": [
+        "Twin.Bar.L",
+        "Twin.Bar.Null",
+        "Twin.Bar.R",
+        "Twin.Bar.Rsend",
+        "Twin.Bar.bd",
+        "Twin.Bar.bd_send",
+        "Twin.Bar.send"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Null.sub",
+      "kind": "theorem",
+      "statement": "∀ {D E : Type} [inst : Group D] [inst_1 : Group E] {n : ℕ} {f : D →* E} {x y : Bar.L E (n + 1)},\n  Bar.Null f x → Bar.Null f y → Bar.Null f (x - y)",
+      "deps": [
+        "Twin.Bar.L",
+        "Twin.Bar.Null",
+        "Twin.Bar.R",
+        "Twin.Bar.bd"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Null.up",
+      "kind": "theorem",
+      "statement": "∀ {D E : Type} [inst : Group D] [inst_1 : Group E] {n : ℕ} {f : D →* E} {x : Bar.L E (n + 1)},\n  Bar.Null f x → Bar.Null (MonoidHom.id E) x",
+      "deps": [
+        "Twin.Bar.L",
+        "Twin.Bar.Null",
+        "Twin.Bar.Null.send",
+        "Twin.Bar.send",
+        "Twin.Bar.send_id"
+      ]
+    },
+    {
+      "id": "Twin.Bar.R",
+      "kind": "def",
+      "statement": "{D E : Type} → [inst : Group D] → [inst_1 : Group E] → (D →* E) → (n : ℕ) → Submodule ℤ (Bar.L E n)",
+      "deps": [
+        "Twin.Bar.L",
+        "Twin.Bar.tr"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Rall",
+      "kind": "theorem",
+      "statement": "∀ {D E : Type} [inst : Group D] [inst_1 : Group E] (f : D →* E) (n : ℕ), Bar.R f n ≤ Bar.U E n",
+      "deps": [
+        "Twin.Bar.L",
+        "Twin.Bar.R",
+        "Twin.Bar.U",
+        "Twin.Bar.diff",
+        "Twin.Bar.tr"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Rbd",
+      "kind": "theorem",
+      "statement": "∀ {D E : Type} [inst : Group D] [inst_1 : Group E] {n : ℕ} {f : D →* E} {x : Bar.L E (n + 1)},\n  x ∈ Bar.R f (n + 1) → Bar.bd x ∈ Bar.R f n",
+      "deps": [
+        "Twin.Bar.L",
+        "Twin.Bar.R",
+        "Twin.Bar.Rmap",
+        "Twin.Bar.bd",
+        "Twin.Bar.bd_tr",
+        "Twin.Bar.diff",
+        "Twin.Bar.tr"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Rin",
+      "kind": "theorem",
+      "statement": "∀ {D E F : Type} [inst : Group D] [inst_1 : Group E] [inst_2 : Group F] {f : D →* E} (g : F →* D) (n : ℕ),\n  Bar.R (f.comp g) n ≤ Bar.R f n",
+      "deps": [
+        "Twin.Bar.L",
+        "Twin.Bar.R",
+        "Twin.Bar.diff",
+        "Twin.Bar.tr"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Rmap",
+      "kind": "theorem",
+      "statement": "∀ {D E : Type} [inst : Group D] [inst_1 : Group E] {n m : ℕ} {D' E' : Type} [inst_2 : Group D'] [inst_3 : Group E']\n  {f : D →* E} {f' : D' →* E'} (w : Bar.L E n →ₗ[ℤ] Bar.L E' m),\n  (∀ (g : D) (x : Bar.L E n), w ((Bar.tr (f g)) x) - w x ∈ Bar.R f' m) →\n    ∀ {x : Bar.L E n}, x ∈ Bar.R f n → w x ∈ Bar.R f' m",
+      "deps": [
+        "Twin.Bar.L",
+        "Twin.Bar.R",
+        "Twin.Bar.tr"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Rows.B",
+      "kind": "def",
+      "statement": "Type",
+      "deps": [
+        "Twin.Bar.Rows.bounded",
+        "Twin.Bar.Rows.Ω"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Rows.Cell",
+      "kind": "def",
+      "statement": "ℕ → Type",
+      "deps": [
+        "Twin.Bar.Rows.Ω"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Rows.acyclic",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), Bar.Van Bar.Rows.B n",
+      "deps": [
+        "Twin.Bar.Copies",
+        "Twin.Bar.Copies.mk",
+        "Twin.Bar.Rows.B",
+        "Twin.Bar.Rows.Cell",
+        "Twin.Bar.Rows.back",
+        "Twin.Bar.Rows.bounded",
+        "Twin.Bar.Rows.common",
+        "Twin.Bar.Rows.inc",
+        "Twin.Bar.Rows.many",
+        "Twin.Bar.Rows.move_eq",
+        "Twin.Bar.Rows.shift",
+        "Twin.Bar.Rows.src",
+        "Twin.Bar.Rows.src_back",
+        "Twin.Bar.Rows.Ω",
+        "Twin.Bar.Van",
+        "Twin.Bar.van_of_copies"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Rows.back",
+      "kind": "def",
+      "statement": "ℕ → Bar.Rows.B →* Bar.Rows.B",
+      "deps": [
+        "Twin.Bar.Rows.B",
+        "Twin.Bar.Rows.bounded",
+        "Twin.Bar.Rows.off",
+        "Twin.Bar.Rows.offset",
+        "Twin.Bar.Rows.via",
+        "Twin.Bar.Rows.Ω"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Rows.back_app",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (p : Bar.Rows.B) (x : Bar.Rows.Ω), ↑((Bar.Rows.back n) p) ((Bar.Rows.offset n) x) = (Bar.Rows.offset n) (↑p x)",
+      "deps": [
+        "Twin.Bar.Rows.B",
+        "Twin.Bar.Rows.back",
+        "Twin.Bar.Rows.bounded",
+        "Twin.Bar.Rows.offset",
+        "Twin.Bar.Rows.via",
+        "Twin.Bar.Rows.Ω"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Rows.back_fix",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (p : Bar.Rows.B) (t : Bar.Rows.Cell n), ↑((Bar.Rows.back n) p) ((Bar.Rows.inc n) t) = (Bar.Rows.inc n) t",
+      "deps": [
+        "Twin.Bar.Rows.B",
+        "Twin.Bar.Rows.Cell",
+        "Twin.Bar.Rows.back",
+        "Twin.Bar.Rows.bounded",
+        "Twin.Bar.Rows.inc",
+        "Twin.Bar.Rows.off",
+        "Twin.Bar.Rows.offset",
+        "Twin.Bar.Rows.Ω"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Rows.block",
+      "kind": "def",
+      "statement": "{S : Type} → (e : S ↪ Bar.Rows.Ω) → (n : ℕ) → (∀ (x : S), (e x).1 < n) → Equiv.Perm S →* Bar.Rows.B",
+      "deps": [
+        "Twin.Bar.Rows.B",
+        "Twin.Bar.Rows.bounded",
+        "Twin.Bar.Rows.off",
+        "Twin.Bar.Rows.Ω"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Rows.bounded",
+      "kind": "def",
+      "statement": "Subgroup (Equiv.Perm Bar.Rows.Ω)",
+      "deps": [
+        "Twin.Bar.Rows.Ω"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Rows.common",
+      "kind": "theorem",
+      "statement": "∀ (s : Finset Bar.Rows.B), ∃ n, ∀ p ∈ s, p ∈ Set.range ⇑(Bar.Rows.src n)",
+      "deps": [
+        "Twin.Bar.Rows.B",
+        "Twin.Bar.Rows.Cell",
+        "Twin.Bar.Rows.bounded",
+        "Twin.Bar.Rows.src",
+        "Twin.Bar.Rows.src_range",
+        "Twin.Bar.Rows.Ω"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Rows.contains",
+      "kind": "theorem",
+      "statement": "∀ (D : Type) [inst : Group D] [Countable D], ∃ f, Function.Injective ⇑f",
+      "deps": [
+        "Twin.Bar.Rows.B",
+        "Twin.Bar.Rows.block",
+        "Twin.Bar.Rows.bounded",
+        "Twin.Bar.Rows.Ω"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Rows.copiesOnRow",
+      "kind": "def",
+      "statement": "(n : ℕ) → Equiv.Perm (Bar.Rows.Cell n) →* Equiv.Perm (ℤ × Bar.Rows.Cell n)",
+      "deps": [
+        "Twin.Bar.Rows.Cell"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Rows.grid",
+      "kind": "def",
+      "statement": "(n : ℕ) → ℤ × Bar.Rows.Cell n ↪ Bar.Rows.Ω",
+      "deps": [
+        "Twin.Bar.Rows.Cell",
+        "Twin.Bar.Rows.inc",
+        "Twin.Bar.Rows.offset",
+        "Twin.Bar.Rows.row",
+        "Twin.Bar.Rows.Ω"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Rows.grid0",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (t : Bar.Rows.Cell n), (Bar.Rows.grid n) (0, t) = (Bar.Rows.inc n) t",
+      "deps": [
+        "Twin.Bar.Rows.Cell",
+        "Twin.Bar.Rows.grid",
+        "Twin.Bar.Rows.inc",
+        "Twin.Bar.Rows.offset",
+        "Twin.Bar.Rows.row",
+        "Twin.Bar.Rows.Ω"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Rows.grid_lt",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (s : ℤ × Bar.Rows.Cell n), ((Bar.Rows.grid n) s).1 < n + 1",
+      "deps": [
+        "Twin.Bar.Rows.Cell",
+        "Twin.Bar.Rows.grid",
+        "Twin.Bar.Rows.grid0",
+        "Twin.Bar.Rows.gridnz",
+        "Twin.Bar.Rows.inc",
+        "Twin.Bar.Rows.offset",
+        "Twin.Bar.Rows.row",
+        "Twin.Bar.Rows.row_zero",
+        "Twin.Bar.Rows.Ω"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Rows.gridnz",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {i : ℤ},\n  i ≠ 0 → ∀ (t : Bar.Rows.Cell n), (Bar.Rows.grid n) (i, t) = (Bar.Rows.offset n) ((Bar.Rows.row n) (i, t))",
+      "deps": [
+        "Twin.Bar.Rows.Cell",
+        "Twin.Bar.Rows.grid",
+        "Twin.Bar.Rows.inc",
+        "Twin.Bar.Rows.offset",
+        "Twin.Bar.Rows.row",
+        "Twin.Bar.Rows.Ω"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Rows.inc",
+      "kind": "def",
+      "statement": "(n : ℕ) → Bar.Rows.Cell n ↪ Bar.Rows.Ω",
+      "deps": [
+        "Twin.Bar.Rows.Cell",
+        "Twin.Bar.Rows.Ω"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Rows.many",
+      "kind": "def",
+      "statement": "(n : ℕ) → Equiv.Perm (Bar.Rows.Cell n) →* Bar.Rows.B",
+      "deps": [
+        "Twin.Bar.Rows.B",
+        "Twin.Bar.Rows.Cell",
+        "Twin.Bar.Rows.block",
+        "Twin.Bar.Rows.bounded",
+        "Twin.Bar.Rows.copiesOnRow",
+        "Twin.Bar.Rows.row",
+        "Twin.Bar.Rows.row_zero",
+        "Twin.Bar.Rows.Ω"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Rows.many_grid",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (d : Equiv.Perm (Bar.Rows.Cell n)) (i : ℤ) (t : Bar.Rows.Cell n),\n  ↑((Bar.Rows.back n) ((Bar.Rows.many n) d)) ((Bar.Rows.grid n) (i, t)) =\n    (Bar.Rows.grid n) (i, if 0 < i then d t else t)",
+      "deps": [
+        "Twin.Bar.Rows.B",
+        "Twin.Bar.Rows.Cell",
+        "Twin.Bar.Rows.back",
+        "Twin.Bar.Rows.back_app",
+        "Twin.Bar.Rows.back_fix",
+        "Twin.Bar.Rows.bounded",
+        "Twin.Bar.Rows.copiesOnRow",
+        "Twin.Bar.Rows.grid",
+        "Twin.Bar.Rows.grid0",
+        "Twin.Bar.Rows.gridnz",
+        "Twin.Bar.Rows.inc",
+        "Twin.Bar.Rows.many",
+        "Twin.Bar.Rows.offset",
+        "Twin.Bar.Rows.row",
+        "Twin.Bar.Rows.via",
+        "Twin.Bar.Rows.Ω"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Rows.many_off",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (d : Equiv.Perm (Bar.Rows.Cell n)),\n  ∀ x ∉ Set.range ⇑(Bar.Rows.grid n), ↑((Bar.Rows.back n) ((Bar.Rows.many n) d)) x = x",
+      "deps": [
+        "Twin.Bar.Rows.B",
+        "Twin.Bar.Rows.Cell",
+        "Twin.Bar.Rows.back",
+        "Twin.Bar.Rows.back_app",
+        "Twin.Bar.Rows.back_fix",
+        "Twin.Bar.Rows.bounded",
+        "Twin.Bar.Rows.copiesOnRow",
+        "Twin.Bar.Rows.grid",
+        "Twin.Bar.Rows.gridnz",
+        "Twin.Bar.Rows.inc",
+        "Twin.Bar.Rows.many",
+        "Twin.Bar.Rows.off",
+        "Twin.Bar.Rows.offset",
+        "Twin.Bar.Rows.region",
+        "Twin.Bar.Rows.row",
+        "Twin.Bar.Rows.via",
+        "Twin.Bar.Rows.Ω"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Rows.moveDown",
+      "kind": "def",
+      "statement": "(n : ℕ) → Equiv.Perm (ℤ × Bar.Rows.Cell n)",
+      "deps": [
+        "Twin.Bar.Rows.Cell"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Rows.move_eq",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (d : Equiv.Perm (Bar.Rows.Cell n)),\n  Bar.Rows.shift n * (Bar.Rows.back n) ((Bar.Rows.many n) d) =\n    (Bar.Rows.src n) d * (Bar.Rows.back n) ((Bar.Rows.many n) d) * Bar.Rows.shift n",
+      "deps": [
+        "Twin.Bar.Rows.B",
+        "Twin.Bar.Rows.Cell",
+        "Twin.Bar.Rows.back",
+        "Twin.Bar.Rows.bounded",
+        "Twin.Bar.Rows.grid",
+        "Twin.Bar.Rows.grid0",
+        "Twin.Bar.Rows.inc",
+        "Twin.Bar.Rows.many",
+        "Twin.Bar.Rows.many_grid",
+        "Twin.Bar.Rows.many_off",
+        "Twin.Bar.Rows.moveDown",
+        "Twin.Bar.Rows.off",
+        "Twin.Bar.Rows.shift",
+        "Twin.Bar.Rows.shift_grid",
+        "Twin.Bar.Rows.src",
+        "Twin.Bar.Rows.src_grid",
+        "Twin.Bar.Rows.Ω"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Rows.off",
+      "kind": "theorem",
+      "statement": "∀ {S : Type} (e : S ↪ Bar.Rows.Ω) (p : Equiv.Perm S), ∀ x ∉ Set.range ⇑e, ((Equiv.Perm.viaEmbeddingHom e) p) x = x",
+      "deps": [
+        "Twin.Bar.Rows.Ω"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Rows.offset",
+      "kind": "def",
+      "statement": "ℕ → Bar.Rows.Ω ↪ Bar.Rows.Ω",
+      "deps": [
+        "Twin.Bar.Rows.Ω"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Rows.projection",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), Function.Injective ⇑(ConcreteCategory.hom (M (MonoidHom.fst C Bar.Rows.B) (n + 1)))",
+      "deps": [
+        "Twin.Bar.Rows.B",
+        "Twin.Bar.Rows.acyclic",
+        "Twin.Bar.Rows.bounded",
+        "Twin.Bar.Rows.Ω",
+        "Twin.Bar.ii",
+        "Twin.Bar.pp",
+        "Twin.Bar.second_eq",
+        "Twin.C",
+        "Twin.H",
+        "Twin.M",
+        "Twin.compM"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Rows.region",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (x : Bar.Rows.Ω), (∃ t, x = (Bar.Rows.inc n) t) ∨ ∃ y, x = (Bar.Rows.offset n) y",
+      "deps": [
+        "Twin.Bar.Rows.Cell",
+        "Twin.Bar.Rows.inc",
+        "Twin.Bar.Rows.offset",
+        "Twin.Bar.Rows.Ω"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Rows.row",
+      "kind": "def",
+      "statement": "(n : ℕ) → ℤ × Bar.Rows.Cell n ↪ Bar.Rows.Ω",
+      "deps": [
+        "Twin.Bar.Rows.Cell",
+        "Twin.Bar.Rows.Ω"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Rows.row_zero",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (s : ℤ × Bar.Rows.Cell n), ((Bar.Rows.row n) s).1 = 0",
+      "deps": [
+        "Twin.Bar.Rows.Cell",
+        "Twin.Bar.Rows.row",
+        "Twin.Bar.Rows.Ω"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Rows.shift",
+      "kind": "def",
+      "statement": "ℕ → Bar.Rows.B",
+      "deps": [
+        "Twin.Bar.Rows.B",
+        "Twin.Bar.Rows.Cell",
+        "Twin.Bar.Rows.block",
+        "Twin.Bar.Rows.bounded",
+        "Twin.Bar.Rows.grid",
+        "Twin.Bar.Rows.grid_lt",
+        "Twin.Bar.Rows.moveDown",
+        "Twin.Bar.Rows.Ω"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Rows.shift_grid",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (i : ℤ) (t : Bar.Rows.Cell n), ↑(Bar.Rows.shift n) ((Bar.Rows.grid n) (i, t)) = (Bar.Rows.grid n) (i - 1, t)",
+      "deps": [
+        "Twin.Bar.Rows.Cell",
+        "Twin.Bar.Rows.bounded",
+        "Twin.Bar.Rows.grid",
+        "Twin.Bar.Rows.moveDown",
+        "Twin.Bar.Rows.shift",
+        "Twin.Bar.Rows.via",
+        "Twin.Bar.Rows.Ω"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Rows.src",
+      "kind": "def",
+      "statement": "(n : ℕ) → Equiv.Perm (Bar.Rows.Cell n) →* Bar.Rows.B",
+      "deps": [
+        "Twin.Bar.Rows.B",
+        "Twin.Bar.Rows.Cell",
+        "Twin.Bar.Rows.block",
+        "Twin.Bar.Rows.bounded",
+        "Twin.Bar.Rows.inc",
+        "Twin.Bar.Rows.Ω"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Rows.src_app",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (d : Equiv.Perm (Bar.Rows.Cell n)) (t : Bar.Rows.Cell n),\n  ↑((Bar.Rows.src n) d) ((Bar.Rows.inc n) t) = (Bar.Rows.inc n) (d t)",
+      "deps": [
+        "Twin.Bar.Rows.B",
+        "Twin.Bar.Rows.Cell",
+        "Twin.Bar.Rows.bounded",
+        "Twin.Bar.Rows.inc",
+        "Twin.Bar.Rows.src",
+        "Twin.Bar.Rows.via",
+        "Twin.Bar.Rows.Ω"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Rows.src_back",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (d : Equiv.Perm (Bar.Rows.Cell n)) (p : Bar.Rows.B), Commute ((Bar.Rows.src n) d) ((Bar.Rows.back n) p)",
+      "deps": [
+        "Twin.Bar.Rows.B",
+        "Twin.Bar.Rows.Cell",
+        "Twin.Bar.Rows.back",
+        "Twin.Bar.Rows.back_app",
+        "Twin.Bar.Rows.back_fix",
+        "Twin.Bar.Rows.bounded",
+        "Twin.Bar.Rows.inc",
+        "Twin.Bar.Rows.offset",
+        "Twin.Bar.Rows.region",
+        "Twin.Bar.Rows.src",
+        "Twin.Bar.Rows.src_app",
+        "Twin.Bar.Rows.src_fix",
+        "Twin.Bar.Rows.Ω"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Rows.src_fix",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (d : Equiv.Perm (Bar.Rows.Cell n)) (x : Bar.Rows.Ω), n ≤ x.1 → ↑((Bar.Rows.src n) d) x = x",
+      "deps": [
+        "Twin.Bar.Rows.B",
+        "Twin.Bar.Rows.Cell",
+        "Twin.Bar.Rows.bounded",
+        "Twin.Bar.Rows.inc",
+        "Twin.Bar.Rows.off",
+        "Twin.Bar.Rows.src",
+        "Twin.Bar.Rows.Ω"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Rows.src_grid",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (d : Equiv.Perm (Bar.Rows.Cell n)) (i : ℤ) (t : Bar.Rows.Cell n),\n  ↑((Bar.Rows.src n) d) ((Bar.Rows.grid n) (i, t)) = (Bar.Rows.grid n) (i, if i = 0 then d t else t)",
+      "deps": [
+        "Twin.Bar.Rows.B",
+        "Twin.Bar.Rows.Cell",
+        "Twin.Bar.Rows.bounded",
+        "Twin.Bar.Rows.grid",
+        "Twin.Bar.Rows.grid0",
+        "Twin.Bar.Rows.gridnz",
+        "Twin.Bar.Rows.inc",
+        "Twin.Bar.Rows.offset",
+        "Twin.Bar.Rows.row",
+        "Twin.Bar.Rows.src",
+        "Twin.Bar.Rows.src_app",
+        "Twin.Bar.Rows.src_fix",
+        "Twin.Bar.Rows.Ω"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Rows.src_range",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (p : Bar.Rows.B), (∀ (x : Bar.Rows.Ω), n ≤ x.1 → ↑p x = x) → p ∈ Set.range ⇑(Bar.Rows.src n)",
+      "deps": [
+        "Twin.Bar.Rows.B",
+        "Twin.Bar.Rows.Cell",
+        "Twin.Bar.Rows.bounded",
+        "Twin.Bar.Rows.src",
+        "Twin.Bar.Rows.src_app",
+        "Twin.Bar.Rows.src_fix",
+        "Twin.Bar.Rows.Ω"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Rows.via",
+      "kind": "theorem",
+      "statement": "∀ {S : Type} (e : S ↪ Bar.Rows.Ω) (p : Equiv.Perm S) (x : S), ((Equiv.Perm.viaEmbeddingHom e) p) (e x) = e (p x)",
+      "deps": [
+        "Twin.Bar.Rows.Ω"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Rows.Ω",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "Twin.Bar.Rsend",
+      "kind": "theorem",
+      "statement": "∀ {D E : Type} [inst : Group D] [inst_1 : Group E] {n : ℕ} {D' E' : Type} [inst_2 : Group D'] [inst_3 : Group E']\n  {f : D →* E} {g : D' →* E'} {a : E → E'},\n  (∀ (d : D), ∃ d', ∀ (x : E), a (f d * x) = g d' * a x) → ∀ {x : Bar.L E n}, x ∈ Bar.R f n → (Bar.send a) x ∈ Bar.R g n",
+      "deps": [
+        "Twin.Bar.L",
+        "Twin.Bar.R",
+        "Twin.Bar.Rmap",
+        "Twin.Bar.diff",
+        "Twin.Bar.send",
+        "Twin.Bar.send_tr",
+        "Twin.Bar.tr"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Rtest",
+      "kind": "theorem",
+      "statement": "∀ {D E F : Type} [inst : Group D] [inst_1 : Group E] [Group F] {n m : ℕ} {f : D →* E} (w : Bar.L F n →ₗ[ℤ] Bar.L E m),\n  (∀ (s : Fin n → F), w (Bar.b s) ∈ Bar.R f m) → ∀ (x : Bar.L F n), w x ∈ Bar.R f m",
+      "deps": [
+        "Twin.Bar.L",
+        "Twin.Bar.R",
+        "Twin.Bar.b",
+        "Twin.Bar.step"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Rtr",
+      "kind": "theorem",
+      "statement": "∀ {D E : Type} [inst : Group D] [inst_1 : Group E] {n : ℕ} (f : D →* E) (a : E),\n  (∀ (d : D), ∃ d', a * f d = f d' * a) → ∀ {x : Bar.L E n}, x ∈ Bar.R f n → (Bar.tr a) x ∈ Bar.R f n",
+      "deps": [
+        "Twin.Bar.L",
+        "Twin.Bar.R",
+        "Twin.Bar.Rmap",
+        "Twin.Bar.diff",
+        "Twin.Bar.tr",
+        "Twin.Bar.tr_tr"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Rzero",
+      "kind": "theorem",
+      "statement": "∀ {D E : Type} [inst : Group D] [inst_1 : Group E] (f : D →* E), Bar.R f 0 = ⊥",
+      "deps": [
+        "Twin.Bar.L",
+        "Twin.Bar.R",
+        "Twin.Bar.b",
+        "Twin.Bar.extL",
+        "Twin.Bar.tr",
+        "Twin.Bar.tr_b"
+      ]
+    },
+    {
+      "id": "Twin.Bar.U",
+      "kind": "def",
+      "statement": "(D : Type) → [Group D] → (n : ℕ) → Submodule ℤ (Bar.L D n)",
+      "deps": [
+        "Twin.Bar.L",
+        "Twin.Bar.R"
+      ]
+    },
+    {
+      "id": "Twin.Bar.V",
+      "kind": "def",
+      "statement": "(D : Type) → [inst : Group D] → Rep.{0, 0, 0} ℤ D",
+      "deps": []
+    },
+    {
+      "id": "Twin.Bar.Van",
+      "kind": "def",
+      "statement": "(E : Type) → [Group E] → ℕ → Prop",
+      "deps": [
+        "Twin.H"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Z",
+      "kind": "def",
+      "statement": "{D E : Type} → [inst : Group D] → [inst_1 : Group E] → {n : ℕ} → (D →* E) → Bar.L E (n + 2) → Prop",
+      "deps": [
+        "Twin.Bar.L",
+        "Twin.Bar.R",
+        "Twin.Bar.bd"
+      ]
+    },
+    {
+      "id": "Twin.Bar.Z.send",
+      "kind": "theorem",
+      "statement": "∀ {D E : Type} [inst : Group D] [inst_1 : Group E] {n : ℕ} {D' E' : Type} [inst_2 : Group D'] [inst_3 : Group E']\n  {f : D →* E} {g : D' →* E'} {a : E → E'} {x : Bar.L E (n + 2)},\n  Bar.Z f x → (∀ (d : D), ∃ d', ∀ (t : E), a (f d * t) = g d' * a t) → Bar.Z g ((Bar.send a) x)",
+      "deps": [
+        "Twin.Bar.L",
+        "Twin.Bar.R",
+        "Twin.Bar.Rsend",
+        "Twin.Bar.Z",
+        "Twin.Bar.bd",
+        "Twin.Bar.bd_send",
+        "Twin.Bar.send"
+      ]
+    },
+    {
+      "id": "Twin.Bar.average",
+      "kind": "theorem",
+      "statement": "∀ {D E : Type} [inst : Group D] [inst_1 : Group E] {n : ℕ} (f : D →* E) [inst_2 : Fintype (E ⧸ f.range)]\n  {x : Bar.L E (n + 2)},\n  Bar.Z (MonoidHom.id E) x → ∃ y, Bar.Z f y ∧ y - Fintype.card (E ⧸ f.range) • x ∈ Bar.U E (n + 2)",
+      "deps": [
+        "Twin.Bar.L",
+        "Twin.Bar.R",
+        "Twin.Bar.Rmap",
+        "Twin.Bar.U",
+        "Twin.Bar.Z",
+        "Twin.Bar.bd",
+        "Twin.Bar.bd_tr",
+        "Twin.Bar.diff",
+        "Twin.Bar.tr",
+        "Twin.Bar.tr_tr"
+      ]
+    },
+    {
+      "id": "Twin.Bar.b",
+      "kind": "def",
+      "statement": "{D : Type} → {n : ℕ} → (Fin n → D) → Bar.L D n",
+      "deps": [
+        "Twin.Bar.L"
+      ]
+    },
+    {
+      "id": "Twin.Bar.barD",
+      "kind": "def",
+      "statement": "(D : Type) → [Group D] → (n : ℕ) → Bar.L D (n + 1) →ₗ[ℤ] Bar.L D n",
+      "deps": [
+        "Twin.Bar.L",
+        "Twin.Bar.V"
+      ]
+    },
+    {
+      "id": "Twin.Bar.bd",
+      "kind": "def",
+      "statement": "{D : Type} → {n : ℕ} → Bar.L D (n + 1) →ₗ[ℤ] Bar.L D n",
+      "deps": [
+        "Twin.Bar.L",
+        "Twin.Bar.b",
+        "Twin.Bar.extend"
+      ]
+    },
+    {
+      "id": "Twin.Bar.bd_b",
+      "kind": "theorem",
+      "statement": "∀ {D : Type} [Group D] {n : ℕ} (s : Fin (n + 1) → D), Bar.bd (Bar.b s) = ∑ i, (-1) ^ ↑i • Bar.b (s ∘ i.succAbove)",
+      "deps": [
+        "Twin.Bar.L",
+        "Twin.Bar.b",
+        "Twin.Bar.bd",
+        "Twin.Bar.extend_b"
+      ]
+    },
+    {
+      "id": "Twin.Bar.bd_bd",
+      "kind": "theorem",
+      "statement": "∀ {D : Type} [Group D] {n : ℕ} (x : Bar.L D (n + 2)), Bar.bd (Bar.bd x) = 0",
+      "deps": [
+        "Twin.Bar.L",
+        "Twin.Bar.b",
+        "Twin.Bar.bd",
+        "Twin.Bar.bd_b",
+        "Twin.Bar.bd_pre",
+        "Twin.Bar.pre",
+        "Twin.Bar.pre_b",
+        "Twin.Bar.step"
+      ]
+    },
+    {
+      "id": "Twin.Bar.bd_pre",
+      "kind": "theorem",
+      "statement": "∀ {D : Type} [Group D] {n : ℕ} (g : D) (x : Bar.L D (n + 1)), Bar.bd ((Bar.pre g) x) = x - (Bar.pre g) (Bar.bd x)",
+      "deps": [
+        "Twin.Bar.L",
+        "Twin.Bar.b",
+        "Twin.Bar.bd",
+        "Twin.Bar.bd_b",
+        "Twin.Bar.extL",
+        "Twin.Bar.pre",
+        "Twin.Bar.pre_b"
+      ]
+    },
+    {
+      "id": "Twin.Bar.bd_send",
+      "kind": "theorem",
+      "statement": "∀ {D E : Type} [Group D] [Group E] {n : ℕ} (f : D → E) (x : Bar.L D (n + 1)),\n  Bar.bd ((Bar.send f) x) = (Bar.send f) (Bar.bd x)",
+      "deps": [
+        "Twin.Bar.L",
+        "Twin.Bar.b",
+        "Twin.Bar.bd",
+        "Twin.Bar.bd_b",
+        "Twin.Bar.extL",
+        "Twin.Bar.send",
+        "Twin.Bar.send_b"
+      ]
+    },
+    {
+      "id": "Twin.Bar.bd_tr",
+      "kind": "theorem",
+      "statement": "∀ {D : Type} [inst : Group D] {n : ℕ} (g : D) (x : Bar.L D (n + 1)), Bar.bd ((Bar.tr g) x) = (Bar.tr g) (Bar.bd x)",
+      "deps": [
+        "Twin.Bar.L",
+        "Twin.Bar.bd",
+        "Twin.Bar.bd_send",
+        "Twin.Bar.tr"
+      ]
+    },
+    {
+      "id": "Twin.Bar.cm",
+      "kind": "def",
+      "statement": "{D E : Type} →\n  [inst : Group D] →\n    [inst_1 : Group E] →\n      (D →* E) → (groupHomology.inhomogeneousChains (Bar.V D) ⟶ groupHomology.inhomogeneousChains (Bar.V E))",
+      "deps": [
+        "Twin.Bar.V"
+      ]
+    },
+    {
+      "id": "Twin.Bar.collapse",
+      "kind": "theorem",
+      "statement": "∀ {F : Type} [inst : Group F] (k' : T →* F) (p : F →* C),\n  Function.Injective ⇑k' →\n    p.comp k' = q →\n      (∀ (n : ℕ), Function.Injective ⇑(ConcreteCategory.hom (M p (n + 1)))) →\n        ∀ [Infinite F],\n          ∃ K x i,\n            Infinite K ∧\n              Function.Injective ⇑i ∧\n                ∀ (n : ℕ),\n                  Function.Surjective ⇑(ConcreteCategory.hom (M i n)) ∧\n                    ∀ (z : ↑(H A n)),\n                      (ConcreteCategory.hom (M i n)) z = 0 ↔\n                        ∃ t, z = (ConcreteCategory.hom (M j n)) t ∧ (ConcreteCategory.hom (M q n)) t = 0",
+      "deps": [
+        "Twin.A",
+        "Twin.Bar.Join",
+        "Twin.Bar.Join.generate",
+        "Twin.Bar.Join.glue",
+        "Twin.Bar.Join.kernel",
+        "Twin.Bar.Join.left",
+        "Twin.Bar.Join.right",
+        "Twin.Bar.joinExists",
+        "Twin.Bar.zero_comp",
+        "Twin.C",
+        "Twin.H",
+        "Twin.M",
+        "Twin.N",
+        "Twin.T",
+        "Twin.X",
+        "Twin.Y",
+        "Twin.compM",
+        "Twin.j",
+        "Twin.l",
+        "Twin.plus",
+        "Twin.q",
+        "Twin.r",
+        "Twin.retractM",
+        "Twin.rotation"
+      ]
+    },
+    {
+      "id": "Twin.Bar.conj_map",
+      "kind": "theorem",
+      "statement": "∀ {D E : Type} [inst : Group D] [inst_1 : Group E] {n : ℕ} (f g : D →* E) (a : E),\n  (∀ (d : D), a * f d = g d * a) →\n    ∀ (z : ↑(H D (n + 1))), (ConcreteCategory.hom (M f (n + 1))) z = (ConcreteCategory.hom (M g (n + 1))) z",
+      "deps": [
+        "Twin.Bar.Hit",
+        "Twin.Bar.Hit.cycle",
+        "Twin.Bar.Hit.null",
+        "Twin.Bar.Hit.send",
+        "Twin.Bar.Hit.sub",
+        "Twin.Bar.L",
+        "Twin.Bar.Null",
+        "Twin.Bar.Null.of_mem",
+        "Twin.Bar.Null.sub",
+        "Twin.Bar.Null.up",
+        "Twin.Bar.diff",
+        "Twin.Bar.hit_surj",
+        "Twin.Bar.homNull",
+        "Twin.Bar.send",
+        "Twin.Bar.send_send",
+        "Twin.Bar.tr",
+        "Twin.H",
+        "Twin.M"
+      ]
+    },
+    {
+      "id": "Twin.Bar.dec",
+      "kind": "def",
+      "statement": "{D : Type} → [Group D] → {n : ℕ} → Bar.L D (n + 1) →ₗ[ℤ] Bar.L D n",
+      "deps": [
+        "Twin.Bar.L",
+        "Twin.Bar.b",
+        "Twin.Bar.extend"
+      ]
+    },
+    {
+      "id": "Twin.Bar.dec_b",
+      "kind": "theorem",
+      "statement": "∀ {D : Type} [inst : Group D] {n : ℕ} (s : Fin (n + 1) → D),\n  Bar.dec (Bar.b s) = Bar.b fun i => (s i.castSucc)⁻¹ * s i.succ",
+      "deps": [
+        "Twin.Bar.L",
+        "Twin.Bar.b",
+        "Twin.Bar.dec",
+        "Twin.Bar.extend_b"
+      ]
+    },
+    {
+      "id": "Twin.Bar.dec_bd",
+      "kind": "theorem",
+      "statement": "∀ {D : Type} [inst : Group D] {n : ℕ} (x : Bar.L D (n + 2)), Bar.dec (Bar.bd x) = (Bar.barD D n) (Bar.dec x)",
+      "deps": [
+        "Twin.Bar.L",
+        "Twin.Bar.V",
+        "Twin.Bar.b",
+        "Twin.Bar.barD",
+        "Twin.Bar.bd",
+        "Twin.Bar.bd_b",
+        "Twin.Bar.bd_tr",
+        "Twin.Bar.dec",
+        "Twin.Bar.dec_b",
+        "Twin.Bar.dec_tr",
+        "Twin.Bar.extL",
+        "Twin.Bar.tr",
+        "Twin.Bar.tr_b"
+      ]
+    },
+    {
+      "id": "Twin.Bar.dec_enc",
+      "kind": "theorem",
+      "statement": "∀ {D : Type} [inst : Group D] {n : ℕ} (x : Bar.L D n), Bar.dec (Bar.enc x) = x",
+      "deps": [
+        "Twin.Bar.L",
+        "Twin.Bar.b",
+        "Twin.Bar.dec",
+        "Twin.Bar.dec_b",
+        "Twin.Bar.enc",
+        "Twin.Bar.extL",
+        "Twin.Bar.extend",
+        "Twin.Bar.extend_b"
+      ]
+    },
+    {
+      "id": "Twin.Bar.dec_send",
+      "kind": "theorem",
+      "statement": "∀ {D E : Type} [inst : Group D] [inst_1 : Group E] {n : ℕ} (f : D →* E) (x : Bar.L D (n + 1)),\n  Bar.dec ((Bar.send ⇑f) x) = (ConcreteCategory.hom ((Bar.cm f).f n)) (Bar.dec x)",
+      "deps": [
+        "Twin.Bar.L",
+        "Twin.Bar.V",
+        "Twin.Bar.b",
+        "Twin.Bar.cm",
+        "Twin.Bar.dec",
+        "Twin.Bar.dec_b",
+        "Twin.Bar.extL",
+        "Twin.Bar.send",
+        "Twin.Bar.send_b"
+      ]
+    },
+    {
+      "id": "Twin.Bar.dec_tr",
+      "kind": "theorem",
+      "statement": "∀ {D : Type} [inst : Group D] {n : ℕ} (g : D) (x : Bar.L D (n + 1)), Bar.dec ((Bar.tr g) x) = Bar.dec x",
+      "deps": [
+        "Twin.Bar.L",
+        "Twin.Bar.b",
+        "Twin.Bar.dec",
+        "Twin.Bar.dec_b",
+        "Twin.Bar.extL",
+        "Twin.Bar.tr",
+        "Twin.Bar.tr_b"
+      ]
+    },
+    {
+      "id": "Twin.Bar.dec_zero",
+      "kind": "theorem",
+      "statement": "∀ {D : Type} [inst : Group D] {n : ℕ} {x : Bar.L D (n + 1)}, Bar.dec x = 0 ↔ x ∈ Bar.U D (n + 1)",
+      "deps": [
+        "Twin.Bar.L",
+        "Twin.Bar.R",
+        "Twin.Bar.U",
+        "Twin.Bar.b",
+        "Twin.Bar.dec",
+        "Twin.Bar.dec_b",
+        "Twin.Bar.dec_tr",
+        "Twin.Bar.diff",
+        "Twin.Bar.enc",
+        "Twin.Bar.extend",
+        "Twin.Bar.extend_b",
+        "Twin.Bar.step",
+        "Twin.Bar.tr",
+        "Twin.Bar.tr_b"
+      ]
+    },
+    {
+      "id": "Twin.Bar.diff",
+      "kind": "theorem",
+      "statement": "∀ {D E : Type} [inst : Group D] [inst_1 : Group E] {n : ℕ} (f : D →* E) (g : D) (x : Bar.L E n),\n  (Bar.tr (f g)) x - x ∈ Bar.R f n",
+      "deps": [
+        "Twin.Bar.L",
+        "Twin.Bar.R",
+        "Twin.Bar.tr"
+      ]
+    },
+    {
+      "id": "Twin.Bar.enc",
+      "kind": "def",
+      "statement": "{D : Type} → [Group D] → {n : ℕ} → Bar.L D n →ₗ[ℤ] Bar.L D (n + 1)",
+      "deps": [
+        "Twin.Bar.L",
+        "Twin.Bar.b",
+        "Twin.Bar.extend"
+      ]
+    },
+    {
+      "id": "Twin.Bar.equivRet",
+      "kind": "theorem",
+      "statement": "∀ {D E : Type} [inst : Group D] [inst_1 : Group E] (f : D →* E),\n  Function.Injective ⇑f → ∃ a, ∀ (g : D) (x : E), a (f g * x) = g * a x",
+      "deps": []
+    },
+    {
+      "id": "Twin.Bar.extL",
+      "kind": "theorem",
+      "statement": "∀ {D : Type} [Group D] {n : ℕ} {V : Type} [inst : AddCommGroup V] {f g : Bar.L D n →ₗ[ℤ] V},\n  (∀ (t : Fin n → D), f (Bar.b t) = g (Bar.b t)) → f = g",
+      "deps": [
+        "Twin.Bar.L",
+        "Twin.Bar.b",
+        "Twin.Bar.step"
+      ]
+    },
+    {
+      "id": "Twin.Bar.extend",
+      "kind": "def",
+      "statement": "{D : Type} → {n : ℕ} → {V : Type} → [inst : AddCommGroup V] → ((Fin n → D) → V) → Bar.L D n →ₗ[ℤ] V",
+      "deps": [
+        "Twin.Bar.L"
+      ]
+    },
+    {
+      "id": "Twin.Bar.extend_b",
+      "kind": "theorem",
+      "statement": "∀ {D : Type} [Group D] {n : ℕ} {V : Type} [inst : AddCommGroup V] (w : (Fin n → D) → V) (s : Fin n → D),\n  (Bar.extend w) (Bar.b s) = w s",
+      "deps": [
+        "Twin.Bar.L",
+        "Twin.Bar.b",
+        "Twin.Bar.extend"
+      ]
+    },
+    {
+      "id": "Twin.Bar.fill",
+      "kind": "theorem",
+      "statement": "∀ {D E : Type} [inst : Group D] [inst_1 : Group E] {n : ℕ} {E' : Type} [inst_2 : Group E'] {f : D →* E} {g : D →* E'}\n  (w : Bar.L E (n + 1) →ₗ[ℤ] Bar.L E' (n + 1)),\n  Bar.Cov f g w →\n    (∀ (x : Bar.L E (n + 1)), Bar.bd (w x) = 0) →\n      ∀ (a : E → E'),\n        (∀ (d : D) (x : E), a (f d * x) = g d * a x) → ∃ u, Bar.Cov f g u ∧ ∀ (x : Bar.L E (n + 1)), Bar.bd (u x) = w x",
+      "deps": [
+        "Twin.Bar.Cov",
+        "Twin.Bar.L",
+        "Twin.Bar.b",
+        "Twin.Bar.bd",
+        "Twin.Bar.bd_pre",
+        "Twin.Bar.extL",
+        "Twin.Bar.extend",
+        "Twin.Bar.extend_b",
+        "Twin.Bar.pre",
+        "Twin.Bar.tr",
+        "Twin.Bar.tr_b",
+        "Twin.Bar.tr_pre"
+      ]
+    },
+    {
+      "id": "Twin.Bar.fillMod",
+      "kind": "theorem",
+      "statement": "∀ {D E : Type} [inst : Group D] [inst_1 : Group E] {n : ℕ} (w : Bar.L (D × E) (n + 1) →ₗ[ℤ] Bar.L (D × E) (n + 1)),\n  (∀ (g : D × E) (x : Bar.L (D × E) (n + 1)),\n      w ((Bar.tr g) x) - (Bar.tr ((Bar.pp D E) g)) (w x) ∈ Bar.R (Bar.ii D E) (n + 1)) →\n    (∀ (x : Bar.L (D × E) (n + 1)), Bar.Null (Bar.ii D E) (w x)) →\n      ∃ u,\n        Bar.Cov (MonoidHom.id (D × E)) (Bar.pp D E) u ∧\n          ∀ (x : Bar.L (D × E) (n + 1)), w x - Bar.bd (u x) ∈ Bar.R (Bar.ii D E) (n + 1)",
+      "deps": [
+        "Twin.Bar.Cov",
+        "Twin.Bar.L",
+        "Twin.Bar.Null",
+        "Twin.Bar.R",
+        "Twin.Bar.Rtest",
+        "Twin.Bar.b",
+        "Twin.Bar.bd",
+        "Twin.Bar.bd_tr",
+        "Twin.Bar.extL",
+        "Twin.Bar.extend",
+        "Twin.Bar.extend_b",
+        "Twin.Bar.ii",
+        "Twin.Bar.pp",
+        "Twin.Bar.stable",
+        "Twin.Bar.tr",
+        "Twin.Bar.tr_b",
+        "Twin.Bar.tr_tr"
+      ]
+    },
+    {
+      "id": "Twin.Bar.hit_of_cycle",
+      "kind": "theorem",
+      "statement": "∀ {D : Type} [inst : Group D] {n : ℕ} {x : Bar.L D (n + 2)}, Bar.Z (MonoidHom.id D) x → ∃ z, Bar.Hit x z",
+      "deps": [
+        "Twin.Bar.Hit",
+        "Twin.Bar.L",
+        "Twin.Bar.U",
+        "Twin.Bar.V",
+        "Twin.Bar.Z",
+        "Twin.Bar.barD",
+        "Twin.Bar.bd",
+        "Twin.Bar.dec",
+        "Twin.Bar.dec_bd",
+        "Twin.Bar.dec_zero",
+        "Twin.H"
+      ]
+    },
+    {
+      "id": "Twin.Bar.hit_surj",
+      "kind": "theorem",
+      "statement": "∀ {D : Type} [inst : Group D] {n : ℕ} (z : ↑(H D (n + 1))), ∃ x, Bar.Hit x z",
+      "deps": [
+        "Twin.Bar.Hit",
+        "Twin.Bar.L",
+        "Twin.Bar.V",
+        "Twin.Bar.dec",
+        "Twin.Bar.dec_enc",
+        "Twin.Bar.enc",
+        "Twin.H"
+      ]
+    },
+    {
+      "id": "Twin.Bar.homNull",
+      "kind": "theorem",
+      "statement": "∀ {D E : Type} [inst : Group D] [inst_1 : Group E] {n : ℕ} {E' : Type} [inst_2 : Group E'] {f : D →* E} {g : D →* E'}\n  {a c : E → E'},\n  (∀ (d : D) (x : E), a (f d * x) = g d * a x) →\n    (∀ (d : D) (x : E), c (f d * x) = g d * c x) →\n      ∀ {x : Bar.L E (n + 1)}, Bar.bd x ∈ Bar.R f n → Bar.Null g ((Bar.send a) x - (Bar.send c) x)",
+      "deps": [
+        "Twin.Bar.Cov",
+        "Twin.Bar.Cov.rel",
+        "Twin.Bar.L",
+        "Twin.Bar.Null",
+        "Twin.Bar.R",
+        "Twin.Bar.bd",
+        "Twin.Bar.homotopy",
+        "Twin.Bar.send"
+      ]
+    },
+    {
+      "id": "Twin.Bar.hom_retract",
+      "kind": "theorem",
+      "statement": "∀ {D E : Type} [inst : Group D] [inst_1 : Group E] {n : ℕ} {f : D →* E},\n  Function.Injective ⇑f →\n    ∀ {x : Bar.L D (n + 2)}, Bar.Z (MonoidHom.id D) x → Bar.Null f ((Bar.send ⇑f) x) → Bar.Null (MonoidHom.id D) x",
+      "deps": [
+        "Twin.Bar.L",
+        "Twin.Bar.Null",
+        "Twin.Bar.Null.send",
+        "Twin.Bar.Null.sub",
+        "Twin.Bar.Z",
+        "Twin.Bar.equivRet",
+        "Twin.Bar.homNull",
+        "Twin.Bar.send",
+        "Twin.Bar.send_id",
+        "Twin.Bar.send_send"
+      ]
+    },
+    {
+      "id": "Twin.Bar.homotopy",
+      "kind": "theorem",
+      "statement": "∀ {D E : Type} [inst : Group D] [inst_1 : Group E] {E' : Type} [inst_2 : Group E'] {f : D →* E} {g : D →* E'}\n  {a c : E → E'},\n  (∀ (d : D) (x : E), a (f d * x) = g d * a x) →\n    (∀ (d : D) (x : E), c (f d * x) = g d * c x) →\n      ∀ (n : ℕ),\n        ∃ u v,\n          Bar.Cov f g u ∧\n            Bar.Cov f g v ∧ ∀ (x : Bar.L E (n + 1)), Bar.bd (u x) = (Bar.send a) x - (Bar.send c) x - v (Bar.bd x)",
+      "deps": [
+        "Twin.Bar.Cov",
+        "Twin.Bar.L",
+        "Twin.Bar.b",
+        "Twin.Bar.bd",
+        "Twin.Bar.bd_bd",
+        "Twin.Bar.bd_send",
+        "Twin.Bar.bd_tr",
+        "Twin.Bar.extL",
+        "Twin.Bar.fill",
+        "Twin.Bar.send",
+        "Twin.Bar.send_b",
+        "Twin.Bar.send_tr",
+        "Twin.Bar.tr"
+      ]
+    },
+    {
+      "id": "Twin.Bar.ii",
+      "kind": "def",
+      "statement": "(D E : Type) → [inst : Group D] → [inst_1 : Group E] → E →* D × E",
+      "deps": []
+    },
+    {
+      "id": "Twin.Bar.joinExists",
+      "kind": "theorem",
+      "statement": "∀ {D F : Type} [inst : Group D] [inst_1 : Group F] {D' : Type} [inst_2 : Group D'] (j : D' →* D) (k : D' →* F),\n  Function.Injective ⇑j → Function.Injective ⇑k → ∃ K x i o, Bar.Join j k i o",
+      "deps": [
+        "Twin.Bar.Join",
+        "Twin.Bar.Join.mk"
+      ]
+    },
+    {
+      "id": "Twin.Bar.null_of_van",
+      "kind": "theorem",
+      "statement": "∀ {D E : Type} [inst : Group D] [inst_1 : Group E] {n : ℕ} {f : D →* E},\n  Function.Injective ⇑f → Bar.Van D n → ∀ {x : Bar.L E (n + 2)}, Bar.Z f x → Bar.Null f x",
+      "deps": [
+        "Twin.Bar.Hit",
+        "Twin.Bar.Hit.null",
+        "Twin.Bar.L",
+        "Twin.Bar.Null",
+        "Twin.Bar.Null.send",
+        "Twin.Bar.Null.sub",
+        "Twin.Bar.Van",
+        "Twin.Bar.Z",
+        "Twin.Bar.represent",
+        "Twin.Bar.send",
+        "Twin.H"
+      ]
+    },
+    {
+      "id": "Twin.Bar.pp",
+      "kind": "def",
+      "statement": "(D E : Type) → [inst : Group D] → [inst_1 : Group E] → D × E →* D × E",
+      "deps": []
+    },
+    {
+      "id": "Twin.Bar.pre",
+      "kind": "def",
+      "statement": "{D : Type} → {n : ℕ} → D → Bar.L D n →ₗ[ℤ] Bar.L D (n + 1)",
+      "deps": [
+        "Twin.Bar.L",
+        "Twin.Bar.b",
+        "Twin.Bar.extend"
+      ]
+    },
+    {
+      "id": "Twin.Bar.pre_b",
+      "kind": "theorem",
+      "statement": "∀ {D : Type} [Group D] {n : ℕ} (g : D) (s : Fin n → D), (Bar.pre g) (Bar.b s) = Bar.b (Fin.cons g s)",
+      "deps": [
+        "Twin.Bar.L",
+        "Twin.Bar.b",
+        "Twin.Bar.extend_b",
+        "Twin.Bar.pre"
+      ]
+    },
+    {
+      "id": "Twin.Bar.prodAux",
+      "kind": "theorem",
+      "statement": "∀ (D E : Type) [inst : Group D] [inst_1 : Group E] (m : ℕ) (v : Bar.L (D × E) m →ₗ[ℤ] Bar.L (D × E) (m + 1)),\n  Bar.Cov (MonoidHom.id (D × E)) (Bar.pp D E) v →\n    ∀ (g : D × E) (x : Bar.L (D × E) (m + 1)),\n      (Bar.tr g) x - (Bar.send ⇑(Bar.pp D E)) ((Bar.tr g) x) - v (Bar.bd ((Bar.tr g) x)) -\n          (Bar.tr ((Bar.pp D E) g)) (x - (Bar.send ⇑(Bar.pp D E)) x - v (Bar.bd x)) ∈\n        Bar.R (Bar.ii D E) (m + 1)",
+      "deps": [
+        "Twin.Bar.Cov",
+        "Twin.Bar.L",
+        "Twin.Bar.R",
+        "Twin.Bar.bd",
+        "Twin.Bar.bd_tr",
+        "Twin.Bar.ii",
+        "Twin.Bar.pp",
+        "Twin.Bar.send",
+        "Twin.Bar.send_tr",
+        "Twin.Bar.split_trans",
+        "Twin.Bar.tr"
+      ]
+    },
+    {
+      "id": "Twin.Bar.prodHT",
+      "kind": "theorem",
+      "statement": "∀ (D E : Type) [inst : Group D] [inst_1 : Group E] (n : ℕ),\n  (∀ m < n, Bar.Van E m) →\n    ∃ u v,\n      Bar.Cov (MonoidHom.id (D × E)) (Bar.pp D E) u ∧\n        Bar.Cov (MonoidHom.id (D × E)) (Bar.pp D E) v ∧\n          ∀ (x : Bar.L (D × E) (n + 1)),\n            x - (Bar.send ⇑(Bar.pp D E)) x - v (Bar.bd x) - Bar.bd (u x) ∈ Bar.R (Bar.ii D E) (n + 1)",
+      "deps": [
+        "Twin.Bar.Cov",
+        "Twin.Bar.L",
+        "Twin.Bar.Null",
+        "Twin.Bar.R",
+        "Twin.Bar.Van",
+        "Twin.Bar.Z",
+        "Twin.Bar.b",
+        "Twin.Bar.bd",
+        "Twin.Bar.bd_bd",
+        "Twin.Bar.bd_pre",
+        "Twin.Bar.bd_send",
+        "Twin.Bar.extL",
+        "Twin.Bar.fillMod",
+        "Twin.Bar.ii",
+        "Twin.Bar.null_of_van",
+        "Twin.Bar.pp",
+        "Twin.Bar.pre",
+        "Twin.Bar.prodAux",
+        "Twin.Bar.send",
+        "Twin.Bar.send_b",
+        "Twin.Bar.tr"
+      ]
+    },
+    {
+      "id": "Twin.Bar.product_gen",
+      "kind": "theorem",
+      "statement": "∀ {D E : Type} [inst : Group D] [inst_1 : Group E] {n : ℕ},\n  (∀ m < n, Bar.Van E m) →\n    ∀ (z : ↑(H (D × E) (n + 1))),\n      ∃ t, z - (ConcreteCategory.hom (M (Bar.pp D E) (n + 1))) z = (ConcreteCategory.hom (M (Bar.ii D E) (n + 1))) t",
+      "deps": [
+        "Twin.Bar.Cov",
+        "Twin.Bar.Cov.rel",
+        "Twin.Bar.Hit",
+        "Twin.Bar.Hit.cycle",
+        "Twin.Bar.Hit.null",
+        "Twin.Bar.Hit.send",
+        "Twin.Bar.Hit.sub",
+        "Twin.Bar.L",
+        "Twin.Bar.Null",
+        "Twin.Bar.Null.of_mem",
+        "Twin.Bar.Null.sub",
+        "Twin.Bar.Null.up",
+        "Twin.Bar.R",
+        "Twin.Bar.Rall",
+        "Twin.Bar.Van",
+        "Twin.Bar.Z",
+        "Twin.Bar.bd",
+        "Twin.Bar.bd_bd",
+        "Twin.Bar.bd_send",
+        "Twin.Bar.hit_surj",
+        "Twin.Bar.ii",
+        "Twin.Bar.pp",
+        "Twin.Bar.prodHT",
+        "Twin.Bar.represent",
+        "Twin.Bar.send",
+        "Twin.H",
+        "Twin.M"
+      ]
+    },
+    {
+      "id": "Twin.Bar.represent",
+      "kind": "theorem",
+      "statement": "∀ {D E : Type} [inst : Group D] [inst_1 : Group E] {n : ℕ} (f : D →* E),\n  Function.Injective ⇑f → ∀ {x : Bar.L E (n + 2)}, Bar.Z f x → ∃ y z, Bar.Hit y z ∧ Bar.Null f ((Bar.send ⇑f) y - x)",
+      "deps": [
+        "Twin.Bar.Hit",
+        "Twin.Bar.L",
+        "Twin.Bar.Null",
+        "Twin.Bar.R",
+        "Twin.Bar.Rsend",
+        "Twin.Bar.Z",
+        "Twin.Bar.bd",
+        "Twin.Bar.bd_send",
+        "Twin.Bar.equivRet",
+        "Twin.Bar.hit_of_cycle",
+        "Twin.Bar.homNull",
+        "Twin.Bar.send",
+        "Twin.Bar.send_id",
+        "Twin.Bar.send_send",
+        "Twin.H"
+      ]
+    },
+    {
+      "id": "Twin.Bar.second_eq",
+      "kind": "theorem",
+      "statement": "∀ {D E : Type} [inst : Group D] [inst_1 : Group E] {n : ℕ},\n  (∀ m < n, Bar.Van E m) →\n    ∀ (z : ↑(H (D × E) (n + 1))),\n      z - (ConcreteCategory.hom (M (Bar.pp D E) (n + 1))) z =\n        (ConcreteCategory.hom (M (Bar.ii D E) (n + 1))) ((ConcreteCategory.hom (M (MonoidHom.snd D E) (n + 1))) z)",
+      "deps": [
+        "Twin.Bar.Van",
+        "Twin.Bar.ii",
+        "Twin.Bar.pp",
+        "Twin.Bar.product_gen",
+        "Twin.Bar.trivial_map",
+        "Twin.H",
+        "Twin.M",
+        "Twin.compM",
+        "Twin.retractM"
+      ]
+    },
+    {
+      "id": "Twin.Bar.send",
+      "kind": "def",
+      "statement": "{D E : Type} → {n : ℕ} → (D → E) → Bar.L D n →ₗ[ℤ] Bar.L E n",
+      "deps": [
+        "Twin.Bar.L",
+        "Twin.Bar.b",
+        "Twin.Bar.extend"
+      ]
+    },
+    {
+      "id": "Twin.Bar.send_b",
+      "kind": "theorem",
+      "statement": "∀ {D E : Type} [Group D] [Group E] {n : ℕ} (f : D → E) (s : Fin n → D), (Bar.send f) (Bar.b s) = Bar.b (f ∘ s)",
+      "deps": [
+        "Twin.Bar.L",
+        "Twin.Bar.b",
+        "Twin.Bar.extend_b",
+        "Twin.Bar.send"
+      ]
+    },
+    {
+      "id": "Twin.Bar.send_id",
+      "kind": "theorem",
+      "statement": "∀ {D : Type} [Group D] {n : ℕ} (x : Bar.L D n), (Bar.send id) x = x",
+      "deps": [
+        "Twin.Bar.L",
+        "Twin.Bar.b",
+        "Twin.Bar.extL",
+        "Twin.Bar.send",
+        "Twin.Bar.send_b"
+      ]
+    },
+    {
+      "id": "Twin.Bar.send_inj",
+      "kind": "theorem",
+      "statement": "∀ {D E : Type} [inst : Group D] [inst_1 : Group E] {n : ℕ} {f : D →* E},\n  Function.Injective ⇑f → Function.Injective ⇑(Bar.send ⇑f)",
+      "deps": [
+        "Twin.Bar.L",
+        "Twin.Bar.send",
+        "Twin.Bar.send_id",
+        "Twin.Bar.send_send"
+      ]
+    },
+    {
+      "id": "Twin.Bar.send_send",
+      "kind": "theorem",
+      "statement": "∀ {D E F : Type} [Group D] [Group E] [Group F] {n : ℕ} (f : E → F) (g : D → E) (x : Bar.L D n),\n  (Bar.send f) ((Bar.send g) x) = (Bar.send (f ∘ g)) x",
+      "deps": [
+        "Twin.Bar.L",
+        "Twin.Bar.b",
+        "Twin.Bar.extL",
+        "Twin.Bar.send",
+        "Twin.Bar.send_b"
+      ]
+    },
+    {
+      "id": "Twin.Bar.send_tr",
+      "kind": "theorem",
+      "statement": "∀ {E : Type} [inst : Group E] {n : ℕ} {E' : Type} [inst_1 : Group E'] {a : E → E'} {g : E} {h : E'},\n  (∀ (x : E), a (g * x) = h * a x) → ∀ (x : Bar.L E n), (Bar.send a) ((Bar.tr g) x) = (Bar.tr h) ((Bar.send a) x)",
+      "deps": [
+        "Twin.Bar.L",
+        "Twin.Bar.send",
+        "Twin.Bar.send_send",
+        "Twin.Bar.tr"
+      ]
+    },
+    {
+      "id": "Twin.Bar.slide",
+      "kind": "def",
+      "statement": "{E : Type} → [inst : Group E] → {V : Type} → [AddCommGroup V] → (E → V) → E →* Equiv.Perm (E × V)",
+      "deps": []
+    },
+    {
+      "id": "Twin.Bar.split_cycle",
+      "kind": "theorem",
+      "statement": "∀ {D E F : Type} [inst : Group D] [inst_1 : Group E] [inst_2 : Group F] {n : ℕ} {D' : Type} [inst_3 : Group D']\n  {i : D →* E} {o : F →* E} {j : D' →* D} {r : D →* D'},\n  Function.Injective ⇑i →\n    (∀ (x : D'), r (j x) = x) →\n      Bar.R (i.comp j) (n + 1) ≤ Bar.R o (n + 1) →\n        Bar.U E (n + 1) ≤ Bar.R i (n + 1) ⊔ Bar.R o (n + 1) →\n          Bar.R i n ⊓ Bar.R o n ≤ Bar.R (i.comp j) n →\n            ∀ {x : Bar.L E (n + 2)}, Bar.Z (MonoidHom.id E) x → ∃ y, Bar.Z i (x - y) ∧ Bar.Z o y",
+      "deps": [
+        "Twin.Bar.L",
+        "Twin.Bar.Null",
+        "Twin.Bar.Null.sub",
+        "Twin.Bar.R",
+        "Twin.Bar.Rbd",
+        "Twin.Bar.Rin",
+        "Twin.Bar.Rsend",
+        "Twin.Bar.U",
+        "Twin.Bar.Z",
+        "Twin.Bar.bd",
+        "Twin.Bar.bd_bd",
+        "Twin.Bar.bd_send",
+        "Twin.Bar.equivRet",
+        "Twin.Bar.homNull",
+        "Twin.Bar.send",
+        "Twin.Bar.send_id"
+      ]
+    },
+    {
+      "id": "Twin.Bar.split_trans",
+      "kind": "theorem",
+      "statement": "∀ {D E : Type} [inst : Group D] [inst_1 : Group E] {n : ℕ} (a : D × E) (x : Bar.L (D × E) n),\n  (Bar.tr a) x - (Bar.tr ((Bar.pp D E) a)) x ∈ Bar.R (Bar.ii D E) n",
+      "deps": [
+        "Twin.Bar.L",
+        "Twin.Bar.R",
+        "Twin.Bar.diff",
+        "Twin.Bar.ii",
+        "Twin.Bar.pp",
+        "Twin.Bar.tr",
+        "Twin.Bar.tr_tr"
+      ]
+    },
+    {
+      "id": "Twin.Bar.stable",
+      "kind": "theorem",
+      "statement": "∀ {D E : Type} [inst : Group D] [inst_1 : Group E] {n : ℕ} (a : D × E) {x : Bar.L (D × E) n},\n  x ∈ Bar.R (Bar.ii D E) n → (Bar.tr a) x ∈ Bar.R (Bar.ii D E) n",
+      "deps": [
+        "Twin.Bar.L",
+        "Twin.Bar.R",
+        "Twin.Bar.Rtr",
+        "Twin.Bar.ii",
+        "Twin.Bar.tr"
+      ]
+    },
+    {
+      "id": "Twin.Bar.step",
+      "kind": "theorem",
+      "statement": "∀ {D : Type} [Group D] {n : ℕ} {P : Bar.L D n → Prop} (x : Bar.L D n),\n  P 0 →\n    (∀ (x y : Bar.L D n), P x → P y → P (x + y)) →\n      (∀ (a : ℤ) (x : Bar.L D n), P x → P (a • x)) → (∀ (s : Fin n → D), P (Bar.b s)) → P x",
+      "deps": [
+        "Twin.Bar.L",
+        "Twin.Bar.b"
+      ]
+    },
+    {
+      "id": "Twin.Bar.swindle",
+      "kind": "theorem",
+      "statement": "∀ {D E : Type} [inst : Group D] [inst_1 : Group E] {n : ℕ} {f : D →* E} (c : Bar.Copies f),\n  (∀ m < n, Bar.Van E m) → ∀ (z : ↑(H D (n + 1))), (ConcreteCategory.hom (M f (n + 1))) z = 0",
+      "deps": [
+        "Twin.Bar.Copies",
+        "Twin.Bar.Copies.commute",
+        "Twin.Bar.Copies.move",
+        "Twin.Bar.Copies.repeatMap",
+        "Twin.Bar.Copies.shift",
+        "Twin.Bar.Copies.tail",
+        "Twin.Bar.Van",
+        "Twin.Bar.conj_map",
+        "Twin.Bar.ii",
+        "Twin.Bar.pp",
+        "Twin.Bar.second_eq",
+        "Twin.H",
+        "Twin.M",
+        "Twin.compM"
+      ]
+    },
+    {
+      "id": "Twin.Bar.tr",
+      "kind": "def",
+      "statement": "{D : Type} → [Group D] → {n : ℕ} → D → Bar.L D n →ₗ[ℤ] Bar.L D n",
+      "deps": [
+        "Twin.Bar.L",
+        "Twin.Bar.send"
+      ]
+    },
+    {
+      "id": "Twin.Bar.tr_b",
+      "kind": "theorem",
+      "statement": "∀ {D : Type} [inst : Group D] {n : ℕ} (g : D) (s : Fin n → D), (Bar.tr g) (Bar.b s) = Bar.b (g • s)",
+      "deps": [
+        "Twin.Bar.L",
+        "Twin.Bar.b",
+        "Twin.Bar.extend_b",
+        "Twin.Bar.tr"
+      ]
+    },
+    {
+      "id": "Twin.Bar.tr_one",
+      "kind": "theorem",
+      "statement": "∀ {D : Type} [inst : Group D] {n : ℕ} (x : Bar.L D n), (Bar.tr 1) x = x",
+      "deps": [
+        "Twin.Bar.L",
+        "Twin.Bar.send",
+        "Twin.Bar.send_id",
+        "Twin.Bar.tr"
+      ]
+    },
+    {
+      "id": "Twin.Bar.tr_pre",
+      "kind": "theorem",
+      "statement": "∀ {D : Type} [inst : Group D] {n : ℕ} (h g : D) (x : Bar.L D n),\n  (Bar.tr h) ((Bar.pre g) x) = (Bar.pre (h * g)) ((Bar.tr h) x)",
+      "deps": [
+        "Twin.Bar.L",
+        "Twin.Bar.b",
+        "Twin.Bar.extL",
+        "Twin.Bar.pre",
+        "Twin.Bar.pre_b",
+        "Twin.Bar.tr",
+        "Twin.Bar.tr_b"
+      ]
+    },
+    {
+      "id": "Twin.Bar.tr_tr",
+      "kind": "theorem",
+      "statement": "∀ {D : Type} [inst : Group D] {n : ℕ} (g h : D) (x : Bar.L D n), (Bar.tr g) ((Bar.tr h) x) = (Bar.tr (g * h)) x",
+      "deps": [
+        "Twin.Bar.L",
+        "Twin.Bar.send",
+        "Twin.Bar.send_send",
+        "Twin.Bar.tr"
+      ]
+    },
+    {
+      "id": "Twin.Bar.transferAux",
+      "kind": "theorem",
+      "statement": "∀ {D E : Type} [inst : Group D] [inst_1 : Group E] [Finite D] [Finite E] (f : D →* E),\n  Function.Injective ⇑f →\n    ∀ (m : ℕ), Nat.card E = m * Nat.card D → ∀ (n : ℕ) (z : ↑(H E n)), ∃ x, (ConcreteCategory.hom (M f n)) x = m • z",
+      "deps": [
+        "Twin.Bar.Hit",
+        "Twin.Bar.Hit.cycle",
+        "Twin.Bar.Hit.null",
+        "Twin.Bar.Hit.send",
+        "Twin.Bar.Hit.smul",
+        "Twin.Bar.Hit.sub",
+        "Twin.Bar.L",
+        "Twin.Bar.Null",
+        "Twin.Bar.Null.add",
+        "Twin.Bar.Null.of_mem",
+        "Twin.Bar.Null.up",
+        "Twin.Bar.U",
+        "Twin.Bar.Z",
+        "Twin.Bar.average",
+        "Twin.Bar.hit_surj",
+        "Twin.Bar.represent",
+        "Twin.Bar.send",
+        "Twin.Bar.zero_comp",
+        "Twin.H",
+        "Twin.M"
+      ]
+    },
+    {
+      "id": "Twin.Bar.trivial_map",
+      "kind": "theorem",
+      "statement": "∀ {D E : Type} [inst : Group D] [inst_1 : Group E] {n : ℕ} (z : ↑(H D (n + 1))),\n  (ConcreteCategory.hom (M 1 (n + 1))) z = 0",
+      "deps": [
+        "Twin.Bar.Hit",
+        "Twin.Bar.Hit.inc",
+        "Twin.Bar.Hit.null",
+        "Twin.Bar.Hit.send",
+        "Twin.Bar.L",
+        "Twin.Bar.Null",
+        "Twin.Bar.R",
+        "Twin.Bar.Z",
+        "Twin.Bar.bd",
+        "Twin.Bar.bd_pre",
+        "Twin.Bar.hit_surj",
+        "Twin.Bar.pre",
+        "Twin.Bar.send",
+        "Twin.Bar.tr",
+        "Twin.Bar.tr_one",
+        "Twin.H",
+        "Twin.M"
+      ]
+    },
+    {
+      "id": "Twin.Bar.van_of_copies",
+      "kind": "theorem",
+      "statement": "∀ (E : Type) [inst : Group E],\n  (∀ (s : Finset E), ∃ D x f, Function.Injective ⇑f ∧ Nonempty (Bar.Copies f) ∧ ∀ x_1 ∈ s, x_1 ∈ Set.range ⇑f) →\n    ∀ (n : ℕ), Bar.Van E n",
+      "deps": [
+        "Twin.Bar.Copies",
+        "Twin.Bar.Hit",
+        "Twin.Bar.Hit.cycle",
+        "Twin.Bar.Hit.null",
+        "Twin.Bar.Hit.send",
+        "Twin.Bar.L",
+        "Twin.Bar.Null",
+        "Twin.Bar.U",
+        "Twin.Bar.Van",
+        "Twin.Bar.Z",
+        "Twin.Bar.b",
+        "Twin.Bar.bd",
+        "Twin.Bar.bd_send",
+        "Twin.Bar.dec",
+        "Twin.Bar.dec_b",
+        "Twin.Bar.dec_zero",
+        "Twin.Bar.hit_of_cycle",
+        "Twin.Bar.hit_surj",
+        "Twin.Bar.send",
+        "Twin.Bar.send_b",
+        "Twin.Bar.send_inj",
+        "Twin.Bar.send_send",
+        "Twin.Bar.step",
+        "Twin.Bar.swindle",
+        "Twin.H",
+        "Twin.M"
+      ]
+    },
+    {
+      "id": "Twin.Bar.zero_comp",
+      "kind": "theorem",
+      "statement": "∀ {D E : Type} [inst : Group D] [inst_1 : Group E] (f : D →* E) (g : E →* D) (x : ↑(H D 0)),\n  (ConcreteCategory.hom (M g 0)) ((ConcreteCategory.hom (M f 0)) x) = x",
+      "deps": [
+        "Twin.Bar.V",
+        "Twin.H",
+        "Twin.M",
+        "Twin.compM"
+      ]
+    },
+    {
+      "id": "Twin.C",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "Twin.H",
+      "kind": "def",
+      "statement": "(D : Type) → [Group D] → ℕ → ModuleCat ℤ",
+      "deps": []
+    },
+    {
+      "id": "Twin.M",
+      "kind": "def",
+      "statement": "{D E : Type} → [inst : Group D] → [inst_1 : Group E] → (D →* E) → (n : ℕ) → H D n ⟶ H E n",
+      "deps": [
+        "Twin.H"
+      ]
+    },
+    {
+      "id": "Twin.N",
+      "kind": "def",
+      "statement": "ℕ → Type",
+      "deps": []
+    },
+    {
+      "id": "Twin.T",
+      "kind": "def",
+      "statement": "Type",
+      "deps": [
+        "Twin.C"
+      ]
+    },
+    {
+      "id": "Twin.X",
+      "kind": "def",
+      "statement": "Type",
+      "deps": [
+        "Twin.C",
+        "Twin.N",
+        "Twin.rotation"
+      ]
+    },
+    {
+      "id": "Twin.Y",
+      "kind": "def",
+      "statement": "Type",
+      "deps": [
+        "Twin.C",
+        "Twin.N",
+        "Twin.rotation"
+      ]
+    },
+    {
+      "id": "Twin.acts",
+      "kind": "theorem",
+      "statement": "∀ (x : ↥(pair plus)),\n  (x ^ 7 = 1 → (topPair plus) gen * x = x ^ 2 * (topPair plus) gen) ∧\n    (x ^ 13 = 1 → (topPair plus) gen * x = x ^ 3 * (topPair plus) gen)",
+      "deps": [
+        "Twin.A",
+        "Twin.C",
+        "Twin.N",
+        "Twin.X",
+        "Twin.Y",
+        "Twin.gen",
+        "Twin.pair",
+        "Twin.plus",
+        "Twin.rotation",
+        "Twin.topPair"
+      ]
+    },
+    {
+      "id": "Twin.ambient",
+      "kind": "theorem",
+      "statement": "∃ K x i,\n  Infinite K ∧\n    Function.Injective ⇑i ∧\n      ∀ (n : ℕ),\n        Function.Surjective ⇑(ConcreteCategory.hom (M i n)) ∧\n          ∀ (z : ↑(H A n)),\n            (ConcreteCategory.hom (M i n)) z = 0 ↔\n              ∃ t, z = (ConcreteCategory.hom (M j n)) t ∧ (ConcreteCategory.hom (M q n)) t = 0",
+      "deps": [
+        "Twin.A",
+        "Twin.Bar.Rows.B",
+        "Twin.Bar.Rows.bounded",
+        "Twin.Bar.Rows.contains",
+        "Twin.Bar.Rows.projection",
+        "Twin.Bar.Rows.Ω",
+        "Twin.Bar.collapse",
+        "Twin.C",
+        "Twin.H",
+        "Twin.M",
+        "Twin.N",
+        "Twin.T",
+        "Twin.X",
+        "Twin.Y",
+        "Twin.j",
+        "Twin.q",
+        "Twin.rotation"
+      ]
+    },
+    {
+      "id": "Twin.ax",
+      "kind": "def",
+      "statement": "(e : C ≃* C) → X →* ↥(pair e)",
+      "deps": [
+        "Twin.A",
+        "Twin.C",
+        "Twin.N",
+        "Twin.X",
+        "Twin.Y",
+        "Twin.pair",
+        "Twin.px",
+        "Twin.rotation",
+        "Twin.ty"
+      ]
+    },
+    {
+      "id": "Twin.ay",
+      "kind": "def",
+      "statement": "(e : C ≃* C) → Y →* ↥(pair e)",
+      "deps": [
+        "Twin.A",
+        "Twin.C",
+        "Twin.N",
+        "Twin.X",
+        "Twin.Y",
+        "Twin.pair",
+        "Twin.py",
+        "Twin.rotation",
+        "Twin.tx"
+      ]
+    },
+    {
+      "id": "Twin.bx",
+      "kind": "def",
+      "statement": "(e : C ≃* C) → ↥(pair e) →* X",
+      "deps": [
+        "Twin.A",
+        "Twin.C",
+        "Twin.N",
+        "Twin.X",
+        "Twin.Y",
+        "Twin.k",
+        "Twin.pair",
+        "Twin.rotation"
+      ]
+    },
+    {
+      "id": "Twin.byy",
+      "kind": "def",
+      "statement": "(e : C ≃* C) → ↥(pair e) →* Y",
+      "deps": [
+        "Twin.A",
+        "Twin.C",
+        "Twin.N",
+        "Twin.X",
+        "Twin.Y",
+        "Twin.k",
+        "Twin.pair",
+        "Twin.rotation"
+      ]
+    },
+    {
+      "id": "Twin.cardPair",
+      "kind": "theorem",
+      "statement": "∀ (e : C ≃* C), Nat.card ↥(pair e) = 273",
+      "deps": [
+        "Twin.A",
+        "Twin.C",
+        "Twin.N",
+        "Twin.X",
+        "Twin.Y",
+        "Twin.pair",
+        "Twin.rotation",
+        "Twin.splitPair"
+      ]
+    },
+    {
+      "id": "Twin.cardX",
+      "kind": "theorem",
+      "statement": "Nat.card X = 21",
+      "deps": [
+        "Twin.C",
+        "Twin.N",
+        "Twin.X",
+        "Twin.rotation"
+      ]
+    },
+    {
+      "id": "Twin.cardY",
+      "kind": "theorem",
+      "statement": "Nat.card Y = 39",
+      "deps": [
+        "Twin.C",
+        "Twin.N",
+        "Twin.Y",
+        "Twin.rotation"
+      ]
+    },
+    {
+      "id": "Twin.compM",
+      "kind": "theorem",
+      "statement": "∀ {D E F : Type} [inst : Group D] [inst_1 : Group E] [inst_2 : Group F] (g : E →* F) (f : D →* E) (n : ℕ)\n  (z : ↑(H D n)),\n  (ConcreteCategory.hom (M g n)) ((ConcreteCategory.hom (M f n)) z) = (ConcreteCategory.hom (M (g.comp f) n)) z",
+      "deps": [
+        "Twin.H",
+        "Twin.M"
+      ]
+    },
+    {
+      "id": "Twin.compare",
+      "kind": "theorem",
+      "statement": "∀ {D : Type} [inst : Group D] (e : C ≃* C) (i : A →* D) (n : ℕ),\n  Function.Surjective ⇑(ConcreteCategory.hom (M i n)) →\n    (∀ (z : ↑(H A n)),\n        (ConcreteCategory.hom (M i n)) z = 0 ↔\n          ∃ t, z = (ConcreteCategory.hom (M j n)) t ∧ (ConcreteCategory.hom (M q n)) t = 0) →\n      IsIso (M (i.comp (k e)) n)",
+      "deps": [
+        "Twin.A",
+        "Twin.C",
+        "Twin.H",
+        "Twin.M",
+        "Twin.N",
+        "Twin.T",
+        "Twin.X",
+        "Twin.Y",
+        "Twin.compM",
+        "Twin.j",
+        "Twin.k",
+        "Twin.l",
+        "Twin.pair",
+        "Twin.patch",
+        "Twin.patch_j",
+        "Twin.patch_k",
+        "Twin.q",
+        "Twin.retractM",
+        "Twin.rotation",
+        "Twin.spans",
+        "Twin.topPair"
+      ]
+    },
+    {
+      "id": "Twin.d",
+      "kind": "def",
+      "statement": "(e : C ≃* C) → ↥(pair e) →* C",
+      "deps": [
+        "Twin.A",
+        "Twin.C",
+        "Twin.N",
+        "Twin.T",
+        "Twin.X",
+        "Twin.Y",
+        "Twin.k",
+        "Twin.pair",
+        "Twin.q",
+        "Twin.r",
+        "Twin.rotation"
+      ]
+    },
+    {
+      "id": "Twin.distinct",
+      "kind": "theorem",
+      "statement": "¬Nonempty (↥(pair plus) ≃* ↥(pair minus))",
+      "deps": [
+        "Twin.A",
+        "Twin.C",
+        "Twin.N",
+        "Twin.X",
+        "Twin.Y",
+        "Twin.acts",
+        "Twin.gen",
+        "Twin.minus",
+        "Twin.pair",
+        "Twin.plus",
+        "Twin.rotation",
+        "Twin.topPair",
+        "Twin.u",
+        "Twin.v"
+      ]
+    },
+    {
+      "id": "Twin.finX",
+      "kind": "theorem",
+      "statement": "Finite X",
+      "deps": [
+        "Twin.C",
+        "Twin.N",
+        "Twin.X",
+        "Twin.rotation"
+      ]
+    },
+    {
+      "id": "Twin.finY",
+      "kind": "theorem",
+      "statement": "Finite Y",
+      "deps": [
+        "Twin.C",
+        "Twin.N",
+        "Twin.Y",
+        "Twin.rotation"
+      ]
+    },
+    {
+      "id": "Twin.finitePair",
+      "kind": "theorem",
+      "statement": "∀ (e : C ≃* C), Finite ↥(pair e)",
+      "deps": [
+        "Twin.A",
+        "Twin.C",
+        "Twin.N",
+        "Twin.X",
+        "Twin.Y",
+        "Twin.pair",
+        "Twin.rotation",
+        "Twin.splitPair"
+      ]
+    },
+    {
+      "id": "Twin.gen",
+      "kind": "def",
+      "statement": "C",
+      "deps": [
+        "Twin.C"
+      ]
+    },
+    {
+      "id": "Twin.j",
+      "kind": "def",
+      "statement": "T →* A",
+      "deps": [
+        "Twin.A",
+        "Twin.C",
+        "Twin.N",
+        "Twin.T",
+        "Twin.X",
+        "Twin.Y",
+        "Twin.rotation",
+        "Twin.tx",
+        "Twin.ty"
+      ]
+    },
+    {
+      "id": "Twin.j_inj",
+      "kind": "theorem",
+      "statement": "Function.Injective ⇑j",
+      "deps": [
+        "Twin.A",
+        "Twin.C",
+        "Twin.N",
+        "Twin.T",
+        "Twin.X",
+        "Twin.Y",
+        "Twin.j",
+        "Twin.r",
+        "Twin.rotation"
+      ]
+    },
+    {
+      "id": "Twin.k",
+      "kind": "def",
+      "statement": "(e : C ≃* C) → ↥(pair e) →* A",
+      "deps": [
+        "Twin.A",
+        "Twin.C",
+        "Twin.N",
+        "Twin.X",
+        "Twin.Y",
+        "Twin.pair",
+        "Twin.rotation"
+      ]
+    },
+    {
+      "id": "Twin.l",
+      "kind": "def",
+      "statement": "C ≃* C → C →* T",
+      "deps": [
+        "Twin.C",
+        "Twin.T"
+      ]
+    },
+    {
+      "id": "Twin.minus",
+      "kind": "def",
+      "statement": "C ≃* C",
+      "deps": [
+        "Twin.C"
+      ]
+    },
+    {
+      "id": "Twin.pair",
+      "kind": "def",
+      "statement": "C ≃* C → Subgroup A",
+      "deps": [
+        "Twin.A",
+        "Twin.C",
+        "Twin.N",
+        "Twin.X",
+        "Twin.Y",
+        "Twin.rotation"
+      ]
+    },
+    {
+      "id": "Twin.patch",
+      "kind": "def",
+      "statement": "(e : C ≃* C) → (n : ℕ) → ↑(H A n) →+ ↑(H (↥(pair e)) n)",
+      "deps": [
+        "Twin.A",
+        "Twin.C",
+        "Twin.H",
+        "Twin.M",
+        "Twin.N",
+        "Twin.X",
+        "Twin.Y",
+        "Twin.ax",
+        "Twin.ay",
+        "Twin.pair",
+        "Twin.r",
+        "Twin.rotation",
+        "Twin.topPair"
+      ]
+    },
+    {
+      "id": "Twin.patch_apply",
+      "kind": "theorem",
+      "statement": "∀ (e : C ≃* C) (n : ℕ) (z : ↑(H A n)),\n  (patch e n) z =\n    (ConcreteCategory.hom (M (ax e) n)) ((ConcreteCategory.hom (M (MonoidHom.fst X Y) n)) z) +\n        (ConcreteCategory.hom (M (ay e) n)) ((ConcreteCategory.hom (M (MonoidHom.snd X Y) n)) z) -\n      (ConcreteCategory.hom (M (topPair e) n))\n        ((ConcreteCategory.hom (M (e.symm.toMonoidHom.comp ((MonoidHom.snd C C).comp r)) n)) z)",
+      "deps": [
+        "Twin.A",
+        "Twin.C",
+        "Twin.H",
+        "Twin.M",
+        "Twin.N",
+        "Twin.X",
+        "Twin.Y",
+        "Twin.ax",
+        "Twin.ay",
+        "Twin.pair",
+        "Twin.patch",
+        "Twin.r",
+        "Twin.rotation",
+        "Twin.topPair"
+      ]
+    },
+    {
+      "id": "Twin.patch_j",
+      "kind": "theorem",
+      "statement": "∀ (e : C ≃* C) (n : ℕ) (z : ↑(H T n)),\n  (patch e n) ((ConcreteCategory.hom (M j n)) z) =\n    (ConcreteCategory.hom (M (topPair e) n)) ((ConcreteCategory.hom (M q n)) z)",
+      "deps": [
+        "Twin.A",
+        "Twin.C",
+        "Twin.H",
+        "Twin.M",
+        "Twin.N",
+        "Twin.T",
+        "Twin.X",
+        "Twin.Y",
+        "Twin.ax",
+        "Twin.ay",
+        "Twin.compM",
+        "Twin.j",
+        "Twin.pair",
+        "Twin.patch",
+        "Twin.patch_apply",
+        "Twin.q",
+        "Twin.r",
+        "Twin.rotation",
+        "Twin.topPair"
+      ]
+    },
+    {
+      "id": "Twin.patch_k",
+      "kind": "theorem",
+      "statement": "∀ (e : C ≃* C) (n : ℕ) (z : ↑(H (↥(pair e)) n)), (patch e n) ((ConcreteCategory.hom (M (k e) n)) z) = z",
+      "deps": [
+        "Twin.A",
+        "Twin.C",
+        "Twin.H",
+        "Twin.M",
+        "Twin.N",
+        "Twin.X",
+        "Twin.Y",
+        "Twin.ax",
+        "Twin.ay",
+        "Twin.cardPair",
+        "Twin.cardX",
+        "Twin.cardY",
+        "Twin.finX",
+        "Twin.finY",
+        "Twin.finitePair",
+        "Twin.k",
+        "Twin.pair",
+        "Twin.patch",
+        "Twin.patch_x",
+        "Twin.patch_y",
+        "Twin.rotation",
+        "Twin.transfer"
+      ]
+    },
+    {
+      "id": "Twin.patch_x",
+      "kind": "theorem",
+      "statement": "∀ (e : C ≃* C) (n : ℕ) (z : ↑(H X n)),\n  (patch e n) ((ConcreteCategory.hom (M (k e) n)) ((ConcreteCategory.hom (M (ax e) n)) z)) =\n    (ConcreteCategory.hom (M (ax e) n)) z",
+      "deps": [
+        "Twin.A",
+        "Twin.C",
+        "Twin.H",
+        "Twin.M",
+        "Twin.N",
+        "Twin.X",
+        "Twin.Y",
+        "Twin.ax",
+        "Twin.ay",
+        "Twin.compM",
+        "Twin.k",
+        "Twin.pair",
+        "Twin.patch",
+        "Twin.patch_apply",
+        "Twin.px",
+        "Twin.r",
+        "Twin.retractM",
+        "Twin.rotation",
+        "Twin.topPair"
+      ]
+    },
+    {
+      "id": "Twin.patch_y",
+      "kind": "theorem",
+      "statement": "∀ (e : C ≃* C) (n : ℕ) (z : ↑(H Y n)),\n  (patch e n) ((ConcreteCategory.hom (M (k e) n)) ((ConcreteCategory.hom (M (ay e) n)) z)) =\n    (ConcreteCategory.hom (M (ay e) n)) z",
+      "deps": [
+        "Twin.A",
+        "Twin.C",
+        "Twin.H",
+        "Twin.M",
+        "Twin.N",
+        "Twin.X",
+        "Twin.Y",
+        "Twin.ax",
+        "Twin.ay",
+        "Twin.compM",
+        "Twin.k",
+        "Twin.pair",
+        "Twin.patch",
+        "Twin.patch_apply",
+        "Twin.r",
+        "Twin.retractM",
+        "Twin.rotation",
+        "Twin.topPair"
+      ]
+    },
+    {
+      "id": "Twin.plus",
+      "kind": "def",
+      "statement": "C ≃* C",
+      "deps": [
+        "Twin.C"
+      ]
+    },
+    {
+      "id": "Twin.px",
+      "kind": "def",
+      "statement": "X →* C",
+      "deps": [
+        "Twin.C",
+        "Twin.N",
+        "Twin.X",
+        "Twin.rotation"
+      ]
+    },
+    {
+      "id": "Twin.py",
+      "kind": "def",
+      "statement": "Y →* C",
+      "deps": [
+        "Twin.C",
+        "Twin.N",
+        "Twin.Y",
+        "Twin.rotation"
+      ]
+    },
+    {
+      "id": "Twin.q",
+      "kind": "def",
+      "statement": "T →* C",
+      "deps": [
+        "Twin.C",
+        "Twin.T"
+      ]
+    },
+    {
+      "id": "Twin.r",
+      "kind": "def",
+      "statement": "A →* T",
+      "deps": [
+        "Twin.A",
+        "Twin.C",
+        "Twin.N",
+        "Twin.T",
+        "Twin.X",
+        "Twin.Y",
+        "Twin.px",
+        "Twin.py",
+        "Twin.rotation"
+      ]
+    },
+    {
+      "id": "Twin.retractM",
+      "kind": "theorem",
+      "statement": "∀ {D E : Type} [inst : Group D] [inst_1 : Group E] (g : E →* D) (f : D →* E),\n  (∀ (x : D), g (f x) = x) →\n    ∀ (n : ℕ) (z : ↑(H D n)), (ConcreteCategory.hom (M g n)) ((ConcreteCategory.hom (M f n)) z) = z",
+      "deps": [
+        "Twin.H",
+        "Twin.M",
+        "Twin.compM"
+      ]
+    },
+    {
+      "id": "Twin.rotation",
+      "kind": "def",
+      "statement": "{p : ℕ} → [NeZero p] → (r : ZMod p) → r ^ 3 = 1 → C →* MulAut (N p)",
+      "deps": [
+        "Twin.C",
+        "Twin.N"
+      ]
+    },
+    {
+      "id": "Twin.rotation.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [inst : NeZero p] (r r_1 : ZMod p) (e_r : r = r_1) (hr : r ^ 3 = 1), Twin.rotation r hr = Twin.rotation r_1 ⋯",
+      "deps": [
+        "Twin.C",
+        "Twin.N",
+        "Twin.rotation"
+      ]
+    },
+    {
+      "id": "Twin.spans",
+      "kind": "theorem",
+      "statement": "∀ (e : C ≃* C) (n : ℕ) (z : ↑(H A n)),\n  ∃ x t, z = (ConcreteCategory.hom (M j n)) t - (ConcreteCategory.hom (M (k e) n)) x",
+      "deps": [
+        "Twin.A",
+        "Twin.C",
+        "Twin.H",
+        "Twin.M",
+        "Twin.N",
+        "Twin.T",
+        "Twin.X",
+        "Twin.Y",
+        "Twin.cardPair",
+        "Twin.cardX",
+        "Twin.cardY",
+        "Twin.finX",
+        "Twin.finY",
+        "Twin.finitePair",
+        "Twin.j",
+        "Twin.j_inj",
+        "Twin.k",
+        "Twin.pair",
+        "Twin.rotation",
+        "Twin.transfer"
+      ]
+    },
+    {
+      "id": "Twin.splitPair",
+      "kind": "def",
+      "statement": "(e : C ≃* C) → ↥(pair e) ≃ N 7 × N 13 × C",
+      "deps": [
+        "Twin.A",
+        "Twin.C",
+        "Twin.N",
+        "Twin.X",
+        "Twin.Y",
+        "Twin.pair",
+        "Twin.rotation"
+      ]
+    },
+    {
+      "id": "Twin.topPair",
+      "kind": "def",
+      "statement": "(e : C ≃* C) → C →* ↥(pair e)",
+      "deps": [
+        "Twin.A",
+        "Twin.C",
+        "Twin.N",
+        "Twin.X",
+        "Twin.Y",
+        "Twin.pair",
+        "Twin.rotation"
+      ]
+    },
+    {
+      "id": "Twin.transfer",
+      "kind": "theorem",
+      "statement": "∀ {D E : Type} [inst : Group D] [inst_1 : Group E] [Finite D] [Finite E] (f : D →* E),\n  Function.Injective ⇑f →\n    ∀ (m : ℕ), Nat.card E = m * Nat.card D → ∀ (n : ℕ) (z : ↑(H E n)), ∃ x, (ConcreteCategory.hom (M f n)) x = m • z",
+      "deps": [
+        "Twin.Bar.transferAux",
+        "Twin.H",
+        "Twin.M"
+      ]
+    },
+    {
+      "id": "Twin.tx",
+      "kind": "def",
+      "statement": "C →* X",
+      "deps": [
+        "Twin.C",
+        "Twin.N",
+        "Twin.X",
+        "Twin.rotation"
+      ]
+    },
+    {
+      "id": "Twin.ty",
+      "kind": "def",
+      "statement": "C →* Y",
+      "deps": [
+        "Twin.C",
+        "Twin.N",
+        "Twin.Y",
+        "Twin.rotation"
+      ]
+    },
+    {
+      "id": "Twin.u",
+      "kind": "def",
+      "statement": "↥(pair minus)",
+      "deps": [
+        "Twin.A",
+        "Twin.C",
+        "Twin.N",
+        "Twin.X",
+        "Twin.Y",
+        "Twin.minus",
+        "Twin.pair",
+        "Twin.rotation"
+      ]
+    },
+    {
+      "id": "Twin.v",
+      "kind": "def",
+      "statement": "↥(pair minus)",
+      "deps": [
+        "Twin.A",
+        "Twin.C",
+        "Twin.N",
+        "Twin.X",
+        "Twin.Y",
+        "Twin.minus",
+        "Twin.pair",
+        "Twin.rotation"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelCommMonoid.toAddCancelMonoid",
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCancelMonoid.toAddRightCancelMonoid",
+    "AddCommGroup",
+    "AddCommGroup.toAddCommMonoid",
+    "AddCommGroup.toAddGroup",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommGroup.toIntModule",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid.toAddCommSemigroup",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.toSubNegMonoid",
+    "AddGroup.toSubtractionMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoid.toNSMul",
+    "AddMonoidHom",
+    "AddMonoidHom.instAddMonoidHomClass",
+    "AddMonoidHom.instFunLike",
+    "AddMonoidHom.mk",
+    "AddMonoidHomClass.toZeroHomClass",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddRightCancelMonoid.toAddRightCancelSemigroup",
+    "AddRightCancelSemigroup.toAddSemigroup",
+    "AddRightCancelSemigroup.toIsRightCancelAdd",
+    "AddSemigroup.toAdd",
+    "AddSubmonoidClass.toZeroMemClass",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.casesOn",
+    "Bool.false",
+    "Bool.rec",
+    "Bool.true",
+    "Bot.bot",
+    "CancelMonoid.toRightCancelMonoid",
+    "CategoryTheory.Category.comp_id",
+    "CategoryTheory.Category.id_comp",
+    "CategoryTheory.Category.toCategoryStruct",
+    "CategoryTheory.CategoryStruct.comp",
+    "CategoryTheory.CategoryStruct.id",
+    "CategoryTheory.CategoryStruct.toQuiver",
+    "CategoryTheory.CategoryWithHomology.hasHomology",
+    "CategoryTheory.ConcreteCategory.hom",
+    "CategoryTheory.ConcreteCategory.isIso_iff_bijective",
+    "CategoryTheory.IsIso",
+    "CategoryTheory.Limits.HasZeroMorphisms.zero",
+    "CategoryTheory.Mono",
+    "CategoryTheory.Preadditive.preadditiveHasZeroMorphisms",
+    "CategoryTheory.ReflQuiver.toQuiver",
+    "CategoryTheory.ShortComplex",
+    "CategoryTheory.ShortComplex.Exact",
+    "CategoryTheory.ShortComplex.Exact.moduleCat_range_eq_ker",
+    "CategoryTheory.ShortComplex.X₁",
+    "CategoryTheory.ShortComplex.X₂",
+    "CategoryTheory.ShortComplex.X₃",
+    "CategoryTheory.ShortComplex.exact_of_g_is_cokernel",
+    "CategoryTheory.ShortComplex.f",
+    "CategoryTheory.ShortComplex.g",
+    "CategoryTheory.ShortComplex.mk",
+    "CategoryTheory.cancel_epi",
+    "CategoryTheory.catToReflQuiver",
+    "CategoryTheory.categoryWithHomology_of_abelian",
+    "ChainComplex",
+    "ChainComplex.next_nat_succ",
+    "ChainComplex.prev",
+    "Classical.choose",
+    "Classical.choose_spec",
+    "Classical.propDecidable",
+    "CommRing.toCommSemiring",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemiring.toSemiring",
+    "Commute",
+    "Commute.eq",
+    "CompTriple.comp_eq",
+    "CompTriple.instId_comp",
+    "CompTriple.instIsIdId",
+    "CompleteLattice.toConditionallyCompleteLattice",
+    "ComplexShape.down",
+    "ComplexShape.next",
+    "ComplexShape.prev",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLattice.toLattice",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "Countable",
+    "Countable.of_linearOrder_locallyFiniteOrder",
+    "DFunLike.coe",
+    "DFunLike.congr_fun",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.casesOn",
+    "Decidable.decide",
+    "Distrib.leftDistribClass",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DistribMulAction.toDistribSMul",
+    "DistribMulActionSemiHomClass.toAddMonoidHomClass",
+    "DistribSMul.toSMulZeroClass",
+    "DivInvMonoid.toInv",
+    "DivInvMonoid.toMonoid",
+    "DivInvOneMonoid.toInvOneClass",
+    "DivisionMonoid.toDivInvMonoid",
+    "DivisionMonoid.toDivInvOneMonoid",
+    "DivisionMonoid.toInvolutiveInv",
+    "DivisionRing.toRing",
+    "DivisionSemiring.toSemiring",
+    "Eq",
+    "Eq.casesOn",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Equiv",
+    "Equiv.Perm",
+    "Equiv.Perm.instMul",
+    "Equiv.Perm.mul_apply",
+    "Equiv.Perm.permGroup",
+    "Equiv.Perm.subtypePerm",
+    "Equiv.Perm.viaEmbeddingHom",
+    "Equiv.Perm.viaEmbeddingHom_injective",
+    "Equiv.Perm.viaEmbedding_apply",
+    "Equiv.Perm.viaEmbedding_apply_of_notMem",
+    "Equiv.apply_symm_apply",
+    "Equiv.ext",
+    "Equiv.injective",
+    "Equiv.instEquivLike",
+    "Equiv.mk",
+    "Equiv.mk.congr_simp",
+    "Equiv.sum_comp",
+    "Equiv.symm",
+    "Equiv.symm_apply_apply",
+    "Equiv.toFun",
+    "EquivLike.toFunLike",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Field.toDivisionRing",
+    "Field.toSemifield",
+    "Fin",
+    "Fin.cases",
+    "Fin.castSucc",
+    "Fin.cons",
+    "Fin.cons_comp_succ",
+    "Fin.cons_self_tail",
+    "Fin.cons_succ",
+    "Fin.cons_zero",
+    "Fin.contractNth",
+    "Fin.fintype",
+    "Fin.instOfNat",
+    "Fin.instUnique",
+    "Fin.instUnique._proof_1",
+    "Fin.isEmpty'",
+    "Fin.partialProd",
+    "Fin.partialProd_contractNth",
+    "Fin.partialProd_left_inv",
+    "Fin.partialProd_right_inv",
+    "Fin.partialProd_succ'",
+    "Fin.succ",
+    "Fin.succAbove",
+    "Fin.succAbove_ne_zero_zero",
+    "Fin.succ_ne_zero._simp_1",
+    "Fin.succ_succAbove_succ",
+    "Fin.sum_univ_succ",
+    "Fin.sum_univ_two",
+    "Fin.tail",
+    "Fin.val",
+    "Fin.val_eq_zero",
+    "Finite",
+    "Finite.instProd",
+    "Finite.of_fintype",
+    "Finite.of_injective",
+    "Finite.to_countable",
+    "Finset",
+    "Finset.biUnion",
+    "Finset.card",
+    "Finset.card_singleton",
+    "Finset.card_univ",
+    "Finset.image",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.le_sup",
+    "Finset.mem_biUnion",
+    "Finset.mem_image",
+    "Finset.mem_univ",
+    "Finset.sum",
+    "Finset.sum_congr",
+    "Finset.sum_const",
+    "Finset.sum_neg_distrib",
+    "Finset.sum_sub_distrib",
+    "Finset.sup",
+    "Finset.univ",
+    "Finset.univ_unique",
+    "Finsupp",
+    "Finsupp.distribSMul",
+    "Finsupp.induction_linear",
+    "Finsupp.instAdd",
+    "Finsupp.instAddCommGroup",
+    "Finsupp.instAddCommMonoid",
+    "Finsupp.instAddGroup",
+    "Finsupp.instAddMonoid",
+    "Finsupp.instAddZeroClass",
+    "Finsupp.instFunLike",
+    "Finsupp.instIntSMul",
+    "Finsupp.instNatSMul",
+    "Finsupp.instNeg",
+    "Finsupp.instSub",
+    "Finsupp.instZero",
+    "Finsupp.linearCombination",
+    "Finsupp.linearCombination_single",
+    "Finsupp.module",
+    "Finsupp.single",
+    "Finsupp.smulZeroClass",
+    "Finsupp.smul_single",
+    "Finsupp.smul_single_one",
+    "Finsupp.sum",
+    "Finsupp.sum_single",
+    "Finsupp.support",
+    "Fintype",
+    "Fintype.card",
+    "Fintype.card_multiplicative",
+    "Fintype.decidableForallFintype",
+    "Fintype.ofFinite",
+    "Function.Bijective",
+    "Function.Embedding",
+    "Function.Embedding.injective",
+    "Function.Embedding.mk",
+    "Function.Embedding.trans",
+    "Function.Injective",
+    "Function.Injective.comp",
+    "Function.LeftInverse",
+    "Function.LeftInverse.id",
+    "Function.LeftInverse.injective",
+    "Function.RightInverse",
+    "Function.Surjective",
+    "Function.comp",
+    "Function.hasSMul",
+    "Function.instFunLikeEmbedding",
+    "Function.invFun",
+    "Function.invFun_eq",
+    "Function.leftInverse_invFun",
+    "GT.gt",
+    "Group",
+    "Group.instTorsor",
+    "Group.toCancelMonoid",
+    "Group.toDivInvMonoid",
+    "Group.toDivisionMonoid",
+    "HAdd.hAdd",
+    "HEq",
+    "HEq.refl",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSMul.hSMul",
+    "HSub.hSub",
+    "HasDistribNeg.toInvolutiveNeg",
+    "HasQuotient.Quotient",
+    "HomologicalComplex.Hom.f",
+    "HomologicalComplex.X",
+    "HomologicalComplex.cycles",
+    "HomologicalComplex.cyclesMap",
+    "HomologicalComplex.cyclesMap_i",
+    "HomologicalComplex.d",
+    "HomologicalComplex.homology",
+    "HomologicalComplex.homologyIsCokernel",
+    "HomologicalComplex.homologyπ",
+    "HomologicalComplex.iCycles",
+    "HomologicalComplex.iCycles_d",
+    "HomologicalComplex.instCategory",
+    "HomologicalComplex.instMonoICycles",
+    "HomologicalComplex.sc",
+    "HomologicalComplex.toCycles",
+    "HomologicalComplex.toCycles_comp_homologyπ",
+    "HomologicalComplex.toCycles_i",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Infinite",
+    "Infinite.of_injective",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.decLe",
+    "Int.decLt",
+    "Int.infinite",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddCommMonoid",
+    "Int.instAddGroup",
+    "Int.instAddMonoid",
+    "Int.instCharZero",
+    "Int.instCommRing",
+    "Int.instCommSemiring",
+    "Int.instConditionallyCompleteLinearOrder",
+    "Int.instDecidableEq",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instLinearOrder",
+    "Int.instLocallyFiniteOrder",
+    "Int.instMax",
+    "Int.instMonoid",
+    "Int.instMul",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSemiring",
+    "Int.instStarOrderedRing",
+    "Int.instStarRing",
+    "Int.instSub",
+    "Int.lt_or_gt_of_ne",
+    "Int.max_def",
+    "Int.natCast_add",
+    "Int.natCast_nonneg",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "Inv.inv",
+    "InvOneClass.toInv",
+    "InvOneClass.toOne",
+    "InvolutiveInv.toInv",
+    "InvolutiveNeg.toNeg",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsRightCancelAdd",
+    "LE.le",
+    "LE.le.trans",
+    "LT.lt",
+    "LT.lt.not_ge",
+    "Lattice.toSemilatticeInf",
+    "Lattice.toSemilatticeSup",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.le_of_not_lt",
+    "Lean.Omega.Int.lt_of_not_le",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_max",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.Prod.fst_mk",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.ite_disjunction",
+    "Lean.Omega.tidy_sat",
+    "LinearMap",
+    "LinearMap.addCommMonoid",
+    "LinearMap.comp",
+    "LinearMap.comp_apply",
+    "LinearMap.congr_fun",
+    "LinearMap.ext",
+    "LinearMap.id",
+    "LinearMap.id_apply",
+    "LinearMap.instFunLike",
+    "LinearMap.instSub",
+    "LinearMap.instZero",
+    "LinearMap.ker",
+    "LinearMap.mem_ker",
+    "LinearMap.range",
+    "LinearMap.semilinearMapClass",
+    "LinearMap.sub_apply",
+    "LinearMap.sum_apply",
+    "LinearOrder.toPartialOrder",
+    "List.cons",
+    "List.nil",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isInt_sub",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_lt_false",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Tactic.Abel.const_add_termg",
+    "Mathlib.Tactic.Abel.subst_into_addg",
+    "Mathlib.Tactic.Abel.subst_into_negg",
+    "Mathlib.Tactic.Abel.subst_into_smul_upcast",
+    "Mathlib.Tactic.Abel.term_add_constg",
+    "Mathlib.Tactic.Abel.term_add_termg",
+    "Mathlib.Tactic.Abel.term_atomg",
+    "Mathlib.Tactic.Abel.term_neg",
+    "Mathlib.Tactic.Abel.term_smulg",
+    "Mathlib.Tactic.Abel.termg",
+    "Mathlib.Tactic.Abel.unfold_sub",
+    "Mathlib.Tactic.Abel.zero_smulg",
+    "Mathlib.Tactic.Abel.zero_termg",
+    "Max.max",
+    "Membership",
+    "Membership.mem",
+    "Min.min",
+    "Module.End.instSemiring",
+    "Module.toDistribMulAction",
+    "ModuleCat",
+    "ModuleCat.Hom",
+    "ModuleCat.Hom.hom",
+    "ModuleCat.abelian",
+    "ModuleCat.carrier",
+    "ModuleCat.instConcreteCategoryLinearMapIdCarrier",
+    "ModuleCat.instPreadditive",
+    "ModuleCat.instReflectsIsomorphismsForgetLinearMapIdCarrier",
+    "ModuleCat.isAddCommGroup",
+    "ModuleCat.isModule",
+    "ModuleCat.moduleCategory",
+    "ModuleCat.mono_iff_injective",
+    "ModuleCat.of",
+    "Monoid",
+    "Monoid.PushoutI",
+    "Monoid.PushoutI.base",
+    "Monoid.PushoutI.induction_on",
+    "Monoid.PushoutI.instGroup",
+    "Monoid.PushoutI.lift",
+    "Monoid.PushoutI.lift_of",
+    "Monoid.PushoutI.monoid",
+    "Monoid.PushoutI.of",
+    "Monoid.PushoutI.of_apply_eq_base",
+    "Monoid.PushoutI.of_comp_eq_base",
+    "Monoid.PushoutI.of_injective",
+    "Monoid.toMulAction",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "Monoid.toSemigroup",
+    "MonoidHom",
+    "MonoidHom.codRestrict",
+    "MonoidHom.comp",
+    "MonoidHom.ext",
+    "MonoidHom.fst",
+    "MonoidHom.id",
+    "MonoidHom.id_apply",
+    "MonoidHom.inl",
+    "MonoidHom.inr",
+    "MonoidHom.instFunLike",
+    "MonoidHom.instMonoidHomClass",
+    "MonoidHom.map_one",
+    "MonoidHom.mk",
+    "MonoidHom.prod",
+    "MonoidHom.prodMap",
+    "MonoidHom.range",
+    "MonoidHom.snd",
+    "MonoidHomClass.toMonoidHom",
+    "MonoidHomClass.toMulHomClass",
+    "MonoidHomClass.toOneHomClass",
+    "MulAction.Quotient.mk_smul_out",
+    "MulAction.left_quotientAction",
+    "MulAction.quotient",
+    "MulAction.toPerm",
+    "MulAction.toPermHom",
+    "MulAction.toPerm_injective",
+    "MulAction.toSemigroupAction",
+    "MulAut",
+    "MulAut.instGroup",
+    "MulEquiv",
+    "MulEquiv.apply_symm_apply",
+    "MulEquiv.ext",
+    "MulEquiv.injective",
+    "MulEquiv.instEquivLike",
+    "MulEquiv.instMulEquivClass",
+    "MulEquiv.inv",
+    "MulEquiv.map_one",
+    "MulEquiv.mk",
+    "MulEquiv.refl",
+    "MulEquiv.symm",
+    "MulEquiv.symm_apply_apply",
+    "MulEquiv.toEquiv",
+    "MulEquiv.toMonoidHom",
+    "MulEquivClass.instMonoidHomClass",
+    "MulMemClass.mul_mem",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.toSMulWithZero",
+    "MulZeroClass.toZero",
+    "MulZeroOneClass.toMulOneClass",
+    "MulZeroOneClass.toMulZeroClass",
+    "Multiplicative",
+    "Multiplicative.divisionCommMonoid",
+    "Multiplicative.divisionMonoid",
+    "Multiplicative.fintype",
+    "Multiplicative.group",
+    "Multiplicative.inv",
+    "Multiplicative.involutiveInv",
+    "Multiplicative.linearOrder",
+    "Multiplicative.mul",
+    "Multiplicative.mulOneClass",
+    "Multiplicative.ofAdd",
+    "Multiplicative.toAdd",
+    "NPow.toPow",
+    "NSMul.toSMul",
+    "Nat",
+    "Nat.AtLeastTwo",
+    "Nat.Simproc.add_eq_add_le",
+    "Nat.add_left_cancel_iff._simp_1",
+    "Nat.card",
+    "Nat.card_congr",
+    "Nat.card_eq_fintype_card",
+    "Nat.card_pos",
+    "Nat.card_prod",
+    "Nat.card_range_of_injective",
+    "Nat.casesAuxOn",
+    "Nat.cast",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.eq_of_mul_eq_mul_right",
+    "Nat.fact_prime_three",
+    "Nat.instAddCancelCommMonoid",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instLattice",
+    "Nat.instLinearOrder",
+    "Nat.instMax",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instOne",
+    "Nat.instOrderBot",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.le_add_right",
+    "Nat.le_of_not_lt",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.lt_succ_of_lt",
+    "Nat.mod_succ",
+    "Nat.recAux",
+    "Nat.strong_induction_on",
+    "Nat.zero_lt_one",
+    "Ne",
+    "NeZero",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalCommRing.toNonUnitalCommSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalCommSemiring.toNonUnitalSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocRing.toHasDistribNeg",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toAddCommMonoid",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "NonUnitalNonAssocSemiring.toDistribSMul",
+    "NonUnitalSemiring.toSemigroupWithZero",
+    "Nonempty",
+    "Nonempty.casesOn",
+    "Nonempty.intro",
+    "Nonempty.some",
+    "Not",
+    "OMA.S_mo_238770.IsIntegralHomologyEquiv",
+    "OfNat.ofNat",
+    "One.toOfNat1",
+    "OneHom.mk",
+    "OneHom.toFun",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "OrderBot.toBot",
+    "PartialOrder.toPreorder",
+    "Pi.mulAction",
+    "Pi.uniqueOfIsEmpty",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.casesOn",
+    "Prod.ext",
+    "Prod.fst",
+    "Prod.infinite_of_right",
+    "Prod.instDivisionMonoid",
+    "Prod.instGroup",
+    "Prod.instInv",
+    "Prod.instMonoid",
+    "Prod.instMul",
+    "Prod.instMulOneClass",
+    "Prod.instOne",
+    "Prod.instSemigroup",
+    "Prod.mk",
+    "Prod.mk.eta",
+    "Prod.mk.injEq",
+    "Prod.snd",
+    "Quiver.Hom",
+    "Quotient.out",
+    "QuotientGroup.eq",
+    "QuotientGroup.instHasQuotientSubgroup",
+    "QuotientGroup.leftRel",
+    "QuotientGroup.mk",
+    "QuotientGroup.mk_mul_of_mem",
+    "QuotientGroup.mk_out_eq_mul",
+    "QuotientGroup.out_eq'",
+    "Rep",
+    "Rep.Hom.hom",
+    "Rep.Hom.toModuleCatHom",
+    "Rep.V",
+    "Rep.hV1",
+    "Rep.hV2",
+    "Rep.instCategory",
+    "Rep.res",
+    "Rep.trivial",
+    "Rep.ρ",
+    "Representation",
+    "Representation.IntertwiningMap",
+    "Representation.IntertwiningMap.instFunLike",
+    "RightCancelMonoid.toRightCancelSemigroup",
+    "RightCancelSemigroup.toIsRightCancelMul",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "RingHom",
+    "RingHom.id",
+    "RingHom.instFunLike",
+    "RingHomCompTriple.ids",
+    "RingHomSurjective.ids",
+    "SMulWithZero.toSMulZeroClass",
+    "SMulZeroClass.toSMul",
+    "SemidirectProduct",
+    "SemidirectProduct.card",
+    "SemidirectProduct.equivProd",
+    "SemidirectProduct.ext",
+    "SemidirectProduct.inl",
+    "SemidirectProduct.inr",
+    "SemidirectProduct.instGroup",
+    "SemidirectProduct.instMul",
+    "SemidirectProduct.instOne",
+    "SemidirectProduct.left",
+    "SemidirectProduct.mk",
+    "SemidirectProduct.mk_eq_inl_mul_inr",
+    "SemidirectProduct.right",
+    "SemidirectProduct.rightHom",
+    "Semifield.toDivisionSemiring",
+    "Semigroup.toMul",
+    "SemigroupAction.mul_smul",
+    "SemigroupAction.toSMul",
+    "SemigroupWithZero.toSemigroup",
+    "SemilatticeInf.toPartialOrder",
+    "SemilatticeSup.toMax",
+    "SemilatticeSup.toPartialOrder",
+    "SemilinearMapClass.distribMulActionSemiHomClass",
+    "SemilinearMapClass.toAddHomClass",
+    "SemilinearMapClass.toMulActionSemiHomClass",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toModule",
+    "Semiring.toMonoid",
+    "Semiring.toNonAssocSemiring",
+    "Set",
+    "Set.instLE",
+    "Set.instMembership",
+    "Set.instSingletonSet",
+    "Set.mem_singleton_iff._simp_1",
+    "Set.ofPred",
+    "Set.range",
+    "SetLike.coe",
+    "SetLike.instMembership",
+    "SetLike.mem_coe",
+    "Singleton.singleton",
+    "StarOrderedRing.toIsOrderedRing",
+    "Std.le_refl._simp_1",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toNeg",
+    "SubNegMonoid.toSub",
+    "SubNegMonoid.toZSMul",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubNegZeroMonoid.toSubNegMonoid",
+    "Subgroup",
+    "Subgroup.finiteIndex_of_finite",
+    "Subgroup.finite_quotient_of_finiteIndex",
+    "Subgroup.index",
+    "Subgroup.index_mul_card",
+    "Subgroup.instSetLike",
+    "Subgroup.instSubgroupClass",
+    "Subgroup.mk",
+    "Subgroup.mul",
+    "Subgroup.one",
+    "Subgroup.subtype",
+    "Subgroup.toGroup",
+    "SubgroupClass.toGroup._proof_6",
+    "SubgroupClass.toSubmonoidClass",
+    "Submodule",
+    "Submodule.Quotient.addCommGroup",
+    "Submodule.Quotient.addCommMonoid",
+    "Submodule.Quotient.addMonoid",
+    "Submodule.Quotient.instZeroQuotient",
+    "Submodule.Quotient.mk",
+    "Submodule.Quotient.module",
+    "Submodule.addSubmonoidClass",
+    "Submodule.add_mem",
+    "Submodule.comap",
+    "Submodule.completeLattice",
+    "Submodule.hasQuotient",
+    "Submodule.instBot",
+    "Submodule.instMin",
+    "Submodule.instOrderBot",
+    "Submodule.instPartialOrder",
+    "Submodule.ker_mkQ",
+    "Submodule.mem_bot",
+    "Submodule.mem_sup",
+    "Submodule.mkQ",
+    "Submodule.neg_mem",
+    "Submodule.setLike",
+    "Submodule.smul_mem",
+    "Submodule.span",
+    "Submodule.span_le",
+    "Submodule.sub_mem",
+    "Submodule.subset_span",
+    "Submodule.sum_mem",
+    "Submodule.zero_mem",
+    "Submonoid.mk",
+    "SubmonoidClass",
+    "SubmonoidClass.toMonoid._proof_5",
+    "Subsemigroup.mk",
+    "Subsingleton.elim",
+    "SubtractionCommMonoid.toAddCommMonoid",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Subtype",
+    "Subtype.countable",
+    "Subtype.ext",
+    "Subtype.instDecidableEq",
+    "Subtype.mk",
+    "Subtype.mk.congr_simp",
+    "Subtype.property",
+    "Subtype.val",
+    "Subtype.val_injective",
+    "Torsor.nonempty",
+    "True",
+    "True.intro",
+    "Unique.instSubsingleton",
+    "ZMod",
+    "ZMod.card",
+    "ZMod.commRing",
+    "ZMod.decidableEq",
+    "ZMod.fintype",
+    "ZMod.inhabited",
+    "ZMod.instField",
+    "ZMod.val",
+    "ZMod.val_add",
+    "ZSMul.toSMul",
+    "Zero.ofOfNat0",
+    "Zero.toOfNat0",
+    "ZeroHom.mk",
+    "ZeroMemClass.zero_mem._simp_1",
+    "addRightReflectLE_of_addLeftReflectLE",
+    "add_neg_cancel",
+    "add_sub_add_comm",
+    "add_sub_assoc",
+    "add_sub_cancel_left",
+    "add_sub_cancel_right",
+    "add_zero",
+    "bot_unique",
+    "congr",
+    "congrArg",
+    "congrArg₂",
+    "congrFun'",
+    "contravariant_lt_of_covariant_le",
+    "dite",
+    "eq_false",
+    "eq_of_heq",
+    "eq_self",
+    "eq_true",
+    "forall_prop_decidable",
+    "funext",
+    "groupHomology",
+    "groupHomology.H0",
+    "groupHomology.H0π",
+    "groupHomology.H0π_comp_map",
+    "groupHomology.chainsMap",
+    "groupHomology.chainsMap_f_single",
+    "groupHomology.cycles",
+    "groupHomology.cycles._proof_1",
+    "groupHomology.cyclesMap",
+    "groupHomology.cyclesMk",
+    "groupHomology.iCycles",
+    "groupHomology.iCycles_mk",
+    "groupHomology.inhomogeneousChains",
+    "groupHomology.inhomogeneousChains.d",
+    "groupHomology.inhomogeneousChains.d_def",
+    "groupHomology.inhomogeneousChains.d_single",
+    "groupHomology.inhomogeneousChainsIso._proof_1",
+    "groupHomology.instEpiModuleCatH0π",
+    "groupHomology.map",
+    "groupHomology.map_comp",
+    "groupHomology.map_id",
+    "groupHomology.π",
+    "groupHomology.π_map",
+    "groupHomology_induction_on",
+    "id",
+    "if_neg",
+    "if_pos",
+    "if_true",
+    "inf_of_le_left",
+    "inferInstance",
+    "instAddNat",
+    "instCountableInt",
+    "instCountableNat",
+    "instCountableProd",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqMultiplicative",
+    "instDecidableEqNat",
+    "instDecidableEqProd",
+    "instDecidableEqSemidirectProduct",
+    "instDecidableFalse",
+    "instDecidableNot",
+    "instDecidableTrue",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instFaithfulSMulOfIsRightCancelMul",
+    "instFiniteMultiplicative",
+    "instHAdd",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSMul",
+    "instHSub",
+    "instInfiniteMultiplicative",
+    "instInhabitedMultiplicative",
+    "instIsRightCancelAddOfAddRightReflectLE",
+    "instLENat",
+    "instLTNat",
+    "instLocallyFiniteOrderMultiplicative",
+    "instMulActionIntOfSubtractionMonoid",
+    "instMulActionNatOfAddMonoid",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instNeZeroNatHAdd_1",
+    "instNonemptyOfInhabited",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instOneMonoidHom",
+    "instOneMultiplicativeOfZero",
+    "instReflLe",
+    "instSMulOfMul",
+    "instSubNat",
+    "inv_inv",
+    "inv_mul_cancel",
+    "inv_mul_cancel_left",
+    "inv_one",
+    "inv_smul_smul",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "ite_self",
+    "le_of_le_of_eq",
+    "le_of_not_gt",
+    "le_sup_left",
+    "le_sup_right",
+    "lt_irrefl",
+    "map_add",
+    "map_inv",
+    "map_mul",
+    "map_neg",
+    "map_nsmul",
+    "map_one",
+    "map_pow",
+    "map_smul",
+    "map_sub",
+    "map_sum",
+    "map_zero",
+    "mul_add",
+    "mul_assoc",
+    "mul_inv_cancel_left",
+    "mul_inv_cancel_right",
+    "mul_inv_mul_mul_cancel",
+    "mul_inv_rev",
+    "mul_neg",
+    "mul_one",
+    "neg_eq_zero",
+    "neg_smul",
+    "neg_zero",
+    "nonempty_embedding_nat",
+    "not_false_eq_true",
+    "not_lt._simp_1",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_mul",
+    "one_smul",
+    "outParam",
+    "pow_add",
+    "pow_eq_pow_mod",
+    "pow_one",
+    "pow_succ",
+    "pow_zero",
+    "propext",
+    "rfl",
+    "smul_inv_smul",
+    "smul_sub",
+    "smul_zero",
+    "sub_add_cancel",
+    "sub_add_sub_cancel",
+    "sub_eq_add_neg",
+    "sub_eq_self",
+    "sub_eq_zero",
+    "sub_left_inj",
+    "sub_right_comm",
+    "sub_self",
+    "sub_sub_cancel",
+    "sub_sub_sub_comm",
+    "sub_zero",
+    "zero_add",
+    "zero_sub"
+  ]
+}
