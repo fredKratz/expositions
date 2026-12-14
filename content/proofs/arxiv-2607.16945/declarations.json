@@ -1,0 +1,1716 @@
+{
+  "proofId": "arxiv-2607.16945",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.disproof",
+  "nodes": [
+    {
+      "id": "HyperellipticCover.Coordinates",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "HyperellipticCover.PointCode",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "HyperellipticCover.addChoices",
+      "kind": "def",
+      "statement": "ℕ → List Coordinates → ℕ",
+      "deps": [
+        "HyperellipticCover.Coordinates",
+        "HyperellipticCover.translate"
+      ]
+    },
+    {
+      "id": "HyperellipticCover.addChoices_sound",
+      "kind": "theorem",
+      "statement": "∀ {B : ℕ} {choices : List Coordinates} {y : Coordinates},\n  (addChoices B choices).testBit (encode y) = true → ∃ t ∈ choices, ∃ x, B.testBit (encode x) = true ∧ y = x + t",
+      "deps": [
+        "HyperellipticCover.Coordinates",
+        "HyperellipticCover.addChoices",
+        "HyperellipticCover.encode",
+        "HyperellipticCover.translate",
+        "HyperellipticCover.translate_sound"
+      ]
+    },
+    {
+      "id": "HyperellipticCover.choiceBits",
+      "kind": "def",
+      "statement": "List Coordinates → ℕ",
+      "deps": [
+        "HyperellipticCover.Coordinates",
+        "HyperellipticCover.encode"
+      ]
+    },
+    {
+      "id": "HyperellipticCover.choiceBits_sound",
+      "kind": "theorem",
+      "statement": "∀ {entries : List Coordinates} {y : Coordinates}, (choiceBits entries).testBit (encode y) = true → y ∈ entries",
+      "deps": [
+        "HyperellipticCover.Coordinates",
+        "HyperellipticCover.choiceBits",
+        "HyperellipticCover.encode",
+        "HyperellipticCover.encode_injective"
+      ]
+    },
+    {
+      "id": "HyperellipticCover.coverData₁",
+      "kind": "def",
+      "statement": "List PointCode",
+      "deps": [
+        "HyperellipticCover.PointCode"
+      ]
+    },
+    {
+      "id": "HyperellipticCover.coverData₁_mem",
+      "kind": "theorem",
+      "statement": "∀ p ∈ coverData₁, p ∈ rationalData",
+      "deps": [
+        "HyperellipticCover.PointCode",
+        "HyperellipticCover.coverData₁",
+        "HyperellipticCover.rationalData"
+      ]
+    },
+    {
+      "id": "HyperellipticCover.coverData₂",
+      "kind": "def",
+      "statement": "List PointCode",
+      "deps": [
+        "HyperellipticCover.PointCode"
+      ]
+    },
+    {
+      "id": "HyperellipticCover.coverData₂_mem",
+      "kind": "theorem",
+      "statement": "∀ p ∈ coverData₂, p ∈ rationalData",
+      "deps": [
+        "HyperellipticCover.PointCode",
+        "HyperellipticCover.coverData₂",
+        "HyperellipticCover.rationalData"
+      ]
+    },
+    {
+      "id": "HyperellipticCover.decode",
+      "kind": "def",
+      "statement": "ℕ → Coordinates",
+      "deps": [
+        "HyperellipticCover.Coordinates"
+      ]
+    },
+    {
+      "id": "HyperellipticCover.encode",
+      "kind": "def",
+      "statement": "Coordinates → ℕ",
+      "deps": [
+        "HyperellipticCover.Coordinates"
+      ]
+    },
+    {
+      "id": "HyperellipticCover.encode_add_single",
+      "kind": "theorem",
+      "statement": "∀ (x : Coordinates) (i : Fin 6) (k : ZMod 8),\n  encode (x + Pi.single i k) =\n    if (x i).val + k.val < 8 then encode x + k.val * 8 ^ ↑i else encode x - (8 - k.val) * 8 ^ ↑i",
+      "deps": [
+        "HyperellipticCover.Coordinates",
+        "HyperellipticCover.encode"
+      ]
+    },
+    {
+      "id": "HyperellipticCover.encode_decode",
+      "kind": "theorem",
+      "statement": "∀ n < 262144, encode (decode n) = n",
+      "deps": [
+        "HyperellipticCover.decode",
+        "HyperellipticCover.encode"
+      ]
+    },
+    {
+      "id": "HyperellipticCover.encode_digit",
+      "kind": "theorem",
+      "statement": "∀ (x : Coordinates) (i : Fin 6), encode x / 8 ^ ↑i % 8 = (x i).val",
+      "deps": [
+        "HyperellipticCover.Coordinates",
+        "HyperellipticCover.encode"
+      ]
+    },
+    {
+      "id": "HyperellipticCover.encode_injective",
+      "kind": "theorem",
+      "statement": "Function.Injective encode",
+      "deps": [
+        "HyperellipticCover.Coordinates",
+        "HyperellipticCover.encode",
+        "HyperellipticCover.encode_digit"
+      ]
+    },
+    {
+      "id": "HyperellipticCover.encode_lt",
+      "kind": "theorem",
+      "statement": "∀ (x : Coordinates), encode x < 262144",
+      "deps": [
+        "HyperellipticCover.Coordinates",
+        "HyperellipticCover.encode"
+      ]
+    },
+    {
+      "id": "HyperellipticCover.evaluationData",
+      "kind": "def",
+      "statement": "List PointCode",
+      "deps": [
+        "HyperellipticCover.PointCode"
+      ]
+    },
+    {
+      "id": "HyperellipticCover.exactChoices",
+      "kind": "def",
+      "statement": "{α : Type} → ℕ → List α → (α → Coordinates) → ℕ",
+      "deps": [
+        "HyperellipticCover.Coordinates",
+        "HyperellipticCover.choiceBits"
+      ]
+    },
+    {
+      "id": "HyperellipticCover.exactChoices_sound",
+      "kind": "theorem",
+      "statement": "∀ {α : Type} {k : ℕ} {choices : List α} {f : α → Coordinates} {y : Coordinates},\n  (exactChoices k choices f).testBit (encode y) = true → ∃ s, s.Sublist choices ∧ s.length = k ∧ (List.map f s).sum = y",
+      "deps": [
+        "HyperellipticCover.Coordinates",
+        "HyperellipticCover.choiceBits_sound",
+        "HyperellipticCover.encode",
+        "HyperellipticCover.exactChoices"
+      ]
+    },
+    {
+      "id": "HyperellipticCover.fullCover",
+      "kind": "theorem",
+      "statement": "witnessBits = 2 ^ 262144 - 1",
+      "deps": [
+        "HyperellipticCover.witnessBits"
+      ]
+    },
+    {
+      "id": "HyperellipticCover.pointCoord",
+      "kind": "def",
+      "statement": "PointCode → Coordinates",
+      "deps": [
+        "HyperellipticCover.Coordinates",
+        "HyperellipticCover.PointCode",
+        "HyperellipticCover.decode"
+      ]
+    },
+    {
+      "id": "HyperellipticCover.rationalData",
+      "kind": "def",
+      "statement": "List PointCode",
+      "deps": [
+        "HyperellipticCover.PointCode"
+      ]
+    },
+    {
+      "id": "HyperellipticCover.repeatBlock",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "HyperellipticCover.rotateDigit",
+      "kind": "def",
+      "statement": "ℕ → Fin 6 → ZMod 8 → ℕ",
+      "deps": [
+        "HyperellipticCover.stripe"
+      ]
+    },
+    {
+      "id": "HyperellipticCover.rotateDigit_sound",
+      "kind": "theorem",
+      "statement": "∀ {B : ℕ} (i : Fin 6) (k : ZMod 8) {y : Coordinates},\n  (rotateDigit B i k).testBit (encode y) = true → ∃ x, B.testBit (encode x) = true ∧ y = x + Pi.single i k",
+      "deps": [
+        "HyperellipticCover.Coordinates",
+        "HyperellipticCover.decode",
+        "HyperellipticCover.encode",
+        "HyperellipticCover.encode_add_single",
+        "HyperellipticCover.encode_decode",
+        "HyperellipticCover.encode_digit",
+        "HyperellipticCover.encode_injective",
+        "HyperellipticCover.rotateDigit",
+        "HyperellipticCover.stripe",
+        "HyperellipticCover.testBit_stripe"
+      ]
+    },
+    {
+      "id": "HyperellipticCover.stripe",
+      "kind": "def",
+      "statement": "Fin 6 → ℕ → ℕ → ℕ",
+      "deps": [
+        "HyperellipticCover.repeatBlock"
+      ]
+    },
+    {
+      "id": "HyperellipticCover.testBit_repeatBlock",
+      "kind": "theorem",
+      "statement": "∀ {w B : ℕ},\n  0 < w → B < 2 ^ w → ∀ (n j : ℕ), (repeatBlock w B n).testBit j = (decide (j < w * 2 ^ n) && B.testBit (j % w))",
+      "deps": [
+        "HyperellipticCover.repeatBlock"
+      ]
+    },
+    {
+      "id": "HyperellipticCover.testBit_stripe",
+      "kind": "theorem",
+      "statement": "∀ (a : ℕ) (i : Fin 6) (first width : ℕ),\n  first + width ≤ 8 →\n    (stripe i first width).testBit a = decide (a < 262144 ∧ first ≤ a / 8 ^ ↑i % 8 ∧ a / 8 ^ ↑i % 8 < first + width)",
+      "deps": [
+        "HyperellipticCover.repeatBlock",
+        "HyperellipticCover.stripe",
+        "HyperellipticCover.testBit_repeatBlock"
+      ]
+    },
+    {
+      "id": "HyperellipticCover.translate",
+      "kind": "def",
+      "statement": "ℕ → Coordinates → ℕ",
+      "deps": [
+        "HyperellipticCover.Coordinates",
+        "HyperellipticCover.rotateDigit"
+      ]
+    },
+    {
+      "id": "HyperellipticCover.translate_sound",
+      "kind": "theorem",
+      "statement": "∀ {B : ℕ} (t y : Coordinates),\n  (HyperellipticCover.translate B t).testBit (encode y) = true → ∃ x, B.testBit (encode x) = true ∧ y = x + t",
+      "deps": [
+        "HyperellipticCover.Coordinates",
+        "HyperellipticCover.encode",
+        "HyperellipticCover.rotateDigit",
+        "HyperellipticCover.rotateDigit_sound",
+        "HyperellipticCover.translate"
+      ]
+    },
+    {
+      "id": "HyperellipticCover.witnessBits",
+      "kind": "def",
+      "statement": "ℕ",
+      "deps": [
+        "HyperellipticCover.Coordinates",
+        "HyperellipticCover.PointCode",
+        "HyperellipticCover.addChoices",
+        "HyperellipticCover.coverData₁",
+        "HyperellipticCover.coverData₂",
+        "HyperellipticCover.evaluationData",
+        "HyperellipticCover.exactChoices",
+        "HyperellipticCover.pointCoord"
+      ]
+    },
+    {
+      "id": "HyperellipticObstruction.F49",
+      "kind": "def",
+      "statement": "Type",
+      "deps": [
+        "HyperellipticObstruction.instFactPrimeOfNatNat__stdin"
+      ]
+    },
+    {
+      "id": "HyperellipticObstruction.addScaled_length",
+      "kind": "theorem",
+      "statement": "∀ {K : Type} [inst : Field K] [inst_1 : DecidableEq K] (u v : Coeffs K) (c : K) (i : ℕ),\n  List.length (u.addScaled v c i) ≤ max (List.length u) (List.length v + i)",
+      "deps": []
+    },
+    {
+      "id": "HyperellipticObstruction.basisClass",
+      "kind": "def",
+      "statement": "{J : Type} → [inst : AddCommGroup J] → [inst_1 : Fintype J] → MumfordModel F49 J 7 → Fin 6 → J",
+      "deps": [
+        "HyperellipticObstruction.F49",
+        "HyperellipticObstruction.basisPoint",
+        "HyperellipticObstruction.basisPoint_on_curve",
+        "HyperellipticObstruction.instFactForallNeZModOfNatNatHPowHAddHMul__stdin",
+        "HyperellipticObstruction.instFactPrimeOfNatNat__stdin"
+      ]
+    },
+    {
+      "id": "HyperellipticObstruction.basisClass_eight",
+      "kind": "theorem",
+      "statement": "∀ {J : Type} [inst : AddCommGroup J] [inst_1 : Fintype J] (M : MumfordModel F49 J 7) (i : Fin 6), 8 • basisClass M i = 0",
+      "deps": [
+        "HyperellipticObstruction.F49",
+        "HyperellipticObstruction.basisClass",
+        "HyperellipticObstruction.basisStep",
+        "HyperellipticObstruction.basisStep_eight",
+        "HyperellipticObstruction.instFactForallNeZModOfNatNatHPowHAddHMul__stdin",
+        "HyperellipticObstruction.instFactPrimeOfNatNat__stdin",
+        "HyperellipticObstruction.rep_iterate"
+      ]
+    },
+    {
+      "id": "HyperellipticObstruction.basisPoint",
+      "kind": "def",
+      "statement": "Fin 6 → F49 × F49",
+      "deps": [
+        "HyperellipticObstruction.F49",
+        "HyperellipticObstruction.fieldElement"
+      ]
+    },
+    {
+      "id": "HyperellipticObstruction.basisPoint_on_curve",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 6), (basisPoint i).2 ^ 2 = (basisPoint i).1 ^ 7 + (basisPoint i).1",
+      "deps": [
+        "HyperellipticObstruction.F49",
+        "HyperellipticObstruction.basisPoint",
+        "HyperellipticObstruction.instFactForallNeZModOfNatNatHPowHAddHMul__stdin",
+        "HyperellipticObstruction.instFactPrimeOfNatNat__stdin"
+      ]
+    },
+    {
+      "id": "HyperellipticObstruction.basisStep",
+      "kind": "def",
+      "statement": "Fin 6 → Pair F49 → Pair F49",
+      "deps": [
+        "HyperellipticObstruction.F49",
+        "HyperellipticObstruction.basisPoint",
+        "HyperellipticObstruction.instFactForallNeZModOfNatNatHPowHAddHMul__stdin",
+        "HyperellipticObstruction.instFactPrimeOfNatNat__stdin"
+      ]
+    },
+    {
+      "id": "HyperellipticObstruction.basisStep_eight",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 6), (basisStep i)^[8] zeroPair = zeroPair",
+      "deps": [
+        "HyperellipticObstruction.F49",
+        "HyperellipticObstruction.basisStep",
+        "HyperellipticObstruction.instFactPrimeOfNatNat__stdin",
+        "HyperellipticObstruction.zeroPair"
+      ]
+    },
+    {
+      "id": "HyperellipticObstruction.binaryCoords",
+      "kind": "def",
+      "statement": "(Fin 6 → Bool) → Coordinates",
+      "deps": [
+        "HyperellipticCover.Coordinates"
+      ]
+    },
+    {
+      "id": "HyperellipticObstruction.binary_nonzero",
+      "kind": "theorem",
+      "statement": "∀ (b : Fin 6 → Bool), rawCoordinates (binaryCoords b) = zeroPair → ∀ (i : Fin 6), b i = false",
+      "deps": [
+        "HyperellipticObstruction.F49",
+        "HyperellipticObstruction.binaryCoords",
+        "HyperellipticObstruction.instFactPrimeOfNatNat__stdin",
+        "HyperellipticObstruction.rawCoordinates",
+        "HyperellipticObstruction.zeroPair"
+      ]
+    },
+    {
+      "id": "HyperellipticObstruction.checkPoints0",
+      "kind": "theorem",
+      "statement": "∀ p ∈ List.take 7 (List.drop 0 rationalData), pointCheck p",
+      "deps": [
+        "HyperellipticCover.PointCode",
+        "HyperellipticCover.rationalData",
+        "HyperellipticObstruction.instDecidablePointCheck",
+        "HyperellipticObstruction.pointCheck"
+      ]
+    },
+    {
+      "id": "HyperellipticObstruction.checkPoints1",
+      "kind": "theorem",
+      "statement": "∀ p ∈ List.take 7 (List.drop 7 rationalData), pointCheck p",
+      "deps": [
+        "HyperellipticCover.PointCode",
+        "HyperellipticCover.rationalData",
+        "HyperellipticObstruction.instDecidablePointCheck",
+        "HyperellipticObstruction.pointCheck"
+      ]
+    },
+    {
+      "id": "HyperellipticObstruction.checkPoints10",
+      "kind": "theorem",
+      "statement": "∀ p ∈ List.take 7 (List.drop 70 rationalData), pointCheck p",
+      "deps": [
+        "HyperellipticCover.PointCode",
+        "HyperellipticCover.rationalData",
+        "HyperellipticObstruction.instDecidablePointCheck",
+        "HyperellipticObstruction.pointCheck"
+      ]
+    },
+    {
+      "id": "HyperellipticObstruction.checkPoints11",
+      "kind": "theorem",
+      "statement": "∀ p ∈ List.take 7 (List.drop 77 rationalData), pointCheck p",
+      "deps": [
+        "HyperellipticCover.PointCode",
+        "HyperellipticCover.rationalData",
+        "HyperellipticObstruction.instDecidablePointCheck",
+        "HyperellipticObstruction.pointCheck"
+      ]
+    },
+    {
+      "id": "HyperellipticObstruction.checkPoints12",
+      "kind": "theorem",
+      "statement": "∀ p ∈ List.take 7 (List.drop 84 rationalData), pointCheck p",
+      "deps": [
+        "HyperellipticCover.PointCode",
+        "HyperellipticCover.rationalData",
+        "HyperellipticObstruction.instDecidablePointCheck",
+        "HyperellipticObstruction.pointCheck"
+      ]
+    },
+    {
+      "id": "HyperellipticObstruction.checkPoints2",
+      "kind": "theorem",
+      "statement": "∀ p ∈ List.take 7 (List.drop 14 rationalData), pointCheck p",
+      "deps": [
+        "HyperellipticCover.PointCode",
+        "HyperellipticCover.rationalData",
+        "HyperellipticObstruction.instDecidablePointCheck",
+        "HyperellipticObstruction.pointCheck"
+      ]
+    },
+    {
+      "id": "HyperellipticObstruction.checkPoints3",
+      "kind": "theorem",
+      "statement": "∀ p ∈ List.take 7 (List.drop 21 rationalData), pointCheck p",
+      "deps": [
+        "HyperellipticCover.PointCode",
+        "HyperellipticCover.rationalData",
+        "HyperellipticObstruction.instDecidablePointCheck",
+        "HyperellipticObstruction.pointCheck"
+      ]
+    },
+    {
+      "id": "HyperellipticObstruction.checkPoints4",
+      "kind": "theorem",
+      "statement": "∀ p ∈ List.take 7 (List.drop 28 rationalData), pointCheck p",
+      "deps": [
+        "HyperellipticCover.PointCode",
+        "HyperellipticCover.rationalData",
+        "HyperellipticObstruction.instDecidablePointCheck",
+        "HyperellipticObstruction.pointCheck"
+      ]
+    },
+    {
+      "id": "HyperellipticObstruction.checkPoints5",
+      "kind": "theorem",
+      "statement": "∀ p ∈ List.take 7 (List.drop 35 rationalData), pointCheck p",
+      "deps": [
+        "HyperellipticCover.PointCode",
+        "HyperellipticCover.rationalData",
+        "HyperellipticObstruction.instDecidablePointCheck",
+        "HyperellipticObstruction.pointCheck"
+      ]
+    },
+    {
+      "id": "HyperellipticObstruction.checkPoints6",
+      "kind": "theorem",
+      "statement": "∀ p ∈ List.take 7 (List.drop 42 rationalData), pointCheck p",
+      "deps": [
+        "HyperellipticCover.PointCode",
+        "HyperellipticCover.rationalData",
+        "HyperellipticObstruction.instDecidablePointCheck",
+        "HyperellipticObstruction.pointCheck"
+      ]
+    },
+    {
+      "id": "HyperellipticObstruction.checkPoints7",
+      "kind": "theorem",
+      "statement": "∀ p ∈ List.take 7 (List.drop 49 rationalData), pointCheck p",
+      "deps": [
+        "HyperellipticCover.PointCode",
+        "HyperellipticCover.rationalData",
+        "HyperellipticObstruction.instDecidablePointCheck",
+        "HyperellipticObstruction.pointCheck"
+      ]
+    },
+    {
+      "id": "HyperellipticObstruction.checkPoints8",
+      "kind": "theorem",
+      "statement": "∀ p ∈ List.take 7 (List.drop 56 rationalData), pointCheck p",
+      "deps": [
+        "HyperellipticCover.PointCode",
+        "HyperellipticCover.rationalData",
+        "HyperellipticObstruction.instDecidablePointCheck",
+        "HyperellipticObstruction.pointCheck"
+      ]
+    },
+    {
+      "id": "HyperellipticObstruction.checkPoints9",
+      "kind": "theorem",
+      "statement": "∀ p ∈ List.take 7 (List.drop 63 rationalData), pointCheck p",
+      "deps": [
+        "HyperellipticCover.PointCode",
+        "HyperellipticCover.rationalData",
+        "HyperellipticObstruction.instDecidablePointCheck",
+        "HyperellipticObstruction.pointCheck"
+      ]
+    },
+    {
+      "id": "HyperellipticObstruction.divide_linear_self",
+      "kind": "theorem",
+      "statement": "∀ (u : F49), (Coeffs.divide [u, 1] [u, 1]).1 = [1]",
+      "deps": [
+        "HyperellipticObstruction.F49",
+        "HyperellipticObstruction.instFactForallNeZModOfNatNatHPowHAddHMul__stdin",
+        "HyperellipticObstruction.instFactPrimeOfNatNat__stdin"
+      ]
+    },
+    {
+      "id": "HyperellipticObstruction.evalPointOf",
+      "kind": "def",
+      "statement": "PointCode → EvalPoint F49 7",
+      "deps": [
+        "HyperellipticCover.PointCode",
+        "HyperellipticObstruction.F49",
+        "HyperellipticObstruction.fieldElement",
+        "HyperellipticObstruction.instDecidableIsEvaluation",
+        "HyperellipticObstruction.instFactForallNeZModOfNatNatHPowHAddHMul__stdin",
+        "HyperellipticObstruction.instFactPrimeOfNatNat__stdin",
+        "HyperellipticObstruction.isEvaluation",
+        "HyperellipticObstruction.xCoord",
+        "HyperellipticObstruction.yCoord"
+      ]
+    },
+    {
+      "id": "HyperellipticObstruction.eval_correct",
+      "kind": "theorem",
+      "statement": "∀ p ∈ evaluationData, isEvaluation p ∧ p ∈ rationalData",
+      "deps": [
+        "HyperellipticCover.PointCode",
+        "HyperellipticCover.evaluationData",
+        "HyperellipticCover.rationalData",
+        "HyperellipticObstruction.instDecidableIsEvaluation",
+        "HyperellipticObstruction.isEvaluation"
+      ]
+    },
+    {
+      "id": "HyperellipticObstruction.eval_nodup",
+      "kind": "theorem",
+      "statement": "(List.map evalPointOf evaluationData).Nodup",
+      "deps": [
+        "HyperellipticCover.PointCode",
+        "HyperellipticCover.evaluationData",
+        "HyperellipticObstruction.F49",
+        "HyperellipticObstruction.evalPointOf",
+        "HyperellipticObstruction.instDecidableEqEvalPointF49OfNatNat",
+        "HyperellipticObstruction.instFactForallNeZModOfNatNatHPowHAddHMul__stdin",
+        "HyperellipticObstruction.instFactPrimeOfNatNat__stdin"
+      ]
+    },
+    {
+      "id": "HyperellipticObstruction.evaluationClass",
+      "kind": "def",
+      "statement": "{J : Type} → [inst : AddCommGroup J] → [inst_1 : Fintype J] → MumfordModel F49 J 7 → EvalPoint F49 7 → J",
+      "deps": [
+        "HyperellipticObstruction.F49",
+        "HyperellipticObstruction.instFactForallNeZModOfNatNatHPowHAddHMul__stdin",
+        "HyperellipticObstruction.instFactPrimeOfNatNat__stdin"
+      ]
+    },
+    {
+      "id": "HyperellipticObstruction.every_class_has_small_residual",
+      "kind": "theorem",
+      "statement": "∀ {J : Type} [inst : AddCommGroup J] [inst_1 : Fintype J] (M : MumfordModel F49 J 7) (c : J),\n  ∃ S, S.card = 7 ∧ (↑(M.rep (c - ∑ z ∈ S, evaluationClass M z))).1.degree ≤ 2",
+      "deps": [
+        "HyperellipticCover.Coordinates",
+        "HyperellipticCover.PointCode",
+        "HyperellipticCover.addChoices",
+        "HyperellipticCover.addChoices_sound",
+        "HyperellipticCover.coverData₁",
+        "HyperellipticCover.coverData₁_mem",
+        "HyperellipticCover.coverData₂",
+        "HyperellipticCover.coverData₂_mem",
+        "HyperellipticCover.encode",
+        "HyperellipticCover.encode_lt",
+        "HyperellipticCover.evaluationData",
+        "HyperellipticCover.exactChoices",
+        "HyperellipticCover.exactChoices_sound",
+        "HyperellipticCover.fullCover",
+        "HyperellipticCover.pointCoord",
+        "HyperellipticCover.rationalData",
+        "HyperellipticCover.witnessBits",
+        "HyperellipticObstruction.F49",
+        "HyperellipticObstruction.evalPointOf",
+        "HyperellipticObstruction.eval_nodup",
+        "HyperellipticObstruction.evaluationClass",
+        "HyperellipticObstruction.instDecidableEqEvalPointF49OfNatNat",
+        "HyperellipticObstruction.instFactForallNeZModOfNatNatHPowHAddHMul__stdin",
+        "HyperellipticObstruction.instFactPrimeOfNatNat__stdin",
+        "HyperellipticObstruction.lift",
+        "HyperellipticObstruction.lift_eval",
+        "HyperellipticObstruction.lift_point",
+        "HyperellipticObstruction.lift_surjective",
+        "HyperellipticObstruction.pointOnCurve",
+        "HyperellipticObstruction.pointPair",
+        "HyperellipticObstruction.point_pair_degree",
+        "HyperellipticObstruction.rational_correct",
+        "HyperellipticObstruction.rawCoordinates",
+        "HyperellipticObstruction.xCoord",
+        "HyperellipticObstruction.yCoord"
+      ]
+    },
+    {
+      "id": "HyperellipticObstruction.fieldCard",
+      "kind": "theorem",
+      "statement": "Nat.card F49 = 49",
+      "deps": [
+        "HyperellipticObstruction.F49",
+        "HyperellipticObstruction.instFactPrimeOfNatNat__stdin"
+      ]
+    },
+    {
+      "id": "HyperellipticObstruction.fieldElement",
+      "kind": "def",
+      "statement": "ℕ → F49",
+      "deps": [
+        "HyperellipticObstruction.F49",
+        "HyperellipticObstruction.instFactPrimeOfNatNat__stdin"
+      ]
+    },
+    {
+      "id": "HyperellipticObstruction.instDecidableEqEvalPointF49OfNatNat",
+      "kind": "def",
+      "statement": "DecidableEq (EvalPoint F49 7)",
+      "deps": [
+        "HyperellipticObstruction.F49",
+        "HyperellipticObstruction.instFactForallNeZModOfNatNatHPowHAddHMul__stdin",
+        "HyperellipticObstruction.instFactPrimeOfNatNat__stdin"
+      ]
+    },
+    {
+      "id": "HyperellipticObstruction.instDecidableIsEvaluation",
+      "kind": "def",
+      "statement": "(p : PointCode) → Decidable (isEvaluation p)",
+      "deps": [
+        "HyperellipticCover.PointCode",
+        "HyperellipticObstruction.F49",
+        "HyperellipticObstruction.instFactForallNeZModOfNatNatHPowHAddHMul__stdin",
+        "HyperellipticObstruction.instFactPrimeOfNatNat__stdin",
+        "HyperellipticObstruction.isEvaluation",
+        "HyperellipticObstruction.xCoord",
+        "HyperellipticObstruction.yCoord"
+      ]
+    },
+    {
+      "id": "HyperellipticObstruction.instDecidablePointCheck",
+      "kind": "def",
+      "statement": "(p : PointCode) → Decidable (pointCheck p)",
+      "deps": [
+        "HyperellipticCover.PointCode",
+        "HyperellipticCover.pointCoord",
+        "HyperellipticObstruction.F49",
+        "HyperellipticObstruction.instDecidablePointOnCurve",
+        "HyperellipticObstruction.instFactPrimeOfNatNat__stdin",
+        "HyperellipticObstruction.pointCheck",
+        "HyperellipticObstruction.pointOnCurve",
+        "HyperellipticObstruction.pointPair",
+        "HyperellipticObstruction.rawCoordinates"
+      ]
+    },
+    {
+      "id": "HyperellipticObstruction.instDecidablePointOnCurve",
+      "kind": "def",
+      "statement": "(p : PointCode) → Decidable (pointOnCurve p)",
+      "deps": [
+        "HyperellipticCover.PointCode",
+        "HyperellipticObstruction.F49",
+        "HyperellipticObstruction.instFactForallNeZModOfNatNatHPowHAddHMul__stdin",
+        "HyperellipticObstruction.instFactPrimeOfNatNat__stdin",
+        "HyperellipticObstruction.pointOnCurve",
+        "HyperellipticObstruction.xCoord",
+        "HyperellipticObstruction.yCoord"
+      ]
+    },
+    {
+      "id": "HyperellipticObstruction.instFactForallNeZModOfNatNatHPowHAddHMul__stdin",
+      "kind": "theorem",
+      "statement": "Fact (∀ (z : ZMod 7), z ^ 2 ≠ 4 + 1 * z)",
+      "deps": [
+        "HyperellipticObstruction.instFactPrimeOfNatNat__stdin"
+      ]
+    },
+    {
+      "id": "HyperellipticObstruction.instFactPrimeOfNatNat__stdin",
+      "kind": "theorem",
+      "statement": "Fact (Nat.Prime 7)",
+      "deps": []
+    },
+    {
+      "id": "HyperellipticObstruction.isEvaluation",
+      "kind": "def",
+      "statement": "PointCode → Prop",
+      "deps": [
+        "HyperellipticCover.PointCode",
+        "HyperellipticObstruction.F49",
+        "HyperellipticObstruction.instFactForallNeZModOfNatNatHPowHAddHMul__stdin",
+        "HyperellipticObstruction.instFactPrimeOfNatNat__stdin",
+        "HyperellipticObstruction.xCoord",
+        "HyperellipticObstruction.yCoord"
+      ]
+    },
+    {
+      "id": "HyperellipticObstruction.lift",
+      "kind": "def",
+      "statement": "{J : Type} → [inst : AddCommGroup J] → [inst_1 : Fintype J] → MumfordModel F49 J 7 → Coordinates →+ J",
+      "deps": [
+        "HyperellipticCover.Coordinates",
+        "HyperellipticObstruction.F49",
+        "HyperellipticObstruction.basisClass",
+        "HyperellipticObstruction.instFactForallNeZModOfNatNatHPowHAddHMul__stdin",
+        "HyperellipticObstruction.instFactPrimeOfNatNat__stdin",
+        "HyperellipticObstruction.smul_val_mod"
+      ]
+    },
+    {
+      "id": "HyperellipticObstruction.lift_eval",
+      "kind": "theorem",
+      "statement": "∀ {J : Type} [inst : AddCommGroup J] [inst_1 : Fintype J] (M : MumfordModel F49 J 7),\n  ∀ p ∈ evaluationData, (lift M) (pointCoord p) = evaluationClass M (evalPointOf p)",
+      "deps": [
+        "HyperellipticCover.Coordinates",
+        "HyperellipticCover.PointCode",
+        "HyperellipticCover.evaluationData",
+        "HyperellipticCover.pointCoord",
+        "HyperellipticCover.rationalData",
+        "HyperellipticObstruction.F49",
+        "HyperellipticObstruction.evalPointOf",
+        "HyperellipticObstruction.eval_correct",
+        "HyperellipticObstruction.evaluationClass",
+        "HyperellipticObstruction.fieldElement",
+        "HyperellipticObstruction.instDecidableIsEvaluation",
+        "HyperellipticObstruction.instFactForallNeZModOfNatNatHPowHAddHMul__stdin",
+        "HyperellipticObstruction.instFactPrimeOfNatNat__stdin",
+        "HyperellipticObstruction.isEvaluation",
+        "HyperellipticObstruction.lift",
+        "HyperellipticObstruction.lift_point",
+        "HyperellipticObstruction.pointOnCurve",
+        "HyperellipticObstruction.pointPair",
+        "HyperellipticObstruction.rational_correct",
+        "HyperellipticObstruction.rawCoordinates",
+        "HyperellipticObstruction.xCoord",
+        "HyperellipticObstruction.yCoord"
+      ]
+    },
+    {
+      "id": "HyperellipticObstruction.lift_injective",
+      "kind": "theorem",
+      "statement": "∀ {J : Type} [inst : AddCommGroup J] [inst_1 : Fintype J] (M : MumfordModel F49 J 7), Function.Injective ⇑(lift M)",
+      "deps": [
+        "HyperellipticCover.Coordinates",
+        "HyperellipticObstruction.F49",
+        "HyperellipticObstruction.binaryCoords",
+        "HyperellipticObstruction.binary_nonzero",
+        "HyperellipticObstruction.instFactForallNeZModOfNatNatHPowHAddHMul__stdin",
+        "HyperellipticObstruction.instFactPrimeOfNatNat__stdin",
+        "HyperellipticObstruction.lift",
+        "HyperellipticObstruction.rawCoordinates",
+        "HyperellipticObstruction.rep_lift",
+        "HyperellipticObstruction.zeroPair"
+      ]
+    },
+    {
+      "id": "HyperellipticObstruction.lift_point",
+      "kind": "theorem",
+      "statement": "∀ {J : Type} [inst : AddCommGroup J] [inst_1 : Fintype J] (M : MumfordModel F49 J 7) (p : PointCode)\n  (hp : p ∈ rationalData), (lift M) (pointCoord p) = M.point (xCoord p) (yCoord p) ⋯",
+      "deps": [
+        "HyperellipticCover.Coordinates",
+        "HyperellipticCover.PointCode",
+        "HyperellipticCover.pointCoord",
+        "HyperellipticCover.rationalData",
+        "HyperellipticObstruction.F49",
+        "HyperellipticObstruction.instFactForallNeZModOfNatNatHPowHAddHMul__stdin",
+        "HyperellipticObstruction.instFactPrimeOfNatNat__stdin",
+        "HyperellipticObstruction.lift",
+        "HyperellipticObstruction.pointOnCurve",
+        "HyperellipticObstruction.pointPair",
+        "HyperellipticObstruction.rational_correct",
+        "HyperellipticObstruction.rawCoordinates",
+        "HyperellipticObstruction.rep_lift",
+        "HyperellipticObstruction.xCoord",
+        "HyperellipticObstruction.yCoord"
+      ]
+    },
+    {
+      "id": "HyperellipticObstruction.lift_surjective",
+      "kind": "theorem",
+      "statement": "∀ {J : Type} [inst : AddCommGroup J] [inst_1 : Fintype J] (M : MumfordModel F49 J 7), Function.Surjective ⇑(lift M)",
+      "deps": [
+        "HyperellipticCover.Coordinates",
+        "HyperellipticObstruction.F49",
+        "HyperellipticObstruction.instFactForallNeZModOfNatNatHPowHAddHMul__stdin",
+        "HyperellipticObstruction.instFactPrimeOfNatNat__stdin",
+        "HyperellipticObstruction.lift",
+        "HyperellipticObstruction.lift_injective"
+      ]
+    },
+    {
+      "id": "HyperellipticObstruction.mul_linear_degree",
+      "kind": "theorem",
+      "statement": "∀ (u v : F49), List.length (Coeffs.mul [u, 1] [v, 1]) ≤ 3",
+      "deps": [
+        "HyperellipticObstruction.F49",
+        "HyperellipticObstruction.addScaled_length",
+        "HyperellipticObstruction.instFactForallNeZModOfNatNatHPowHAddHMul__stdin",
+        "HyperellipticObstruction.instFactPrimeOfNatNat__stdin"
+      ]
+    },
+    {
+      "id": "HyperellipticObstruction.pointCheck",
+      "kind": "def",
+      "statement": "PointCode → Prop",
+      "deps": [
+        "HyperellipticCover.PointCode",
+        "HyperellipticCover.pointCoord",
+        "HyperellipticObstruction.F49",
+        "HyperellipticObstruction.pointOnCurve",
+        "HyperellipticObstruction.pointPair",
+        "HyperellipticObstruction.rawCoordinates"
+      ]
+    },
+    {
+      "id": "HyperellipticObstruction.pointOnCurve",
+      "kind": "def",
+      "statement": "PointCode → Prop",
+      "deps": [
+        "HyperellipticCover.PointCode",
+        "HyperellipticObstruction.F49",
+        "HyperellipticObstruction.instFactForallNeZModOfNatNatHPowHAddHMul__stdin",
+        "HyperellipticObstruction.instFactPrimeOfNatNat__stdin",
+        "HyperellipticObstruction.xCoord",
+        "HyperellipticObstruction.yCoord"
+      ]
+    },
+    {
+      "id": "HyperellipticObstruction.pointPair",
+      "kind": "def",
+      "statement": "PointCode → Pair F49",
+      "deps": [
+        "HyperellipticCover.PointCode",
+        "HyperellipticObstruction.F49",
+        "HyperellipticObstruction.instFactForallNeZModOfNatNatHPowHAddHMul__stdin",
+        "HyperellipticObstruction.instFactPrimeOfNatNat__stdin",
+        "HyperellipticObstruction.xCoord",
+        "HyperellipticObstruction.yCoord"
+      ]
+    },
+    {
+      "id": "HyperellipticObstruction.point_pair_degree",
+      "kind": "theorem",
+      "statement": "∀ (a b : PointCode), (addPoint 7 (pointPair a) (xCoord b) (yCoord b)).1.degree ≤ 2",
+      "deps": [
+        "HyperellipticCover.PointCode",
+        "HyperellipticObstruction.F49",
+        "HyperellipticObstruction.divide_linear_self",
+        "HyperellipticObstruction.instFactForallNeZModOfNatNatHPowHAddHMul__stdin",
+        "HyperellipticObstruction.instFactPrimeOfNatNat__stdin",
+        "HyperellipticObstruction.mul_linear_degree",
+        "HyperellipticObstruction.pointPair",
+        "HyperellipticObstruction.xCoord",
+        "HyperellipticObstruction.yCoord"
+      ]
+    },
+    {
+      "id": "HyperellipticObstruction.rational_correct",
+      "kind": "theorem",
+      "statement": "∀ p ∈ rationalData, pointOnCurve p ∧ rawCoordinates (pointCoord p) = pointPair p",
+      "deps": [
+        "HyperellipticCover.PointCode",
+        "HyperellipticCover.pointCoord",
+        "HyperellipticCover.rationalData",
+        "HyperellipticObstruction.F49",
+        "HyperellipticObstruction.checkPoints0",
+        "HyperellipticObstruction.checkPoints1",
+        "HyperellipticObstruction.checkPoints10",
+        "HyperellipticObstruction.checkPoints11",
+        "HyperellipticObstruction.checkPoints12",
+        "HyperellipticObstruction.checkPoints2",
+        "HyperellipticObstruction.checkPoints3",
+        "HyperellipticObstruction.checkPoints4",
+        "HyperellipticObstruction.checkPoints5",
+        "HyperellipticObstruction.checkPoints6",
+        "HyperellipticObstruction.checkPoints7",
+        "HyperellipticObstruction.checkPoints8",
+        "HyperellipticObstruction.checkPoints9",
+        "HyperellipticObstruction.pointCheck",
+        "HyperellipticObstruction.pointOnCurve",
+        "HyperellipticObstruction.pointPair",
+        "HyperellipticObstruction.rawCoordinates"
+      ]
+    },
+    {
+      "id": "HyperellipticObstruction.rawCoordinates",
+      "kind": "def",
+      "statement": "Coordinates → Pair F49",
+      "deps": [
+        "HyperellipticCover.Coordinates",
+        "HyperellipticObstruction.F49",
+        "HyperellipticObstruction.basisStep",
+        "HyperellipticObstruction.zeroPair"
+      ]
+    },
+    {
+      "id": "HyperellipticObstruction.rep_iterate",
+      "kind": "theorem",
+      "statement": "∀ {J : Type} [inst : AddCommGroup J] [inst_1 : Fintype J] (M : MumfordModel F49 J 7) (j : J) (i : Fin 6) (n : ℕ),\n  ↑(M.rep (j + n • basisClass M i)) = (basisStep i)^[n] ↑(M.rep j)",
+      "deps": [
+        "HyperellipticObstruction.F49",
+        "HyperellipticObstruction.basisClass",
+        "HyperellipticObstruction.basisPoint",
+        "HyperellipticObstruction.basisPoint_on_curve",
+        "HyperellipticObstruction.basisStep",
+        "HyperellipticObstruction.instFactForallNeZModOfNatNatHPowHAddHMul__stdin",
+        "HyperellipticObstruction.instFactPrimeOfNatNat__stdin"
+      ]
+    },
+    {
+      "id": "HyperellipticObstruction.rep_lift",
+      "kind": "theorem",
+      "statement": "∀ {J : Type} [inst : AddCommGroup J] [inst_1 : Fintype J] (M : MumfordModel F49 J 7) (x : Coordinates),\n  ↑(M.rep ((lift M) x)) = rawCoordinates x",
+      "deps": [
+        "HyperellipticCover.Coordinates",
+        "HyperellipticObstruction.F49",
+        "HyperellipticObstruction.basisClass",
+        "HyperellipticObstruction.basisStep",
+        "HyperellipticObstruction.instFactForallNeZModOfNatNatHPowHAddHMul__stdin",
+        "HyperellipticObstruction.instFactPrimeOfNatNat__stdin",
+        "HyperellipticObstruction.lift",
+        "HyperellipticObstruction.rawCoordinates",
+        "HyperellipticObstruction.rep_iterate"
+      ]
+    },
+    {
+      "id": "HyperellipticObstruction.smul_val_mod",
+      "kind": "theorem",
+      "statement": "∀ {J : Type} [inst : AddCommGroup J] [inst_1 : Fintype J] (M : MumfordModel F49 J 7) (i : Fin 6) (n : ℕ),\n  (n % 8) • basisClass M i = n • basisClass M i",
+      "deps": [
+        "HyperellipticObstruction.F49",
+        "HyperellipticObstruction.basisClass",
+        "HyperellipticObstruction.basisClass_eight",
+        "HyperellipticObstruction.instFactForallNeZModOfNatNatHPowHAddHMul__stdin",
+        "HyperellipticObstruction.instFactPrimeOfNatNat__stdin"
+      ]
+    },
+    {
+      "id": "HyperellipticObstruction.xCoord",
+      "kind": "def",
+      "statement": "PointCode → F49",
+      "deps": [
+        "HyperellipticCover.PointCode",
+        "HyperellipticObstruction.F49",
+        "HyperellipticObstruction.fieldElement"
+      ]
+    },
+    {
+      "id": "HyperellipticObstruction.yCoord",
+      "kind": "def",
+      "statement": "PointCode → F49",
+      "deps": [
+        "HyperellipticCover.PointCode",
+        "HyperellipticObstruction.F49",
+        "HyperellipticObstruction.fieldElement"
+      ]
+    },
+    {
+      "id": "HyperellipticObstruction.zeroPair",
+      "kind": "def",
+      "statement": "Pair F49",
+      "deps": [
+        "HyperellipticObstruction.F49",
+        "HyperellipticObstruction.instFactPrimeOfNatNat__stdin"
+      ]
+    },
+    {
+      "id": "OMA.disproof",
+      "kind": "theorem",
+      "statement": "¬∀ (p e : ℕ),\n    Nat.Prime p →\n      Odd p →\n        0 < e →\n          5 ≤ p ^ e →\n            ∀ (K : Type) [inst : Field K] [inst_1 : DecidableEq K],\n              Nat.card K = p ^ (2 * e) →\n                have q := p ^ e;\n                ∃ J jAdd jFin M a b d,\n                  (↑(M.rep a)).2 = [] ∧\n                    (↑(M.rep a)).1.degree = genus q ∧\n                      (↑(M.rep a)).1.toPolynomial ∣ Polynomial.X ^ q + Polynomial.X ∧\n                        Semireduced q d ∧\n                          d.1.toPolynomial.natDegree = q ∧\n                            Irreducible d.1.toPolynomial ∧\n                              SameClass (divisorIdeal q ↑(M.rep b)) (divisorIdeal q d) ∧\n                                (∀ (z : EvalPoint K q),\n                                    have m := (↑(M.rep a)).1.eval (↑z).1 * d.1.eval (↑z).1;\n                                    m ≠ 0 ∧ IsSquare (m / (2 * (↑z).2))) ∧\n                                  ∀ (S : Finset (EvalPoint K q)),\n                                    S.card = q →\n                                      (↑(M.rep (a + b - ∑ z ∈ S, M.point (↑z).1 (↑z).2 ⋯))).1.degree = genus q",
+      "deps": [
+        "HyperellipticObstruction.F49",
+        "HyperellipticObstruction.evaluationClass",
+        "HyperellipticObstruction.every_class_has_small_residual",
+        "HyperellipticObstruction.fieldCard",
+        "HyperellipticObstruction.instFactForallNeZModOfNatNatHPowHAddHMul__stdin",
+        "HyperellipticObstruction.instFactPrimeOfNatNat__stdin"
+      ]
+    }
+  ],
+  "premises": [
+    "Add",
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCommGroup",
+    "AddCommGroup.toAddCommMonoid",
+    "AddCommGroup.toAddGroup",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid.toAddCommSemigroup",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup",
+    "AddGroup.toSubNegMonoid",
+    "AddGroup.toSubtractionMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoid.toNSMul",
+    "AddMonoidHom",
+    "AddMonoidHom.instAddMonoidHomClass",
+    "AddMonoidHom.instFunLike",
+    "AddMonoidHom.mk",
+    "AddMonoidHomClass.toAddHomClass",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "BEq.beq",
+    "BEq.rfl",
+    "Bool",
+    "Bool.and",
+    "Bool.and_eq_true",
+    "Bool.eq_iff_iff",
+    "Bool.false",
+    "Bool.false_and",
+    "Bool.false_eq_true",
+    "Bool.false_or",
+    "Bool.fintype",
+    "Bool.or",
+    "Bool.or_eq_true",
+    "Bool.or_false",
+    "Bool.true",
+    "Bool.true_and",
+    "Classical.propDecidable",
+    "CommGroupWithZero.toDivisionCommMonoid",
+    "CommMonoid.toMonoid",
+    "CommRing.toCommSemiring",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemiring.toSemiring",
+    "DFunLike.coe",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.casesOn",
+    "Decidable.decide",
+    "Decidable.decide.congr_simp",
+    "DecidableEq",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DivInvMonoid.toDiv",
+    "DivisionCommMonoid.toDivisionMonoid",
+    "DivisionMonoid.toDivInvOneMonoid",
+    "DivisionRing.toDivInvMonoid",
+    "DivisionRing.toRing",
+    "DivisionSemiring.toSemiring",
+    "Dvd.dvd",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Equiv",
+    "Equiv.injective",
+    "Equiv.instEquivLike",
+    "EquivBEq.toReflBEq",
+    "EquivLike.toFunLike",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "Fact",
+    "Fact.mk",
+    "False",
+    "False.elim",
+    "Field",
+    "Field.toCommRing",
+    "Field.toDivisionRing",
+    "Field.toSemifield",
+    "Fin",
+    "Fin.fintype",
+    "Fin.instCommMonoid",
+    "Fin.instNeZeroHAddNatOfNat_mathlib_1",
+    "Fin.instNonUnitalCommRing",
+    "Fin.instOfNat",
+    "Fin.mk",
+    "Fin.val",
+    "Finset",
+    "Finset.card",
+    "Finset.instSetLike",
+    "Finset.sum",
+    "Fintype",
+    "Fintype.bijective_iff_injective_and_card",
+    "Fintype.card",
+    "Fintype.card_fin",
+    "Fintype.card_fun",
+    "Fintype.complete",
+    "Fintype.decidableForallFintype",
+    "Fintype.elems",
+    "Function.Bijective",
+    "Function.Injective",
+    "Function.Surjective",
+    "Function.comp",
+    "Function.iterate_succ_apply'",
+    "GE.ge",
+    "GT.gt",
+    "GetElem?.getElem?",
+    "HAdd.hAdd",
+    "HAnd.hAnd",
+    "HAppend.hAppend",
+    "HDiv.hDiv",
+    "HEq",
+    "HEq.refl",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HOr.hOr",
+    "HPow.hPow",
+    "HSMul.hSMul",
+    "HShiftLeft.hShiftLeft",
+    "HShiftRight.hShiftRight",
+    "HSub.hSub",
+    "HasDistribNeg.toInvolutiveNeg",
+    "Iff",
+    "Iff.mp",
+    "Iff.mpr",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.decLt",
+    "Int.emod_def",
+    "Int.instAdd",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instMod",
+    "Int.instMul",
+    "Int.instNatPow",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSub",
+    "Int.lt_mul_ediv_self_add",
+    "Int.mul_ediv_self_le",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_emod",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "InvolutiveNeg.toNeg",
+    "Irreducible",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsRightCancelAdd.addRightReflectLE_of_addRightReflectLT",
+    "IsSquare",
+    "LE.le",
+    "LE.le.trans",
+    "LT.lt",
+    "Lattice.toSemilatticeInf",
+    "Lattice.toSemilatticeSup",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.and_not_or_not_and_of_not_iff",
+    "Lean.Omega.Decidable.or_not_not_of_not_and",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_mul_nonneg",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "List",
+    "List.Mem",
+    "List.Mem.casesOn",
+    "List.Mem.head",
+    "List.Mem.tail",
+    "List.Nodup",
+    "List.Sublist",
+    "List.Sublist.map",
+    "List.Sublist.nodup",
+    "List.Sublist.subset",
+    "List.cons",
+    "List.cons.noConfusion",
+    "List.ctorIdx",
+    "List.decidableBAll",
+    "List.drop",
+    "List.dropWhile",
+    "List.dropWhile_cons_of_neg",
+    "List.dropWhile_cons_of_pos",
+    "List.finRange",
+    "List.foldl",
+    "List.foldr",
+    "List.forall_mem_append",
+    "List.getLast?",
+    "List.getLast?_cons_cons",
+    "List.getLastD",
+    "List.getLastD_eq_getLast?",
+    "List.instAppend",
+    "List.instDecidableEqNil",
+    "List.instDecidableMemOfLawfulBEq",
+    "List.instGetElem?NatLtLength",
+    "List.instLawfulGetElemNatLtLength",
+    "List.instMembership",
+    "List.isEmpty",
+    "List.isEmpty_iff._simp_1",
+    "List.length",
+    "List.length_dropWhile_le",
+    "List.length_map",
+    "List.length_range",
+    "List.length_reverse",
+    "List.map",
+    "List.map_congr_left",
+    "List.map_cons",
+    "List.map_map",
+    "List.map_nil",
+    "List.mem_cons._simp_1",
+    "List.mem_cons_of_mem",
+    "List.mem_map",
+    "List.mem_sublistsLen",
+    "List.nil",
+    "List.nodupDecidable",
+    "List.range",
+    "List.range_succ",
+    "List.rec",
+    "List.reverse",
+    "List.reverse_cons",
+    "List.sublistsLen",
+    "List.sum",
+    "List.sum_toFinset",
+    "List.take",
+    "List.toFinset",
+    "List.toFinset_card_of_nodup",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Tactic.Abel.const_add_termg",
+    "Mathlib.Tactic.Abel.subst_into_addg",
+    "Mathlib.Tactic.Abel.subst_into_negg",
+    "Mathlib.Tactic.Abel.term_add_constg",
+    "Mathlib.Tactic.Abel.term_add_termg",
+    "Mathlib.Tactic.Abel.term_atomg",
+    "Mathlib.Tactic.Abel.term_neg",
+    "Mathlib.Tactic.Abel.termg",
+    "Mathlib.Tactic.Abel.unfold_sub",
+    "Mathlib.Tactic.Abel.zero_termg",
+    "Matrix.vecCons",
+    "Matrix.vecEmpty",
+    "Max.max",
+    "Membership.mem",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toZero",
+    "MulZeroOneClass.toMulOneClass",
+    "NPow.toPow",
+    "NSMul.toSMul",
+    "Nat",
+    "Nat.AtLeastTwo",
+    "Nat.Prime",
+    "Nat.Prime.one_lt'",
+    "Nat.add_comm",
+    "Nat.add_mul",
+    "Nat.add_mul_mod_self_left",
+    "Nat.add_sub_cancel_left",
+    "Nat.below",
+    "Nat.brecOn",
+    "Nat.card",
+    "Nat.card_congr",
+    "Nat.card_eq_fintype_card",
+    "Nat.card_prod",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableForallFin",
+    "Nat.decidablePrime",
+    "Nat.div_lt_iff_lt_mul",
+    "Nat.div_one",
+    "Nat.instAddCancelCommMonoid",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAndOp",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCanonicallyOrderedAdd",
+    "Nat.instCharZero",
+    "Nat.instDecidablePredOdd",
+    "Nat.instDiv",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instLattice",
+    "Nat.instLawfulBEq",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMax",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMulOneClass",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNoMaxOrder",
+    "Nat.instOrOp",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemiring",
+    "Nat.instShiftLeft",
+    "Nat.instShiftRight",
+    "Nat.instSuccAddOrder",
+    "Nat.instTransLtLe",
+    "Nat.instZeroLEOneClass",
+    "Nat.iterate",
+    "Nat.le_div_iff_mul_le",
+    "Nat.le_of_lt",
+    "Nat.le_of_not_lt",
+    "Nat.le_refl",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.mod_add_div",
+    "Nat.mod_eq_of_lt",
+    "Nat.mod_mul_left_div_self",
+    "Nat.mod_succ",
+    "Nat.mul_assoc",
+    "Nat.mul_le_mul_right",
+    "Nat.mul_lt_mul_of_pos_right",
+    "Nat.mul_one",
+    "Nat.mul_pos",
+    "Nat.mul_two",
+    "Nat.not_ofNat_le_one._simp_1",
+    "Nat.one_mod",
+    "Nat.one_mul",
+    "Nat.pow_le_pow_right",
+    "Nat.pow_pos",
+    "Nat.recAux",
+    "Nat.shiftLeft_eq",
+    "Nat.sub_add_cancel",
+    "Nat.sub_lt",
+    "Nat.succ",
+    "Nat.testBit",
+    "Nat.testBit_and",
+    "Nat.testBit_lt_two_pow",
+    "Nat.testBit_or",
+    "Nat.testBit_shiftLeft",
+    "Nat.testBit_shiftRight",
+    "Nat.testBit_two_pow",
+    "Nat.testBit_two_pow_sub_one",
+    "Nat.zero_testBit",
+    "Ne",
+    "NeZero",
+    "NeZero.one",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonUnitalCommRing.toNonUnitalCommSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalCommSemiring.toNonUnitalSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocRing.toHasDistribNeg",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "NonUnitalNonAssocSemiring.toMulZeroClass",
+    "NonUnitalSemiring.toSemigroupWithZero",
+    "Not",
+    "OMA.S_arxiv_2607_16945.Coeffs",
+    "OMA.S_arxiv_2607_16945.Coeffs.addScaled",
+    "OMA.S_arxiv_2607_16945.Coeffs.degree",
+    "OMA.S_arxiv_2607_16945.Coeffs.divide",
+    "OMA.S_arxiv_2607_16945.Coeffs.divide.match_1",
+    "OMA.S_arxiv_2607_16945.Coeffs.eval",
+    "OMA.S_arxiv_2607_16945.Coeffs.monicNormalize",
+    "OMA.S_arxiv_2607_16945.Coeffs.mul",
+    "OMA.S_arxiv_2607_16945.Coeffs.remainder",
+    "OMA.S_arxiv_2607_16945.Coeffs.toPolynomial",
+    "OMA.S_arxiv_2607_16945.Coeffs.trim",
+    "OMA.S_arxiv_2607_16945.EvalPoint",
+    "OMA.S_arxiv_2607_16945.MumfordModel",
+    "OMA.S_arxiv_2607_16945.MumfordModel.add_point",
+    "OMA.S_arxiv_2607_16945.MumfordModel.card_eq",
+    "OMA.S_arxiv_2607_16945.MumfordModel.point",
+    "OMA.S_arxiv_2607_16945.MumfordModel.rep",
+    "OMA.S_arxiv_2607_16945.MumfordModel.rep_point",
+    "OMA.S_arxiv_2607_16945.MumfordModel.rep_zero",
+    "OMA.S_arxiv_2607_16945.Pair",
+    "OMA.S_arxiv_2607_16945.Reduced",
+    "OMA.S_arxiv_2607_16945.SameClass",
+    "OMA.S_arxiv_2607_16945.Semireduced",
+    "OMA.S_arxiv_2607_16945.addPoint",
+    "OMA.S_arxiv_2607_16945.curveCoeffs",
+    "OMA.S_arxiv_2607_16945.divisorIdeal",
+    "OMA.S_arxiv_2607_16945.genus",
+    "Odd",
+    "OfNat.ofNat",
+    "One.toOfNat1",
+    "Option",
+    "Option.getD",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Order.lt_one_iff._simp_1",
+    "Order.lt_two_iff._simp_1",
+    "PartialOrder.toPreorder",
+    "Pi.addGroup",
+    "Pi.addMonoid",
+    "Pi.addZeroClass",
+    "Pi.instAdd",
+    "Pi.instFintype",
+    "Pi.instZero",
+    "Pi.single",
+    "Pi.single_eq_of_ne",
+    "Pi.single_eq_same",
+    "Polynomial",
+    "Polynomial.X",
+    "Polynomial.commRing",
+    "Polynomial.instAdd",
+    "Polynomial.natDegree",
+    "Polynomial.semiring",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.fst",
+    "Prod.instLawfulBEq",
+    "Prod.mk",
+    "Prod.mk.eta",
+    "Prod.snd",
+    "QuadraticAlgebra",
+    "QuadraticAlgebra.equivProd",
+    "QuadraticAlgebra.instAdd",
+    "QuadraticAlgebra.instAddGroup",
+    "QuadraticAlgebra.instAddMonoid",
+    "QuadraticAlgebra.instCommRing",
+    "QuadraticAlgebra.instField",
+    "QuadraticAlgebra.instNeg",
+    "QuadraticAlgebra.instNontrivial",
+    "QuadraticAlgebra.instOne",
+    "QuadraticAlgebra.instZero",
+    "QuadraticAlgebra.mk",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "Semifield.toCommGroupWithZero",
+    "Semifield.toDivisionSemiring",
+    "SemigroupWithZero.toSemigroup",
+    "SemilatticeInf.toPartialOrder",
+    "SemilatticeSup.toPartialOrder",
+    "Semiring.toMonoid",
+    "SetLike.instMembership",
+    "Std.le_refl._simp_1",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubNegZeroMonoid.toSubNegMonoid",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Subtype",
+    "Subtype.ext",
+    "Subtype.instDecidableEq",
+    "Subtype.mk",
+    "Subtype.property",
+    "Subtype.val",
+    "Trans.trans",
+    "True",
+    "Unit",
+    "Unit.unit",
+    "ZMod",
+    "ZMod.card",
+    "ZMod.commRing",
+    "ZMod.decidableEq",
+    "ZMod.fintype",
+    "ZMod.instField",
+    "ZMod.nontrivial",
+    "ZMod.val",
+    "ZMod.val_add",
+    "ZMod.val_injective",
+    "ZMod.val_lt",
+    "ZMod.val_natCast",
+    "ZMod.val_zero",
+    "Zero",
+    "Zero.ofOfNat0",
+    "Zero.toOfNat0",
+    "ZeroHom.mk",
+    "addRightReflectLE_of_addLeftReflectLE",
+    "add_assoc",
+    "add_neg_cancel",
+    "add_nsmul",
+    "add_zero",
+    "apply_ite",
+    "beq_iff_eq._simp_1",
+    "congr",
+    "congrArg",
+    "congrFun",
+    "congrFun'",
+    "contravariant_lt_of_covariant_le",
+    "contravariant_swap_add_of_contravariant_add",
+    "covariant_swap_add_of_covariant_add",
+    "decide_eq_true_eq",
+    "decide_false",
+    "decide_true",
+    "dif_pos",
+    "dite",
+    "div_one",
+    "eq_false",
+    "eq_false'",
+    "eq_false_of_decide",
+    "eq_of_heq",
+    "eq_self",
+    "eq_true",
+    "eq_true_of_decide",
+    "false_and",
+    "forall_prop_decidable",
+    "funext",
+    "ge_iff_le._simp_1",
+    "getElem?_neg",
+    "getElem?_pos",
+    "id",
+    "if_neg",
+    "if_pos",
+    "injective_iff_map_eq_zero",
+    "instAddNat",
+    "instBEqOfDecidableEq",
+    "instBEqProd",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqFin",
+    "instDecidableEqList",
+    "instDecidableEqNat",
+    "instDecidableEqProd",
+    "instDecidableEqQuadraticAlgebra",
+    "instDecidableFalse",
+    "instDecidableIff",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDecidableTrue",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instEquivBEqOfLawfulBEq",
+    "instHAdd",
+    "instHAndOfAndOp",
+    "instHAppendOfAppend",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHOrOfOrOp",
+    "instHPow",
+    "instHSMul",
+    "instHShiftLeftOfShiftLeft",
+    "instHShiftRightOfShiftRight",
+    "instHSub",
+    "instIsRightCancelAddOfAddRightReflectLE",
+    "instLENat",
+    "instLTNat",
+    "instLawfulBEq",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instNatPowNat",
+    "instNeZeroNatHAdd_1",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instPowNat",
+    "instReflLe",
+    "instSubNat",
+    "instTransEq",
+    "instTransEq_1",
+    "ite",
+    "ite.congr_simp",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "le_add_iff_nonneg_left._simp_1",
+    "le_of_le_of_eq",
+    "lt_of_lt_of_le",
+    "map_add",
+    "map_list_sum",
+    "map_nsmul",
+    "max_le",
+    "max_self",
+    "mul_nsmul",
+    "mul_one",
+    "neg_add_eq_zero",
+    "neg_mul",
+    "neg_zero",
+    "noConfusion_of_Nat",
+    "not_false_eq_true",
+    "not_lt_zero._simp_1",
+    "nsmul_zero",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_mul",
+    "one_ne_zero._simp_1",
+    "or_self",
+    "or_true",
+    "pow_add",
+    "pow_one",
+    "pow_succ",
+    "pow_zero",
+    "propext",
+    "semigroupDvd",
+    "succ_nsmul",
+    "sup_of_le_right",
+    "true_and",
+    "true_or",
+    "tsub_le_iff_right._simp_1",
+    "tsub_self",
+    "tsub_zero",
+    "zero_add",
+    "zero_le._simp_1",
+    "zero_ne_one._simp_1",
+    "zero_nsmul"
+  ]
+}
