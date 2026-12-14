@@ -1,0 +1,3922 @@
+{
+  "proofId": "arxiv-1811.01800",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.disproof",
+  "nodes": [
+    {
+      "id": "OMA.S_arxiv_1811_01800.RegisteredTarget",
+      "kind": "def",
+      "statement": "Prop",
+      "deps": []
+    },
+    {
+      "id": "OMA.disproof",
+      "kind": "theorem",
+      "statement": "¬∀ (D : ℕ) (c : ℝ) (h : ℕ → ℕ),\n    2 ≤ D →\n      0 < c →\n        OMA.S_arxiv_1811_01800.criticalDensity D < c →\n          (∀ᶠ (n : ℕ) in Filter.atTop, OMA.S_arxiv_1811_01800.treeSize D (h n) ≤ n) →\n            (Filter.Tendsto (fun n => ↑(OMA.S_arxiv_1811_01800.treeSize D (h n)) / √↑n) Filter.atTop (nhds 0) →\n                Filter.Tendsto (fun n => OMA.S_arxiv_1811_01800.detectionDistance D (h n) n c) Filter.atTop (nhds 0)) ∧\n              (Filter.Tendsto (fun n => ↑(OMA.S_arxiv_1811_01800.treeSize D (h n)) / ↑n) Filter.atTop (nhds 0) →\n                ∀ (estimate : (n : ℕ) → OMA.S_arxiv_1811_01800.Graph n → Finset (Fin n)),\n                  (∀ᶠ (n : ℕ) in Filter.atTop,\n                      ∀ (G : OMA.S_arxiv_1811_01800.Graph n),\n                        (estimate n G).card = OMA.S_arxiv_1811_01800.treeSize D (h n)) →\n                    Filter.Tendsto (fun n => OMA.S_arxiv_1811_01800.normalizedOverlap D (h n) n c (estimate n))\n                      Filter.atTop (nhds 0))",
+      "deps": [
+        "U3PlantedWhole.whole_disproof"
+      ]
+    },
+    {
+      "id": "U3Planted.criticalDensity",
+      "kind": "def",
+      "statement": "ℕ → ℝ",
+      "deps": [
+        "U3Planted.poissonTail"
+      ]
+    },
+    {
+      "id": "U3Planted.criticalDensity_four_le_eight",
+      "kind": "theorem",
+      "statement": "U3Planted.criticalDensity 4 ≤ 8",
+      "deps": [
+        "U3Planted.criticalDensity",
+        "U3Planted.fixedPoint_four_of_eight_le",
+        "U3Planted.poissonTail"
+      ]
+    },
+    {
+      "id": "U3Planted.criticalDensity_four_lt_nine",
+      "kind": "theorem",
+      "statement": "U3Planted.criticalDensity 4 < 9",
+      "deps": [
+        "U3Planted.criticalDensity",
+        "U3Planted.criticalDensity_four_le_eight"
+      ]
+    },
+    {
+      "id": "U3Planted.exp_gt_twice_cubic",
+      "kind": "theorem",
+      "statement": "∀ {x : ℝ}, 4 ≤ x → 2 * (1 + x + x ^ 2 / 2 + x ^ 3 / 6) < Real.exp x",
+      "deps": []
+    },
+    {
+      "id": "U3Planted.fixedPoint_four_of_eight_le",
+      "kind": "theorem",
+      "statement": "∀ {c : ℝ}, 8 ≤ c → ∃ p ∈ Set.Ioc 0 1, p = U3Planted.poissonTail 4 (c * p)",
+      "deps": [
+        "U3Planted.poissonTail",
+        "U3Planted.poissonTail_four",
+        "U3Planted.poissonTail_four_gt_half",
+        "U3Planted.poissonTail_four_lt_one"
+      ]
+    },
+    {
+      "id": "U3Planted.poissonTail",
+      "kind": "def",
+      "statement": "ℕ → ℝ → ℝ",
+      "deps": []
+    },
+    {
+      "id": "U3Planted.poissonTail_four",
+      "kind": "theorem",
+      "statement": "∀ (x : ℝ), U3Planted.poissonTail 4 x = 1 - Real.exp (-x) * (1 + x + x ^ 2 / 2 + x ^ 3 / 6)",
+      "deps": [
+        "U3Planted.poissonTail"
+      ]
+    },
+    {
+      "id": "U3Planted.poissonTail_four_gt_half",
+      "kind": "theorem",
+      "statement": "∀ {x : ℝ}, 4 ≤ x → 1 / 2 < U3Planted.poissonTail 4 x",
+      "deps": [
+        "U3Planted.exp_gt_twice_cubic",
+        "U3Planted.poissonTail",
+        "U3Planted.poissonTail_four"
+      ]
+    },
+    {
+      "id": "U3Planted.poissonTail_four_lt_one",
+      "kind": "theorem",
+      "statement": "∀ {x : ℝ}, 0 ≤ x → U3Planted.poissonTail 4 x < 1",
+      "deps": [
+        "U3Planted.poissonTail",
+        "U3Planted.poissonTail_four"
+      ]
+    },
+    {
+      "id": "U3PlantedAlternative.LastBad",
+      "kind": "def",
+      "statement": "{h n : ℕ} → U3PlantedEmbedding.Planting h n → U3PlantedBFS.State n → U3PlantedBFS.Graph n → Prop",
+      "deps": [
+        "U3PlantedBFS.Graph",
+        "U3PlantedBFS.State",
+        "U3PlantedBFS.next",
+        "U3PlantedEmbedding.Planting",
+        "U3PlantedInvariant.Good"
+      ]
+    },
+    {
+      "id": "U3PlantedAlternative.ball_bad_probability_le",
+      "kind": "theorem",
+      "statement": "∀ {h n : ℕ} (f : U3PlantedEmbedding.Planting h n),\n  0 < h →\n    9 ≤ n →\n      (∀ (u : Fin n),\n          ∑ e ∈ U3PlantedBFS.star Finset.univ u,\n              U3PlantedMass.forceProb (9 / ↑n) (U3PlantedEmbedding.plantedEdges f) e ≤\n            14) →\n        (U3PlantedFinite.average (U3PlantedMass.forceProb (9 / ↑n) (U3PlantedEmbedding.plantedEdges f)) Finset.univ\n            fun G =>\n            if\n                15 ^ h <\n                  ↑((U3PlantedBFS.state G (f (U3PlantedTree.root h)) (h - 1)).1 ∪\n                        (U3PlantedBFS.state G (f (U3PlantedTree.root h)) (h - 1)).2).card then\n              1\n            else 0) ≤\n          (14 / 15) ^ h",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.Graph",
+        "U3PlantedBFS.star",
+        "U3PlantedBFS.state",
+        "U3PlantedEmbedding.Planting",
+        "U3PlantedEmbedding.plantedEdges",
+        "U3PlantedExposure.ball_average_le",
+        "U3PlantedExposure.markov_upper",
+        "U3PlantedFinite.average",
+        "U3PlantedFinite.average_mono",
+        "U3PlantedLastArithmetic.sum_fourteen_le",
+        "U3PlantedMass.forceProb",
+        "U3PlantedMass.forceProb_bounds",
+        "U3PlantedTree.root",
+        "U3PlantedTree.treeSize"
+      ]
+    },
+    {
+      "id": "U3PlantedAlternative.decidableLastBad",
+      "kind": "def",
+      "statement": "{h n : ℕ} →\n  (f : U3PlantedEmbedding.Planting h n) →\n    (x : U3PlantedBFS.State n) → (G : U3PlantedBFS.Graph n) → Decidable (U3PlantedAlternative.LastBad f x G)",
+      "deps": [
+        "U3PlantedAlternative.LastBad",
+        "U3PlantedBFS.Graph",
+        "U3PlantedBFS.State",
+        "U3PlantedEmbedding.Planting"
+      ]
+    },
+    {
+      "id": "U3PlantedAlternative.indicator_three",
+      "kind": "theorem",
+      "statement": "∀ {P Q R S : Prop} [inst : Decidable P] [inst_1 : Decidable Q] [inst_2 : Decidable R] [inst_3 : Decidable S],\n  (P → Q ∨ R ∨ S) → (if P then 1 else 0) ≤ ((if Q then 1 else 0) + if R then 1 else 0) + if S then 1 else 0",
+      "deps": []
+    },
+    {
+      "id": "U3PlantedAlternative.last_bad_conditional_le",
+      "kind": "theorem",
+      "statement": "∀ {h n : ℕ} (f : U3PlantedEmbedding.Planting h n),\n  0 < h →\n    9 ≤ n →\n      ↑(U3PlantedEmbedding.vertices f).card ≤ 15 ^ h →\n        60 * (15 ^ h) ^ 2 / ↑n ≤ 4 ^ h / 4 →\n          ∀ (x : U3PlantedBFS.State n),\n            (U3PlantedFinite.average (U3PlantedMass.forceProb (9 / ↑n) (U3PlantedEmbedding.plantedEdges f))\n                (Finset.univ \\ U3PlantedBFS.incident x.1) fun G =>\n                if U3PlantedAlternative.LastBad f x G then 1 else 0) ≤\n              U3PlantedLastLayer.lastError h",
+      "deps": [
+        "U3PlantedAlternative.LastBad",
+        "U3PlantedAlternative.decidableLastBad",
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.State",
+        "U3PlantedBFS.incident",
+        "U3PlantedBFS.next",
+        "U3PlantedEmbedding.Planting",
+        "U3PlantedEmbedding.plantedEdges",
+        "U3PlantedEmbedding.vertices",
+        "U3PlantedFinite.average",
+        "U3PlantedFinite.average.congr_simp",
+        "U3PlantedFinite.average_const",
+        "U3PlantedInvariant.Good",
+        "U3PlantedInvariant.decidableGood",
+        "U3PlantedLastLayer.conditional_last_failure_le",
+        "U3PlantedLastLayer.lastError",
+        "U3PlantedMass.forceProb"
+      ]
+    },
+    {
+      "id": "U3PlantedAlternative.last_bad_probability_le",
+      "kind": "theorem",
+      "statement": "∀ {h n : ℕ} (f : U3PlantedEmbedding.Planting h n),\n  0 < h →\n    9 ≤ n →\n      ↑(U3PlantedEmbedding.vertices f).card ≤ 15 ^ h →\n        60 * (15 ^ h) ^ 2 / ↑n ≤ 4 ^ h / 4 →\n          (U3PlantedFinite.average (U3PlantedMass.forceProb (9 / ↑n) (U3PlantedEmbedding.plantedEdges f)) Finset.univ\n              fun G =>\n              if U3PlantedAlternative.LastBad f (U3PlantedBFS.state G (f (U3PlantedTree.root h)) (h - 1)) G then 1\n              else 0) ≤\n            U3PlantedLastLayer.lastError h",
+      "deps": [
+        "U3PlantedAlternative.LastBad",
+        "U3PlantedAlternative.decidableLastBad",
+        "U3PlantedAlternative.last_bad_conditional_le",
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.State",
+        "U3PlantedBFS.incident",
+        "U3PlantedBFS.next",
+        "U3PlantedBFS.next_depends_fresh",
+        "U3PlantedBFS.state",
+        "U3PlantedBFS.state_cylinder",
+        "U3PlantedEmbedding.Planting",
+        "U3PlantedEmbedding.plantedEdges",
+        "U3PlantedEmbedding.vertices",
+        "U3PlantedFinite.adaptive_tail",
+        "U3PlantedFinite.average",
+        "U3PlantedInvariant.Good",
+        "U3PlantedLastLayer.lastError",
+        "U3PlantedMass.forceProb",
+        "U3PlantedMass.forceProb_bounds",
+        "U3PlantedTree.root",
+        "U3PlantedTree.treeSize"
+      ]
+    },
+    {
+      "id": "U3PlantedAlternative.test_failure_le",
+      "kind": "theorem",
+      "statement": "∀ {h n : ℕ} (f : U3PlantedEmbedding.Planting h n),\n  0 < h →\n    9 ≤ n →\n      ↑(U3PlantedEmbedding.vertices f).card ≤ 15 ^ h →\n        60 * (15 ^ h) ^ 2 / ↑n ≤ 4 ^ h / 4 →\n          (∀ (u : Fin n),\n              ∑ e ∈ U3PlantedBFS.star Finset.univ u,\n                  U3PlantedMass.forceProb (9 / ↑n) (U3PlantedEmbedding.plantedEdges f) e ≤\n                14) →\n            (U3PlantedFinite.average (U3PlantedMass.forceProb (9 / ↑n) (U3PlantedEmbedding.plantedEdges f)) Finset.univ\n                fun G => if ¬U3PlantedNull.Test h G then 1 else 0) ≤\n              9 / ↑n * ↑(U3PlantedEmbedding.vertices f).card * ∑ j ∈ Finset.range (h - 1), 14 ^ j + (14 / 15) ^ h +\n                U3PlantedLastLayer.lastError h",
+      "deps": [
+        "U3PlantedAlternative.LastBad",
+        "U3PlantedAlternative.ball_bad_probability_le",
+        "U3PlantedAlternative.decidableLastBad",
+        "U3PlantedAlternative.indicator_three",
+        "U3PlantedAlternative.last_bad_probability_le",
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.Graph",
+        "U3PlantedBFS.next",
+        "U3PlantedBFS.star",
+        "U3PlantedBFS.state",
+        "U3PlantedBFS.state_disjoint",
+        "U3PlantedEmbedding.Planting",
+        "U3PlantedEmbedding.plantedEdges",
+        "U3PlantedEmbedding.vertices",
+        "U3PlantedExtra.bad_good_probability_le",
+        "U3PlantedFinite.average",
+        "U3PlantedFinite.average_add",
+        "U3PlantedFinite.average_mono",
+        "U3PlantedInvariant.Good",
+        "U3PlantedInvariant.decidableGood",
+        "U3PlantedLastLayer.lastError",
+        "U3PlantedMass.forceProb",
+        "U3PlantedMass.forceProb_bounds",
+        "U3PlantedNull.BadState",
+        "U3PlantedNull.Test",
+        "U3PlantedNull.cutoff",
+        "U3PlantedNull.decidableTest",
+        "U3PlantedNull.gap",
+        "U3PlantedTree.root",
+        "U3PlantedTree.treeSize"
+      ]
+    },
+    {
+      "id": "U3PlantedAsymptotics.base",
+      "kind": "def",
+      "statement": "ℕ",
+      "deps": []
+    },
+    {
+      "id": "U3PlantedAsymptotics.height",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "U3PlantedAsymptotics.base"
+      ]
+    },
+    {
+      "id": "U3PlantedAsymptotics.height_pow",
+      "kind": "theorem",
+      "statement": "∀ (h : ℕ), U3PlantedAsymptotics.height (U3PlantedAsymptotics.base ^ h) = h",
+      "deps": [
+        "U3PlantedAsymptotics.base",
+        "U3PlantedAsymptotics.height"
+      ]
+    },
+    {
+      "id": "U3PlantedAsymptotics.height_tendsto",
+      "kind": "theorem",
+      "statement": "Filter.Tendsto U3PlantedAsymptotics.height Filter.atTop Filter.atTop",
+      "deps": [
+        "U3PlantedAsymptotics.base",
+        "U3PlantedAsymptotics.height"
+      ]
+    },
+    {
+      "id": "U3PlantedAsymptotics.null_error_tendsto",
+      "kind": "theorem",
+      "statement": "Filter.Tendsto (fun h => 65536 ^ h * Real.exp (-(16 / 15) ^ h / 144)) Filter.atTop (nhds 0)",
+      "deps": []
+    },
+    {
+      "id": "U3PlantedAsymptotics.treeSize",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "U3PlantedAsymptotics.treeSize_fits",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ}, 0 < n → U3PlantedAsymptotics.treeSize (U3PlantedAsymptotics.height n) ≤ n",
+      "deps": [
+        "U3PlantedAsymptotics.base",
+        "U3PlantedAsymptotics.height",
+        "U3PlantedAsymptotics.treeSize",
+        "U3PlantedAsymptotics.treeSize_le_five_pow"
+      ]
+    },
+    {
+      "id": "U3PlantedAsymptotics.treeSize_le_five_pow",
+      "kind": "theorem",
+      "statement": "∀ (h : ℕ), U3PlantedAsymptotics.treeSize h ≤ 5 ^ h",
+      "deps": [
+        "U3PlantedAsymptotics.treeSize"
+      ]
+    },
+    {
+      "id": "U3PlantedAsymptotics.treeSize_ratio_bound",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ},\n  0 < n →\n    ↑(U3PlantedAsymptotics.treeSize (U3PlantedAsymptotics.height n)) / √↑n ≤ (5 / 256) ^ U3PlantedAsymptotics.height n",
+      "deps": [
+        "U3PlantedAsymptotics.base",
+        "U3PlantedAsymptotics.height",
+        "U3PlantedAsymptotics.treeSize",
+        "U3PlantedAsymptotics.treeSize_le_five_pow"
+      ]
+    },
+    {
+      "id": "U3PlantedAsymptotics.treeSize_subsqrt",
+      "kind": "theorem",
+      "statement": "Filter.Tendsto (fun n => ↑(U3PlantedAsymptotics.treeSize (U3PlantedAsymptotics.height n)) / √↑n) Filter.atTop (nhds 0)",
+      "deps": [
+        "U3PlantedAsymptotics.height",
+        "U3PlantedAsymptotics.height_tendsto",
+        "U3PlantedAsymptotics.treeSize",
+        "U3PlantedAsymptotics.treeSize_ratio_bound"
+      ]
+    },
+    {
+      "id": "U3PlantedBFS.Adj",
+      "kind": "def",
+      "statement": "{n : ℕ} → U3PlantedBFS.Graph n → Fin n → Fin n → Prop",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.Graph"
+      ]
+    },
+    {
+      "id": "U3PlantedBFS.Edge",
+      "kind": "def",
+      "statement": "ℕ → Type",
+      "deps": []
+    },
+    {
+      "id": "U3PlantedBFS.Graph",
+      "kind": "def",
+      "statement": "ℕ → Type",
+      "deps": [
+        "U3PlantedBFS.Edge"
+      ]
+    },
+    {
+      "id": "U3PlantedBFS.State",
+      "kind": "def",
+      "statement": "ℕ → Type",
+      "deps": []
+    },
+    {
+      "id": "U3PlantedBFS.adj_irrefl",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {G : U3PlantedBFS.Graph n} (u : Fin n), ¬U3PlantedBFS.Adj G u u",
+      "deps": [
+        "U3PlantedBFS.Adj",
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.Graph"
+      ]
+    },
+    {
+      "id": "U3PlantedBFS.adj_local",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {G H : U3PlantedBFS.Graph n} {A : Finset (Fin n)},\n  G ∩ U3PlantedBFS.incident A = H ∩ U3PlantedBFS.incident A →\n    ∀ {u v : Fin n}, u ∈ A → (U3PlantedBFS.Adj G u v ↔ U3PlantedBFS.Adj H u v)",
+      "deps": [
+        "U3PlantedBFS.Adj",
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.Graph",
+        "U3PlantedBFS.incident",
+        "U3PlantedBFS.mem_incident"
+      ]
+    },
+    {
+      "id": "U3PlantedBFS.adj_symm",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {G : U3PlantedBFS.Graph n} {u v : Fin n}, U3PlantedBFS.Adj G u v ↔ U3PlantedBFS.Adj G v u",
+      "deps": [
+        "U3PlantedBFS.Adj",
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.Graph"
+      ]
+    },
+    {
+      "id": "U3PlantedBFS.card_inter_crossing",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (G : U3PlantedBFS.Graph n) {F R : Finset (Fin n)},\n  Disjoint F R → Finset.card (G ∩ U3PlantedBFS.crossing F R) = ∑ w ∈ R, Finset.card (G ∩ U3PlantedBFS.star F w)",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.Graph",
+        "U3PlantedBFS.crossing",
+        "U3PlantedBFS.star",
+        "U3PlantedBFS.stars_disjoint"
+      ]
+    },
+    {
+      "id": "U3PlantedBFS.crossing",
+      "kind": "def",
+      "statement": "{n : ℕ} → Finset (Fin n) → Finset (Fin n) → Finset (U3PlantedBFS.Edge n)",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.star"
+      ]
+    },
+    {
+      "id": "U3PlantedBFS.crossing_card",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {F R : Finset (Fin n)}, Disjoint F R → (U3PlantedBFS.crossing F R).card = R.card * F.card",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.crossing",
+        "U3PlantedBFS.star",
+        "U3PlantedBFS.star_card",
+        "U3PlantedBFS.stars_disjoint"
+      ]
+    },
+    {
+      "id": "U3PlantedBFS.crossing_card_le",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (F R : Finset (Fin n)), (U3PlantedBFS.crossing F R).card ≤ R.card * F.card",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.crossing",
+        "U3PlantedBFS.star",
+        "U3PlantedBFS.star_card_le"
+      ]
+    },
+    {
+      "id": "U3PlantedBFS.crossing_symm",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (F R : Finset (Fin n)), U3PlantedBFS.crossing F R = U3PlantedBFS.crossing R F",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.crossing",
+        "U3PlantedBFS.mem_crossing"
+      ]
+    },
+    {
+      "id": "U3PlantedBFS.incident",
+      "kind": "def",
+      "statement": "{n : ℕ} → Finset (Fin n) → Finset (U3PlantedBFS.Edge n)",
+      "deps": [
+        "U3PlantedBFS.Edge"
+      ]
+    },
+    {
+      "id": "U3PlantedBFS.incident_mono",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {A B : Finset (Fin n)}, A ⊆ B → U3PlantedBFS.incident A ⊆ U3PlantedBFS.incident B",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.incident",
+        "U3PlantedBFS.mem_incident"
+      ]
+    },
+    {
+      "id": "U3PlantedBFS.inter_restrict",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} [inst : DecidableEq α] {G H A B : Finset α}, A ⊆ B → G ∩ B = H ∩ B → G ∩ A = H ∩ A",
+      "deps": []
+    },
+    {
+      "id": "U3PlantedBFS.makeEdge",
+      "kind": "def",
+      "statement": "{n : ℕ} → (u w : Fin n) → u ≠ w → U3PlantedBFS.Edge n",
+      "deps": [
+        "U3PlantedBFS.Edge"
+      ]
+    },
+    {
+      "id": "U3PlantedBFS.makeEdge_mem_star",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {F : Finset (Fin n)} {u w : Fin n},\n  u ∈ F → ∀ (huw : u ≠ w), U3PlantedBFS.makeEdge u w huw ∈ U3PlantedBFS.star F w",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.makeEdge",
+        "U3PlantedBFS.mem_star",
+        "U3PlantedBFS.star"
+      ]
+    },
+    {
+      "id": "U3PlantedBFS.mem_crossing",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (F R : Finset (Fin n)) (e : U3PlantedBFS.Edge n),\n  e ∈ U3PlantedBFS.crossing F R ↔ (↑e).1 ∈ F ∧ (↑e).2 ∈ R ∨ (↑e).2 ∈ F ∧ (↑e).1 ∈ R",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.crossing",
+        "U3PlantedBFS.mem_star",
+        "U3PlantedBFS.star"
+      ]
+    },
+    {
+      "id": "U3PlantedBFS.mem_incident",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (e : U3PlantedBFS.Edge n) (A : Finset (Fin n)), e ∈ U3PlantedBFS.incident A ↔ (↑e).1 ∈ A ∨ (↑e).2 ∈ A",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.incident"
+      ]
+    },
+    {
+      "id": "U3PlantedBFS.mem_next",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (G : U3PlantedBFS.Graph n) (A F : Finset (Fin n)) (w : Fin n),\n  w ∈ U3PlantedBFS.next G A F ↔ w ∉ A ∪ F ∧ ∃ u ∈ F, U3PlantedBFS.Adj G u w",
+      "deps": [
+        "U3PlantedBFS.Adj",
+        "U3PlantedBFS.Graph",
+        "U3PlantedBFS.next"
+      ]
+    },
+    {
+      "id": "U3PlantedBFS.mem_star",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (F : Finset (Fin n)) (w : Fin n) (e : U3PlantedBFS.Edge n),\n  e ∈ U3PlantedBFS.star F w ↔ (↑e).1 = w ∧ (↑e).2 ∈ F ∨ (↑e).2 = w ∧ (↑e).1 ∈ F",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.star"
+      ]
+    },
+    {
+      "id": "U3PlantedBFS.next",
+      "kind": "def",
+      "statement": "{n : ℕ} → U3PlantedBFS.Graph n → Finset (Fin n) → Finset (Fin n) → Finset (Fin n)",
+      "deps": [
+        "U3PlantedBFS.Adj",
+        "U3PlantedBFS.Graph"
+      ]
+    },
+    {
+      "id": "U3PlantedBFS.next_card_eq_sum",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (G : U3PlantedBFS.Graph n) (A F : Finset (Fin n)),\n  (U3PlantedBFS.next G A F).card =\n    ∑ w ∈ Finset.univ \\ (A ∪ F), if Finset.Nonempty (G ∩ U3PlantedBFS.star F w) then 1 else 0",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.Graph",
+        "U3PlantedBFS.next",
+        "U3PlantedBFS.next_iff_star_nonempty",
+        "U3PlantedBFS.star"
+      ]
+    },
+    {
+      "id": "U3PlantedBFS.next_card_le_crossing",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (G : U3PlantedBFS.Graph n) (A F : Finset (Fin n)),\n  (U3PlantedBFS.next G A F).card ≤ Finset.card (G ∩ U3PlantedBFS.crossing F (Finset.univ \\ (A ∪ F)))",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.Graph",
+        "U3PlantedBFS.card_inter_crossing",
+        "U3PlantedBFS.crossing",
+        "U3PlantedBFS.next",
+        "U3PlantedBFS.next_card_eq_sum",
+        "U3PlantedBFS.star"
+      ]
+    },
+    {
+      "id": "U3PlantedBFS.next_depends_fresh",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {G H : U3PlantedBFS.Graph n} {A F : Finset (Fin n)},\n  Disjoint A F →\n    G ∩ (Finset.univ \\ U3PlantedBFS.incident A) = H ∩ (Finset.univ \\ U3PlantedBFS.incident A) →\n      U3PlantedBFS.next G A F = U3PlantedBFS.next H A F",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.Graph",
+        "U3PlantedBFS.incident",
+        "U3PlantedBFS.inter_restrict",
+        "U3PlantedBFS.next",
+        "U3PlantedBFS.next_iff_star_nonempty",
+        "U3PlantedBFS.star",
+        "U3PlantedBFS.star_fresh"
+      ]
+    },
+    {
+      "id": "U3PlantedBFS.next_disjoint",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (G : U3PlantedBFS.Graph n) (A F : Finset (Fin n)), Disjoint (A ∪ F) (U3PlantedBFS.next G A F)",
+      "deps": [
+        "U3PlantedBFS.Adj",
+        "U3PlantedBFS.Graph",
+        "U3PlantedBFS.mem_next",
+        "U3PlantedBFS.next"
+      ]
+    },
+    {
+      "id": "U3PlantedBFS.next_iff_star_nonempty",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (G : U3PlantedBFS.Graph n) (A F : Finset (Fin n)) (w : Fin n),\n  w ∈ U3PlantedBFS.next G A F ↔ w ∉ A ∪ F ∧ Finset.Nonempty (G ∩ U3PlantedBFS.star F w)",
+      "deps": [
+        "U3PlantedBFS.Adj",
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.Graph",
+        "U3PlantedBFS.mem_next",
+        "U3PlantedBFS.mem_star",
+        "U3PlantedBFS.next",
+        "U3PlantedBFS.star"
+      ]
+    },
+    {
+      "id": "U3PlantedBFS.next_local",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {G H : U3PlantedBFS.Graph n} {A F E : Finset (Fin n)},\n  F ⊆ E → G ∩ U3PlantedBFS.incident E = H ∩ U3PlantedBFS.incident E → U3PlantedBFS.next G A F = U3PlantedBFS.next H A F",
+      "deps": [
+        "U3PlantedBFS.Adj",
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.Graph",
+        "U3PlantedBFS.adj_local",
+        "U3PlantedBFS.incident",
+        "U3PlantedBFS.mem_next",
+        "U3PlantedBFS.next"
+      ]
+    },
+    {
+      "id": "U3PlantedBFS.other",
+      "kind": "def",
+      "statement": "{n : ℕ} → Fin n → U3PlantedBFS.Edge n → Fin n",
+      "deps": [
+        "U3PlantedBFS.Edge"
+      ]
+    },
+    {
+      "id": "U3PlantedBFS.other_injective",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {w : Fin n} {e f : U3PlantedBFS.Edge n},\n  (↑e).1 = w ∨ (↑e).2 = w → (↑f).1 = w ∨ (↑f).2 = w → U3PlantedBFS.other w e = U3PlantedBFS.other w f → e = f",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.other"
+      ]
+    },
+    {
+      "id": "U3PlantedBFS.other_makeEdge",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (u w : Fin n) (huw : u ≠ w), U3PlantedBFS.other w (U3PlantedBFS.makeEdge u w huw) = u",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.makeEdge",
+        "U3PlantedBFS.other"
+      ]
+    },
+    {
+      "id": "U3PlantedBFS.other_mem",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {F : Finset (Fin n)} {w : Fin n} {e : U3PlantedBFS.Edge n},\n  e ∈ U3PlantedBFS.star F w → U3PlantedBFS.other w e ∈ F",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.mem_star",
+        "U3PlantedBFS.other",
+        "U3PlantedBFS.star"
+      ]
+    },
+    {
+      "id": "U3PlantedBFS.star",
+      "kind": "def",
+      "statement": "{n : ℕ} → Finset (Fin n) → Fin n → Finset (U3PlantedBFS.Edge n)",
+      "deps": [
+        "U3PlantedBFS.Edge"
+      ]
+    },
+    {
+      "id": "U3PlantedBFS.star_card",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {F : Finset (Fin n)} {w : Fin n}, w ∉ F → (U3PlantedBFS.star F w).card = F.card",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.makeEdge",
+        "U3PlantedBFS.makeEdge_mem_star",
+        "U3PlantedBFS.other",
+        "U3PlantedBFS.other_makeEdge",
+        "U3PlantedBFS.star",
+        "U3PlantedBFS.star_card_le"
+      ]
+    },
+    {
+      "id": "U3PlantedBFS.star_card_le",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (F : Finset (Fin n)) (w : Fin n), (U3PlantedBFS.star F w).card ≤ F.card",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.mem_star",
+        "U3PlantedBFS.other",
+        "U3PlantedBFS.other_injective",
+        "U3PlantedBFS.other_mem",
+        "U3PlantedBFS.star"
+      ]
+    },
+    {
+      "id": "U3PlantedBFS.star_fresh",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {A F : Finset (Fin n)} {w : Fin n},\n  Disjoint A F → w ∉ A ∪ F → Disjoint (U3PlantedBFS.star F w) (U3PlantedBFS.incident A)",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.incident",
+        "U3PlantedBFS.mem_incident",
+        "U3PlantedBFS.mem_star",
+        "U3PlantedBFS.star"
+      ]
+    },
+    {
+      "id": "U3PlantedBFS.stars_disjoint",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {F : Finset (Fin n)} {w z : Fin n},\n  w ∉ F → z ∉ F → w ≠ z → Disjoint (U3PlantedBFS.star F w) (U3PlantedBFS.star F z)",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.mem_star",
+        "U3PlantedBFS.star"
+      ]
+    },
+    {
+      "id": "U3PlantedBFS.state",
+      "kind": "def",
+      "statement": "{n : ℕ} → U3PlantedBFS.Graph n → Fin n → ℕ → U3PlantedBFS.State n",
+      "deps": [
+        "U3PlantedBFS.Graph",
+        "U3PlantedBFS.State",
+        "U3PlantedBFS.next"
+      ]
+    },
+    {
+      "id": "U3PlantedBFS.state_cylinder",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (G H : U3PlantedBFS.Graph n) (v : Fin n) (h : ℕ) (x : U3PlantedBFS.State n),\n  G ∩ U3PlantedBFS.incident x.1 = H ∩ U3PlantedBFS.incident x.1 →\n    (U3PlantedBFS.state G v h = x ↔ U3PlantedBFS.state H v h = x)",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.Graph",
+        "U3PlantedBFS.State",
+        "U3PlantedBFS.incident",
+        "U3PlantedBFS.state",
+        "U3PlantedBFS.state_local"
+      ]
+    },
+    {
+      "id": "U3PlantedBFS.state_disjoint",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (G : U3PlantedBFS.Graph n) (v : Fin n) (h : ℕ),\n  Disjoint (U3PlantedBFS.state G v h).1 (U3PlantedBFS.state G v h).2",
+      "deps": [
+        "U3PlantedBFS.Graph",
+        "U3PlantedBFS.next_disjoint",
+        "U3PlantedBFS.state"
+      ]
+    },
+    {
+      "id": "U3PlantedBFS.state_explored_mono_step",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (G : U3PlantedBFS.Graph n) (v : Fin n) (h : ℕ),\n  (U3PlantedBFS.state G v h).1 ⊆ (U3PlantedBFS.state G v (h + 1)).1",
+      "deps": [
+        "U3PlantedBFS.Graph",
+        "U3PlantedBFS.state"
+      ]
+    },
+    {
+      "id": "U3PlantedBFS.state_frontier_explored_step",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (G : U3PlantedBFS.Graph n) (v : Fin n) (h : ℕ),\n  (U3PlantedBFS.state G v h).2 ⊆ (U3PlantedBFS.state G v (h + 1)).1",
+      "deps": [
+        "U3PlantedBFS.Graph",
+        "U3PlantedBFS.state"
+      ]
+    },
+    {
+      "id": "U3PlantedBFS.state_local",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (G H : U3PlantedBFS.Graph n) (v : Fin n) (h : ℕ),\n  G ∩ U3PlantedBFS.incident (U3PlantedBFS.state G v h).1 = H ∩ U3PlantedBFS.incident (U3PlantedBFS.state G v h).1 →\n    U3PlantedBFS.state G v h = U3PlantedBFS.state H v h",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.Graph",
+        "U3PlantedBFS.State",
+        "U3PlantedBFS.incident",
+        "U3PlantedBFS.incident_mono",
+        "U3PlantedBFS.inter_restrict",
+        "U3PlantedBFS.next",
+        "U3PlantedBFS.next_local",
+        "U3PlantedBFS.state",
+        "U3PlantedBFS.state_explored_mono_step",
+        "U3PlantedBFS.state_frontier_explored_step"
+      ]
+    },
+    {
+      "id": "U3PlantedEmbedding.Planting",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Type",
+      "deps": [
+        "U3PlantedTree.treeSize"
+      ]
+    },
+    {
+      "id": "U3PlantedEmbedding.adj_of_star_other",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {G : U3PlantedBFS.Graph n} {F : Finset (Fin n)} {w : Fin n} {e : U3PlantedBFS.Edge n},\n  e ∈ G → e ∈ U3PlantedBFS.star F w → U3PlantedBFS.Adj G w (U3PlantedBFS.other w e)",
+      "deps": [
+        "U3PlantedBFS.Adj",
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.Graph",
+        "U3PlantedBFS.mem_star",
+        "U3PlantedBFS.other",
+        "U3PlantedBFS.star"
+      ]
+    },
+    {
+      "id": "U3PlantedEmbedding.adj_planted_iff",
+      "kind": "theorem",
+      "statement": "∀ {h n : ℕ} (f : U3PlantedEmbedding.Planting h n) (i : Fin (U3PlantedTree.treeSize h)) (w : Fin n),\n  U3PlantedBFS.Adj (U3PlantedEmbedding.plantedEdges f) (f i) w ↔\n    ∃ j, w = f j ∧ (U3PlantedTree.parentOf i j ∨ U3PlantedTree.parentOf j i)",
+      "deps": [
+        "U3PlantedBFS.Adj",
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.Graph",
+        "U3PlantedBFS.adj_symm",
+        "U3PlantedEmbedding.Planting",
+        "U3PlantedEmbedding.adj_planted_parent",
+        "U3PlantedEmbedding.mem_plantedEdges",
+        "U3PlantedEmbedding.plantedEdges",
+        "U3PlantedTree.parentOf",
+        "U3PlantedTree.treeSize"
+      ]
+    },
+    {
+      "id": "U3PlantedEmbedding.adj_planted_parent",
+      "kind": "theorem",
+      "statement": "∀ {h n : ℕ} (f : U3PlantedEmbedding.Planting h n) {i j : Fin (U3PlantedTree.treeSize h)},\n  U3PlantedTree.parentOf i j → U3PlantedBFS.Adj (U3PlantedEmbedding.plantedEdges f) (f i) (f j)",
+      "deps": [
+        "U3PlantedBFS.Adj",
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.Graph",
+        "U3PlantedBFS.makeEdge",
+        "U3PlantedEmbedding.Planting",
+        "U3PlantedEmbedding.mem_plantedEdges",
+        "U3PlantedEmbedding.plantedEdges",
+        "U3PlantedTree.parentOf",
+        "U3PlantedTree.parent_lt",
+        "U3PlantedTree.treeSize"
+      ]
+    },
+    {
+      "id": "U3PlantedEmbedding.mem_plantedEdges",
+      "kind": "theorem",
+      "statement": "∀ {h n : ℕ} (f : U3PlantedEmbedding.Planting h n) (e : U3PlantedBFS.Edge n),\n  e ∈ U3PlantedEmbedding.plantedEdges f ↔\n    ∃ i j, U3PlantedTree.parentOf i j ∧ (f i = (↑e).1 ∧ f j = (↑e).2 ∨ f i = (↑e).2 ∧ f j = (↑e).1)",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.Graph",
+        "U3PlantedEmbedding.Planting",
+        "U3PlantedEmbedding.plantedEdges",
+        "U3PlantedTree.parentOf",
+        "U3PlantedTree.treeSize"
+      ]
+    },
+    {
+      "id": "U3PlantedEmbedding.plantedEdges",
+      "kind": "def",
+      "statement": "{h n : ℕ} → U3PlantedEmbedding.Planting h n → U3PlantedBFS.Graph n",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.Graph",
+        "U3PlantedEmbedding.Planting",
+        "U3PlantedTree.parentOf",
+        "U3PlantedTree.treeSize"
+      ]
+    },
+    {
+      "id": "U3PlantedEmbedding.planted_degree_le",
+      "kind": "theorem",
+      "statement": "∀ {h n : ℕ} (f : U3PlantedEmbedding.Planting h n) (w : Fin n),\n  Finset.card (U3PlantedEmbedding.plantedEdges f ∩ U3PlantedBFS.star Finset.univ w) ≤ 5",
+      "deps": [
+        "U3PlantedBFS.Adj",
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.Graph",
+        "U3PlantedBFS.mem_star",
+        "U3PlantedBFS.other",
+        "U3PlantedBFS.other_injective",
+        "U3PlantedBFS.star",
+        "U3PlantedEmbedding.Planting",
+        "U3PlantedEmbedding.adj_of_star_other",
+        "U3PlantedEmbedding.adj_planted_iff",
+        "U3PlantedEmbedding.plantedEdges",
+        "U3PlantedEmbedding.planted_endpoints",
+        "U3PlantedEmbedding.vertices",
+        "U3PlantedTree.children",
+        "U3PlantedTree.neighbors_card_le",
+        "U3PlantedTree.parentOf",
+        "U3PlantedTree.parents",
+        "U3PlantedTree.treeSize"
+      ]
+    },
+    {
+      "id": "U3PlantedEmbedding.planted_endpoints",
+      "kind": "theorem",
+      "statement": "∀ {h n : ℕ} {f : U3PlantedEmbedding.Planting h n} {e : U3PlantedBFS.Edge n},\n  e ∈ U3PlantedEmbedding.plantedEdges f →\n    (↑e).1 ∈ U3PlantedEmbedding.vertices f ∧ (↑e).2 ∈ U3PlantedEmbedding.vertices f",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.Graph",
+        "U3PlantedEmbedding.Planting",
+        "U3PlantedEmbedding.mem_plantedEdges",
+        "U3PlantedEmbedding.plantedEdges",
+        "U3PlantedEmbedding.vertices",
+        "U3PlantedTree.parentOf",
+        "U3PlantedTree.treeSize"
+      ]
+    },
+    {
+      "id": "U3PlantedEmbedding.vertices",
+      "kind": "def",
+      "statement": "{h n : ℕ} → U3PlantedEmbedding.Planting h n → Finset (Fin n)",
+      "deps": [
+        "U3PlantedEmbedding.Planting",
+        "U3PlantedTree.treeSize"
+      ]
+    },
+    {
+      "id": "U3PlantedEmbedding.vertices_card",
+      "kind": "theorem",
+      "statement": "∀ {h n : ℕ} (f : U3PlantedEmbedding.Planting h n), (U3PlantedEmbedding.vertices f).card = U3PlantedTree.treeSize h",
+      "deps": [
+        "U3PlantedEmbedding.Planting",
+        "U3PlantedEmbedding.vertices",
+        "U3PlantedTree.treeSize"
+      ]
+    },
+    {
+      "id": "U3PlantedExposure.average_aecongr",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : DecidableEq ι] (coord : ι → ℝ) (s : Finset ι) {f g : Finset ι → ℝ},\n  (∀ G ⊆ s, U3PlantedFinite.weight coord s G ≠ 0 → f G = g G) →\n    U3PlantedFinite.average coord s f = U3PlantedFinite.average coord s g",
+      "deps": [
+        "U3PlantedFinite.average",
+        "U3PlantedFinite.weight"
+      ]
+    },
+    {
+      "id": "U3PlantedExposure.ball_average_le",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (coord : U3PlantedBFS.Edge n → ℝ),\n  (∀ (e : U3PlantedBFS.Edge n), 0 ≤ coord e ∧ coord e ≤ 1) →\n    ∀ (C : ℝ),\n      0 ≤ C →\n        (∀ (u : Fin n), ∑ e ∈ U3PlantedBFS.star Finset.univ u, coord e ≤ C) →\n          ∀ (v : Fin n) (h : ℕ),\n            (U3PlantedFinite.average coord Finset.univ fun G =>\n                ↑((U3PlantedBFS.state G v h).1 ∪ (U3PlantedBFS.state G v h).2).card) ≤\n              ∑ j ∈ Finset.range (h + 1), C ^ j",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.star",
+        "U3PlantedBFS.state",
+        "U3PlantedExposure.explored_average_le",
+        "U3PlantedFinite.average"
+      ]
+    },
+    {
+      "id": "U3PlantedExposure.crossing_fresh_subset",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {A F : Finset (Fin n)},\n  Disjoint A F → U3PlantedBFS.crossing F (Finset.univ \\ (A ∪ F)) ⊆ Finset.univ \\ U3PlantedBFS.incident A",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.crossing",
+        "U3PlantedBFS.incident",
+        "U3PlantedBFS.star",
+        "U3PlantedBFS.star_fresh"
+      ]
+    },
+    {
+      "id": "U3PlantedExposure.exists_indicator_le_sum",
+      "kind": "theorem",
+      "statement": "∀ {κ : Type u_1} [inst : Fintype κ] (P : κ → Prop) [inst_1 : DecidablePred P],\n  (if ∃ i, P i then 1 else 0) ≤ ∑ i, if P i then 1 else 0",
+      "deps": []
+    },
+    {
+      "id": "U3PlantedExposure.explored_average_le",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (coord : U3PlantedBFS.Edge n → ℝ),\n  (∀ (e : U3PlantedBFS.Edge n), 0 ≤ coord e ∧ coord e ≤ 1) →\n    ∀ (C : ℝ),\n      0 ≤ C →\n        (∀ (u : Fin n), ∑ e ∈ U3PlantedBFS.star Finset.univ u, coord e ≤ C) →\n          ∀ (v : Fin n) (h : ℕ),\n            (U3PlantedFinite.average coord Finset.univ fun G => ↑(U3PlantedBFS.state G v h).1.card) ≤\n              ∑ j ∈ Finset.range h, C ^ j",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.star",
+        "U3PlantedBFS.state",
+        "U3PlantedExposure.frontier_average_le_pow",
+        "U3PlantedFinite.average",
+        "U3PlantedFinite.average.congr_simp",
+        "U3PlantedFinite.average_add",
+        "U3PlantedFinite.average_const",
+        "U3PlantedFinite.average_mono"
+      ]
+    },
+    {
+      "id": "U3PlantedExposure.frontier_average_le_pow",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (coord : U3PlantedBFS.Edge n → ℝ),\n  (∀ (e : U3PlantedBFS.Edge n), 0 ≤ coord e ∧ coord e ≤ 1) →\n    ∀ (C : ℝ),\n      0 ≤ C →\n        (∀ (u : Fin n), ∑ e ∈ U3PlantedBFS.star Finset.univ u, coord e ≤ C) →\n          ∀ (v : Fin n) (h : ℕ),\n            (U3PlantedFinite.average coord Finset.univ fun G => ↑(U3PlantedBFS.state G v h).2.card) ≤ C ^ h",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.star",
+        "U3PlantedBFS.state",
+        "U3PlantedExposure.frontier_average_step",
+        "U3PlantedFinite.average",
+        "U3PlantedFinite.average.congr_simp",
+        "U3PlantedFinite.average_const"
+      ]
+    },
+    {
+      "id": "U3PlantedExposure.frontier_average_step",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (coord : U3PlantedBFS.Edge n → ℝ),\n  (∀ (e : U3PlantedBFS.Edge n), 0 ≤ coord e ∧ coord e ≤ 1) →\n    ∀ (C : ℝ),\n      0 ≤ C →\n        (∀ (u : Fin n), ∑ e ∈ U3PlantedBFS.star Finset.univ u, coord e ≤ C) →\n          ∀ (v : Fin n) (h : ℕ),\n            (U3PlantedFinite.average coord Finset.univ fun G => ↑(U3PlantedBFS.state G v (h + 1)).2.card) ≤\n              C * U3PlantedFinite.average coord Finset.univ fun G => ↑(U3PlantedBFS.state G v h).2.card",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.Graph",
+        "U3PlantedBFS.State",
+        "U3PlantedBFS.incident",
+        "U3PlantedBFS.next",
+        "U3PlantedBFS.next_depends_fresh",
+        "U3PlantedBFS.star",
+        "U3PlantedBFS.state",
+        "U3PlantedBFS.state_cylinder",
+        "U3PlantedBFS.state_disjoint",
+        "U3PlantedExposure.newCount",
+        "U3PlantedExposure.next_average_le",
+        "U3PlantedFinite.adaptive_average_le",
+        "U3PlantedFinite.average",
+        "U3PlantedFinite.average.congr_simp",
+        "U3PlantedFinite.average_congr",
+        "U3PlantedFinite.average_const",
+        "U3PlantedFinite.average_const_mul"
+      ]
+    },
+    {
+      "id": "U3PlantedExposure.markov_upper",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : DecidableEq ι] (coord : ι → ℝ) (s : Finset ι),\n  (∀ e ∈ s, 0 ≤ coord e ∧ coord e ≤ 1) →\n    ∀ (X : Finset ι → ℝ),\n      (∀ G ⊆ s, 0 ≤ X G) →\n        ∀ {a : ℝ},\n          0 < a →\n            (U3PlantedFinite.average coord s fun G => if a ≤ X G then 1 else 0) ≤ U3PlantedFinite.average coord s X / a",
+      "deps": [
+        "U3PlantedFinite.average",
+        "U3PlantedFinite.average_mono",
+        "U3PlantedFinite.average_mul_const"
+      ]
+    },
+    {
+      "id": "U3PlantedExposure.newCount",
+      "kind": "def",
+      "statement": "{n : ℕ} → U3PlantedBFS.State n → U3PlantedBFS.Graph n → ℝ",
+      "deps": [
+        "U3PlantedBFS.Graph",
+        "U3PlantedBFS.State",
+        "U3PlantedBFS.next"
+      ]
+    },
+    {
+      "id": "U3PlantedExposure.next_average_le",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (coord : U3PlantedBFS.Edge n → ℝ),\n  (∀ (e : U3PlantedBFS.Edge n), 0 ≤ coord e ∧ coord e ≤ 1) →\n    ∀ (C : ℝ),\n      (∀ (u : Fin n), ∑ e ∈ U3PlantedBFS.star Finset.univ u, coord e ≤ C) →\n        ∀ {A F : Finset (Fin n)},\n          Disjoint A F →\n            (U3PlantedFinite.average coord (Finset.univ \\ U3PlantedBFS.incident A) fun G =>\n                ↑(U3PlantedBFS.next G A F).card) ≤\n              C * ↑F.card",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.crossing",
+        "U3PlantedBFS.incident",
+        "U3PlantedBFS.next",
+        "U3PlantedBFS.next_card_le_crossing",
+        "U3PlantedBFS.star",
+        "U3PlantedExposure.crossing_fresh_subset",
+        "U3PlantedExposure.sum_crossing_le_rows",
+        "U3PlantedFinite.average",
+        "U3PlantedFinite.average_card_inter",
+        "U3PlantedFinite.average_mono"
+      ]
+    },
+    {
+      "id": "U3PlantedExposure.star_mono",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {F R : Finset (Fin n)}, F ⊆ R → ∀ (w : Fin n), U3PlantedBFS.star F w ⊆ U3PlantedBFS.star R w",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.mem_star",
+        "U3PlantedBFS.star"
+      ]
+    },
+    {
+      "id": "U3PlantedExposure.sum_crossing_le_rows",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (coord : U3PlantedBFS.Edge n → ℝ),\n  (∀ (e : U3PlantedBFS.Edge n), 0 ≤ coord e) →\n    ∀ {F R : Finset (Fin n)},\n      Disjoint F R → ∑ e ∈ U3PlantedBFS.crossing F R, coord e ≤ ∑ u ∈ F, ∑ e ∈ U3PlantedBFS.star Finset.univ u, coord e",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.crossing",
+        "U3PlantedBFS.crossing_symm",
+        "U3PlantedBFS.star",
+        "U3PlantedBFS.stars_disjoint",
+        "U3PlantedExposure.star_mono"
+      ]
+    },
+    {
+      "id": "U3PlantedExtra.average_aemono",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : DecidableEq ι] (coord : ι → ℝ) (s : Finset ι),\n  (∀ e ∈ s, 0 ≤ coord e ∧ coord e ≤ 1) →\n    ∀ {f g : Finset ι → ℝ},\n      (∀ G ⊆ s, U3PlantedFinite.weight coord s G ≠ 0 → f G ≤ g G) →\n        U3PlantedFinite.average coord s f ≤ U3PlantedFinite.average coord s g",
+      "deps": [
+        "U3PlantedFinite.average",
+        "U3PlantedFinite.weight",
+        "U3PlantedFinite.weight_nonneg"
+      ]
+    },
+    {
+      "id": "U3PlantedExtra.bad_good_probability_le",
+      "kind": "theorem",
+      "statement": "∀ {h n : ℕ} (f : U3PlantedEmbedding.Planting h n) {p C : ℝ},\n  0 ≤ p →\n    p ≤ 1 →\n      0 ≤ C →\n        (∀ (u : Fin n),\n            ∑ e ∈ U3PlantedBFS.star Finset.univ u, U3PlantedMass.forceProb p (U3PlantedEmbedding.plantedEdges f) e ≤\n              C) →\n          ∀ (t : ℕ),\n            (U3PlantedFinite.average (U3PlantedMass.forceProb p (U3PlantedEmbedding.plantedEdges f)) Finset.univ\n                fun G =>\n                if ¬U3PlantedInvariant.Good f t (U3PlantedBFS.state G (f (U3PlantedTree.root h)) t) then 1 else 0) ≤\n              p * ↑(U3PlantedEmbedding.vertices f).card * ∑ j ∈ Finset.range t, C ^ j",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.Graph",
+        "U3PlantedBFS.star",
+        "U3PlantedBFS.state",
+        "U3PlantedEmbedding.Planting",
+        "U3PlantedEmbedding.plantedEdges",
+        "U3PlantedEmbedding.vertices",
+        "U3PlantedExtra.average_aemono",
+        "U3PlantedExtra.extra_sum_average_le",
+        "U3PlantedExtra.force_support",
+        "U3PlantedFinite.average",
+        "U3PlantedFinite.weight",
+        "U3PlantedInvariant.Good",
+        "U3PlantedInvariant.decidableGood",
+        "U3PlantedInvariant.extraEdges",
+        "U3PlantedInvariant.good_of_no_extra",
+        "U3PlantedMass.forceProb",
+        "U3PlantedMass.forceProb_bounds",
+        "U3PlantedTree.root",
+        "U3PlantedTree.treeSize"
+      ]
+    },
+    {
+      "id": "U3PlantedExtra.extraEdges_eq",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (P G : U3PlantedBFS.Graph n) (T A F : Finset (Fin n)),\n  Disjoint A F → U3PlantedInvariant.extraEdges P T A F G = G ∩ U3PlantedExtra.extraSet P T (A, F)",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.Graph",
+        "U3PlantedBFS.crossing",
+        "U3PlantedExtra.extraSet",
+        "U3PlantedInvariant.extraEdges"
+      ]
+    },
+    {
+      "id": "U3PlantedExtra.extraSet",
+      "kind": "def",
+      "statement": "{n : ℕ} → U3PlantedBFS.Graph n → Finset (Fin n) → U3PlantedBFS.State n → U3PlantedBFS.Graph n",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.Graph",
+        "U3PlantedBFS.State",
+        "U3PlantedBFS.crossing"
+      ]
+    },
+    {
+      "id": "U3PlantedExtra.extraSet_card_le",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (P : U3PlantedBFS.Graph n) (T : Finset (Fin n)) (x : U3PlantedBFS.State n),\n  Finset.card (U3PlantedExtra.extraSet P T x) ≤ T.card * x.2.card",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.Graph",
+        "U3PlantedBFS.State",
+        "U3PlantedBFS.crossing",
+        "U3PlantedBFS.crossing_card_le",
+        "U3PlantedExtra.extraSet"
+      ]
+    },
+    {
+      "id": "U3PlantedExtra.extraSet_fresh",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (P : U3PlantedBFS.Graph n) (T : Finset (Fin n)) (x : U3PlantedBFS.State n),\n  U3PlantedExtra.extraSet P T x ⊆ Finset.univ \\ U3PlantedBFS.incident x.1",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.Graph",
+        "U3PlantedBFS.State",
+        "U3PlantedBFS.crossing",
+        "U3PlantedBFS.incident",
+        "U3PlantedBFS.star",
+        "U3PlantedBFS.star_fresh",
+        "U3PlantedExtra.extraSet"
+      ]
+    },
+    {
+      "id": "U3PlantedExtra.extraSet_not_planted",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (P : U3PlantedBFS.Graph n) (T : Finset (Fin n)) (x : U3PlantedBFS.State n) {e : U3PlantedBFS.Edge n},\n  e ∈ U3PlantedExtra.extraSet P T x → e ∉ P",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.Graph",
+        "U3PlantedBFS.State",
+        "U3PlantedBFS.crossing",
+        "U3PlantedExtra.extraSet"
+      ]
+    },
+    {
+      "id": "U3PlantedExtra.extra_average_le",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {p C : ℝ},\n  0 ≤ p →\n    p ≤ 1 →\n      0 ≤ C →\n        ∀ (P : U3PlantedBFS.Graph n) (T : Finset (Fin n)),\n          (∀ (u : Fin n), ∑ e ∈ U3PlantedBFS.star Finset.univ u, U3PlantedMass.forceProb p P e ≤ C) →\n            ∀ (v : Fin n) (j : ℕ),\n              (U3PlantedFinite.average (U3PlantedMass.forceProb p P) Finset.univ fun G =>\n                  ↑(Finset.card\n                      (U3PlantedInvariant.extraEdges P T (U3PlantedBFS.state G v j).1 (U3PlantedBFS.state G v j).2\n                        G))) ≤\n                p * ↑T.card * C ^ j",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.Graph",
+        "U3PlantedBFS.State",
+        "U3PlantedBFS.incident",
+        "U3PlantedBFS.inter_restrict",
+        "U3PlantedBFS.star",
+        "U3PlantedBFS.state",
+        "U3PlantedBFS.state_cylinder",
+        "U3PlantedBFS.state_disjoint",
+        "U3PlantedExposure.frontier_average_le_pow",
+        "U3PlantedExtra.extraEdges_eq",
+        "U3PlantedExtra.extraSet",
+        "U3PlantedExtra.extraSet_fresh",
+        "U3PlantedExtra.extra_conditional_mean_le",
+        "U3PlantedFinite.adaptive_average_le",
+        "U3PlantedFinite.average",
+        "U3PlantedFinite.average_congr",
+        "U3PlantedFinite.average_const_mul",
+        "U3PlantedInvariant.extraEdges",
+        "U3PlantedMass.forceProb",
+        "U3PlantedMass.forceProb_bounds"
+      ]
+    },
+    {
+      "id": "U3PlantedExtra.extra_conditional_mean_le",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {p : ℝ},\n  0 ≤ p →\n    ∀ (P : U3PlantedBFS.Graph n) (T : Finset (Fin n)) (x : U3PlantedBFS.State n),\n      (U3PlantedFinite.average (U3PlantedMass.forceProb p P) (Finset.univ \\ U3PlantedBFS.incident x.1) fun G =>\n          ↑(G ∩ U3PlantedExtra.extraSet P T x).card) ≤\n        p * ↑T.card * ↑x.2.card",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.Graph",
+        "U3PlantedBFS.State",
+        "U3PlantedBFS.incident",
+        "U3PlantedExtra.extraSet",
+        "U3PlantedExtra.extraSet_card_le",
+        "U3PlantedExtra.extraSet_fresh",
+        "U3PlantedExtra.extraSet_not_planted",
+        "U3PlantedFinite.average",
+        "U3PlantedFinite.average_card_inter",
+        "U3PlantedMass.forceProb"
+      ]
+    },
+    {
+      "id": "U3PlantedExtra.extra_sum_average_le",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {p C : ℝ},\n  0 ≤ p →\n    p ≤ 1 →\n      0 ≤ C →\n        ∀ (P : U3PlantedBFS.Graph n) (T : Finset (Fin n)),\n          (∀ (u : Fin n), ∑ e ∈ U3PlantedBFS.star Finset.univ u, U3PlantedMass.forceProb p P e ≤ C) →\n            ∀ (v : Fin n) (t : ℕ),\n              (U3PlantedFinite.average (U3PlantedMass.forceProb p P) Finset.univ fun G =>\n                  ∑ j ∈ Finset.range t,\n                    ↑(Finset.card\n                        (U3PlantedInvariant.extraEdges P T (U3PlantedBFS.state G v j).1 (U3PlantedBFS.state G v j).2\n                          G))) ≤\n                p * ↑T.card * ∑ j ∈ Finset.range t, C ^ j",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.Graph",
+        "U3PlantedBFS.star",
+        "U3PlantedBFS.state",
+        "U3PlantedExtra.extra_average_le",
+        "U3PlantedFinite.average",
+        "U3PlantedFinite.average_sum",
+        "U3PlantedInvariant.extraEdges",
+        "U3PlantedMass.forceProb"
+      ]
+    },
+    {
+      "id": "U3PlantedExtra.force_support",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (p : ℝ) (P s G : U3PlantedBFS.Graph n),\n  U3PlantedFinite.weight (U3PlantedMass.forceProb p P) s G ≠ 0 → P ∩ s ⊆ G",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.Graph",
+        "U3PlantedFinite.weight",
+        "U3PlantedMass.forceProb"
+      ]
+    },
+    {
+      "id": "U3PlantedFinite.adaptive_average_le",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : DecidableEq ι] {σ : Type u_2} [Fintype σ] [DecidableEq σ] (p : ι → ℝ) (s : Finset ι),\n  (∀ i ∈ s, 0 ≤ p i ∧ p i ≤ 1) →\n    ∀ (state : Finset ι → σ) (exposed : σ → Finset ι) (value : σ → Finset ι → ℝ) (bound : σ → ℝ),\n      (∀ (a : σ), exposed a ⊆ s) →\n        (∀ (a : σ) (G H : Finset ι), G ⊆ s → H ⊆ s → G ∩ exposed a = H ∩ exposed a → (state G = a ↔ state H = a)) →\n          (∀ (a : σ) (G H : Finset ι),\n              G ⊆ s → H ⊆ s → G ∩ (s \\ exposed a) = H ∩ (s \\ exposed a) → value a G = value a H) →\n            (∀ (a : σ), U3PlantedFinite.average p (s \\ exposed a) (value a) ≤ bound a) →\n              (U3PlantedFinite.average p s fun G => value (state G) G) ≤\n                U3PlantedFinite.average p s fun G => bound (state G)",
+      "deps": [
+        "U3PlantedFinite.average",
+        "U3PlantedFinite.average_congr",
+        "U3PlantedFinite.average_mul_const",
+        "U3PlantedFinite.average_nonneg",
+        "U3PlantedFinite.average_product_of_local",
+        "U3PlantedFinite.average_sum"
+      ]
+    },
+    {
+      "id": "U3PlantedFinite.adaptive_tail",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : DecidableEq ι] {σ : Type u_2} [Fintype σ] [DecidableEq σ] (p : ι → ℝ) (s : Finset ι),\n  (∀ i ∈ s, 0 ≤ p i ∧ p i ≤ 1) →\n    ∀ (state : Finset ι → σ) (exposed : σ → Finset ι) (bad : σ → Finset ι → Prop)\n      [inst_3 : (a : σ) → (G : Finset ι) → Decidable (bad a G)] (ε : ℝ),\n      (∀ (a : σ), exposed a ⊆ s) →\n        (∀ (a : σ) (G H : Finset ι), G ⊆ s → H ⊆ s → G ∩ exposed a = H ∩ exposed a → (state G = a ↔ state H = a)) →\n          (∀ (a : σ) (G H : Finset ι),\n              G ⊆ s → H ⊆ s → G ∩ (s \\ exposed a) = H ∩ (s \\ exposed a) → (bad a G ↔ bad a H)) →\n            (∀ (a : σ), (U3PlantedFinite.average p (s \\ exposed a) fun G => if bad a G then 1 else 0) ≤ ε) →\n              (U3PlantedFinite.average p s fun G => if bad (state G) G then 1 else 0) ≤ ε",
+      "deps": [
+        "U3PlantedFinite.average",
+        "U3PlantedFinite.average_congr",
+        "U3PlantedFinite.average_nonneg",
+        "U3PlantedFinite.average_one",
+        "U3PlantedFinite.average_product_of_local",
+        "U3PlantedFinite.average_sum"
+      ]
+    },
+    {
+      "id": "U3PlantedFinite.average",
+      "kind": "def",
+      "statement": "{ι : Type u_1} → [DecidableEq ι] → (ι → ℝ) → Finset ι → (Finset ι → ℝ) → ℝ",
+      "deps": [
+        "U3PlantedFinite.weight"
+      ]
+    },
+    {
+      "id": "U3PlantedFinite.average.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} {inst : DecidableEq ι} [inst_1 : DecidableEq ι] (p p_1 : ι → ℝ),\n  p = p_1 →\n    ∀ (s s_1 : Finset ι),\n      s = s_1 → ∀ (f f_1 : Finset ι → ℝ), f = f_1 → U3PlantedFinite.average p s f = U3PlantedFinite.average p_1 s_1 f_1",
+      "deps": [
+        "U3PlantedFinite.average"
+      ]
+    },
+    {
+      "id": "U3PlantedFinite.average_add",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : DecidableEq ι] (p : ι → ℝ) (s : Finset ι) (f g : Finset ι → ℝ),\n  (U3PlantedFinite.average p s fun G => f G + g G) = U3PlantedFinite.average p s f + U3PlantedFinite.average p s g",
+      "deps": [
+        "U3PlantedFinite.average",
+        "U3PlantedFinite.weight"
+      ]
+    },
+    {
+      "id": "U3PlantedFinite.average_card_inter",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : DecidableEq ι] (p : ι → ℝ) {s J : Finset ι},\n  J ⊆ s → (U3PlantedFinite.average p s fun G => ↑(G ∩ J).card) = ∑ i ∈ J, p i",
+      "deps": [
+        "U3PlantedFinite.average",
+        "U3PlantedFinite.average.congr_simp",
+        "U3PlantedFinite.average_indicator_mem",
+        "U3PlantedFinite.average_sum"
+      ]
+    },
+    {
+      "id": "U3PlantedFinite.average_congr",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : DecidableEq ι] (p : ι → ℝ) (s : Finset ι) {f g : Finset ι → ℝ},\n  (∀ G ⊆ s, f G = g G) → U3PlantedFinite.average p s f = U3PlantedFinite.average p s g",
+      "deps": [
+        "U3PlantedFinite.average",
+        "U3PlantedFinite.weight"
+      ]
+    },
+    {
+      "id": "U3PlantedFinite.average_const",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : DecidableEq ι] (p : ι → ℝ) (s : Finset ι) (c : ℝ), (U3PlantedFinite.average p s fun x => c) = c",
+      "deps": [
+        "U3PlantedFinite.average",
+        "U3PlantedFinite.sum_weight",
+        "U3PlantedFinite.weight"
+      ]
+    },
+    {
+      "id": "U3PlantedFinite.average_const_mul",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : DecidableEq ι] (p : ι → ℝ) (s : Finset ι) (f : Finset ι → ℝ) (c : ℝ),\n  (U3PlantedFinite.average p s fun G => c * f G) = c * U3PlantedFinite.average p s f",
+      "deps": [
+        "U3PlantedFinite.average",
+        "U3PlantedFinite.weight"
+      ]
+    },
+    {
+      "id": "U3PlantedFinite.average_disjoint",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : DecidableEq ι] (p : ι → ℝ) {s A B : Finset ι},\n  A ⊆ s →\n    B ⊆ s →\n      Disjoint A B →\n        ∀ (f g : Finset ι → ℝ),\n          (U3PlantedFinite.average p s fun G => f (G ∩ A) * g (G ∩ B)) =\n            U3PlantedFinite.average p A f * U3PlantedFinite.average p B g",
+      "deps": [
+        "U3PlantedFinite.average",
+        "U3PlantedFinite.average.congr_simp",
+        "U3PlantedFinite.average_independent",
+        "U3PlantedFinite.average_restrict"
+      ]
+    },
+    {
+      "id": "U3PlantedFinite.average_empty",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : DecidableEq ι] (p : ι → ℝ) (s : Finset ι),\n  (U3PlantedFinite.average p s fun G => if G = ∅ then 1 else 0) = ∏ i ∈ s, (1 - p i)",
+      "deps": [
+        "U3PlantedFinite.average",
+        "U3PlantedFinite.weight"
+      ]
+    },
+    {
+      "id": "U3PlantedFinite.average_independent",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : DecidableEq ι] (p : ι → ℝ) {A B : Finset ι},\n  Disjoint A B →\n    ∀ (f g : Finset ι → ℝ),\n      (U3PlantedFinite.average p (A ∪ B) fun G => f (G ∩ A) * g (G ∩ B)) =\n        U3PlantedFinite.average p A f * U3PlantedFinite.average p B g",
+      "deps": [
+        "U3PlantedFinite.average",
+        "U3PlantedFinite.average_congr",
+        "U3PlantedFinite.average_const_mul",
+        "U3PlantedFinite.average_mul_const",
+        "U3PlantedFinite.average_union"
+      ]
+    },
+    {
+      "id": "U3PlantedFinite.average_indicator_mem",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : DecidableEq ι] (p : ι → ℝ) {s : Finset ι} {i : ι},\n  i ∈ s → (U3PlantedFinite.average p s fun G => if i ∈ G then 1 else 0) = p i",
+      "deps": [
+        "U3PlantedFinite.average",
+        "U3PlantedFinite.average.congr_simp",
+        "U3PlantedFinite.average_restrict",
+        "U3PlantedFinite.weight"
+      ]
+    },
+    {
+      "id": "U3PlantedFinite.average_mono",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : DecidableEq ι] {p : ι → ℝ} {s : Finset ι} {f g : Finset ι → ℝ},\n  (∀ i ∈ s, 0 ≤ p i ∧ p i ≤ 1) → (∀ G ⊆ s, f G ≤ g G) → U3PlantedFinite.average p s f ≤ U3PlantedFinite.average p s g",
+      "deps": [
+        "U3PlantedFinite.average",
+        "U3PlantedFinite.weight",
+        "U3PlantedFinite.weight_nonneg"
+      ]
+    },
+    {
+      "id": "U3PlantedFinite.average_mul_const",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : DecidableEq ι] (p : ι → ℝ) (s : Finset ι) (f : Finset ι → ℝ) (c : ℝ),\n  (U3PlantedFinite.average p s fun G => f G * c) = U3PlantedFinite.average p s f * c",
+      "deps": [
+        "U3PlantedFinite.average",
+        "U3PlantedFinite.weight"
+      ]
+    },
+    {
+      "id": "U3PlantedFinite.average_nonempty_uniform",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : DecidableEq ι] (p : ℝ) (s : Finset ι),\n  (U3PlantedFinite.average (fun x => p) s fun G => if G.Nonempty then 1 else 0) = 1 - (1 - p) ^ s.card",
+      "deps": [
+        "U3PlantedFinite.average",
+        "U3PlantedFinite.average.congr_simp",
+        "U3PlantedFinite.average_empty",
+        "U3PlantedFinite.sum_weight",
+        "U3PlantedFinite.weight"
+      ]
+    },
+    {
+      "id": "U3PlantedFinite.average_nonneg",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : DecidableEq ι] {p : ι → ℝ} {s : Finset ι} {f : Finset ι → ℝ},\n  (∀ i ∈ s, 0 ≤ p i ∧ p i ≤ 1) → (∀ G ⊆ s, 0 ≤ f G) → 0 ≤ U3PlantedFinite.average p s f",
+      "deps": [
+        "U3PlantedFinite.average",
+        "U3PlantedFinite.weight",
+        "U3PlantedFinite.weight_nonneg"
+      ]
+    },
+    {
+      "id": "U3PlantedFinite.average_one",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : DecidableEq ι] (p : ι → ℝ) (s : Finset ι), (U3PlantedFinite.average p s fun x => 1) = 1",
+      "deps": [
+        "U3PlantedFinite.average",
+        "U3PlantedFinite.sum_weight",
+        "U3PlantedFinite.weight"
+      ]
+    },
+    {
+      "id": "U3PlantedFinite.average_probability_congr",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : DecidableEq ι] {p q : ι → ℝ} (s : Finset ι) (f : Finset ι → ℝ),\n  (∀ i ∈ s, p i = q i) → U3PlantedFinite.average p s f = U3PlantedFinite.average q s f",
+      "deps": [
+        "U3PlantedFinite.average",
+        "U3PlantedFinite.weight"
+      ]
+    },
+    {
+      "id": "U3PlantedFinite.average_product_of_local",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : DecidableEq ι] (p : ι → ℝ) {s A : Finset ι},\n  A ⊆ s →\n    ∀ (f g : Finset ι → ℝ),\n      (∀ G ⊆ s, f G = f (G ∩ A)) →\n        (∀ G ⊆ s, g G = g (G ∩ (s \\ A))) →\n          (U3PlantedFinite.average p s fun G => f G * g G) =\n            U3PlantedFinite.average p s f * U3PlantedFinite.average p (s \\ A) g",
+      "deps": [
+        "U3PlantedFinite.average",
+        "U3PlantedFinite.average_congr",
+        "U3PlantedFinite.average_independent",
+        "U3PlantedFinite.average_restrict"
+      ]
+    },
+    {
+      "id": "U3PlantedFinite.average_product_sub",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : DecidableEq ι] (p : ι → ℝ) (s : Finset ι) (f g : Finset ι → ℝ) (c d : ℝ),\n  (U3PlantedFinite.average p s fun G => (f G - c) * (g G - d)) =\n    (U3PlantedFinite.average p s fun G => f G * g G) - d * U3PlantedFinite.average p s f -\n        c * U3PlantedFinite.average p s g +\n      c * d",
+      "deps": [
+        "U3PlantedFinite.average",
+        "U3PlantedFinite.average.congr_simp",
+        "U3PlantedFinite.average_add",
+        "U3PlantedFinite.average_const",
+        "U3PlantedFinite.average_const_mul",
+        "U3PlantedFinite.average_sub"
+      ]
+    },
+    {
+      "id": "U3PlantedFinite.average_restrict",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : DecidableEq ι] (p : ι → ℝ) {s A : Finset ι},\n  A ⊆ s → ∀ (f : Finset ι → ℝ), (U3PlantedFinite.average p s fun G => f (G ∩ A)) = U3PlantedFinite.average p A f",
+      "deps": [
+        "U3PlantedFinite.average",
+        "U3PlantedFinite.average.congr_simp",
+        "U3PlantedFinite.average_independent",
+        "U3PlantedFinite.average_one"
+      ]
+    },
+    {
+      "id": "U3PlantedFinite.average_sq_sub",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : DecidableEq ι] (p : ι → ℝ) (s : Finset ι) (f : Finset ι → ℝ) (c : ℝ),\n  (U3PlantedFinite.average p s fun G => (f G - c) ^ 2) =\n    (U3PlantedFinite.average p s fun G => f G ^ 2) - 2 * c * U3PlantedFinite.average p s f + c ^ 2",
+      "deps": [
+        "U3PlantedFinite.average",
+        "U3PlantedFinite.average.congr_simp",
+        "U3PlantedFinite.average_add",
+        "U3PlantedFinite.average_const",
+        "U3PlantedFinite.average_const_mul",
+        "U3PlantedFinite.average_sub"
+      ]
+    },
+    {
+      "id": "U3PlantedFinite.average_sub",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : DecidableEq ι] (p : ι → ℝ) (s : Finset ι) (f g : Finset ι → ℝ),\n  (U3PlantedFinite.average p s fun G => f G - g G) = U3PlantedFinite.average p s f - U3PlantedFinite.average p s g",
+      "deps": [
+        "U3PlantedFinite.average",
+        "U3PlantedFinite.weight"
+      ]
+    },
+    {
+      "id": "U3PlantedFinite.average_sum",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : DecidableEq ι] {κ : Type u_2} (p : ι → ℝ) (s : Finset ι) (t : Finset κ) (f : κ → Finset ι → ℝ),\n  (U3PlantedFinite.average p s fun G => ∑ k ∈ t, f k G) = ∑ k ∈ t, U3PlantedFinite.average p s (f k)",
+      "deps": [
+        "U3PlantedFinite.average",
+        "U3PlantedFinite.weight"
+      ]
+    },
+    {
+      "id": "U3PlantedFinite.average_union",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : DecidableEq ι] (p : ι → ℝ) (f : Finset ι → ℝ) {A B : Finset ι},\n  Disjoint A B →\n    U3PlantedFinite.average p (A ∪ B) f =\n      U3PlantedFinite.average p A fun X => U3PlantedFinite.average p B fun Y => f (X ∪ Y)",
+      "deps": [
+        "U3PlantedFinite.average",
+        "U3PlantedFinite.sum_powerset_union",
+        "U3PlantedFinite.weight",
+        "U3PlantedFinite.weight_union"
+      ]
+    },
+    {
+      "id": "U3PlantedFinite.bernoulli_bounds",
+      "kind": "theorem",
+      "statement": "∀ {p : ℝ}, 0 ≤ p → p ≤ 1 → ∀ (m : ℕ), 1 - ↑m * p ≤ (1 - p) ^ m ∧ (1 - p) ^ m ≤ 1 - ↑m * p + ↑m * (↑m - 1) / 2 * p ^ 2",
+      "deps": []
+    },
+    {
+      "id": "U3PlantedFinite.block_mean",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : DecidableEq ι] {κ : Type u_2} (coord : ι → ℝ) (s : Finset ι) (I : Finset κ) (J : κ → Finset ι)\n  (p : ℝ) (m : ℕ),\n  (∀ i ∈ I, J i ⊆ s) →\n    (∀ i ∈ I, (J i).card = m) →\n      (∀ i ∈ I, ∀ e ∈ J i, coord e = p) →\n        (U3PlantedFinite.average coord s fun G => ∑ i ∈ I, if (G ∩ J i).Nonempty then 1 else 0) =\n          ↑I.card * (1 - (1 - p) ^ m)",
+      "deps": [
+        "U3PlantedFinite.average",
+        "U3PlantedFinite.average_nonempty_uniform",
+        "U3PlantedFinite.average_probability_congr",
+        "U3PlantedFinite.average_restrict",
+        "U3PlantedFinite.average_sum"
+      ]
+    },
+    {
+      "id": "U3PlantedFinite.block_second_moment",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : DecidableEq ι] {κ : Type u_2} [DecidableEq κ] (coord : ι → ℝ) (s : Finset ι) (I : Finset κ)\n  (J : κ → Finset ι) (p : ℝ) (m : ℕ),\n  (∀ i ∈ I, J i ⊆ s) →\n    (∀ i ∈ I, (J i).card = m) →\n      (∀ i ∈ I, ∀ e ∈ J i, coord e = p) →\n        (∀ i ∈ I, ∀ j ∈ I, i ≠ j → Disjoint (J i) (J j)) →\n          (U3PlantedFinite.average coord s fun G =>\n              ((∑ i ∈ I, if (G ∩ J i).Nonempty then 1 else 0) - ↑I.card * (1 - (1 - p) ^ m)) ^ 2) ≤\n            ↑I.card * (1 - (1 - p) ^ m)",
+      "deps": [
+        "U3PlantedFinite.average",
+        "U3PlantedFinite.average_disjoint",
+        "U3PlantedFinite.average_nonempty_uniform",
+        "U3PlantedFinite.average_probability_congr",
+        "U3PlantedFinite.average_restrict",
+        "U3PlantedFinite.second_moment_sum_indicators"
+      ]
+    },
+    {
+      "id": "U3PlantedFinite.exp_sub_one_sub_le_square",
+      "kind": "theorem",
+      "statement": "∀ {t : ℝ}, 0 ≤ t → t ≤ 1 → Real.exp t - 1 - t ≤ t ^ 2",
+      "deps": []
+    },
+    {
+      "id": "U3PlantedFinite.indicator_card_upper_tail",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : DecidableEq ι] {p a M : ℝ},\n  0 ≤ p →\n    p ≤ 1 →\n      ∀ (s : Finset ι),\n        0 < M →\n          p * ↑s.card ≤ M →\n            0 ≤ a →\n              a ≤ 2 * M →\n                (U3PlantedFinite.average (fun x => p) s fun G => if p * ↑s.card + a ≤ ↑G.card then 1 else 0) ≤\n                  Real.exp (-a ^ 2 / (4 * M))",
+      "deps": [
+        "U3PlantedFinite.average",
+        "U3PlantedFinite.average_mono",
+        "U3PlantedFinite.average_mul_const",
+        "U3PlantedFinite.exp_sub_one_sub_le_square",
+        "U3PlantedFinite.mgf_le"
+      ]
+    },
+    {
+      "id": "U3PlantedFinite.lower_tail_second_moment",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : DecidableEq ι] {p : ι → ℝ} {s : Finset ι},\n  (∀ i ∈ s, 0 ≤ p i ∧ p i ≤ 1) →\n    ∀ (X : Finset ι → ℝ) {μ a V : ℝ},\n      0 < a →\n        (U3PlantedFinite.average p s fun G => (X G - μ) ^ 2) ≤ V →\n          (U3PlantedFinite.average p s fun G => if X G ≤ μ - a then 1 else 0) ≤ V / a ^ 2",
+      "deps": [
+        "U3PlantedFinite.average",
+        "U3PlantedFinite.average_mono",
+        "U3PlantedFinite.average_mul_const"
+      ]
+    },
+    {
+      "id": "U3PlantedFinite.mgf_le",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : DecidableEq ι] {p t : ℝ},\n  0 ≤ p →\n    p ≤ 1 →\n      ∀ (s : Finset ι),\n        (U3PlantedFinite.average (fun x => p) s fun G => Real.exp (t * (↑G.card - p * ↑s.card))) ≤\n          Real.exp (p * ↑s.card * (Real.exp t - 1 - t))",
+      "deps": [
+        "U3PlantedFinite.average",
+        "U3PlantedFinite.sum_weight_exp_card",
+        "U3PlantedFinite.weight"
+      ]
+    },
+    {
+      "id": "U3PlantedFinite.poisson_discovery_bounds",
+      "kind": "theorem",
+      "statement": "∀ {p : ℝ}, 0 ≤ p → p ≤ 1 → ∀ (m : ℕ), ↑m * p - (↑m * p) ^ 2 / 2 ≤ 1 - (1 - p) ^ m ∧ 1 - (1 - p) ^ m ≤ ↑m * p",
+      "deps": [
+        "U3PlantedFinite.bernoulli_bounds"
+      ]
+    },
+    {
+      "id": "U3PlantedFinite.second_moment_sum_indicators",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : DecidableEq ι] {κ : Type u_2} [DecidableEq κ] (p : ι → ℝ) (s : Finset ι) (I : Finset κ)\n  (f : κ → Finset ι → ℝ) (q : ℝ),\n  (∀ i ∈ I, U3PlantedFinite.average p s (f i) = q) →\n    (∀ i ∈ I, ∀ G ⊆ s, f i G ^ 2 = f i G) →\n      (∀ i ∈ I, ∀ j ∈ I, i ≠ j → (U3PlantedFinite.average p s fun G => f i G * f j G) = q ^ 2) →\n        (U3PlantedFinite.average p s fun G => (∑ i ∈ I, f i G - ↑I.card * q) ^ 2) ≤ ↑I.card * q",
+      "deps": [
+        "U3PlantedFinite.average",
+        "U3PlantedFinite.average.congr_simp",
+        "U3PlantedFinite.average_congr",
+        "U3PlantedFinite.average_product_sub",
+        "U3PlantedFinite.average_sq_sub",
+        "U3PlantedFinite.average_sum"
+      ]
+    },
+    {
+      "id": "U3PlantedFinite.sum_powerset_union",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : DecidableEq ι] (f : Finset ι → ℝ) {A B : Finset ι},\n  Disjoint A B → ∑ G ∈ (A ∪ B).powerset, f G = ∑ X ∈ A.powerset, ∑ Y ∈ B.powerset, f (X ∪ Y)",
+      "deps": []
+    },
+    {
+      "id": "U3PlantedFinite.sum_weight",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : DecidableEq ι] (p : ι → ℝ) (s : Finset ι), ∑ G ∈ s.powerset, U3PlantedFinite.weight p s G = 1",
+      "deps": [
+        "U3PlantedFinite.weight",
+        "U3PlantedFinite.weight_eq_split"
+      ]
+    },
+    {
+      "id": "U3PlantedFinite.sum_weight_exp_card",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : DecidableEq ι] (p : ℝ) (s : Finset ι) (t : ℝ),\n  (U3PlantedFinite.average (fun x => p) s fun G => Real.exp (t * ↑G.card)) = (1 - p + p * Real.exp t) ^ s.card",
+      "deps": [
+        "U3PlantedFinite.average",
+        "U3PlantedFinite.uniform_weight",
+        "U3PlantedFinite.weight"
+      ]
+    },
+    {
+      "id": "U3PlantedFinite.total_variation_event_lower_bound",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_2} [inst : Fintype α] (p q : α → ℝ),\n  ∑ a, q a = ∑ a, p a → ∀ (A : Finset α), ∑ a ∈ A, (q a - p a) ≤ (∑ a, |q a - p a|) / 2",
+      "deps": []
+    },
+    {
+      "id": "U3PlantedFinite.uniform_weight",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : DecidableEq ι] {s G : Finset ι} (p : ℝ),\n  G ⊆ s → U3PlantedFinite.weight (fun x => p) s G = p ^ G.card * (1 - p) ^ (s.card - G.card)",
+      "deps": [
+        "U3PlantedFinite.weight",
+        "U3PlantedFinite.weight_eq_split"
+      ]
+    },
+    {
+      "id": "U3PlantedFinite.weight",
+      "kind": "def",
+      "statement": "{ι : Type u_1} → [DecidableEq ι] → (ι → ℝ) → Finset ι → Finset ι → ℝ",
+      "deps": []
+    },
+    {
+      "id": "U3PlantedFinite.weight.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} {inst : DecidableEq ι} [inst_1 : DecidableEq ι] (p p_1 : ι → ℝ),\n  p = p_1 →\n    ∀ (s s_1 : Finset ι),\n      s = s_1 → ∀ (G G_1 : Finset ι), G = G_1 → U3PlantedFinite.weight p s G = U3PlantedFinite.weight p_1 s_1 G_1",
+      "deps": [
+        "U3PlantedFinite.weight"
+      ]
+    },
+    {
+      "id": "U3PlantedFinite.weight_eq_split",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : DecidableEq ι] (p : ι → ℝ) {s G : Finset ι},\n  G ⊆ s → U3PlantedFinite.weight p s G = (∏ i ∈ G, p i) * ∏ i ∈ s \\ G, (1 - p i)",
+      "deps": [
+        "U3PlantedFinite.weight"
+      ]
+    },
+    {
+      "id": "U3PlantedFinite.weight_nonneg",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : DecidableEq ι] {p : ι → ℝ} {s G : Finset ι},\n  (∀ i ∈ s, 0 ≤ p i ∧ p i ≤ 1) → 0 ≤ U3PlantedFinite.weight p s G",
+      "deps": [
+        "U3PlantedFinite.weight"
+      ]
+    },
+    {
+      "id": "U3PlantedFinite.weight_union",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : DecidableEq ι] (p : ι → ℝ) {A B X Y : Finset ι},\n  Disjoint A B →\n    X ⊆ A →\n      Y ⊆ B → U3PlantedFinite.weight p (A ∪ B) (X ∪ Y) = U3PlantedFinite.weight p A X * U3PlantedFinite.weight p B Y",
+      "deps": [
+        "U3PlantedFinite.weight"
+      ]
+    },
+    {
+      "id": "U3PlantedInvariant.Good",
+      "kind": "def",
+      "statement": "{h n : ℕ} → U3PlantedEmbedding.Planting h n → ℕ → U3PlantedBFS.State n → Prop",
+      "deps": [
+        "U3PlantedBFS.State",
+        "U3PlantedEmbedding.Planting",
+        "U3PlantedEmbedding.vertices",
+        "U3PlantedTree.level",
+        "U3PlantedTree.seenBefore",
+        "U3PlantedTree.treeSize"
+      ]
+    },
+    {
+      "id": "U3PlantedInvariant.adj_mono",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {P G : U3PlantedBFS.Graph n}, P ⊆ G → ∀ {u w : Fin n}, U3PlantedBFS.Adj P u w → U3PlantedBFS.Adj G u w",
+      "deps": [
+        "U3PlantedBFS.Adj",
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.Graph"
+      ]
+    },
+    {
+      "id": "U3PlantedInvariant.adj_no_extra",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {P G : U3PlantedBFS.Graph n} {T A F : Finset (Fin n)},\n  U3PlantedInvariant.extraEdges P T A F G = ∅ →\n    ∀ {u w : Fin n}, u ∈ F → w ∈ T → w ∉ A ∪ F → U3PlantedBFS.Adj G u w → U3PlantedBFS.Adj P u w",
+      "deps": [
+        "U3PlantedBFS.Adj",
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.Graph",
+        "U3PlantedBFS.crossing",
+        "U3PlantedBFS.mem_crossing",
+        "U3PlantedInvariant.extraEdges"
+      ]
+    },
+    {
+      "id": "U3PlantedInvariant.decidableGood",
+      "kind": "def",
+      "statement": "{h n : ℕ} →\n  (f : U3PlantedEmbedding.Planting h n) →\n    (j : ℕ) → (x : U3PlantedBFS.State n) → Decidable (U3PlantedInvariant.Good f j x)",
+      "deps": [
+        "U3PlantedBFS.State",
+        "U3PlantedEmbedding.Planting",
+        "U3PlantedInvariant.Good"
+      ]
+    },
+    {
+      "id": "U3PlantedInvariant.extraEdges",
+      "kind": "def",
+      "statement": "{n : ℕ} →\n  U3PlantedBFS.Graph n → Finset (Fin n) → Finset (Fin n) → Finset (Fin n) → U3PlantedBFS.Graph n → U3PlantedBFS.Graph n",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.Graph",
+        "U3PlantedBFS.crossing"
+      ]
+    },
+    {
+      "id": "U3PlantedInvariant.final_leaves_subset",
+      "kind": "theorem",
+      "statement": "∀ {h n : ℕ} (f : U3PlantedEmbedding.Planting h n) (G : U3PlantedBFS.Graph n) {A F : Finset (Fin n)},\n  U3PlantedEmbedding.plantedEdges f ⊆ G →\n    0 < h →\n      U3PlantedInvariant.Good f (h - 1) (A, F) → Finset.image (⇑f) (U3PlantedTree.level h h) ⊆ U3PlantedBFS.next G A F",
+      "deps": [
+        "U3PlantedBFS.Adj",
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.Graph",
+        "U3PlantedBFS.mem_next",
+        "U3PlantedBFS.next",
+        "U3PlantedEmbedding.Planting",
+        "U3PlantedEmbedding.adj_planted_parent",
+        "U3PlantedEmbedding.plantedEdges",
+        "U3PlantedInvariant.Good",
+        "U3PlantedInvariant.adj_mono",
+        "U3PlantedInvariant.frontier_mem_iff",
+        "U3PlantedInvariant.known_mem_iff",
+        "U3PlantedTree.level",
+        "U3PlantedTree.mem_level",
+        "U3PlantedTree.parentOf",
+        "U3PlantedTree.parent_level",
+        "U3PlantedTree.start",
+        "U3PlantedTree.start_scale",
+        "U3PlantedTree.treeSize"
+      ]
+    },
+    {
+      "id": "U3PlantedInvariant.frontier_mem_iff",
+      "kind": "theorem",
+      "statement": "∀ {h n j : ℕ} {f : U3PlantedEmbedding.Planting h n} {A F : Finset (Fin n)},\n  U3PlantedInvariant.Good f j (A, F) → ∀ (i : Fin (U3PlantedTree.treeSize h)), f i ∈ F ↔ i ∈ U3PlantedTree.level h j",
+      "deps": [
+        "U3PlantedEmbedding.Planting",
+        "U3PlantedEmbedding.vertices",
+        "U3PlantedInvariant.Good",
+        "U3PlantedInvariant.mem_image_embedding",
+        "U3PlantedTree.level",
+        "U3PlantedTree.seenBefore",
+        "U3PlantedTree.treeSize"
+      ]
+    },
+    {
+      "id": "U3PlantedInvariant.good_of_no_extra",
+      "kind": "theorem",
+      "statement": "∀ {h n : ℕ} (f : U3PlantedEmbedding.Planting h n) (G : U3PlantedBFS.Graph n),\n  U3PlantedEmbedding.plantedEdges f ⊆ G →\n    ∀ (t : ℕ),\n      (∀ j < t,\n          U3PlantedInvariant.extraEdges (U3PlantedEmbedding.plantedEdges f) (U3PlantedEmbedding.vertices f)\n              (U3PlantedBFS.state G (f (U3PlantedTree.root h)) j).1\n              (U3PlantedBFS.state G (f (U3PlantedTree.root h)) j).2 G =\n            ∅) →\n        U3PlantedInvariant.Good f t (U3PlantedBFS.state G (f (U3PlantedTree.root h)) t)",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.Graph",
+        "U3PlantedBFS.state",
+        "U3PlantedEmbedding.Planting",
+        "U3PlantedEmbedding.plantedEdges",
+        "U3PlantedEmbedding.vertices",
+        "U3PlantedInvariant.Good",
+        "U3PlantedInvariant.extraEdges",
+        "U3PlantedInvariant.good_step",
+        "U3PlantedInvariant.good_zero",
+        "U3PlantedTree.root",
+        "U3PlantedTree.treeSize"
+      ]
+    },
+    {
+      "id": "U3PlantedInvariant.good_step",
+      "kind": "theorem",
+      "statement": "∀ {h n j : ℕ} (f : U3PlantedEmbedding.Planting h n) (G : U3PlantedBFS.Graph n) {A F : Finset (Fin n)},\n  U3PlantedEmbedding.plantedEdges f ⊆ G →\n    U3PlantedInvariant.Good f j (A, F) →\n      U3PlantedInvariant.extraEdges (U3PlantedEmbedding.plantedEdges f) (U3PlantedEmbedding.vertices f) A F G = ∅ →\n        U3PlantedInvariant.Good f (j + 1) (A ∪ F, U3PlantedBFS.next G A F)",
+      "deps": [
+        "U3PlantedBFS.Adj",
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.Graph",
+        "U3PlantedBFS.adj_symm",
+        "U3PlantedBFS.mem_next",
+        "U3PlantedBFS.next",
+        "U3PlantedEmbedding.Planting",
+        "U3PlantedEmbedding.adj_planted_iff",
+        "U3PlantedEmbedding.adj_planted_parent",
+        "U3PlantedEmbedding.plantedEdges",
+        "U3PlantedEmbedding.vertices",
+        "U3PlantedInvariant.Good",
+        "U3PlantedInvariant.adj_mono",
+        "U3PlantedInvariant.adj_no_extra",
+        "U3PlantedInvariant.extraEdges",
+        "U3PlantedInvariant.frontier_mem_iff",
+        "U3PlantedInvariant.known_eq",
+        "U3PlantedInvariant.known_mem_iff",
+        "U3PlantedTree.level",
+        "U3PlantedTree.mem_level",
+        "U3PlantedTree.parentOf",
+        "U3PlantedTree.parent_level",
+        "U3PlantedTree.parent_lt",
+        "U3PlantedTree.seenBefore",
+        "U3PlantedTree.start",
+        "U3PlantedTree.start_scale",
+        "U3PlantedTree.treeSize"
+      ]
+    },
+    {
+      "id": "U3PlantedInvariant.good_zero",
+      "kind": "theorem",
+      "statement": "∀ {h n : ℕ} (f : U3PlantedEmbedding.Planting h n) (G : U3PlantedBFS.Graph n),\n  U3PlantedInvariant.Good f 0 (U3PlantedBFS.state G (f (U3PlantedTree.root h)) 0)",
+      "deps": [
+        "U3PlantedBFS.Graph",
+        "U3PlantedBFS.state",
+        "U3PlantedEmbedding.Planting",
+        "U3PlantedEmbedding.vertices",
+        "U3PlantedInvariant.Good",
+        "U3PlantedTree.level",
+        "U3PlantedTree.level_zero",
+        "U3PlantedTree.root",
+        "U3PlantedTree.seenBefore",
+        "U3PlantedTree.seenBefore_zero",
+        "U3PlantedTree.treeSize"
+      ]
+    },
+    {
+      "id": "U3PlantedInvariant.image_subset_vertices",
+      "kind": "theorem",
+      "statement": "∀ {h n : ℕ} (f : U3PlantedEmbedding.Planting h n) (S : Finset (Fin (U3PlantedTree.treeSize h))),\n  Finset.image (⇑f) S ⊆ U3PlantedEmbedding.vertices f",
+      "deps": [
+        "U3PlantedEmbedding.Planting",
+        "U3PlantedEmbedding.vertices",
+        "U3PlantedTree.treeSize"
+      ]
+    },
+    {
+      "id": "U3PlantedInvariant.known_eq",
+      "kind": "theorem",
+      "statement": "∀ {h n j : ℕ} {f : U3PlantedEmbedding.Planting h n} {A F : Finset (Fin n)},\n  U3PlantedInvariant.Good f j (A, F) →\n    (A ∪ F) ∩ U3PlantedEmbedding.vertices f = Finset.image (⇑f) (U3PlantedTree.seenBefore h (j + 1))",
+      "deps": [
+        "U3PlantedEmbedding.Planting",
+        "U3PlantedEmbedding.vertices",
+        "U3PlantedInvariant.Good",
+        "U3PlantedTree.level",
+        "U3PlantedTree.seenBefore",
+        "U3PlantedTree.seenBefore_succ",
+        "U3PlantedTree.treeSize"
+      ]
+    },
+    {
+      "id": "U3PlantedInvariant.known_mem_iff",
+      "kind": "theorem",
+      "statement": "∀ {h n j : ℕ} {f : U3PlantedEmbedding.Planting h n} {A F : Finset (Fin n)},\n  U3PlantedInvariant.Good f j (A, F) →\n    ∀ (i : Fin (U3PlantedTree.treeSize h)), f i ∈ A ∪ F ↔ ↑i < U3PlantedTree.start (j + 1)",
+      "deps": [
+        "U3PlantedEmbedding.Planting",
+        "U3PlantedEmbedding.vertices",
+        "U3PlantedInvariant.Good",
+        "U3PlantedInvariant.known_eq",
+        "U3PlantedInvariant.mem_image_embedding",
+        "U3PlantedTree.mem_seenBefore",
+        "U3PlantedTree.seenBefore",
+        "U3PlantedTree.start",
+        "U3PlantedTree.treeSize"
+      ]
+    },
+    {
+      "id": "U3PlantedInvariant.mem_image_embedding",
+      "kind": "theorem",
+      "statement": "∀ {h n : ℕ} (f : U3PlantedEmbedding.Planting h n) (S : Finset (Fin (U3PlantedTree.treeSize h)))\n  (i : Fin (U3PlantedTree.treeSize h)), f i ∈ Finset.image (⇑f) S ↔ i ∈ S",
+      "deps": [
+        "U3PlantedEmbedding.Planting",
+        "U3PlantedTree.treeSize"
+      ]
+    },
+    {
+      "id": "U3PlantedLastArithmetic.collision_bound",
+      "kind": "theorem",
+      "statement": "∀ {h : ℕ}, 0 < h → 60 * (15 ^ h) ^ 2 / 65536 ^ h ≤ 4 ^ h / 4",
+      "deps": []
+    },
+    {
+      "id": "U3PlantedLastArithmetic.mean_lower",
+      "kind": "theorem",
+      "statement": "∀ {n m N B q : ℝ},\n  0 < n →\n    0 ≤ m →\n      m ≤ B →\n        0 ≤ N →\n          N ≤ n →\n            n - N ≤ 2 * B → m * (9 / n) - (m * (9 / n)) ^ 2 / 2 ≤ q → q ≤ m * (9 / n) → 9 * m - 60 * B ^ 2 / n ≤ N * q",
+      "deps": []
+    },
+    {
+      "id": "U3PlantedLastArithmetic.mean_upper",
+      "kind": "theorem",
+      "statement": "∀ {n m N B q : ℝ}, 0 < n → 0 ≤ m → m ≤ B → 0 ≤ N → N ≤ n → q ≤ m * (9 / n) → N * q ≤ 9 * B",
+      "deps": []
+    },
+    {
+      "id": "U3PlantedLastArithmetic.sum_fourteen_le",
+      "kind": "theorem",
+      "statement": "∀ (t : ℕ), ∑ j ∈ Finset.range t, 14 ^ j ≤ 14 ^ t",
+      "deps": []
+    },
+    {
+      "id": "U3PlantedLastLayer.conditional_last_failure_le",
+      "kind": "theorem",
+      "statement": "∀ {h n : ℕ} (f : U3PlantedEmbedding.Planting h n),\n  0 < h →\n    9 ≤ n →\n      ∀ {A F : Finset (Fin n)},\n        Disjoint A F →\n          U3PlantedInvariant.Good f (h - 1) (A, F) →\n            ↑(A ∪ F).card ≤ 15 ^ h →\n              ↑(U3PlantedEmbedding.vertices f).card ≤ 15 ^ h →\n                60 * (15 ^ h) ^ 2 / ↑n ≤ 4 ^ h / 4 →\n                  (U3PlantedFinite.average (U3PlantedMass.forceProb (9 / ↑n) (U3PlantedEmbedding.plantedEdges f))\n                      (Finset.univ \\ U3PlantedBFS.incident A) fun G =>\n                      if ↑(U3PlantedBFS.next G A F).card ≤ 9 * ↑F.card + 4 ^ h / 2 then 1 else 0) ≤\n                    U3PlantedLastLayer.lastError h",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.Graph",
+        "U3PlantedBFS.incident",
+        "U3PlantedBFS.next",
+        "U3PlantedEmbedding.Planting",
+        "U3PlantedEmbedding.plantedEdges",
+        "U3PlantedEmbedding.vertices",
+        "U3PlantedExtra.average_aemono",
+        "U3PlantedFinite.average",
+        "U3PlantedFinite.lower_tail_second_moment",
+        "U3PlantedFinite.weight",
+        "U3PlantedInvariant.Good",
+        "U3PlantedLastLayer.discovery",
+        "U3PlantedLastLayer.lastError",
+        "U3PlantedLastLayer.last_layer_lower",
+        "U3PlantedLastLayer.next_force_support",
+        "U3PlantedLastLayer.outside",
+        "U3PlantedLastLayer.outside_mean_bounds",
+        "U3PlantedLastLayer.outside_variance",
+        "U3PlantedMass.forceProb",
+        "U3PlantedMass.forceProb_bounds"
+      ]
+    },
+    {
+      "id": "U3PlantedLastLayer.discovery",
+      "kind": "def",
+      "statement": "{n : ℕ} → Finset (Fin n) → Finset (Fin n) → U3PlantedBFS.Graph n → ℝ",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.Graph",
+        "U3PlantedBFS.star"
+      ]
+    },
+    {
+      "id": "U3PlantedLastLayer.discovery_eq_card",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (T A F : Finset (Fin n)) (G : U3PlantedBFS.Graph n),\n  U3PlantedLastLayer.discovery F (U3PlantedLastLayer.outside T A F) G =\n    ↑(U3PlantedBFS.next G A F ∩ U3PlantedLastLayer.outside T A F).card",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.Graph",
+        "U3PlantedBFS.next",
+        "U3PlantedBFS.next_iff_star_nonempty",
+        "U3PlantedBFS.star",
+        "U3PlantedLastLayer.discovery",
+        "U3PlantedLastLayer.mem_outside",
+        "U3PlantedLastLayer.outside"
+      ]
+    },
+    {
+      "id": "U3PlantedLastLayer.lastError",
+      "kind": "def",
+      "statement": "ℕ → ℝ",
+      "deps": []
+    },
+    {
+      "id": "U3PlantedLastLayer.last_layer_lower",
+      "kind": "theorem",
+      "statement": "∀ {h n : ℕ} (f : U3PlantedEmbedding.Planting h n),\n  0 < h →\n    ∀ {A F : Finset (Fin n)},\n      U3PlantedInvariant.Good f (h - 1) (A, F) →\n        ∀ (G H : U3PlantedBFS.Graph n),\n          U3PlantedEmbedding.plantedEdges f ⊆ H →\n            G ⊆ H →\n              4 ^ h +\n                  U3PlantedLastLayer.discovery F (U3PlantedLastLayer.outside (U3PlantedEmbedding.vertices f) A F) G ≤\n                ↑(U3PlantedBFS.next H A F).card",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.Graph",
+        "U3PlantedBFS.next",
+        "U3PlantedEmbedding.Planting",
+        "U3PlantedEmbedding.plantedEdges",
+        "U3PlantedEmbedding.vertices",
+        "U3PlantedInvariant.Good",
+        "U3PlantedInvariant.final_leaves_subset",
+        "U3PlantedInvariant.image_subset_vertices",
+        "U3PlantedLastLayer.discovery",
+        "U3PlantedLastLayer.discovery_eq_card",
+        "U3PlantedLastLayer.mem_outside",
+        "U3PlantedLastLayer.next_mono",
+        "U3PlantedLastLayer.outside",
+        "U3PlantedTree.level",
+        "U3PlantedTree.level_card",
+        "U3PlantedTree.treeSize"
+      ]
+    },
+    {
+      "id": "U3PlantedLastLayer.mem_outside",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (T A F : Finset (Fin n)) (w : Fin n), w ∈ U3PlantedLastLayer.outside T A F ↔ w ∉ T ∧ w ∉ A ∪ F",
+      "deps": [
+        "U3PlantedLastLayer.outside"
+      ]
+    },
+    {
+      "id": "U3PlantedLastLayer.next_force_support",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {p : ℝ} (P : U3PlantedBFS.Graph n) {A F : Finset (Fin n)},\n  Disjoint A F →\n    ∀ (G : U3PlantedBFS.Graph n),\n      U3PlantedFinite.weight (U3PlantedMass.forceProb p P) (Finset.univ \\ U3PlantedBFS.incident A) G ≠ 0 →\n        U3PlantedBFS.next G A F = U3PlantedBFS.next (G ∪ P) A F",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.Graph",
+        "U3PlantedBFS.incident",
+        "U3PlantedBFS.next",
+        "U3PlantedBFS.next_depends_fresh",
+        "U3PlantedExtra.force_support",
+        "U3PlantedFinite.weight",
+        "U3PlantedMass.forceProb"
+      ]
+    },
+    {
+      "id": "U3PlantedLastLayer.next_mono",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {G H : U3PlantedBFS.Graph n},\n  G ⊆ H → ∀ (A F : Finset (Fin n)), U3PlantedBFS.next G A F ⊆ U3PlantedBFS.next H A F",
+      "deps": [
+        "U3PlantedBFS.Adj",
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.Graph",
+        "U3PlantedBFS.mem_next",
+        "U3PlantedBFS.next",
+        "U3PlantedInvariant.adj_mono"
+      ]
+    },
+    {
+      "id": "U3PlantedLastLayer.outside",
+      "kind": "def",
+      "statement": "{n : ℕ} → Finset (Fin n) → Finset (Fin n) → Finset (Fin n) → Finset (Fin n)",
+      "deps": []
+    },
+    {
+      "id": "U3PlantedLastLayer.outside_mean_bounds",
+      "kind": "theorem",
+      "statement": "∀ {h n : ℕ} (f : U3PlantedEmbedding.Planting h n),\n  9 ≤ n →\n    ∀ (A F : Finset (Fin n)) {B : ℝ},\n      ↑(A ∪ F).card ≤ B →\n        ↑(U3PlantedEmbedding.vertices f).card ≤ B →\n          9 * ↑F.card - 60 * B ^ 2 / ↑n ≤\n              ↑(U3PlantedLastLayer.outside (U3PlantedEmbedding.vertices f) A F).card * (1 - (1 - 9 / ↑n) ^ F.card) ∧\n            ↑(U3PlantedLastLayer.outside (U3PlantedEmbedding.vertices f) A F).card * (1 - (1 - 9 / ↑n) ^ F.card) ≤ 9 * B",
+      "deps": [
+        "U3PlantedEmbedding.Planting",
+        "U3PlantedEmbedding.vertices",
+        "U3PlantedFinite.poisson_discovery_bounds",
+        "U3PlantedLastArithmetic.mean_lower",
+        "U3PlantedLastArithmetic.mean_upper",
+        "U3PlantedLastLayer.outside"
+      ]
+    },
+    {
+      "id": "U3PlantedLastLayer.outside_variance",
+      "kind": "theorem",
+      "statement": "∀ {h n : ℕ} (f : U3PlantedEmbedding.Planting h n) (p : ℝ) {A F : Finset (Fin n)},\n  Disjoint A F →\n    (U3PlantedFinite.average (U3PlantedMass.forceProb p (U3PlantedEmbedding.plantedEdges f))\n        (Finset.univ \\ U3PlantedBFS.incident A) fun G =>\n        (U3PlantedLastLayer.discovery F (U3PlantedLastLayer.outside (U3PlantedEmbedding.vertices f) A F) G -\n            ↑(U3PlantedLastLayer.outside (U3PlantedEmbedding.vertices f) A F).card * (1 - (1 - p) ^ F.card)) ^\n          2) ≤\n      ↑(U3PlantedLastLayer.outside (U3PlantedEmbedding.vertices f) A F).card * (1 - (1 - p) ^ F.card)",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.Graph",
+        "U3PlantedBFS.incident",
+        "U3PlantedBFS.star",
+        "U3PlantedBFS.star_card",
+        "U3PlantedBFS.star_fresh",
+        "U3PlantedBFS.stars_disjoint",
+        "U3PlantedEmbedding.Planting",
+        "U3PlantedEmbedding.plantedEdges",
+        "U3PlantedEmbedding.vertices",
+        "U3PlantedFinite.average",
+        "U3PlantedFinite.block_second_moment",
+        "U3PlantedLastLayer.discovery",
+        "U3PlantedLastLayer.mem_outside",
+        "U3PlantedLastLayer.outside",
+        "U3PlantedLastLayer.star_outside_not_planted",
+        "U3PlantedMass.forceProb"
+      ]
+    },
+    {
+      "id": "U3PlantedLastLayer.star_outside_not_planted",
+      "kind": "theorem",
+      "statement": "∀ {h n : ℕ} (f : U3PlantedEmbedding.Planting h n) {F : Finset (Fin n)} {w : Fin n},\n  w ∉ U3PlantedEmbedding.vertices f →\n    ∀ {e : U3PlantedBFS.Edge n}, e ∈ U3PlantedBFS.star F w → e ∉ U3PlantedEmbedding.plantedEdges f",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.Graph",
+        "U3PlantedBFS.mem_star",
+        "U3PlantedBFS.star",
+        "U3PlantedEmbedding.Planting",
+        "U3PlantedEmbedding.plantedEdges",
+        "U3PlantedEmbedding.planted_endpoints",
+        "U3PlantedEmbedding.vertices"
+      ]
+    },
+    {
+      "id": "U3PlantedMass.average_univ",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (p : ι → ℝ) (f : Finset ι → ℝ),\n  U3PlantedFinite.average p Finset.univ f = ∑ G, U3PlantedFinite.weight p Finset.univ G * f G",
+      "deps": [
+        "U3PlantedFinite.average",
+        "U3PlantedFinite.weight"
+      ]
+    },
+    {
+      "id": "U3PlantedMass.forceProb",
+      "kind": "def",
+      "statement": "{n : ℕ} → ℝ → U3PlantedBFS.Graph n → U3PlantedBFS.Edge n → ℝ",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.Graph"
+      ]
+    },
+    {
+      "id": "U3PlantedMass.forceProb_bounds",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {p : ℝ},\n  0 ≤ p →\n    p ≤ 1 →\n      ∀ (P : U3PlantedBFS.Graph n) (e : U3PlantedBFS.Edge n),\n        0 ≤ U3PlantedMass.forceProb p P e ∧ U3PlantedMass.forceProb p P e ≤ 1",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.Graph",
+        "U3PlantedMass.forceProb"
+      ]
+    },
+    {
+      "id": "U3PlantedMass.row_force_le",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {p : ℝ},\n  0 ≤ p →\n    ∀ (P : U3PlantedBFS.Graph n) (d : ℕ),\n      (∀ (u : Fin n), Finset.card (P ∩ U3PlantedBFS.star Finset.univ u) ≤ d) →\n        ∀ (u : Fin n), ∑ e ∈ U3PlantedBFS.star Finset.univ u, U3PlantedMass.forceProb p P e ≤ p * ↑n + ↑d",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.Graph",
+        "U3PlantedBFS.star",
+        "U3PlantedBFS.star_card_le",
+        "U3PlantedMass.forceProb"
+      ]
+    },
+    {
+      "id": "U3PlantedMass.sum_conditional_mass",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (p : ℝ) (P : U3PlantedBFS.Graph n),\n  (∑ G, if P ⊆ G then p ^ Finset.card (G \\ P) * (1 - p) ^ (Fintype.card (U3PlantedBFS.Edge n) - Finset.card G) else 0) =\n    1",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.Graph",
+        "U3PlantedFinite.average",
+        "U3PlantedFinite.average_one",
+        "U3PlantedFinite.weight",
+        "U3PlantedMass.average_univ",
+        "U3PlantedMass.forceProb",
+        "U3PlantedMass.weight_force"
+      ]
+    },
+    {
+      "id": "U3PlantedMass.sum_null_mass",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (p : ℝ), ∑ G, p ^ Finset.card G * (1 - p) ^ (Fintype.card (U3PlantedBFS.Edge n) - Finset.card G) = 1",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.Graph",
+        "U3PlantedFinite.average",
+        "U3PlantedFinite.average_one",
+        "U3PlantedFinite.uniform_weight",
+        "U3PlantedFinite.weight",
+        "U3PlantedMass.average_univ"
+      ]
+    },
+    {
+      "id": "U3PlantedMass.weight_force",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (p : ℝ) (P G : U3PlantedBFS.Graph n),\n  U3PlantedFinite.weight (U3PlantedMass.forceProb p P) Finset.univ G =\n    if P ⊆ G then p ^ Finset.card (G \\ P) * (1 - p) ^ (Fintype.card (U3PlantedBFS.Edge n) - Finset.card G) else 0",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.Graph",
+        "U3PlantedFinite.weight",
+        "U3PlantedFinite.weight_eq_split",
+        "U3PlantedMass.forceProb"
+      ]
+    },
+    {
+      "id": "U3PlantedNull.BadState",
+      "kind": "def",
+      "statement": "{n : ℕ} → ℕ → U3PlantedBFS.State n → U3PlantedBFS.Graph n → Prop",
+      "deps": [
+        "U3PlantedBFS.Graph",
+        "U3PlantedBFS.State",
+        "U3PlantedBFS.next",
+        "U3PlantedNull.cutoff",
+        "U3PlantedNull.gap"
+      ]
+    },
+    {
+      "id": "U3PlantedNull.Test",
+      "kind": "def",
+      "statement": "{n : ℕ} → ℕ → U3PlantedBFS.Graph n → Prop",
+      "deps": [
+        "U3PlantedBFS.Graph",
+        "U3PlantedBFS.state",
+        "U3PlantedNull.BadState"
+      ]
+    },
+    {
+      "id": "U3PlantedNull.cutoff",
+      "kind": "def",
+      "statement": "ℕ → ℝ",
+      "deps": []
+    },
+    {
+      "id": "U3PlantedNull.decidableBadState",
+      "kind": "def",
+      "statement": "{n : ℕ} → (h : ℕ) → (x : U3PlantedBFS.State n) → (G : U3PlantedBFS.Graph n) → Decidable (U3PlantedNull.BadState h x G)",
+      "deps": [
+        "U3PlantedBFS.Graph",
+        "U3PlantedBFS.State",
+        "U3PlantedNull.BadState"
+      ]
+    },
+    {
+      "id": "U3PlantedNull.decidableTest",
+      "kind": "def",
+      "statement": "{n : ℕ} → (h : ℕ) → (G : U3PlantedBFS.Graph n) → Decidable (U3PlantedNull.Test h G)",
+      "deps": [
+        "U3PlantedBFS.Graph",
+        "U3PlantedNull.Test"
+      ]
+    },
+    {
+      "id": "U3PlantedNull.error",
+      "kind": "def",
+      "statement": "ℕ → ℝ",
+      "deps": [
+        "U3PlantedNull.cutoff",
+        "U3PlantedNull.gap"
+      ]
+    },
+    {
+      "id": "U3PlantedNull.gap",
+      "kind": "def",
+      "statement": "ℕ → ℝ",
+      "deps": []
+    },
+    {
+      "id": "U3PlantedNull.state_bad_probability_le",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ},\n  9 ≤ n →\n    ∀ (h : ℕ) (x : U3PlantedBFS.State n),\n      (U3PlantedFinite.average (fun x => 9 / ↑n) (Finset.univ \\ U3PlantedBFS.incident x.1) fun G =>\n          if U3PlantedNull.BadState h x G then 1 else 0) ≤\n        U3PlantedNull.error h",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.State",
+        "U3PlantedBFS.crossing",
+        "U3PlantedBFS.crossing_card_le",
+        "U3PlantedBFS.incident",
+        "U3PlantedBFS.next",
+        "U3PlantedBFS.next_card_le_crossing",
+        "U3PlantedBFS.star",
+        "U3PlantedBFS.star_fresh",
+        "U3PlantedFinite.average",
+        "U3PlantedFinite.average.congr_simp",
+        "U3PlantedFinite.average_const",
+        "U3PlantedFinite.average_mono",
+        "U3PlantedFinite.average_restrict",
+        "U3PlantedFinite.indicator_card_upper_tail",
+        "U3PlantedNull.BadState",
+        "U3PlantedNull.cutoff",
+        "U3PlantedNull.decidableBadState",
+        "U3PlantedNull.error",
+        "U3PlantedNull.gap"
+      ]
+    },
+    {
+      "id": "U3PlantedNull.test_probability_le",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ},\n  9 ≤ n →\n    ∀ (h : ℕ),\n      (U3PlantedFinite.average (fun x => 9 / ↑n) Finset.univ fun G => if U3PlantedNull.Test h G then 1 else 0) ≤\n        ↑n * U3PlantedNull.error h",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.state",
+        "U3PlantedFinite.average",
+        "U3PlantedFinite.average_mono",
+        "U3PlantedFinite.average_sum",
+        "U3PlantedNull.BadState",
+        "U3PlantedNull.Test",
+        "U3PlantedNull.decidableBadState",
+        "U3PlantedNull.decidableTest",
+        "U3PlantedNull.error",
+        "U3PlantedNull.vertex_probability_le"
+      ]
+    },
+    {
+      "id": "U3PlantedNull.vertex_probability_le",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ},\n  9 ≤ n →\n    ∀ (h : ℕ) (v : Fin n),\n      (U3PlantedFinite.average (fun x => 9 / ↑n) Finset.univ fun G =>\n          if U3PlantedNull.BadState h (U3PlantedBFS.state G v (h - 1)) G then 1 else 0) ≤\n        U3PlantedNull.error h",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.State",
+        "U3PlantedBFS.incident",
+        "U3PlantedBFS.next",
+        "U3PlantedBFS.next_depends_fresh",
+        "U3PlantedBFS.state",
+        "U3PlantedBFS.state_cylinder",
+        "U3PlantedFinite.adaptive_tail",
+        "U3PlantedFinite.average",
+        "U3PlantedNull.BadState",
+        "U3PlantedNull.cutoff",
+        "U3PlantedNull.decidableBadState",
+        "U3PlantedNull.error",
+        "U3PlantedNull.gap",
+        "U3PlantedNull.state_bad_probability_le"
+      ]
+    },
+    {
+      "id": "U3PlantedRegistered.alternative_sum",
+      "kind": "theorem",
+      "statement": "∀ {h n : ℕ} (p : ℝ),\n  ↑(Fintype.card (OMA.S_arxiv_1811_01800.Planting 4 h n)) ≠ 0 → ∑ G, OMA.S_arxiv_1811_01800.alternativeMass 4 h p G = 1",
+      "deps": [
+        "U3PlantedRegistered.conditional_sum"
+      ]
+    },
+    {
+      "id": "U3PlantedRegistered.conditional_eq_weight",
+      "kind": "theorem",
+      "statement": "∀ {h n : ℕ} (p : ℝ) (f : OMA.S_arxiv_1811_01800.Planting 4 h n) (G : OMA.S_arxiv_1811_01800.Graph n),\n  OMA.S_arxiv_1811_01800.conditionalMass p f G =\n    U3PlantedFinite.weight (U3PlantedMass.forceProb p (U3PlantedEmbedding.plantedEdges f)) Finset.univ G",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.Graph",
+        "U3PlantedEmbedding.plantedEdges",
+        "U3PlantedFinite.weight",
+        "U3PlantedMass.forceProb",
+        "U3PlantedMass.weight_force"
+      ]
+    },
+    {
+      "id": "U3PlantedRegistered.conditional_sum",
+      "kind": "theorem",
+      "statement": "∀ {h n : ℕ} (p : ℝ) (f : OMA.S_arxiv_1811_01800.Planting 4 h n), ∑ G, OMA.S_arxiv_1811_01800.conditionalMass p f G = 1",
+      "deps": [
+        "U3PlantedEmbedding.plantedEdges",
+        "U3PlantedMass.sum_conditional_mass"
+      ]
+    },
+    {
+      "id": "U3PlantedRegistered.distance_lower",
+      "kind": "theorem",
+      "statement": "∀ (h n : ℕ),\n  OMA.S_arxiv_1811_01800.treeSize 4 h ≤ n →\n    ∀ (R Q : ℝ),\n      (∀ (f : OMA.S_arxiv_1811_01800.Planting 4 h n),\n          (U3PlantedFinite.average (U3PlantedMass.forceProb (9 / ↑n) (U3PlantedEmbedding.plantedEdges f)) Finset.univ\n              fun G => if ¬U3PlantedNull.Test h G then 1 else 0) ≤\n            R) →\n        (U3PlantedFinite.average (fun x => 9 / ↑n) Finset.univ fun G => if U3PlantedNull.Test h G then 1 else 0) ≤ Q →\n          1 - R - Q ≤ OMA.S_arxiv_1811_01800.detectionDistance 4 h n 9",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedEmbedding.plantedEdges",
+        "U3PlantedFinite.average",
+        "U3PlantedMass.forceProb",
+        "U3PlantedNull.Test",
+        "U3PlantedNull.decidableTest",
+        "U3PlantedRegistered.alternative_sum",
+        "U3PlantedRegistered.eventMass",
+        "U3PlantedRegistered.event_alternative",
+        "U3PlantedRegistered.event_complement",
+        "U3PlantedRegistered.event_conditional",
+        "U3PlantedRegistered.event_difference_le_distance",
+        "U3PlantedRegistered.event_null",
+        "U3PlantedRegistered.planting_card_pos"
+      ]
+    },
+    {
+      "id": "U3PlantedRegistered.eventMass",
+      "kind": "def",
+      "statement": "{n : ℕ} → (OMA.S_arxiv_1811_01800.Graph n → ℝ) → (OMA.S_arxiv_1811_01800.Graph n → Prop) → ℝ",
+      "deps": []
+    },
+    {
+      "id": "U3PlantedRegistered.event_alternative",
+      "kind": "theorem",
+      "statement": "∀ {h n : ℕ} (p : ℝ) (E : OMA.S_arxiv_1811_01800.Graph n → Prop),\n  U3PlantedRegistered.eventMass (OMA.S_arxiv_1811_01800.alternativeMass 4 h p) E =\n    (∑ f, U3PlantedRegistered.eventMass (OMA.S_arxiv_1811_01800.conditionalMass p f) E) /\n      ↑(Fintype.card (OMA.S_arxiv_1811_01800.Planting 4 h n))",
+      "deps": [
+        "U3PlantedRegistered.eventMass"
+      ]
+    },
+    {
+      "id": "U3PlantedRegistered.event_complement",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (w : OMA.S_arxiv_1811_01800.Graph n → ℝ) (E : OMA.S_arxiv_1811_01800.Graph n → Prop),\n  (U3PlantedRegistered.eventMass w E + U3PlantedRegistered.eventMass w fun G => ¬E G) = ∑ G, w G",
+      "deps": [
+        "U3PlantedRegistered.eventMass"
+      ]
+    },
+    {
+      "id": "U3PlantedRegistered.event_conditional",
+      "kind": "theorem",
+      "statement": "∀ {h n : ℕ} (p : ℝ) (f : OMA.S_arxiv_1811_01800.Planting 4 h n) (E : OMA.S_arxiv_1811_01800.Graph n → Prop)\n  [inst : DecidablePred E],\n  U3PlantedRegistered.eventMass (OMA.S_arxiv_1811_01800.conditionalMass p f) E =\n    U3PlantedFinite.average (U3PlantedMass.forceProb p (U3PlantedEmbedding.plantedEdges f)) Finset.univ fun G =>\n      if E G then 1 else 0",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedEmbedding.plantedEdges",
+        "U3PlantedFinite.average",
+        "U3PlantedFinite.weight",
+        "U3PlantedMass.average_univ",
+        "U3PlantedMass.forceProb",
+        "U3PlantedRegistered.conditional_eq_weight",
+        "U3PlantedRegistered.eventMass"
+      ]
+    },
+    {
+      "id": "U3PlantedRegistered.event_difference_le_distance",
+      "kind": "theorem",
+      "statement": "∀ (h n : ℕ),\n  OMA.S_arxiv_1811_01800.treeSize 4 h ≤ n →\n    ∀ (E : OMA.S_arxiv_1811_01800.Graph n → Prop) [DecidablePred E],\n      U3PlantedRegistered.eventMass (OMA.S_arxiv_1811_01800.alternativeMass 4 h (9 / ↑n)) E -\n          U3PlantedRegistered.eventMass (OMA.S_arxiv_1811_01800.nullMass (9 / ↑n)) E ≤\n        OMA.S_arxiv_1811_01800.detectionDistance 4 h n 9",
+      "deps": [
+        "U3PlantedFinite.total_variation_event_lower_bound",
+        "U3PlantedRegistered.alternative_sum",
+        "U3PlantedRegistered.eventMass",
+        "U3PlantedRegistered.event_filter",
+        "U3PlantedRegistered.null_sum",
+        "U3PlantedRegistered.planting_card_pos"
+      ]
+    },
+    {
+      "id": "U3PlantedRegistered.event_filter",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (w : OMA.S_arxiv_1811_01800.Graph n → ℝ) (E : OMA.S_arxiv_1811_01800.Graph n → Prop) [inst : DecidablePred E],\n  U3PlantedRegistered.eventMass w E = ∑ G with E G, w G",
+      "deps": [
+        "U3PlantedRegistered.eventMass"
+      ]
+    },
+    {
+      "id": "U3PlantedRegistered.event_null",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (p : ℝ) (E : OMA.S_arxiv_1811_01800.Graph n → Prop) [inst : DecidablePred E],\n  U3PlantedRegistered.eventMass (OMA.S_arxiv_1811_01800.nullMass p) E =\n    U3PlantedFinite.average (fun x => p) Finset.univ fun G => if E G then 1 else 0",
+      "deps": [
+        "U3PlantedFinite.average",
+        "U3PlantedFinite.weight",
+        "U3PlantedMass.average_univ",
+        "U3PlantedRegistered.eventMass",
+        "U3PlantedRegistered.null_eq_weight"
+      ]
+    },
+    {
+      "id": "U3PlantedRegistered.null_eq_weight",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (p : ℝ) (G : OMA.S_arxiv_1811_01800.Graph n),\n  OMA.S_arxiv_1811_01800.nullMass p G = U3PlantedFinite.weight (fun x => p) Finset.univ G",
+      "deps": [
+        "U3PlantedFinite.uniform_weight",
+        "U3PlantedFinite.weight"
+      ]
+    },
+    {
+      "id": "U3PlantedRegistered.null_sum",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (p : ℝ), ∑ G, OMA.S_arxiv_1811_01800.nullMass p G = 1",
+      "deps": [
+        "U3PlantedMass.sum_null_mass"
+      ]
+    },
+    {
+      "id": "U3PlantedRegistered.planting_card_pos",
+      "kind": "theorem",
+      "statement": "∀ {h n : ℕ}, OMA.S_arxiv_1811_01800.treeSize 4 h ≤ n → 0 < ↑(Fintype.card (OMA.S_arxiv_1811_01800.Planting 4 h n))",
+      "deps": []
+    },
+    {
+      "id": "U3PlantedSequence.null_error_eq",
+      "kind": "theorem",
+      "statement": "∀ (h : ℕ), Real.exp (-(4 ^ h / 2) ^ 2 / (36 * 15 ^ h)) = Real.exp (-(16 / 15) ^ h / 144)",
+      "deps": []
+    },
+    {
+      "id": "U3PlantedSequence.root_disproof_of_bound",
+      "kind": "theorem",
+      "statement": "(∀ (h : ℕ), 0 < h → 1 - U3PlantedSequence.totalError h ≤ OMA.S_arxiv_1811_01800.detectionDistance 4 h (65536 ^ h) 9) →\n  ¬OMA.S_arxiv_1811_01800.RegisteredTarget",
+      "deps": [
+        "OMA.S_arxiv_1811_01800.RegisteredTarget",
+        "U3Planted.criticalDensity_four_lt_nine",
+        "U3PlantedAsymptotics.base",
+        "U3PlantedAsymptotics.height",
+        "U3PlantedAsymptotics.height_pow",
+        "U3PlantedAsymptotics.treeSize_fits",
+        "U3PlantedAsymptotics.treeSize_subsqrt",
+        "U3PlantedSequence.totalError",
+        "U3PlantedSequence.totalError_tendsto"
+      ]
+    },
+    {
+      "id": "U3PlantedSequence.shortcut_bound",
+      "kind": "theorem",
+      "statement": "∀ (h : ℕ),\n  9 / ↑(65536 ^ h) * ↑(U3PlantedAsymptotics.treeSize h) * ∑ j ∈ Finset.range (h - 1), 14 ^ j ≤ 9 * (70 / 65536) ^ h",
+      "deps": [
+        "U3PlantedAsymptotics.treeSize",
+        "U3PlantedAsymptotics.treeSize_le_five_pow",
+        "U3PlantedLastArithmetic.sum_fourteen_le"
+      ]
+    },
+    {
+      "id": "U3PlantedSequence.totalError",
+      "kind": "def",
+      "statement": "ℕ → ℝ",
+      "deps": []
+    },
+    {
+      "id": "U3PlantedSequence.totalError_tendsto",
+      "kind": "theorem",
+      "statement": "Filter.Tendsto U3PlantedSequence.totalError Filter.atTop (nhds 0)",
+      "deps": [
+        "U3PlantedAsymptotics.null_error_tendsto",
+        "U3PlantedSequence.totalError"
+      ]
+    },
+    {
+      "id": "U3PlantedSequence.variance_error_eq",
+      "kind": "theorem",
+      "statement": "∀ (h : ℕ), 9 * 15 ^ h / (4 ^ h / 4) ^ 2 = 144 * (15 / 16) ^ h",
+      "deps": []
+    },
+    {
+      "id": "U3PlantedTree.children",
+      "kind": "def",
+      "statement": "{K : ℕ} → Fin K → Finset (Fin K)",
+      "deps": [
+        "U3PlantedTree.parentOf"
+      ]
+    },
+    {
+      "id": "U3PlantedTree.children_card_le",
+      "kind": "theorem",
+      "statement": "∀ {K : ℕ} (i : Fin K), (U3PlantedTree.children i).card ≤ 4",
+      "deps": [
+        "U3PlantedTree.children",
+        "U3PlantedTree.parentOf"
+      ]
+    },
+    {
+      "id": "U3PlantedTree.level",
+      "kind": "def",
+      "statement": "(h : ℕ) → ℕ → Finset (Fin (U3PlantedTree.treeSize h))",
+      "deps": [
+        "U3PlantedTree.start",
+        "U3PlantedTree.treeSize"
+      ]
+    },
+    {
+      "id": "U3PlantedTree.level_card",
+      "kind": "theorem",
+      "statement": "∀ {h j : ℕ}, j ≤ h → (U3PlantedTree.level h j).card = 4 ^ j",
+      "deps": [
+        "U3PlantedTree.level",
+        "U3PlantedTree.mem_level",
+        "U3PlantedTree.start",
+        "U3PlantedTree.start_mono",
+        "U3PlantedTree.start_succ",
+        "U3PlantedTree.treeSize"
+      ]
+    },
+    {
+      "id": "U3PlantedTree.level_zero",
+      "kind": "theorem",
+      "statement": "∀ (h : ℕ), U3PlantedTree.level h 0 = {U3PlantedTree.root h}",
+      "deps": [
+        "U3PlantedTree.level",
+        "U3PlantedTree.mem_level",
+        "U3PlantedTree.root",
+        "U3PlantedTree.start",
+        "U3PlantedTree.start_succ",
+        "U3PlantedTree.start_zero",
+        "U3PlantedTree.treeSize",
+        "U3PlantedTree.treeSize_pos"
+      ]
+    },
+    {
+      "id": "U3PlantedTree.mem_level",
+      "kind": "theorem",
+      "statement": "∀ {h j : ℕ} (i : Fin (U3PlantedTree.treeSize h)),\n  i ∈ U3PlantedTree.level h j ↔ U3PlantedTree.start j ≤ ↑i ∧ ↑i < U3PlantedTree.start (j + 1)",
+      "deps": [
+        "U3PlantedTree.level",
+        "U3PlantedTree.start",
+        "U3PlantedTree.treeSize"
+      ]
+    },
+    {
+      "id": "U3PlantedTree.mem_seenBefore",
+      "kind": "theorem",
+      "statement": "∀ {h j : ℕ} (i : Fin (U3PlantedTree.treeSize h)), i ∈ U3PlantedTree.seenBefore h j ↔ ↑i < U3PlantedTree.start j",
+      "deps": [
+        "U3PlantedTree.seenBefore",
+        "U3PlantedTree.start",
+        "U3PlantedTree.treeSize"
+      ]
+    },
+    {
+      "id": "U3PlantedTree.neighbors_card_le",
+      "kind": "theorem",
+      "statement": "∀ {K : ℕ} (i : Fin K), (U3PlantedTree.children i ∪ U3PlantedTree.parents i).card ≤ 5",
+      "deps": [
+        "U3PlantedTree.children",
+        "U3PlantedTree.children_card_le",
+        "U3PlantedTree.parents",
+        "U3PlantedTree.parents_card_le"
+      ]
+    },
+    {
+      "id": "U3PlantedTree.parentOf",
+      "kind": "def",
+      "statement": "{K : ℕ} → Fin K → Fin K → Prop",
+      "deps": []
+    },
+    {
+      "id": "U3PlantedTree.parent_level",
+      "kind": "theorem",
+      "statement": "∀ {h j : ℕ} {i k : Fin (U3PlantedTree.treeSize h)},\n  U3PlantedTree.parentOf i k → (i ∈ U3PlantedTree.level h j ↔ k ∈ U3PlantedTree.level h (j + 1))",
+      "deps": [
+        "U3PlantedTree.level",
+        "U3PlantedTree.mem_level",
+        "U3PlantedTree.parentOf",
+        "U3PlantedTree.start",
+        "U3PlantedTree.start_scale",
+        "U3PlantedTree.treeSize"
+      ]
+    },
+    {
+      "id": "U3PlantedTree.parent_lt",
+      "kind": "theorem",
+      "statement": "∀ {K : ℕ} {i j : Fin K}, U3PlantedTree.parentOf i j → ↑i < ↑j",
+      "deps": [
+        "U3PlantedTree.parentOf"
+      ]
+    },
+    {
+      "id": "U3PlantedTree.parents",
+      "kind": "def",
+      "statement": "{K : ℕ} → Fin K → Finset (Fin K)",
+      "deps": [
+        "U3PlantedTree.parentOf"
+      ]
+    },
+    {
+      "id": "U3PlantedTree.parents_card_le",
+      "kind": "theorem",
+      "statement": "∀ {K : ℕ} (i : Fin K), (U3PlantedTree.parents i).card ≤ 1",
+      "deps": [
+        "U3PlantedTree.parentOf",
+        "U3PlantedTree.parents"
+      ]
+    },
+    {
+      "id": "U3PlantedTree.root",
+      "kind": "def",
+      "statement": "(h : ℕ) → Fin (U3PlantedTree.treeSize h)",
+      "deps": [
+        "U3PlantedTree.treeSize",
+        "U3PlantedTree.treeSize_pos"
+      ]
+    },
+    {
+      "id": "U3PlantedTree.seenBefore",
+      "kind": "def",
+      "statement": "(h : ℕ) → ℕ → Finset (Fin (U3PlantedTree.treeSize h))",
+      "deps": [
+        "U3PlantedTree.start",
+        "U3PlantedTree.treeSize"
+      ]
+    },
+    {
+      "id": "U3PlantedTree.seenBefore_level_disjoint",
+      "kind": "theorem",
+      "statement": "∀ (h j : ℕ), Disjoint (U3PlantedTree.seenBefore h j) (U3PlantedTree.level h j)",
+      "deps": [
+        "U3PlantedTree.level",
+        "U3PlantedTree.mem_level",
+        "U3PlantedTree.mem_seenBefore",
+        "U3PlantedTree.seenBefore",
+        "U3PlantedTree.start",
+        "U3PlantedTree.treeSize"
+      ]
+    },
+    {
+      "id": "U3PlantedTree.seenBefore_succ",
+      "kind": "theorem",
+      "statement": "∀ (h j : ℕ), U3PlantedTree.seenBefore h (j + 1) = U3PlantedTree.seenBefore h j ∪ U3PlantedTree.level h j",
+      "deps": [
+        "U3PlantedTree.level",
+        "U3PlantedTree.mem_level",
+        "U3PlantedTree.mem_seenBefore",
+        "U3PlantedTree.seenBefore",
+        "U3PlantedTree.start",
+        "U3PlantedTree.start_mono",
+        "U3PlantedTree.treeSize"
+      ]
+    },
+    {
+      "id": "U3PlantedTree.seenBefore_zero",
+      "kind": "theorem",
+      "statement": "∀ (h : ℕ), U3PlantedTree.seenBefore h 0 = ∅",
+      "deps": [
+        "U3PlantedTree.mem_seenBefore",
+        "U3PlantedTree.seenBefore",
+        "U3PlantedTree.start",
+        "U3PlantedTree.start_zero",
+        "U3PlantedTree.treeSize"
+      ]
+    },
+    {
+      "id": "U3PlantedTree.start",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "U3PlantedTree.start_mono",
+      "kind": "theorem",
+      "statement": "Monotone U3PlantedTree.start",
+      "deps": [
+        "U3PlantedTree.start",
+        "U3PlantedTree.start_succ"
+      ]
+    },
+    {
+      "id": "U3PlantedTree.start_scale",
+      "kind": "theorem",
+      "statement": "∀ (j : ℕ), U3PlantedTree.start (j + 1) = 4 * U3PlantedTree.start j + 1",
+      "deps": [
+        "U3PlantedTree.start",
+        "U3PlantedTree.start_succ",
+        "U3PlantedTree.start_zero"
+      ]
+    },
+    {
+      "id": "U3PlantedTree.start_succ",
+      "kind": "theorem",
+      "statement": "∀ (j : ℕ), U3PlantedTree.start (j + 1) = U3PlantedTree.start j + 4 ^ j",
+      "deps": [
+        "U3PlantedTree.start"
+      ]
+    },
+    {
+      "id": "U3PlantedTree.start_zero",
+      "kind": "theorem",
+      "statement": "U3PlantedTree.start 0 = 0",
+      "deps": [
+        "U3PlantedTree.start"
+      ]
+    },
+    {
+      "id": "U3PlantedTree.treeSize",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "U3PlantedTree.start"
+      ]
+    },
+    {
+      "id": "U3PlantedTree.treeSize_pos",
+      "kind": "theorem",
+      "statement": "∀ (h : ℕ), 0 < U3PlantedTree.treeSize h",
+      "deps": [
+        "U3PlantedTree.start",
+        "U3PlantedTree.start_scale",
+        "U3PlantedTree.treeSize"
+      ]
+    },
+    {
+      "id": "U3PlantedWhole.distance_lower_sequence",
+      "kind": "theorem",
+      "statement": "∀ (h : ℕ), 0 < h → 1 - U3PlantedSequence.totalError h ≤ OMA.S_arxiv_1811_01800.detectionDistance 4 h (65536 ^ h) 9",
+      "deps": [
+        "U3PlantedAlternative.test_failure_le",
+        "U3PlantedAsymptotics.treeSize",
+        "U3PlantedAsymptotics.treeSize_le_five_pow",
+        "U3PlantedBFS.Edge",
+        "U3PlantedEmbedding.Planting",
+        "U3PlantedEmbedding.plantedEdges",
+        "U3PlantedEmbedding.vertices",
+        "U3PlantedEmbedding.vertices_card",
+        "U3PlantedFinite.average",
+        "U3PlantedFinite.average.congr_simp",
+        "U3PlantedLastArithmetic.collision_bound",
+        "U3PlantedLastLayer.lastError",
+        "U3PlantedMass.forceProb",
+        "U3PlantedNull.Test",
+        "U3PlantedNull.decidableTest",
+        "U3PlantedNull.error",
+        "U3PlantedNull.test_probability_le",
+        "U3PlantedRegistered.distance_lower",
+        "U3PlantedSequence.null_error_eq",
+        "U3PlantedSequence.shortcut_bound",
+        "U3PlantedSequence.totalError",
+        "U3PlantedSequence.variance_error_eq",
+        "U3PlantedTree.treeSize",
+        "U3PlantedWhole.force_row_fourteen",
+        "U3PlantedWhole.sequence_nine_le",
+        "U3PlantedWhole.vertices_le_cutoff"
+      ]
+    },
+    {
+      "id": "U3PlantedWhole.force_row_fourteen",
+      "kind": "theorem",
+      "statement": "∀ {h n : ℕ} (f : U3PlantedEmbedding.Planting h n),\n  9 ≤ n →\n    ∀ (u : Fin n),\n      ∑ e ∈ U3PlantedBFS.star Finset.univ u, U3PlantedMass.forceProb (9 / ↑n) (U3PlantedEmbedding.plantedEdges f) e ≤ 14",
+      "deps": [
+        "U3PlantedBFS.Edge",
+        "U3PlantedBFS.star",
+        "U3PlantedEmbedding.Planting",
+        "U3PlantedEmbedding.plantedEdges",
+        "U3PlantedEmbedding.planted_degree_le",
+        "U3PlantedMass.forceProb",
+        "U3PlantedMass.row_force_le"
+      ]
+    },
+    {
+      "id": "U3PlantedWhole.sequence_nine_le",
+      "kind": "theorem",
+      "statement": "∀ {h : ℕ}, 0 < h → 9 ≤ 65536 ^ h",
+      "deps": []
+    },
+    {
+      "id": "U3PlantedWhole.vertices_le_cutoff",
+      "kind": "theorem",
+      "statement": "∀ {h n : ℕ} (f : U3PlantedEmbedding.Planting h n), ↑(U3PlantedEmbedding.vertices f).card ≤ 15 ^ h",
+      "deps": [
+        "U3PlantedAsymptotics.treeSize_le_five_pow",
+        "U3PlantedEmbedding.Planting",
+        "U3PlantedEmbedding.vertices",
+        "U3PlantedEmbedding.vertices_card",
+        "U3PlantedTree.treeSize"
+      ]
+    },
+    {
+      "id": "U3PlantedWhole.whole_disproof",
+      "kind": "theorem",
+      "statement": "¬OMA.S_arxiv_1811_01800.RegisteredTarget",
+      "deps": [
+        "OMA.S_arxiv_1811_01800.RegisteredTarget",
+        "U3PlantedSequence.root_disproof_of_bound",
+        "U3PlantedWhole.distance_lower_sequence"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCommGroup.toAddGroup",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.existsAddOfLE",
+    "AddGroup.toOrderedSub",
+    "AddGroup.toSubNegMonoid",
+    "AddGroup.toSubtractionMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoid.toNSMul",
+    "AddMonoidWithOne",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.false",
+    "Bool.true",
+    "CharP.cast_eq_zero",
+    "CharP.ofCharZero",
+    "Classical.or_iff_not_imp_left",
+    "Classical.propDecidable",
+    "CommGroupWithZero",
+    "CommGroupWithZero.toDivisionCommMonoid",
+    "CommGroupWithZero.toGroupWithZero",
+    "CommMagma.toMul",
+    "CommMonoid.toMonoid",
+    "CommMonoidWithZero.toMonoidWithZero",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemiring.toCommMonoid",
+    "CommSemiring.toSemiring",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLattice.toLattice",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "Continuous",
+    "Continuous.comp'",
+    "Continuous.const_add",
+    "Continuous.const_mul",
+    "Continuous.continuousOn",
+    "Continuous.div_const",
+    "Continuous.fun_neg",
+    "Continuous.fun_pow",
+    "Continuous.fun_sub",
+    "Continuous.prodMk",
+    "Continuous.rexp",
+    "DFunLike.coe",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "Decidable.not_and_iff_not_or_not'",
+    "Decidable.not_or_of_imp",
+    "DecidableEq",
+    "DecidablePred",
+    "Disjoint",
+    "Disjoint.mono",
+    "Distrib.leftDistribClass",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DivInvMonoid.toDiv",
+    "DivInvMonoid.toMonoid",
+    "DivInvOneMonoid.toInvOneClass",
+    "DivisionCommMonoid.toDivisionMonoid",
+    "DivisionMonoid.toDivInvMonoid",
+    "DivisionMonoid.toDivInvOneMonoid",
+    "DivisionRing.toDivInvMonoid",
+    "DivisionRing.toDivisionSemiring",
+    "DivisionRing.toRing",
+    "DivisionSemiring",
+    "DivisionSemiring.toGroupWithZero",
+    "DivisionSemiring.toSemiring",
+    "EmbeddingLike.apply_eq_iff_eq._simp_1",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Even.pow_nonneg",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Field.toCommRing",
+    "Field.toDivisionRing",
+    "Field.toSemifield",
+    "Filter",
+    "Filter.Eventually",
+    "Filter.Eventually.of_forall",
+    "Filter.Tendsto",
+    "Filter.Tendsto.add",
+    "Filter.Tendsto.comp",
+    "Filter.Tendsto.const_mul",
+    "Filter.Tendsto.sub",
+    "Filter.atBot",
+    "Filter.atTop",
+    "Filter.atTop_neBot",
+    "Filter.eventually_ge_atTop",
+    "Filter.mp_mem",
+    "Filter.tendsto_atTop",
+    "Filter.tendsto_neg_atTop_atBot",
+    "Filter.univ_mem'",
+    "Fin",
+    "Fin.decLt",
+    "Fin.ext",
+    "Fin.fintype",
+    "Fin.instPartialOrder",
+    "Fin.isLt",
+    "Fin.mk",
+    "Fin.val",
+    "Fin.val_add_one_le_of_lt",
+    "Fin.val_congr",
+    "Fin.val_le_of_le",
+    "Finset",
+    "Finset.Nonempty",
+    "Finset.Subset.antisymm",
+    "Finset.biUnion",
+    "Finset.card",
+    "Finset.card_biUnion",
+    "Finset.card_biUnion_le",
+    "Finset.card_bij",
+    "Finset.card_image_le",
+    "Finset.card_image_of_injective",
+    "Finset.card_le_card",
+    "Finset.card_le_card_of_injOn",
+    "Finset.card_le_card_of_surjOn",
+    "Finset.card_le_one",
+    "Finset.card_pos",
+    "Finset.card_range",
+    "Finset.card_sdiff_of_subset",
+    "Finset.card_singleton",
+    "Finset.card_union_le",
+    "Finset.card_union_of_disjoint",
+    "Finset.coe_filter",
+    "Finset.cons",
+    "Finset.decidableDisjoint",
+    "Finset.decidableEq",
+    "Finset.decidableMem",
+    "Finset.decidableNonempty",
+    "Finset.disjoint_left",
+    "Finset.disjoint_singleton_right._simp_1",
+    "Finset.empty",
+    "Finset.empty_inter",
+    "Finset.empty_subset._simp_1",
+    "Finset.eq_empty_iff_forall_notMem",
+    "Finset.ext",
+    "Finset.ext_iff",
+    "Finset.filter",
+    "Finset.filter_congr",
+    "Finset.filter_mem_eq_inter",
+    "Finset.fintype",
+    "Finset.image",
+    "Finset.image_singleton",
+    "Finset.image_subset_image",
+    "Finset.image_union",
+    "Finset.instDecidableLE",
+    "Finset.instEmptyCollection",
+    "Finset.instInsert",
+    "Finset.instInter",
+    "Finset.instOrderBot",
+    "Finset.instPartialOrder",
+    "Finset.instSDiff",
+    "Finset.instSProd",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.instUnion",
+    "Finset.inter_assoc",
+    "Finset.inter_comm",
+    "Finset.inter_self",
+    "Finset.inter_subset_left",
+    "Finset.inter_subset_right",
+    "Finset.inter_subset_right._simp_1",
+    "Finset.inter_univ",
+    "Finset.mem_biUnion",
+    "Finset.mem_filter",
+    "Finset.mem_filter._simp_1",
+    "Finset.mem_image",
+    "Finset.mem_image_of_mem",
+    "Finset.mem_insert._simp_1",
+    "Finset.mem_inter",
+    "Finset.mem_inter._simp_1",
+    "Finset.mem_powerset",
+    "Finset.mem_powerset._simp_1",
+    "Finset.mem_product",
+    "Finset.mem_product._simp_1",
+    "Finset.mem_range",
+    "Finset.mem_sdiff",
+    "Finset.mem_sdiff._simp_1",
+    "Finset.mem_singleton",
+    "Finset.mem_singleton._simp_1",
+    "Finset.mem_union",
+    "Finset.mem_union._simp_1",
+    "Finset.mem_union_left",
+    "Finset.mem_union_right",
+    "Finset.mem_univ",
+    "Finset.mem_univ._simp_1",
+    "Finset.mul_sum",
+    "Finset.nonempty_iff_ne_empty",
+    "Finset.notMem_empty._simp_1",
+    "Finset.notMem_range_self",
+    "Finset.not_subset",
+    "Finset.powerset",
+    "Finset.powerset_univ",
+    "Finset.prod",
+    "Finset.prod_add",
+    "Finset.prod_congr",
+    "Finset.prod_const",
+    "Finset.prod_const_one",
+    "Finset.prod_eq_zero",
+    "Finset.prod_ite",
+    "Finset.prod_nonneg",
+    "Finset.prod_singleton",
+    "Finset.prod_union",
+    "Finset.range",
+    "Finset.range_mono",
+    "Finset.sdiff_eq_filter",
+    "Finset.sdiff_subset",
+    "Finset.single_le_sum",
+    "Finset.singleton_inter_of_mem",
+    "Finset.singleton_subset_iff",
+    "Finset.subset_union_left",
+    "Finset.subset_union_right",
+    "Finset.subset_univ",
+    "Finset.sum",
+    "Finset.sum_add_distrib",
+    "Finset.sum_biUnion",
+    "Finset.sum_bij",
+    "Finset.sum_boole",
+    "Finset.sum_comm",
+    "Finset.sum_congr",
+    "Finset.sum_cons",
+    "Finset.sum_const",
+    "Finset.sum_div",
+    "Finset.sum_eq_single",
+    "Finset.sum_filter",
+    "Finset.sum_ite_eq",
+    "Finset.sum_ite_eq'",
+    "Finset.sum_ite_mem",
+    "Finset.sum_le_sum",
+    "Finset.sum_le_sum_of_subset_of_nonneg",
+    "Finset.sum_mul",
+    "Finset.sum_neg_distrib",
+    "Finset.sum_nonneg",
+    "Finset.sum_powerset_insert",
+    "Finset.sum_product",
+    "Finset.sum_range_succ",
+    "Finset.sum_sdiff",
+    "Finset.sum_singleton",
+    "Finset.sum_sub_distrib",
+    "Finset.union_inter_cancel_left",
+    "Finset.union_inter_cancel_right",
+    "Finset.union_inter_distrib_right",
+    "Finset.union_sdiff_of_subset",
+    "Finset.union_subset",
+    "Finset.union_subset_union",
+    "Finset.univ",
+    "Fintype",
+    "Fintype.card",
+    "Fintype.card_embedding_eq",
+    "Fintype.card_fin",
+    "Fintype.card_pos_iff",
+    "Fintype.decidableExistsFintype",
+    "FloorRing.toFloorSemiring",
+    "FloorSemiring.instCharZero",
+    "Function.Embedding",
+    "Function.Embedding.fintype",
+    "Function.Embedding.injective",
+    "Function.Embedding.mk",
+    "Function.comp",
+    "Function.instEmbeddingLikeEmbedding",
+    "Function.instFunLikeEmbedding",
+    "GT.gt",
+    "GroupWithZero",
+    "GroupWithZero.toDivInvMonoid",
+    "GroupWithZero.toDivisionMonoid",
+    "GroupWithZero.toMonoidWithZero",
+    "GroupWithZero.toNontrivial",
+    "HAdd.hAdd",
+    "HDiv.hDiv",
+    "HMod.hMod",
+    "HMul",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSMul.hSMul",
+    "HSub.hSub",
+    "HasSolidNorm.orderClosedTopology",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.of_eq",
+    "Iff.rfl",
+    "Insert.insert",
+    "Int",
+    "Int.add_one_le_iff",
+    "Int.add_one_le_of_lt",
+    "Int.decLt",
+    "Int.emod_def",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddGroup",
+    "Int.instAddMonoid",
+    "Int.instCharZero",
+    "Int.instCommRing",
+    "Int.instCommSemiring",
+    "Int.instConditionallyCompleteLinearOrder",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instIsOrderedAddMonoid",
+    "Int.instIsStrictOrderedRing",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instMod",
+    "Int.instMul",
+    "Int.instNatPow",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSemiring",
+    "Int.instStarOrderedRing",
+    "Int.instStarRing",
+    "Int.instSub",
+    "Int.lt_mul_ediv_self_add",
+    "Int.mul",
+    "Int.mul_ediv_self_le",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_emod",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.ofNat_inj._simp_2",
+    "Int.ofNat_le._simp_2",
+    "Int.ofNat_lt._simp_2",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "Inter.inter",
+    "Inv.inv",
+    "InvOneClass.toInv",
+    "InvOneClass.toOne",
+    "IsBotZeroClass",
+    "IsCancelMulZero.toIsLeftCancelMulZero",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsOrderedRing.toMulPosMono",
+    "IsOrderedRing.toPosMulMono",
+    "IsOrderedRing.toZeroLEOneClass",
+    "IsRightCancelAdd.addRightReflectLE_of_addRightReflectLT",
+    "IsSemitopologicalRing.toContinuousNeg",
+    "IsSemitopologicalRing.toIsSemitopologicalSemiring",
+    "IsSemitopologicalSemiring.toContinuousAdd",
+    "IsSemitopologicalSemiring.toSeparatelyContinuousMul",
+    "IsStrictOrderedRing.toIsOrderedRing",
+    "IsStrictOrderedRing.toMulPosStrictMono",
+    "IsStrictOrderedRing.toPosMulStrictMono",
+    "IsStrictOrderedRing.toZeroLEOneClass",
+    "IsTopologicalAddGroup.to_continuousSub",
+    "IsTopologicalRing.toIsSemitopologicalRing",
+    "IsTopologicalRing.toIsTopologicalSemiring",
+    "IsTopologicalSemiring.toContinuousMul",
+    "LE",
+    "LE.le",
+    "LE.le.trans",
+    "LT.lt",
+    "LT.lt.le",
+    "Lattice.toSemilatticeInf",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.and_not_or_not_and_of_not_iff",
+    "Lean.Omega.Decidable.or_not_not_of_not_and",
+    "Lean.Omega.Fin.le_of_not_lt",
+    "Lean.Omega.Fin.lt_or_gt_of_ne",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_mul_nonneg",
+    "Lean.Omega.Int.ofNat_pow",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.and_not_not_of_not_or",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "LinearOrderedCommMonoidWithZero.toPosMulStrictMono",
+    "LinearOrderedSemiField.toDenselyOrdered",
+    "List.cons",
+    "List.decidableBAll",
+    "List.nil",
+    "Mathlib.Meta.Finset.range_succ'",
+    "Mathlib.Meta.Finset.range_zero'",
+    "Mathlib.Meta.NormNum.Finset.sum_empty",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_isRat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNNRat.den_nz",
+    "Mathlib.Meta.NormNum.IsNNRat.of_raw",
+    "Mathlib.Meta.NormNum.IsNNRat.to_eq",
+    "Mathlib.Meta.NormNum.IsNNRat.to_isNat",
+    "Mathlib.Meta.NormNum.IsNNRat.to_isRat",
+    "Mathlib.Meta.NormNum.IsNNRat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.raw_refl",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_isNNRat",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit0",
+    "Mathlib.Meta.NormNum.IsNatPowT.run",
+    "Mathlib.Meta.NormNum.IsRat.den_nz",
+    "Mathlib.Meta.NormNum.IsRat.of_raw",
+    "Mathlib.Meta.NormNum.IsRat.to_isInt",
+    "Mathlib.Meta.NormNum.IsRat.to_isNNRat",
+    "Mathlib.Meta.NormNum.IsRat.to_raw_eq",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne'",
+    "Mathlib.Meta.NormNum.instAtLeastTwo",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isInt_sub",
+    "Mathlib.Meta.NormNum.isNNRat_div",
+    "Mathlib.Meta.NormNum.isNNRat_inv_pos",
+    "Mathlib.Meta.NormNum.isNNRat_lt_true",
+    "Mathlib.Meta.NormNum.isNNRat_mul",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_eq_false",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_factorial",
+    "Mathlib.Meta.NormNum.isNat_le_false",
+    "Mathlib.Meta.NormNum.isNat_le_true",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_natCast",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.NormNum.isNat_pow",
+    "Mathlib.Meta.NormNum.isRat_add",
+    "Mathlib.Meta.NormNum.isRat_le_true",
+    "Mathlib.Meta.NormNum.isRat_mul",
+    "Mathlib.Meta.NormNum.isRat_neg",
+    "Mathlib.Meta.NormNum.natPow_zero",
+    "Mathlib.Meta.NormNum.one_natPow",
+    "Mathlib.Meta.NormNum.zero_natPow",
+    "Mathlib.Meta.Positivity.div_nonneg_of_nonneg_of_pos",
+    "Mathlib.Meta.Positivity.log_pos_of_isNat",
+    "Mathlib.Meta.Positivity.pos_of_isNat",
+    "Mathlib.Tactic.CancelDenoms.add_subst",
+    "Mathlib.Tactic.CancelDenoms.derive_trans",
+    "Mathlib.Tactic.CancelDenoms.div_subst",
+    "Mathlib.Tactic.CancelDenoms.mul_subst",
+    "Mathlib.Tactic.CancelDenoms.neg_subst",
+    "Mathlib.Tactic.CancelDenoms.pow_subst",
+    "Mathlib.Tactic.CancelDenoms.sub_subst",
+    "Mathlib.Tactic.FieldSimp.NF.atom_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.cons",
+    "Mathlib.Tactic.FieldSimp.NF.cons_eq_div_of_eq_div",
+    "Mathlib.Tactic.FieldSimp.NF.cons_ne_zero",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval₁",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval₃",
+    "Mathlib.Tactic.FieldSimp.NF.eval",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_mul_eval",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_mul_eval_cons_neg",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_of_pow_eq_zero",
+    "Mathlib.Tactic.FieldSimp.NF.eval_mul_eval_cons",
+    "Mathlib.Tactic.FieldSimp.NF.eval_mul_eval_cons_zero",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₁",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₂",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₃",
+    "Mathlib.Tactic.FieldSimp.NF.one_div_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.pow_eq_eval",
+    "Mathlib.Tactic.FieldSimp.eq_div_of_eq_one_of_subst",
+    "Mathlib.Tactic.FieldSimp.eq_eq_cancel_eq",
+    "Mathlib.Tactic.FieldSimp.eq_mul_of_eq_eq_eq_mul",
+    "Mathlib.Tactic.FieldSimp.subst_add",
+    "Mathlib.Tactic.FieldSimp.zpow'",
+    "Mathlib.Tactic.FieldSimp.zpow'_ofNat",
+    "Mathlib.Tactic.FieldSimp.zpow'_one",
+    "Mathlib.Tactic.Linarith.add_lt_of_le_of_neg",
+    "Mathlib.Tactic.Linarith.add_lt_of_neg_of_le",
+    "Mathlib.Tactic.Linarith.add_neg",
+    "Mathlib.Tactic.Linarith.add_nonpos",
+    "Mathlib.Tactic.Linarith.eq_of_eq_of_eq",
+    "Mathlib.Tactic.Linarith.eq_of_not_lt_of_not_gt",
+    "Mathlib.Tactic.Linarith.le_of_eq_of_le",
+    "Mathlib.Tactic.Linarith.le_of_le_of_eq",
+    "Mathlib.Tactic.Linarith.lt_irrefl",
+    "Mathlib.Tactic.Linarith.lt_of_eq_of_lt",
+    "Mathlib.Tactic.Linarith.lt_of_lt_of_eq",
+    "Mathlib.Tactic.Linarith.mul_eq",
+    "Mathlib.Tactic.Linarith.mul_neg",
+    "Mathlib.Tactic.Linarith.mul_nonpos",
+    "Mathlib.Tactic.Linarith.natCast_nonneg",
+    "Mathlib.Tactic.Linarith.sub_neg_of_lt",
+    "Mathlib.Tactic.Linarith.sub_nonpos_of_le",
+    "Mathlib.Tactic.Linarith.without_one_mul",
+    "Mathlib.Tactic.Linarith.zero_lt_one",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.coeff_one",
+    "Mathlib.Tactic.Ring.Common.div_congr",
+    "Mathlib.Tactic.Ring.Common.div_pf",
+    "Mathlib.Tactic.Ring.Common.inv_mul",
+    "Mathlib.Tactic.Ring.Common.inv_single",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_atom",
+    "Mathlib.Tactic.Ring.Common.pow_bit0",
+    "Mathlib.Tactic.Ring.Common.pow_bit1",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_nat",
+    "Mathlib.Tactic.Ring.Common.pow_one",
+    "Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat",
+    "Mathlib.Tactic.Ring.Common.pow_prod_atom",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Membership.mem",
+    "Monoid",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MonoidWithZero.toMonoid",
+    "MonoidWithZero.toMulZeroOneClass",
+    "Monotone",
+    "Mul",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulPosReflectLE.toMulPosReflectLT",
+    "MulPosStrictMono.toMulPosReflectLE",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toMul",
+    "MulZeroClass.toZero",
+    "MulZeroClass.zero_mul",
+    "MulZeroOneClass.toMulOneClass",
+    "MulZeroOneClass.toMulZeroClass",
+    "NNRat.rawCast",
+    "NPow.toPow",
+    "NSMul.toSMul",
+    "Nat",
+    "Nat.AtLeastTwo",
+    "Nat.add_le_add_right",
+    "Nat.add_left_cancel_iff._simp_1",
+    "Nat.below",
+    "Nat.ble",
+    "Nat.brecOn",
+    "Nat.casesAuxOn",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_add._simp_1",
+    "Nat.cast_inj._simp_1",
+    "Nat.cast_le._simp_1",
+    "Nat.cast_lt._simp_1",
+    "Nat.cast_mul",
+    "Nat.cast_mul._simp_1",
+    "Nat.cast_nonneg'",
+    "Nat.cast_one",
+    "Nat.cast_pos'",
+    "Nat.cast_pow",
+    "Nat.cast_pow._simp_1",
+    "Nat.cast_zero",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableExistsFin",
+    "Nat.decidableExistsLT",
+    "Nat.descFactorial",
+    "Nat.exists_eq_succ_of_ne_zero",
+    "Nat.factorial",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommMonoidWithOne",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCharZero",
+    "Nat.instCommSemiring",
+    "Nat.instDiv",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instIsStrictOrderedRing",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMonoidWithZero",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNonUnitalSemiring",
+    "Nat.instNontrivial",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.instSuccAddOrder",
+    "Nat.instTransLe",
+    "Nat.instZeroLEOneClass",
+    "Nat.le_add_right",
+    "Nat.le_log_iff_pow_le",
+    "Nat.le_of_not_lt",
+    "Nat.le_succ",
+    "Nat.log",
+    "Nat.log_pow",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.lt_succ_of_lt",
+    "Nat.lt_succ_self",
+    "Nat.mod_lt",
+    "Nat.mul",
+    "Nat.mul_comm",
+    "Nat.mul_le_mul_right",
+    "Nat.ne_of_gt",
+    "Nat.ofNat_nonneg._simp_1",
+    "Nat.ofNat_pos._simp_1",
+    "Nat.one_lt_ofNat._simp_1",
+    "Nat.pow_le_pow_left",
+    "Nat.pow_log_le_self",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.sub_add_cancel",
+    "Nat.sub_le",
+    "Nat.succ",
+    "Nat.succ_le_of_lt",
+    "Nat.zero_le",
+    "Ne",
+    "Ne.symm",
+    "NeZero.charZero_one",
+    "NeZero.one",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalCommRing.toNonUnitalCommSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalCommSemiring.toNonUnitalSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocCommSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocCommSemiring.toCommMagma",
+    "NonUnitalNonAssocRing.toAddCommGroup",
+    "NonUnitalNonAssocRing.toHasDistribNeg",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toAddCommMonoid",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "Nonempty",
+    "Nonempty.intro",
+    "Norm.norm",
+    "Not",
+    "Not.intro",
+    "OMA.S_arxiv_1811_01800.Edge",
+    "OMA.S_arxiv_1811_01800.Graph",
+    "OMA.S_arxiv_1811_01800.Planting",
+    "OMA.S_arxiv_1811_01800.alternativeMass",
+    "OMA.S_arxiv_1811_01800.conditionalMass",
+    "OMA.S_arxiv_1811_01800.criticalDensity",
+    "OMA.S_arxiv_1811_01800.detectionDistance",
+    "OMA.S_arxiv_1811_01800.normalizedOverlap",
+    "OMA.S_arxiv_1811_01800.nullMass",
+    "OMA.S_arxiv_1811_01800.treeSize",
+    "OfNat.ofNat",
+    "One.toOfNat1",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.imp",
+    "Or.inl",
+    "Or.inr",
+    "Order.lt_one_iff._simp_1",
+    "PartialOrder",
+    "PartialOrder.toPreorder",
+    "Pi.instSubsingleton",
+    "PosMulReflectLE.toPosMulReflectLT",
+    "PosMulStrictMono.toPosMulReflectLE",
+    "Preorder",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.ext",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.snd",
+    "PseudoMetricSpace.toUniformSpace",
+    "Rat.rawCast",
+    "Real",
+    "Real.add_one_le_exp",
+    "Real.commRing",
+    "Real.decidableEq",
+    "Real.decidableLE",
+    "Real.decidableLT",
+    "Real.exp",
+    "Real.exp_add",
+    "Real.exp_le_exp",
+    "Real.exp_log",
+    "Real.exp_nat_mul",
+    "Real.exp_nonneg",
+    "Real.exp_pos",
+    "Real.exp_zero",
+    "Real.instAdd",
+    "Real.instAddCommGroup",
+    "Real.instAddCommMonoid",
+    "Real.instAddCommSemigroup",
+    "Real.instAddGroup",
+    "Real.instAddLeftCancelSemigroup",
+    "Real.instAddMonoid",
+    "Real.instArchimedean",
+    "Real.instCommMonoid",
+    "Real.instCommMonoidWithZero",
+    "Real.instCommSemiring",
+    "Real.instConditionallyCompleteLinearOrder",
+    "Real.instDivInvMonoid",
+    "Real.instDivisionRing",
+    "Real.instField",
+    "Real.instFloorRing",
+    "Real.instIsOrderedAddMonoid",
+    "Real.instIsOrderedRing",
+    "Real.instIsStrictOrderedRing",
+    "Real.instLE",
+    "Real.instLT",
+    "Real.instMonoid",
+    "Real.instMonoidWithZero",
+    "Real.instMul",
+    "Real.instNatCast",
+    "Real.instNeg",
+    "Real.instNontrivial",
+    "Real.instOne",
+    "Real.instPreorder",
+    "Real.instRing",
+    "Real.instSemigroup",
+    "Real.instStarOrderedRing",
+    "Real.instSub",
+    "Real.instSupSet",
+    "Real.instZero",
+    "Real.instZeroLEOneClass",
+    "Real.lattice",
+    "Real.le_sqrt_of_sq_le",
+    "Real.linearOrder",
+    "Real.log",
+    "Real.log_pos",
+    "Real.norm",
+    "Real.norm_exp_sub_one_sub_id_le",
+    "Real.normedAddCommGroup",
+    "Real.partialOrder",
+    "Real.pseudoMetricSpace",
+    "Real.sSup_empty",
+    "Real.semiring",
+    "Real.sqrt",
+    "Real.sqrt_nonneg",
+    "Real.sqrt_pos",
+    "Real.sum_le_exp_of_nonneg",
+    "Real.tendsto_exp_atBot",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "SDiff.sdiff",
+    "SProd.sprod",
+    "Semifield.toCommGroupWithZero",
+    "Semifield.toDivisionSemiring",
+    "Semigroup",
+    "Semigroup.toMul",
+    "SemilatticeInf.toPartialOrder",
+    "Semiring",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toMonoid",
+    "Semiring.toMonoidWithZero",
+    "Semiring.toNonAssocSemiring",
+    "Set",
+    "Set.Icc",
+    "Set.InjOn",
+    "Set.Ioc",
+    "Set.MapsTo",
+    "Set.Nonempty",
+    "Set.PairwiseDisjoint",
+    "Set.SurjOn",
+    "Set.image",
+    "Set.instEmptyCollection",
+    "Set.instMembership",
+    "Set.not_nonempty_iff_eq_empty",
+    "Set.ofPred",
+    "SetLike.coe",
+    "SetLike.instMembership",
+    "Singleton.singleton",
+    "StarOrderedRing.toExistsAddOfLE",
+    "StarOrderedRing.toIsOrderedRing",
+    "Std.le_refl._simp_1",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toNeg",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "Subsingleton.elim",
+    "SubtractionCommMonoid.toAddCommMonoid",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Subtype",
+    "Subtype.ext",
+    "Subtype.fintype",
+    "Subtype.instDecidableEq",
+    "Subtype.mk",
+    "Subtype.property",
+    "Subtype.val",
+    "SupSet.sSup",
+    "Trans.simple",
+    "Trans.trans",
+    "True",
+    "True.intro",
+    "UniformSpace.toTopologicalSpace",
+    "Union.union",
+    "Unit",
+    "Unit.unit",
+    "Zero",
+    "Zero.toOfNat0",
+    "abs",
+    "abs_of_nonneg",
+    "addRightReflectLE_of_addLeftReflectLE",
+    "add_div",
+    "add_le_add",
+    "add_nonneg",
+    "add_pos'",
+    "add_pos_of_pos_of_nonneg",
+    "add_sub_cancel",
+    "add_zero",
+    "and_comm",
+    "and_congr_right",
+    "and_self",
+    "and_true",
+    "cast",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "congr_arg",
+    "congr_arg₂",
+    "congr_fun",
+    "continuous_add",
+    "continuous_const",
+    "continuous_id'",
+    "continuous_mul",
+    "contravariant_lt_of_covariant_le",
+    "contravariant_swap_add_of_contravariant_add",
+    "covariant_swap_add_of_covariant_add",
+    "csSup_le",
+    "dif_neg",
+    "dif_pos",
+    "dite",
+    "div_le_div_iff₀",
+    "div_le_div_of_nonneg_right",
+    "div_le_iff₀",
+    "div_le_one",
+    "div_mul_eq_mul_div",
+    "div_nonneg",
+    "div_one",
+    "div_pos",
+    "div_pow",
+    "div_self",
+    "eq_comm",
+    "eq_false",
+    "eq_self",
+    "eq_true",
+    "even_two_mul",
+    "exists_congr",
+    "false_and",
+    "false_or",
+    "funext",
+    "ge_iff_le._simp_1",
+    "id",
+    "if_false",
+    "if_neg",
+    "if_pos",
+    "if_true",
+    "iff_self",
+    "inferInstance",
+    "instAddNat",
+    "instArchimedeanNat",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqFin",
+    "instDecidableEqNat",
+    "instDecidableEqProd",
+    "instDecidableFalse",
+    "instDecidableIff",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDecidableTrue",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instFintypeProd",
+    "instHAdd",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSMul",
+    "instHSub",
+    "instHasSolidNormReal",
+    "instInhabitedNat",
+    "instIsCancelMulZero",
+    "instIsDirectedOrder",
+    "instIsRightCancelAddOfAddRightReflectLE",
+    "instIsTopologicalAddGroupReal",
+    "instIsTopologicalRingReal",
+    "instLENat",
+    "instLTFin",
+    "instLTNat",
+    "instMulActionNatOfAddMonoid",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instNatPowNat",
+    "instNeZeroNatHAdd_1",
+    "instNonemptyOfInhabited",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instOrderTopologyReal",
+    "instPowNat",
+    "instReflLe",
+    "instSeparatelyContinuousAddOfContinuousAdd",
+    "instStarRingReal",
+    "instSubNat",
+    "instSubsingletonDecidable",
+    "instTopologicalSpaceProd",
+    "instTransEq",
+    "instTransEq_1",
+    "instTransLE",
+    "intermediate_value_Icc'",
+    "ite",
+    "ite.congr_simp",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "ite_mul",
+    "le_abs_self",
+    "le_add_iff_nonneg_left._simp_1",
+    "le_antisymm",
+    "le_div_iff₀",
+    "le_of_eq",
+    "le_of_le_of_eq",
+    "le_of_lt",
+    "le_of_not_gt",
+    "le_of_tendsto_of_tendsto",
+    "le_refl",
+    "le_rfl",
+    "le_trans",
+    "lt_of_le_of_lt",
+    "lt_of_lt_of_le",
+    "lt_of_not_ge",
+    "lt_self_iff_false._simp_1",
+    "monotone_nat_of_le_succ",
+    "mul_add",
+    "mul_assoc",
+    "mul_comm",
+    "mul_div_assoc",
+    "mul_ite",
+    "mul_le_mul",
+    "mul_le_mul_iff_left₀",
+    "mul_le_mul_of_nonneg_left",
+    "mul_le_mul_of_nonneg_right",
+    "mul_lt_mul_of_pos_left",
+    "mul_neg",
+    "mul_nonneg",
+    "mul_nonneg_of_nonpos_of_nonpos",
+    "mul_one",
+    "mul_pos",
+    "mul_pow",
+    "mul_sub",
+    "ne_of_gt",
+    "neg_add_cancel",
+    "neg_div",
+    "neg_eq_zero",
+    "neg_le_abs",
+    "neg_neg_of_pos",
+    "nhds",
+    "not_false_eq_true",
+    "not_lt_zero._simp_1",
+    "not_or._simp_1",
+    "not_true_eq_false",
+    "nsmul_eq_mul",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_mul",
+    "one_ne_zero",
+    "one_pow",
+    "one_smul",
+    "or_false",
+    "or_true",
+    "pow_le_pow_left₀",
+    "pow_mul",
+    "pow_nonneg",
+    "pow_one",
+    "pow_pos",
+    "pow_succ",
+    "pow_two",
+    "pow_zero",
+    "propext",
+    "rfl",
+    "sq_nonneg",
+    "sq_pos_of_pos",
+    "squeeze_zero'",
+    "sub_eq_zero_of_eq",
+    "sub_nonneg",
+    "sub_nonneg_of_le",
+    "sub_right_inj._simp_1",
+    "sub_self",
+    "sub_zero",
+    "tendsto_const_nhds",
+    "tendsto_natCast_atTop_atTop",
+    "tendsto_order",
+    "tendsto_pow_atTop_atTop_of_one_lt",
+    "tendsto_pow_atTop_nhds_zero_of_lt_one",
+    "tendsto_pow_const_div_const_pow_of_one_lt",
+    "true_and",
+    "true_or",
+    "tsub_le_iff_right._simp_1",
+    "zero_add",
+    "zero_le",
+    "zero_le._simp_1",
+    "zero_le_one._simp_1"
+  ]
+}

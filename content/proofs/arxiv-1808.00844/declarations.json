@@ -1,0 +1,2733 @@
+{
+  "proofId": "arxiv-1808.00844",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "HMS.Eqv",
+      "kind": "def",
+      "statement": "{A : Type u_1} → [CommRing A] → ℕ → PowerSeries A → PowerSeries A → Prop",
+      "deps": []
+    },
+    {
+      "id": "HMS.Eqv.T",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : CommRing A] {N : ℕ} {f g : PowerSeries A}, HMS.Eqv N f g → HMS.T N f = HMS.T N g",
+      "deps": [
+        "HMS.Eqv",
+        "HMS.T"
+      ]
+    },
+    {
+      "id": "HMS.Eqv.add",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : CommRing A] {N : ℕ} {f g f' g' : PowerSeries A},\n  HMS.Eqv N f g → HMS.Eqv N f' g' → HMS.Eqv N (f + f') (g + g')",
+      "deps": [
+        "HMS.Eqv"
+      ]
+    },
+    {
+      "id": "HMS.Eqv.mu",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : CommRing A] {N : ℕ} {f g : PowerSeries A} (φ : ℕ → A),\n  HMS.Eqv N f g → HMS.Eqv N (HMS.mu φ f) (HMS.mu φ g)",
+      "deps": [
+        "HMS.Eqv",
+        "HMS.coeff_mu",
+        "HMS.mu"
+      ]
+    },
+    {
+      "id": "HMS.Eqv.mul",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : CommRing A] {N : ℕ} {f g f' g' : PowerSeries A},\n  HMS.Eqv N f g → HMS.Eqv N f' g' → HMS.Eqv N (f * f') (g * g')",
+      "deps": [
+        "HMS.Eqv"
+      ]
+    },
+    {
+      "id": "HMS.Eqv.mul_left",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : CommRing A] {N : ℕ} {f g : PowerSeries A} (k : PowerSeries A),\n  HMS.Eqv N f g → HMS.Eqv N (k * f) (k * g)",
+      "deps": [
+        "HMS.Eqv",
+        "HMS.Eqv.mul",
+        "HMS.Eqv.refl"
+      ]
+    },
+    {
+      "id": "HMS.Eqv.neg",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : CommRing A] {N : ℕ} {f g : PowerSeries A}, HMS.Eqv N f g → HMS.Eqv N (-f) (-g)",
+      "deps": [
+        "HMS.Eqv"
+      ]
+    },
+    {
+      "id": "HMS.Eqv.of_eq",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : CommRing A] {N : ℕ} {f g : PowerSeries A}, f = g → HMS.Eqv N f g",
+      "deps": [
+        "HMS.Eqv",
+        "HMS.Eqv.refl"
+      ]
+    },
+    {
+      "id": "HMS.Eqv.refl",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : CommRing A] (N : ℕ) (f : PowerSeries A), HMS.Eqv N f f",
+      "deps": [
+        "HMS.Eqv"
+      ]
+    },
+    {
+      "id": "HMS.Eqv.sub",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : CommRing A] {N : ℕ} {f g f' g' : PowerSeries A},\n  HMS.Eqv N f g → HMS.Eqv N f' g' → HMS.Eqv N (f - f') (g - g')",
+      "deps": [
+        "HMS.Eqv"
+      ]
+    },
+    {
+      "id": "HMS.Eqv.sum",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : CommRing A] {ι : Type u_2} {N : ℕ} (s : Finset ι) {f g : ι → PowerSeries A},\n  (∀ i ∈ s, HMS.Eqv N (f i) (g i)) → HMS.Eqv N (∑ i ∈ s, f i) (∑ i ∈ s, g i)",
+      "deps": [
+        "HMS.Eqv"
+      ]
+    },
+    {
+      "id": "HMS.Eqv.symm",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : CommRing A] {N : ℕ} {f g : PowerSeries A}, HMS.Eqv N f g → HMS.Eqv N g f",
+      "deps": [
+        "HMS.Eqv"
+      ]
+    },
+    {
+      "id": "HMS.Eqv.th",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : CommRing A] {N : ℕ} {f g : PowerSeries A} (c : A),\n  HMS.Eqv N f g → HMS.Eqv N (HMS.th c f) (HMS.th c g)",
+      "deps": [
+        "HMS.Eqv",
+        "HMS.Eqv.mu",
+        "HMS.th"
+      ]
+    },
+    {
+      "id": "HMS.Eqv.trans",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : CommRing A] {N : ℕ} {f g k : PowerSeries A}, HMS.Eqv N f g → HMS.Eqv N g k → HMS.Eqv N f k",
+      "deps": [
+        "HMS.Eqv"
+      ]
+    },
+    {
+      "id": "HMS.FF",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (m n : ℕ), HMS.Eqv p (HMS.Fm p m * HMS.Fm p n) (HMS.Gd p m n + HMS.Gd p n m)",
+      "deps": [
+        "HMS.Eqv",
+        "HMS.Eqv.add",
+        "HMS.Eqv.mul",
+        "HMS.Eqv.mul_left",
+        "HMS.Eqv.refl",
+        "HMS.Fm",
+        "HMS.Gd",
+        "HMS.L",
+        "HMS.Q",
+        "HMS.Rp",
+        "HMS.addX",
+        "HMS.coeff0F",
+        "HMS.iota",
+        "HMS.mu",
+        "HMS.mu_add",
+        "HMS.solve",
+        "HMS.th",
+        "HMS.th_F",
+        "HMS.th_mul"
+      ]
+    },
+    {
+      "id": "HMS.Fm",
+      "kind": "def",
+      "statement": "(p : ℕ) → [Fact (Nat.Prime p)] → ℕ → PowerSeries (HMS.Rp p)",
+      "deps": [
+        "HMS.L",
+        "HMS.Q",
+        "HMS.Rp",
+        "HMS.iota",
+        "HMS.mu"
+      ]
+    },
+    {
+      "id": "HMS.Fm.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ) [inst : Fact (Nat.Prime p)] (m m_1 : ℕ),\n  m = m_1 →\n    ∀ (a a_1 : Unit →₀ ℕ), a = a_1 → ∀ (a_2 a_3 : Unit →₀ ℕ), a_2 = a_3 → HMS.Fm p m a a_2 = HMS.Fm p m_1 a_1 a_3",
+      "deps": [
+        "HMS.Fm"
+      ]
+    },
+    {
+      "id": "HMS.G",
+      "kind": "def",
+      "statement": "{A : Type u_1} → [CommRing A] → PowerSeries A → PowerSeries A → (ℕ → ℕ → A) → ℕ → PowerSeries A",
+      "deps": [
+        "HMS.mu"
+      ]
+    },
+    {
+      "id": "HMS.G_congr",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : CommRing A] {N : ℕ} {L Q : PowerSeries A},\n  (PowerSeries.coeff 0) Q = 0 →\n    ∀ {φ ψ : ℕ → ℕ → A},\n      (∀ (j n : ℕ), 0 < n → n < N → φ j n = ψ j n) → ∀ (r : ℕ), HMS.Eqv N (HMS.G L Q φ r) (HMS.G L Q ψ r)",
+      "deps": [
+        "HMS.Eqv",
+        "HMS.Eqv.mul_left",
+        "HMS.Eqv.sum",
+        "HMS.G",
+        "HMS.mu",
+        "HMS.mu_congr"
+      ]
+    },
+    {
+      "id": "HMS.G_const",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : CommRing A] (L Q : PowerSeries A) (u v : A) (r : ℕ),\n  HMS.G L Q (fun j x => u + ↑j * v) r =\n    if r = 0 then PowerSeries.C u * Q else if r = 1 then -(PowerSeries.C v * (L * Q)) else 0",
+      "deps": [
+        "HMS.G",
+        "HMS.alt_sum",
+        "HMS.alt_sum_mul",
+        "HMS.coeff_mu",
+        "HMS.mu"
+      ]
+    },
+    {
+      "id": "HMS.G_smul",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : CommRing A] (L Q : PowerSeries A) (c : A) (φ : ℕ → ℕ → A) (r : ℕ),\n  PowerSeries.C c * HMS.G L Q φ r = HMS.G L Q (fun j n => c * φ j n) r",
+      "deps": [
+        "HMS.G",
+        "HMS.coeff_mu",
+        "HMS.mu"
+      ]
+    },
+    {
+      "id": "HMS.G_sub",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : CommRing A] (L Q : PowerSeries A) (φ ψ : ℕ → ℕ → A) (r : ℕ),\n  HMS.G L Q (fun j n => φ j n - ψ j n) r = HMS.G L Q φ r - HMS.G L Q ψ r",
+      "deps": [
+        "HMS.G",
+        "HMS.coeff_mu",
+        "HMS.mu"
+      ]
+    },
+    {
+      "id": "HMS.G_th",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : CommRing A] (L Q : PowerSeries A) (a b : A),\n  HMS.th b L = Q →\n    ∀ (φ : ℕ → ℕ → A) (r : ℕ),\n      HMS.th (a + ↑r * b) (HMS.G L Q φ r) =\n        HMS.G L Q (fun j n => (↑n - (a + ↑j * b)) * φ j n) r + PowerSeries.C ↑r * (Q * HMS.G L Q φ (r - 1))",
+      "deps": [
+        "HMS.G",
+        "HMS.mu",
+        "HMS.th",
+        "HMS.th_C",
+        "HMS.th_mu",
+        "HMS.th_mul",
+        "HMS.th_pow",
+        "HMS.th_sum"
+      ]
+    },
+    {
+      "id": "HMS.Gd",
+      "kind": "def",
+      "statement": "(p : ℕ) → [Fact (Nat.Prime p)] → ℕ → ℕ → PowerSeries (HMS.Rp p)",
+      "deps": [
+        "HMS.Fm",
+        "HMS.L",
+        "HMS.Q",
+        "HMS.Rp",
+        "HMS.iota",
+        "HMS.mu"
+      ]
+    },
+    {
+      "id": "HMS.Gd.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ) [inst : Fact (Nat.Prime p)] (m m_1 : ℕ),\n  m = m_1 →\n    ∀ (n n_1 : ℕ),\n      n = n_1 →\n        ∀ (a a_1 : Unit →₀ ℕ),\n          a = a_1 → ∀ (a_2 a_3 : Unit →₀ ℕ), a_2 = a_3 → HMS.Gd p m n a a_2 = HMS.Gd p m_1 n_1 a_1 a_3",
+      "deps": [
+        "HMS.Gd"
+      ]
+    },
+    {
+      "id": "HMS.Good",
+      "kind": "def",
+      "statement": "{p : ℕ} → [hp : Fact (Nat.Prime p)] → ℕ → PowerSeries (HMS.Rp p) → HMS.Rp p → Prop",
+      "deps": [
+        "HMS.Eqv",
+        "HMS.Rp",
+        "HMS.q1"
+      ]
+    },
+    {
+      "id": "HMS.Good.Q",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)], HMS.Good 1 (HMS.Q p) (-1)",
+      "deps": [
+        "HMS.Eqv",
+        "HMS.Good",
+        "HMS.Q",
+        "HMS.Q_eqv",
+        "HMS.Rp",
+        "HMS.q1"
+      ]
+    },
+    {
+      "id": "HMS.Good.Qmul",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] {D : ℕ} {f : PowerSeries (HMS.Rp p)} {e : HMS.Rp p},\n  HMS.Good D f e → HMS.Good (D + 1) (HMS.Q p * f) (-e)",
+      "deps": [
+        "HMS.Eqv",
+        "HMS.Eqv.mul",
+        "HMS.Good",
+        "HMS.Q",
+        "HMS.Q_eqv",
+        "HMS.Rp",
+        "HMS.q1"
+      ]
+    },
+    {
+      "id": "HMS.Good.T",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] {f : PowerSeries (HMS.Rp p)} {e : HMS.Rp p},\n  HMS.Good p f e → ∀ (k : ℕ), 1 ≤ k → (PowerSeries.coeff k) (HMS.T p f) = (PowerSeries.coeff k) e",
+      "deps": [
+        "HMS.Eqv",
+        "HMS.Eqv.T",
+        "HMS.Good",
+        "HMS.Rp",
+        "HMS.T",
+        "HMS.T_C",
+        "HMS.T_q1_pow",
+        "HMS.T_sum",
+        "HMS.choose_pred",
+        "HMS.q1"
+      ]
+    },
+    {
+      "id": "HMS.Good.add",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] {D : ℕ} {f g : PowerSeries (HMS.Rp p)} {e e' : HMS.Rp p},\n  HMS.Good D f e → HMS.Good D g e' → HMS.Good D (f + g) (e + e')",
+      "deps": [
+        "HMS.Eqv",
+        "HMS.Eqv.add",
+        "HMS.Good",
+        "HMS.Rp",
+        "HMS.q1"
+      ]
+    },
+    {
+      "id": "HMS.Good.congr",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] {D : ℕ} {f g : PowerSeries (HMS.Rp p)} {e : HMS.Rp p},\n  HMS.Good D f e → HMS.Eqv p g f → HMS.Good D g e",
+      "deps": [
+        "HMS.Eqv",
+        "HMS.Eqv.trans",
+        "HMS.Good",
+        "HMS.Rp",
+        "HMS.q1"
+      ]
+    },
+    {
+      "id": "HMS.Good.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (D D_1 : ℕ),\n  D = D_1 →\n    ∀ (f f_1 : PowerSeries (HMS.Rp p)), f = f_1 → ∀ (e e_1 : HMS.Rp p), e = e_1 → HMS.Good D f e = HMS.Good D_1 f_1 e_1",
+      "deps": [
+        "HMS.Good",
+        "HMS.Rp"
+      ]
+    },
+    {
+      "id": "HMS.Good.mono",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] {D D' : ℕ} {f : PowerSeries (HMS.Rp p)} {e : HMS.Rp p},\n  HMS.Good D f e → D ≤ D' → HMS.Good D' f e",
+      "deps": [
+        "HMS.Eqv",
+        "HMS.Good",
+        "HMS.Rp",
+        "HMS.q1"
+      ]
+    },
+    {
+      "id": "HMS.Good.smul",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] {D : ℕ} {f : PowerSeries (HMS.Rp p)} {e : HMS.Rp p} (c : ZMod p),\n  HMS.Good D f e → HMS.Good D (PowerSeries.C (PowerSeries.C c) * f) (PowerSeries.C c * e)",
+      "deps": [
+        "HMS.Eqv",
+        "HMS.Eqv.mul_left",
+        "HMS.Good",
+        "HMS.Rp",
+        "HMS.q1"
+      ]
+    },
+    {
+      "id": "HMS.Good.th",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] {D : ℕ} {f : PowerSeries (HMS.Rp p)} {e : HMS.Rp p} (w : ZMod p),\n  HMS.Good D f e →\n    HMS.Good (D + 1) (HMS.th (PowerSeries.C w * PowerSeries.X) f) (-(PowerSeries.C w * PowerSeries.X * e))",
+      "deps": [
+        "HMS.Good",
+        "HMS.Good.add",
+        "HMS.Good.smul",
+        "HMS.Good.th0",
+        "HMS.Good.xmul",
+        "HMS.Rp",
+        "HMS.coeff_mu",
+        "HMS.mu",
+        "HMS.th"
+      ]
+    },
+    {
+      "id": "HMS.Good.th0",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] {D : ℕ} {f : PowerSeries (HMS.Rp p)} {e : HMS.Rp p},\n  HMS.Good D f e → HMS.Good (D + 1) (HMS.th 0 f) 0",
+      "deps": [
+        "HMS.Eqv",
+        "HMS.Eqv.th",
+        "HMS.Good",
+        "HMS.Rp",
+        "HMS.q1",
+        "HMS.th",
+        "HMS.th_eval₂"
+      ]
+    },
+    {
+      "id": "HMS.Good.xmul",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] {D : ℕ} {f : PowerSeries (HMS.Rp p)} {e : HMS.Rp p},\n  HMS.Good D f e → HMS.Good (D + 1) (PowerSeries.C PowerSeries.X * f) (PowerSeries.X * e)",
+      "deps": [
+        "HMS.Eqv",
+        "HMS.Eqv.mul_left",
+        "HMS.Good",
+        "HMS.Rp",
+        "HMS.q1"
+      ]
+    },
+    {
+      "id": "HMS.Good.zero",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (D : ℕ), HMS.Good D 0 0",
+      "deps": [
+        "HMS.Eqv",
+        "HMS.Eqv.refl",
+        "HMS.Good",
+        "HMS.Rp",
+        "HMS.q1"
+      ]
+    },
+    {
+      "id": "HMS.H_eq",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (r : ℕ),\n  ∑ m ∈ Finset.range (r + 1), PowerSeries.C (HMS.bs p r m) * (PowerSeries.C (PowerSeries.C ↑m) * HMS.Gd p m (r - m)) =\n    HMS.mu (HMS.iota ↑r) (HMS.Q p * HMS.f 0 1 r)",
+      "deps": [
+        "HMS.Fm",
+        "HMS.G",
+        "HMS.Gd",
+        "HMS.H_term",
+        "HMS.L",
+        "HMS.Q",
+        "HMS.Rp",
+        "HMS.bs",
+        "HMS.f",
+        "HMS.iota",
+        "HMS.mu",
+        "HMS.mu_C",
+        "HMS.mu_sum"
+      ]
+    },
+    {
+      "id": "HMS.H_term",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (m : ℕ),\n  HMS.mu (fun n => PowerSeries.C (0 + ↑m * 1) * HMS.iota (0 + ↑m * 1) n) (HMS.L 1 ^ m * HMS.Q p) =\n    PowerSeries.C (PowerSeries.C ↑m) * HMS.Fm p m",
+      "deps": [
+        "HMS.Fm",
+        "HMS.L",
+        "HMS.Q",
+        "HMS.Rp",
+        "HMS.coeff_mu",
+        "HMS.iota",
+        "HMS.mu",
+        "HMS.mu_C"
+      ]
+    },
+    {
+      "id": "HMS.L",
+      "kind": "def",
+      "statement": "{p : ℕ} → [hp : Fact (Nat.Prime p)] → ZMod p → PowerSeries (HMS.Rp p)",
+      "deps": [
+        "HMS.Rp",
+        "HMS.iota"
+      ]
+    },
+    {
+      "id": "HMS.L.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (b b_1 : ZMod p),\n  b = b_1 → ∀ (a a_1 : Unit →₀ ℕ), a = a_1 → ∀ (a_2 a_3 : Unit →₀ ℕ), a_2 = a_3 → HMS.L b a a_2 = HMS.L b_1 a_1 a_3",
+      "deps": [
+        "HMS.L"
+      ]
+    },
+    {
+      "id": "HMS.Lam",
+      "kind": "def",
+      "statement": "(p : ℕ) → [Fact (Nat.Prime p)] → ℕ → PowerSeries (HMS.Rp p)",
+      "deps": [
+        "HMS.Fm",
+        "HMS.Gd",
+        "HMS.Rp",
+        "HMS.bs"
+      ]
+    },
+    {
+      "id": "HMS.Lam1",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (r : ℕ),\n  HMS.Eqv p (HMS.Lam p r)\n    (∑ m ∈ Finset.range (r + 1),\n        PowerSeries.C (HMS.bs p r m) * (PowerSeries.C (PowerSeries.C ↑m) * HMS.Gd p m (r - m)) -\n      ∑ m ∈ Finset.range (r + 1),\n        PowerSeries.C (HMS.bs p r m) * (PowerSeries.C (PowerSeries.C ↑(r - m)) * HMS.Gd p (r - m) m))",
+      "deps": [
+        "HMS.Eqv",
+        "HMS.Eqv.mul_left",
+        "HMS.Eqv.of_eq",
+        "HMS.Eqv.refl",
+        "HMS.Eqv.sub",
+        "HMS.Eqv.sum",
+        "HMS.Eqv.trans",
+        "HMS.FF",
+        "HMS.Fm",
+        "HMS.Gd",
+        "HMS.Lam",
+        "HMS.Rp",
+        "HMS.bs"
+      ]
+    },
+    {
+      "id": "HMS.Lam2",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (r : ℕ),\n  Odd r →\n    ∑ m ∈ Finset.range (r + 1),\n        PowerSeries.C (HMS.bs p r m) * (PowerSeries.C (PowerSeries.C ↑(r - m)) * HMS.Gd p (r - m) m) =\n      -∑ m ∈ Finset.range (r + 1),\n          PowerSeries.C (HMS.bs p r m) * (PowerSeries.C (PowerSeries.C ↑m) * HMS.Gd p m (r - m))",
+      "deps": [
+        "HMS.Gd",
+        "HMS.Rp",
+        "HMS.bs",
+        "HMS.bs_symm"
+      ]
+    },
+    {
+      "id": "HMS.Lam_eqv",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (r : ℕ),\n  HMS.Eqv p (PowerSeries.C (PowerSeries.X * (PowerSeries.X ^ (p - 1) - 1)) * HMS.Lam p r)\n    (-∑ i ∈ Finset.range (p - 1), PowerSeries.C ((-1) ^ r) * HMS.thp (↑r) i (HMS.Q p * HMS.W 0 1 (p - 2 - i) r))",
+      "deps": [
+        "HMS.Eqv",
+        "HMS.Eqv.mul_left",
+        "HMS.Eqv.of_eq",
+        "HMS.Eqv.sum",
+        "HMS.Eqv.trans",
+        "HMS.Fm",
+        "HMS.Gd",
+        "HMS.L",
+        "HMS.Lam",
+        "HMS.Q",
+        "HMS.Rp",
+        "HMS.W",
+        "HMS.W01",
+        "HMS.bs",
+        "HMS.key10",
+        "HMS.thp",
+        "HMS.thp_C",
+        "HMS.thp_sum"
+      ]
+    },
+    {
+      "id": "HMS.Lam_odd",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (r : ℕ),\n  Odd r → HMS.Eqv p (HMS.Lam p r) (PowerSeries.C 2 * HMS.mu (HMS.iota ↑r) (HMS.Q p * HMS.f 0 1 r))",
+      "deps": [
+        "HMS.Eqv",
+        "HMS.Eqv.of_eq",
+        "HMS.Eqv.trans",
+        "HMS.Gd",
+        "HMS.H_eq",
+        "HMS.Lam",
+        "HMS.Lam1",
+        "HMS.Lam2",
+        "HMS.Q",
+        "HMS.Rp",
+        "HMS.bs",
+        "HMS.f",
+        "HMS.iota",
+        "HMS.mu"
+      ]
+    },
+    {
+      "id": "HMS.Q",
+      "kind": "def",
+      "statement": "(p : ℕ) → PowerSeries (HMS.Rp p)",
+      "deps": [
+        "HMS.Rp"
+      ]
+    },
+    {
+      "id": "HMS.Q_eqv",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)], HMS.Eqv p (HMS.Q p) (HMS.q1 (HMS.Rp p))",
+      "deps": [
+        "HMS.Eqv",
+        "HMS.Q",
+        "HMS.Rp",
+        "HMS.cast_ne",
+        "HMS.q1"
+      ]
+    },
+    {
+      "id": "HMS.Rp",
+      "kind": "def",
+      "statement": "ℕ → Type",
+      "deps": []
+    },
+    {
+      "id": "HMS.T",
+      "kind": "def",
+      "statement": "{A : Type u_1} → [CommRing A] → ℕ → PowerSeries A → A",
+      "deps": []
+    },
+    {
+      "id": "HMS.T_C",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : CommRing A] (N : ℕ) (c : A) (f : PowerSeries A), HMS.T N (PowerSeries.C c * f) = c * HMS.T N f",
+      "deps": [
+        "HMS.T"
+      ]
+    },
+    {
+      "id": "HMS.T_Lam",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (r : ℕ), PowerSeries.X ^ (p - 3 - r) ∣ HMS.T p (HMS.Lam p r)",
+      "deps": [
+        "HMS.Eqv.T",
+        "HMS.Good",
+        "HMS.Good.Qmul",
+        "HMS.Good.T",
+        "HMS.Lam",
+        "HMS.Lam_eqv",
+        "HMS.Q",
+        "HMS.Rp",
+        "HMS.T",
+        "HMS.T_C",
+        "HMS.T_neg",
+        "HMS.T_sum",
+        "HMS.W",
+        "HMS.W_good",
+        "HMS.thp",
+        "HMS.thp_good"
+      ]
+    },
+    {
+      "id": "HMS.T_add",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : CommRing A] (N : ℕ) (f g : PowerSeries A), HMS.T N (f + g) = HMS.T N f + HMS.T N g",
+      "deps": [
+        "HMS.T"
+      ]
+    },
+    {
+      "id": "HMS.T_f",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (a b : ZMod p) (r : ℕ), PowerSeries.X ^ (p - 2 - r) ∣ HMS.T p (HMS.f a b r)",
+      "deps": [
+        "HMS.Eqv.T",
+        "HMS.Good",
+        "HMS.Good.Q",
+        "HMS.Good.T",
+        "HMS.Good.mono",
+        "HMS.Q",
+        "HMS.Rp",
+        "HMS.T",
+        "HMS.T_C",
+        "HMS.T_sub",
+        "HMS.W",
+        "HMS.W_good",
+        "HMS.W_zero",
+        "HMS.f",
+        "HMS.f_W"
+      ]
+    },
+    {
+      "id": "HMS.T_neg",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : CommRing A] (N : ℕ) (f : PowerSeries A), HMS.T N (-f) = -HMS.T N f",
+      "deps": [
+        "HMS.T"
+      ]
+    },
+    {
+      "id": "HMS.T_q1_pow",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : CommRing A] (m i : ℕ), HMS.T (m + 1) (HMS.q1 A ^ i) = ↑(m.choose i)",
+      "deps": [
+        "HMS.T",
+        "HMS.q1",
+        "HMS.q1_eq"
+      ]
+    },
+    {
+      "id": "HMS.T_sub",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : CommRing A] (N : ℕ) (f g : PowerSeries A), HMS.T N (f - g) = HMS.T N f - HMS.T N g",
+      "deps": [
+        "HMS.T"
+      ]
+    },
+    {
+      "id": "HMS.T_sum",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : CommRing A] {ι : Type u_2} (N : ℕ) (s : Finset ι) (f : ι → PowerSeries A),\n  HMS.T N (∑ i ∈ s, f i) = ∑ i ∈ s, HMS.T N (f i)",
+      "deps": [
+        "HMS.T"
+      ]
+    },
+    {
+      "id": "HMS.W",
+      "kind": "def",
+      "statement": "{p : ℕ} → [hp : Fact (Nat.Prime p)] → ZMod p → ZMod p → ℕ → ℕ → PowerSeries (HMS.Rp p)",
+      "deps": [
+        "HMS.G",
+        "HMS.L",
+        "HMS.Q",
+        "HMS.Rp"
+      ]
+    },
+    {
+      "id": "HMS.W.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (a a_1 : ZMod p),\n  a = a_1 →\n    ∀ (b b_1 : ZMod p),\n      b = b_1 →\n        ∀ (m m_1 : ℕ),\n          m = m_1 →\n            ∀ (r r_1 : ℕ),\n              r = r_1 →\n                ∀ (a_2 a_3 : Unit →₀ ℕ),\n                  a_2 = a_3 → ∀ (a_4 a_5 : Unit →₀ ℕ), a_4 = a_5 → HMS.W a b m r a_2 a_4 = HMS.W a_1 b_1 m_1 r_1 a_3 a_5",
+      "deps": [
+        "HMS.W"
+      ]
+    },
+    {
+      "id": "HMS.W01",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (j r : ℕ),\n  ∑ m ∈ Finset.range (r + 1),\n      PowerSeries.C (HMS.bs p r m) * (HMS.L 1 ^ m * HMS.thp (↑(r - m)) j (HMS.L 1 ^ (r - m) * HMS.Q p)) =\n    PowerSeries.C ((-1) ^ r) * HMS.W 0 1 j r",
+      "deps": [
+        "HMS.G",
+        "HMS.L",
+        "HMS.Q",
+        "HMS.Rp",
+        "HMS.W",
+        "HMS.bs",
+        "HMS.bs_symm",
+        "HMS.mu",
+        "HMS.thp"
+      ]
+    },
+    {
+      "id": "HMS.W_good",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (a b : ZMod p) (m r : ℕ),\n  ∃ c, HMS.Good (m + 1) (HMS.W a b m r) (PowerSeries.C c * PowerSeries.X ^ (m - r)) ∧ (m < r → c = 0)",
+      "deps": [
+        "HMS.Good",
+        "HMS.Good.Q",
+        "HMS.Good.Qmul",
+        "HMS.Good.add",
+        "HMS.Good.congr_simp",
+        "HMS.Good.smul",
+        "HMS.Good.th",
+        "HMS.Good.zero",
+        "HMS.Q",
+        "HMS.Rp",
+        "HMS.W",
+        "HMS.W_succ",
+        "HMS.W_zero",
+        "HMS.th"
+      ]
+    },
+    {
+      "id": "HMS.W_succ",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (a b : ZMod p) (m r : ℕ),\n  HMS.W a b (m + 1) r =\n    HMS.th (PowerSeries.C (a + ↑r * b) * PowerSeries.X) (HMS.W a b m r) -\n      PowerSeries.C ↑r * (HMS.Q p * HMS.W a b m (r - 1))",
+      "deps": [
+        "HMS.G",
+        "HMS.G_th",
+        "HMS.L",
+        "HMS.Q",
+        "HMS.Rp",
+        "HMS.W",
+        "HMS.th",
+        "HMS.th_L",
+        "HMS.wt"
+      ]
+    },
+    {
+      "id": "HMS.W_zero",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (a b : ZMod p) (r : ℕ), HMS.W a b 0 r = if r = 0 then HMS.Q p else 0",
+      "deps": [
+        "HMS.G",
+        "HMS.G_const",
+        "HMS.L",
+        "HMS.Q",
+        "HMS.Rp",
+        "HMS.W"
+      ]
+    },
+    {
+      "id": "HMS.addX",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (m n : ℕ),\n  PowerSeries.C ↑(m + n) * PowerSeries.X = PowerSeries.C ↑m * PowerSeries.X + PowerSeries.C ↑n * PowerSeries.X",
+      "deps": []
+    },
+    {
+      "id": "HMS.alt_sum",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : CommRing A] (r : ℕ), r ≠ 0 → ∑ j ∈ Finset.range (r + 1), (-1) ^ j * ↑(r.choose j) = 0",
+      "deps": []
+    },
+    {
+      "id": "HMS.alt_sum_mul",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : CommRing A] (r : ℕ), r ≠ 1 → ∑ j ∈ Finset.range (r + 1), (-1) ^ j * ↑(r.choose j) * ↑j = 0",
+      "deps": [
+        "HMS.alt_sum"
+      ]
+    },
+    {
+      "id": "HMS.antipode",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : CommRing A] (u : ℕ → ℕ → A) (d M : ℕ),\n  ∑ j ∈ Finset.range (d + 2), (-1) ^ j * (HMS.ch u j M * HMS.chs (fun i => u (d - i)) (d + 1 - j) M) = 0",
+      "deps": [
+        "HMS.ch",
+        "HMS.ch_succ",
+        "HMS.chs",
+        "HMS.chs_succ"
+      ]
+    },
+    {
+      "id": "HMS.bs",
+      "kind": "def",
+      "statement": "(p : ℕ) → ℕ → ℕ → HMS.Rp p",
+      "deps": [
+        "HMS.Rp"
+      ]
+    },
+    {
+      "id": "HMS.bs_symm",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (r m : ℕ), m ≤ r → HMS.bs p r (r - m) = (-1) ^ r * HMS.bs p r m",
+      "deps": [
+        "HMS.Rp",
+        "HMS.bs"
+      ]
+    },
+    {
+      "id": "HMS.cast_ne",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] {n : ℕ}, n ≠ 0 → n < p → ↑n ≠ 0",
+      "deps": []
+    },
+    {
+      "id": "HMS.ch",
+      "kind": "def",
+      "statement": "{A : Type u_1} → [CommRing A] → (ℕ → ℕ → A) → ℕ → ℕ → A",
+      "deps": []
+    },
+    {
+      "id": "HMS.ch10",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (r : ℕ),\n  Odd r → r < p → 2 < p → PowerSeries.X ^ (p - 3 - r) ∣ HMS.ch (HMS.uw (HMS.w10 p r)) (r + 2) p",
+      "deps": [
+        "HMS.Eqv.T",
+        "HMS.Lam",
+        "HMS.Lam_odd",
+        "HMS.Q",
+        "HMS.Rp",
+        "HMS.T",
+        "HMS.T_C",
+        "HMS.T_Lam",
+        "HMS.ch",
+        "HMS.ch_congr",
+        "HMS.ch_zero",
+        "HMS.coeff_Q_mul",
+        "HMS.coeff_mu",
+        "HMS.f",
+        "HMS.hAB",
+        "HMS.iota",
+        "HMS.mu",
+        "HMS.unit_fact",
+        "HMS.uw",
+        "HMS.w10",
+        "HMS.wA",
+        "HMS.wB"
+      ]
+    },
+    {
+      "id": "HMS.ch10_final",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (r k : ℕ),\n  Odd r → k + r + 3 < p → (PowerSeries.coeff k) (HMS.ch (HMS.uw (HMS.w10 p r)) (r + 2) p) = 0",
+      "deps": [
+        "HMS.ch",
+        "HMS.ch10",
+        "HMS.coeff_of_dvd",
+        "HMS.uw",
+        "HMS.w10"
+      ]
+    },
+    {
+      "id": "HMS.chAB",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (a b : ZMod p),\n  ∀ r < p, PowerSeries.X ^ (p - 2 - r) ∣ HMS.ch (HMS.uw (HMS.wA a b)) (r + 1) p - HMS.ch (HMS.uw (HMS.wB a b)) (r + 1) p",
+      "deps": [
+        "HMS.Rp",
+        "HMS.T",
+        "HMS.T_f",
+        "HMS.ch",
+        "HMS.ch_one",
+        "HMS.f",
+        "HMS.hAB",
+        "HMS.unit_fact",
+        "HMS.uw",
+        "HMS.wA",
+        "HMS.wB"
+      ]
+    },
+    {
+      "id": "HMS.chB_dvd",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)], ∀ j < p, PowerSeries.X ^ (p - 2 - j) ∣ HMS.ch (HMS.uw (HMS.wB 0 1)) (j + 1) p",
+      "deps": [
+        "HMS.Rp",
+        "HMS.ch",
+        "HMS.chAB",
+        "HMS.ch_zero",
+        "HMS.iota",
+        "HMS.uw",
+        "HMS.wA",
+        "HMS.wB"
+      ]
+    },
+    {
+      "id": "HMS.ch_congr",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : CommRing A] {u v : ℕ → ℕ → A} {d : ℕ},\n  (∀ i < d, u i = v i) → ∀ (M : ℕ), HMS.ch u d M = HMS.ch v d M",
+      "deps": [
+        "HMS.ch"
+      ]
+    },
+    {
+      "id": "HMS.ch_eq",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : CommRing A] {p : ℕ} (u : ℕ → ℕ → A) (d M : ℕ),\n  M ≤ p → HMS.ch u d M = ∑ n, if StrictMono n ∧ ∀ (i : Fin d), ↑(n i) < M then ∏ i, u ↑i ↑(n i) else 0",
+      "deps": [
+        "HMS.ch",
+        "HMS.range_fin",
+        "HMS.snoc_sum",
+        "HMS.strict_snoc"
+      ]
+    },
+    {
+      "id": "HMS.ch_final",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (a b : ZMod p) (r k : ℕ),\n  k + r + 2 < p →\n    (PowerSeries.coeff k) (HMS.ch (HMS.uw (HMS.wA a b)) (r + 1) p) =\n      (PowerSeries.coeff k) (HMS.ch (HMS.uw (HMS.wB a b)) (r + 1) p)",
+      "deps": [
+        "HMS.Rp",
+        "HMS.ch",
+        "HMS.chAB",
+        "HMS.coeff_of_dvd",
+        "HMS.uw",
+        "HMS.wA",
+        "HMS.wB"
+      ]
+    },
+    {
+      "id": "HMS.ch_one",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (w : ℕ → ZMod p), PowerSeries.X ^ (p - 2) ∣ HMS.ch (HMS.uw w) 1 p",
+      "deps": [
+        "HMS.L",
+        "HMS.Q",
+        "HMS.Rp",
+        "HMS.T",
+        "HMS.T_f",
+        "HMS.cast_ne",
+        "HMS.ch",
+        "HMS.coeff_mu",
+        "HMS.f",
+        "HMS.f_rec",
+        "HMS.iota",
+        "HMS.mu",
+        "HMS.uw"
+      ]
+    },
+    {
+      "id": "HMS.ch_succ",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : CommRing A] (u : ℕ → ℕ → A) (d M : ℕ),\n  HMS.ch u (d + 1) (M + 1) = HMS.ch u (d + 1) M + u d M * HMS.ch u d M",
+      "deps": [
+        "HMS.ch"
+      ]
+    },
+    {
+      "id": "HMS.ch_zero",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : CommRing A] {u : ℕ → ℕ → A}, u 0 = 0 → ∀ (d : ℕ), 1 ≤ d → ∀ (M : ℕ), HMS.ch u d M = 0",
+      "deps": [
+        "HMS.ch"
+      ]
+    },
+    {
+      "id": "HMS.choose_pred",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)], ∀ i < p, ↑((p - 1).choose i) = (-1) ^ i",
+      "deps": []
+    },
+    {
+      "id": "HMS.chs",
+      "kind": "def",
+      "statement": "{A : Type u_1} → [CommRing A] → (ℕ → ℕ → A) → ℕ → ℕ → A",
+      "deps": []
+    },
+    {
+      "id": "HMS.chs10_final",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (r k : ℕ),\n  Odd r → k + r + 3 < p → (PowerSeries.coeff k) (HMS.chs (HMS.uw (HMS.w10 p r)) (r + 2) p) = 0",
+      "deps": [
+        "HMS.Rp",
+        "HMS.ch",
+        "HMS.ch10",
+        "HMS.chB_dvd",
+        "HMS.ch_congr",
+        "HMS.chs",
+        "HMS.chs_rev",
+        "HMS.coeff_of_dvd",
+        "HMS.coeff_rescale_zero",
+        "HMS.iota",
+        "HMS.star_dvd0",
+        "HMS.uw",
+        "HMS.w10",
+        "HMS.wB"
+      ]
+    },
+    {
+      "id": "HMS.chs_congr",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : CommRing A] {u v : ℕ → ℕ → A} {d : ℕ},\n  (∀ i < d, u i = v i) → ∀ (M : ℕ), HMS.chs u d M = HMS.chs v d M",
+      "deps": [
+        "HMS.chs"
+      ]
+    },
+    {
+      "id": "HMS.chs_eq",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : CommRing A] {p : ℕ} (u : ℕ → ℕ → A) (d M : ℕ),\n  M ≤ p → HMS.chs u d M = ∑ n, if Monotone n ∧ ∀ (i : Fin d), ↑(n i) < M then ∏ i, u ↑i ↑(n i) else 0",
+      "deps": [
+        "HMS.chs",
+        "HMS.mono_snoc",
+        "HMS.range_fin",
+        "HMS.snoc_sum"
+      ]
+    },
+    {
+      "id": "HMS.chs_final",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (a b : ZMod p) (r k : ℕ),\n  k + r + 2 < p →\n    (PowerSeries.coeff k) (HMS.chs (HMS.uw (HMS.wA a b)) (r + 1) p) =\n      (PowerSeries.coeff k) (HMS.chs (HMS.uw (HMS.wB a b)) (r + 1) p)",
+      "deps": [
+        "HMS.Rp",
+        "HMS.ch",
+        "HMS.chAB",
+        "HMS.chs",
+        "HMS.chs_rev",
+        "HMS.coeff_of_dvd",
+        "HMS.coeff_rescale_zero",
+        "HMS.iota",
+        "HMS.star_dvd",
+        "HMS.uw",
+        "HMS.wA",
+        "HMS.wB"
+      ]
+    },
+    {
+      "id": "HMS.chs_rev",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (w : ℕ → ZMod p) (d : ℕ),\n  HMS.chs (fun i => HMS.uw w (d - i)) (d + 1) p = (PowerSeries.rescale (-1)) (HMS.chs (HMS.uw w) (d + 1) p)",
+      "deps": [
+        "HMS.Rp",
+        "HMS.chs",
+        "HMS.chs_eq",
+        "HMS.uw",
+        "HMS.uw_refl",
+        "HMS.uw_zero"
+      ]
+    },
+    {
+      "id": "HMS.chs_succ",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : CommRing A] (u : ℕ → ℕ → A) (d M : ℕ),\n  HMS.chs u (d + 1) (M + 1) = HMS.chs u (d + 1) M + u d M * HMS.chs u d (M + 1)",
+      "deps": [
+        "HMS.chs"
+      ]
+    },
+    {
+      "id": "HMS.coeff0F",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (m : ℕ), (PowerSeries.coeff 0) (HMS.Fm p m) = 0",
+      "deps": [
+        "HMS.Fm",
+        "HMS.L",
+        "HMS.Q",
+        "HMS.Rp",
+        "HMS.coeff0LQ",
+        "HMS.coeff_mu",
+        "HMS.iota",
+        "HMS.mu"
+      ]
+    },
+    {
+      "id": "HMS.coeff0LQ",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (m : ℕ), (PowerSeries.coeff 0) (HMS.L 1 ^ m * HMS.Q p) = 0",
+      "deps": [
+        "HMS.L",
+        "HMS.Q",
+        "HMS.Rp",
+        "HMS.coeff0Q"
+      ]
+    },
+    {
+      "id": "HMS.coeff0Q",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)], (PowerSeries.coeff 0) (HMS.Q p) = 0",
+      "deps": [
+        "HMS.Q",
+        "HMS.Rp"
+      ]
+    },
+    {
+      "id": "HMS.coeff0f",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (a b : ZMod p) (r : ℕ), (PowerSeries.coeff 0) (HMS.f a b r) = 0",
+      "deps": [
+        "HMS.G",
+        "HMS.L",
+        "HMS.Q",
+        "HMS.Rp",
+        "HMS.coeff0Q",
+        "HMS.coeff_mu",
+        "HMS.f",
+        "HMS.iota",
+        "HMS.mu"
+      ]
+    },
+    {
+      "id": "HMS.coeff_Q_mul",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (g : PowerSeries (HMS.Rp p)),\n  ∀ n < p, (PowerSeries.coeff n) (HMS.Q p * g) = ∑ m ∈ Finset.range n, (PowerSeries.coeff m) g",
+      "deps": [
+        "HMS.Q",
+        "HMS.Rp",
+        "HMS.cast_ne",
+        "HMS.coeff0Q"
+      ]
+    },
+    {
+      "id": "HMS.coeff_mu",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : CommRing A] (φ : ℕ → A) (f : PowerSeries A) (n : ℕ),\n  (PowerSeries.coeff n) (HMS.mu φ f) = φ n * (PowerSeries.coeff n) f",
+      "deps": [
+        "HMS.mu"
+      ]
+    },
+    {
+      "id": "HMS.coeff_of_dvd",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] {K k : ℕ},\n  k < K → ∀ {f : HMS.Rp p}, PowerSeries.X ^ K ∣ f → (PowerSeries.coeff k) f = 0",
+      "deps": [
+        "HMS.Rp"
+      ]
+    },
+    {
+      "id": "HMS.coeff_prod_geom",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] {d : ℕ} (F : Fin d → HMS.Rp p) (t : Fin d → ZMod p),\n  (∀ (i : Fin d) (k : ℕ), (PowerSeries.coeff k) (F i) = if k = 0 then 0 else t i ^ k) →\n    ∀ (k : ℕ),\n      (PowerSeries.coeff k) (∏ i, F i) =\n        ∑ ks ∈ Fintype.piFinset fun x => Finset.Icc 1 k with ∑ i, ks i = k, ∏ i, t i ^ ks i",
+      "deps": [
+        "HMS.Rp"
+      ]
+    },
+    {
+      "id": "HMS.coeff_rescale_zero",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] {k : ℕ} {f : HMS.Rp p},\n  (PowerSeries.coeff k) ((PowerSeries.rescale (-1)) f) = 0 → (PowerSeries.coeff k) f = 0",
+      "deps": [
+        "HMS.Rp"
+      ]
+    },
+    {
+      "id": "HMS.coeff_uw",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (w : ℕ → ZMod p) (i n k : ℕ),\n  (PowerSeries.coeff k) (HMS.uw w i n) = if k = 0 then 0 else (w i * (↑n)⁻¹) ^ k",
+      "deps": [
+        "HMS.Rp",
+        "HMS.iota",
+        "HMS.uw"
+      ]
+    },
+    {
+      "id": "HMS.conn",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] {d : ℕ} (P : (Fin d → Fin p) → Prop) (w : ℕ → ZMod p) (k : ℕ),\n  (PowerSeries.coeff k) (∑ n, if P n ∧ ∀ (i : Fin d), ↑(n i) < p then ∏ i, HMS.uw w ↑i ↑(n i) else 0) =\n    ∑ ks ∈ Fintype.piFinset fun x => Finset.Icc 1 k with ∑ i, ks i = k,\n      (∏ i, w ↑i ^ ks i) * ∑ n with P n ∧ ∀ (i : Fin d), 0 < ↑(n i), ∏ i, (↑↑(n i))⁻¹ ^ ks i",
+      "deps": [
+        "HMS.coeff_prod_geom",
+        "HMS.coeff_uw",
+        "HMS.uw"
+      ]
+    },
+    {
+      "id": "HMS.f",
+      "kind": "def",
+      "statement": "{p : ℕ} → [hp : Fact (Nat.Prime p)] → ZMod p → ZMod p → ℕ → PowerSeries (HMS.Rp p)",
+      "deps": [
+        "HMS.G",
+        "HMS.L",
+        "HMS.Q",
+        "HMS.Rp",
+        "HMS.iota"
+      ]
+    },
+    {
+      "id": "HMS.f.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (a a_1 : ZMod p),\n  a = a_1 →\n    ∀ (b b_1 : ZMod p),\n      b = b_1 →\n        ∀ (r r_1 : ℕ),\n          r = r_1 →\n            ∀ (a_2 a_3 : Unit →₀ ℕ),\n              a_2 = a_3 → ∀ (a_4 a_5 : Unit →₀ ℕ), a_4 = a_5 → HMS.f a b r a_2 a_4 = HMS.f a_1 b_1 r_1 a_3 a_5",
+      "deps": [
+        "HMS.f"
+      ]
+    },
+    {
+      "id": "HMS.f_W",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (a b : ZMod p) (r : ℕ),\n  HMS.Eqv p (PowerSeries.C (PowerSeries.X * (PowerSeries.X ^ (p - 1) - 1)) * HMS.f a b r)\n    (HMS.W a b 0 r - HMS.W a b (p - 1) r)",
+      "deps": [
+        "HMS.Eqv",
+        "HMS.G",
+        "HMS.G_congr",
+        "HMS.G_smul",
+        "HMS.G_sub",
+        "HMS.L",
+        "HMS.Q",
+        "HMS.Rp",
+        "HMS.W",
+        "HMS.coeff0Q",
+        "HMS.f",
+        "HMS.iota",
+        "HMS.scalar",
+        "HMS.wt"
+      ]
+    },
+    {
+      "id": "HMS.f_rec",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (a b : ZMod p) (r : ℕ),\n  HMS.Eqv p (HMS.f a b r)\n    (HMS.mu (HMS.iota (a + ↑r * b))\n      ((if r = 0 then PowerSeries.C (PowerSeries.C a) * HMS.Q p\n        else if r = 1 then -(PowerSeries.C (PowerSeries.C b) * (HMS.L b * HMS.Q p)) else 0) +\n        PowerSeries.C ↑r * (HMS.Q p * HMS.f a b (r - 1))))",
+      "deps": [
+        "HMS.Eqv",
+        "HMS.Eqv.add",
+        "HMS.Eqv.refl",
+        "HMS.G",
+        "HMS.G_congr",
+        "HMS.G_const",
+        "HMS.G_th",
+        "HMS.L",
+        "HMS.Q",
+        "HMS.Rp",
+        "HMS.cast_ne",
+        "HMS.coeff0Q",
+        "HMS.coeff0f",
+        "HMS.f",
+        "HMS.iota",
+        "HMS.iota_mul",
+        "HMS.mu",
+        "HMS.solve",
+        "HMS.th",
+        "HMS.th_L",
+        "HMS.wt"
+      ]
+    },
+    {
+      "id": "HMS.final",
+      "kind": "theorem",
+      "statement": "∀ (k r : ℕ),\n  1 ≤ k →\n    1 ≤ r →\n      (∃ P,\n          ∀ (p : ℕ),\n            Nat.Prime p →\n              P < p →\n                OMA.S_arxiv_1808_00844.wsum p k (OMA.S_arxiv_1808_00844.seq9 r) = 0 ∧\n                  OMA.S_arxiv_1808_00844.wsumStar p k (OMA.S_arxiv_1808_00844.seq9 r) = 0) ∧\n        (Odd r →\n            ∃ P,\n              ∀ (p : ℕ),\n                Nat.Prime p →\n                  P < p →\n                    OMA.S_arxiv_1808_00844.wsum p k (OMA.S_arxiv_1808_00844.seq10 r) = 0 ∧\n                      OMA.S_arxiv_1808_00844.wsumStar p k (OMA.S_arxiv_1808_00844.seq10 r) = 0) ∧\n          ∀ (a b : ℚ),\n            ∃ P,\n              ∀ (p : ℕ),\n                Nat.Prime p →\n                  P < p →\n                    OMA.S_arxiv_1808_00844.wsum p k (OMA.S_arxiv_1808_00844.seqA a b r) =\n                        OMA.S_arxiv_1808_00844.wsum p k (OMA.S_arxiv_1808_00844.seqB a b r) ∧\n                      OMA.S_arxiv_1808_00844.wsumStar p k (OMA.S_arxiv_1808_00844.seqA a b r) =\n                        OMA.S_arxiv_1808_00844.wsumStar p k (OMA.S_arxiv_1808_00844.seqB a b r)",
+      "deps": [
+        "HMS.Rp",
+        "HMS.ch",
+        "HMS.ch10_final",
+        "HMS.ch_final",
+        "HMS.ch_zero",
+        "HMS.chs",
+        "HMS.chs10_final",
+        "HMS.chs_final",
+        "HMS.chs_rev",
+        "HMS.coeff_rescale_zero",
+        "HMS.iota",
+        "HMS.ratMod_lin",
+        "HMS.uw",
+        "HMS.w10",
+        "HMS.wA",
+        "HMS.wB",
+        "HMS.wsumStar_eq",
+        "HMS.wsum_eq"
+      ]
+    },
+    {
+      "id": "HMS.hAB",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (a b : ZMod p) (r : ℕ),\n  1 ≤ r →\n    ∀ n < p,\n      ↑r.factorial *\n          (HMS.uw (HMS.wA a b) r n * HMS.ch (HMS.uw (HMS.wA a b)) r n -\n            HMS.uw (HMS.wB a b) r n * HMS.ch (HMS.uw (HMS.wB a b)) r n) =\n        PowerSeries.X ^ (r + 1) * PowerSeries.C (∏ i ∈ Finset.range r, (a + ↑(i + 1) * b)) *\n          (PowerSeries.coeff n) (HMS.f a b r)",
+      "deps": [
+        "HMS.L",
+        "HMS.Q",
+        "HMS.Rp",
+        "HMS.cast_ne",
+        "HMS.ch",
+        "HMS.coeff_Q_mul",
+        "HMS.coeff_mu",
+        "HMS.f",
+        "HMS.f_rec",
+        "HMS.iota",
+        "HMS.mu",
+        "HMS.uw",
+        "HMS.wA",
+        "HMS.wB"
+      ]
+    },
+    {
+      "id": "HMS.instCharPRp",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)], CharP (HMS.Rp p) p",
+      "deps": [
+        "HMS.Rp"
+      ]
+    },
+    {
+      "id": "HMS.iota",
+      "kind": "def",
+      "statement": "{p : ℕ} → [hp : Fact (Nat.Prime p)] → ZMod p → ℕ → HMS.Rp p",
+      "deps": [
+        "HMS.Rp"
+      ]
+    },
+    {
+      "id": "HMS.iota.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (w w_1 : ZMod p),\n  w = w_1 → ∀ (n n_1 : ℕ), n = n_1 → ∀ (a a_1 : Unit →₀ ℕ), a = a_1 → HMS.iota w n a = HMS.iota w_1 n_1 a_1",
+      "deps": [
+        "HMS.iota"
+      ]
+    },
+    {
+      "id": "HMS.iota_mul",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (w : ZMod p) (n : ℕ),\n  (↑n - PowerSeries.C w * PowerSeries.X) * HMS.iota w n = if ↑n = 0 then 0 else 1",
+      "deps": [
+        "HMS.Rp",
+        "HMS.iota"
+      ]
+    },
+    {
+      "id": "HMS.key10",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (m n : ℕ),\n  HMS.Eqv p\n    (PowerSeries.C (PowerSeries.X * (PowerSeries.X ^ (p - 1) - 1)) *\n      (PowerSeries.C (PowerSeries.C ↑(m + n)) * HMS.Gd p m n -\n        PowerSeries.C (PowerSeries.C ↑n) * (HMS.Fm p m * HMS.Fm p n)))\n    (-∑ i ∈ Finset.range (p - 1),\n        HMS.thp (↑(m + n)) i (HMS.Q p * (HMS.L 1 ^ m * HMS.thp (↑n) (p - 2 - i) (HMS.L 1 ^ n * HMS.Q p))))",
+      "deps": [
+        "HMS.Eqv",
+        "HMS.Eqv.mul_left",
+        "HMS.Eqv.of_eq",
+        "HMS.Eqv.refl",
+        "HMS.Eqv.sub",
+        "HMS.Eqv.trans",
+        "HMS.Fm",
+        "HMS.Gd",
+        "HMS.L",
+        "HMS.Q",
+        "HMS.Rp",
+        "HMS.coeff0F",
+        "HMS.coeff0LQ",
+        "HMS.coeff_mu",
+        "HMS.iota",
+        "HMS.mu",
+        "HMS.scalar",
+        "HMS.thp",
+        "HMS.thp_F"
+      ]
+    },
+    {
+      "id": "HMS.lin_pow",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (w : ZMod p) (n : ℕ),\n  (↑n - PowerSeries.C w * PowerSeries.X) ^ p = ↑n - PowerSeries.C w * PowerSeries.X ^ p",
+      "deps": [
+        "HMS.Rp",
+        "HMS.instCharPRp"
+      ]
+    },
+    {
+      "id": "HMS.mono_snoc",
+      "kind": "theorem",
+      "statement": "∀ {p d : ℕ} (n : Fin d → Fin p) (m : Fin p), Monotone (Fin.snoc n m) ↔ Monotone n ∧ ∀ (i : Fin d), n i ≤ m",
+      "deps": []
+    },
+    {
+      "id": "HMS.mu",
+      "kind": "def",
+      "statement": "{A : Type u_1} → [CommRing A] → (ℕ → A) → PowerSeries A → PowerSeries A",
+      "deps": []
+    },
+    {
+      "id": "HMS.mu_C",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : CommRing A] (φ : ℕ → A) (c : A) (f : PowerSeries A),\n  HMS.mu φ (PowerSeries.C c * f) = PowerSeries.C c * HMS.mu φ f",
+      "deps": [
+        "HMS.coeff_mu",
+        "HMS.mu"
+      ]
+    },
+    {
+      "id": "HMS.mu_add",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : CommRing A] (φ : ℕ → A) (f g : PowerSeries A), HMS.mu φ (f + g) = HMS.mu φ f + HMS.mu φ g",
+      "deps": [
+        "HMS.coeff_mu",
+        "HMS.mu"
+      ]
+    },
+    {
+      "id": "HMS.mu_congr",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : CommRing A] {N : ℕ} {f : PowerSeries A},\n  (PowerSeries.coeff 0) f = 0 →\n    ∀ {φ ψ : ℕ → A}, (∀ (n : ℕ), 0 < n → n < N → φ n = ψ n) → HMS.Eqv N (HMS.mu φ f) (HMS.mu ψ f)",
+      "deps": [
+        "HMS.Eqv",
+        "HMS.coeff_mu",
+        "HMS.mu"
+      ]
+    },
+    {
+      "id": "HMS.mu_mu",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : CommRing A] (φ ψ : ℕ → A) (f : PowerSeries A),\n  HMS.mu φ (HMS.mu ψ f) = HMS.mu (fun n => φ n * ψ n) f",
+      "deps": [
+        "HMS.coeff_mu",
+        "HMS.mu"
+      ]
+    },
+    {
+      "id": "HMS.mu_sub",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : CommRing A] (φ : ℕ → A) (f g : PowerSeries A), HMS.mu φ (f - g) = HMS.mu φ f - HMS.mu φ g",
+      "deps": [
+        "HMS.coeff_mu",
+        "HMS.mu"
+      ]
+    },
+    {
+      "id": "HMS.mu_sum",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : CommRing A] {ι : Type u_2} (φ : ℕ → A) (s : Finset ι) (f : ι → PowerSeries A),\n  HMS.mu φ (∑ i ∈ s, f i) = ∑ i ∈ s, HMS.mu φ (f i)",
+      "deps": [
+        "HMS.coeff_mu",
+        "HMS.mu"
+      ]
+    },
+    {
+      "id": "HMS.q1",
+      "kind": "def",
+      "statement": "(A : Type u_2) → [CommRing A] → PowerSeries A",
+      "deps": []
+    },
+    {
+      "id": "HMS.q1_add_one",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : CommRing A], HMS.q1 A + 1 = PowerSeries.mk 1",
+      "deps": [
+        "HMS.q1"
+      ]
+    },
+    {
+      "id": "HMS.q1_eq",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : CommRing A], HMS.q1 A = PowerSeries.X * PowerSeries.mk 1",
+      "deps": [
+        "HMS.q1"
+      ]
+    },
+    {
+      "id": "HMS.range_fin",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : CommRing A] {p M : ℕ},\n  M ≤ p → ∀ (g : ℕ → A), ∑ m ∈ Finset.range M, g m = ∑ m, if ↑m < M then g ↑m else 0",
+      "deps": []
+    },
+    {
+      "id": "HMS.ratMod_cast",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (q : ℚ), OMA.S_arxiv_1808_00844.ratMod p q = ↑q",
+      "deps": []
+    },
+    {
+      "id": "HMS.ratMod_lin",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (a b : ℚ) (i : ℕ),\n  a.den < p →\n    b.den < p →\n      OMA.S_arxiv_1808_00844.ratMod p (a + ↑i * b) =\n        OMA.S_arxiv_1808_00844.ratMod p a + ↑i * OMA.S_arxiv_1808_00844.ratMod p b",
+      "deps": [
+        "HMS.cast_ne",
+        "HMS.ratMod_cast"
+      ]
+    },
+    {
+      "id": "HMS.scalar",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (w : ZMod p) (n : ℕ),\n  0 < n →\n    n < p →\n      PowerSeries.X * (PowerSeries.X ^ (p - 1) - 1) * (PowerSeries.C w * HMS.iota w n) =\n        1 - (↑n - PowerSeries.C w * PowerSeries.X) ^ (p - 1)",
+      "deps": [
+        "HMS.Rp",
+        "HMS.cast_ne",
+        "HMS.iota",
+        "HMS.iota_mul",
+        "HMS.lin_pow"
+      ]
+    },
+    {
+      "id": "HMS.snoc_sum",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : CommRing A] {p d : ℕ} (F : (Fin (d + 1) → Fin p) → A), ∑ n, F n = ∑ m, ∑ n, F (Fin.snoc n m)",
+      "deps": []
+    },
+    {
+      "id": "HMS.solve",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (w : ZMod p) {g h : PowerSeries (HMS.Rp p)},\n  (PowerSeries.coeff 0) g = 0 →\n    HMS.Eqv p (HMS.th (PowerSeries.C w * PowerSeries.X) g) h → HMS.Eqv p g (HMS.mu (HMS.iota w) h)",
+      "deps": [
+        "HMS.Eqv",
+        "HMS.Rp",
+        "HMS.cast_ne",
+        "HMS.coeff_mu",
+        "HMS.iota",
+        "HMS.iota_mul",
+        "HMS.mu",
+        "HMS.th"
+      ]
+    },
+    {
+      "id": "HMS.star_dvd",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : CommRing A] (u u' : ℕ → ℕ → A) (t : A) (d M : ℕ),\n  (∀ (i : ℕ), 1 ≤ i → u i = u' i) →\n    (∀ (j : ℕ), 1 ≤ j → j ≤ d + 1 → t ∣ HMS.ch u j M - HMS.ch u' j M) →\n      t ∣ HMS.chs (fun i => u (d - i)) (d + 1) M - HMS.chs (fun i => u' (d - i)) (d + 1) M",
+      "deps": [
+        "HMS.antipode",
+        "HMS.ch",
+        "HMS.chs",
+        "HMS.chs_congr"
+      ]
+    },
+    {
+      "id": "HMS.star_dvd0",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : CommRing A] (u : ℕ → ℕ → A) (t : A) (d M : ℕ),\n  (∀ (j : ℕ), 1 ≤ j → j ≤ d + 1 → t ∣ HMS.ch u j M) → t ∣ HMS.chs (fun i => u (d - i)) (d + 1) M",
+      "deps": [
+        "HMS.ch",
+        "HMS.ch_zero",
+        "HMS.chs",
+        "HMS.star_dvd"
+      ]
+    },
+    {
+      "id": "HMS.strict_snoc",
+      "kind": "theorem",
+      "statement": "∀ {p d : ℕ} (n : Fin d → Fin p) (m : Fin p), StrictMono (Fin.snoc n m) ↔ StrictMono n ∧ ∀ (i : Fin d), n i < m",
+      "deps": []
+    },
+    {
+      "id": "HMS.th",
+      "kind": "def",
+      "statement": "{A : Type u_1} → [CommRing A] → A → PowerSeries A → PowerSeries A",
+      "deps": [
+        "HMS.mu"
+      ]
+    },
+    {
+      "id": "HMS.th_C",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : CommRing A] (c d : A) (f : PowerSeries A),\n  HMS.th c (PowerSeries.C d * f) = PowerSeries.C d * HMS.th c f",
+      "deps": [
+        "HMS.mu_C",
+        "HMS.th"
+      ]
+    },
+    {
+      "id": "HMS.th_F",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (m : ℕ),\n  HMS.Eqv p (HMS.th (PowerSeries.C ↑m * PowerSeries.X) (HMS.Fm p m)) (HMS.L 1 ^ m * HMS.Q p)",
+      "deps": [
+        "HMS.Eqv",
+        "HMS.Fm",
+        "HMS.L",
+        "HMS.Q",
+        "HMS.Rp",
+        "HMS.cast_ne",
+        "HMS.coeff0LQ",
+        "HMS.coeff_mu",
+        "HMS.iota",
+        "HMS.iota_mul",
+        "HMS.mu",
+        "HMS.th",
+        "HMS.th_mu"
+      ]
+    },
+    {
+      "id": "HMS.th_L",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (b : ZMod p), HMS.th (PowerSeries.C b * PowerSeries.X) (HMS.L b) = HMS.Q p",
+      "deps": [
+        "HMS.L",
+        "HMS.Q",
+        "HMS.Rp",
+        "HMS.coeff_mu",
+        "HMS.iota",
+        "HMS.iota_mul",
+        "HMS.mu",
+        "HMS.th"
+      ]
+    },
+    {
+      "id": "HMS.th_add",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : CommRing A] (c : A) (f g : PowerSeries A), HMS.th c (f + g) = HMS.th c f + HMS.th c g",
+      "deps": [
+        "HMS.mu_add",
+        "HMS.th"
+      ]
+    },
+    {
+      "id": "HMS.th_eval₂",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : CommRing A] (a : Polynomial A),\n  HMS.th 0 (Polynomial.eval₂ PowerSeries.C (HMS.q1 A) a) =\n    Polynomial.eval₂ PowerSeries.C (HMS.q1 A) (Polynomial.X * (Polynomial.X + 1) * Polynomial.derivative a)",
+      "deps": [
+        "HMS.q1",
+        "HMS.th",
+        "HMS.th_C",
+        "HMS.th_add",
+        "HMS.th_pow",
+        "HMS.th_q1"
+      ]
+    },
+    {
+      "id": "HMS.th_mu",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : CommRing A] (c : A) (φ : ℕ → A) (f : PowerSeries A),\n  HMS.th c (HMS.mu φ f) = HMS.mu (fun n => (↑n - c) * φ n) f",
+      "deps": [
+        "HMS.mu",
+        "HMS.mu_mu",
+        "HMS.th"
+      ]
+    },
+    {
+      "id": "HMS.th_mul",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : CommRing A] (c d : A) (f g : PowerSeries A),\n  HMS.th (c + d) (f * g) = HMS.th c f * g + f * HMS.th d g",
+      "deps": [
+        "HMS.coeff_mu",
+        "HMS.mu",
+        "HMS.th"
+      ]
+    },
+    {
+      "id": "HMS.th_pow",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : CommRing A] (c : A) (L Q : PowerSeries A),\n  HMS.th c L = Q → ∀ (i : ℕ), HMS.th (↑i * c) (L ^ i) = PowerSeries.C ↑i * (L ^ (i - 1) * Q)",
+      "deps": [
+        "HMS.coeff_mu",
+        "HMS.mu",
+        "HMS.th",
+        "HMS.th_mul"
+      ]
+    },
+    {
+      "id": "HMS.th_q1",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : CommRing A], HMS.th 0 (HMS.q1 A) = HMS.q1 A * (HMS.q1 A + 1)",
+      "deps": [
+        "HMS.coeff_mu",
+        "HMS.mu",
+        "HMS.q1",
+        "HMS.q1_add_one",
+        "HMS.q1_eq",
+        "HMS.th"
+      ]
+    },
+    {
+      "id": "HMS.th_sub",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : CommRing A] (c : A) (f g : PowerSeries A), HMS.th c (f - g) = HMS.th c f - HMS.th c g",
+      "deps": [
+        "HMS.mu_sub",
+        "HMS.th"
+      ]
+    },
+    {
+      "id": "HMS.th_sum",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : CommRing A] {ι : Type u_2} (c : A) (s : Finset ι) (f : ι → PowerSeries A),\n  HMS.th c (∑ i ∈ s, f i) = ∑ i ∈ s, HMS.th c (f i)",
+      "deps": [
+        "HMS.mu_sum",
+        "HMS.th"
+      ]
+    },
+    {
+      "id": "HMS.thp",
+      "kind": "def",
+      "statement": "{p : ℕ} → [hp : Fact (Nat.Prime p)] → ZMod p → ℕ → PowerSeries (HMS.Rp p) → PowerSeries (HMS.Rp p)",
+      "deps": [
+        "HMS.Rp",
+        "HMS.mu"
+      ]
+    },
+    {
+      "id": "HMS.thp.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (w w_1 : ZMod p),\n  w = w_1 →\n    ∀ (k k_1 : ℕ),\n      k = k_1 →\n        ∀ (f f_1 : PowerSeries (HMS.Rp p)),\n          f = f_1 →\n            ∀ (a a_1 : Unit →₀ ℕ),\n              a = a_1 → ∀ (a_2 a_3 : Unit →₀ ℕ), a_2 = a_3 → HMS.thp w k f a a_2 = HMS.thp w_1 k_1 f_1 a_1 a_3",
+      "deps": [
+        "HMS.Rp",
+        "HMS.thp"
+      ]
+    },
+    {
+      "id": "HMS.thp_C",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (w : ZMod p) (k : ℕ) (c : HMS.Rp p) (f : PowerSeries (HMS.Rp p)),\n  HMS.thp w k (PowerSeries.C c * f) = PowerSeries.C c * HMS.thp w k f",
+      "deps": [
+        "HMS.Rp",
+        "HMS.mu_C",
+        "HMS.thp"
+      ]
+    },
+    {
+      "id": "HMS.thp_F",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (m n k : ℕ) (Z : PowerSeries (HMS.Rp p)),\n  HMS.Eqv p (HMS.thp (↑(m + n)) k (HMS.Fm p m * Z))\n    (HMS.Fm p m * HMS.thp (↑n) k Z +\n      ∑ i ∈ Finset.range k, HMS.thp (↑(m + n)) i (HMS.L 1 ^ m * HMS.Q p * HMS.thp (↑n) (k - 1 - i) Z))",
+      "deps": [
+        "HMS.Eqv",
+        "HMS.Eqv.add",
+        "HMS.Eqv.mul",
+        "HMS.Eqv.of_eq",
+        "HMS.Eqv.refl",
+        "HMS.Eqv.th",
+        "HMS.Eqv.trans",
+        "HMS.Fm",
+        "HMS.L",
+        "HMS.Q",
+        "HMS.Rp",
+        "HMS.addX",
+        "HMS.th",
+        "HMS.th_F",
+        "HMS.th_add",
+        "HMS.th_mul",
+        "HMS.th_sum",
+        "HMS.thp",
+        "HMS.thp_succ",
+        "HMS.thp_zero"
+      ]
+    },
+    {
+      "id": "HMS.thp_good",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (w : ZMod p) {D : ℕ} {f : PowerSeries (HMS.Rp p)} {e : HMS.Rp p},\n  HMS.Good D f e → ∀ (k : ℕ), HMS.Good (D + k) (HMS.thp w k f) (PowerSeries.C ((-w) ^ k) * PowerSeries.X ^ k * e)",
+      "deps": [
+        "HMS.Good",
+        "HMS.Good.congr_simp",
+        "HMS.Good.th",
+        "HMS.Rp",
+        "HMS.th",
+        "HMS.thp",
+        "HMS.thp_succ",
+        "HMS.thp_zero"
+      ]
+    },
+    {
+      "id": "HMS.thp_succ",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (w : ZMod p) (k : ℕ) (f : PowerSeries (HMS.Rp p)),\n  HMS.thp w (k + 1) f = HMS.th (PowerSeries.C w * PowerSeries.X) (HMS.thp w k f)",
+      "deps": [
+        "HMS.Rp",
+        "HMS.mu",
+        "HMS.th",
+        "HMS.th_mu",
+        "HMS.thp"
+      ]
+    },
+    {
+      "id": "HMS.thp_sum",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] {ι : Type u_1} (w : ZMod p) (k : ℕ) (s : Finset ι) (f : ι → PowerSeries (HMS.Rp p)),\n  HMS.thp w k (∑ i ∈ s, f i) = ∑ i ∈ s, HMS.thp w k (f i)",
+      "deps": [
+        "HMS.Rp",
+        "HMS.mu_sum",
+        "HMS.thp"
+      ]
+    },
+    {
+      "id": "HMS.thp_zero",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (w : ZMod p) (f : PowerSeries (HMS.Rp p)), HMS.thp w 0 f = f",
+      "deps": [
+        "HMS.Rp",
+        "HMS.coeff_mu",
+        "HMS.mu",
+        "HMS.thp"
+      ]
+    },
+    {
+      "id": "HMS.unit_fact",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] {r : ℕ}, r < p → IsUnit ↑r.factorial",
+      "deps": [
+        "HMS.Rp"
+      ]
+    },
+    {
+      "id": "HMS.uw",
+      "kind": "def",
+      "statement": "{p : ℕ} → [hp : Fact (Nat.Prime p)] → (ℕ → ZMod p) → ℕ → ℕ → HMS.Rp p",
+      "deps": [
+        "HMS.Rp",
+        "HMS.iota"
+      ]
+    },
+    {
+      "id": "HMS.uw.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (w w_1 : ℕ → ZMod p),\n  w = w_1 →\n    ∀ (i i_1 : ℕ),\n      i = i_1 → ∀ (n n_1 : ℕ), n = n_1 → ∀ (a a_1 : Unit →₀ ℕ), a = a_1 → HMS.uw w i n a = HMS.uw w_1 i_1 n_1 a_1",
+      "deps": [
+        "HMS.uw"
+      ]
+    },
+    {
+      "id": "HMS.uw_refl",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (w : ℕ → ZMod p) (i m : ℕ),\n  m ≤ p → HMS.uw w i m = (PowerSeries.rescale (-1)) (HMS.uw w i (p - m))",
+      "deps": [
+        "HMS.Rp",
+        "HMS.coeff_uw",
+        "HMS.uw"
+      ]
+    },
+    {
+      "id": "HMS.uw_zero",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (w : ℕ → ZMod p) (i : ℕ), HMS.uw w i 0 = 0",
+      "deps": [
+        "HMS.Rp",
+        "HMS.coeff_uw",
+        "HMS.uw"
+      ]
+    },
+    {
+      "id": "HMS.w10",
+      "kind": "def",
+      "statement": "(p : ℕ) → ℕ → ℕ → ZMod p",
+      "deps": []
+    },
+    {
+      "id": "HMS.wA",
+      "kind": "def",
+      "statement": "{p : ℕ} → [hp : Fact (Nat.Prime p)] → ZMod p → ZMod p → ℕ → ZMod p",
+      "deps": []
+    },
+    {
+      "id": "HMS.wA.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (a a_1 : ZMod p),\n  a = a_1 → ∀ (b b_1 : ZMod p), b = b_1 → ∀ (i i_1 : ℕ), i = i_1 → HMS.wA a b i = HMS.wA a_1 b_1 i_1",
+      "deps": [
+        "HMS.wA"
+      ]
+    },
+    {
+      "id": "HMS.wB",
+      "kind": "def",
+      "statement": "{p : ℕ} → [hp : Fact (Nat.Prime p)] → ZMod p → ZMod p → ℕ → ZMod p",
+      "deps": []
+    },
+    {
+      "id": "HMS.wB.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (a a_1 : ZMod p),\n  a = a_1 → ∀ (b b_1 : ZMod p), b = b_1 → ∀ (i i_1 : ℕ), i = i_1 → HMS.wB a b i = HMS.wB a_1 b_1 i_1",
+      "deps": [
+        "HMS.wB"
+      ]
+    },
+    {
+      "id": "HMS.wsumStar_eq",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] {d : ℕ} (w : Fin d → ℚ) (W : ℕ → ZMod p),\n  (∀ (i : Fin d), W ↑i = OMA.S_arxiv_1808_00844.ratMod p (w i)) →\n    ∀ (k : ℕ), OMA.S_arxiv_1808_00844.wsumStar p k w = (PowerSeries.coeff k) (HMS.chs (HMS.uw W) d p)",
+      "deps": [
+        "HMS.chs",
+        "HMS.chs_eq",
+        "HMS.conn",
+        "HMS.uw"
+      ]
+    },
+    {
+      "id": "HMS.wsum_eq",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] {d : ℕ} (w : Fin d → ℚ) (W : ℕ → ZMod p),\n  (∀ (i : Fin d), W ↑i = OMA.S_arxiv_1808_00844.ratMod p (w i)) →\n    ∀ (k : ℕ), OMA.S_arxiv_1808_00844.wsum p k w = (PowerSeries.coeff k) (HMS.ch (HMS.uw W) d p)",
+      "deps": [
+        "HMS.ch",
+        "HMS.ch_eq",
+        "HMS.conn",
+        "HMS.uw"
+      ]
+    },
+    {
+      "id": "HMS.wt",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (a b : ZMod p) (r : ℕ),\n  PowerSeries.C a * PowerSeries.X + ↑r * (PowerSeries.C b * PowerSeries.X) = PowerSeries.C (a + ↑r * b) * PowerSeries.X",
+      "deps": [
+        "HMS.Rp"
+      ]
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "∀ (k r : ℕ),\n  1 ≤ k →\n    1 ≤ r →\n      (∃ P,\n          ∀ (p : ℕ),\n            Nat.Prime p →\n              P < p →\n                OMA.S_arxiv_1808_00844.wsum p k (OMA.S_arxiv_1808_00844.seq9 r) = 0 ∧\n                  OMA.S_arxiv_1808_00844.wsumStar p k (OMA.S_arxiv_1808_00844.seq9 r) = 0) ∧\n        (Odd r →\n            ∃ P,\n              ∀ (p : ℕ),\n                Nat.Prime p →\n                  P < p →\n                    OMA.S_arxiv_1808_00844.wsum p k (OMA.S_arxiv_1808_00844.seq10 r) = 0 ∧\n                      OMA.S_arxiv_1808_00844.wsumStar p k (OMA.S_arxiv_1808_00844.seq10 r) = 0) ∧\n          ∀ (a b : ℚ),\n            ∃ P,\n              ∀ (p : ℕ),\n                Nat.Prime p →\n                  P < p →\n                    OMA.S_arxiv_1808_00844.wsum p k (OMA.S_arxiv_1808_00844.seqA a b r) =\n                        OMA.S_arxiv_1808_00844.wsum p k (OMA.S_arxiv_1808_00844.seqB a b r) ∧\n                      OMA.S_arxiv_1808_00844.wsumStar p k (OMA.S_arxiv_1808_00844.seqA a b r) =\n                        OMA.S_arxiv_1808_00844.wsumStar p k (OMA.S_arxiv_1808_00844.seqB a b r)",
+      "deps": [
+        "HMS.final"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelMonoid.toAddRightCancelMonoid",
+    "AddCommGroup.toAddGroup",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommGroupWithOne.toAddCommMonoidWithOne",
+    "AddCommGroupWithOne.toAddGroupWithOne",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid",
+    "AddCommMonoid.toAddCommSemigroup",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddCommMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.toAddCancelMonoid",
+    "AddGroup.toSubNegMonoid",
+    "AddGroup.toSubtractionMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddGroupWithOne.toIntCast",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoidHomClass.toAddHomClass",
+    "AddMonoidHomClass.toZeroHomClass",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddRightCancelMonoid.toAddRightCancelSemigroup",
+    "AddRightCancelSemigroup.toIsRightCancelAdd",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "Algebra.algebraMap",
+    "Algebra.id",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.true",
+    "CharP",
+    "CharP.cast_eq_zero",
+    "Classical.not_not._simp_2",
+    "Classical.propDecidable",
+    "CommGroupWithZero.toCommMonoidWithZero",
+    "CommGroupWithZero.toDivisionCommMonoid",
+    "CommMagma.toMul",
+    "CommMonoid.toMonoid",
+    "CommMonoidWithZero.toMonoidWithZero",
+    "CommRing",
+    "CommRing.toCommMonoid",
+    "CommRing.toCommSemiring",
+    "CommRing.toNonAssocCommRing",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemigroup.toCommMagma",
+    "CommSemigroup.toSemigroup",
+    "CommSemiring.toCommMonoid",
+    "CommSemiring.toCommMonoidWithZero",
+    "CommSemiring.toNonUnitalCommSemiring",
+    "CommSemiring.toSemiring",
+    "DFunLike",
+    "DFunLike.coe",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "Decidable.not_or_of_imp",
+    "DecidableEq",
+    "DecidablePred",
+    "Distrib.leftDistribClass",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DistribMulActionSemiHomClass.toAddMonoidHomClass",
+    "DivInvMonoid.toDiv",
+    "DivInvMonoid.toInv",
+    "DivInvMonoid.toMonoid",
+    "DivInvOneMonoid.toInvOneClass",
+    "DivisionCommMonoid.toDivisionMonoid",
+    "DivisionMonoid.toDivInvMonoid",
+    "DivisionMonoid.toDivInvOneMonoid",
+    "DivisionRing.isSimpleRing",
+    "DivisionRing.toDivInvMonoid",
+    "DivisionRing.toDivisionSemiring",
+    "DivisionRing.toRatCast",
+    "DivisionRing.toRing",
+    "DivisionSemiring.toGroupWithZero",
+    "DivisionSemiring.toSemiring",
+    "Dvd.dvd",
+    "Dvd.dvd.mul_left",
+    "Dvd.dvd.mul_right",
+    "Dvd.dvd.neg_right",
+    "Dvd.dvd.trans",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.casesOn",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Equiv",
+    "Equiv.instEquivLike",
+    "Equiv.prod_comp",
+    "Equiv.sum_comp",
+    "Equiv.symm",
+    "EquivLike.toFunLike",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "Fact",
+    "Fact.mk",
+    "Fact.out",
+    "False",
+    "Field.toDivisionRing",
+    "Field.toSemifield",
+    "Fin",
+    "Fin.castSucc",
+    "Fin.castSucc_lt_last",
+    "Fin.decLe",
+    "Fin.decLt",
+    "Fin.elim0",
+    "Fin.ext",
+    "Fin.fintype",
+    "Fin.forall_fin_succ'",
+    "Fin.instLinearOrder",
+    "Fin.instPartialOrder",
+    "Fin.isEmpty'",
+    "Fin.isLt",
+    "Fin.last",
+    "Fin.lastCases",
+    "Fin.le_def",
+    "Fin.le_last",
+    "Fin.lt_def",
+    "Fin.mk",
+    "Fin.prod_univ_castSucc",
+    "Fin.rev",
+    "Fin.revPerm",
+    "Fin.revPerm_apply",
+    "Fin.rev_le_rev",
+    "Fin.rev_rev",
+    "Fin.snoc",
+    "Fin.snocEquiv",
+    "Fin.snoc_castSucc",
+    "Fin.snoc_last",
+    "Fin.sum_univ_eq_sum_range",
+    "Fin.val",
+    "Finite.of_fintype",
+    "Finset",
+    "Finset.HasAntidiagonal",
+    "Finset.HasAntidiagonal.antidiagonal",
+    "Finset.HasAntidiagonal.mem_antidiagonal",
+    "Finset.Icc",
+    "Finset.Nat.instHasAntidiagonal",
+    "Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk",
+    "Finset.dvd_sum",
+    "Finset.ext",
+    "Finset.filter",
+    "Finset.filter_congr",
+    "Finset.finsuppAntidiag",
+    "Finset.instEmptyCollection",
+    "Finset.instPartialOrder",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.mem_Icc",
+    "Finset.mem_filter",
+    "Finset.mem_filter._simp_1",
+    "Finset.mem_finsuppAntidiag",
+    "Finset.mem_range._simp_1",
+    "Finset.mem_univ",
+    "Finset.mul_sum",
+    "Finset.prod",
+    "Finset.prod_congr",
+    "Finset.prod_eq_zero",
+    "Finset.prod_mul_distrib",
+    "Finset.prod_range_succ",
+    "Finset.prod_singleton",
+    "Finset.range",
+    "Finset.single_le_sum",
+    "Finset.subset_univ",
+    "Finset.sum",
+    "Finset.sum_add_distrib",
+    "Finset.sum_comm",
+    "Finset.sum_congr",
+    "Finset.sum_const_zero",
+    "Finset.sum_eq_zero",
+    "Finset.sum_filter",
+    "Finset.sum_mul",
+    "Finset.sum_nbij'",
+    "Finset.sum_neg_distrib",
+    "Finset.sum_range_reflect",
+    "Finset.sum_range_succ",
+    "Finset.sum_range_succ'",
+    "Finset.sum_singleton",
+    "Finset.sum_sub_distrib",
+    "Finset.univ",
+    "Finset.univ_eq_empty",
+    "Finsupp",
+    "Finsupp.equivFunOnFinite",
+    "Finsupp.equivFunOnFinite_symm_apply_apply",
+    "Finsupp.equivFunOnFinite_symm_coe",
+    "Finsupp.ext",
+    "Finsupp.instFunLike",
+    "Finsupp.support",
+    "Fintype",
+    "Fintype.mem_piFinset",
+    "Fintype.piFinset",
+    "Fintype.sum_prod_type'",
+    "Fintype.sum_unique",
+    "GT.gt",
+    "GroupWithZero.toDivisionMonoid",
+    "GroupWithZero.toMonoidWithZero",
+    "HAdd",
+    "HAdd.hAdd",
+    "HDiv.hDiv",
+    "HEq",
+    "HEq.refl",
+    "HMod.hMod",
+    "HMul",
+    "HMul.hMul",
+    "HPow",
+    "HPow.hPow",
+    "HSub.hSub",
+    "HasDistribNeg.toInvolutiveNeg",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Inhabited.default",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.alternating_sum_range_choose_of_ne",
+    "Int.cast",
+    "Int.cast_mul",
+    "Int.cast_natCast",
+    "Int.cast_neg",
+    "Int.cast_one",
+    "Int.cast_pow",
+    "Int.cast_sum",
+    "Int.cast_zero",
+    "Int.instAdd",
+    "Int.instAddCommMonoid",
+    "Int.instLEInt",
+    "Int.instMod",
+    "Int.instMonoid",
+    "Int.instMul",
+    "Int.instNegInt",
+    "Int.instSub",
+    "Int.natCast_add",
+    "Int.natCast_nonneg",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "Inv.inv",
+    "InvOneClass.toInv",
+    "InvOneClass.toOne",
+    "InvolutiveNeg.toNeg",
+    "IsDomain.to_noZeroDivisors",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsUnit",
+    "IsUnit.dvd_mul_left",
+    "IsUnit.map",
+    "LE.le",
+    "LT.lt",
+    "LT.lt.le",
+    "LT.lt.ne'",
+    "Lattice.toSemilatticeInf",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.ofNat_sub_sub",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "LinearMap",
+    "LinearMap.instFunLike",
+    "LinearMap.semilinearMapClass",
+    "LinearOrder.toPartialOrder",
+    "List.cons",
+    "List.nil",
+    "LocallyFiniteOrder",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_inv_one",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Tactic.LinearCombination.add_eq_eq",
+    "Mathlib.Tactic.LinearCombination.eq_of_eq",
+    "Mathlib.Tactic.LinearCombination.eq_rearrange",
+    "Mathlib.Tactic.LinearCombination.mul_const_eq",
+    "Mathlib.Tactic.Push.not_exists._simp_1",
+    "Mathlib.Tactic.Push.not_forall_eq",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.inv_congr",
+    "Mathlib.Tactic.Ring.Common.inv_mul",
+    "Mathlib.Tactic.Ring.Common.inv_single",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_atom",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat",
+    "Mathlib.Tactic.Ring.Common.pow_prod_atom",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Membership.mem",
+    "Module.toDistribMulAction",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "Monoid.toSemigroup",
+    "MonoidHomClass.toOneHomClass",
+    "MonoidWithZero.toMonoid",
+    "MonoidWithZero.toMulZeroOneClass",
+    "MonoidWithZeroHomClass.toMonoidHomClass",
+    "MonoidWithZeroHomClass.toZeroHomClass",
+    "Monotone",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toMul",
+    "MulZeroClass.toZero",
+    "MulZeroClass.zero_mul",
+    "MulZeroOneClass.toMulOneClass",
+    "MulZeroOneClass.toMulZeroClass",
+    "MvPowerSeries.instAddCommGroup",
+    "MvPowerSeries.instAddCommMonoid",
+    "MvPowerSeries.instAddGroup",
+    "MvPowerSeries.instAddMonoid",
+    "MvPowerSeries.instAddMonoidWithOne",
+    "MvPowerSeries.instAlgebra",
+    "MvPowerSeries.instCommRing",
+    "MvPowerSeries.instCommSemiring",
+    "MvPowerSeries.instModule",
+    "MvPowerSeries.instMul",
+    "MvPowerSeries.instNontrivial",
+    "MvPowerSeries.instOne",
+    "MvPowerSeries.instRing",
+    "MvPowerSeries.instSemiring",
+    "MvPowerSeries.instZero",
+    "NPow.toPow",
+    "Nat",
+    "Nat.Prime",
+    "Nat.Prime.dvd_choose_self",
+    "Nat.Prime.dvd_factorial",
+    "Nat.Prime.one_le",
+    "Nat.Prime.one_lt'",
+    "Nat.Prime.pos",
+    "Nat.Simproc.add_sub_add_le",
+    "Nat.add_eq_zero_iff",
+    "Nat.add_eq_zero_iff._simp_1",
+    "Nat.add_left_cancel_iff._simp_1",
+    "Nat.add_one_mul_choose_eq",
+    "Nat.add_sub_cancel",
+    "Nat.add_sub_cancel'",
+    "Nat.below",
+    "Nat.brecOn",
+    "Nat.casesAuxOn",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_mul",
+    "Nat.cast_one",
+    "Nat.cast_sub",
+    "Nat.cast_zero",
+    "Nat.choose",
+    "Nat.choose_eq_zero_of_lt",
+    "Nat.choose_mul_succ_eq",
+    "Nat.choose_one_right",
+    "Nat.choose_self",
+    "Nat.choose_succ_self_right",
+    "Nat.choose_succ_succ",
+    "Nat.choose_symm",
+    "Nat.choose_zero_right",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableExistsFin",
+    "Nat.decidableForallFin",
+    "Nat.eq_zero_or_pos",
+    "Nat.factorial",
+    "Nat.factorial_succ",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCanonicallyOrderedAdd",
+    "Nat.instCommSemiring",
+    "Nat.instDvd",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instLinearOrder",
+    "Nat.instLocallyFiniteOrder",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMulOneClass",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNoMaxOrder",
+    "Nat.instNontrivial",
+    "Nat.instOne",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemiring",
+    "Nat.instSuccAddOrder",
+    "Nat.le_induction",
+    "Nat.le_of_dvd",
+    "Nat.le_of_not_lt",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.lt_succ_iff",
+    "Nat.mod_eq_of_lt",
+    "Nat.mod_lt",
+    "Nat.ne_of_gt",
+    "Nat.one_le_iff_ne_zero",
+    "Nat.pos_of_ne_zero",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.sub_add_cancel",
+    "Nat.sub_self",
+    "Nat.sub_zero",
+    "Nat.succ",
+    "Nat.zero_le",
+    "NatCast",
+    "Ne",
+    "Ne.eq_1",
+    "NeZero",
+    "NeZero.one",
+    "Neg",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocCommRing.toNonAssocRing",
+    "NonAssocRing.toAddCommGroupWithOne",
+    "NonAssocRing.toNonUnitalNonAssocRing",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toMulZeroOneClass",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalCommRing.toNonUnitalCommSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalCommRing.toNonUnitalRing",
+    "NonUnitalCommSemiring.toCommSemigroup",
+    "NonUnitalCommSemiring.toNonUnitalNonAssocCommSemiring",
+    "NonUnitalCommSemiring.toNonUnitalSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocCommSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocCommSemiring.toCommMagma",
+    "NonUnitalNonAssocRing.toAddCommGroup",
+    "NonUnitalNonAssocRing.toHasDistribNeg",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toAddCommMonoid",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "NonUnitalRingHomClass.toMulHomClass",
+    "NonUnitalSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalSemiring.toSemigroupWithZero",
+    "Not",
+    "OMA.S_arxiv_1808_00844.harm",
+    "OMA.S_arxiv_1808_00844.harmStar",
+    "OMA.S_arxiv_1808_00844.ratMod",
+    "OMA.S_arxiv_1808_00844.seq10",
+    "OMA.S_arxiv_1808_00844.seq9",
+    "OMA.S_arxiv_1808_00844.seqA",
+    "OMA.S_arxiv_1808_00844.seqB",
+    "OMA.S_arxiv_1808_00844.wsum",
+    "OMA.S_arxiv_1808_00844.wsumStar",
+    "Odd",
+    "Odd.neg_one_pow",
+    "Odd.pos",
+    "OfNat.ofNat",
+    "One",
+    "One.toOfNat1",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Order.lt_add_one_iff._simp_1",
+    "PartialOrder.toPreorder",
+    "Pi.instFintype",
+    "Pi.instOne",
+    "Pi.instZero",
+    "Pi.uniqueOfIsEmpty",
+    "Polynomial",
+    "Polynomial.C",
+    "Polynomial.X",
+    "Polynomial.coeff",
+    "Polynomial.coeff_C_mul",
+    "Polynomial.coeff_X",
+    "Polynomial.coeff_X_mul",
+    "Polynomial.coeff_X_zero",
+    "Polynomial.coeff_add",
+    "Polynomial.coeff_derivative",
+    "Polynomial.commSemiring",
+    "Polynomial.derivative",
+    "Polynomial.derivative_monomial",
+    "Polynomial.eval",
+    "Polynomial.eval_C",
+    "Polynomial.eval_X",
+    "Polynomial.eval_add",
+    "Polynomial.eval_eq_sum_range",
+    "Polynomial.eval_mul",
+    "Polynomial.eval_one",
+    "Polynomial.eval_zero",
+    "Polynomial.eval₂",
+    "Polynomial.eval₂_C",
+    "Polynomial.eval₂_X",
+    "Polynomial.eval₂_add",
+    "Polynomial.eval₂_eq_sum_range",
+    "Polynomial.eval₂_monomial",
+    "Polynomial.eval₂_mul",
+    "Polynomial.eval₂_one",
+    "Polynomial.eval₂_zero",
+    "Polynomial.induction_on'",
+    "Polynomial.instAdd",
+    "Polynomial.instMul",
+    "Polynomial.instOne",
+    "Polynomial.instZero",
+    "Polynomial.module",
+    "Polynomial.monomial",
+    "Polynomial.mul_coeff_zero",
+    "Polynomial.natDegree",
+    "Polynomial.ring",
+    "Polynomial.semiring",
+    "PowerSeries",
+    "PowerSeries.C",
+    "PowerSeries.X",
+    "PowerSeries.X_pow_dvd_iff",
+    "PowerSeries.coeff",
+    "PowerSeries.coeff_C_mul",
+    "PowerSeries.coeff_X_pow",
+    "PowerSeries.coeff_X_pow_mul'",
+    "PowerSeries.coeff_mk",
+    "PowerSeries.coeff_mul",
+    "PowerSeries.coeff_mul_C",
+    "PowerSeries.coeff_one",
+    "PowerSeries.coeff_prod",
+    "PowerSeries.coeff_rescale",
+    "PowerSeries.coeff_succ_X_mul",
+    "PowerSeries.coeff_zero_eq_constantCoeff",
+    "PowerSeries.constantCoeff",
+    "PowerSeries.constantCoeff_X",
+    "PowerSeries.ext",
+    "PowerSeries.mk",
+    "PowerSeries.mk_one_pow_eq_mk_choose_add",
+    "PowerSeries.rescale",
+    "Preorder",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.snd",
+    "Rat",
+    "Rat.cast",
+    "Rat.cast_add_of_ne_zero",
+    "Rat.cast_def",
+    "Rat.cast_mul_of_ne_zero",
+    "Rat.cast_natCast",
+    "Rat.den",
+    "Rat.den_natCast",
+    "Rat.den_ne_zero",
+    "Rat.instAdd",
+    "Rat.instMul",
+    "Rat.instNatCast",
+    "Rat.instOfNat",
+    "Rat.mul_den_dvd",
+    "Rat.num",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "RingHom",
+    "RingHom.id",
+    "RingHom.injective",
+    "RingHom.instFunLike",
+    "RingHom.instRingHomClass",
+    "RingHomClass.toAddMonoidHomClass",
+    "RingHomClass.toMonoidWithZeroHomClass",
+    "RingHomClass.toNonUnitalRingHomClass",
+    "Semifield.toCommGroupWithZero",
+    "Semifield.toCommSemiring",
+    "Semifield.toDivisionSemiring",
+    "Semigroup.toMul",
+    "SemigroupWithZero.toSemigroup",
+    "SemilatticeInf.toPartialOrder",
+    "SemilinearMapClass.distribMulActionSemiHomClass",
+    "SemilinearMapClass.toAddHomClass",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toModule",
+    "Semiring.toMonoid",
+    "Semiring.toMonoidWithZero",
+    "Semiring.toNonAssocSemiring",
+    "Semiring.toNonUnitalSemiring",
+    "SetLike.instMembership",
+    "Singleton.singleton",
+    "StrictMono",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toNeg",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubNegZeroMonoid.toSubNegMonoid",
+    "SubtractionCommMonoid.toAddCommMonoid",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "True",
+    "Unique.instInhabited",
+    "Unit",
+    "ZMod",
+    "ZMod.charP",
+    "ZMod.commRing",
+    "ZMod.decidableEq",
+    "ZMod.instField",
+    "ZMod.instInv",
+    "ZMod.instIsDomain",
+    "ZMod.natCast_eq_zero_iff",
+    "ZMod.nontrivial",
+    "ZMod.pow_card",
+    "Zero",
+    "Zero.toOfNat0",
+    "absurd",
+    "add_comm",
+    "add_zero",
+    "and_false",
+    "charP_of_injective_algebraMap",
+    "congr",
+    "congrArg",
+    "congrFun",
+    "congrFun'",
+    "dite",
+    "div_eq_mul_inv",
+    "dvd_neg",
+    "dvd_sub",
+    "eq_false",
+    "eq_of_heq",
+    "eq_self",
+    "eq_true",
+    "forall_congr",
+    "forall_prop_decidable",
+    "funext",
+    "ge_iff_le._simp_1",
+    "gt_iff_lt._simp_1",
+    "heq_of_eq",
+    "id",
+    "if_congr",
+    "if_false",
+    "if_neg",
+    "if_pos",
+    "if_true",
+    "iff_and_self._simp_1",
+    "iff_of_eq",
+    "implies_congr",
+    "implies_true",
+    "inferInstance",
+    "instAddNat",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqFin",
+    "instDecidableEqNat",
+    "instDecidableFalse",
+    "instDecidableMonotoneOfForallForallForallLe",
+    "instDecidableNot",
+    "instDecidableStrictMonoOfForallForallForallLt",
+    "instDecidableTrue",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instFintypeProd",
+    "instHAdd",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSub",
+    "instLEFin",
+    "instLENat",
+    "instLTFin",
+    "instLTNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instSubNat",
+    "inv_neg",
+    "inv_one",
+    "inv_pow",
+    "inv_zero",
+    "isReduced_of_noZeroDivisors",
+    "isUnit_iff_ne_zero",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "ite_self",
+    "le_of_le_of_eq",
+    "le_refl",
+    "le_rfl",
+    "lt_irrefl",
+    "lt_of_le_of_lt",
+    "lt_trans",
+    "map_add",
+    "map_mul",
+    "map_natCast",
+    "map_neg",
+    "map_ofNat",
+    "map_one",
+    "map_pow",
+    "map_prod",
+    "map_sub",
+    "map_sum",
+    "map_zero",
+    "mul_add",
+    "mul_assoc",
+    "mul_comm",
+    "mul_eq_zero",
+    "mul_inv_cancel₀",
+    "mul_ite",
+    "mul_left_comm",
+    "mul_neg",
+    "mul_one",
+    "mul_pow",
+    "mul_sub",
+    "neg_add_cancel",
+    "neg_add_rev",
+    "neg_eq_zero._simp_1",
+    "neg_inj",
+    "neg_inj._simp_1",
+    "neg_mul",
+    "neg_ne_zero",
+    "neg_neg",
+    "neg_one_mul",
+    "neg_zero",
+    "not_false_eq_true",
+    "not_lt",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_mul",
+    "one_ne_zero",
+    "one_ne_zero._simp_1",
+    "one_pow",
+    "outParam",
+    "pow_add",
+    "pow_dvd_pow",
+    "pow_eq_zero_iff'._simp_1",
+    "pow_ne_zero",
+    "pow_one",
+    "pow_succ",
+    "pow_succ'",
+    "pow_two",
+    "pow_zero",
+    "propext",
+    "rfl",
+    "semigroupDvd",
+    "sub_eq_add_neg",
+    "sub_eq_zero",
+    "sub_mul",
+    "sub_neg_eq_add",
+    "sub_pow_char",
+    "sub_self",
+    "sub_zero",
+    "true_and",
+    "tsub_self",
+    "tsub_zero",
+    "two_mul",
+    "zero_add",
+    "zero_pow",
+    "zero_sub",
+    "zero_tsub"
+  ]
+}
