@@ -1,0 +1,29 @@
+{
+  "id": "arxiv-2305.17864",
+  "upstream": {
+    "repo": "lefttosolve2/open-math-agents",
+    "commit": "6700515170296852cd12d780c2e82eec40926f6a"
+  },
+  "proofPath": "proofs/arxiv-2305.17864.lean",
+  "statementPath": "statements/arxiv-2305.17864.lean",
+  "verdict": {
+    "status": "confirmed",
+    "pr": 57647,
+    "reviewed": "2026-12-13",
+    "evidence": [
+      "https://arxiv.org/abs/2305.17864",
+      "https://arxiv.org/pdf/2305.17864v1",
+      "https://arxiv.org/pdf/2605.07502",
+      "https://arxiv.org/pdf/2609.14295"
+    ],
+    "note": "The statement asserts that Conjectures 6.2 and 6.1 of Yang (arXiv:2305.17864, Section 6) both fail as printed. Conjecture 6.2 says that for k = 1 or 2 and 1 <= m <= 14 the broken k-diamond partition function satisfies the Laguerre inequality of order m (equation (1.2), L_m(a_n) = (1/2) sum_k (-1)^(k+m) C(2m,k) a_(n+k) a_(2m-k+n) >= 0) for n >= N(m) from the printed table, and Conjecture 6.1 says I = A^3 - 27B^2 > 0 at (a_n,...,a_(n+4)) for n >= 14 and k = 1 or 2. The Lean file builds Delta_k(n) from the Andrews-Paule product after the correct cancellations, uses twice L_m and the paper's A and B exactly, and transcribes the threshold table; I checked all of this against the PDF. The proof evaluates two integers by kernel decide: twiceLaguerre 2 4 109 < 0 (table threshold N_Delta2(4) = 106) and quarticInvariant 1 14 < 0. My own Python, computing Delta_k directly from the original product (1-q^2n)(1-q^((2k+1)n))/((1-q^n)^3 (1-q^((4k+2)n))), gives the same values, reproduces the table entries for m = 2, 3, 5 (both k) and m = 4 for k = 1, but finds the order-4 inequality for k = 2 last failing at n = 109, and I <= 0 at n = 14, 15, 16 for both k, so both conjectures are false as printed. This is a finite check that refutes the printed thresholds. arXiv has only v1; the follow-up arXiv:2605.07502 cites Yang's proven results but does not discuss these conjectures, and a web search found no correction. No earlier proof found as of this review; corrections welcome."
+  },
+  "license": "Apache-2.0",
+  "fields": [
+    "Combinatorics"
+  ],
+  "attention": {
+    "fame": 29,
+    "source": "arXiv abstracts (not formalized)"
+  }
+}
