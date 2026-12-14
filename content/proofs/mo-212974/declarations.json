@@ -1,0 +1,3015 @@
+{
+  "proofId": "mo-212974",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.Mo212974.Attach",
+      "kind": "def",
+      "statement": "{X Y : TopCat} → (X ⟶ Y) → Type u",
+      "deps": [
+        "OMA.Mo212974.Cell",
+        "OMA.Mo212974.Cell.n",
+        "OMA.Mo212974.Cub"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.CHLP",
+      "kind": "def",
+      "statement": "(D : Type u_1) → [TopologicalSpace D] → {X Y : TopCat} → (X ⟶ Y) → Prop",
+      "deps": []
+    },
+    {
+      "id": "OMA.Mo212974.Cell",
+      "kind": "other",
+      "statement": "{X Y : TopCat} → (X ⟶ Y) → Type u",
+      "deps": [
+        "OMA.Mo212974.Cell.mk"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.Cell.attaching",
+      "kind": "def",
+      "statement": "{X Y : TopCat} → {p : X ⟶ Y} → (self : OMA.Mo212974.Cell p) → C(↑(Cube.boundary (Fin self.n)), ↑X)",
+      "deps": [
+        "OMA.Mo212974.Cell",
+        "OMA.Mo212974.Cell.n"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.Cell.comm",
+      "kind": "theorem",
+      "statement": "∀ {X Y : TopCat} {p : X ⟶ Y} (self : OMA.Mo212974.Cell p) (z : ↑(Cube.boundary (Fin self.n))),\n  (TopCat.Hom.hom p) (self.attaching z) = self.down ↑z",
+      "deps": [
+        "OMA.Mo212974.Cell",
+        "OMA.Mo212974.Cell.attaching",
+        "OMA.Mo212974.Cell.down",
+        "OMA.Mo212974.Cell.n",
+        "OMA.Mo212974.Cub"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.Cell.down",
+      "kind": "def",
+      "statement": "{X Y : TopCat} → {p : X ⟶ Y} → (self : OMA.Mo212974.Cell p) → C(OMA.Mo212974.Cub (Fin self.n), ↑Y)",
+      "deps": [
+        "OMA.Mo212974.Cell",
+        "OMA.Mo212974.Cell.n",
+        "OMA.Mo212974.Cub"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.Cell.mk",
+      "kind": "other",
+      "statement": "{X Y : TopCat} →\n  {p : X ⟶ Y} →\n    (n : ℕ) →\n      (attaching : C(↑(Cube.boundary (Fin n)), ↑X)) →\n        (down : C(OMA.Mo212974.Cub (Fin n), ↑Y)) →\n          (∀ (z : ↑(Cube.boundary (Fin n))), (TopCat.Hom.hom p) (attaching z) = down ↑z) → OMA.Mo212974.Cell p",
+      "deps": [
+        "OMA.Mo212974.Cell",
+        "OMA.Mo212974.Cub"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.Cell.n",
+      "kind": "def",
+      "statement": "{X Y : TopCat} → {p : X ⟶ Y} → OMA.Mo212974.Cell p → ℕ",
+      "deps": [
+        "OMA.Mo212974.Cell"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.Cub",
+      "kind": "def",
+      "statement": "Type u_1 → Type u_1",
+      "deps": []
+    },
+    {
+      "id": "OMA.Mo212974.DiskLift",
+      "kind": "def",
+      "statement": "{D : Type u_1} → [TopologicalSpace D] → {X Y : TopCat} → Set D → (X ⟶ Y) → Prop",
+      "deps": []
+    },
+    {
+      "id": "OMA.Mo212974.DiskLift.transport",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} {B : Type u_2} [inst : TopologicalSpace A] [inst_1 : TopologicalSpace B] {X Y : TopCat} {p : X ⟶ Y}\n  {S : Set A} {T : Set B},\n  OMA.Mo212974.DiskLift S p → ∀ (e : A ≃ₜ B), (∀ (x : A), x ∈ S ↔ e x ∈ T) → OMA.Mo212974.DiskLift T p",
+      "deps": [
+        "OMA.Mo212974.DiskLift"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.FrontRet",
+      "kind": "other",
+      "statement": "{D : Type u_1} → [TopologicalSpace D] → Set D → Type u_1",
+      "deps": [
+        "OMA.Mo212974.FrontRet.mk"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.FrontRet.closed",
+      "kind": "theorem",
+      "statement": "∀ {D : Type u_1} [inst : TopologicalSpace D] {S : Set D} (self : OMA.Mo212974.FrontRet S), IsClosed S",
+      "deps": [
+        "OMA.Mo212974.FrontRet"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.FrontRet.fixPt",
+      "kind": "theorem",
+      "statement": "∀ {D : Type u_1} [inst : TopologicalSpace D] {S : Set D} (self : OMA.Mo212974.FrontRet S) (z : ↑(OMA.Mo212974.front S)),\n  self.ret ↑z = z",
+      "deps": [
+        "OMA.Mo212974.FrontRet",
+        "OMA.Mo212974.FrontRet.ret",
+        "OMA.Mo212974.front"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.FrontRet.mk",
+      "kind": "other",
+      "statement": "{D : Type u_1} →\n  [inst : TopologicalSpace D] →\n    {S : Set D} →\n      IsClosed S →\n        (ret : C(↑I × D, ↑(OMA.Mo212974.front S))) →\n          (∀ (z : ↑(OMA.Mo212974.front S)), ret ↑z = z) → OMA.Mo212974.FrontRet S",
+      "deps": [
+        "OMA.Mo212974.FrontRet",
+        "OMA.Mo212974.front"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.FrontRet.ret",
+      "kind": "def",
+      "statement": "{D : Type u_1} →\n  [inst : TopologicalSpace D] → {S : Set D} → OMA.Mo212974.FrontRet S → C(↑I × D, ↑(OMA.Mo212974.front S))",
+      "deps": [
+        "OMA.Mo212974.FrontRet",
+        "OMA.Mo212974.front"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.FrontRet.transport",
+      "kind": "def",
+      "statement": "{A : Type u_1} →\n  {B : Type u_2} →\n    [inst : TopologicalSpace A] →\n      [inst_1 : TopologicalSpace B] →\n        {S : Set A} →\n          {T : Set B} → OMA.Mo212974.FrontRet S → (e : A ≃ₜ B) → (∀ (x : A), x ∈ S ↔ e x ∈ T) → OMA.Mo212974.FrontRet T",
+      "deps": [
+        "OMA.Mo212974.FrontRet",
+        "OMA.Mo212974.FrontRet.closed",
+        "OMA.Mo212974.FrontRet.fixPt",
+        "OMA.Mo212974.FrontRet.mk",
+        "OMA.Mo212974.FrontRet.ret",
+        "OMA.Mo212974.front"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.Good",
+      "kind": "def",
+      "statement": "{X : Type u_1} → {Y : Type u_2} → [inst : TopologicalSpace X] → [inst_1 : TopologicalSpace Y] → C(X, Y) → X → Prop",
+      "deps": [
+        "OMA.Mo212974.mapLoop"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.Good.along",
+      "kind": "theorem",
+      "statement": "∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y] {f : C(X, Y)} {x y : X},\n  OMA.Mo212974.Good f x → ∀ (p : Path x y), OMA.Mo212974.Good f y",
+      "deps": [
+        "OMA.Mo212974.Good",
+        "OMA.Mo212974.Moving",
+        "OMA.Mo212974.Moving.congr",
+        "OMA.Mo212974.Moving.exists_end",
+        "OMA.Mo212974.Moving.map",
+        "OMA.Mo212974.Moving.symm",
+        "OMA.Mo212974.mapLoop"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.Good.cancel_left",
+      "kind": "theorem",
+      "statement": "∀ {X : Type u_1} {Y : Type u_2} {Z : Type u_3} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y]\n  [inst_2 : TopologicalSpace Z] {f : C(X, Y)} {g : C(Y, Z)} {x : X},\n  OMA.Mo212974.Good f x → OMA.Mo212974.Good (g.comp f) x → OMA.Mo212974.Good g (f x)",
+      "deps": [
+        "OMA.Mo212974.Good",
+        "OMA.Mo212974.mapLoop"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.Good.cancel_right",
+      "kind": "theorem",
+      "statement": "∀ {X : Type u_1} {Y : Type u_2} {Z : Type u_3} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y]\n  [inst_2 : TopologicalSpace Z] {f : C(X, Y)} {g : C(Y, Z)} {x : X},\n  OMA.Mo212974.Good g (f x) → OMA.Mo212974.Good (g.comp f) x → OMA.Mo212974.Good f x",
+      "deps": [
+        "OMA.Mo212974.Good",
+        "OMA.Mo212974.mapLoop"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.Good.comp",
+      "kind": "theorem",
+      "statement": "∀ {X : Type u_1} {Y : Type u_2} {Z : Type u_3} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y]\n  [inst_2 : TopologicalSpace Z] {f : C(X, Y)} {g : C(Y, Z)} {x : X},\n  OMA.Mo212974.Good f x → OMA.Mo212974.Good g (f x) → OMA.Mo212974.Good (g.comp f) x",
+      "deps": [
+        "OMA.Mo212974.Good",
+        "OMA.Mo212974.mapLoop"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.H",
+      "kind": "def",
+      "statement": "MorphismProperty TopCat",
+      "deps": []
+    },
+    {
+      "id": "OMA.Mo212974.Moore",
+      "kind": "def",
+      "statement": "{X Y : TopCat} → (X ⟶ Y) → Type (max 0 u)",
+      "deps": []
+    },
+    {
+      "id": "OMA.Mo212974.Moving",
+      "kind": "def",
+      "statement": "{J : Type u_1} →\n  {X : Type u_2} → [inst : TopologicalSpace X] → {x y : X} → Path x y → ↑(GenLoop J X x) → ↑(GenLoop J X y) → Prop",
+      "deps": [
+        "OMA.Mo212974.Cub"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.Moving.congr",
+      "kind": "theorem",
+      "statement": "∀ {J : Type u_1} {X : Type u_2} [Fintype J] [inst : TopologicalSpace X] {x y : X} {p : Path x y}\n  {a a' : ↑(GenLoop J X x)} {b b' : ↑(GenLoop J X y)},\n  OMA.Mo212974.Moving p a b → OMA.Mo212974.Moving p a' b' → GenLoop.Homotopic a a' → GenLoop.Homotopic b b'",
+      "deps": [
+        "OMA.Mo212974.Cub",
+        "OMA.Mo212974.Moving",
+        "OMA.Mo212974.boundary_closed",
+        "OMA.Mo212974.front_extend",
+        "OMA.Mo212974.full",
+        "OMA.Mo212974.fullCubHEP",
+        "OMA.Mo212974.full_paste"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.Moving.exists_end",
+      "kind": "theorem",
+      "statement": "∀ {J : Type u_1} {X : Type u_2} [Fintype J] [inst : TopologicalSpace X] {x y : X} (p : Path x y) (a : ↑(GenLoop J X x)),\n  ∃ b, OMA.Mo212974.Moving p a b",
+      "deps": [
+        "OMA.Mo212974.Cub",
+        "OMA.Mo212974.Moving",
+        "OMA.Mo212974.cubHEP",
+        "OMA.Mo212974.front_extend"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.Moving.map",
+      "kind": "theorem",
+      "statement": "∀ {J : Type u_1} {X : Type u_2} {Y : Type u_3} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y] {x y : X}\n  {p : Path x y} {a : ↑(GenLoop J X x)} {b : ↑(GenLoop J X y)},\n  OMA.Mo212974.Moving p a b →\n    ∀ (f : C(X, Y)), OMA.Mo212974.Moving (p.map ⋯) (OMA.Mo212974.mapLoop f a) (OMA.Mo212974.mapLoop f b)",
+      "deps": [
+        "OMA.Mo212974.Cub",
+        "OMA.Mo212974.Moving",
+        "OMA.Mo212974.mapLoop"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.Moving.symm",
+      "kind": "theorem",
+      "statement": "∀ {J : Type u_1} {X : Type u_2} [inst : TopologicalSpace X] {x y : X} {p : Path x y} {a : ↑(GenLoop J X x)}\n  {b : ↑(GenLoop J X y)}, OMA.Mo212974.Moving p a b → OMA.Mo212974.Moving p.symm b a",
+      "deps": [
+        "OMA.Mo212974.Cub",
+        "OMA.Mo212974.Moving"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.NewCof",
+      "kind": "def",
+      "statement": "MorphismProperty TopCat",
+      "deps": [
+        "OMA.Mo212974.W",
+        "OMA.Mo212974.newFib"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.One",
+      "kind": "def",
+      "statement": "TopCat",
+      "deps": []
+    },
+    {
+      "id": "OMA.Mo212974.RelCHLP",
+      "kind": "def",
+      "statement": "{D : Type u_1} → [TopologicalSpace D] → {X Y : TopCat} → Set D → (X ⟶ Y) → Prop",
+      "deps": []
+    },
+    {
+      "id": "OMA.Mo212974.RelCHLP.transport",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} {B : Type u_2} [inst : TopologicalSpace A] [inst_1 : TopologicalSpace B] {X Y : TopCat} {p : X ⟶ Y}\n  {S : Set A} {T : Set B},\n  OMA.Mo212974.RelCHLP S p → ∀ (e : A ≃ₜ B), (∀ (x : A), x ∈ S ↔ e x ∈ T) → OMA.Mo212974.RelCHLP T p",
+      "deps": [
+        "OMA.Mo212974.RelCHLP"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.Stage",
+      "kind": "other",
+      "statement": "TopCat → Type (u + 1)",
+      "deps": [
+        "OMA.Mo212974.Stage.mk"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.Stage.map",
+      "kind": "def",
+      "statement": "{Y : TopCat} → (self : OMA.Mo212974.Stage Y) → self.pt ⟶ Y",
+      "deps": [
+        "OMA.Mo212974.Stage",
+        "OMA.Mo212974.Stage.pt"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.Stage.mk",
+      "kind": "other",
+      "statement": "{Y : TopCat} → (pt : TopCat) → (pt ⟶ Y) → OMA.Mo212974.Stage Y",
+      "deps": [
+        "OMA.Mo212974.Stage"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.Stage.pt",
+      "kind": "def",
+      "statement": "{Y : TopCat} → OMA.Mo212974.Stage Y → TopCat",
+      "deps": [
+        "OMA.Mo212974.Stage"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.Two",
+      "kind": "def",
+      "statement": "TopCat",
+      "deps": [
+        "OMA.Mo212974.TwoPt",
+        "OMA.Mo212974.instTopologicalSpaceTwoPt"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.TwoPt",
+      "kind": "def",
+      "statement": "Type u",
+      "deps": []
+    },
+    {
+      "id": "OMA.Mo212974.W",
+      "kind": "def",
+      "statement": "MorphismProperty TopCat",
+      "deps": []
+    },
+    {
+      "id": "OMA.Mo212974.appendTime",
+      "kind": "def",
+      "statement": "↑I → NNReal → ℝ → ↑I",
+      "deps": []
+    },
+    {
+      "id": "OMA.Mo212974.appendTime_cont",
+      "kind": "theorem",
+      "statement": "Continuous fun p => OMA.Mo212974.appendTime p.1 p.2.1 p.2.2",
+      "deps": [
+        "OMA.Mo212974.appendTime"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.appendTime_eq",
+      "kind": "theorem",
+      "statement": "∀ (t : ↑I) (l : NNReal) (s : ℝ), ↑l + ↑t ≤ s → OMA.Mo212974.appendTime t l s = t",
+      "deps": [
+        "OMA.Mo212974.appendTime"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.appendTime_tzero",
+      "kind": "theorem",
+      "statement": "∀ (l : NNReal) (s : ℝ), OMA.Mo212974.appendTime 0 l s = 0",
+      "deps": [
+        "OMA.Mo212974.appendTime"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.appendTime_zero",
+      "kind": "theorem",
+      "statement": "∀ (t : ↑I) (l : NNReal), OMA.Mo212974.appendTime t l ↑l = 0",
+      "deps": [
+        "OMA.Mo212974.appendTime"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.attachDesc",
+      "kind": "def",
+      "statement": "{X Y : TopCat} →\n  {p : X ⟶ Y} →\n    {Z : Type u_1} →\n      [inst : TopologicalSpace Z] →\n        (a : C(↑X, Z)) →\n          (b : (s : OMA.Mo212974.Cell p) → C(OMA.Mo212974.Cub (Fin s.n), Z)) →\n            (∀ (s : OMA.Mo212974.Cell p) (z : ↑(Cube.boundary (Fin s.n))), a (s.attaching z) = (b s) ↑z) →\n              C(OMA.Mo212974.Attach p, Z)",
+      "deps": [
+        "OMA.Mo212974.Attach",
+        "OMA.Mo212974.Cell",
+        "OMA.Mo212974.Cell.attaching",
+        "OMA.Mo212974.Cell.n",
+        "OMA.Mo212974.Cub",
+        "OMA.Mo212974.attachDescFun",
+        "OMA.Mo212974.attachDesc_cell",
+        "OMA.Mo212974.attachPart",
+        "OMA.Mo212974.cellMap",
+        "OMA.Mo212974.inclOld",
+        "OMA.Mo212974.instTopologicalSpaceAttach"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.attachDescFun",
+      "kind": "def",
+      "statement": "{X Y : TopCat} →\n  {p : X ⟶ Y} →\n    {Z : Type u_1} → (↑X → Z) → ((s : OMA.Mo212974.Cell p) → OMA.Mo212974.Cub (Fin s.n) → Z) → OMA.Mo212974.Attach p → Z",
+      "deps": [
+        "OMA.Mo212974.Attach",
+        "OMA.Mo212974.Cell",
+        "OMA.Mo212974.Cell.n",
+        "OMA.Mo212974.Cub"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.attachDesc_cell",
+      "kind": "theorem",
+      "statement": "∀ {X Y : TopCat} {p : X ⟶ Y} {Z : Type u_1} (a : ↑X → Z)\n  (b : (s : OMA.Mo212974.Cell p) → OMA.Mo212974.Cub (Fin s.n) → Z),\n  (∀ (s : OMA.Mo212974.Cell p) (z : ↑(Cube.boundary (Fin s.n))), a (s.attaching z) = b s ↑z) →\n    ∀ (s : OMA.Mo212974.Cell p) (z : OMA.Mo212974.Cub (Fin s.n)),\n      OMA.Mo212974.attachDescFun a b (OMA.Mo212974.cellMap s z) = b s z",
+      "deps": [
+        "OMA.Mo212974.Attach",
+        "OMA.Mo212974.Cell",
+        "OMA.Mo212974.Cell.attaching",
+        "OMA.Mo212974.Cell.n",
+        "OMA.Mo212974.Cub",
+        "OMA.Mo212974.attachDescFun",
+        "OMA.Mo212974.cellMap",
+        "OMA.Mo212974.cellMap_bd",
+        "OMA.Mo212974.cellMap_int",
+        "OMA.Mo212974.inclNew",
+        "OMA.Mo212974.inclOld"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.attachPart",
+      "kind": "def",
+      "statement": "{X Y : TopCat} → {p : X ⟶ Y} → Option (OMA.Mo212974.Cell p) → TopologicalSpace (OMA.Mo212974.Attach p)",
+      "deps": [
+        "OMA.Mo212974.Attach",
+        "OMA.Mo212974.Cell",
+        "OMA.Mo212974.Cell.n",
+        "OMA.Mo212974.Cub",
+        "OMA.Mo212974.cellMap",
+        "OMA.Mo212974.inclOld"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.attach_closed",
+      "kind": "theorem",
+      "statement": "∀ {X Y : TopCat} {p : X ⟶ Y} {S : Set (OMA.Mo212974.Attach p)},\n  IsClosed (OMA.Mo212974.inclOld ⁻¹' S) →\n    (∀ (s : OMA.Mo212974.Cell p), IsClosed (OMA.Mo212974.cellMap s ⁻¹' S)) → IsClosed S",
+      "deps": [
+        "OMA.Mo212974.Attach",
+        "OMA.Mo212974.Cell",
+        "OMA.Mo212974.Cell.n",
+        "OMA.Mo212974.Cub",
+        "OMA.Mo212974.attachPart",
+        "OMA.Mo212974.cellMap",
+        "OMA.Mo212974.inclOld",
+        "OMA.Mo212974.instTopologicalSpaceAttach"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.botF",
+      "kind": "def",
+      "statement": "{D : Type u_1} → (S : Set D) → D → ↑(OMA.Mo212974.full S)",
+      "deps": [
+        "OMA.Mo212974.full"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.bottom_closedEmb",
+      "kind": "theorem",
+      "statement": "∀ {D : Type u_1} [inst : TopologicalSpace D], IsClosedEmbedding fun x => (0, x)",
+      "deps": []
+    },
+    {
+      "id": "OMA.Mo212974.boundary_closed",
+      "kind": "theorem",
+      "statement": "∀ (J : Type u_1) [Finite J], IsClosed (Cube.boundary J)",
+      "deps": [
+        "OMA.Mo212974.Cub"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.cellMap",
+      "kind": "def",
+      "statement": "{X Y : TopCat} → {p : X ⟶ Y} → (s : OMA.Mo212974.Cell p) → OMA.Mo212974.Cub (Fin s.n) → OMA.Mo212974.Attach p",
+      "deps": [
+        "OMA.Mo212974.Attach",
+        "OMA.Mo212974.Cell",
+        "OMA.Mo212974.Cell.attaching",
+        "OMA.Mo212974.Cell.n",
+        "OMA.Mo212974.Cub",
+        "OMA.Mo212974.inclNew",
+        "OMA.Mo212974.inclOld"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.cellMap_bd",
+      "kind": "theorem",
+      "statement": "∀ {X Y : TopCat} {p : X ⟶ Y} (s : OMA.Mo212974.Cell p) (z : ↑(Cube.boundary (Fin s.n))),\n  OMA.Mo212974.cellMap s ↑z = OMA.Mo212974.inclOld (s.attaching z)",
+      "deps": [
+        "OMA.Mo212974.Attach",
+        "OMA.Mo212974.Cell",
+        "OMA.Mo212974.Cell.attaching",
+        "OMA.Mo212974.Cell.n",
+        "OMA.Mo212974.Cub",
+        "OMA.Mo212974.cellMap",
+        "OMA.Mo212974.inclNew",
+        "OMA.Mo212974.inclOld"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.cellMap_cont",
+      "kind": "theorem",
+      "statement": "∀ {X Y : TopCat} {p : X ⟶ Y} (s : OMA.Mo212974.Cell p), Continuous (OMA.Mo212974.cellMap s)",
+      "deps": [
+        "OMA.Mo212974.Attach",
+        "OMA.Mo212974.Cell",
+        "OMA.Mo212974.Cell.n",
+        "OMA.Mo212974.Cub",
+        "OMA.Mo212974.attachPart",
+        "OMA.Mo212974.cellMap",
+        "OMA.Mo212974.instTopologicalSpaceAttach"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.cellMap_int",
+      "kind": "theorem",
+      "statement": "∀ {X Y : TopCat} {p : X ⟶ Y} (s : OMA.Mo212974.Cell p) (z : { z // z ∉ Cube.boundary (Fin s.n) }),\n  OMA.Mo212974.cellMap s ↑z = OMA.Mo212974.inclNew s z",
+      "deps": [
+        "OMA.Mo212974.Attach",
+        "OMA.Mo212974.Cell",
+        "OMA.Mo212974.Cell.attaching",
+        "OMA.Mo212974.Cell.n",
+        "OMA.Mo212974.Cub",
+        "OMA.Mo212974.cellMap",
+        "OMA.Mo212974.inclNew",
+        "OMA.Mo212974.inclOld"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.continuous_choose",
+      "kind": "theorem",
+      "statement": "∀ {D : Type u_1} {X : Type u_2} {Y : Type u_3} [inst : TopologicalSpace D] [inst_1 : TopologicalSpace X]\n  [inst_2 : TopologicalSpace Y] {q : X → Y},\n  IsInducing q → ∀ {a : D → X} {b : D → Y}, Continuous b → (∀ (z : D), q (a z) = b z) → Continuous a",
+      "deps": []
+    },
+    {
+      "id": "OMA.Mo212974.cubDial",
+      "kind": "def",
+      "statement": "(J : Type u_1) → [Fintype J] → C(↑I × OMA.Mo212974.Cub J, ↑I)",
+      "deps": [
+        "OMA.Mo212974.Cub",
+        "OMA.Mo212974.sidesMax",
+        "OMA.Mo212974.sidesMax_cont",
+        "OMA.Mo212974.sidesMax_le_one",
+        "OMA.Mo212974.sidesMax_pos"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.cubDial_zero",
+      "kind": "theorem",
+      "statement": "∀ {J : Type u_1} [inst : Fintype J] (z : ↑I × OMA.Mo212974.Cub J),\n  (OMA.Mo212974.cubDial J) z = 0 ↔ z ∈ OMA.Mo212974.front (Cube.boundary J)",
+      "deps": [
+        "OMA.Mo212974.Cub",
+        "OMA.Mo212974.cubDial",
+        "OMA.Mo212974.front",
+        "OMA.Mo212974.sideVal",
+        "OMA.Mo212974.sideVal_le",
+        "OMA.Mo212974.sidesMax",
+        "OMA.Mo212974.sidesMax_le_one"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.cubFrontAux",
+      "kind": "def",
+      "statement": "{J : Type u_1} → [Fintype J] → ↑I × OMA.Mo212974.Cub J → ↑I × OMA.Mo212974.Cub J",
+      "deps": [
+        "OMA.Mo212974.Cub",
+        "OMA.Mo212974.sideVal",
+        "OMA.Mo212974.sideVal_le",
+        "OMA.Mo212974.sidesMax",
+        "OMA.Mo212974.sidesMax_le_one",
+        "OMA.Mo212974.sidesMax_pos"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.cubFrontRet",
+      "kind": "def",
+      "statement": "{J : Type u_1} → [Fintype J] → C(↑I × OMA.Mo212974.Cub J, ↑(OMA.Mo212974.front (Cube.boundary J)))",
+      "deps": [
+        "OMA.Mo212974.Cub",
+        "OMA.Mo212974.cubFrontAux",
+        "OMA.Mo212974.cubFront_mem",
+        "OMA.Mo212974.front",
+        "OMA.Mo212974.sideVal",
+        "OMA.Mo212974.sideVal_le",
+        "OMA.Mo212974.sidesMax",
+        "OMA.Mo212974.sidesMax_cont",
+        "OMA.Mo212974.sidesMax_le_one",
+        "OMA.Mo212974.sidesMax_pos"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.cubFront_fix",
+      "kind": "theorem",
+      "statement": "∀ {J : Type u_1} [inst : Fintype J], ∀ z ∈ OMA.Mo212974.front (Cube.boundary J), OMA.Mo212974.cubFrontAux z = z",
+      "deps": [
+        "OMA.Mo212974.Cub",
+        "OMA.Mo212974.cubFrontAux",
+        "OMA.Mo212974.front",
+        "OMA.Mo212974.sideVal",
+        "OMA.Mo212974.sideVal_le",
+        "OMA.Mo212974.sidesMax",
+        "OMA.Mo212974.sidesMax_le_one"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.cubFront_mem",
+      "kind": "theorem",
+      "statement": "∀ {J : Type u_1} [inst : Fintype J] (z : ↑I × OMA.Mo212974.Cub J),\n  OMA.Mo212974.cubFrontAux z ∈ OMA.Mo212974.front (Cube.boundary J)",
+      "deps": [
+        "OMA.Mo212974.Cub",
+        "OMA.Mo212974.cubFrontAux",
+        "OMA.Mo212974.front",
+        "OMA.Mo212974.sideVal",
+        "OMA.Mo212974.sidesMax",
+        "OMA.Mo212974.sidesMax_pos"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.cubHEP",
+      "kind": "def",
+      "statement": "(J : Type u_1) → [Fintype J] → OMA.Mo212974.FrontRet (Cube.boundary J)",
+      "deps": [
+        "OMA.Mo212974.FrontRet",
+        "OMA.Mo212974.FrontRet.mk",
+        "OMA.Mo212974.boundary_closed",
+        "OMA.Mo212974.cubFrontRet",
+        "OMA.Mo212974.cubFront_fix",
+        "OMA.Mo212974.front"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.cubRLP",
+      "kind": "def",
+      "statement": "MorphismProperty TopCat",
+      "deps": [
+        "OMA.Mo212974.DiskLift"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.cubRLP_weak",
+      "kind": "theorem",
+      "statement": "∀ {X Y : TopCat} {p : X ⟶ Y}, OMA.Mo212974.cubRLP p → OMA.Mo212974.W p",
+      "deps": [
+        "OMA.Mo212974.Cub",
+        "OMA.Mo212974.W",
+        "OMA.Mo212974.botF",
+        "OMA.Mo212974.boundary_closed",
+        "OMA.Mo212974.cubRLP",
+        "OMA.Mo212974.full",
+        "OMA.Mo212974.full_ind",
+        "OMA.Mo212974.full_paste",
+        "OMA.Mo212974.lift_full_of_cub",
+        "OMA.Mo212974.sideF",
+        "OMA.Mo212974.topF",
+        "OMA.Mo212974.zero_boundary_empty"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.cylCHLP",
+      "kind": "theorem",
+      "statement": "∀ {X Y : TopCat} {p : X ⟶ Y}, OMA.Mo212974.H p → ∀ (D : TopCat), OMA.Mo212974.CHLP (↑D) p",
+      "deps": [
+        "OMA.Mo212974.CHLP",
+        "OMA.Mo212974.H",
+        "OMA.Mo212974.cylinder_iff"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.cylCHLP_small",
+      "kind": "theorem",
+      "statement": "∀ {X Y : TopCat} {p : X ⟶ Y}, OMA.Mo212974.H p → ∀ (D : Type) [inst : TopologicalSpace D], OMA.Mo212974.CHLP D p",
+      "deps": [
+        "OMA.Mo212974.CHLP",
+        "OMA.Mo212974.H",
+        "OMA.Mo212974.cylCHLP"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.cylinder_iff",
+      "kind": "theorem",
+      "statement": "∀ {X Y : TopCat} (p : X ⟶ Y),\n  OMA.Mo212974.H p ↔\n    ∀ (Z : TopCat) (a : C(↑Z, ↑X)) (b : C(↑Z × ↑I, ↑Y)),\n      (∀ (z : ↑Z), (TopCat.Hom.hom p) (a z) = b (z, 0)) →\n        ∃ l, (∀ (z : ↑Z), l (z, 0) = a z) ∧ ∀ (z : ↑Z × ↑I), (TopCat.Hom.hom p) (l z) = b z",
+      "deps": [
+        "OMA.Mo212974.H"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.delay",
+      "kind": "theorem",
+      "statement": "∀ {D : Type u_1} {Y : Type u_2} [inst : TopologicalSpace D] [inst_1 : TopologicalSpace Y] (d : C(D, ↑I))\n  (K : C(↑I × D, Y)),\n  (∀ (x : D), d x = 0 → ∀ (t : ↑I), K (t, x) = K (0, x)) →\n    ∃ L, (∀ (x : D), L (0, x) = K (0, x)) ∧ ∀ (x : D), L (d x, x) = K (1, x)",
+      "deps": []
+    },
+    {
+      "id": "OMA.Mo212974.factor_cub",
+      "kind": "theorem",
+      "statement": "OMA.Mo212974.cubRLP.llp.HasFactorization OMA.Mo212974.cubRLP",
+      "deps": [
+        "OMA.Mo212974.Stage.map",
+        "OMA.Mo212974.Stage.pt",
+        "OMA.Mo212974.cubRLP",
+        "OMA.Mo212974.seq_llp",
+        "OMA.Mo212974.stageF",
+        "OMA.Mo212974.stageF_succ",
+        "OMA.Mo212974.stageIn",
+        "OMA.Mo212974.stage_llp",
+        "OMA.Mo212974.stages",
+        "OMA.Mo212974.stagesTarget",
+        "OMA.Mo212974.stages_rlp"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.factor_hurewicz",
+      "kind": "theorem",
+      "statement": "(OMA.Mo212974.H.llp ⊓ OMA.Mo212974.W).HasFactorization OMA.Mo212974.H",
+      "deps": [
+        "OMA.Mo212974.H",
+        "OMA.Mo212974.Moore",
+        "OMA.Mo212974.W",
+        "OMA.Mo212974.mooreIn",
+        "OMA.Mo212974.mooreIn_llp",
+        "OMA.Mo212974.mooreIn_weak",
+        "OMA.Mo212974.mooreOut",
+        "OMA.Mo212974.mooreOut_hurewicz"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.factor_newCof",
+      "kind": "theorem",
+      "statement": "∀ {X Y : TopCat} (f : X ⟶ Y),\n  Nonempty (OMA.Mo212974.NewCof.MapFactorizationData (OMA.Mo212974.newFib ⊓ OMA.Mo212974.W) f)",
+      "deps": [
+        "OMA.Mo212974.H",
+        "OMA.Mo212974.NewCof",
+        "OMA.Mo212974.One",
+        "OMA.Mo212974.Two",
+        "OMA.Mo212974.W",
+        "OMA.Mo212974.cubRLP",
+        "OMA.Mo212974.cubRLP_weak",
+        "OMA.Mo212974.factor_cub",
+        "OMA.Mo212974.factor_newFib",
+        "OMA.Mo212974.fold",
+        "OMA.Mo212974.hurewicz_weak_cub",
+        "OMA.Mo212974.newFib",
+        "OMA.Mo212974.weak_cancel_left"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.factor_newFib",
+      "kind": "theorem",
+      "statement": "∀ {X Y : TopCat} (f : X ⟶ Y),\n  Nonempty ((OMA.Mo212974.newFib.llp ⊓ OMA.Mo212974.W).MapFactorizationData OMA.Mo212974.newFib f)",
+      "deps": [
+        "OMA.Mo212974.H",
+        "OMA.Mo212974.One",
+        "OMA.Mo212974.Two",
+        "OMA.Mo212974.W",
+        "OMA.Mo212974.factor_hurewicz",
+        "OMA.Mo212974.fiber_separate",
+        "OMA.Mo212974.fold",
+        "OMA.Mo212974.newFib",
+        "OMA.Mo212974.weak_comp"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.fiberT0_iff",
+      "kind": "theorem",
+      "statement": "∀ {X Y : TopCat} (p : X ⟶ Y),\n  HasLiftingProperty OMA.Mo212974.fold p ↔\n    ∀ (x x' : ↑X), Inseparable x x' → (TopCat.Hom.hom p) x = (TopCat.Hom.hom p) x' → x = x'",
+      "deps": [
+        "OMA.Mo212974.One",
+        "OMA.Mo212974.Two",
+        "OMA.Mo212974.TwoPt",
+        "OMA.Mo212974.fold",
+        "OMA.Mo212974.indiscrete_two",
+        "OMA.Mo212974.instTopologicalSpaceTwoPt"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.fiber_separate",
+      "kind": "theorem",
+      "statement": "∀ {X Y : TopCat} (p : X ⟶ Y),\n  OMA.Mo212974.H p → Nonempty ((OMA.Mo212974.newFib.llp ⊓ OMA.Mo212974.W).MapFactorizationData OMA.Mo212974.newFib p)",
+      "deps": [
+        "OMA.Mo212974.H",
+        "OMA.Mo212974.One",
+        "OMA.Mo212974.Two",
+        "OMA.Mo212974.W",
+        "OMA.Mo212974.continuous_choose",
+        "OMA.Mo212974.cylinder_iff",
+        "OMA.Mo212974.fiberT0_iff",
+        "OMA.Mo212974.fold",
+        "OMA.Mo212974.induced_surj_weak",
+        "OMA.Mo212974.newFib"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.fold",
+      "kind": "def",
+      "statement": "OMA.Mo212974.Two ⟶ OMA.Mo212974.One",
+      "deps": [
+        "OMA.Mo212974.One",
+        "OMA.Mo212974.Two",
+        "OMA.Mo212974.TwoPt",
+        "OMA.Mo212974.instTopologicalSpaceTwoPt"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.fold_hurewicz",
+      "kind": "theorem",
+      "statement": "OMA.Mo212974.H OMA.Mo212974.fold",
+      "deps": [
+        "OMA.Mo212974.H",
+        "OMA.Mo212974.One",
+        "OMA.Mo212974.Two",
+        "OMA.Mo212974.cylinder_iff",
+        "OMA.Mo212974.fold"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.fold_new_cof",
+      "kind": "theorem",
+      "statement": "(OMA.Mo212974.newFib ⊓ OMA.Mo212974.W).llp OMA.Mo212974.fold",
+      "deps": [
+        "OMA.Mo212974.H",
+        "OMA.Mo212974.One",
+        "OMA.Mo212974.Two",
+        "OMA.Mo212974.W",
+        "OMA.Mo212974.fold",
+        "OMA.Mo212974.newFib"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.fold_not_mixed",
+      "kind": "theorem",
+      "statement": "¬mixedCofibrations OMA.Mo212974.fold",
+      "deps": [
+        "OMA.Mo212974.One",
+        "OMA.Mo212974.Two",
+        "OMA.Mo212974.fiberT0_iff",
+        "OMA.Mo212974.fold",
+        "OMA.Mo212974.fold_hurewicz",
+        "OMA.Mo212974.fold_weak",
+        "OMA.Mo212974.indiscrete_two"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.fold_weak",
+      "kind": "theorem",
+      "statement": "OMA.Mo212974.W OMA.Mo212974.fold",
+      "deps": [
+        "OMA.Mo212974.One",
+        "OMA.Mo212974.Two",
+        "OMA.Mo212974.TwoPt",
+        "OMA.Mo212974.W",
+        "OMA.Mo212974.fold",
+        "OMA.Mo212974.induced_surj_weak"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.front",
+      "kind": "def",
+      "statement": "{D : Type u_1} → Set D → Set (↑I × D)",
+      "deps": []
+    },
+    {
+      "id": "OMA.Mo212974.front_closed",
+      "kind": "theorem",
+      "statement": "∀ {D : Type u_1} [inst : TopologicalSpace D] {S : Set D}, IsClosed S → IsClosed (OMA.Mo212974.front S)",
+      "deps": [
+        "OMA.Mo212974.front"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.front_extend",
+      "kind": "theorem",
+      "statement": "∀ {D : Type u_1} {Y : Type u_2} [inst : TopologicalSpace D] [inst_1 : TopologicalSpace Y] {S : Set D}\n  (R : OMA.Mo212974.FrontRet S) (a : C(D, Y)) (b : C(↑I × ↑S, Y)),\n  (∀ (x : ↑S), a ↑x = b (0, x)) → ∃ F, (∀ (x : D), F (0, x) = a x) ∧ ∀ (t : ↑I) (x : ↑S), F (t, ↑x) = b (t, x)",
+      "deps": [
+        "OMA.Mo212974.FrontRet",
+        "OMA.Mo212974.FrontRet.closed",
+        "OMA.Mo212974.FrontRet.fixPt",
+        "OMA.Mo212974.FrontRet.ret",
+        "OMA.Mo212974.bottom_closedEmb",
+        "OMA.Mo212974.front",
+        "OMA.Mo212974.paste_two"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.full",
+      "kind": "def",
+      "statement": "{D : Type u_1} → Set D → Set (↑I × D)",
+      "deps": []
+    },
+    {
+      "id": "OMA.Mo212974.fullCubHEP",
+      "kind": "def",
+      "statement": "(J : Type u_1) → [Fintype J] → OMA.Mo212974.FrontRet (OMA.Mo212974.full (Cube.boundary J))",
+      "deps": [
+        "OMA.Mo212974.FrontRet",
+        "OMA.Mo212974.FrontRet.transport",
+        "OMA.Mo212974.cubHEP",
+        "OMA.Mo212974.full",
+        "OMA.Mo212974.optionCub",
+        "OMA.Mo212974.optionCub_boundary"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.full_ind",
+      "kind": "theorem",
+      "statement": "∀ {D : Type u_1} {S : Set D} {P : ↑(OMA.Mo212974.full S) → Prop},\n  (∀ (x : D), P (OMA.Mo212974.botF S x)) →\n    (∀ (x : D), P (OMA.Mo212974.topF S x)) →\n      (∀ (i : ↑I) (x : ↑S), P (OMA.Mo212974.sideF S i x)) → ∀ (z : ↑(OMA.Mo212974.full S)), P z",
+      "deps": [
+        "OMA.Mo212974.botF",
+        "OMA.Mo212974.full",
+        "OMA.Mo212974.sideF",
+        "OMA.Mo212974.topF"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.full_paste",
+      "kind": "theorem",
+      "statement": "∀ {D : Type u_1} {T : Type u_2} {Y : Type u_3} [inst : TopologicalSpace D] [inst_1 : TopologicalSpace T]\n  [inst_2 : TopologicalSpace Y] {S : Set D},\n  IsClosed S →\n    ∀ (a₀ a₁ : C(T × D, Y)) (c : C(T × ↑I × ↑S, Y)),\n      (∀ (t : T) (x : ↑S), a₀ (t, ↑x) = c (t, 0, x)) →\n        (∀ (t : T) (x : ↑S), a₁ (t, ↑x) = c (t, 1, x)) →\n          ∃ b,\n            (∀ (t : T) (x : D), b (t, ⟨(0, x), ⋯⟩) = a₀ (t, x)) ∧\n              (∀ (t : T) (x : D), b (t, ⟨(1, x), ⋯⟩) = a₁ (t, x)) ∧\n                ∀ (t : T) (s : ↑I) (x : ↑S), b (t, ⟨(s, ↑x), ⋯⟩) = c (t, s, x)",
+      "deps": [
+        "OMA.Mo212974.full"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.good_retract",
+      "kind": "theorem",
+      "statement": "∀ {X : Type u_1} {Y : Type u_2} {U : Type u_3} {V : Type u_4} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y]\n  [inst_2 : TopologicalSpace U] [inst_3 : TopologicalSpace V] {f : C(X, Y)} {g : C(U, V)} (a : C(X, U)) (b : C(Y, V))\n  (c : C(U, X)) (d : C(V, Y)),\n  (∀ (x : X), c (a x) = x) →\n    (∀ (y : Y), d (b y) = y) →\n      (∀ (x : X), g (a x) = b (f x)) →\n        (∀ (x : U), f (c x) = d (g x)) → ∀ {x : X}, OMA.Mo212974.Good g (a x) → OMA.Mo212974.Good f x",
+      "deps": [
+        "OMA.Mo212974.Good",
+        "OMA.Mo212974.mapLoop"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.grow",
+      "kind": "def",
+      "statement": "{Y : TopCat} → OMA.Mo212974.Stage Y → OMA.Mo212974.Stage Y",
+      "deps": [
+        "OMA.Mo212974.Attach",
+        "OMA.Mo212974.Stage",
+        "OMA.Mo212974.Stage.map",
+        "OMA.Mo212974.Stage.mk",
+        "OMA.Mo212974.Stage.pt",
+        "OMA.Mo212974.instTopologicalSpaceAttach",
+        "OMA.Mo212974.stageOut"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.horn_deform",
+      "kind": "theorem",
+      "statement": "∀ {J : Type u_1} [Fintype J] {X : Type u_2} [inst : TopologicalSpace X]\n  (a : C(↑(OMA.Mo212974.full (Cube.boundary J)), X)),\n  ∃ x A,\n    (∀ (z : ↑(OMA.Mo212974.full (Cube.boundary J))), A (0, z) = a z) ∧\n      (∀ (z : J → ↑I), A (1, OMA.Mo212974.botF (Cube.boundary J) z) = x) ∧\n        ∀ (t : ↑I) (z : ↑(Cube.boundary J)), A (1, OMA.Mo212974.sideF (Cube.boundary J) t z) = x",
+      "deps": [
+        "OMA.Mo212974.Cub",
+        "OMA.Mo212974.FrontRet.fixPt",
+        "OMA.Mo212974.botF",
+        "OMA.Mo212974.boundary_closed",
+        "OMA.Mo212974.cubFrontRet",
+        "OMA.Mo212974.cubHEP",
+        "OMA.Mo212974.front",
+        "OMA.Mo212974.front_extend",
+        "OMA.Mo212974.full",
+        "OMA.Mo212974.full_ind",
+        "OMA.Mo212974.full_paste",
+        "OMA.Mo212974.lerpCub",
+        "OMA.Mo212974.lerpCub_cont",
+        "OMA.Mo212974.lerpCub_one",
+        "OMA.Mo212974.lerpCub_zero",
+        "OMA.Mo212974.sideF",
+        "OMA.Mo212974.topF"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.hurewicz_comp",
+      "kind": "theorem",
+      "statement": "∀ {X Y Z : TopCat} {p : X ⟶ Y} {q : Y ⟶ Z}, OMA.Mo212974.H p → OMA.Mo212974.H q → OMA.Mo212974.H (p ≫ q)",
+      "deps": [
+        "OMA.Mo212974.H",
+        "OMA.Mo212974.cylinder_iff"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.hurewicz_weak_cub",
+      "kind": "theorem",
+      "statement": "∀ {X Y : TopCat} {p : X ⟶ Y}, OMA.Mo212974.H p → OMA.Mo212974.W p → OMA.Mo212974.cubRLP p",
+      "deps": [
+        "OMA.Mo212974.Cub",
+        "OMA.Mo212974.DiskLift",
+        "OMA.Mo212974.DiskLift.transport",
+        "OMA.Mo212974.H",
+        "OMA.Mo212974.W",
+        "OMA.Mo212974.botF",
+        "OMA.Mo212974.boundary_closed",
+        "OMA.Mo212974.cubRLP",
+        "OMA.Mo212974.full",
+        "OMA.Mo212974.fullCubHEP",
+        "OMA.Mo212974.full_ind",
+        "OMA.Mo212974.full_paste",
+        "OMA.Mo212974.horn_deform",
+        "OMA.Mo212974.hurewicz_weak_surj",
+        "OMA.Mo212974.lift_const_boundary",
+        "OMA.Mo212974.nextCub",
+        "OMA.Mo212974.nextCub_boundary",
+        "OMA.Mo212974.normalized_top_null",
+        "OMA.Mo212974.reduce_square",
+        "OMA.Mo212974.relative_full",
+        "OMA.Mo212974.sideF",
+        "OMA.Mo212974.topF",
+        "OMA.Mo212974.zero_boundary_empty"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.hurewicz_weak_surj",
+      "kind": "theorem",
+      "statement": "∀ {X Y : TopCat} {p : X ⟶ Y}, OMA.Mo212974.H p → OMA.Mo212974.W p → Function.Surjective ⇑(TopCat.Hom.hom p)",
+      "deps": [
+        "OMA.Mo212974.H",
+        "OMA.Mo212974.W",
+        "OMA.Mo212974.cylCHLP_small"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.inclNew",
+      "kind": "def",
+      "statement": "{X Y : TopCat} → {p : X ⟶ Y} → (s : OMA.Mo212974.Cell p) → { z // z ∉ Cube.boundary (Fin s.n) } → OMA.Mo212974.Attach p",
+      "deps": [
+        "OMA.Mo212974.Attach",
+        "OMA.Mo212974.Cell",
+        "OMA.Mo212974.Cell.n",
+        "OMA.Mo212974.Cub"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.inclNew_closed",
+      "kind": "theorem",
+      "statement": "∀ {X Y : TopCat} {p : X ⟶ Y} (s : OMA.Mo212974.Cell p) (z : { z // z ∉ Cube.boundary (Fin s.n) }),\n  IsClosed {OMA.Mo212974.inclNew s z}",
+      "deps": [
+        "OMA.Mo212974.Attach",
+        "OMA.Mo212974.Cell",
+        "OMA.Mo212974.Cell.attaching",
+        "OMA.Mo212974.Cell.n",
+        "OMA.Mo212974.Cub",
+        "OMA.Mo212974.attach_closed",
+        "OMA.Mo212974.cellMap",
+        "OMA.Mo212974.cellMap_bd",
+        "OMA.Mo212974.cellMap_int",
+        "OMA.Mo212974.inclNew",
+        "OMA.Mo212974.inclOld",
+        "OMA.Mo212974.instTopologicalSpaceAttach"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.inclOld",
+      "kind": "def",
+      "statement": "{X Y : TopCat} → {p : X ⟶ Y} → ↑X → OMA.Mo212974.Attach p",
+      "deps": [
+        "OMA.Mo212974.Attach",
+        "OMA.Mo212974.Cell",
+        "OMA.Mo212974.Cell.n",
+        "OMA.Mo212974.Cub"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.inclOld_closedEmb",
+      "kind": "theorem",
+      "statement": "∀ {X Y : TopCat} (p : X ⟶ Y), IsClosedEmbedding OMA.Mo212974.inclOld",
+      "deps": [
+        "OMA.Mo212974.Attach",
+        "OMA.Mo212974.Cell",
+        "OMA.Mo212974.Cell.attaching",
+        "OMA.Mo212974.Cell.n",
+        "OMA.Mo212974.Cub",
+        "OMA.Mo212974.attach_closed",
+        "OMA.Mo212974.boundary_closed",
+        "OMA.Mo212974.cellMap",
+        "OMA.Mo212974.cellMap_bd",
+        "OMA.Mo212974.cellMap_int",
+        "OMA.Mo212974.inclNew",
+        "OMA.Mo212974.inclOld",
+        "OMA.Mo212974.inclOld_cont",
+        "OMA.Mo212974.instTopologicalSpaceAttach"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.inclOld_cont",
+      "kind": "theorem",
+      "statement": "∀ {X Y : TopCat} {p : X ⟶ Y}, Continuous OMA.Mo212974.inclOld",
+      "deps": [
+        "OMA.Mo212974.Attach",
+        "OMA.Mo212974.Cell",
+        "OMA.Mo212974.attachPart",
+        "OMA.Mo212974.inclOld",
+        "OMA.Mo212974.instTopologicalSpaceAttach"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.indiscrete_two",
+      "kind": "theorem",
+      "statement": "∀ (a b : ↑OMA.Mo212974.Two), Inseparable a b",
+      "deps": [
+        "OMA.Mo212974.Two",
+        "OMA.Mo212974.instIndiscreteTopologyTwoPt",
+        "OMA.Mo212974.instTopologicalSpaceTwoPt"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.induced_surj_weak",
+      "kind": "theorem",
+      "statement": "∀ {X Y : TopCat} (q : X ⟶ Y),\n  IsInducing ⇑(TopCat.Hom.hom q) → Function.Surjective ⇑(TopCat.Hom.hom q) → OMA.Mo212974.W q",
+      "deps": [
+        "OMA.Mo212974.W",
+        "OMA.Mo212974.continuous_choose"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.instIndiscreteTopologyTwoPt",
+      "kind": "theorem",
+      "statement": "IndiscreteTopology OMA.Mo212974.TwoPt",
+      "deps": [
+        "OMA.Mo212974.TwoPt",
+        "OMA.Mo212974.instTopologicalSpaceTwoPt"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.instTopologicalSpaceAttach",
+      "kind": "def",
+      "statement": "{X Y : TopCat} → {p : X ⟶ Y} → TopologicalSpace (OMA.Mo212974.Attach p)",
+      "deps": [
+        "OMA.Mo212974.Attach",
+        "OMA.Mo212974.Cell",
+        "OMA.Mo212974.attachPart"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.instTopologicalSpaceTwoPt",
+      "kind": "def",
+      "statement": "TopologicalSpace OMA.Mo212974.TwoPt",
+      "deps": [
+        "OMA.Mo212974.TwoPt"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.lerpCub",
+      "kind": "def",
+      "statement": "{J : Type u_1} → ↑I → ↑I × OMA.Mo212974.Cub J → ↑I × OMA.Mo212974.Cub J → ↑I × OMA.Mo212974.Cub J",
+      "deps": [
+        "OMA.Mo212974.Cub",
+        "OMA.Mo212974.lerpI"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.lerpCub_cont",
+      "kind": "theorem",
+      "statement": "∀ {J : Type u_1}, Continuous fun z => OMA.Mo212974.lerpCub z.1 z.2.1 z.2.2",
+      "deps": [
+        "OMA.Mo212974.Cub",
+        "OMA.Mo212974.lerpCub",
+        "OMA.Mo212974.lerpI",
+        "OMA.Mo212974.lerpI_cont"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.lerpCub_one",
+      "kind": "theorem",
+      "statement": "∀ {J : Type u_1} (a b : ↑I × OMA.Mo212974.Cub J), OMA.Mo212974.lerpCub 1 a b = b",
+      "deps": [
+        "OMA.Mo212974.Cub",
+        "OMA.Mo212974.lerpCub",
+        "OMA.Mo212974.lerpI_one"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.lerpCub_same",
+      "kind": "theorem",
+      "statement": "∀ {J : Type u_1} (t : ↑I) (a : ↑I × OMA.Mo212974.Cub J), OMA.Mo212974.lerpCub t a a = a",
+      "deps": [
+        "OMA.Mo212974.Cub",
+        "OMA.Mo212974.lerpCub",
+        "OMA.Mo212974.lerpI_same"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.lerpCub_zero",
+      "kind": "theorem",
+      "statement": "∀ {J : Type u_1} (a b : ↑I × OMA.Mo212974.Cub J), OMA.Mo212974.lerpCub 0 a b = a",
+      "deps": [
+        "OMA.Mo212974.Cub",
+        "OMA.Mo212974.lerpCub",
+        "OMA.Mo212974.lerpI_zero"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.lerpI",
+      "kind": "def",
+      "statement": "↑I → ↑I → ↑I → ↑I",
+      "deps": []
+    },
+    {
+      "id": "OMA.Mo212974.lerpI_cont",
+      "kind": "theorem",
+      "statement": "Continuous fun z => OMA.Mo212974.lerpI z.1 z.2.1 z.2.2",
+      "deps": [
+        "OMA.Mo212974.lerpI"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.lerpI_one",
+      "kind": "theorem",
+      "statement": "∀ (a b : ↑I), OMA.Mo212974.lerpI 1 a b = b",
+      "deps": [
+        "OMA.Mo212974.lerpI"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.lerpI_same",
+      "kind": "theorem",
+      "statement": "∀ (t a : ↑I), OMA.Mo212974.lerpI t a a = a",
+      "deps": [
+        "OMA.Mo212974.lerpI"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.lerpI_zero",
+      "kind": "theorem",
+      "statement": "∀ (a b : ↑I), OMA.Mo212974.lerpI 0 a b = a",
+      "deps": [
+        "OMA.Mo212974.lerpI"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.lift_const_boundary",
+      "kind": "theorem",
+      "statement": "∀ {X Y : TopCat} {p : X ⟶ Y},\n  OMA.Mo212974.H p →\n    OMA.Mo212974.W p →\n      ∀ {n : ℕ},\n        0 < n →\n          ∀ (x : ↑X) (b : C(OMA.Mo212974.Cub (Fin n), ↑Y)),\n            (∀ z ∈ Cube.boundary (Fin n), b z = (TopCat.Hom.hom p) x) →\n              ∃ L,\n                (∀ z ∈ Cube.boundary (Fin n), L z = x) ∧\n                  ∀ (z : OMA.Mo212974.Cub (Fin n)), (TopCat.Hom.hom p) (L z) = b z",
+      "deps": [
+        "OMA.Mo212974.Cub",
+        "OMA.Mo212974.H",
+        "OMA.Mo212974.W",
+        "OMA.Mo212974.relative_cub"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.lift_delayed",
+      "kind": "theorem",
+      "statement": "∀ {D : Type u_1} [inst : TopologicalSpace D] {X Y : TopCat} {p : X ⟶ Y},\n  OMA.Mo212974.CHLP D p →\n    ∀ (d : C(D, ↑I)) (a : C(D, ↑X)) (K : C(↑I × D, ↑Y)),\n      (∀ (x : D), (TopCat.Hom.hom p) (a x) = K (0, x)) →\n        (∀ (x : D), d x = 0 → ∀ (t : ↑I), K (t, x) = K (0, x)) →\n          ∃ l, (∀ (x : D), (TopCat.Hom.hom p) (l x) = K (1, x)) ∧ ∀ (x : D), d x = 0 → l x = a x",
+      "deps": [
+        "OMA.Mo212974.CHLP",
+        "OMA.Mo212974.delay"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.lift_full_of_cub",
+      "kind": "theorem",
+      "statement": "∀ {X Y : TopCat} {p : X ⟶ Y},\n  OMA.Mo212974.cubRLP p → ∀ (n : ℕ), OMA.Mo212974.DiskLift (OMA.Mo212974.full (Cube.boundary (Fin n))) p",
+      "deps": [
+        "OMA.Mo212974.DiskLift",
+        "OMA.Mo212974.DiskLift.transport",
+        "OMA.Mo212974.cubRLP",
+        "OMA.Mo212974.full",
+        "OMA.Mo212974.nextCub",
+        "OMA.Mo212974.nextCub_boundary"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.mapLoop",
+      "kind": "def",
+      "statement": "{J : Type u_1} →\n  {X : Type u_2} →\n    {Y : Type u_3} →\n      [inst : TopologicalSpace X] →\n        [inst_1 : TopologicalSpace Y] → (f : C(X, Y)) → {x : X} → ↑(GenLoop J X x) → ↑(GenLoop J Y (f x))",
+      "deps": []
+    },
+    {
+      "id": "OMA.Mo212974.mixed_lt_new",
+      "kind": "theorem",
+      "statement": "mixedCofibrations < (OMA.Mo212974.newFib ⊓ OMA.Mo212974.W).llp",
+      "deps": [
+        "OMA.Mo212974.H",
+        "OMA.Mo212974.One",
+        "OMA.Mo212974.Two",
+        "OMA.Mo212974.W",
+        "OMA.Mo212974.fold",
+        "OMA.Mo212974.fold_new_cof",
+        "OMA.Mo212974.fold_not_mixed",
+        "OMA.Mo212974.newFib"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.mooreDial",
+      "kind": "def",
+      "statement": "{X Y : TopCat} → (f : X ⟶ Y) → C(OMA.Mo212974.Moore f, ↑I)",
+      "deps": [
+        "OMA.Mo212974.Moore"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.mooreDial_zero",
+      "kind": "theorem",
+      "statement": "∀ {X Y : TopCat} (f : X ⟶ Y) (z : OMA.Mo212974.Moore f), (OMA.Mo212974.mooreDial f) z = 0 → (↑z).2.1 = 0",
+      "deps": [
+        "OMA.Mo212974.Moore",
+        "OMA.Mo212974.mooreDial"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.mooreHom",
+      "kind": "def",
+      "statement": "{X Y : TopCat} → (f : X ⟶ Y) → C(↑I × OMA.Mo212974.Moore f, OMA.Mo212974.Moore f)",
+      "deps": [
+        "OMA.Mo212974.Moore",
+        "OMA.Mo212974.mooreShort",
+        "OMA.Mo212974.mooreTrunc",
+        "OMA.Mo212974.mooreTrunc_cont"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.mooreHom_fix",
+      "kind": "theorem",
+      "statement": "∀ {X Y : TopCat} (f : X ⟶ Y) (t : ↑I) (x : ↑X),\n  (OMA.Mo212974.mooreHom f) (t, (TopCat.Hom.hom (OMA.Mo212974.mooreIn f)) x) =\n    (TopCat.Hom.hom (OMA.Mo212974.mooreIn f)) x",
+      "deps": [
+        "OMA.Mo212974.Moore",
+        "OMA.Mo212974.mooreHom",
+        "OMA.Mo212974.mooreIn"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.mooreHom_one",
+      "kind": "theorem",
+      "statement": "∀ {X Y : TopCat} (f : X ⟶ Y) (z : OMA.Mo212974.Moore f), (OMA.Mo212974.mooreHom f) (1, z) = z",
+      "deps": [
+        "OMA.Mo212974.Moore",
+        "OMA.Mo212974.mooreHom",
+        "OMA.Mo212974.mooreTrunc"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.mooreHom_zero",
+      "kind": "theorem",
+      "statement": "∀ {X Y : TopCat} (f : X ⟶ Y) (z : OMA.Mo212974.Moore f),\n  (OMA.Mo212974.mooreHom f) (0, z) = (TopCat.Hom.hom (OMA.Mo212974.mooreIn f)) (↑z).1",
+      "deps": [
+        "OMA.Mo212974.Moore",
+        "OMA.Mo212974.mooreHom",
+        "OMA.Mo212974.mooreIn",
+        "OMA.Mo212974.mooreTrunc"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.mooreIn",
+      "kind": "def",
+      "statement": "{X Y : TopCat} → (f : X ⟶ Y) → X ⟶ TopCat.of (OMA.Mo212974.Moore f)",
+      "deps": [
+        "OMA.Mo212974.Moore"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.mooreIn_llp",
+      "kind": "theorem",
+      "statement": "∀ {X Y : TopCat} (f : X ⟶ Y), OMA.Mo212974.H.llp (OMA.Mo212974.mooreIn f)",
+      "deps": [
+        "OMA.Mo212974.H",
+        "OMA.Mo212974.Moore",
+        "OMA.Mo212974.cylCHLP",
+        "OMA.Mo212974.lift_delayed",
+        "OMA.Mo212974.mooreDial",
+        "OMA.Mo212974.mooreDial_zero",
+        "OMA.Mo212974.mooreHom",
+        "OMA.Mo212974.mooreHom_fix",
+        "OMA.Mo212974.mooreHom_one",
+        "OMA.Mo212974.mooreHom_zero",
+        "OMA.Mo212974.mooreIn",
+        "OMA.Mo212974.moore_len_zero"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.mooreIn_weak",
+      "kind": "theorem",
+      "statement": "∀ {X Y : TopCat} (f : X ⟶ Y), OMA.Mo212974.W (OMA.Mo212974.mooreIn f)",
+      "deps": [
+        "OMA.Mo212974.Moore",
+        "OMA.Mo212974.W",
+        "OMA.Mo212974.mooreHom",
+        "OMA.Mo212974.mooreHom_fix",
+        "OMA.Mo212974.mooreHom_one",
+        "OMA.Mo212974.mooreHom_zero",
+        "OMA.Mo212974.mooreIn",
+        "OMA.Mo212974.weak_deform"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.mooreOut",
+      "kind": "def",
+      "statement": "{X Y : TopCat} → (f : X ⟶ Y) → TopCat.of (OMA.Mo212974.Moore f) ⟶ Y",
+      "deps": [
+        "OMA.Mo212974.Moore"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.mooreOut_hurewicz",
+      "kind": "theorem",
+      "statement": "∀ {X Y : TopCat} (f : X ⟶ Y), OMA.Mo212974.H (OMA.Mo212974.mooreOut f)",
+      "deps": [
+        "OMA.Mo212974.H",
+        "OMA.Mo212974.Moore",
+        "OMA.Mo212974.appendTime",
+        "OMA.Mo212974.appendTime_cont",
+        "OMA.Mo212974.appendTime_eq",
+        "OMA.Mo212974.appendTime_tzero",
+        "OMA.Mo212974.appendTime_zero",
+        "OMA.Mo212974.cylinder_iff",
+        "OMA.Mo212974.mooreOut"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.mooreShort",
+      "kind": "def",
+      "statement": "{X Y : TopCat} → {f : X ⟶ Y} → ↑I → OMA.Mo212974.Moore f → C(ℝ, ↑Y)",
+      "deps": [
+        "OMA.Mo212974.Moore",
+        "OMA.Mo212974.mooreTrunc"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.mooreTrunc",
+      "kind": "def",
+      "statement": "{X Y : TopCat} → {f : X ⟶ Y} → ↑I → OMA.Mo212974.Moore f → NNReal",
+      "deps": [
+        "OMA.Mo212974.Moore"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.mooreTrunc_cont",
+      "kind": "theorem",
+      "statement": "∀ {X Y : TopCat} {f : X ⟶ Y}, Continuous fun z => OMA.Mo212974.mooreTrunc z.1 z.2",
+      "deps": [
+        "OMA.Mo212974.Moore",
+        "OMA.Mo212974.mooreTrunc"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.moore_len_zero",
+      "kind": "theorem",
+      "statement": "∀ {X Y : TopCat} (f : X ⟶ Y) (z : OMA.Mo212974.Moore f),\n  (↑z).2.1 = 0 → z = (TopCat.Hom.hom (OMA.Mo212974.mooreIn f)) (↑z).1",
+      "deps": [
+        "OMA.Mo212974.Moore",
+        "OMA.Mo212974.mooreIn"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.newFib",
+      "kind": "def",
+      "statement": "MorphismProperty TopCat",
+      "deps": [
+        "OMA.Mo212974.H",
+        "OMA.Mo212974.One",
+        "OMA.Mo212974.Two",
+        "OMA.Mo212974.fold"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.newModel",
+      "kind": "def",
+      "statement": "ModelCategory TopCat",
+      "deps": [
+        "OMA.Mo212974.H",
+        "OMA.Mo212974.NewCof",
+        "OMA.Mo212974.One",
+        "OMA.Mo212974.Two",
+        "OMA.Mo212974.W",
+        "OMA.Mo212974.factor_newCof",
+        "OMA.Mo212974.factor_newFib",
+        "OMA.Mo212974.fold",
+        "OMA.Mo212974.newFib",
+        "OMA.Mo212974.new_triv_lift",
+        "OMA.Mo212974.weak_retract",
+        "OMA.Mo212974.weak_two_three"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.new_triv_lift",
+      "kind": "theorem",
+      "statement": "∀ {A B X Y : TopCat} {i : A ⟶ B} {p : X ⟶ Y},\n  OMA.Mo212974.NewCof i → OMA.Mo212974.W i → OMA.Mo212974.newFib p → HasLiftingProperty i p",
+      "deps": [
+        "OMA.Mo212974.NewCof",
+        "OMA.Mo212974.W",
+        "OMA.Mo212974.factor_newFib",
+        "OMA.Mo212974.newFib",
+        "OMA.Mo212974.weak_cancel_left"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.nextCub",
+      "kind": "def",
+      "statement": "(n : ℕ) → OMA.Mo212974.Cub (Fin (n + 1)) ≃ₜ ↑I × OMA.Mo212974.Cub (Fin n)",
+      "deps": [
+        "OMA.Mo212974.Cub",
+        "OMA.Mo212974.optionCub"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.nextCub_boundary",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (x : OMA.Mo212974.Cub (Fin (n + 1))),\n  x ∈ Cube.boundary (Fin (n + 1)) ↔ (OMA.Mo212974.nextCub n) x ∈ OMA.Mo212974.full (Cube.boundary (Fin n))",
+      "deps": [
+        "OMA.Mo212974.Cub",
+        "OMA.Mo212974.full",
+        "OMA.Mo212974.nextCub",
+        "OMA.Mo212974.optionCub",
+        "OMA.Mo212974.optionCub_boundary"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.normalized_top_null",
+      "kind": "theorem",
+      "statement": "∀ {X Y : TopCat} {p : X ⟶ Y},\n  OMA.Mo212974.W p →\n    ∀ (n : ℕ) (a : C(↑(OMA.Mo212974.full (Cube.boundary (Fin n))), ↑X)) (b : C(↑I × OMA.Mo212974.Cub (Fin n), ↑Y)),\n      (∀ (z : ↑(OMA.Mo212974.full (Cube.boundary (Fin n)))), (TopCat.Hom.hom p) (a z) = b ↑z) →\n        ∀ (x : ↑X),\n          (∀ (z : Fin n → ↑I), a (OMA.Mo212974.botF (Cube.boundary (Fin n)) z) = x) →\n            (∀ (t : ↑I) (z : ↑(Cube.boundary (Fin n))), a (OMA.Mo212974.sideF (Cube.boundary (Fin n)) t z) = x) →\n              ∃ T,\n                (∀ (z : OMA.Mo212974.Cub (Fin n)), T (0, z) = a (OMA.Mo212974.topF (Cube.boundary (Fin n)) z)) ∧\n                  (∀ (z : OMA.Mo212974.Cub (Fin n)), T (1, z) = x) ∧\n                    ∀ (t : ↑I) (z : ↑(Cube.boundary (Fin n))), T (t, ↑z) = x",
+      "deps": [
+        "OMA.Mo212974.Cub",
+        "OMA.Mo212974.W",
+        "OMA.Mo212974.botF",
+        "OMA.Mo212974.full",
+        "OMA.Mo212974.sideF",
+        "OMA.Mo212974.topF",
+        "OMA.Mo212974.zero_boundary_empty"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.optionCub",
+      "kind": "def",
+      "statement": "(J : Type u_1) → OMA.Mo212974.Cub (Option J) ≃ₜ ↑I × OMA.Mo212974.Cub J",
+      "deps": [
+        "OMA.Mo212974.Cub"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.optionCub_boundary",
+      "kind": "theorem",
+      "statement": "∀ {J : Type u_1} (a : OMA.Mo212974.Cub (Option J)),\n  a ∈ Cube.boundary (Option J) ↔ (OMA.Mo212974.optionCub J) a ∈ OMA.Mo212974.full (Cube.boundary J)",
+      "deps": [
+        "OMA.Mo212974.Cub",
+        "OMA.Mo212974.full",
+        "OMA.Mo212974.optionCub"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.paste_two",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} {B : Type u_2} {D : Type u_3} {Y : Type u_4} [inst : TopologicalSpace A] [inst_1 : TopologicalSpace B]\n  [inst_2 : TopologicalSpace D] [inst_3 : TopologicalSpace Y] (i : A → D) (j : B → D),\n  IsClosedEmbedding i →\n    IsClosedEmbedding j →\n      (∀ (d : D), d ∈ Set.range i ∨ d ∈ Set.range j) →\n        ∀ (a : C(A, Y)) (b : C(B, Y)),\n          (∀ (x : A) (y : B), i x = j y → a x = b y) → ∃ f, (∀ (x : A), f (i x) = a x) ∧ ∀ (y : B), f (j y) = b y",
+      "deps": []
+    },
+    {
+      "id": "OMA.Mo212974.reduce_square",
+      "kind": "theorem",
+      "statement": "∀ {D : Type u_1} [inst : TopologicalSpace D] {X Y : TopCat} {p : X ⟶ Y} {S : Set D} (R : OMA.Mo212974.FrontRet S),\n  OMA.Mo212974.RelCHLP S p →\n    ∀ (a : C(↑S, ↑X)) (b : C(D, ↑Y)),\n      (∀ (z : ↑S), (TopCat.Hom.hom p) (a z) = b ↑z) →\n        ∀ (A : C(↑I × ↑S, ↑X)),\n          (∀ (z : ↑S), A (0, z) = a z) →\n            (∀ (B : C(↑I × D, ↑Y)),\n                (∀ (z : D), B (0, z) = b z) →\n                  (∀ (t : ↑I) (z : ↑S), B (t, ↑z) = (TopCat.Hom.hom p) (A (t, z))) →\n                    ∃ L, (∀ (z : ↑S), L ↑z = A (1, z)) ∧ ∀ (z : D), (TopCat.Hom.hom p) (L z) = B (1, z)) →\n              ∃ L, (∀ (z : ↑S), L ↑z = a z) ∧ ∀ (z : D), (TopCat.Hom.hom p) (L z) = b z",
+      "deps": [
+        "OMA.Mo212974.FrontRet",
+        "OMA.Mo212974.RelCHLP",
+        "OMA.Mo212974.front_extend"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.relative_cub",
+      "kind": "theorem",
+      "statement": "∀ {J : Type} [Fintype J] {X Y : TopCat} {p : X ⟶ Y}, OMA.Mo212974.H p → OMA.Mo212974.RelCHLP (Cube.boundary J) p",
+      "deps": [
+        "OMA.Mo212974.Cub",
+        "OMA.Mo212974.H",
+        "OMA.Mo212974.RelCHLP",
+        "OMA.Mo212974.cubDial",
+        "OMA.Mo212974.cubDial_zero",
+        "OMA.Mo212974.cubFrontRet",
+        "OMA.Mo212974.cubFront_fix",
+        "OMA.Mo212974.cubHEP",
+        "OMA.Mo212974.cylCHLP_small",
+        "OMA.Mo212974.front",
+        "OMA.Mo212974.front_extend",
+        "OMA.Mo212974.lerpCub",
+        "OMA.Mo212974.lerpCub_cont",
+        "OMA.Mo212974.lerpCub_one",
+        "OMA.Mo212974.lerpCub_same",
+        "OMA.Mo212974.lerpCub_zero",
+        "OMA.Mo212974.lift_delayed"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.relative_full",
+      "kind": "theorem",
+      "statement": "∀ {J : Type} [Fintype J] {X Y : TopCat} {p : X ⟶ Y},\n  OMA.Mo212974.H p → OMA.Mo212974.RelCHLP (OMA.Mo212974.full (Cube.boundary J)) p",
+      "deps": [
+        "OMA.Mo212974.H",
+        "OMA.Mo212974.RelCHLP",
+        "OMA.Mo212974.RelCHLP.transport",
+        "OMA.Mo212974.full",
+        "OMA.Mo212974.optionCub",
+        "OMA.Mo212974.optionCub_boundary",
+        "OMA.Mo212974.relative_cub"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.seqRange",
+      "kind": "def",
+      "statement": "(F : ℕ ⥤ TopCat) → ℕ → Set ↑(Limits.colimit F)",
+      "deps": []
+    },
+    {
+      "id": "OMA.Mo212974.seqRange_mono",
+      "kind": "theorem",
+      "statement": "∀ (F : ℕ ⥤ TopCat), Monotone (OMA.Mo212974.seqRange F)",
+      "deps": [
+        "OMA.Mo212974.seqRange",
+        "OMA.Mo212974.seq_ι_eq"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.seq_compact_stage",
+      "kind": "theorem",
+      "statement": "∀ (F : ℕ ⥤ TopCat),\n  (∀ (n : ℕ), IsClosedEmbedding ⇑(TopCat.Hom.hom (F.map (homOfLE ⋯)))) →\n    (∀ (n : ℕ), ∀ x ∉ Set.range ⇑(TopCat.Hom.hom (F.map (homOfLE ⋯))), IsClosed {x}) →\n      ∀ {S : Set ↑(Limits.colimit F)}, IsCompact S → ∃ n, S ⊆ OMA.Mo212974.seqRange F n",
+      "deps": [
+        "OMA.Mo212974.seqRange",
+        "OMA.Mo212974.seqRange_mono",
+        "OMA.Mo212974.seq_finite_stage",
+        "OMA.Mo212974.seq_ι_emb",
+        "OMA.Mo212974.seq_ι_eq"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.seq_factor_compact",
+      "kind": "theorem",
+      "statement": "∀ (F : ℕ ⥤ TopCat),\n  (∀ (n : ℕ), IsClosedEmbedding ⇑(TopCat.Hom.hom (F.map (homOfLE ⋯)))) →\n    (∀ (n : ℕ), ∀ x ∉ Set.range ⇑(TopCat.Hom.hom (F.map (homOfLE ⋯))), IsClosed {x}) →\n      ∀ {D : Type u_1} [inst : TopologicalSpace D] [CompactSpace D] (a : C(D, ↑(Limits.colimit F))),\n        ∃ n b, ∀ (d : D), (TopCat.Hom.hom (Limits.colimit.ι F n)) (b d) = a d",
+      "deps": [
+        "OMA.Mo212974.continuous_choose",
+        "OMA.Mo212974.seqRange",
+        "OMA.Mo212974.seq_compact_stage",
+        "OMA.Mo212974.seq_ι_emb"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.seq_finite_stage",
+      "kind": "theorem",
+      "statement": "∀ (F : ℕ ⥤ TopCat) {S : Set ↑(Limits.colimit F)}, S.Finite → ∃ n, S ⊆ OMA.Mo212974.seqRange F n",
+      "deps": [
+        "OMA.Mo212974.seqRange",
+        "OMA.Mo212974.seqRange_mono"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.seq_llp",
+      "kind": "theorem",
+      "statement": "∀ {F : ℕ ⥤ TopCat} (P : MorphismProperty TopCat), (∀ (n : ℕ), P.llp (F.map (homOfLE ⋯))) → P.llp (Limits.colimit.ι F 0)",
+      "deps": []
+    },
+    {
+      "id": "OMA.Mo212974.seq_map_closed",
+      "kind": "theorem",
+      "statement": "∀ {F : ℕ ⥤ TopCat},\n  (∀ (n : ℕ), IsClosedEmbedding ⇑(TopCat.Hom.hom (F.map (homOfLE ⋯)))) →\n    ∀ {m n : ℕ} (h : m ≤ n), IsClosedEmbedding ⇑(TopCat.Hom.hom (F.map (homOfLE h)))",
+      "deps": []
+    },
+    {
+      "id": "OMA.Mo212974.seq_ι_emb",
+      "kind": "theorem",
+      "statement": "∀ (F : ℕ ⥤ TopCat),\n  (∀ (n : ℕ), IsClosedEmbedding ⇑(TopCat.Hom.hom (F.map (homOfLE ⋯)))) →\n    ∀ (n : ℕ), IsClosedEmbedding ⇑(TopCat.Hom.hom (Limits.colimit.ι F n))",
+      "deps": [
+        "OMA.Mo212974.seq_map_closed",
+        "OMA.Mo212974.seq_ι_eq"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.seq_ι_eq",
+      "kind": "theorem",
+      "statement": "∀ (F : ℕ ⥤ TopCat) {m n : ℕ} (h : m ≤ n) (x : ↑(F.obj m)),\n  (TopCat.Hom.hom (Limits.colimit.ι F m)) x =\n    (TopCat.Hom.hom (Limits.colimit.ι F n)) ((TopCat.Hom.hom (F.map (homOfLE h))) x)",
+      "deps": []
+    },
+    {
+      "id": "OMA.Mo212974.sideF",
+      "kind": "def",
+      "statement": "{D : Type u_1} → (S : Set D) → ↑I → ↑S → ↑(OMA.Mo212974.full S)",
+      "deps": [
+        "OMA.Mo212974.full"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.sideVal",
+      "kind": "def",
+      "statement": "{J : Type u_1} → Option J → ↑I × OMA.Mo212974.Cub J → ℝ",
+      "deps": [
+        "OMA.Mo212974.Cub"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.sideVal_cont",
+      "kind": "theorem",
+      "statement": "∀ {J : Type u_1} (i : Option J), Continuous (OMA.Mo212974.sideVal i)",
+      "deps": [
+        "OMA.Mo212974.Cub",
+        "OMA.Mo212974.sideVal"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.sideVal_le",
+      "kind": "theorem",
+      "statement": "∀ {J : Type u_1} [inst : Fintype J] (i : Option J) (z : ↑I × OMA.Mo212974.Cub J),\n  OMA.Mo212974.sideVal i z ≤ OMA.Mo212974.sidesMax z",
+      "deps": [
+        "OMA.Mo212974.Cub",
+        "OMA.Mo212974.sideVal",
+        "OMA.Mo212974.sidesMax"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.sidesMax",
+      "kind": "def",
+      "statement": "{J : Type u_1} → [Fintype J] → ↑I × OMA.Mo212974.Cub J → ℝ",
+      "deps": [
+        "OMA.Mo212974.Cub",
+        "OMA.Mo212974.sideVal"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.sidesMax_cont",
+      "kind": "theorem",
+      "statement": "∀ {J : Type u_1} [inst : Fintype J], Continuous OMA.Mo212974.sidesMax",
+      "deps": [
+        "OMA.Mo212974.Cub",
+        "OMA.Mo212974.sideVal",
+        "OMA.Mo212974.sideVal_cont",
+        "OMA.Mo212974.sidesMax"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.sidesMax_le_one",
+      "kind": "theorem",
+      "statement": "∀ {J : Type u_1} [inst : Fintype J] (z : ↑I × OMA.Mo212974.Cub J), OMA.Mo212974.sidesMax z ≤ 1",
+      "deps": [
+        "OMA.Mo212974.Cub",
+        "OMA.Mo212974.sideVal",
+        "OMA.Mo212974.sidesMax"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.sidesMax_pos",
+      "kind": "theorem",
+      "statement": "∀ {J : Type u_1} [inst : Fintype J] (z : ↑I × OMA.Mo212974.Cub J), 0 < OMA.Mo212974.sidesMax z",
+      "deps": [
+        "OMA.Mo212974.Cub",
+        "OMA.Mo212974.sideVal",
+        "OMA.Mo212974.sideVal_le",
+        "OMA.Mo212974.sidesMax"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.stageF",
+      "kind": "def",
+      "statement": "{X Y : TopCat} → (X ⟶ Y) → ℕ ⥤ TopCat",
+      "deps": [
+        "OMA.Mo212974.Stage.map",
+        "OMA.Mo212974.Stage.pt",
+        "OMA.Mo212974.stageIn",
+        "OMA.Mo212974.stages"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.stageF_closed",
+      "kind": "theorem",
+      "statement": "∀ {X Y : TopCat} (f : X ⟶ Y) (n : ℕ), IsClosedEmbedding ⇑(TopCat.Hom.hom ((OMA.Mo212974.stageF f).map (homOfLE ⋯)))",
+      "deps": [
+        "OMA.Mo212974.Stage.map",
+        "OMA.Mo212974.Stage.pt",
+        "OMA.Mo212974.inclOld_closedEmb",
+        "OMA.Mo212974.stageF",
+        "OMA.Mo212974.stageF_succ",
+        "OMA.Mo212974.stageIn",
+        "OMA.Mo212974.stages"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.stageF_fresh",
+      "kind": "theorem",
+      "statement": "∀ {X Y : TopCat} (f : X ⟶ Y) (n : ℕ),\n  ∀ z ∉ Set.range ⇑(TopCat.Hom.hom ((OMA.Mo212974.stageF f).map (homOfLE ⋯))), IsClosed {z}",
+      "deps": [
+        "OMA.Mo212974.Attach",
+        "OMA.Mo212974.Cell",
+        "OMA.Mo212974.Cell.n",
+        "OMA.Mo212974.Cub",
+        "OMA.Mo212974.Stage.map",
+        "OMA.Mo212974.Stage.pt",
+        "OMA.Mo212974.inclNew_closed",
+        "OMA.Mo212974.instTopologicalSpaceAttach",
+        "OMA.Mo212974.stageF",
+        "OMA.Mo212974.stageF_succ",
+        "OMA.Mo212974.stageIn",
+        "OMA.Mo212974.stages"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.stageF_succ",
+      "kind": "theorem",
+      "statement": "∀ {X Y : TopCat} (f : X ⟶ Y) (n : ℕ),\n  (OMA.Mo212974.stageF f).map (homOfLE ⋯) = OMA.Mo212974.stageIn (OMA.Mo212974.stages f n).map",
+      "deps": [
+        "OMA.Mo212974.Stage.map",
+        "OMA.Mo212974.Stage.pt",
+        "OMA.Mo212974.stageF",
+        "OMA.Mo212974.stageIn",
+        "OMA.Mo212974.stages"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.stageIn",
+      "kind": "def",
+      "statement": "{X Y : TopCat} → (p : X ⟶ Y) → X ⟶ TopCat.of (OMA.Mo212974.Attach p)",
+      "deps": [
+        "OMA.Mo212974.Attach",
+        "OMA.Mo212974.inclOld",
+        "OMA.Mo212974.inclOld_cont",
+        "OMA.Mo212974.instTopologicalSpaceAttach"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.stageOut",
+      "kind": "def",
+      "statement": "{X Y : TopCat} → (p : X ⟶ Y) → TopCat.of (OMA.Mo212974.Attach p) ⟶ Y",
+      "deps": [
+        "OMA.Mo212974.Attach",
+        "OMA.Mo212974.Cell.comm",
+        "OMA.Mo212974.Cell.down",
+        "OMA.Mo212974.attachDesc",
+        "OMA.Mo212974.instTopologicalSpaceAttach"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.stageOut_cell",
+      "kind": "theorem",
+      "statement": "∀ {X Y : TopCat} {p : X ⟶ Y} (s : OMA.Mo212974.Cell p) (z : OMA.Mo212974.Cub (Fin s.n)),\n  (TopCat.Hom.hom (OMA.Mo212974.stageOut p)) (OMA.Mo212974.cellMap s z) = s.down z",
+      "deps": [
+        "OMA.Mo212974.Attach",
+        "OMA.Mo212974.Cell",
+        "OMA.Mo212974.Cell.comm",
+        "OMA.Mo212974.Cell.down",
+        "OMA.Mo212974.Cell.n",
+        "OMA.Mo212974.Cub",
+        "OMA.Mo212974.attachDesc_cell",
+        "OMA.Mo212974.cellMap",
+        "OMA.Mo212974.instTopologicalSpaceAttach",
+        "OMA.Mo212974.stageOut"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.stage_llp",
+      "kind": "theorem",
+      "statement": "∀ {X Y : TopCat} (p : X ⟶ Y), OMA.Mo212974.cubRLP.llp (OMA.Mo212974.stageIn p)",
+      "deps": [
+        "OMA.Mo212974.Attach",
+        "OMA.Mo212974.Cell",
+        "OMA.Mo212974.Cell.attaching",
+        "OMA.Mo212974.Cell.n",
+        "OMA.Mo212974.Cub",
+        "OMA.Mo212974.attachDesc",
+        "OMA.Mo212974.cellMap",
+        "OMA.Mo212974.cellMap_bd",
+        "OMA.Mo212974.cellMap_cont",
+        "OMA.Mo212974.cellMap_int",
+        "OMA.Mo212974.cubRLP",
+        "OMA.Mo212974.inclNew",
+        "OMA.Mo212974.inclOld",
+        "OMA.Mo212974.instTopologicalSpaceAttach",
+        "OMA.Mo212974.stageIn"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.stages",
+      "kind": "def",
+      "statement": "{X Y : TopCat} → (X ⟶ Y) → ℕ → OMA.Mo212974.Stage Y",
+      "deps": [
+        "OMA.Mo212974.Stage",
+        "OMA.Mo212974.Stage.mk",
+        "OMA.Mo212974.grow"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.stagesTarget",
+      "kind": "def",
+      "statement": "{X Y : TopCat} → (f : X ⟶ Y) → Limits.Cocone (OMA.Mo212974.stageF f)",
+      "deps": [
+        "OMA.Mo212974.Attach",
+        "OMA.Mo212974.Stage.map",
+        "OMA.Mo212974.Stage.pt",
+        "OMA.Mo212974.instTopologicalSpaceAttach",
+        "OMA.Mo212974.stageF",
+        "OMA.Mo212974.stageF_succ",
+        "OMA.Mo212974.stageIn",
+        "OMA.Mo212974.stageOut",
+        "OMA.Mo212974.stages"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.stages_rlp",
+      "kind": "theorem",
+      "statement": "∀ {X Y : TopCat} (f : X ⟶ Y),\n  OMA.Mo212974.cubRLP (Limits.colimit.desc (OMA.Mo212974.stageF f) (OMA.Mo212974.stagesTarget f))",
+      "deps": [
+        "OMA.Mo212974.Attach",
+        "OMA.Mo212974.Cell",
+        "OMA.Mo212974.Cell.attaching",
+        "OMA.Mo212974.Cell.mk",
+        "OMA.Mo212974.Cell.n",
+        "OMA.Mo212974.Cub",
+        "OMA.Mo212974.Stage.map",
+        "OMA.Mo212974.Stage.pt",
+        "OMA.Mo212974.boundary_closed",
+        "OMA.Mo212974.cellMap",
+        "OMA.Mo212974.cellMap_bd",
+        "OMA.Mo212974.cellMap_cont",
+        "OMA.Mo212974.cubRLP",
+        "OMA.Mo212974.inclOld",
+        "OMA.Mo212974.seq_factor_compact",
+        "OMA.Mo212974.seq_ι_eq",
+        "OMA.Mo212974.stageF",
+        "OMA.Mo212974.stageF_closed",
+        "OMA.Mo212974.stageF_fresh",
+        "OMA.Mo212974.stageF_succ",
+        "OMA.Mo212974.stageIn",
+        "OMA.Mo212974.stageOut_cell",
+        "OMA.Mo212974.stages",
+        "OMA.Mo212974.stagesTarget"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.topF",
+      "kind": "def",
+      "statement": "{D : Type u_1} → (S : Set D) → D → ↑(OMA.Mo212974.full S)",
+      "deps": [
+        "OMA.Mo212974.full"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.weak_cancel_left",
+      "kind": "theorem",
+      "statement": "∀ {X Y Z : TopCat} {f : X ⟶ Y} {g : Y ⟶ Z}, OMA.Mo212974.W f → OMA.Mo212974.W (f ≫ g) → OMA.Mo212974.W g",
+      "deps": [
+        "OMA.Mo212974.Good",
+        "OMA.Mo212974.Good.along",
+        "OMA.Mo212974.Good.cancel_left",
+        "OMA.Mo212974.W"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.weak_cancel_right",
+      "kind": "theorem",
+      "statement": "∀ {X Y Z : TopCat} {f : X ⟶ Y} {g : Y ⟶ Z}, OMA.Mo212974.W g → OMA.Mo212974.W (f ≫ g) → OMA.Mo212974.W f",
+      "deps": [
+        "OMA.Mo212974.Good",
+        "OMA.Mo212974.Good.cancel_right",
+        "OMA.Mo212974.W"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.weak_comp",
+      "kind": "theorem",
+      "statement": "∀ {X Y Z : TopCat} {f : X ⟶ Y} {g : Y ⟶ Z}, OMA.Mo212974.W f → OMA.Mo212974.W g → OMA.Mo212974.W (f ≫ g)",
+      "deps": [
+        "OMA.Mo212974.Good",
+        "OMA.Mo212974.Good.comp",
+        "OMA.Mo212974.W"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.weak_deform",
+      "kind": "theorem",
+      "statement": "∀ {X Y : TopCat} (i : X ⟶ Y) (r : C(↑Y, ↑X)),\n  (∀ (x : ↑X), r ((TopCat.Hom.hom i) x) = x) →\n    ∀ (K : C(↑I × ↑Y, ↑Y)),\n      (∀ (y : ↑Y), K (0, y) = (TopCat.Hom.hom i) (r y)) →\n        (∀ (y : ↑Y), K (1, y) = y) →\n          (∀ (t : ↑I) (x : ↑X), K (t, (TopCat.Hom.hom i) x) = (TopCat.Hom.hom i) x) → OMA.Mo212974.W i",
+      "deps": [
+        "OMA.Mo212974.Cub",
+        "OMA.Mo212974.W"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.weak_retract",
+      "kind": "theorem",
+      "statement": "OMA.Mo212974.W.IsStableUnderRetracts",
+      "deps": [
+        "OMA.Mo212974.W",
+        "OMA.Mo212974.good_retract"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.weak_two_three",
+      "kind": "theorem",
+      "statement": "OMA.Mo212974.W.HasTwoOutOfThreeProperty",
+      "deps": [
+        "OMA.Mo212974.W",
+        "OMA.Mo212974.weak_cancel_left",
+        "OMA.Mo212974.weak_cancel_right",
+        "OMA.Mo212974.weak_comp"
+      ]
+    },
+    {
+      "id": "OMA.Mo212974.zero_boundary_empty",
+      "kind": "theorem",
+      "statement": "∀ (z : ↑(Cube.boundary (Fin 0))), False",
+      "deps": []
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "∃ M,\n  CategoryWithWeakEquivalences.weakEquivalences = weakHomotopyEquivalences ∧\n    mixedCofibrations < CategoryWithCofibrations.cofibrations",
+      "deps": [
+        "OMA.Mo212974.mixed_lt_new",
+        "OMA.Mo212974.newModel"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCommGroup.toAddGroup",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddGroup.toSubNegMonoid",
+    "AddGroup.toSubtractionMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoidWithOne",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddSemigroup.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.ctorIdx",
+    "Bool.false",
+    "Bool.true",
+    "BoundedOrder.toOrderTop",
+    "CategoryTheory.Arrow",
+    "CategoryTheory.Arrow.Hom.left",
+    "CategoryTheory.Arrow.Hom.right",
+    "CategoryTheory.Arrow.hom",
+    "CategoryTheory.Arrow.left",
+    "CategoryTheory.Arrow.mk",
+    "CategoryTheory.Arrow.right",
+    "CategoryTheory.Arrow.w",
+    "CategoryTheory.Category.assoc",
+    "CategoryTheory.Category.comp_id",
+    "CategoryTheory.Category.toCategoryStruct",
+    "CategoryTheory.CategoryStruct.comp",
+    "CategoryTheory.CategoryStruct.id",
+    "CategoryTheory.CategoryStruct.toQuiver",
+    "CategoryTheory.CommSq",
+    "CategoryTheory.CommSq.HasLift",
+    "CategoryTheory.CommSq.HasLift.mk",
+    "CategoryTheory.CommSq.LiftStruct",
+    "CategoryTheory.CommSq.LiftStruct.mk",
+    "CategoryTheory.CommSq.fac_left",
+    "CategoryTheory.CommSq.fac_right",
+    "CategoryTheory.CommSq.lift",
+    "CategoryTheory.CommSq.mk",
+    "CategoryTheory.CommSq.w",
+    "CategoryTheory.ConcreteCategory.hom",
+    "CategoryTheory.Functor",
+    "CategoryTheory.Functor.category",
+    "CategoryTheory.Functor.const",
+    "CategoryTheory.Functor.instPreservesColimitsOfShapeOfIsLeftAdjoint",
+    "CategoryTheory.Functor.map",
+    "CategoryTheory.Functor.map_comp",
+    "CategoryTheory.Functor.map_id",
+    "CategoryTheory.Functor.obj",
+    "CategoryTheory.Functor.ofSequence",
+    "CategoryTheory.Functor.ofSequence_map_homOfLE_succ",
+    "CategoryTheory.HasLiftingProperty",
+    "CategoryTheory.HasLiftingProperty.mk",
+    "CategoryTheory.IsFiltered.toIsFilteredOrEmpty",
+    "CategoryTheory.Limits.Cocone",
+    "CategoryTheory.Limits.Cocone.mk",
+    "CategoryTheory.Limits.Cocone.pt",
+    "CategoryTheory.Limits.Cocone.ι",
+    "CategoryTheory.Limits.Concrete.colimit_exists_rep",
+    "CategoryTheory.Limits.HasColimit",
+    "CategoryTheory.Limits.HasFiniteColimits",
+    "CategoryTheory.Limits.HasFiniteLimits",
+    "CategoryTheory.Limits.IsColimit.eq_iff'",
+    "CategoryTheory.Limits.PreservesColimitsOfShape.preservesColimit",
+    "CategoryTheory.Limits.colimit",
+    "CategoryTheory.Limits.colimit.cocone",
+    "CategoryTheory.Limits.colimit.desc",
+    "CategoryTheory.Limits.colimit.hom_ext",
+    "CategoryTheory.Limits.colimit.isColimit",
+    "CategoryTheory.Limits.colimit.w",
+    "CategoryTheory.Limits.colimit.ι",
+    "CategoryTheory.Limits.colimit.ι_desc",
+    "CategoryTheory.Limits.hasCountableColimits_of_hasColimits",
+    "CategoryTheory.Limits.hasCountableLimits_of_hasLimits",
+    "CategoryTheory.Limits.hasFiniteColimits_of_hasCountableColimits",
+    "CategoryTheory.Limits.hasFiniteLimits_of_hasCountableLimits",
+    "CategoryTheory.Limits.instHasColimitOfHasColimitsOfShape",
+    "CategoryTheory.MorphismProperty",
+    "CategoryTheory.MorphismProperty.HasFactorization",
+    "CategoryTheory.MorphismProperty.HasFactorization.mk",
+    "CategoryTheory.MorphismProperty.HasFactorization.nonempty_mapFactorizationData",
+    "CategoryTheory.MorphismProperty.HasOfPostcompProperty.mk",
+    "CategoryTheory.MorphismProperty.HasOfPrecompProperty.mk",
+    "CategoryTheory.MorphismProperty.HasTwoOutOfThreeProperty",
+    "CategoryTheory.MorphismProperty.HasTwoOutOfThreeProperty.mk",
+    "CategoryTheory.MorphismProperty.IsMultiplicative.toIsStableUnderComposition",
+    "CategoryTheory.MorphismProperty.IsStableUnderComposition.mk",
+    "CategoryTheory.MorphismProperty.IsStableUnderRetracts",
+    "CategoryTheory.MorphismProperty.IsStableUnderRetracts.mk",
+    "CategoryTheory.MorphismProperty.MapFactorizationData",
+    "CategoryTheory.MorphismProperty.MapFactorizationData.Z",
+    "CategoryTheory.MorphismProperty.MapFactorizationData.fac",
+    "CategoryTheory.MorphismProperty.MapFactorizationData.hi",
+    "CategoryTheory.MorphismProperty.MapFactorizationData.hp",
+    "CategoryTheory.MorphismProperty.MapFactorizationData.i",
+    "CategoryTheory.MorphismProperty.MapFactorizationData.mk",
+    "CategoryTheory.MorphismProperty.MapFactorizationData.p",
+    "CategoryTheory.MorphismProperty.comp_mem",
+    "CategoryTheory.MorphismProperty.instCompleteBooleanAlgebra",
+    "CategoryTheory.MorphismProperty.llp",
+    "CategoryTheory.MorphismProperty.llp_isMultiplicative",
+    "CategoryTheory.MorphismProperty.llp_isStableUnderRetracts",
+    "CategoryTheory.NatTrans.app",
+    "CategoryTheory.NatTrans.ofSequence",
+    "CategoryTheory.ReflQuiver.toQuiver",
+    "CategoryTheory.Retract.i",
+    "CategoryTheory.Retract.r",
+    "CategoryTheory.Retract.retract",
+    "CategoryTheory.RetractArrow",
+    "CategoryTheory.RetractArrow.leftLiftingProperty",
+    "CategoryTheory.RetractArrow.ofLeftLiftingProperty",
+    "CategoryTheory.RetractArrow.rightLiftingProperty",
+    "CategoryTheory.ToType",
+    "CategoryTheory.catToReflQuiver",
+    "CategoryTheory.forget",
+    "CategoryTheory.homOfLE",
+    "CategoryTheory.instCategoryArrow",
+    "CategoryTheory.instQuiverArrow",
+    "CategoryTheory.isFiltered_of_directed_le_nonempty",
+    "CategoryTheory.leOfHom",
+    "CategoryTheory.sq_hasLift_of_hasLiftingProperty",
+    "CategoryTheory.types",
+    "Classical.choose",
+    "Classical.choose_spec",
+    "Classical.propDecidable",
+    "CommGroupWithZero.toDivisionCommMonoid",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemiring.toSemiring",
+    "CompactSpace",
+    "CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra",
+    "CompleteBooleanAlgebra.toCompleteLattice",
+    "CompleteLattice.toBoundedOrder",
+    "CompleteLattice.toCompletePartialOrder",
+    "CompleteLattice.toConditionallyCompleteLattice",
+    "CompleteLattice.toLattice",
+    "CompletePartialOrder.toPartialOrder",
+    "CompletePartialOrder.toSupSet",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLattice.toLattice",
+    "ConditionallyCompleteLinearOrder.toCompactIccSpace",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderSup.toSupSet",
+    "Continuous",
+    "Continuous.abs",
+    "Continuous.add",
+    "Continuous.comp",
+    "Continuous.comp'",
+    "Continuous.congr",
+    "Continuous.const_mul",
+    "Continuous.continuousAt",
+    "Continuous.continuousOn",
+    "Continuous.div",
+    "Continuous.div_const",
+    "Continuous.eval",
+    "Continuous.finset_sup'_apply",
+    "Continuous.fst",
+    "Continuous.fun_sub",
+    "Continuous.if_le",
+    "Continuous.inf",
+    "Continuous.min",
+    "Continuous.prodMk",
+    "Continuous.snd",
+    "Continuous.sub",
+    "Continuous.subtype_mk",
+    "Continuous.sup",
+    "ContinuousAt",
+    "ContinuousAt.comp",
+    "ContinuousAt.div",
+    "ContinuousAt.preimage_mem_nhds",
+    "ContinuousAt.prodMk",
+    "ContinuousMap",
+    "ContinuousMap.HomotopicRel",
+    "ContinuousMap.HomotopicRel.comp_continuousMap",
+    "ContinuousMap.HomotopicRel.refl",
+    "ContinuousMap.HomotopicRel.symm",
+    "ContinuousMap.HomotopicRel.trans",
+    "ContinuousMap.Homotopy.mk",
+    "ContinuousMap.Homotopy.toContinuousMap",
+    "ContinuousMap.HomotopyRel",
+    "ContinuousMap.HomotopyRel.eq_fst",
+    "ContinuousMap.HomotopyRel.eq_snd",
+    "ContinuousMap.HomotopyWith",
+    "ContinuousMap.HomotopyWith._proof_1",
+    "ContinuousMap.HomotopyWith.apply_one",
+    "ContinuousMap.HomotopyWith.apply_zero",
+    "ContinuousMap.HomotopyWith.continuous",
+    "ContinuousMap.HomotopyWith.instFunLike",
+    "ContinuousMap.HomotopyWith.mk",
+    "ContinuousMap.HomotopyWith.toHomotopy",
+    "ContinuousMap.comp",
+    "ContinuousMap.comp_apply",
+    "ContinuousMap.compactOpen",
+    "ContinuousMap.const",
+    "ContinuousMap.continuous",
+    "ContinuousMap.continuous_const'",
+    "ContinuousMap.continuous_of_continuous_uncurry",
+    "ContinuousMap.continuous_toFun",
+    "ContinuousMap.curry",
+    "ContinuousMap.ext",
+    "ContinuousMap.fst",
+    "ContinuousMap.id",
+    "ContinuousMap.instContinuousEvalOfLocallyCompactPair",
+    "ContinuousMap.instContinuousMapClass",
+    "ContinuousMap.instFunLike",
+    "ContinuousMap.mk",
+    "ContinuousMap.prodMap",
+    "ContinuousMap.prodMap_apply",
+    "ContinuousMap.prodMk",
+    "ContinuousMap.prodSwap",
+    "ContinuousMap.snd",
+    "ContinuousMap.toFun",
+    "ContinuousMapClass.map_continuous",
+    "ContinuousOn",
+    "ContinuousOn.congr",
+    "ContinuousOn.union_of_isClosed",
+    "Cube.boundary",
+    "DFunLike.coe",
+    "Decidable.byContradiction",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DivInvMonoid.toDiv",
+    "DivInvOneMonoid.toDivInvMonoid",
+    "DivInvOneMonoid.toInvOneClass",
+    "DivisionCommMonoid.toDivisionMonoid",
+    "DivisionMonoid.toDivInvOneMonoid",
+    "DivisionRing.toDivInvMonoid",
+    "DivisionRing.toDivisionSemiring",
+    "DivisionRing.toRing",
+    "DivisionSemiring.toGroupWithZero",
+    "DivisionSemiring.toSemiring",
+    "EMetricSpace.metrizableSpace",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.casesOn",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Equiv",
+    "Equiv.instEquivLike",
+    "Equiv.mk",
+    "Equiv.symm",
+    "Equiv.symm_apply_apply",
+    "EquivLike.toFunLike",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.choose",
+    "Exists.choose_spec",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Field.toCommRing",
+    "Field.toDivisionRing",
+    "Field.toSemifield",
+    "Filter",
+    "Filter.Tendsto.min",
+    "Filter.instMembership",
+    "Filter.mem_of_superset",
+    "Fin",
+    "Fin.elim0",
+    "Fin.fintype",
+    "Fin.isEmpty'",
+    "Fin.mk",
+    "Fin.val",
+    "Finite",
+    "Finite.of_fintype",
+    "Finset",
+    "Finset.Nonempty",
+    "Finset.exists_mem_eq_sup'",
+    "Finset.instSetLike",
+    "Finset.le_sup'",
+    "Finset.mem_univ",
+    "Finset.sup'",
+    "Finset.sup'_le",
+    "Finset.univ",
+    "Finset.univ_nonempty",
+    "Fintype",
+    "FloorRing.toFloorSemiring",
+    "FloorSemiring.instCharZero",
+    "Function.Injective",
+    "Function.Surjective",
+    "Function.comp",
+    "Function.compactSpace",
+    "Function.uncurry",
+    "GE.ge",
+    "GenLoop",
+    "GenLoop.Homotopic",
+    "GenLoop.Homotopic.symm",
+    "GenLoop.Homotopic.trans",
+    "GenLoop.boundary",
+    "GenLoop.const",
+    "GenLoop.instFunLike",
+    "GroupWithZero.toDivInvMonoid",
+    "GroupWithZero.toDivisionMonoid",
+    "GroupWithZero.toMonoidWithZero",
+    "HAdd.hAdd",
+    "HDiv.hDiv",
+    "HEq",
+    "HEq.refl",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSub.hSub",
+    "HasSolidNorm.orderClosedTopology",
+    "HasSolidNorm.toTopologicalLattice",
+    "Homeomorph",
+    "Homeomorph.apply_symm_apply",
+    "Homeomorph.continuous",
+    "Homeomorph.continuous_symm",
+    "Homeomorph.instEquivLike",
+    "Homeomorph.mk",
+    "Homeomorph.piCongrLeft",
+    "Homeomorph.prodCongr",
+    "Homeomorph.refl",
+    "Homeomorph.symm",
+    "Homeomorph.trans",
+    "Homeomorph.ulift",
+    "HomotopicalAlgebra.CategoryWithCofibrations.cofibrations",
+    "HomotopicalAlgebra.CategoryWithCofibrations.mk",
+    "HomotopicalAlgebra.CategoryWithFibrations.mk",
+    "HomotopicalAlgebra.CategoryWithWeakEquivalences.mk",
+    "HomotopicalAlgebra.CategoryWithWeakEquivalences.weakEquivalences",
+    "HomotopicalAlgebra.Cofibration",
+    "HomotopicalAlgebra.Cofibration.mem",
+    "HomotopicalAlgebra.Fibration",
+    "HomotopicalAlgebra.Fibration.mem",
+    "HomotopicalAlgebra.ModelCategory",
+    "HomotopicalAlgebra.ModelCategory.categoryWithCofibrations",
+    "HomotopicalAlgebra.ModelCategory.categoryWithWeakEquivalences",
+    "HomotopicalAlgebra.ModelCategory.mk",
+    "HomotopicalAlgebra.WeakEquivalence",
+    "HomotopicalAlgebra.WeakEquivalence.mem",
+    "HomotopicalAlgebra.cofibrations",
+    "HomotopicalAlgebra.fibrations",
+    "HomotopicalAlgebra.trivialCofibrations",
+    "HomotopicalAlgebra.trivialFibrations",
+    "HomotopicalAlgebra.weakEquivalences",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.symm",
+    "Iff.trans",
+    "IndiscreteTopology",
+    "IndiscreteTopology.mk",
+    "Inseparable",
+    "Inseparable.all",
+    "Inseparable.eq",
+    "Inseparable.map",
+    "Inseparable.refl",
+    "Inseparable.symm",
+    "Insert.insert",
+    "Int",
+    "Int.mul",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.rawCast",
+    "Inter.inter",
+    "Inv.inv",
+    "InvOneClass.toInv",
+    "InvOneClass.toOne",
+    "IsClosed",
+    "IsClosed.isCompact",
+    "IsClosed.preimage",
+    "IsClosed.union",
+    "IsCompact",
+    "IsCompact.finite",
+    "IsCompact.of_isClosed_subset",
+    "IsDiscrete",
+    "IsOpen",
+    "IsOpen.mem_nhds",
+    "IsOpen.preimage",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsOrderedRing.toPosMulMono",
+    "IsSemitopologicalRing.toIsSemitopologicalSemiring",
+    "IsSemitopologicalSemiring.toContinuousAdd",
+    "IsSemitopologicalSemiring.toSeparatelyContinuousMul",
+    "IsStrictOrderedRing.toMulPosStrictMono",
+    "IsStrictOrderedRing.toPosMulStrictMono",
+    "IsTopologicalAddGroup.to_continuousSub",
+    "IsTopologicalDivisionRing.toContinuousInv₀",
+    "IsTopologicalRing.toIsSemitopologicalRing",
+    "IsTopologicalRing.toIsTopologicalSemiring",
+    "IsTopologicalSemiring.toContinuousMul",
+    "IsTopologicalSemiring.toIsSemitopologicalSemiring",
+    "Joined",
+    "Joined.map",
+    "Joined.refl",
+    "Joined.symm",
+    "Joined.trans",
+    "LE.le",
+    "LE.le.trans",
+    "LT.lt",
+    "LT.lt.ne'",
+    "Lattice.toSemilatticeInf",
+    "Lattice.toSemilatticeSup",
+    "LinearOrder.toMax",
+    "LinearOrder.toMin",
+    "LinearOrder.toPartialOrder",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_isRat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNNRat.den_nz",
+    "Mathlib.Meta.NormNum.IsNNRat.of_raw",
+    "Mathlib.Meta.NormNum.IsNNRat.to_eq",
+    "Mathlib.Meta.NormNum.IsNNRat.to_isNat",
+    "Mathlib.Meta.NormNum.IsNNRat.to_isRat",
+    "Mathlib.Meta.NormNum.IsNNRat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_isNNRat",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsRat.den_nz",
+    "Mathlib.Meta.NormNum.IsRat.neg_to_eq",
+    "Mathlib.Meta.NormNum.IsRat.of_raw",
+    "Mathlib.Meta.NormNum.IsRat.to_isInt",
+    "Mathlib.Meta.NormNum.IsRat.to_raw_eq",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne'",
+    "Mathlib.Meta.NormNum.instAtLeastTwo",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isInt_sub",
+    "Mathlib.Meta.NormNum.isNNRat_div",
+    "Mathlib.Meta.NormNum.isNNRat_inv_pos",
+    "Mathlib.Meta.NormNum.isNNRat_mul",
+    "Mathlib.Meta.NormNum.isNat_abs_nonneg",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.NormNum.isRat_add",
+    "Mathlib.Meta.NormNum.isRat_div",
+    "Mathlib.Meta.NormNum.isRat_mul",
+    "Mathlib.Meta.NormNum.isRat_neg",
+    "Mathlib.Tactic.CancelDenoms.add_subst",
+    "Mathlib.Tactic.CancelDenoms.derive_trans",
+    "Mathlib.Tactic.CancelDenoms.div_subst",
+    "Mathlib.Tactic.CancelDenoms.mul_subst",
+    "Mathlib.Tactic.CancelDenoms.neg_subst",
+    "Mathlib.Tactic.CancelDenoms.sub_subst",
+    "Mathlib.Tactic.Linarith.add_lt_of_le_of_neg",
+    "Mathlib.Tactic.Linarith.add_lt_of_neg_of_le",
+    "Mathlib.Tactic.Linarith.add_neg",
+    "Mathlib.Tactic.Linarith.add_nonpos",
+    "Mathlib.Tactic.Linarith.eq_of_not_lt_of_not_gt",
+    "Mathlib.Tactic.Linarith.lt_irrefl",
+    "Mathlib.Tactic.Linarith.lt_of_eq_of_lt",
+    "Mathlib.Tactic.Linarith.lt_of_lt_of_eq",
+    "Mathlib.Tactic.Linarith.mul_eq",
+    "Mathlib.Tactic.Linarith.mul_neg",
+    "Mathlib.Tactic.Linarith.mul_nonpos",
+    "Mathlib.Tactic.Linarith.sub_neg_of_lt",
+    "Mathlib.Tactic.Linarith.sub_nonpos_of_le",
+    "Mathlib.Tactic.Linarith.without_one_mul",
+    "Mathlib.Tactic.Linarith.zero_lt_one",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.div_congr",
+    "Mathlib.Tactic.Ring.Common.div_pf",
+    "Mathlib.Tactic.Ring.Common.inv_mul",
+    "Mathlib.Tactic.Ring.Common.inv_single",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Max.max",
+    "Membership.mem",
+    "MetricSpace.toEMetricSpace",
+    "Min.min",
+    "Monoid.toNPow",
+    "MonoidWithZero.toMulZeroOneClass",
+    "Monotone",
+    "Mul",
+    "MulPosReflectLE.toMulPosReflectLT",
+    "MulPosStrictMono.toMulPosReflectLE",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toMul",
+    "MulZeroClass.toZero",
+    "MulZeroClass.zero_mul",
+    "MulZeroOneClass.toMulOneClass",
+    "MulZeroOneClass.toMulZeroClass",
+    "NNRat.rawCast",
+    "NNReal",
+    "NNReal.continuous_coe",
+    "NNReal.eq",
+    "NNReal.instIsTopologicalSemiring",
+    "NNReal.instOne",
+    "NNReal.instSemiring",
+    "NNReal.instTopologicalSpace",
+    "NNReal.instZero",
+    "NNReal.toReal",
+    "NNReal.zero_le_coe",
+    "NPow.toPow",
+    "Nat",
+    "Nat.AtLeastTwo",
+    "Nat.below",
+    "Nat.brecOn",
+    "Nat.casesAuxOn",
+    "Nat.casesOn",
+    "Nat.cast_one",
+    "Nat.cast_zero",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCommSemiring",
+    "Nat.instLinearOrder",
+    "Nat.instMax",
+    "Nat.instNeZeroSucc",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.le_add_right",
+    "Nat.le_induction",
+    "Nat.le_refl",
+    "Nat.le_succ",
+    "Nat.le_succ_of_le",
+    "Nat.lt_of_not_ge",
+    "Nat.mul",
+    "Nat.pos_of_ne_zero",
+    "Nat.rawCast",
+    "Nat.rec",
+    "Nat.recAux",
+    "Nat.succ",
+    "Nat.succ_pos",
+    "Nat.zero",
+    "Nat.zero_le",
+    "Ne",
+    "NeZero.one",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "Nonempty",
+    "Nonempty.casesOn",
+    "Nonempty.intro",
+    "Nonneg.semiring",
+    "Not",
+    "Not.intro",
+    "OMA.S_mo_212974.cylinderInclusion",
+    "OMA.S_mo_212974.hurewiczFibrations",
+    "OMA.S_mo_212974.mixedCofibrations",
+    "OMA.S_mo_212974.weakHomotopyEquivalences",
+    "OfNat.ofNat",
+    "One.toOfNat1",
+    "Option",
+    "Option.casesOn",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.imp",
+    "Or.imp_right",
+    "Or.inl",
+    "Or.inr",
+    "Or.resolve_left",
+    "OrderTop.toTop",
+    "PartialOrder.toPreorder",
+    "Path",
+    "Path.continuous",
+    "Path.instFunLike",
+    "Path.map",
+    "Path.mk",
+    "Path.source",
+    "Path.symm",
+    "Path.symm_symm",
+    "Path.target",
+    "Path.toContinuousMap",
+    "Pi.instSub",
+    "Pi.topologicalSpace",
+    "Pi.uniqueOfIsEmpty",
+    "PosMulReflectLE.toPosMulReflectLT",
+    "PosMulStrictMono.toPosMulReflectLE",
+    "Preorder.smallCategory",
+    "Preorder.subsingleton_hom",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.casesOn",
+    "Prod.ext",
+    "Prod.fst",
+    "Prod.map",
+    "Prod.mk",
+    "Prod.mk.injEq",
+    "Prod.snd",
+    "Prod.swap",
+    "PseudoMetricSpace.toUniformSpace",
+    "Quiver.Hom",
+    "Rat.rawCast",
+    "Real",
+    "Real.commRing",
+    "Real.decidableEq",
+    "Real.decidableLE",
+    "Real.instAdd",
+    "Real.instAddCommGroup",
+    "Real.instAddCommMonoid",
+    "Real.instAddCommSemigroup",
+    "Real.instAddGroup",
+    "Real.instAddMonoid",
+    "Real.instCommSemiring",
+    "Real.instConditionallyCompleteLinearOrder",
+    "Real.instDivInvMonoid",
+    "Real.instDivisionRing",
+    "Real.instField",
+    "Real.instFloorRing",
+    "Real.instIsOrderedAddMonoid",
+    "Real.instIsOrderedRing",
+    "Real.instIsStrictOrderedRing",
+    "Real.instLE",
+    "Real.instLT",
+    "Real.instMax",
+    "Real.instMin",
+    "Real.instMul",
+    "Real.instNatCast",
+    "Real.instNeg",
+    "Real.instOne",
+    "Real.instPreorder",
+    "Real.instRing",
+    "Real.instSemilatticeInf",
+    "Real.instSemilatticeSup",
+    "Real.instSub",
+    "Real.instZero",
+    "Real.instZeroLEOneClass",
+    "Real.lattice",
+    "Real.linearOrder",
+    "Real.metricSpace",
+    "Real.normedAddCommGroup",
+    "Real.partialOrder",
+    "Real.pseudoMetricSpace",
+    "Real.semiring",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "SProd.sprod",
+    "Semifield.toCommGroupWithZero",
+    "Semifield.toDivisionSemiring",
+    "SemilatticeInf.toMin",
+    "SemilatticeInf.toPartialOrder",
+    "SemilatticeSup.toMax",
+    "SemilatticeSup.toPartialOrder",
+    "Semiring.toMonoid",
+    "Semiring.toNonAssocSemiring",
+    "SeparationQuotient",
+    "SeparationQuotient.continuous_mk",
+    "SeparationQuotient.instT0Space",
+    "SeparationQuotient.isInducing_mk",
+    "SeparationQuotient.mk",
+    "Set",
+    "Set.Elem",
+    "Set.Finite",
+    "Set.Finite.induction_on",
+    "Set.Icc",
+    "Set.Icc.instMonoidWithZero",
+    "Set.Icc.instOne",
+    "Set.Icc.instZero",
+    "Set.Subset.rfl",
+    "Set.domRestrict",
+    "Set.empty_subset",
+    "Set.eq_univ_of_forall",
+    "Set.ext",
+    "Set.iUnion",
+    "Set.image",
+    "Set.image_singleton",
+    "Set.insert_subset_iff",
+    "Set.instCompleteAtomicBooleanAlgebra",
+    "Set.instEmptyCollection",
+    "Set.instInsert",
+    "Set.instInter",
+    "Set.instLE",
+    "Set.instMembership",
+    "Set.instSProd",
+    "Set.instSingletonSet",
+    "Set.instUnion",
+    "Set.inter_eq_left",
+    "Set.mem_iUnion",
+    "Set.mem_iUnion._simp_1",
+    "Set.mem_insert_iff._simp_1",
+    "Set.mem_preimage",
+    "Set.mem_preimage._simp_1",
+    "Set.mem_range",
+    "Set.mem_range_self",
+    "Set.mem_singleton_iff",
+    "Set.mem_singleton_iff._simp_1",
+    "Set.mem_union",
+    "Set.mem_univ",
+    "Set.not_subset",
+    "Set.ofPred",
+    "Set.preimage",
+    "Set.preimage_image_eq",
+    "Set.range",
+    "Set.singleton_inter_of_mem",
+    "Set.singleton_inter_of_notMem",
+    "Set.univ",
+    "SetLike.instMembership",
+    "Sigma",
+    "Sigma.casesOn",
+    "Sigma.fst",
+    "Sigma.mk",
+    "Sigma.mk.inj_iff",
+    "Singleton.singleton",
+    "StarOrderedRing.toIsOrderedRing",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toNeg",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "Subsingleton.elim",
+    "Subsingleton.uniqueTopologicalSpace",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Subtype",
+    "Subtype.casesOn",
+    "Subtype.coe_eta",
+    "Subtype.coe_prop._simp_1",
+    "Subtype.ext",
+    "Subtype.instDecidableEq",
+    "Subtype.mk",
+    "Subtype.mk.congr_simp",
+    "Subtype.property",
+    "Subtype.t1Space",
+    "Subtype.val",
+    "Sum",
+    "Sum.casesOn",
+    "Sum.ctorIdx",
+    "Sum.inl",
+    "Sum.inl.inj",
+    "Sum.inl_injective",
+    "Sum.inr",
+    "Sum.inr.inj",
+    "T5Space.toT1Space",
+    "T6Space.toT5Space",
+    "Top.top",
+    "TopCat",
+    "TopCat.Hom.hom",
+    "TopCat.Hom.hom'",
+    "TopCat.carrier",
+    "TopCat.ext",
+    "TopCat.instCategory",
+    "TopCat.instConcreteCategoryContinuousMapCarrier",
+    "TopCat.instIsLeftAdjointForgetContinuousMapCarrier",
+    "TopCat.isClosed_iff_of_isColimit",
+    "TopCat.of",
+    "TopCat.ofHom",
+    "TopCat.str",
+    "TopCat.topCat_hasColimits",
+    "TopCat.topCat_hasColimitsOfShape",
+    "TopCat.topCat_hasLimits",
+    "TopologicalLattice.toContinuousInf",
+    "TopologicalLattice.toContinuousSup",
+    "TopologicalSpace",
+    "TopologicalSpace.coinduced",
+    "TopologicalSpace.induced",
+    "TopologicalSpace.instCompleteLattice",
+    "Topology.IsClosedEmbedding",
+    "Topology.IsClosedEmbedding.comp",
+    "Topology.IsClosedEmbedding.id",
+    "Topology.IsClosedEmbedding.isClosedMap",
+    "Topology.IsClosedEmbedding.isEmbedding",
+    "Topology.IsClosedEmbedding.isInducing",
+    "Topology.IsClosedEmbedding.mk",
+    "Topology.IsClosedEmbedding.of_comp",
+    "Topology.IsClosedEmbedding.of_continuous_injective_isClosedMap",
+    "Topology.IsClosedEmbedding.prodMap",
+    "Topology.IsClosedEmbedding.subtypeVal",
+    "Topology.IsClosedEmbedding.toIsEmbedding",
+    "Topology.IsEmbedding.injective",
+    "Topology.IsEmbedding.subtypeVal",
+    "Topology.IsInducing",
+    "Topology.IsInducing.continuousAt_iff",
+    "Topology.IsInducing.continuous_iff",
+    "Topology.IsInducing.inseparable_iff",
+    "Topology.IsInducing.mk",
+    "Topology.IsInducing.of_comp",
+    "Topology.IsInducing.subtypeVal",
+    "True",
+    "ULift",
+    "ULift.down",
+    "ULift.topologicalSpace",
+    "ULift.up",
+    "ULift.up.noConfusion",
+    "UniformSpace.toTopologicalSpace",
+    "Union.union",
+    "Unique.instSubsingleton",
+    "Unit",
+    "Unit.unit",
+    "UnivLE.self",
+    "UnivLE.small",
+    "Zero.toOfNat0",
+    "abs",
+    "abs_eq",
+    "abs_le",
+    "abs_neg",
+    "abs_of_neg",
+    "abs_of_nonneg",
+    "abs_one",
+    "add_nonneg",
+    "add_zero",
+    "and_self",
+    "compactSpace_Icc",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "continuousAt_const",
+    "continuousAt_def",
+    "continuousOn_iff_continuous_domRestrict",
+    "continuousOn_univ",
+    "continuous_add",
+    "continuous_apply",
+    "continuous_coinduced_dom",
+    "continuous_coinduced_rng",
+    "continuous_congr_of_inseparable",
+    "continuous_const",
+    "continuous_fst",
+    "continuous_iSup_dom",
+    "continuous_iSup_rng",
+    "continuous_id",
+    "continuous_id'",
+    "continuous_iff_continuousAt",
+    "continuous_iff_isClosed",
+    "continuous_mul",
+    "continuous_pi",
+    "continuous_snd",
+    "continuous_subtype_val",
+    "continuous_uliftDown",
+    "covariant_swap_add_of_covariant_add",
+    "dif_neg",
+    "dif_pos",
+    "dite",
+    "dite_cond_eq_false",
+    "dite_cond_eq_true",
+    "div_eq_iff",
+    "div_le_iff₀",
+    "div_nonneg",
+    "div_one",
+    "div_self",
+    "eq_false",
+    "eq_of_heq",
+    "eq_self",
+    "eq_true",
+    "finSuccEquiv",
+    "forall_congr",
+    "funext",
+    "generalized_tube_lemma",
+    "iSup",
+    "id",
+    "if_neg",
+    "if_pos",
+    "iff_self",
+    "implies_congr",
+    "implies_true",
+    "induced_top",
+    "inf_of_le_left",
+    "inf_of_le_right",
+    "inferInstance",
+    "instAddNat",
+    "instArchimedeanNat",
+    "instDecidableEqBool",
+    "instDecidableEqNat",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instFintypeOption",
+    "instHAdd",
+    "instHDiv",
+    "instHMul",
+    "instHPow",
+    "instHSub",
+    "instHasSolidNormReal",
+    "instInhabitedNat",
+    "instInhabitedOption",
+    "instIsDirectedOrder",
+    "instIsTopologicalAddGroupReal",
+    "instIsTopologicalDivisionRingReal",
+    "instIsTopologicalRingReal",
+    "instLENat",
+    "instLTNat",
+    "instLocallyCompactPairOfLocallyCompactSpace",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNeZeroNatHAdd_1",
+    "instNonemptyOfInhabited",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instOrderTopologyReal",
+    "instProperSpaceReal",
+    "instSubsingletonPUnit",
+    "instSubsingletonULift",
+    "instT1SpaceForall",
+    "instT6SpaceOfMetrizableSpace",
+    "instTopologicalSpacePUnit",
+    "instTopologicalSpaceProd",
+    "instTopologicalSpaceSeparationQuotient",
+    "instTopologicalSpaceSubtype",
+    "isClosed_coinduced",
+    "isClosed_empty",
+    "isClosed_iSup_iff",
+    "isClosed_iUnion_of_finite",
+    "isClosed_singleton",
+    "isCompact_iff_compactSpace",
+    "isCompact_range",
+    "isCompact_singleton",
+    "isCompact_univ",
+    "isDiscrete_iff_forall_mem_exists_isClosed",
+    "isEmbedding_prodMkRight",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "ite_self",
+    "le_antisymm",
+    "le_div_iff₀",
+    "le_max_left",
+    "le_max_right",
+    "le_min",
+    "le_of_not_ge",
+    "le_of_not_gt",
+    "le_rfl",
+    "le_sup_left._simp_2",
+    "le_total",
+    "locallyCompact_of_proper",
+    "lt_of_le_not_ge",
+    "lt_of_not_ge",
+    "max_self",
+    "mem_nhds_iff",
+    "min_choice",
+    "min_eq_left",
+    "min_eq_right",
+    "min_le_left",
+    "min_le_right",
+    "min_self",
+    "mul_le_mul_of_nonneg_left",
+    "mul_nonneg",
+    "mul_one",
+    "neg_eq_zero",
+    "neg_neg_of_pos",
+    "nhds",
+    "noConfusion_of_Nat",
+    "not_exists",
+    "not_false_eq_true",
+    "of_eq_false",
+    "of_eq_true",
+    "one_mul",
+    "one_ne_zero._simp_1",
+    "or_assoc",
+    "propext",
+    "rfl",
+    "sub_eq_zero_of_eq",
+    "sub_nonneg",
+    "sub_self",
+    "sub_zero",
+    "unitInterval",
+    "unitInterval.continuous_symm",
+    "unitInterval.instNontrivialElemReal",
+    "unitInterval.symm",
+    "unitInterval.symm_one",
+    "unitInterval.symm_zero",
+    "univLE_of_max",
+    "zero_add",
+    "zero_div",
+    "zero_le_one",
+    "zero_le_one._simp_1",
+    "zero_sub"
+  ]
+}
