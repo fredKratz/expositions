@@ -1,0 +1,2413 @@
+{
+  "proofId": "mo-376516",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "MO376516.Assembly.Block",
+      "kind": "other",
+      "statement": "(ℕ → ℕ) → ℕ → ℕ → ℝ → Prop",
+      "deps": [
+        "MO376516.Assembly.Block.fill",
+        "MO376516.Assembly.Block.periodic"
+      ]
+    },
+    {
+      "id": "MO376516.Assembly.Block.fill",
+      "kind": "other",
+      "statement": "∀ {w : ℕ → ℕ} {a L : ℕ} {U : ℝ},\n  (∀ i < L, MO376516.Assembly.fillDecode (w (a + i)) = MO376516.Markers.ruler (i + 1)) → MO376516.Assembly.Block w a L U",
+      "deps": [
+        "MO376516.Assembly.Block",
+        "MO376516.Assembly.fillDecode",
+        "MO376516.Markers.ruler"
+      ]
+    },
+    {
+      "id": "MO376516.Assembly.Block.periodic",
+      "kind": "other",
+      "statement": "∀ {w : ℕ → ℕ} {a L : ℕ} {U : ℝ} (P : ℕ),\n  0 < P → (∀ i < L, w (a + i) = MO376516.Assembly.template P i) → ↑L * U ≤ ↑P → MO376516.Assembly.Block w a L U",
+      "deps": [
+        "MO376516.Assembly.Block",
+        "MO376516.Assembly.template"
+      ]
+    },
+    {
+      "id": "MO376516.Assembly.Layout",
+      "kind": "other",
+      "statement": "(ℕ → ℕ) → Type",
+      "deps": [
+        "MO376516.Assembly.Layout.mk"
+      ]
+    },
+    {
+      "id": "MO376516.Assembly.Layout.all_bounds",
+      "kind": "theorem",
+      "statement": "∀ {w : ℕ → ℕ} (S : MO376516.Assembly.Layout w) {x : ℝ},\n  (∀ (e : ℕ), x ≤ MO376516.Realization.hi w e) →\n    0 ≤ x → x ≤ 1 / 5 → ∀ {s l p : ℕ}, OMA.S_mo_376516.HasPeriod w s l p → x ≤ ↑p / ↑l",
+      "deps": [
+        "MO376516.Assembly.Layout",
+        "MO376516.Assembly.Layout.block",
+        "MO376516.Assembly.Layout.factor_located",
+        "MO376516.Assembly.Layout.growth",
+        "MO376516.Assembly.Layout.sep",
+        "MO376516.Assembly.block_bound",
+        "MO376516.Realization.hi"
+      ]
+    },
+    {
+      "id": "MO376516.Assembly.Layout.block",
+      "kind": "theorem",
+      "statement": "∀ {w : ℕ → ℕ} (self : MO376516.Assembly.Layout w) (j : ℕ),\n  MO376516.Assembly.Block w (self.sep j + 1) (self.sep (j + 1) - (self.sep j + 1))\n    (MO376516.Realization.hi w (self.sep j + 1))",
+      "deps": [
+        "MO376516.Assembly.Block",
+        "MO376516.Assembly.Layout",
+        "MO376516.Assembly.Layout.sep",
+        "MO376516.Realization.hi"
+      ]
+    },
+    {
+      "id": "MO376516.Assembly.Layout.factor_located",
+      "kind": "theorem",
+      "statement": "∀ {w : ℕ → ℕ} (S : MO376516.Assembly.Layout w) {s l p : ℕ},\n  OMA.S_mo_376516.HasPeriod w s l p → 3 * p ≤ l → ∃ j, S.sep j + 1 ≤ s ∧ s + l ≤ S.sep (j + 1)",
+      "deps": [
+        "MO376516.Assembly.Layout",
+        "MO376516.Assembly.Layout.first",
+        "MO376516.Assembly.Layout.growth",
+        "MO376516.Assembly.Layout.mono",
+        "MO376516.Assembly.Layout.sep",
+        "MO376516.Assembly.Layout.sep_iff",
+        "MO376516.Markers.avoids_separator"
+      ]
+    },
+    {
+      "id": "MO376516.Assembly.Layout.first",
+      "kind": "theorem",
+      "statement": "∀ {w : ℕ → ℕ} (self : MO376516.Assembly.Layout w), self.sep 0 = 0",
+      "deps": [
+        "MO376516.Assembly.Layout",
+        "MO376516.Assembly.Layout.sep"
+      ]
+    },
+    {
+      "id": "MO376516.Assembly.Layout.growth",
+      "kind": "theorem",
+      "statement": "∀ {w : ℕ → ℕ} (self : MO376516.Assembly.Layout w) (j : ℕ), 2 * self.sep j < self.sep (j + 1)",
+      "deps": [
+        "MO376516.Assembly.Layout",
+        "MO376516.Assembly.Layout.sep"
+      ]
+    },
+    {
+      "id": "MO376516.Assembly.Layout.mk",
+      "kind": "other",
+      "statement": "{w : ℕ → ℕ} →\n  (sep : ℕ → ℕ) →\n    sep 0 = 0 →\n      (∀ (j : ℕ), 2 * sep j < sep (j + 1)) →\n        (∀ (i : ℕ), w i = 1 ↔ ∃ j, i = sep j) →\n          (∀ (j : ℕ),\n              MO376516.Assembly.Block w (sep j + 1) (sep (j + 1) - (sep j + 1))\n                (MO376516.Realization.hi w (sep j + 1))) →\n            MO376516.Assembly.Layout w",
+      "deps": [
+        "MO376516.Assembly.Block",
+        "MO376516.Assembly.Layout",
+        "MO376516.Realization.hi"
+      ]
+    },
+    {
+      "id": "MO376516.Assembly.Layout.mono",
+      "kind": "theorem",
+      "statement": "∀ {w : ℕ → ℕ} (S : MO376516.Assembly.Layout w), StrictMono S.sep",
+      "deps": [
+        "MO376516.Assembly.Layout",
+        "MO376516.Assembly.Layout.growth",
+        "MO376516.Assembly.Layout.sep"
+      ]
+    },
+    {
+      "id": "MO376516.Assembly.Layout.sep",
+      "kind": "def",
+      "statement": "{w : ℕ → ℕ} → MO376516.Assembly.Layout w → ℕ → ℕ",
+      "deps": [
+        "MO376516.Assembly.Layout"
+      ]
+    },
+    {
+      "id": "MO376516.Assembly.Layout.sep_iff",
+      "kind": "theorem",
+      "statement": "∀ {w : ℕ → ℕ} (self : MO376516.Assembly.Layout w) (i : ℕ), w i = 1 ↔ ∃ j, i = self.sep j",
+      "deps": [
+        "MO376516.Assembly.Layout",
+        "MO376516.Assembly.Layout.sep"
+      ]
+    },
+    {
+      "id": "MO376516.Assembly.PeriodicStage",
+      "kind": "other",
+      "statement": "(w : ℕ → ℕ) → MO376516.Assembly.Layout w → ℕ → ℕ → Prop",
+      "deps": [
+        "MO376516.Assembly.Layout",
+        "MO376516.Assembly.PeriodicStage.mk"
+      ]
+    },
+    {
+      "id": "MO376516.Assembly.PeriodicStage.digits",
+      "kind": "theorem",
+      "statement": "∀ {w : ℕ → ℕ} {S : MO376516.Assembly.Layout w} {j P : ℕ},\n  MO376516.Assembly.PeriodicStage w S j P →\n    ∀ i < S.sep (j + 1) - (S.sep j + 1), w (S.sep j + 1 + i) = MO376516.Assembly.template P i",
+      "deps": [
+        "MO376516.Assembly.Layout",
+        "MO376516.Assembly.Layout.sep",
+        "MO376516.Assembly.PeriodicStage",
+        "MO376516.Assembly.template"
+      ]
+    },
+    {
+      "id": "MO376516.Assembly.PeriodicStage.mk",
+      "kind": "other",
+      "statement": "∀ {w : ℕ → ℕ} {S : MO376516.Assembly.Layout w} {j P : ℕ},\n  0 < P →\n    (∀ i < S.sep (j + 1) - (S.sep j + 1), w (S.sep j + 1 + i) = MO376516.Assembly.template P i) →\n      ↑P ≤ MO376516.Realization.hi w (S.sep j + 1) * (↑(S.sep (j + 1) - (S.sep j + 1)) + 1) →\n        MO376516.Assembly.PeriodicStage w S j P",
+      "deps": [
+        "MO376516.Assembly.Layout",
+        "MO376516.Assembly.Layout.sep",
+        "MO376516.Assembly.PeriodicStage",
+        "MO376516.Assembly.template",
+        "MO376516.Realization.hi"
+      ]
+    },
+    {
+      "id": "MO376516.Assembly.PeriodicStage.positive",
+      "kind": "theorem",
+      "statement": "∀ {w : ℕ → ℕ} {S : MO376516.Assembly.Layout w} {j P : ℕ}, MO376516.Assembly.PeriodicStage w S j P → 0 < P",
+      "deps": [
+        "MO376516.Assembly.Layout",
+        "MO376516.Assembly.PeriodicStage"
+      ]
+    },
+    {
+      "id": "MO376516.Assembly.PeriodicStage.rounded",
+      "kind": "theorem",
+      "statement": "∀ {w : ℕ → ℕ} {S : MO376516.Assembly.Layout w} {j P : ℕ},\n  MO376516.Assembly.PeriodicStage w S j P →\n    ↑P ≤ MO376516.Realization.hi w (S.sep j + 1) * (↑(S.sep (j + 1) - (S.sep j + 1)) + 1)",
+      "deps": [
+        "MO376516.Assembly.Layout",
+        "MO376516.Assembly.Layout.sep",
+        "MO376516.Assembly.PeriodicStage",
+        "MO376516.Realization.hi"
+      ]
+    },
+    {
+      "id": "MO376516.Assembly.Windows",
+      "kind": "def",
+      "statement": "(ℕ → ℕ) → Prop",
+      "deps": [
+        "MO376516.Realization.hi",
+        "MO376516.Realization.lo"
+      ]
+    },
+    {
+      "id": "MO376516.Assembly.aligned_approximations",
+      "kind": "theorem",
+      "statement": "∀ {w : ℕ → ℕ} (S : MO376516.Assembly.Layout w),\n  (∀ (k N : ℕ), 0 < k → ∃ j P, N ≤ S.sep j + 1 ∧ N ≤ P ∧ k ∣ P ∧ MO376516.Assembly.PeriodicStage w S j P) →\n    ∀ {x : ℝ},\n      (∀ (e : ℕ), MO376516.Realization.lo w e ≤ x ∧ x < MO376516.Realization.hi w e) →\n        x ≤ 2 / 11 →\n          (∀ (i : ℕ), OMA.S_mo_376516.digit 11 x i = ↑(w i)) →\n            ∀ (k : ℕ),\n              0 < k →\n                ∀ (ε : ℝ),\n                  0 < ε → ∃ a q p, OMA.S_mo_376516.HasPeriod (OMA.S_mo_376516.digit (11 ^ k) x) a q p ∧ ↑p / ↑q < x + ε",
+      "deps": [
+        "MO376516.Assembly.Layout",
+        "MO376516.Assembly.Layout.sep",
+        "MO376516.Assembly.PeriodicStage",
+        "MO376516.Assembly.PeriodicStage.digits",
+        "MO376516.Assembly.PeriodicStage.positive",
+        "MO376516.Assembly.PeriodicStage.rounded",
+        "MO376516.Assembly.eleven_pow_ge",
+        "MO376516.Assembly.hi_sub_lo",
+        "MO376516.Assembly.template",
+        "MO376516.Assembly.template_period",
+        "MO376516.Grouping.HasPeriod",
+        "MO376516.Radix.exists_power_base_period",
+        "MO376516.Realization.hi",
+        "MO376516.Realization.lo",
+        "MO376516.Realization.prefixCode"
+      ]
+    },
+    {
+      "id": "MO376516.Assembly.backgroundDigit",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "MO376516.Markers.ruler"
+      ]
+    },
+    {
+      "id": "MO376516.Assembly.block_bound",
+      "kind": "theorem",
+      "statement": "∀ {w : ℕ → ℕ} {a L s l p : ℕ} {U : ℝ},\n  MO376516.Assembly.Block w a L U →\n    a ≤ s → s + l ≤ a + L → OMA.S_mo_376516.HasPeriod w s l p → 5 * p ≤ l → 0 ≤ U → U ≤ ↑p / ↑l",
+      "deps": [
+        "MO376516.Assembly.Block",
+        "MO376516.Assembly.Block.fill",
+        "MO376516.Assembly.Block.periodic",
+        "MO376516.Assembly.fillDecode",
+        "MO376516.Assembly.template",
+        "MO376516.Assembly.template_high_period",
+        "MO376516.Markers.ruler",
+        "MO376516.Markers.ruler_no_five"
+      ]
+    },
+    {
+      "id": "MO376516.Assembly.decode",
+      "kind": "def",
+      "statement": "ℕ → Bool",
+      "deps": []
+    },
+    {
+      "id": "MO376516.Assembly.decode_background",
+      "kind": "theorem",
+      "statement": "∀ (i : ℕ), MO376516.Assembly.decode (MO376516.Assembly.backgroundDigit i) = MO376516.Markers.ruler i",
+      "deps": [
+        "MO376516.Assembly.backgroundDigit",
+        "MO376516.Assembly.decode",
+        "MO376516.Markers.ruler"
+      ]
+    },
+    {
+      "id": "MO376516.Assembly.eleven_pow_ge",
+      "kind": "theorem",
+      "statement": "∀ (e : ℕ), ↑e + 1 ≤ 11 ^ e",
+      "deps": []
+    },
+    {
+      "id": "MO376516.Assembly.exact_values_of_layout",
+      "kind": "theorem",
+      "statement": "∀ (w : ℕ → ℕ),\n  (∀ (i : ℕ), w i ≤ 6) →\n    0 < w 1 →\n      ∀ (S : MO376516.Assembly.Layout w),\n        (∀ (k N : ℕ), 0 < k → ∃ j P, N ≤ S.sep j + 1 ∧ N ≤ P ∧ k ∣ P ∧ MO376516.Assembly.PeriodicStage w S j P) →\n          MO376516.Assembly.Windows w →\n            ∃ x,\n              1 / 11 < x ∧\n                x < 2 / 11 ∧\n                  (∀ (k : ℕ), 0 < k → OMA.S_mo_376516.kappaBase (11 ^ k) x = x) ∧\n                    (∀ (b : ℕ), 2 ≤ b → (¬∃ k, 0 < k ∧ b = 11 ^ k) → OMA.S_mo_376516.kappaBase b x = 0) ∧\n                      OMA.S_mo_376516.kappa x = x",
+      "deps": [
+        "MO376516.Assembly.Layout",
+        "MO376516.Assembly.Layout.all_bounds",
+        "MO376516.Assembly.Layout.first",
+        "MO376516.Assembly.Layout.sep",
+        "MO376516.Assembly.Layout.sep_iff",
+        "MO376516.Assembly.PeriodicStage",
+        "MO376516.Assembly.Windows",
+        "MO376516.Assembly.aligned_approximations",
+        "MO376516.Radix.unpack_power_base_period",
+        "MO376516.Realization.exists_floor_digits",
+        "MO376516.Realization.hi",
+        "MO376516.Realization.lo",
+        "MO376516.Realization.prefixCode",
+        "OMA.S_mo_376516.kappaBase_le_kappa",
+        "OMA.S_mo_376516.kappaBase_le_of_approximations",
+        "OMA.S_mo_376516.le_kappaBase_of_ratios",
+        "OMA.S_mo_376516.zeros_of_shift_window"
+      ]
+    },
+    {
+      "id": "MO376516.Assembly.fillDecode",
+      "kind": "def",
+      "statement": "ℕ → Bool",
+      "deps": []
+    },
+    {
+      "id": "MO376516.Assembly.fixed_and_periodic_of_layout",
+      "kind": "theorem",
+      "statement": "∀ (w : ℕ → ℕ),\n  (∀ (i : ℕ), w i ≤ 6) →\n    0 < w 1 →\n      ∀ (S : MO376516.Assembly.Layout w),\n        (∀ (k N : ℕ), 0 < k → ∃ j P, N ≤ S.sep j + 1 ∧ N ≤ P ∧ k ∣ P ∧ MO376516.Assembly.PeriodicStage w S j P) →\n          MO376516.Assembly.Windows w →\n            (∃ x, 0 < x ∧ x ≤ 1 ∧ OMA.S_mo_376516.kappa x = x) ∧ OMA.S_mo_376516.HasNonzeroPeriodicPoint",
+      "deps": [
+        "MO376516.Assembly.Layout",
+        "MO376516.Assembly.Layout.sep",
+        "MO376516.Assembly.PeriodicStage",
+        "MO376516.Assembly.Windows",
+        "MO376516.Assembly.exact_values_of_layout",
+        "OMA.S_mo_376516.periodic_of_nonzero_fixed"
+      ]
+    },
+    {
+      "id": "MO376516.Assembly.hi_sub_lo",
+      "kind": "theorem",
+      "statement": "∀ (w : ℕ → ℕ) (e : ℕ), MO376516.Realization.hi w e - MO376516.Realization.lo w e = 1 / 11 ^ e",
+      "deps": [
+        "MO376516.Realization.hi",
+        "MO376516.Realization.lo",
+        "MO376516.Realization.prefixCode"
+      ]
+    },
+    {
+      "id": "MO376516.Assembly.template",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": [
+        "MO376516.Assembly.backgroundDigit"
+      ]
+    },
+    {
+      "id": "MO376516.Assembly.template_high_period",
+      "kind": "theorem",
+      "statement": "∀ {P a l p : ℕ}, 0 < P → OMA.S_mo_376516.HasPeriod (MO376516.Assembly.template P) a l p → 5 * p ≤ l → P ∣ p",
+      "deps": [
+        "MO376516.Assembly.backgroundDigit",
+        "MO376516.Assembly.decode",
+        "MO376516.Assembly.decode_background",
+        "MO376516.Assembly.template",
+        "MO376516.Markers.ruler",
+        "MO376516.Markers.ruler_no_five",
+        "MO376516.Markers.template_dvd"
+      ]
+    },
+    {
+      "id": "MO376516.Assembly.template_period",
+      "kind": "theorem",
+      "statement": "∀ (P L : ℕ), 0 < P → P ≤ L → OMA.S_mo_376516.HasPeriod (MO376516.Assembly.template P) 0 L P",
+      "deps": [
+        "MO376516.Assembly.backgroundDigit",
+        "MO376516.Assembly.template"
+      ]
+    },
+    {
+      "id": "MO376516.Construction.Compatible",
+      "kind": "def",
+      "statement": "MO376516.Construction.Prefix → MO376516.Construction.Prefix → Prop",
+      "deps": [
+        "MO376516.Construction.Prefix",
+        "MO376516.Construction.Prefix.len",
+        "MO376516.Construction.Prefix.word"
+      ]
+    },
+    {
+      "id": "MO376516.Construction.CrossBaseExtension",
+      "kind": "def",
+      "statement": "Prop",
+      "deps": [
+        "MO376516.Assembly.fillDecode",
+        "MO376516.Construction.IsOther",
+        "MO376516.Construction.Prefix",
+        "MO376516.Construction.Prefix.len",
+        "MO376516.Construction.appendBlock",
+        "MO376516.Construction.prefixWindow",
+        "MO376516.Markers.ruler"
+      ]
+    },
+    {
+      "id": "MO376516.Construction.IsOther",
+      "kind": "def",
+      "statement": "ℕ → Prop",
+      "deps": []
+    },
+    {
+      "id": "MO376516.Construction.Prefix",
+      "kind": "other",
+      "statement": "Type",
+      "deps": [
+        "MO376516.Construction.Prefix.mk"
+      ]
+    },
+    {
+      "id": "MO376516.Construction.Prefix.digits",
+      "kind": "theorem",
+      "statement": "∀ (self : MO376516.Construction.Prefix), ∀ i < self.len, 0 < self.word i ∧ self.word i ≤ 6",
+      "deps": [
+        "MO376516.Construction.Prefix",
+        "MO376516.Construction.Prefix.len",
+        "MO376516.Construction.Prefix.word"
+      ]
+    },
+    {
+      "id": "MO376516.Construction.Prefix.last",
+      "kind": "theorem",
+      "statement": "∀ (self : MO376516.Construction.Prefix), self.word (self.len - 1) = 1",
+      "deps": [
+        "MO376516.Construction.Prefix",
+        "MO376516.Construction.Prefix.len",
+        "MO376516.Construction.Prefix.word"
+      ]
+    },
+    {
+      "id": "MO376516.Construction.Prefix.len",
+      "kind": "def",
+      "statement": "MO376516.Construction.Prefix → ℕ",
+      "deps": [
+        "MO376516.Construction.Prefix"
+      ]
+    },
+    {
+      "id": "MO376516.Construction.Prefix.mk",
+      "kind": "other",
+      "statement": "(len : ℕ) →\n  (word : ℕ → ℕ) → 0 < len → (∀ i < len, 0 < word i ∧ word i ≤ 6) → word (len - 1) = 1 → MO376516.Construction.Prefix",
+      "deps": [
+        "MO376516.Construction.Prefix"
+      ]
+    },
+    {
+      "id": "MO376516.Construction.Prefix.mk.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ (len len_1 : ℕ) (e_len : len = len_1) (word word_1 : ℕ → ℕ) (e_word : word = word_1) (positive : 0 < len)\n  (digits : ∀ i < len, 0 < word i ∧ word i ≤ 6) (last : word (len - 1) = 1),\n  { len := len, word := word, positive := positive, digits := digits, last := last } =\n    { len := len_1, word := word_1, positive := ⋯, digits := ⋯, last := ⋯ }",
+      "deps": [
+        "MO376516.Construction.Prefix",
+        "MO376516.Construction.Prefix.mk"
+      ]
+    },
+    {
+      "id": "MO376516.Construction.Prefix.positive",
+      "kind": "theorem",
+      "statement": "∀ (self : MO376516.Construction.Prefix), 0 < self.len",
+      "deps": [
+        "MO376516.Construction.Prefix",
+        "MO376516.Construction.Prefix.len"
+      ]
+    },
+    {
+      "id": "MO376516.Construction.Prefix.word",
+      "kind": "def",
+      "statement": "MO376516.Construction.Prefix → ℕ → ℕ",
+      "deps": [
+        "MO376516.Construction.Prefix"
+      ]
+    },
+    {
+      "id": "MO376516.Construction.Step",
+      "kind": "other",
+      "statement": "ℕ → MO376516.Construction.Prefix → MO376516.Construction.Prefix → Prop",
+      "deps": [
+        "MO376516.Construction.Prefix",
+        "MO376516.Construction.Step.mk"
+      ]
+    },
+    {
+      "id": "MO376516.Construction.Step.agrees",
+      "kind": "theorem",
+      "statement": "∀ {j : ℕ} {u v : MO376516.Construction.Prefix}, MO376516.Construction.Step j u v → MO376516.Construction.Compatible u v",
+      "deps": [
+        "MO376516.Construction.Compatible",
+        "MO376516.Construction.Prefix",
+        "MO376516.Construction.Step"
+      ]
+    },
+    {
+      "id": "MO376516.Construction.Step.block",
+      "kind": "theorem",
+      "statement": "∀ {j : ℕ} {u v : MO376516.Construction.Prefix},\n  MO376516.Construction.Step j u v →\n    MO376516.Assembly.Block v.word u.len (v.len - 1 - u.len) (MO376516.Realization.hi u.word u.len)",
+      "deps": [
+        "MO376516.Assembly.Block",
+        "MO376516.Construction.Prefix",
+        "MO376516.Construction.Prefix.len",
+        "MO376516.Construction.Prefix.word",
+        "MO376516.Construction.Step",
+        "MO376516.Realization.hi"
+      ]
+    },
+    {
+      "id": "MO376516.Construction.Step.evenStage",
+      "kind": "theorem",
+      "statement": "∀ {j : ℕ} {u v : MO376516.Construction.Prefix},\n  MO376516.Construction.Step j u v →\n    j % 2 = 0 →\n      ∃ P,\n        j / 2 + 1 ≤ P ∧\n          (∀ (k : ℕ), 0 < k → k ≤ j / 2 + 1 → k ∣ P) ∧\n            (∀ i < v.len - 1 - u.len, v.word (u.len + i) = MO376516.Assembly.template P i) ∧\n              ↑P ≤ MO376516.Realization.hi u.word u.len * (↑(v.len - 1 - u.len) + 1)",
+      "deps": [
+        "MO376516.Assembly.template",
+        "MO376516.Construction.Prefix",
+        "MO376516.Construction.Prefix.len",
+        "MO376516.Construction.Prefix.word",
+        "MO376516.Construction.Step",
+        "MO376516.Realization.hi"
+      ]
+    },
+    {
+      "id": "MO376516.Construction.Step.grows",
+      "kind": "theorem",
+      "statement": "∀ {j : ℕ} {u v : MO376516.Construction.Prefix}, MO376516.Construction.Step j u v → 2 * (u.len - 1) < v.len - 1",
+      "deps": [
+        "MO376516.Construction.Prefix",
+        "MO376516.Construction.Prefix.len",
+        "MO376516.Construction.Step"
+      ]
+    },
+    {
+      "id": "MO376516.Construction.Step.mk",
+      "kind": "other",
+      "statement": "∀ {j : ℕ} {u v : MO376516.Construction.Prefix},\n  MO376516.Construction.Compatible u v →\n    2 * (u.len - 1) < v.len - 1 →\n      (∀ (i : ℕ), u.len ≤ i → i < v.len - 1 → v.word i ≠ 1) →\n        MO376516.Assembly.Block v.word u.len (v.len - 1 - u.len) (MO376516.Realization.hi u.word u.len) →\n          (j % 2 = 0 →\n              ∃ P,\n                j / 2 + 1 ≤ P ∧\n                  (∀ (k : ℕ), 0 < k → k ≤ j / 2 + 1 → k ∣ P) ∧\n                    (∀ i < v.len - 1 - u.len, v.word (u.len + i) = MO376516.Assembly.template P i) ∧\n                      ↑P ≤ MO376516.Realization.hi u.word u.len * (↑(v.len - 1 - u.len) + 1)) →\n            (j % 2 = 1 →\n                MO376516.Construction.IsOther (MO376516.Construction.base (j / 2)) →\n                  MO376516.Construction.prefixWindow v (MO376516.Construction.base (j / 2))\n                    (MO376516.Construction.run (j / 2))) →\n              MO376516.Construction.Step j u v",
+      "deps": [
+        "MO376516.Assembly.Block",
+        "MO376516.Assembly.template",
+        "MO376516.Construction.Compatible",
+        "MO376516.Construction.IsOther",
+        "MO376516.Construction.Prefix",
+        "MO376516.Construction.Prefix.len",
+        "MO376516.Construction.Prefix.word",
+        "MO376516.Construction.Step",
+        "MO376516.Construction.base",
+        "MO376516.Construction.prefixWindow",
+        "MO376516.Construction.run",
+        "MO376516.Realization.hi"
+      ]
+    },
+    {
+      "id": "MO376516.Construction.Step.noSep",
+      "kind": "theorem",
+      "statement": "∀ {j : ℕ} {u v : MO376516.Construction.Prefix},\n  MO376516.Construction.Step j u v → ∀ (i : ℕ), u.len ≤ i → i < v.len - 1 → v.word i ≠ 1",
+      "deps": [
+        "MO376516.Construction.Prefix",
+        "MO376516.Construction.Prefix.len",
+        "MO376516.Construction.Prefix.word",
+        "MO376516.Construction.Step"
+      ]
+    },
+    {
+      "id": "MO376516.Construction.Step.oddStage",
+      "kind": "theorem",
+      "statement": "∀ {j : ℕ} {u v : MO376516.Construction.Prefix},\n  MO376516.Construction.Step j u v →\n    j % 2 = 1 →\n      MO376516.Construction.IsOther (MO376516.Construction.base (j / 2)) →\n        MO376516.Construction.prefixWindow v (MO376516.Construction.base (j / 2)) (MO376516.Construction.run (j / 2))",
+      "deps": [
+        "MO376516.Construction.IsOther",
+        "MO376516.Construction.Prefix",
+        "MO376516.Construction.Step",
+        "MO376516.Construction.base",
+        "MO376516.Construction.prefixWindow",
+        "MO376516.Construction.run"
+      ]
+    },
+    {
+      "id": "MO376516.Construction.appendBlock",
+      "kind": "def",
+      "statement": "MO376516.Construction.Prefix →\n  (L : ℕ) → (block : ℕ → ℕ) → (∀ i < L, 1 < block i ∧ block i ≤ 6) → MO376516.Construction.Prefix",
+      "deps": [
+        "MO376516.Construction.Prefix",
+        "MO376516.Construction.Prefix.digits",
+        "MO376516.Construction.Prefix.len",
+        "MO376516.Construction.Prefix.mk",
+        "MO376516.Construction.Prefix.word",
+        "MO376516.Construction.appendedWord"
+      ]
+    },
+    {
+      "id": "MO376516.Construction.append_agrees",
+      "kind": "theorem",
+      "statement": "∀ (u : MO376516.Construction.Prefix) (L : ℕ) (w : ℕ → ℕ) (h : ∀ i < L, 1 < w i ∧ w i ≤ 6),\n  MO376516.Construction.Compatible u (MO376516.Construction.appendBlock u L w h)",
+      "deps": [
+        "MO376516.Construction.Compatible",
+        "MO376516.Construction.Prefix",
+        "MO376516.Construction.Prefix.len",
+        "MO376516.Construction.Prefix.word",
+        "MO376516.Construction.appendBlock"
+      ]
+    },
+    {
+      "id": "MO376516.Construction.append_digit",
+      "kind": "theorem",
+      "statement": "∀ (u : MO376516.Construction.Prefix) (L : ℕ) (w : ℕ → ℕ) (h : ∀ i < L, 1 < w i ∧ w i ≤ 6),\n  ∀ i < L, (MO376516.Construction.appendBlock u L w h).word (u.len + i) = w i",
+      "deps": [
+        "MO376516.Construction.Prefix",
+        "MO376516.Construction.Prefix.len",
+        "MO376516.Construction.Prefix.word",
+        "MO376516.Construction.appendBlock"
+      ]
+    },
+    {
+      "id": "MO376516.Construction.append_word_lt",
+      "kind": "theorem",
+      "statement": "∀ {w : ℕ → ℕ} {n : ℕ}, (∀ i < n, w i ≤ 6) → MO376516.Realization.prefixCode w n < 11 ^ n",
+      "deps": [
+        "MO376516.Realization.prefixCode"
+      ]
+    },
+    {
+      "id": "MO376516.Construction.appendedWord",
+      "kind": "def",
+      "statement": "MO376516.Construction.Prefix → ℕ → (ℕ → ℕ) → ℕ → ℕ",
+      "deps": [
+        "MO376516.Construction.Prefix",
+        "MO376516.Construction.Prefix.len",
+        "MO376516.Construction.Prefix.word"
+      ]
+    },
+    {
+      "id": "MO376516.Construction.base",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "MO376516.Construction.exact_values_of_extension",
+      "kind": "theorem",
+      "statement": "MO376516.Construction.CrossBaseExtension →\n  ∃ x,\n    1 / 11 < x ∧\n      x < 2 / 11 ∧\n        (∀ (k : ℕ), 0 < k → OMA.S_mo_376516.kappaBase (11 ^ k) x = x) ∧\n          (∀ (b : ℕ), MO376516.Construction.IsOther b → OMA.S_mo_376516.kappaBase b x = 0) ∧ OMA.S_mo_376516.kappa x = x",
+      "deps": [
+        "MO376516.Construction.CrossBaseExtension",
+        "MO376516.Construction.IsOther",
+        "MO376516.Construction.Prefix",
+        "MO376516.Construction.Step",
+        "MO376516.Construction.fill_step",
+        "MO376516.Construction.periodic_step",
+        "MO376516.Construction.realize_steps"
+      ]
+    },
+    {
+      "id": "MO376516.Construction.fill_step",
+      "kind": "theorem",
+      "statement": "MO376516.Construction.CrossBaseExtension →\n  ∀ (j : ℕ) (u : MO376516.Construction.Prefix), j % 2 = 1 → ∃ v, MO376516.Construction.Step j u v",
+      "deps": [
+        "MO376516.Assembly.Block",
+        "MO376516.Assembly.Block.fill",
+        "MO376516.Assembly.fillDecode",
+        "MO376516.Assembly.template",
+        "MO376516.Construction.CrossBaseExtension",
+        "MO376516.Construction.IsOther",
+        "MO376516.Construction.Prefix",
+        "MO376516.Construction.Prefix.len",
+        "MO376516.Construction.Prefix.positive",
+        "MO376516.Construction.Prefix.word",
+        "MO376516.Construction.Step",
+        "MO376516.Construction.Step.mk",
+        "MO376516.Construction.appendBlock",
+        "MO376516.Construction.append_agrees",
+        "MO376516.Construction.append_digit",
+        "MO376516.Construction.base",
+        "MO376516.Construction.filler",
+        "MO376516.Construction.filler_range",
+        "MO376516.Construction.prefixWindow",
+        "MO376516.Construction.run",
+        "MO376516.Markers.ruler",
+        "MO376516.Realization.hi"
+      ]
+    },
+    {
+      "id": "MO376516.Construction.filler",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "MO376516.Markers.ruler"
+      ]
+    },
+    {
+      "id": "MO376516.Construction.filler_range",
+      "kind": "theorem",
+      "statement": "∀ (i : ℕ), 1 < MO376516.Construction.filler i ∧ MO376516.Construction.filler i ≤ 6",
+      "deps": [
+        "MO376516.Construction.filler",
+        "MO376516.Markers.ruler"
+      ]
+    },
+    {
+      "id": "MO376516.Construction.fixed_and_periodic_of_extension",
+      "kind": "theorem",
+      "statement": "MO376516.Construction.CrossBaseExtension →\n  (∃ x, 0 < x ∧ x ≤ 1 ∧ OMA.S_mo_376516.kappa x = x) ∧ OMA.S_mo_376516.HasNonzeroPeriodicPoint",
+      "deps": [
+        "MO376516.Construction.CrossBaseExtension",
+        "MO376516.Construction.IsOther",
+        "MO376516.Construction.exact_values_of_extension",
+        "OMA.S_mo_376516.periodic_of_nonzero_fixed"
+      ]
+    },
+    {
+      "id": "MO376516.Construction.init",
+      "kind": "def",
+      "statement": "MO376516.Construction.Prefix",
+      "deps": [
+        "MO376516.Construction.Prefix",
+        "MO376516.Construction.Prefix.mk"
+      ]
+    },
+    {
+      "id": "MO376516.Construction.periodic_step",
+      "kind": "theorem",
+      "statement": "∀ (j : ℕ) (u : MO376516.Construction.Prefix), j % 2 = 0 → ∃ v, MO376516.Construction.Step j u v",
+      "deps": [
+        "MO376516.Assembly.Block",
+        "MO376516.Assembly.Block.periodic",
+        "MO376516.Assembly.template",
+        "MO376516.Construction.IsOther",
+        "MO376516.Construction.Prefix",
+        "MO376516.Construction.Prefix.len",
+        "MO376516.Construction.Prefix.positive",
+        "MO376516.Construction.Prefix.word",
+        "MO376516.Construction.Step",
+        "MO376516.Construction.Step.mk",
+        "MO376516.Construction.appendBlock",
+        "MO376516.Construction.append_agrees",
+        "MO376516.Construction.append_digit",
+        "MO376516.Construction.base",
+        "MO376516.Construction.prefixWindow",
+        "MO376516.Construction.prefix_top",
+        "MO376516.Construction.run",
+        "MO376516.Construction.template_range",
+        "MO376516.Realization.hi"
+      ]
+    },
+    {
+      "id": "MO376516.Construction.prefixCode_congr",
+      "kind": "theorem",
+      "statement": "∀ {u v : ℕ → ℕ} {e : ℕ},\n  (∀ i < e, u i = v i) → MO376516.Realization.prefixCode u e = MO376516.Realization.prefixCode v e",
+      "deps": [
+        "MO376516.Realization.prefixCode"
+      ]
+    },
+    {
+      "id": "MO376516.Construction.prefixWindow",
+      "kind": "def",
+      "statement": "MO376516.Construction.Prefix → ℕ → ℕ → Prop",
+      "deps": [
+        "MO376516.Construction.Prefix",
+        "MO376516.Construction.Prefix.len",
+        "MO376516.Construction.Prefix.word",
+        "MO376516.Realization.hi",
+        "MO376516.Realization.lo"
+      ]
+    },
+    {
+      "id": "MO376516.Construction.prefix_top",
+      "kind": "theorem",
+      "statement": "∀ (u : MO376516.Construction.Prefix),\n  0 < MO376516.Realization.hi u.word u.len ∧ MO376516.Realization.hi u.word u.len ≤ 1",
+      "deps": [
+        "MO376516.Construction.Prefix",
+        "MO376516.Construction.Prefix.digits",
+        "MO376516.Construction.Prefix.len",
+        "MO376516.Construction.Prefix.word",
+        "MO376516.Construction.append_word_lt",
+        "MO376516.Realization.hi",
+        "MO376516.Realization.prefixCode"
+      ]
+    },
+    {
+      "id": "MO376516.Construction.realize_steps",
+      "kind": "theorem",
+      "statement": "(∀ (j : ℕ) (u : MO376516.Construction.Prefix), ∃ v, MO376516.Construction.Step j u v) →\n  ∃ x,\n    1 / 11 < x ∧\n      x < 2 / 11 ∧\n        (∀ (k : ℕ), 0 < k → OMA.S_mo_376516.kappaBase (11 ^ k) x = x) ∧\n          (∀ (b : ℕ), MO376516.Construction.IsOther b → OMA.S_mo_376516.kappaBase b x = 0) ∧ OMA.S_mo_376516.kappa x = x",
+      "deps": [
+        "MO376516.Assembly.Block",
+        "MO376516.Assembly.Block.fill",
+        "MO376516.Assembly.Block.periodic",
+        "MO376516.Assembly.Layout",
+        "MO376516.Assembly.Layout.mk",
+        "MO376516.Assembly.Layout.sep",
+        "MO376516.Assembly.PeriodicStage",
+        "MO376516.Assembly.PeriodicStage.mk",
+        "MO376516.Assembly.Windows",
+        "MO376516.Assembly.exact_values_of_layout",
+        "MO376516.Assembly.fillDecode",
+        "MO376516.Assembly.template",
+        "MO376516.Construction.Compatible",
+        "MO376516.Construction.IsOther",
+        "MO376516.Construction.Prefix",
+        "MO376516.Construction.Prefix.digits",
+        "MO376516.Construction.Prefix.last",
+        "MO376516.Construction.Prefix.len",
+        "MO376516.Construction.Prefix.positive",
+        "MO376516.Construction.Prefix.word",
+        "MO376516.Construction.Step",
+        "MO376516.Construction.Step.agrees",
+        "MO376516.Construction.Step.block",
+        "MO376516.Construction.Step.evenStage",
+        "MO376516.Construction.Step.grows",
+        "MO376516.Construction.Step.noSep",
+        "MO376516.Construction.Step.oddStage",
+        "MO376516.Construction.base",
+        "MO376516.Construction.init",
+        "MO376516.Construction.prefixCode_congr",
+        "MO376516.Construction.prefixWindow",
+        "MO376516.Construction.run",
+        "MO376516.Markers.ruler",
+        "MO376516.Realization.hi",
+        "MO376516.Realization.lo",
+        "MO376516.Realization.prefixCode"
+      ]
+    },
+    {
+      "id": "MO376516.Construction.run",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "MO376516.Construction.template_range",
+      "kind": "theorem",
+      "statement": "∀ (p i : ℕ), 1 < MO376516.Assembly.template p i ∧ MO376516.Assembly.template p i ≤ 6",
+      "deps": [
+        "MO376516.Assembly.backgroundDigit",
+        "MO376516.Assembly.template",
+        "MO376516.Markers.ruler"
+      ]
+    },
+    {
+      "id": "MO376516.Filling.cross_base_extension",
+      "kind": "theorem",
+      "statement": "MO376516.Construction.CrossBaseExtension",
+      "deps": [
+        "MO376516.Assembly.fillDecode",
+        "MO376516.Construction.CrossBaseExtension",
+        "MO376516.Construction.IsOther",
+        "MO376516.Construction.Prefix",
+        "MO376516.Construction.Prefix.digits",
+        "MO376516.Construction.Prefix.last",
+        "MO376516.Construction.Prefix.len",
+        "MO376516.Construction.Prefix.mk",
+        "MO376516.Construction.Prefix.mk.congr_simp",
+        "MO376516.Construction.Prefix.word",
+        "MO376516.Construction.appendBlock",
+        "MO376516.Construction.appendedWord",
+        "MO376516.Construction.filler",
+        "MO376516.Construction.filler_range",
+        "MO376516.Construction.prefixCode_congr",
+        "MO376516.Construction.prefixWindow",
+        "MO376516.Filling.pow11_ge",
+        "MO376516.Filling.prefix_window_at_large",
+        "MO376516.Filling.shifted_prefixes",
+        "MO376516.Filling.switchSum_le_pow",
+        "MO376516.Filling.switches",
+        "MO376516.Filling.switches_le_one",
+        "MO376516.Filling.switches_pos",
+        "MO376516.Grid.switchSum",
+        "MO376516.Grid.switchSum_residue",
+        "MO376516.GridReal.hit_scaled_switches",
+        "MO376516.Markers.ruler",
+        "MO376516.Realization.exists_floor_digits",
+        "MO376516.Realization.hi",
+        "MO376516.Realization.lo",
+        "MO376516.Realization.prefixCode",
+        "MO376516.Scale.scale_approx"
+      ]
+    },
+    {
+      "id": "MO376516.Filling.exact_values",
+      "kind": "theorem",
+      "statement": "∃ x,\n  1 / 11 < x ∧\n    x < 2 / 11 ∧\n      (∀ (k : ℕ), 0 < k → OMA.S_mo_376516.kappaBase (11 ^ k) x = x) ∧\n        (∀ (b : ℕ), MO376516.Construction.IsOther b → OMA.S_mo_376516.kappaBase b x = 0) ∧ OMA.S_mo_376516.kappa x = x",
+      "deps": [
+        "MO376516.Construction.IsOther",
+        "MO376516.Construction.exact_values_of_extension",
+        "MO376516.Filling.cross_base_extension"
+      ]
+    },
+    {
+      "id": "MO376516.Filling.exists_small_width",
+      "kind": "theorem",
+      "statement": "∀ (δ : ℝ), 0 < δ → ∀ (N : ℕ), ∃ n, N ≤ n ∧ 1 / 11 ^ n < δ",
+      "deps": [
+        "MO376516.Filling.pow11_ge"
+      ]
+    },
+    {
+      "id": "MO376516.Filling.pow11_ge",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), ↑n + 1 ≤ 11 ^ n",
+      "deps": []
+    },
+    {
+      "id": "MO376516.Filling.prefix_add",
+      "kind": "theorem",
+      "statement": "∀ (u v : ℕ → ℕ) (n : ℕ),\n  MO376516.Realization.prefixCode (fun i => u i + v i) n =\n    MO376516.Realization.prefixCode u n + MO376516.Realization.prefixCode v n",
+      "deps": [
+        "MO376516.Realization.prefixCode"
+      ]
+    },
+    {
+      "id": "MO376516.Filling.prefix_switches",
+      "kind": "theorem",
+      "statement": "∀ {t k j n : ℕ},\n  j * t < k →\n    k ≤ n →\n      MO376516.Realization.prefixCode (MO376516.Filling.switches t k j) n =\n        MO376516.Grid.switchSum (11 ^ t) j * 11 ^ (n - k)",
+      "deps": [
+        "MO376516.Filling.prefix_add",
+        "MO376516.Filling.prefix_unit",
+        "MO376516.Filling.switchSum_step",
+        "MO376516.Filling.switches",
+        "MO376516.Filling.unitWord",
+        "MO376516.Grid.switchSum",
+        "MO376516.Realization.prefixCode"
+      ]
+    },
+    {
+      "id": "MO376516.Filling.prefix_unit",
+      "kind": "theorem",
+      "statement": "∀ (i n : ℕ), i < n → MO376516.Realization.prefixCode (MO376516.Filling.unitWord i) n = 11 ^ (n - i - 1)",
+      "deps": [
+        "MO376516.Filling.unitWord",
+        "MO376516.Realization.prefixCode"
+      ]
+    },
+    {
+      "id": "MO376516.Filling.prefix_window_at_large",
+      "kind": "theorem",
+      "statement": "∀ {v : ℕ → ℕ} {y lo₀ hi₀ : ℝ},\n  lo₀ < y →\n    y < hi₀ →\n      ∀ (N : ℕ),\n        (∀ (e : ℕ), N ≤ e → MO376516.Realization.lo v e ≤ y ∧ y < MO376516.Realization.hi v e) →\n          ∃ e, N ≤ e ∧ lo₀ < MO376516.Realization.lo v e ∧ MO376516.Realization.hi v e < hi₀",
+      "deps": [
+        "MO376516.Assembly.hi_sub_lo",
+        "MO376516.Filling.exists_small_width",
+        "MO376516.Realization.hi",
+        "MO376516.Realization.lo"
+      ]
+    },
+    {
+      "id": "MO376516.Filling.shifted_prefixes",
+      "kind": "theorem",
+      "statement": "∀ (u : ℕ → ℕ) {x : ℝ},\n  (∀ (e : ℕ), MO376516.Realization.lo u e ≤ x ∧ x < MO376516.Realization.hi u e) →\n    ∀ {t k j : ℕ},\n      j * t < k →\n        have v := fun i => u i + MO376516.Filling.switches t k j i;\n        have y := x + ↑(MO376516.Grid.switchSum (11 ^ t) j) / 11 ^ k;\n        ∀ (e : ℕ), k ≤ e → MO376516.Realization.lo v e ≤ y ∧ y < MO376516.Realization.hi v e",
+      "deps": [
+        "MO376516.Filling.prefix_add",
+        "MO376516.Filling.prefix_switches",
+        "MO376516.Filling.switches",
+        "MO376516.Grid.switchSum",
+        "MO376516.Realization.hi",
+        "MO376516.Realization.lo",
+        "MO376516.Realization.prefixCode"
+      ]
+    },
+    {
+      "id": "MO376516.Filling.switchSum_le_pow",
+      "kind": "theorem",
+      "statement": "∀ (A j : ℕ), MO376516.Grid.switchSum A j ≤ (A + 1) ^ j",
+      "deps": [
+        "MO376516.Grid.switchSum"
+      ]
+    },
+    {
+      "id": "MO376516.Filling.switchSum_step",
+      "kind": "theorem",
+      "statement": "∀ (A j : ℕ), MO376516.Grid.switchSum A (j + 1) = MO376516.Grid.switchSum A j + A ^ j",
+      "deps": [
+        "MO376516.Grid.switchSum"
+      ]
+    },
+    {
+      "id": "MO376516.Filling.switches",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → ℕ",
+      "deps": [
+        "MO376516.Filling.unitWord"
+      ]
+    },
+    {
+      "id": "MO376516.Filling.switches_le_one",
+      "kind": "theorem",
+      "statement": "∀ {t k j x : ℕ}, 0 < t → j * t < k → MO376516.Filling.switches t k j x ≤ 1",
+      "deps": [
+        "MO376516.Filling.switches",
+        "MO376516.Filling.switches_pos",
+        "MO376516.Filling.unitWord"
+      ]
+    },
+    {
+      "id": "MO376516.Filling.switches_pos",
+      "kind": "theorem",
+      "statement": "∀ {t k j x : ℕ}, 0 < MO376516.Filling.switches t k j x → ∃ m < j, x = k - (m * t + 1)",
+      "deps": [
+        "MO376516.Filling.switches",
+        "MO376516.Filling.unitWord"
+      ]
+    },
+    {
+      "id": "MO376516.Filling.unitWord",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "MO376516.Grid.choose_index",
+      "kind": "theorem",
+      "statement": "∀ (D a : ℤ), 0 < D → ∃ j k, 0 ≤ j ∧ j < D ∧ a + j = 1 + k * D",
+      "deps": []
+    },
+    {
+      "id": "MO376516.Grid.perturbed_grid_hit",
+      "kind": "theorem",
+      "statement": "∀ (D V phase : ℤ),\n  3 ≤ D →\n    0 < V →\n      ∀ (error : ℤ → ℤ),\n        (∀ (j : ℤ), 0 ≤ j → j < D → -V < error j ∧ error j < V) →\n          ∃ j k,\n            0 ≤ j ∧ j < D ∧ 0 < phase + j * V + error j - k * (D * V) ∧ phase + j * V + error j - k * (D * V) < 3 * V",
+      "deps": [
+        "MO376516.Grid.choose_index"
+      ]
+    },
+    {
+      "id": "MO376516.Grid.switchSum",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "MO376516.Grid.switchSum_residue",
+      "kind": "theorem",
+      "statement": "∀ (D j : ℕ), ∃ z, MO376516.Grid.switchSum (D + 1) j = j + D * z",
+      "deps": [
+        "MO376516.Grid.switchSum"
+      ]
+    },
+    {
+      "id": "MO376516.GridReal.hit",
+      "kind": "theorem",
+      "statement": "∀ (D : ℤ),\n  0 < D →\n    ∀ (phase : ℝ) (inc : ℤ → ℝ) (Z : ℤ → ℤ),\n      (∀ (j : ℤ), 0 ≤ j → j < D → |↑D * inc j - ↑D * ↑(Z j) - ↑j| < 1) →\n        ∃ j N, 0 ≤ j ∧ j < D ∧ 0 < phase + inc j - ↑N ∧ phase + inc j - ↑N < 3 / ↑D",
+      "deps": []
+    },
+    {
+      "id": "MO376516.GridReal.hit_scaled_switches",
+      "kind": "theorem",
+      "statement": "∀ (D : ℤ),\n  0 < D →\n    ∀ (phase scale : ℝ) (M Z : ℤ → ℤ),\n      (∀ (j : ℤ), 0 ≤ j → j < D → M j = j + D * Z j) →\n        (∀ (j : ℤ), 0 ≤ j → j < D → |↑D * scale - 1| * |↑(M j)| < 1) →\n          ∃ j N, 0 ≤ j ∧ j < D ∧ 0 < phase + scale * ↑(M j) - ↑N ∧ phase + scale * ↑(M j) - ↑N < 3 / ↑D",
+      "deps": [
+        "MO376516.GridReal.hit"
+      ]
+    },
+    {
+      "id": "MO376516.Grouping.HasPeriod",
+      "kind": "def",
+      "statement": "{A : Type u} → (ℕ → A) → ℕ → ℕ → ℕ → Prop",
+      "deps": []
+    },
+    {
+      "id": "MO376516.Grouping.exists_grouped_period",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u} {w : ℕ → A} {s L k p : ℕ},\n  0 < k →\n    MO376516.Grouping.HasPeriod w s L (p * k) →\n      p * k + 2 * k ≤ L →\n        ∃ a q d,\n          s + d = a * k ∧\n            d ≤ k ∧\n              d + q * k ≤ L ∧\n                L < q * k + 2 * k ∧\n                  (L - 2 * k) / k ≤ q ∧ MO376516.Grouping.HasPeriod (MO376516.Grouping.grouped k w) a q p",
+      "deps": [
+        "MO376516.Grouping.HasPeriod",
+        "MO376516.Grouping.grouped",
+        "MO376516.Grouping.period_of_alignment"
+      ]
+    },
+    {
+      "id": "MO376516.Grouping.grouped",
+      "kind": "def",
+      "statement": "{A : Type u} → (k : ℕ) → (ℕ → A) → ℕ → Fin k → A",
+      "deps": []
+    },
+    {
+      "id": "MO376516.Grouping.period_of_alignment",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u} {w : ℕ → A} {s L k p d a q : ℕ},\n  0 < p →\n    p ≤ q →\n      MO376516.Grouping.HasPeriod w s L (p * k) →\n        s + d = a * k → d + q * k ≤ L → MO376516.Grouping.HasPeriod (MO376516.Grouping.grouped k w) a q p",
+      "deps": [
+        "MO376516.Grouping.HasPeriod",
+        "MO376516.Grouping.grouped"
+      ]
+    },
+    {
+      "id": "MO376516.Markers.HasPeriod",
+      "kind": "def",
+      "statement": "{A : Type u} → (ℕ → A) → ℕ → ℕ → ℕ → Prop",
+      "deps": []
+    },
+    {
+      "id": "MO376516.Markers.avoids_separator",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u} {w : ℕ → A} {separator : A},\n  (∀ (u v : ℕ), w u = separator → w v = separator → u < v → 2 * u < v) →\n    ∀ {s len p : ℕ}, MO376516.Markers.HasPeriod w s len p → 3 * p ≤ len → ∀ i < len, w (s + i) ≠ separator",
+      "deps": [
+        "MO376516.Markers.HasPeriod",
+        "MO376516.Markers.three_copies"
+      ]
+    },
+    {
+      "id": "MO376516.Markers.ruler",
+      "kind": "def",
+      "statement": "ℕ → Bool",
+      "deps": []
+    },
+    {
+      "id": "MO376516.Markers.ruler_double",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), 0 < k → MO376516.Markers.ruler (2 * k) = !MO376516.Markers.ruler k",
+      "deps": [
+        "MO376516.Markers.ruler"
+      ]
+    },
+    {
+      "id": "MO376516.Markers.ruler_mismatch",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ),\n  0 < p → ∀ (s : ℕ), ∃ i, 0 < i ∧ s ≤ i ∧ i < s + 4 * p ∧ MO376516.Markers.ruler i ≠ MO376516.Markers.ruler (i + p)",
+      "deps": [
+        "MO376516.Markers.ruler",
+        "MO376516.Markers.ruler_double",
+        "MO376516.Markers.ruler_odd"
+      ]
+    },
+    {
+      "id": "MO376516.Markers.ruler_no_five",
+      "kind": "theorem",
+      "statement": "∀ {s len p : ℕ}, 5 * p ≤ len → ¬MO376516.Markers.HasPeriod MO376516.Markers.ruler s len p",
+      "deps": [
+        "MO376516.Markers.HasPeriod",
+        "MO376516.Markers.ruler",
+        "MO376516.Markers.ruler_mismatch"
+      ]
+    },
+    {
+      "id": "MO376516.Markers.ruler_odd",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), k % 2 = 1 → MO376516.Markers.ruler k = false",
+      "deps": [
+        "MO376516.Markers.ruler"
+      ]
+    },
+    {
+      "id": "MO376516.Markers.template_dvd",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u} {w : ℕ → A} {marker : A} {P s len p i : ℕ},\n  (∀ (n : ℕ), w n = marker → P ∣ n) →\n    MO376516.Markers.HasPeriod w s len p → 3 * p ≤ len → i < len → w (s + i) = marker → P ∣ p",
+      "deps": [
+        "MO376516.Markers.HasPeriod",
+        "MO376516.Markers.three_copies"
+      ]
+    },
+    {
+      "id": "MO376516.Markers.three_copies",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u} {w : ℕ → A} {a : A} {s len p i : ℕ},\n  MO376516.Markers.HasPeriod w s len p →\n    3 * p ≤ len →\n      i < len → w (s + i) = a → ∃ j, j + 2 * p < len ∧ w (s + j) = a ∧ w (s + j + p) = a ∧ w (s + j + 2 * p) = a",
+      "deps": [
+        "MO376516.Markers.HasPeriod"
+      ]
+    },
+    {
+      "id": "MO376516.Radix.digit_as_difference",
+      "kind": "theorem",
+      "statement": "∀ {b : ℕ},\n  0 < b →\n    ∀ (x : ℝ) (i : ℕ),\n      OMA.S_mo_376516.digit b x i = MO376516.Radix.scaled b x (i + 1) - MO376516.Radix.scaled b x i * ↑b",
+      "deps": [
+        "MO376516.Radix.scaled",
+        "MO376516.Radix.scaled_div"
+      ]
+    },
+    {
+      "id": "MO376516.Radix.digit_pow_base",
+      "kind": "theorem",
+      "statement": "∀ {b : ℕ},\n  0 < b →\n    ∀ (k : ℕ) (x : ℝ) (i : ℕ),\n      OMA.S_mo_376516.digit (b ^ k) x i = MO376516.Radix.encode b (OMA.S_mo_376516.digit b x) (i * k) k",
+      "deps": [
+        "MO376516.Radix.digit_as_difference",
+        "MO376516.Radix.encode",
+        "MO376516.Radix.encode_difference",
+        "MO376516.Radix.scaled",
+        "MO376516.Radix.scaled_pow_base"
+      ]
+    },
+    {
+      "id": "MO376516.Radix.digit_pow_eq_iff",
+      "kind": "theorem",
+      "statement": "∀ {b : ℕ},\n  0 < b →\n    ∀ (k : ℕ) (x : ℝ) (s t : ℕ),\n      OMA.S_mo_376516.digit (b ^ k) x s = OMA.S_mo_376516.digit (b ^ k) x t ↔\n        ∀ j < k, OMA.S_mo_376516.digit b x (s * k + j) = OMA.S_mo_376516.digit b x (t * k + j)",
+      "deps": [
+        "MO376516.Radix.digit_pow_base",
+        "MO376516.Radix.encode",
+        "MO376516.Radix.equal_digit_of_equal_group",
+        "MO376516.Radix.equal_group_of_equal_encoding"
+      ]
+    },
+    {
+      "id": "MO376516.Radix.encode",
+      "kind": "def",
+      "statement": "ℕ → (ℕ → ℤ) → ℕ → ℕ → ℤ",
+      "deps": []
+    },
+    {
+      "id": "MO376516.Radix.encode_difference",
+      "kind": "theorem",
+      "statement": "∀ {b : ℕ},\n  0 < b →\n    ∀ (x : ℝ) (s k : ℕ),\n      MO376516.Radix.encode b (OMA.S_mo_376516.digit b x) s k =\n        MO376516.Radix.scaled b x (s + k) - MO376516.Radix.scaled b x s * ↑b ^ k",
+      "deps": [
+        "MO376516.Radix.digit_as_difference",
+        "MO376516.Radix.encode",
+        "MO376516.Radix.scaled"
+      ]
+    },
+    {
+      "id": "MO376516.Radix.encode_ext",
+      "kind": "theorem",
+      "statement": "∀ (b : ℕ) (w : ℕ → ℤ) (s t k : ℕ),\n  (∀ j < k, w (s + j) = w (t + j)) → MO376516.Radix.encode b w s k = MO376516.Radix.encode b w t k",
+      "deps": [
+        "MO376516.Radix.encode"
+      ]
+    },
+    {
+      "id": "MO376516.Radix.equal_digit_of_equal_group",
+      "kind": "theorem",
+      "statement": "∀ {b : ℕ},\n  0 < b →\n    ∀ (k : ℕ) (x : ℝ) (s t : ℕ),\n      (∀ j < k, OMA.S_mo_376516.digit b x (s * k + j) = OMA.S_mo_376516.digit b x (t * k + j)) →\n        OMA.S_mo_376516.digit (b ^ k) x s = OMA.S_mo_376516.digit (b ^ k) x t",
+      "deps": [
+        "MO376516.Radix.digit_pow_base",
+        "MO376516.Radix.encode",
+        "MO376516.Radix.encode_ext"
+      ]
+    },
+    {
+      "id": "MO376516.Radix.equal_group_of_equal_encoding",
+      "kind": "theorem",
+      "statement": "∀ {b : ℕ},\n  0 < b →\n    ∀ (x : ℝ) (s t k : ℕ),\n      MO376516.Radix.encode b (OMA.S_mo_376516.digit b x) s k =\n          MO376516.Radix.encode b (OMA.S_mo_376516.digit b x) t k →\n        ∀ j < k, OMA.S_mo_376516.digit b x (s + j) = OMA.S_mo_376516.digit b x (t + j)",
+      "deps": [
+        "MO376516.Radix.encode",
+        "MO376516.Radix.last_digit_mod"
+      ]
+    },
+    {
+      "id": "MO376516.Radix.exists_power_base_period",
+      "kind": "theorem",
+      "statement": "∀ {b k s L p : ℕ} {x : ℝ},\n  0 < b →\n    0 < k →\n      MO376516.Grouping.HasPeriod (OMA.S_mo_376516.digit b x) s L (p * k) →\n        p * k + 2 * k ≤ L →\n          ∃ a q d,\n            s + d = a * k ∧\n              d ≤ k ∧\n                d + q * k ≤ L ∧\n                  L < q * k + 2 * k ∧\n                    (L - 2 * k) / k ≤ q ∧ MO376516.Grouping.HasPeriod (OMA.S_mo_376516.digit (b ^ k) x) a q p",
+      "deps": [
+        "MO376516.Grouping.HasPeriod",
+        "MO376516.Grouping.exists_grouped_period",
+        "MO376516.Grouping.grouped",
+        "MO376516.Radix.equal_digit_of_equal_group"
+      ]
+    },
+    {
+      "id": "MO376516.Radix.last_digit_mod",
+      "kind": "theorem",
+      "statement": "∀ (b : ℕ) (x : ℝ) (s : ℕ) (v : ℤ), (v * ↑b + OMA.S_mo_376516.digit b x s) % ↑b = OMA.S_mo_376516.digit b x s",
+      "deps": []
+    },
+    {
+      "id": "MO376516.Radix.scaled",
+      "kind": "def",
+      "statement": "ℕ → ℝ → ℕ → ℤ",
+      "deps": []
+    },
+    {
+      "id": "MO376516.Radix.scaled_div",
+      "kind": "theorem",
+      "statement": "∀ {b : ℕ}, 0 < b → ∀ (x : ℝ) (i : ℕ), MO376516.Radix.scaled b x (i + 1) / ↑b = MO376516.Radix.scaled b x i",
+      "deps": [
+        "MO376516.Radix.scaled"
+      ]
+    },
+    {
+      "id": "MO376516.Radix.scaled_pow_base",
+      "kind": "theorem",
+      "statement": "∀ (b k : ℕ) (x : ℝ) (i : ℕ), MO376516.Radix.scaled (b ^ k) x i = MO376516.Radix.scaled b x (k * i)",
+      "deps": [
+        "MO376516.Radix.scaled"
+      ]
+    },
+    {
+      "id": "MO376516.Radix.unpack_power_base_period",
+      "kind": "theorem",
+      "statement": "∀ {b k a q p : ℕ} {x : ℝ},\n  0 < b →\n    0 < k →\n      MO376516.Grouping.HasPeriod (OMA.S_mo_376516.digit (b ^ k) x) a q p →\n        MO376516.Grouping.HasPeriod (OMA.S_mo_376516.digit b x) (a * k) (q * k) (p * k)",
+      "deps": [
+        "MO376516.Grouping.HasPeriod",
+        "MO376516.Radix.digit_pow_eq_iff"
+      ]
+    },
+    {
+      "id": "MO376516.Realization.exists_floor_digits",
+      "kind": "theorem",
+      "statement": "∀ (w : ℕ → ℕ),\n  (∀ (i : ℕ), w i ≤ 6) →\n    ∃ x,\n      (∀ (n : ℕ), MO376516.Realization.lo w n ≤ x ∧ x < MO376516.Realization.hi w n) ∧\n        ∀ (n : ℕ), ⌊x * 11 ^ (n + 1)⌋ % 11 = ↑(w n)",
+      "deps": [
+        "MO376516.Realization.hi",
+        "MO376516.Realization.hi_step",
+        "MO376516.Realization.lo",
+        "MO376516.Realization.lo_le_hi",
+        "MO376516.Realization.lo_mono",
+        "MO376516.Realization.prefixCode"
+      ]
+    },
+    {
+      "id": "MO376516.Realization.fixed_of_word",
+      "kind": "theorem",
+      "statement": "∀ (w : ℕ → ℕ),\n  w 0 = 1 →\n    (∀ (i : ℕ), w i ≤ 6) →\n      (∀ (s l p : ℕ), OMA.S_mo_376516.HasPeriod w s l p → ∃ e, MO376516.Realization.hi w e ≤ ↑p / ↑l) →\n        (∀ (k : ℕ),\n            0 < k →\n              ∀ (ε : ℝ),\n                0 < ε →\n                  ∃ e s l p,\n                    OMA.S_mo_376516.HasPeriod (MO376516.Grouping.grouped k w) s l p ∧\n                      ↑p / ↑l < MO376516.Realization.lo w e + ε) →\n          (∀ (b : ℕ),\n              2 ≤ b →\n                (¬∃ k, 0 < k ∧ b = 11 ^ k) →\n                  ∃ e n z,\n                    ↑z ≤ MO376516.Realization.lo w e * ↑b ^ n ∧\n                      MO376516.Realization.hi w e * ↑b ^ n < ↑z + 1 / ↑b ^ 11) →\n            ∃ x, 0 < x ∧ x ≤ 1 ∧ OMA.S_mo_376516.kappa x = x",
+      "deps": [
+        "MO376516.Grouping.grouped",
+        "MO376516.Radix.equal_digit_of_equal_group",
+        "MO376516.Realization.exists_floor_digits",
+        "MO376516.Realization.hi",
+        "MO376516.Realization.lo",
+        "MO376516.Realization.prefixCode",
+        "OMA.S_mo_376516.fixed_of_digit_conditions",
+        "OMA.S_mo_376516.zeros_of_shift_window"
+      ]
+    },
+    {
+      "id": "MO376516.Realization.hi",
+      "kind": "def",
+      "statement": "(ℕ → ℕ) → ℕ → ℝ",
+      "deps": [
+        "MO376516.Realization.prefixCode"
+      ]
+    },
+    {
+      "id": "MO376516.Realization.hi_step",
+      "kind": "theorem",
+      "statement": "∀ (w : ℕ → ℕ), (∀ (i : ℕ), w i ≤ 6) → ∀ (n : ℕ), MO376516.Realization.hi w (n + 1) < MO376516.Realization.hi w n",
+      "deps": [
+        "MO376516.Realization.hi",
+        "MO376516.Realization.prefixCode"
+      ]
+    },
+    {
+      "id": "MO376516.Realization.lo",
+      "kind": "def",
+      "statement": "(ℕ → ℕ) → ℕ → ℝ",
+      "deps": [
+        "MO376516.Realization.prefixCode"
+      ]
+    },
+    {
+      "id": "MO376516.Realization.lo_le_hi",
+      "kind": "theorem",
+      "statement": "∀ (w : ℕ → ℕ) (n : ℕ), MO376516.Realization.lo w n ≤ MO376516.Realization.hi w n",
+      "deps": [
+        "MO376516.Realization.hi",
+        "MO376516.Realization.lo",
+        "MO376516.Realization.prefixCode"
+      ]
+    },
+    {
+      "id": "MO376516.Realization.lo_mono",
+      "kind": "theorem",
+      "statement": "∀ (w : ℕ → ℕ), Monotone (MO376516.Realization.lo w)",
+      "deps": [
+        "MO376516.Realization.lo",
+        "MO376516.Realization.prefixCode"
+      ]
+    },
+    {
+      "id": "MO376516.Realization.prefixCode",
+      "kind": "def",
+      "statement": "(ℕ → ℕ) → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "MO376516.Scale.dense_signed",
+      "kind": "theorem",
+      "statement": "∀ {a b t ε : ℝ}, Irrational (a / b) → 0 < ε → ∃ n m, |↑n * a + ↑m * b - t| < ε",
+      "deps": []
+    },
+    {
+      "id": "MO376516.Scale.irrational_log_ratio",
+      "kind": "theorem",
+      "statement": "∀ {b : ℕ}, MO376516.Construction.IsOther b → Irrational (Real.log ↑b / Real.log 11)",
+      "deps": [
+        "MO376516.Construction.IsOther"
+      ]
+    },
+    {
+      "id": "MO376516.Scale.logarithmic_approx",
+      "kind": "theorem",
+      "statement": "∀ {a b : ℝ},\n  0 < a →\n    0 < b → Irrational (a / b) → ∀ (t ε : ℝ), 0 < ε → ∀ (N K : ℕ), ∃ n k, N ≤ n ∧ K ≤ k ∧ |↑n * a - ↑k * b - t| < ε",
+      "deps": [
+        "MO376516.Scale.dense_signed"
+      ]
+    },
+    {
+      "id": "MO376516.Scale.scale_approx",
+      "kind": "theorem",
+      "statement": "∀ {b : ℕ},\n  MO376516.Construction.IsOther b →\n    ∀ (target δ : ℝ), 0 < target → 0 < δ → ∀ (N K : ℕ), ∃ n k, N ≤ n ∧ K ≤ k ∧ |↑b ^ n / 11 ^ k - target| < δ",
+      "deps": [
+        "MO376516.Construction.IsOther",
+        "MO376516.Scale.irrational_log_ratio",
+        "MO376516.Scale.logarithmic_approx"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_376516.Ratios",
+      "kind": "def",
+      "statement": "ℕ → ℝ → Set ℝ",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_mo_376516.fixed_of_digit_conditions",
+      "kind": "theorem",
+      "statement": "∀ (x : ℝ),\n  1 / 11 ≤ x →\n    (∀ (s l p : ℕ), OMA.S_mo_376516.HasPeriod (OMA.S_mo_376516.digit 11 x) s l p → x ≤ ↑p / ↑l) →\n      (∀ (k : ℕ),\n          0 < k →\n            ∀ (ε : ℝ),\n              0 < ε → ∃ s l p, OMA.S_mo_376516.HasPeriod (OMA.S_mo_376516.digit (11 ^ k) x) s l p ∧ ↑p / ↑l < x + ε) →\n        (∀ (b : ℕ), 2 ≤ b → (¬∃ k, 0 < k ∧ b = 11 ^ k) → ∃ s, ∀ i < 11, OMA.S_mo_376516.digit b x (s + i) = 0) →\n          OMA.S_mo_376516.kappa x = x",
+      "deps": [
+        "OMA.S_mo_376516.kappaBase_le_kappa",
+        "OMA.S_mo_376516.kappaBase_le_of_approximations",
+        "OMA.S_mo_376516.kappaBase_le_ratio",
+        "OMA.S_mo_376516.le_kappaBase_of_ratios",
+        "OMA.S_mo_376516.period_of_eleven_zeros"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_376516.kappaBase_le_kappa",
+      "kind": "theorem",
+      "statement": "∀ (b : ℕ) (x : ℝ), OMA.S_mo_376516.kappaBase (b + 2) x ≤ OMA.S_mo_376516.kappa x",
+      "deps": [
+        "OMA.S_mo_376516.kappaBase_le_one"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_376516.kappaBase_le_of_approximations",
+      "kind": "theorem",
+      "statement": "∀ {b : ℕ} {x t : ℝ},\n  (∀ (ε : ℝ), 0 < ε → ∃ s l p, OMA.S_mo_376516.HasPeriod (OMA.S_mo_376516.digit b x) s l p ∧ ↑p / ↑l < t + ε) →\n    OMA.S_mo_376516.kappaBase b x ≤ t",
+      "deps": [
+        "OMA.S_mo_376516.kappaBase_le_ratio"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_376516.kappaBase_le_one",
+      "kind": "theorem",
+      "statement": "∀ (b : ℕ) (x : ℝ), OMA.S_mo_376516.kappaBase b x ≤ 1",
+      "deps": [
+        "OMA.S_mo_376516.one_mem_ratios",
+        "OMA.S_mo_376516.ratios_bddBelow"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_376516.kappaBase_le_ratio",
+      "kind": "theorem",
+      "statement": "∀ {b start len p : ℕ} {x : ℝ},\n  OMA.S_mo_376516.HasPeriod (OMA.S_mo_376516.digit b x) start len p → OMA.S_mo_376516.kappaBase b x ≤ ↑p / ↑len",
+      "deps": [
+        "OMA.S_mo_376516.ratios_bddBelow"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_376516.le_kappaBase_of_ratios",
+      "kind": "theorem",
+      "statement": "∀ {b : ℕ} {x t : ℝ},\n  (∀ (start len p : ℕ), OMA.S_mo_376516.HasPeriod (OMA.S_mo_376516.digit b x) start len p → t ≤ ↑p / ↑len) →\n    t ≤ OMA.S_mo_376516.kappaBase b x",
+      "deps": [
+        "OMA.S_mo_376516.Ratios",
+        "OMA.S_mo_376516.one_mem_ratios"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_376516.one_mem_ratios",
+      "kind": "theorem",
+      "statement": "∀ (b : ℕ) (x : ℝ), 1 ∈ OMA.S_mo_376516.Ratios b x",
+      "deps": [
+        "OMA.S_mo_376516.Ratios"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_376516.period_of_eleven_zeros",
+      "kind": "theorem",
+      "statement": "∀ {b s : ℕ} {x : ℝ},\n  (∀ i < 11, OMA.S_mo_376516.digit b x (s + i) = 0) → OMA.S_mo_376516.HasPeriod (OMA.S_mo_376516.digit b x) s 11 1",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_mo_376516.periodic_of_nonzero_fixed",
+      "kind": "theorem",
+      "statement": "(∃ x, 0 < x ∧ x ≤ 1 ∧ OMA.S_mo_376516.kappa x = x) → OMA.S_mo_376516.HasNonzeroPeriodicPoint",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_mo_376516.ratios_bddBelow",
+      "kind": "theorem",
+      "statement": "∀ (b : ℕ) (x : ℝ), BddBelow (OMA.S_mo_376516.Ratios b x)",
+      "deps": [
+        "OMA.S_mo_376516.Ratios"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_376516.zeros_of_shift_window",
+      "kind": "theorem",
+      "statement": "∀ {b s L : ℕ},\n  2 ≤ b →\n    ∀ {x : ℝ} {q : ℤ}, ↑q ≤ x * ↑b ^ s → x * ↑b ^ s < ↑q + 1 / ↑b ^ L → ∀ i < L, OMA.S_mo_376516.digit b x (s + i) = 0",
+      "deps": []
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "∃ x, 0 < x ∧ x ≤ 1 ∧ OMA.S_mo_376516.kappa x = x",
+      "deps": [
+        "MO376516.Construction.fixed_and_periodic_of_extension",
+        "MO376516.Filling.cross_base_extension"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCommGroup.toAddGroup",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommGroupWithOne.toAddGroupWithOne",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup",
+    "AddGroup.toSubNegMonoid",
+    "AddGroup.toSubtractionMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddGroupWithOne.toIntCast",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoidWithOne",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddSemigroup.toAdd",
+    "AddSubgroup",
+    "AddSubgroup.closure",
+    "AddSubgroup.instSetLike",
+    "AddSubgroup.mem_closure_pair",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Antitone",
+    "BddBelow",
+    "Bool",
+    "Bool.casesOn",
+    "Bool.false",
+    "Bool.false_eq_true",
+    "Bool.not",
+    "Bool.not_eq_true",
+    "Bool.not_false",
+    "Bool.not_true",
+    "Bool.true",
+    "Bool.true_eq_false",
+    "Classical.byContradiction",
+    "Classical.choose",
+    "Classical.choose_spec",
+    "Classical.propDecidable",
+    "CommGroupWithZero",
+    "CommGroupWithZero.toDivisionCommMonoid",
+    "CommGroupWithZero.toGroupWithZero",
+    "CommMagma.toMul",
+    "CommRing.toNonAssocCommRing",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemiring.toSemiring",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLattice.toLattice",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "Continuous.continuousAt",
+    "ContinuousAt",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.casesOn",
+    "Decidable.decide",
+    "Decidable.decide.congr_simp",
+    "Dense",
+    "Dense.exists_mem_open",
+    "Dist.dist",
+    "Distrib.rightDistribClass",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DivInvMonoid.toDiv",
+    "DivInvMonoid.toInv",
+    "DivInvMonoid.toMonoid",
+    "DivInvOneMonoid.toInvOneClass",
+    "DivisionCommMonoid.toDivisionMonoid",
+    "DivisionMonoid.toDivInvMonoid",
+    "DivisionMonoid.toDivInvOneMonoid",
+    "DivisionRing.toDivInvMonoid",
+    "DivisionRing.toRatCast",
+    "DivisionRing.toRing",
+    "DivisionSemiring.toGroupWithZero",
+    "DivisionSemiring.toSemiring",
+    "Dvd.dvd",
+    "Dvd.dvd.trans",
+    "Eq",
+    "Eq.casesOn",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "EuclideanDomain.toMulDivCancelClass",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.choose",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Field.toCommRing",
+    "Field.toDivisionRing",
+    "Field.toEuclideanDomain",
+    "Field.toSemifield",
+    "Fin",
+    "Fin.isLt",
+    "Fin.mk",
+    "Fin.val",
+    "FloorRing.toFloorSemiring",
+    "FloorSemiring.instCharZero",
+    "Function.iterate_one",
+    "GT.gt",
+    "GroupWithZero",
+    "GroupWithZero.toDivInvMonoid",
+    "GroupWithZero.toDivisionMonoid",
+    "GroupWithZero.toMonoidWithZero",
+    "GroupWithZero.toNontrivial",
+    "HAdd.hAdd",
+    "HDiv.hDiv",
+    "HEq",
+    "HEq.refl",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSMul.hSMul",
+    "HSub.hSub",
+    "HasDistribNeg.toInvolutiveNeg",
+    "HasSolidNorm.orderClosedTopology",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Insert.insert",
+    "Int",
+    "Int.add_mul",
+    "Int.add_mul_emod_self_right",
+    "Int.add_one_le_of_lt",
+    "Int.cast",
+    "Int.cast_abs",
+    "Int.cast_add",
+    "Int.cast_add._simp_1",
+    "Int.cast_inj._simp_1",
+    "Int.cast_le._simp_1",
+    "Int.cast_lt._simp_1",
+    "Int.cast_mul",
+    "Int.cast_mul._simp_1",
+    "Int.cast_natCast",
+    "Int.cast_neg",
+    "Int.cast_nonneg",
+    "Int.cast_one",
+    "Int.cast_pow",
+    "Int.cast_zero",
+    "Int.decLe",
+    "Int.decLt",
+    "Int.emod_add_ediv_mul",
+    "Int.emod_add_mul_ediv",
+    "Int.emod_def",
+    "Int.emod_emod",
+    "Int.emod_lt_of_pos",
+    "Int.emod_nonneg",
+    "Int.eq_of_mul_eq_mul_right",
+    "Int.floor",
+    "Int.floor_div_natCast",
+    "Int.floor_eq_iff",
+    "Int.floor_le",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddCommSemigroup",
+    "Int.instAddGroup",
+    "Int.instAddLeftMono",
+    "Int.instCharZero",
+    "Int.instCommRing",
+    "Int.instConditionallyCompleteLinearOrder",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instIsOrderedAddMonoid",
+    "Int.instIsStrictOrderedRing",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instLinearOrder",
+    "Int.instMax",
+    "Int.instMod",
+    "Int.instMonoid",
+    "Int.instMul",
+    "Int.instNatPow",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSemigroup",
+    "Int.instSemiring",
+    "Int.instSub",
+    "Int.instZeroLEOneClass",
+    "Int.le_natAbs",
+    "Int.lt_floor_add_one",
+    "Int.lt_mul_ediv_self_add",
+    "Int.lt_or_gt_of_ne",
+    "Int.max_def",
+    "Int.mul_assoc",
+    "Int.mul_comm",
+    "Int.mul_ediv_self_le",
+    "Int.mul_emod_left",
+    "Int.natAbs",
+    "Int.natAbs_neg",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_emod",
+    "Int.natCast_inj",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.natCast_succ",
+    "Int.negOfNat",
+    "Int.neg_mul",
+    "Int.ofNat",
+    "Int.one_mul",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "Int.toNat",
+    "Int.toNat_eq_max",
+    "Int.toNat_of_nonneg",
+    "Inv.inv",
+    "InvImage",
+    "InvOneClass.toInv",
+    "InvOneClass.toOne",
+    "Irrational",
+    "IsCancelMulZero.toIsLeftCancelMulZero",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsOrderedRing.toIsOrderedAddMonoid",
+    "IsOrderedRing.toMulPosMono",
+    "IsOrderedRing.toPosMulMono",
+    "IsOrderedRing.toZeroLEOneClass",
+    "IsRightCancelAdd.addRightStrictMono_of_addRightMono",
+    "IsStrictOrderedRing.toIsOrderedRing",
+    "IsStrictOrderedRing.toMulPosStrictMono",
+    "IsStrictOrderedRing.toPosMulStrictMono",
+    "IsStrictOrderedRing.toZeroLEOneClass",
+    "LE.le",
+    "LE.le.trans",
+    "LE.le.trans_lt",
+    "LT.lt",
+    "LT.lt.le",
+    "LT.lt.ne'",
+    "LT.lt.trans",
+    "LT.lt.trans_le",
+    "Lattice",
+    "Lattice.toSemilatticeInf",
+    "Lattice.toSemilatticeSup",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.or_not_not_of_not_and",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.emod_ofNat_nonneg",
+    "Lean.Omega.Int.le_of_not_lt",
+    "Lean.Omega.Int.lt_of_not_le",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.neg_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_fst_mk",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_mul_nonneg",
+    "Lean.Omega.Int.ofNat_natAbs",
+    "Lean.Omega.Int.ofNat_pow",
+    "Lean.Omega.Int.ofNat_snd_mk",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.ofNat_sub_sub",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instNeg",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.neg_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.ite_disjunction",
+    "Lean.Omega.tidy_sat",
+    "LinearOrder.toMax",
+    "LinearOrder.toMin",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "LinearOrderedCommMonoidWithZero.toPosMulStrictMono",
+    "List.cons",
+    "List.decidableBAll",
+    "List.nil",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNNRat.den_nz",
+    "Mathlib.Meta.NormNum.IsNNRat.of_raw",
+    "Mathlib.Meta.NormNum.IsNNRat.to_eq",
+    "Mathlib.Meta.NormNum.IsNNRat.to_isNat",
+    "Mathlib.Meta.NormNum.IsNNRat.to_isRat",
+    "Mathlib.Meta.NormNum.IsNNRat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_isNNRat",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit0",
+    "Mathlib.Meta.NormNum.IsNatPowT.run",
+    "Mathlib.Meta.NormNum.IsRat.den_nz",
+    "Mathlib.Meta.NormNum.IsRat.of_raw",
+    "Mathlib.Meta.NormNum.IsRat.to_isInt",
+    "Mathlib.Meta.NormNum.IsRat.to_raw_eq",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne'",
+    "Mathlib.Meta.NormNum.instAtLeastTwo",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isNNRat_div",
+    "Mathlib.Meta.NormNum.isNNRat_inv_pos",
+    "Mathlib.Meta.NormNum.isNNRat_lt_true",
+    "Mathlib.Meta.NormNum.isNNRat_mul",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_le_true",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_natCast",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.NormNum.isNat_pow",
+    "Mathlib.Meta.NormNum.isRat_add",
+    "Mathlib.Meta.NormNum.isRat_neg",
+    "Mathlib.Meta.NormNum.natPow_one",
+    "Mathlib.Meta.NormNum.natPow_zero",
+    "Mathlib.Meta.Positivity.pos_of_isNat",
+    "Mathlib.Tactic.CancelDenoms.add_subst",
+    "Mathlib.Tactic.CancelDenoms.derive_trans",
+    "Mathlib.Tactic.CancelDenoms.div_subst",
+    "Mathlib.Tactic.CancelDenoms.mul_subst",
+    "Mathlib.Tactic.CancelDenoms.neg_subst",
+    "Mathlib.Tactic.CancelDenoms.sub_subst",
+    "Mathlib.Tactic.FieldSimp.NF.atom_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.cons",
+    "Mathlib.Tactic.FieldSimp.NF.cons_eq_div_of_eq_div",
+    "Mathlib.Tactic.FieldSimp.NF.cons_ne_zero",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval₂",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval₃",
+    "Mathlib.Tactic.FieldSimp.NF.eval",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_mul_eval",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_mul_eval_cons_neg",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_of_pow_eq_zero",
+    "Mathlib.Tactic.FieldSimp.NF.eval_mul_eval_cons",
+    "Mathlib.Tactic.FieldSimp.NF.eval_mul_eval_cons_zero",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₂",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₃",
+    "Mathlib.Tactic.FieldSimp.NF.one_div_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.one_eq_eval",
+    "Mathlib.Tactic.FieldSimp.eq_div_of_eq_one_of_subst",
+    "Mathlib.Tactic.FieldSimp.eq_eq_cancel_eq",
+    "Mathlib.Tactic.FieldSimp.eq_mul_of_eq_eq_eq_mul",
+    "Mathlib.Tactic.FieldSimp.subst_sub",
+    "Mathlib.Tactic.FieldSimp.zpow'",
+    "Mathlib.Tactic.FieldSimp.zpow'_one",
+    "Mathlib.Tactic.Linarith.add_lt_of_le_of_neg",
+    "Mathlib.Tactic.Linarith.add_lt_of_neg_of_le",
+    "Mathlib.Tactic.Linarith.add_neg",
+    "Mathlib.Tactic.Linarith.add_nonpos",
+    "Mathlib.Tactic.Linarith.eq_of_not_lt_of_not_gt",
+    "Mathlib.Tactic.Linarith.le_of_le_of_eq",
+    "Mathlib.Tactic.Linarith.lt_irrefl",
+    "Mathlib.Tactic.Linarith.lt_of_lt_of_eq",
+    "Mathlib.Tactic.Linarith.mul_neg",
+    "Mathlib.Tactic.Linarith.mul_nonpos",
+    "Mathlib.Tactic.Linarith.natCast_nonneg",
+    "Mathlib.Tactic.Linarith.sub_neg_of_lt",
+    "Mathlib.Tactic.Linarith.sub_nonpos_of_le",
+    "Mathlib.Tactic.Linarith.without_one_mul",
+    "Mathlib.Tactic.Linarith.zero_lt_one",
+    "Mathlib.Tactic.Push.not_and_eq",
+    "Mathlib.Tactic.Push.not_exists._simp_1",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.div_congr",
+    "Mathlib.Tactic.Ring.Common.div_pf",
+    "Mathlib.Tactic.Ring.Common.inv_mul",
+    "Mathlib.Tactic.Ring.Common.inv_single",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat",
+    "Mathlib.Tactic.Ring.Common.pow_prod_atom",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Max.max",
+    "Membership.mem",
+    "Metric.continuousAt_iff",
+    "Min.min",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "Monoid.toSemigroup",
+    "MonoidWithZero.toMonoid",
+    "MonoidWithZero.toMulZeroOneClass",
+    "Monotone",
+    "Mul",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulPosReflectLE.toMulPosReflectLT",
+    "MulPosStrictMono.toMulPosReflectLE",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toMul",
+    "MulZeroClass.toZero",
+    "MulZeroClass.zero_mul",
+    "MulZeroOneClass.toMulOneClass",
+    "MulZeroOneClass.toMulZeroClass",
+    "NNRat.rawCast",
+    "NPow.toPow",
+    "Nat",
+    "Nat.AtLeastTwo",
+    "Nat.Prime",
+    "Nat.add_assoc",
+    "Nat.add_comm",
+    "Nat.add_le_add_right",
+    "Nat.add_left_comm",
+    "Nat.add_mod",
+    "Nat.add_mod_mod",
+    "Nat.add_mod_right",
+    "Nat.add_mul",
+    "Nat.add_sub_cancel_left",
+    "Nat.below",
+    "Nat.ble",
+    "Nat.brecOn",
+    "Nat.casesAuxOn",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_add._simp_1",
+    "Nat.cast_inj._simp_1",
+    "Nat.cast_le._simp_1",
+    "Nat.cast_lt._simp_1",
+    "Nat.cast_mul",
+    "Nat.cast_mul._simp_1",
+    "Nat.cast_natAbs",
+    "Nat.cast_ne_zero",
+    "Nat.cast_nonneg",
+    "Nat.cast_nonneg'",
+    "Nat.cast_one",
+    "Nat.cast_pos'",
+    "Nat.cast_pow",
+    "Nat.cast_pow._simp_1",
+    "Nat.cast_zero",
+    "Nat.ctorIdx",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableExistsLT",
+    "Nat.decidablePrime",
+    "Nat.div_le_div_right",
+    "Nat.div_mul_le_self",
+    "Nat.dvd_factorial",
+    "Nat.dvd_of_mod_eq_zero",
+    "Nat.dvd_prime_pow",
+    "Nat.dvd_sub",
+    "Nat.eq_zero_of_le_zero",
+    "Nat.factorial",
+    "Nat.factorial_pos",
+    "Nat.find",
+    "Nat.find_min'",
+    "Nat.find_spec",
+    "Nat.floor",
+    "Nat.floor_le",
+    "Nat.instAddCancelCommMonoid",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCanonicallyOrderedAdd",
+    "Nat.instCharZero",
+    "Nat.instCommSemiring",
+    "Nat.instDiv",
+    "Nat.instDvd",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instIsStrictOrderedRing",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMax",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMonoidWithZero",
+    "Nat.instMulOneClass",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNontrivial",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemigroup",
+    "Nat.instSemiring",
+    "Nat.instSuccAddOrder",
+    "Nat.instZeroLEOneClass",
+    "Nat.iterate",
+    "Nat.le_div_iff_mul_le",
+    "Nat.le_floor_iff",
+    "Nat.le_induction",
+    "Nat.le_mul_of_pos_left",
+    "Nat.le_of_dvd",
+    "Nat.le_of_not_lt",
+    "Nat.lt_floor_add_one",
+    "Nat.lt_of_le_of_lt",
+    "Nat.lt_of_mul_lt_mul_right",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.lt_succ_self",
+    "Nat.mod_add_div",
+    "Nat.mod_add_mod",
+    "Nat.mod_eq_of_lt",
+    "Nat.mod_lt",
+    "Nat.mod_mod_of_dvd",
+    "Nat.mod_self",
+    "Nat.mul",
+    "Nat.mul_add",
+    "Nat.mul_comm",
+    "Nat.mul_le_mul_left",
+    "Nat.mul_le_mul_right",
+    "Nat.mul_lt_mul_of_pos_right",
+    "Nat.mul_pos",
+    "Nat.ne_of_gt",
+    "Nat.one_le_ofNat._simp_1",
+    "Nat.one_mul",
+    "Nat.pair",
+    "Nat.pow_le_pow_right",
+    "Nat.rawCast",
+    "Nat.rec",
+    "Nat.recAux",
+    "Nat.strongRecOn",
+    "Nat.succ",
+    "Nat.succ_le_of_lt",
+    "Nat.succ_mul",
+    "Nat.succ_pos",
+    "Nat.unpair",
+    "Nat.unpair_pair",
+    "Nat.zero_add",
+    "Nat.zero_lt_succ",
+    "Ne",
+    "NeZero.charZero_one",
+    "NeZero.one",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocCommRing.toNonAssocRing",
+    "NonAssocRing.toAddCommGroupWithOne",
+    "NonAssocRing.toNonUnitalNonAssocRing",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocCommSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocCommSemiring.toCommMagma",
+    "NonUnitalNonAssocRing.toAddCommGroup",
+    "NonUnitalNonAssocRing.toHasDistribNeg",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "Not",
+    "Not.intro",
+    "OMA.S_mo_376516.HasNonzeroPeriodicPoint",
+    "OMA.S_mo_376516.HasPeriod",
+    "OMA.S_mo_376516.digit",
+    "OMA.S_mo_376516.kappa",
+    "OMA.S_mo_376516.kappaBase",
+    "OfNat.ofNat",
+    "One.toOfNat1",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "Order.lt_one_iff._simp_1",
+    "PartialOrder",
+    "PartialOrder.toPreorder",
+    "PosMulReflectLE.toPosMulReflectLT",
+    "PosMulStrictMono.toPosMulReflectLE",
+    "Preorder",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.snd",
+    "PseudoMetricSpace.toDist",
+    "PseudoMetricSpace.toUniformSpace",
+    "Rat",
+    "Rat.cast",
+    "Rat.cast_def",
+    "Rat.den",
+    "Rat.den_pos",
+    "Rat.num",
+    "Rat.rawCast",
+    "Real",
+    "Real.commRing",
+    "Real.continuous_exp",
+    "Real.decidableLE",
+    "Real.dist_eq",
+    "Real.exp",
+    "Real.exp_log",
+    "Real.exp_nat_mul",
+    "Real.exp_sub",
+    "Real.instAdd",
+    "Real.instAddCommGroup",
+    "Real.instAddCommMonoid",
+    "Real.instAddCommSemigroup",
+    "Real.instAddGroup",
+    "Real.instAddLeftCancelSemigroup",
+    "Real.instAddMonoid",
+    "Real.instArchimedean",
+    "Real.instCommSemiring",
+    "Real.instConditionallyCompleteLinearOrder",
+    "Real.instDivInvMonoid",
+    "Real.instDivisionRing",
+    "Real.instField",
+    "Real.instFloorRing",
+    "Real.instIntCast",
+    "Real.instIsOrderedAddMonoid",
+    "Real.instIsOrderedRing",
+    "Real.instIsStrictOrderedRing",
+    "Real.instLE",
+    "Real.instLT",
+    "Real.instMin",
+    "Real.instMonoid",
+    "Real.instMonoidWithZero",
+    "Real.instMul",
+    "Real.instNatCast",
+    "Real.instNeg",
+    "Real.instNontrivial",
+    "Real.instOne",
+    "Real.instPreorder",
+    "Real.instRatCast",
+    "Real.instRing",
+    "Real.instSemigroup",
+    "Real.instSub",
+    "Real.instSupSet",
+    "Real.instZero",
+    "Real.instZeroLEOneClass",
+    "Real.lattice",
+    "Real.linearOrder",
+    "Real.log",
+    "Real.log_pos",
+    "Real.normedAddCommGroup",
+    "Real.partialOrder",
+    "Real.pseudoMetricSpace",
+    "Real.semiring",
+    "Right.add_pos_of_nonneg_of_pos",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toNonAssocRing",
+    "Ring.toSemiring",
+    "Semifield.toCommGroupWithZero",
+    "Semifield.toDivisionSemiring",
+    "Semigroup.toMul",
+    "SemilatticeInf.toPartialOrder",
+    "SemilatticeSup.toPartialOrder",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toMonoid",
+    "Semiring.toMonoidWithZero",
+    "Semiring.toNonAssocSemiring",
+    "Set",
+    "Set.Ioo",
+    "Set.instInsert",
+    "Set.instMembership",
+    "Set.instSingletonSet",
+    "Set.ofPred",
+    "Set.range",
+    "Set.range_nonempty",
+    "SetLike.coe",
+    "SetLike.instMembership",
+    "Singleton.singleton",
+    "Std.le_refl._simp_1",
+    "StrictMono",
+    "StrictMono.lt_iff_lt",
+    "StrictMono.monotone",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toSub",
+    "SubNegMonoid.toZSMul",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "SupSet.sSup",
+    "Trans.trans",
+    "True",
+    "UniformSpace.toTopologicalSpace",
+    "Unit",
+    "Unit.unit",
+    "WellFounded.Nat.fix",
+    "WellFounded.Nat.fix_eq",
+    "ZSMul.toSMul",
+    "Zero",
+    "Zero.toOfNat0",
+    "abs",
+    "abs_add_le",
+    "abs_lt",
+    "abs_mul",
+    "abs_neg",
+    "abs_nonneg",
+    "abs_of_nonneg",
+    "abs_of_pos",
+    "addRightReflectLE_of_addLeftReflectLE",
+    "add_comm",
+    "add_div",
+    "add_le_add_right",
+    "add_mul",
+    "add_nonneg",
+    "add_pos'",
+    "add_sub_cancel",
+    "add_sub_cancel_left",
+    "add_tsub_cancel_left",
+    "add_tsub_cancel_right",
+    "add_zero",
+    "and_self",
+    "antitone_nat_of_succ_le",
+    "binderNameHint",
+    "cast",
+    "ciSup_le",
+    "congr",
+    "congrArg",
+    "congrFun",
+    "congrFun'",
+    "congr_arg₂",
+    "contravariant_lt_of_covariant_le",
+    "covariant_swap_add_of_covariant_add",
+    "csInf_le",
+    "csSup_le",
+    "decide_eq_false_iff_not",
+    "decide_eq_true_eq",
+    "decide_false",
+    "decide_true",
+    "dense_addSubgroupClosure_pair_iff",
+    "dif_pos",
+    "dite",
+    "div_eq_div_iff",
+    "div_le_div_iff₀",
+    "div_le_div_of_nonneg_right",
+    "div_le_iff₀",
+    "div_le_one",
+    "div_lt_div_iff₀",
+    "div_lt_iff₀",
+    "div_mul_eq_mul_div",
+    "div_nonneg",
+    "div_one",
+    "div_pos",
+    "div_pos_iff_of_pos_right",
+    "div_self",
+    "dvd_mul_right",
+    "dvd_pow_self",
+    "dvd_refl._simp_1",
+    "eq_false",
+    "eq_false_of_decide",
+    "eq_of_heq",
+    "eq_self",
+    "eq_true",
+    "exists_nat_gt",
+    "forall_congr",
+    "funext",
+    "ge_iff_le._simp_1",
+    "id",
+    "if_neg",
+    "if_pos",
+    "implies_congr",
+    "implies_true",
+    "inferInstance",
+    "instAddNat",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqNat",
+    "instDecidableFalse",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDecidableTrue",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instHAdd",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSMul",
+    "instHSub",
+    "instHasSolidNormReal",
+    "instInhabitedNat",
+    "instIsBotZeroClass",
+    "instIsCancelMulZero",
+    "instIsRightCancelAddOfAddRightReflectLE",
+    "instLENat",
+    "instLTNat",
+    "instLatticeInt",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instNatPowNat",
+    "instNeZeroNatHAdd_1",
+    "instNonemptyOfInhabited",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instPowNat",
+    "instReflLe",
+    "instSubNat",
+    "instTransEq",
+    "instTransEq_1",
+    "instTransLE",
+    "instTransLELT",
+    "instTransLTLE",
+    "isOpen_Ioo",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "le_add_iff_nonneg_right._simp_1",
+    "le_antisymm",
+    "le_ciSup",
+    "le_csInf",
+    "le_csSup",
+    "le_div_iff₀",
+    "le_max_left",
+    "le_max_right",
+    "le_of_le_of_eq",
+    "le_of_lt",
+    "le_of_not_gt",
+    "le_refl",
+    "le_rfl",
+    "le_total",
+    "lowerBounds",
+    "lt_div_iff₀",
+    "lt_min",
+    "lt_of_le_of_lt",
+    "lt_of_lt_of_le",
+    "lt_of_mul_lt_mul_right",
+    "lt_of_not_ge",
+    "lt_self_iff_false._simp_1",
+    "lt_trans",
+    "min_le_left",
+    "min_le_right",
+    "monotone_nat_of_le_succ",
+    "mul_assoc",
+    "mul_comm",
+    "mul_div_cancel_right₀",
+    "mul_div_mul_right",
+    "mul_le_mul_of_nonneg_left",
+    "mul_le_mul_of_nonneg_right",
+    "mul_lt_mul_of_pos_left",
+    "mul_lt_mul_of_pos_right",
+    "mul_nonneg",
+    "mul_nonpos_of_nonpos_of_nonneg",
+    "mul_one",
+    "mul_pos",
+    "ne_of_gt",
+    "neg_eq_zero",
+    "neg_le_neg",
+    "neg_neg",
+    "neg_neg_of_pos",
+    "noConfusion_of_Nat",
+    "not_false_eq_true",
+    "not_le._simp_1",
+    "not_lt._simp_1",
+    "not_lt_of_ge",
+    "not_true_eq_false",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_add_one_eq_two",
+    "one_div",
+    "one_mul",
+    "one_ne_zero",
+    "one_ne_zero._simp_1",
+    "pos_of_mul_pos_right",
+    "pow_add",
+    "pow_le_pow_right₀",
+    "pow_mul",
+    "pow_nonneg",
+    "pow_one",
+    "pow_pos",
+    "pow_succ",
+    "pow_succ'",
+    "pow_zero",
+    "propext",
+    "rfl",
+    "semigroupDvd",
+    "strictMono_nat_of_lt_succ",
+    "sub_eq_zero_of_eq",
+    "sub_mul",
+    "sub_pos",
+    "sub_self",
+    "tsub_self",
+    "upperBounds",
+    "zero_add",
+    "zero_le",
+    "zero_le._simp_1",
+    "zero_le_one._simp_1",
+    "zero_lt_one",
+    "zsmul_eq_mul"
+  ]
+}
