@@ -1,0 +1,1281 @@
+{
+  "proofId": "arxiv-2112.13743",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.disproof",
+  "nodes": [
+    {
+      "id": "OMA.CE.D1",
+      "kind": "theorem",
+      "statement": "∀ (o : Fin 21),\n  OMA.CE.P.vertices 1 ⊆ OMA.CE.P.vertices o →\n    OMA.CE.P.vertices 8 ⊆ OMA.CE.P.vertices o → OMA.CE.P.vertices o ⊆ OMA.CE.P.vertices 19 → o = 19",
+      "deps": [
+        "OMA.CE.P"
+      ]
+    },
+    {
+      "id": "OMA.CE.D2",
+      "kind": "theorem",
+      "statement": "∀ (o1 o2 : Fin 21),\n  OMA.CE.P.vertices 1 ⊆ OMA.CE.P.vertices o1 →\n    OMA.CE.P.vertices 8 ⊆ OMA.CE.P.vertices o2 →\n      OMA.CE.P.vertices o1 ⊆ OMA.CE.P.vertices 19 →\n        OMA.CE.P.vertices o2 ⊆ OMA.CE.P.vertices 19 → OMA.CE.P.precedes o1 o2 → (o1 = 1 ∨ o1 = 6) ∧ o2 = 8",
+      "deps": [
+        "OMA.CE.P"
+      ]
+    },
+    {
+      "id": "OMA.CE.D3",
+      "kind": "theorem",
+      "statement": "∀ (o : Fin 21), OMA.CE.P.vertices 1 ⊆ OMA.CE.P.vertices o → OMA.CE.P.vertices o ⊆ OMA.CE.P.vertices 6 → o ≠ 6 → o = 1",
+      "deps": [
+        "OMA.CE.P"
+      ]
+    },
+    {
+      "id": "OMA.CE.L1",
+      "kind": "theorem",
+      "statement": "∀ (a c : Fin 21), OMA.CE.P.vertices a ⊆ OMA.CE.P.vertices c → a ≠ c → OMA.CE.P.dim a + 1 ≤ OMA.CE.P.dim c",
+      "deps": [
+        "OMA.CE.P"
+      ]
+    },
+    {
+      "id": "OMA.CE.L2",
+      "kind": "theorem",
+      "statement": "∀ (a c : Fin 21), OMA.CE.P.vertices a ⊆ OMA.CE.P.vertices c → OMA.CE.P.precedes a c → OMA.CE.P.dim a = 0",
+      "deps": [
+        "OMA.CE.P"
+      ]
+    },
+    {
+      "id": "OMA.CE.L3",
+      "kind": "theorem",
+      "statement": "∀ (a b : Fin 21), 2 ≤ OMA.CE.P.dim a → OMA.CE.P.precedes a b → OMA.CE.P.dim b ≤ 1",
+      "deps": [
+        "OMA.CE.P"
+      ]
+    },
+    {
+      "id": "OMA.CE.L4",
+      "kind": "theorem",
+      "statement": "∀ (c b : Fin 21), OMA.CE.P.vertices b ⊆ OMA.CE.P.vertices c → OMA.CE.P.precedes c b → OMA.CE.P.dim b = 0",
+      "deps": [
+        "OMA.CE.P"
+      ]
+    },
+    {
+      "id": "OMA.CE.P",
+      "kind": "def",
+      "statement": "DirectedPolytope (Fin 6) (Fin 21)",
+      "deps": [
+        "OMA.CE.arcT",
+        "OMA.CE.dm",
+        "OMA.CE.reachT",
+        "OMA.CE.snk",
+        "OMA.CE.src",
+        "OMA.CE.vtx"
+      ]
+    },
+    {
+      "id": "OMA.CE.T",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "OMA.CE.T1",
+      "kind": "def",
+      "statement": "OMA.CE.T",
+      "deps": [
+        "OMA.CE.T"
+      ]
+    },
+    {
+      "id": "OMA.CE.T1_ne_T2",
+      "kind": "theorem",
+      "statement": "OMA.CE.T1 ≠ OMA.CE.T2",
+      "deps": [
+        "OMA.CE.T",
+        "OMA.CE.T1",
+        "OMA.CE.T2"
+      ]
+    },
+    {
+      "id": "OMA.CE.T2",
+      "kind": "def",
+      "statement": "OMA.CE.T",
+      "deps": [
+        "OMA.CE.T"
+      ]
+    },
+    {
+      "id": "OMA.CE.arcT",
+      "kind": "def",
+      "statement": "Fin 6 → Fin 6 → Bool",
+      "deps": []
+    },
+    {
+      "id": "OMA.CE.bd_single",
+      "kind": "theorem",
+      "statement": "∀ (t : OMA.CE.T), ((boundary (Fin 21)) fun₀ | t => 1) = (List.map (fun s => fun₀ | s => 1) (BarTree.contract t)).sum",
+      "deps": [
+        "OMA.CE.T"
+      ]
+    },
+    {
+      "id": "OMA.CE.char",
+      "kind": "theorem",
+      "statement": "∀ (t : OMA.CE.T),\n  BarTree.Valid OMA.CE.P t = true → BarTree.inputs t = [1, 8] → BarTree.output t = 19 → t = OMA.CE.T1 ∨ t = OMA.CE.T2",
+      "deps": [
+        "OMA.CE.D1",
+        "OMA.CE.D2",
+        "OMA.CE.D3",
+        "OMA.CE.P",
+        "OMA.CE.T",
+        "OMA.CE.T1",
+        "OMA.CE.T2",
+        "OMA.CE.inputs_node",
+        "OMA.CE.leafU",
+        "OMA.CE.single_child",
+        "OMA.CE.valid_in"
+      ]
+    },
+    {
+      "id": "OMA.CE.contract_T1",
+      "kind": "theorem",
+      "statement": "BarTree.contract OMA.CE.T1 = []",
+      "deps": [
+        "OMA.CE.T1"
+      ]
+    },
+    {
+      "id": "OMA.CE.contract_T2",
+      "kind": "theorem",
+      "statement": "BarTree.contract OMA.CE.T2 = [OMA.CE.T1]",
+      "deps": [
+        "OMA.CE.T",
+        "OMA.CE.T1",
+        "OMA.CE.T2"
+      ]
+    },
+    {
+      "id": "OMA.CE.covers",
+      "kind": "theorem",
+      "statement": "∀ (a b : Fin 21), OMA.CE.P.Covers a b → OMA.CE.P.dim b = OMA.CE.P.dim a + 1",
+      "deps": [
+        "OMA.CE.P"
+      ]
+    },
+    {
+      "id": "OMA.CE.crd",
+      "kind": "def",
+      "statement": "Fin 6 → Fin 3 → ℝ",
+      "deps": []
+    },
+    {
+      "id": "OMA.CE.crd_inj",
+      "kind": "theorem",
+      "statement": "Function.Injective OMA.CE.crd",
+      "deps": [
+        "OMA.CE.crd"
+      ]
+    },
+    {
+      "id": "OMA.CE.dir1",
+      "kind": "theorem",
+      "statement": "(∀ (a b : Fin 6), OMA.CE.P.arc a b = true → a ≠ b) ∧\n  ∀ (a b : Fin 6),\n    a ≠ b →\n      (OMA.CE.P.arc a b = true ∨ OMA.CE.P.arc b a = true ↔ ∃ f, OMA.CE.P.dim f = 1 ∧ OMA.CE.P.vertices f = {a, b}) ∧\n        ¬(OMA.CE.P.arc a b = true ∧ OMA.CE.P.arc b a = true)",
+      "deps": [
+        "OMA.CE.P"
+      ]
+    },
+    {
+      "id": "OMA.CE.dir4",
+      "kind": "theorem",
+      "statement": "∀ (f : Fin 21),\n  OMA.CE.P.source f ∈ OMA.CE.P.vertices f ∧\n    OMA.CE.P.sink f ∈ OMA.CE.P.vertices f ∧\n      (∀ v ∈ OMA.CE.P.vertices f, v = OMA.CE.P.source f ↔ ∀ w ∈ OMA.CE.P.vertices f, OMA.CE.P.arc w v = false) ∧\n        ∀ v ∈ OMA.CE.P.vertices f, v = OMA.CE.P.sink f ↔ ∀ w ∈ OMA.CE.P.vertices f, OMA.CE.P.arc v w = false",
+      "deps": [
+        "OMA.CE.P"
+      ]
+    },
+    {
+      "id": "OMA.CE.directed",
+      "kind": "theorem",
+      "statement": "OMA.CE.P.Directed",
+      "deps": [
+        "OMA.CE.P",
+        "OMA.CE.dir1",
+        "OMA.CE.dir4",
+        "OMA.CE.reachIff"
+      ]
+    },
+    {
+      "id": "OMA.CE.dm",
+      "kind": "def",
+      "statement": "Fin 21 → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.CE.faceIff",
+      "kind": "theorem",
+      "statement": "∀ (s : Finset (Fin 6)),\n  (∃ f, OMA.CE.vtx f = s) ↔\n    OMA.CE.fb (decide (0 ∈ s)) (decide (1 ∈ s)) (decide (2 ∈ s)) (decide (3 ∈ s)) (decide (4 ∈ s)) (decide (5 ∈ s)) =\n      true",
+      "deps": [
+        "OMA.CE.fb",
+        "OMA.CE.vtx"
+      ]
+    },
+    {
+      "id": "OMA.CE.fb",
+      "kind": "def",
+      "statement": "Bool → Bool → Bool → Bool → Bool → Bool → Bool",
+      "deps": [
+        "OMA.CE.vtx"
+      ]
+    },
+    {
+      "id": "OMA.CE.geo_bwd",
+      "kind": "theorem",
+      "statement": "∀ (s : Finset (Fin 6)),\n  s.Nonempty →\n    ∀ (u : Fin 3 → ℝ) (m : ℝ),\n      (∀ v ∈ s, score OMA.CE.crd u v = m) → (∀ v ∉ s, score OMA.CE.crd u v < m) → ∃ f, OMA.CE.vtx f = s",
+      "deps": [
+        "OMA.CE.crd",
+        "OMA.CE.faceIff",
+        "OMA.CE.fb",
+        "OMA.CE.sc",
+        "OMA.CE.vtx"
+      ]
+    },
+    {
+      "id": "OMA.CE.geo_fwd",
+      "kind": "theorem",
+      "statement": "∀ (f : Fin 21),\n  (∀ v ∈ OMA.CE.vtx f, score OMA.CE.crd (OMA.CE.uT f) v = OMA.CE.mT f) ∧\n    ∀ v ∉ OMA.CE.vtx f, score OMA.CE.crd (OMA.CE.uT f) v < OMA.CE.mT f",
+      "deps": [
+        "OMA.CE.crd",
+        "OMA.CE.gf0",
+        "OMA.CE.gf1",
+        "OMA.CE.gf10",
+        "OMA.CE.gf11",
+        "OMA.CE.gf12",
+        "OMA.CE.gf13",
+        "OMA.CE.gf14",
+        "OMA.CE.gf15",
+        "OMA.CE.gf16",
+        "OMA.CE.gf17",
+        "OMA.CE.gf18",
+        "OMA.CE.gf19",
+        "OMA.CE.gf2",
+        "OMA.CE.gf20",
+        "OMA.CE.gf3",
+        "OMA.CE.gf4",
+        "OMA.CE.gf5",
+        "OMA.CE.gf6",
+        "OMA.CE.gf7",
+        "OMA.CE.gf8",
+        "OMA.CE.gf9",
+        "OMA.CE.mT",
+        "OMA.CE.uT",
+        "OMA.CE.vtx"
+      ]
+    },
+    {
+      "id": "OMA.CE.geometric",
+      "kind": "theorem",
+      "statement": "OMA.CE.P.Geometric",
+      "deps": [
+        "OMA.CE.P",
+        "OMA.CE.covers",
+        "OMA.CE.crd",
+        "OMA.CE.crd_inj",
+        "OMA.CE.geo_bwd",
+        "OMA.CE.geo_fwd",
+        "OMA.CE.mT",
+        "OMA.CE.uT"
+      ]
+    },
+    {
+      "id": "OMA.CE.gf0",
+      "kind": "theorem",
+      "statement": "∀ (v : Fin 6), (v ∈ {0} → score OMA.CE.crd ![-1, -1, -1] v = 0) ∧ (v ∉ {0} → score OMA.CE.crd ![-1, -1, -1] v < 0)",
+      "deps": [
+        "OMA.CE.crd",
+        "OMA.CE.sc3"
+      ]
+    },
+    {
+      "id": "OMA.CE.gf1",
+      "kind": "theorem",
+      "statement": "∀ (v : Fin 6), (v ∈ {1} → score OMA.CE.crd ![-1, -1, 1] v = 1) ∧ (v ∉ {1} → score OMA.CE.crd ![-1, -1, 1] v < 1)",
+      "deps": [
+        "OMA.CE.crd",
+        "OMA.CE.sc3"
+      ]
+    },
+    {
+      "id": "OMA.CE.gf10",
+      "kind": "theorem",
+      "statement": "∀ (v : Fin 6), (v ∈ {2, 4} → score OMA.CE.crd ![1, 1, -1] v = 1) ∧ (v ∉ {2, 4} → score OMA.CE.crd ![1, 1, -1] v < 1)",
+      "deps": [
+        "OMA.CE.crd",
+        "OMA.CE.sc3"
+      ]
+    },
+    {
+      "id": "OMA.CE.gf11",
+      "kind": "theorem",
+      "statement": "∀ (v : Fin 6), (v ∈ {0, 4} → score OMA.CE.crd ![-1, 0, -1] v = 0) ∧ (v ∉ {0, 4} → score OMA.CE.crd ![-1, 0, -1] v < 0)",
+      "deps": [
+        "OMA.CE.crd",
+        "OMA.CE.sc3"
+      ]
+    },
+    {
+      "id": "OMA.CE.gf12",
+      "kind": "theorem",
+      "statement": "∀ (v : Fin 6), (v ∈ {1, 3} → score OMA.CE.crd ![0, -1, 1] v = 1) ∧ (v ∉ {1, 3} → score OMA.CE.crd ![0, -1, 1] v < 1)",
+      "deps": [
+        "OMA.CE.crd",
+        "OMA.CE.sc3"
+      ]
+    },
+    {
+      "id": "OMA.CE.gf13",
+      "kind": "theorem",
+      "statement": "∀ (v : Fin 6), (v ∈ {3, 5} → score OMA.CE.crd ![1, 1, 1] v = 2) ∧ (v ∉ {3, 5} → score OMA.CE.crd ![1, 1, 1] v < 2)",
+      "deps": [
+        "OMA.CE.crd",
+        "OMA.CE.sc3"
+      ]
+    },
+    {
+      "id": "OMA.CE.gf14",
+      "kind": "theorem",
+      "statement": "∀ (v : Fin 6), (v ∈ {1, 5} → score OMA.CE.crd ![-1, 0, 1] v = 1) ∧ (v ∉ {1, 5} → score OMA.CE.crd ![-1, 0, 1] v < 1)",
+      "deps": [
+        "OMA.CE.crd",
+        "OMA.CE.sc3"
+      ]
+    },
+    {
+      "id": "OMA.CE.gf15",
+      "kind": "theorem",
+      "statement": "∀ (v : Fin 6),\n  (v ∈ {0, 2, 4} → score OMA.CE.crd ![0, 0, -1] v = 0) ∧ (v ∉ {0, 2, 4} → score OMA.CE.crd ![0, 0, -1] v < 0)",
+      "deps": [
+        "OMA.CE.crd",
+        "OMA.CE.sc3"
+      ]
+    },
+    {
+      "id": "OMA.CE.gf16",
+      "kind": "theorem",
+      "statement": "∀ (v : Fin 6), (v ∈ {1, 3, 5} → score OMA.CE.crd ![0, 0, 1] v = 1) ∧ (v ∉ {1, 3, 5} → score OMA.CE.crd ![0, 0, 1] v < 1)",
+      "deps": [
+        "OMA.CE.crd",
+        "OMA.CE.sc3"
+      ]
+    },
+    {
+      "id": "OMA.CE.gf17",
+      "kind": "theorem",
+      "statement": "∀ (v : Fin 6),\n  (v ∈ {0, 1, 2, 3} → score OMA.CE.crd ![0, -1, 0] v = 0) ∧ (v ∉ {0, 1, 2, 3} → score OMA.CE.crd ![0, -1, 0] v < 0)",
+      "deps": [
+        "OMA.CE.crd",
+        "OMA.CE.sc3"
+      ]
+    },
+    {
+      "id": "OMA.CE.gf18",
+      "kind": "theorem",
+      "statement": "∀ (v : Fin 6),\n  (v ∈ {2, 3, 4, 5} → score OMA.CE.crd ![1, 1, 0] v = 1) ∧ (v ∉ {2, 3, 4, 5} → score OMA.CE.crd ![1, 1, 0] v < 1)",
+      "deps": [
+        "OMA.CE.crd",
+        "OMA.CE.sc3"
+      ]
+    },
+    {
+      "id": "OMA.CE.gf19",
+      "kind": "theorem",
+      "statement": "∀ (v : Fin 6),\n  (v ∈ {0, 1, 4, 5} → score OMA.CE.crd ![-1, 0, 0] v = 0) ∧ (v ∉ {0, 1, 4, 5} → score OMA.CE.crd ![-1, 0, 0] v < 0)",
+      "deps": [
+        "OMA.CE.crd",
+        "OMA.CE.sc3"
+      ]
+    },
+    {
+      "id": "OMA.CE.gf2",
+      "kind": "theorem",
+      "statement": "∀ (v : Fin 6), (v ∈ {2} → score OMA.CE.crd ![1, -1, -1] v = 1) ∧ (v ∉ {2} → score OMA.CE.crd ![1, -1, -1] v < 1)",
+      "deps": [
+        "OMA.CE.crd",
+        "OMA.CE.sc3"
+      ]
+    },
+    {
+      "id": "OMA.CE.gf20",
+      "kind": "theorem",
+      "statement": "∀ (v : Fin 6),\n  (v ∈ Finset.univ → score OMA.CE.crd ![0, 0, 0] v = 0) ∧ (v ∉ Finset.univ → score OMA.CE.crd ![0, 0, 0] v < 0)",
+      "deps": [
+        "OMA.CE.crd",
+        "OMA.CE.sc3"
+      ]
+    },
+    {
+      "id": "OMA.CE.gf3",
+      "kind": "theorem",
+      "statement": "∀ (v : Fin 6), (v ∈ {3} → score OMA.CE.crd ![1, -1, 1] v = 2) ∧ (v ∉ {3} → score OMA.CE.crd ![1, -1, 1] v < 2)",
+      "deps": [
+        "OMA.CE.crd",
+        "OMA.CE.sc3"
+      ]
+    },
+    {
+      "id": "OMA.CE.gf4",
+      "kind": "theorem",
+      "statement": "∀ (v : Fin 6), (v ∈ {4} → score OMA.CE.crd ![-1, 1, -1] v = 1) ∧ (v ∉ {4} → score OMA.CE.crd ![-1, 1, -1] v < 1)",
+      "deps": [
+        "OMA.CE.crd",
+        "OMA.CE.sc3"
+      ]
+    },
+    {
+      "id": "OMA.CE.gf5",
+      "kind": "theorem",
+      "statement": "∀ (v : Fin 6), (v ∈ {5} → score OMA.CE.crd ![-1, 1, 1] v = 2) ∧ (v ∉ {5} → score OMA.CE.crd ![-1, 1, 1] v < 2)",
+      "deps": [
+        "OMA.CE.crd",
+        "OMA.CE.sc3"
+      ]
+    },
+    {
+      "id": "OMA.CE.gf6",
+      "kind": "theorem",
+      "statement": "∀ (v : Fin 6), (v ∈ {0, 1} → score OMA.CE.crd ![-1, -1, 0] v = 0) ∧ (v ∉ {0, 1} → score OMA.CE.crd ![-1, -1, 0] v < 0)",
+      "deps": [
+        "OMA.CE.crd",
+        "OMA.CE.sc3"
+      ]
+    },
+    {
+      "id": "OMA.CE.gf7",
+      "kind": "theorem",
+      "statement": "∀ (v : Fin 6), (v ∈ {2, 3} → score OMA.CE.crd ![1, 0, 0] v = 1) ∧ (v ∉ {2, 3} → score OMA.CE.crd ![1, 0, 0] v < 1)",
+      "deps": [
+        "OMA.CE.crd",
+        "OMA.CE.sc3"
+      ]
+    },
+    {
+      "id": "OMA.CE.gf8",
+      "kind": "theorem",
+      "statement": "∀ (v : Fin 6), (v ∈ {4, 5} → score OMA.CE.crd ![0, 1, 0] v = 1) ∧ (v ∉ {4, 5} → score OMA.CE.crd ![0, 1, 0] v < 1)",
+      "deps": [
+        "OMA.CE.crd",
+        "OMA.CE.sc3"
+      ]
+    },
+    {
+      "id": "OMA.CE.gf9",
+      "kind": "theorem",
+      "statement": "∀ (v : Fin 6), (v ∈ {0, 2} → score OMA.CE.crd ![0, -1, -1] v = 0) ∧ (v ∉ {0, 2} → score OMA.CE.crd ![0, -1, -1] v < 0)",
+      "deps": [
+        "OMA.CE.crd",
+        "OMA.CE.sc3"
+      ]
+    },
+    {
+      "id": "OMA.CE.grade_T1",
+      "kind": "theorem",
+      "statement": "BarTree.grade OMA.CE.T1 = 1",
+      "deps": [
+        "OMA.CE.T1"
+      ]
+    },
+    {
+      "id": "OMA.CE.inputs_node",
+      "kind": "theorem",
+      "statement": "∀ (c : Fin 21) (ts : List OMA.CE.T), (BarTree.node c ts).inputs = List.flatMap BarTree.inputs ts",
+      "deps": [
+        "OMA.CE.T"
+      ]
+    },
+    {
+      "id": "OMA.CE.leafU",
+      "kind": "theorem",
+      "statement": "∀ (t : OMA.CE.T) (x : Fin 21),\n  BarTree.Valid OMA.CE.P t = true → BarTree.inputs t = [x] → BarTree.output t = x → t = BarTree.leaf x",
+      "deps": [
+        "OMA.CE.P",
+        "OMA.CE.T",
+        "OMA.CE.single_child",
+        "OMA.CE.valid_in"
+      ]
+    },
+    {
+      "id": "OMA.CE.mT",
+      "kind": "def",
+      "statement": "Fin 21 → ℝ",
+      "deps": []
+    },
+    {
+      "id": "OMA.CE.op18",
+      "kind": "theorem",
+      "statement": "OMA.CE.P.Operation [1, 8] 19",
+      "deps": [
+        "OMA.CE.P"
+      ]
+    },
+    {
+      "id": "OMA.CE.reachIff",
+      "kind": "theorem",
+      "statement": "∀ (a b : Fin 6), OMA.CE.P.reaches a b = true ↔ Relation.ReflTransGen (fun a b => OMA.CE.P.arc a b = true) a b",
+      "deps": [
+        "OMA.CE.P",
+        "OMA.CE.reach_step"
+      ]
+    },
+    {
+      "id": "OMA.CE.reachT",
+      "kind": "def",
+      "statement": "Fin 6 → Fin 6 → Bool",
+      "deps": []
+    },
+    {
+      "id": "OMA.CE.reach_step",
+      "kind": "theorem",
+      "statement": "∀ (a b c : Fin 6), OMA.CE.P.reaches a b = true → OMA.CE.P.arc b c = true → OMA.CE.P.reaches a c = true",
+      "deps": [
+        "OMA.CE.P"
+      ]
+    },
+    {
+      "id": "OMA.CE.sc",
+      "kind": "theorem",
+      "statement": "∀ (u : Fin 3 → ℝ) (v : Fin 6), score OMA.CE.crd u v = ![0, u 2, u 0, u 0 + u 2, u 1, u 1 + u 2] v",
+      "deps": [
+        "OMA.CE.crd"
+      ]
+    },
+    {
+      "id": "OMA.CE.sc3",
+      "kind": "theorem",
+      "statement": "∀ (a b c : ℝ) (v : Fin 6), score OMA.CE.crd ![a, b, c] v = ![0, c, a, a + c, b, b + c] v",
+      "deps": [
+        "OMA.CE.crd"
+      ]
+    },
+    {
+      "id": "OMA.CE.short",
+      "kind": "theorem",
+      "statement": "OMA.CE.P.Short",
+      "deps": [
+        "OMA.CE.P",
+        "OMA.CE.short_aux"
+      ]
+    },
+    {
+      "id": "OMA.CE.short_aux",
+      "kind": "theorem",
+      "statement": "∀ (c : Fin 21) (xs : List (Fin 21)),\n  xs ≠ [] →\n    (∀ a ∈ xs, OMA.CE.P.vertices a ⊆ OMA.CE.P.vertices c) →\n      List.Pairwise OMA.CE.P.precedes xs →\n        xs ≠ [c] → (List.map (fun a => ↑(OMA.CE.P.dim a) - 1) xs).sum ≤ ↑(OMA.CE.P.dim c) - 2",
+      "deps": [
+        "OMA.CE.L1",
+        "OMA.CE.L2",
+        "OMA.CE.L3",
+        "OMA.CE.L4",
+        "OMA.CE.P",
+        "OMA.CE.sum_le0"
+      ]
+    },
+    {
+      "id": "OMA.CE.single_child",
+      "kind": "theorem",
+      "statement": "∀ {c : Fin 21} {ts : List OMA.CE.T} {x : Fin 21},\n  BarTree.Valid OMA.CE.P (BarTree.node c ts) = true →\n    (BarTree.node c ts).inputs = [x] →\n      ∃ s,\n        ts = [s] ∧\n          BarTree.inputs s = [x] ∧\n            BarTree.Valid OMA.CE.P s = true ∧ OMA.CE.P.Operation [BarTree.output s] c ∧ BarTree.output s ≠ c",
+      "deps": [
+        "OMA.CE.P",
+        "OMA.CE.T",
+        "OMA.CE.inputs_node",
+        "OMA.CE.valid_in"
+      ]
+    },
+    {
+      "id": "OMA.CE.snk",
+      "kind": "def",
+      "statement": "Fin 21 → Fin 6",
+      "deps": []
+    },
+    {
+      "id": "OMA.CE.src",
+      "kind": "def",
+      "statement": "Fin 21 → Fin 6",
+      "deps": []
+    },
+    {
+      "id": "OMA.CE.sum_le0",
+      "kind": "theorem",
+      "statement": "∀ (l : List (Fin 21)), (∀ a ∈ l, OMA.CE.P.dim a ≤ 1) → (List.map (fun a => ↑(OMA.CE.P.dim a) - 1) l).sum ≤ 0",
+      "deps": [
+        "OMA.CE.P"
+      ]
+    },
+    {
+      "id": "OMA.CE.uT",
+      "kind": "def",
+      "statement": "Fin 21 → Fin 3 → ℝ",
+      "deps": []
+    },
+    {
+      "id": "OMA.CE.valid_T2",
+      "kind": "theorem",
+      "statement": "BarTree.Valid OMA.CE.P OMA.CE.T2 = true ∧\n  BarTree.inputs OMA.CE.T2 = [1, 8] ∧ BarTree.output OMA.CE.T2 = 19 ∧ BarTree.grade OMA.CE.T2 = 2",
+      "deps": [
+        "OMA.CE.P",
+        "OMA.CE.T2"
+      ]
+    },
+    {
+      "id": "OMA.CE.valid_in",
+      "kind": "theorem",
+      "statement": "∀ (t : OMA.CE.T),\n  BarTree.Valid OMA.CE.P t = true →\n    BarTree.inputs t ≠ [] ∧ ∀ x ∈ BarTree.inputs t, OMA.CE.P.vertices x ⊆ OMA.CE.P.vertices (BarTree.output t)",
+      "deps": [
+        "OMA.CE.P",
+        "OMA.CE.T"
+      ]
+    },
+    {
+      "id": "OMA.CE.vtx",
+      "kind": "def",
+      "statement": "Fin 21 → Finset (Fin 6)",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_arxiv_2112_13743.BarTree.Valid.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {C V : Type} {inst : DecidableEq V} [inst_1 : DecidableEq V] {inst_2 : DecidableEq C} [inst_3 : DecidableEq C]\n  [inst_4 : Fintype C] (P P_1 : DirectedPolytope V C),\n  P = P_1 → ∀ (a a_1 : BarTree C), a = a_1 → BarTree.Valid P a = BarTree.Valid P_1 a_1",
+      "deps": []
+    },
+    {
+      "id": "OMA.disproof",
+      "kind": "theorem",
+      "statement": "¬∀ (V C : Type) [inst : DecidableEq V] [inst_1 : DecidableEq C] [Fintype V] [inst_3 : Fintype C]\n    (P : DirectedPolytope V C), P.Geometric → P.Directed → P.Short → P.KoszulSelfDual",
+      "deps": [
+        "OMA.CE.P",
+        "OMA.CE.T",
+        "OMA.CE.T1",
+        "OMA.CE.T1_ne_T2",
+        "OMA.CE.T2",
+        "OMA.CE.bd_single",
+        "OMA.CE.char",
+        "OMA.CE.contract_T1",
+        "OMA.CE.contract_T2",
+        "OMA.CE.directed",
+        "OMA.CE.geometric",
+        "OMA.CE.grade_T1",
+        "OMA.CE.op18",
+        "OMA.CE.short",
+        "OMA.CE.valid_T2"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddGroup.addLeftReflectLE_of_addLeftMono",
+    "AddGroup.toOrderedSub",
+    "AddGroup.toSubNegMonoid",
+    "AddGroup.toSubtractionMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.and",
+    "Bool.and_eq_true",
+    "Bool.and_self",
+    "Bool.and_true",
+    "Bool.decide_and",
+    "Bool.false",
+    "Bool.false_eq_true",
+    "Bool.not",
+    "Bool.not_eq_eq_eq_not._simp_1",
+    "Bool.not_true",
+    "Bool.true",
+    "Classical.byContradiction",
+    "Classical.not_forall._simp_1",
+    "Classical.not_imp._simp_1",
+    "Classical.propDecidable",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemiring.toSemiring",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "DFunLike.coe",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "Decidable.decide.congr_simp",
+    "DecidableEq",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DistribMulAction.toDistribSMul",
+    "DistribMulAction.toMulAction",
+    "DistribSMul.toSMulZeroClass",
+    "DivisionRing.toRing",
+    "DivisionSemiring.toSemiring",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Field.toDivisionRing",
+    "Field.toSemifield",
+    "Fin",
+    "Fin._sizeOf_inst",
+    "Fin.fintype",
+    "Fin.instLawfulEqOrd",
+    "Fin.instLinearOrder",
+    "Fin.instOfNat",
+    "Fin.isLt",
+    "Fin.mk",
+    "Fin.sizeOf",
+    "Fin.sum_univ_three",
+    "Fin.val",
+    "Finset",
+    "Finset.Nonempty",
+    "Finset.card",
+    "Finset.decidableEq",
+    "Finset.decidableMem",
+    "Finset.decidableNonempty",
+    "Finset.ext",
+    "Finset.filter",
+    "Finset.filter_congr",
+    "Finset.image",
+    "Finset.instDecidableLE",
+    "Finset.instDecidableLT",
+    "Finset.instInsert",
+    "Finset.instPartialOrder",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.mem_filter._simp_1",
+    "Finset.mem_image._simp_1",
+    "Finset.mem_univ._simp_1",
+    "Finset.sum",
+    "Finset.sum_congr",
+    "Finset.univ",
+    "Finsupp",
+    "Finsupp.distribMulAction",
+    "Finsupp.ext",
+    "Finsupp.instAdd",
+    "Finsupp.instAddCommMonoid",
+    "Finsupp.instAddMonoid",
+    "Finsupp.instAddZeroClass",
+    "Finsupp.instFunLike",
+    "Finsupp.instSMulWithZero",
+    "Finsupp.instZero",
+    "Finsupp.mem_support_iff",
+    "Finsupp.module",
+    "Finsupp.notMem_support_iff",
+    "Finsupp.single",
+    "Finsupp.single_apply",
+    "Finsupp.single_eq_of_ne",
+    "Finsupp.single_eq_of_ne'",
+    "Finsupp.single_eq_same",
+    "Finsupp.smulZeroClass",
+    "Finsupp.smul_apply",
+    "Finsupp.smul_single",
+    "Finsupp.sum",
+    "Finsupp.sum_single_index",
+    "Finsupp.support",
+    "Fintype",
+    "Fintype.complete",
+    "Fintype.elems",
+    "FloorRing.toFloorSemiring",
+    "FloorSemiring.instCharZero",
+    "Function.Injective",
+    "HAdd.hAdd",
+    "HAppend.hAppend",
+    "HEq",
+    "HEq.refl",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSMul.hSMul",
+    "HSub.hSub",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.of_eq",
+    "Insert.insert",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.decLe",
+    "Int.decLt",
+    "Int.instAdd",
+    "Int.instAddCommSemigroup",
+    "Int.instAddGroup",
+    "Int.instAddLeftMono",
+    "Int.instAddMonoid",
+    "Int.instConditionallyCompleteLinearOrder",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instNegInt",
+    "Int.instSemiring",
+    "Int.instSub",
+    "Int.natCast_add",
+    "Int.natCast_nonneg",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "InvImage",
+    "IsEmpty.forall_iff._simp_1",
+    "IsLeftCancelAdd.addLeftStrictMono_of_addLeftMono",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "LE.le",
+    "LE.le.antisymm",
+    "LE.le.trans",
+    "LT.lt",
+    "Lattice.toSemilatticeInf",
+    "LawfulBEq",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.le_of_not_lt",
+    "Lean.Omega.Int.lt_of_not_le",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "Left.neg_neg_iff._simp_1",
+    "LinearMap",
+    "LinearMap.instFunLike",
+    "LinearMap.semilinearMapClass",
+    "LinearOrder.toPartialOrder",
+    "List",
+    "List.Mem",
+    "List.Mem.casesOn",
+    "List.Mem.head",
+    "List.Mem.tail",
+    "List.Pairwise",
+    "List.Pairwise.nil._simp_1",
+    "List._sizeOf_inst",
+    "List.all",
+    "List.all_eq_true._simp_1",
+    "List.all_subtype",
+    "List.append_eq_nil_iff._simp_1",
+    "List.append_nil",
+    "List.attach",
+    "List.attach_cons",
+    "List.attach_cons.match_1",
+    "List.casesOn",
+    "List.cons",
+    "List.cons.injEq",
+    "List.cons.noConfusion",
+    "List.cons_ne_self._simp_1",
+    "List.ctorIdx",
+    "List.exists_cons_of_ne_nil",
+    "List.finRange",
+    "List.flatMap",
+    "List.flatMap_cons",
+    "List.flatMap_eq_nil_iff._simp_1",
+    "List.flatMap_nil",
+    "List.flatMap_subtype",
+    "List.instAppend",
+    "List.instDecidableEqNil",
+    "List.instDecidableMemOfLawfulBEq",
+    "List.instDecidablePairwise",
+    "List.instMembership",
+    "List.length",
+    "List.length_append",
+    "List.length_pos_iff",
+    "List.map",
+    "List.map_cons",
+    "List.map_eq_singleton_iff._simp_1",
+    "List.map_nil",
+    "List.mem_cons._simp_1",
+    "List.mem_cons_of_mem",
+    "List.mem_cons_self",
+    "List.mem_flatMap._simp_1",
+    "List.mem_map_of_mem",
+    "List.ne_cons_self._simp_1",
+    "List.nil",
+    "List.not_mem_nil._simp_1",
+    "List.pairwise_cons",
+    "List.pairwise_cons._simp_1",
+    "List.prod",
+    "List.rec",
+    "List.sizeOf_lt_of_mem",
+    "List.sum",
+    "List.unattach",
+    "List.unattach_attach",
+    "Mathlib.Meta.NormNum.IsInt.neg_to_eq",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.instAtLeastTwo",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_lt_true",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Tactic.Linarith.add_neg",
+    "Mathlib.Tactic.Linarith.eq_of_eq_of_eq",
+    "Mathlib.Tactic.Linarith.lt_irrefl",
+    "Mathlib.Tactic.Linarith.lt_of_eq_of_lt",
+    "Mathlib.Tactic.Linarith.lt_of_lt_of_eq",
+    "Mathlib.Tactic.Linarith.sub_neg_of_lt",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Matrix.cons_val'",
+    "Matrix.cons_val_fin_one",
+    "Matrix.cons_val_succ'",
+    "Matrix.vecCons",
+    "Matrix.vecCons_inj._simp_1",
+    "Matrix.vecEmpty",
+    "Membership.mem",
+    "Module.toDistribMulAction",
+    "Monoid.toNPow",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toSMulWithZero",
+    "MulZeroClass.toZero",
+    "MulZeroClass.zero_mul",
+    "MulZeroOneClass.toMulOneClass",
+    "NPow.toPow",
+    "Nat",
+    "Nat.AtLeastTwo",
+    "Nat.cast",
+    "Nat.cast_one",
+    "Nat.cast_zero",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableExistsFin",
+    "Nat.decidableForallFin",
+    "Nat.fact_prime_two",
+    "Nat.instAddMonoid",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCommSemiring",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.le_of_lt",
+    "Nat.le_of_not_lt",
+    "Nat.le_refl",
+    "Nat.lt_of_not_le",
+    "Nat.lt_of_succ_lt_succ",
+    "Nat.ofNat_pos._simp_1",
+    "Nat.one_lt_ofNat._simp_1",
+    "Nat.rawCast",
+    "Nat.succ",
+    "Ne",
+    "Ne.symm",
+    "NeZero",
+    "NeZero.charZero_one",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toAddCommMonoid",
+    "NonUnitalNonAssocSemiring.toDistribSMul",
+    "Not",
+    "OMA.S_arxiv_2112_13743.BarTree",
+    "OMA.S_arxiv_2112_13743.BarTree.Valid",
+    "OMA.S_arxiv_2112_13743.BarTree.Valid.eq_def",
+    "OMA.S_arxiv_2112_13743.BarTree._sizeOf_inst",
+    "OMA.S_arxiv_2112_13743.BarTree.casesOn",
+    "OMA.S_arxiv_2112_13743.BarTree.children",
+    "OMA.S_arxiv_2112_13743.BarTree.contract",
+    "OMA.S_arxiv_2112_13743.BarTree.contract.eq_def",
+    "OMA.S_arxiv_2112_13743.BarTree.ctorIdx",
+    "OMA.S_arxiv_2112_13743.BarTree.grade",
+    "OMA.S_arxiv_2112_13743.BarTree.grade.eq_def",
+    "OMA.S_arxiv_2112_13743.BarTree.graft",
+    "OMA.S_arxiv_2112_13743.BarTree.inputs",
+    "OMA.S_arxiv_2112_13743.BarTree.inputs.eq_def",
+    "OMA.S_arxiv_2112_13743.BarTree.isNode",
+    "OMA.S_arxiv_2112_13743.BarTree.leaf",
+    "OMA.S_arxiv_2112_13743.BarTree.node",
+    "OMA.S_arxiv_2112_13743.BarTree.node.injEq",
+    "OMA.S_arxiv_2112_13743.BarTree.node.sizeOf_spec",
+    "OMA.S_arxiv_2112_13743.BarTree.output",
+    "OMA.S_arxiv_2112_13743.BarTree.output.match_1",
+    "OMA.S_arxiv_2112_13743.Chain",
+    "OMA.S_arxiv_2112_13743.Coeff",
+    "OMA.S_arxiv_2112_13743.DirectedPolytope",
+    "OMA.S_arxiv_2112_13743.DirectedPolytope.Covers",
+    "OMA.S_arxiv_2112_13743.DirectedPolytope.Directed",
+    "OMA.S_arxiv_2112_13743.DirectedPolytope.Geometric",
+    "OMA.S_arxiv_2112_13743.DirectedPolytope.KoszulSelfDual",
+    "OMA.S_arxiv_2112_13743.DirectedPolytope.Operation",
+    "OMA.S_arxiv_2112_13743.DirectedPolytope.Proper",
+    "OMA.S_arxiv_2112_13743.DirectedPolytope.Short",
+    "OMA.S_arxiv_2112_13743.DirectedPolytope.Weight",
+    "OMA.S_arxiv_2112_13743.DirectedPolytope.arc",
+    "OMA.S_arxiv_2112_13743.DirectedPolytope.dim",
+    "OMA.S_arxiv_2112_13743.DirectedPolytope.excess",
+    "OMA.S_arxiv_2112_13743.DirectedPolytope.mk",
+    "OMA.S_arxiv_2112_13743.DirectedPolytope.precedes",
+    "OMA.S_arxiv_2112_13743.DirectedPolytope.reaches",
+    "OMA.S_arxiv_2112_13743.DirectedPolytope.sink",
+    "OMA.S_arxiv_2112_13743.DirectedPolytope.source",
+    "OMA.S_arxiv_2112_13743.DirectedPolytope.vertices",
+    "OMA.S_arxiv_2112_13743.SupportedIn",
+    "OMA.S_arxiv_2112_13743.boundary",
+    "OMA.S_arxiv_2112_13743.instDecidableOperation",
+    "OMA.S_arxiv_2112_13743.instDecidablePrecedes",
+    "OMA.S_arxiv_2112_13743.replaceOne",
+    "OMA.S_arxiv_2112_13743.score",
+    "OfNat.ofNat",
+    "One.toOfNat1",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.inl",
+    "Or.inr",
+    "Ord.compare",
+    "PSigma",
+    "PSigma.casesOn",
+    "PSigma.mk",
+    "PartialOrder.toPreorder",
+    "Pi.instSubsingleton",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.instLawfulBEq",
+    "Prod.mk",
+    "Real",
+    "Real.commRing",
+    "Real.instAdd",
+    "Real.instAddCommGroup",
+    "Real.instAddCommMonoid",
+    "Real.instAddGroup",
+    "Real.instAddMonoid",
+    "Real.instCommSemiring",
+    "Real.instFloorRing",
+    "Real.instIsOrderedAddMonoid",
+    "Real.instIsOrderedRing",
+    "Real.instIsStrictOrderedRing",
+    "Real.instLT",
+    "Real.instMul",
+    "Real.instNatCast",
+    "Real.instNeg",
+    "Real.instNontrivial",
+    "Real.instOne",
+    "Real.instPreorder",
+    "Real.instRing",
+    "Real.instZero",
+    "Real.instZeroLEOneClass",
+    "Real.linearOrder",
+    "Real.partialOrder",
+    "Real.semiring",
+    "Relation.ReflTransGen",
+    "Relation.ReflTransGen.head",
+    "Relation.ReflTransGen.rec",
+    "Relation.ReflTransGen.refl",
+    "Relation.ReflTransGen.single",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "RingHom.id",
+    "SMulZeroClass.toSMul",
+    "Semifield.toDivisionSemiring",
+    "SemilatticeInf.toPartialOrder",
+    "SemilinearMapClass.toAddHomClass",
+    "SemilinearMapClass.toMulActionSemiHomClass",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toModule",
+    "Semiring.toMonoid",
+    "Semiring.toNonAssocSemiring",
+    "SetLike.instMembership",
+    "Singleton.singleton",
+    "SizeOf.sizeOf",
+    "Std.LawfulBCmp.toLawfulBEqCmp",
+    "Std.LawfulBEqOrd.lawfulBEq",
+    "Std.le_refl._simp_1",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "Subsingleton.elim",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Subtype",
+    "Subtype.mk",
+    "Subtype.property",
+    "Subtype.val",
+    "Trans.trans",
+    "True",
+    "True.intro",
+    "WellFounded.Nat.fix",
+    "ZMod.commRing",
+    "ZMod.instField",
+    "Zero.ofOfNat0",
+    "Zero.toOfNat0",
+    "absurd",
+    "add_zero",
+    "and_false",
+    "and_imp._simp_1",
+    "and_self",
+    "and_true",
+    "congr",
+    "congrArg",
+    "congrFun",
+    "congrFun'",
+    "covariant_swap_add_of_covariant_add",
+    "decide_eq_false_iff_not._simp_1",
+    "decide_eq_true_eq",
+    "decide_eq_true_iff",
+    "decide_false",
+    "decide_not",
+    "decide_true",
+    "dite",
+    "eq_false",
+    "eq_false'",
+    "eq_false_of_decide",
+    "eq_of_heq",
+    "eq_self",
+    "eq_true",
+    "forall_congr",
+    "forall_eq._simp_1",
+    "forall_eq_or_imp._simp_1",
+    "forall_exists_index._simp_1",
+    "forall_prop_decidable",
+    "funext",
+    "ge_iff_le._simp_1",
+    "gt_iff_lt._simp_1",
+    "id",
+    "if_neg",
+    "if_pos",
+    "iff_self",
+    "implies_congr",
+    "implies_true",
+    "inferInstance",
+    "instAddNat",
+    "instBEqOfDecidableEq",
+    "instBEqProd",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqFin",
+    "instDecidableEqList",
+    "instDecidableEqNat",
+    "instDecidableFalse",
+    "instDecidableForall",
+    "instDecidableIff",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDecidableTrue",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instHAdd",
+    "instHAppendOfAppend",
+    "instHMul",
+    "instHPow",
+    "instHSMul",
+    "instHSub",
+    "instIsEmptyFalse",
+    "instIsLeftCancelAddOfAddLeftReflectLE",
+    "instLENat",
+    "instLTNat",
+    "instLawfulBCmpCompare_mathlib",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instNeZeroNatHAdd_1",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instOrdFin",
+    "instReflLe",
+    "instSubsingletonDecidable",
+    "instTransEq",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "le_of_le_of_eq",
+    "map_add",
+    "map_smul",
+    "mul_one",
+    "neg_eq_zero",
+    "neg_lt_self_iff._simp_1",
+    "noConfusion_of_Nat",
+    "not_and._simp_1",
+    "not_exists._simp_1",
+    "not_false_eq_true",
+    "not_true_eq_false",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_mul",
+    "one_ne_zero._simp_1",
+    "one_smul",
+    "or_false",
+    "or_self",
+    "or_true",
+    "propext",
+    "rfl",
+    "smul_zero",
+    "sub_eq_zero_of_eq",
+    "true_and",
+    "true_or",
+    "tsub_le_iff_right._simp_1",
+    "zero_add",
+    "zero_lt_one._simp_1",
+    "zero_ne_one._simp_1",
+    "zero_smul"
+  ]
+}
