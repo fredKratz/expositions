@@ -1,0 +1,1508 @@
+{
+  "proofId": "arxiv-2509.22648",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.disproof",
+  "nodes": [
+    {
+      "id": "OMA.Counterexample.Gate",
+      "kind": "def",
+      "statement": "List ℕ → Option (Option ℕ) → List ℕ → List ℕ → Prop",
+      "deps": []
+    },
+    {
+      "id": "OMA.Counterexample.Step",
+      "kind": "def",
+      "statement": "List ℕ → ℕ → Option (Option ℕ) → ℕ → List ℕ → List ℕ → List ℕ → Prop",
+      "deps": [
+        "OMA.Counterexample.Gate",
+        "OMA.Counterexample.bounds"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.Trace",
+      "kind": "other",
+      "statement": "List ℕ → List ℕ → List (Option ℕ) → ℕ → List ℕ → List ℕ → List (List ℕ) → Prop",
+      "deps": [
+        "OMA.Counterexample.Trace.cons",
+        "OMA.Counterexample.Trace.nil"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.Trace.cons",
+      "kind": "other",
+      "statement": "∀ {c : List ℕ} {s : ℕ} {ss : List ℕ} {g : List (Option ℕ)} {i : ℕ} {u prev row : List ℕ} {rows : List (List ℕ)},\n  Step c s g.head? i u prev row →\n    Trace c ss g.tail (i + 1) (List.zipWith (fun x1 x2 => x1 + x2) u row) row rows →\n      Trace c (s :: ss) g i u prev (row :: rows)",
+      "deps": [
+        "OMA.Counterexample.Step",
+        "OMA.Counterexample.Trace"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.Trace.nil",
+      "kind": "other",
+      "statement": "∀ {c : List ℕ} {g : List (Option ℕ)} {i : ℕ} {u prev : List ℕ}, u = c → Trace c [] g i u prev []",
+      "deps": [
+        "OMA.Counterexample.Trace"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.asPartition_cast",
+      "kind": "theorem",
+      "statement": "∀ {p : List ℕ}, IsPartition p → asPartition (List.map Int.ofNat p) = some p",
+      "deps": []
+    },
+    {
+      "id": "OMA.Counterexample.atRow",
+      "kind": "def",
+      "statement": "List (List ℕ) → ℕ → List ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.Counterexample.bounds",
+      "kind": "def",
+      "statement": "List ℕ → ℕ → List ℕ → List ℕ",
+      "deps": [
+        "OMA.Counterexample.entry"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.bounds_entry",
+      "kind": "theorem",
+      "statement": "∀ {c u : List ℕ} {i j : ℕ},\n  j < c.length →\n    entry (bounds c i u) j =\n      if i < j then 0\n      else if j = 0 then entry c j - entry u j else min (entry c j - entry u j) (entry u (j - 1) - entry u j)",
+      "deps": [
+        "OMA.Counterexample.bounds",
+        "OMA.Counterexample.bounds_length",
+        "OMA.Counterexample.entry",
+        "OMA.Counterexample.entry_eq_get"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.bounds_length",
+      "kind": "theorem",
+      "statement": "∀ (c : List ℕ) (i : ℕ) (u : List ℕ), (bounds c i u).length = c.length",
+      "deps": [
+        "OMA.Counterexample.bounds",
+        "OMA.Counterexample.entry"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.choices_mem",
+      "kind": "theorem",
+      "statement": "∀ {bounds : List ℕ} {s : ℕ} {row : List ℕ},\n  row ∈ choices bounds s ↔ row.length = bounds.length ∧ row.sum = s ∧ ∀ j < bounds.length, entry row j ≤ entry bounds j",
+      "deps": [
+        "OMA.Counterexample.entry"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.column_prefix",
+      "kind": "theorem",
+      "statement": "∀ {c ss : List ℕ} {g : List (Option ℕ)} {i : ℕ} {u prev : List ℕ} {rs : List (List ℕ)},\n  Trace c ss g i u prev rs →\n    ∀ (start len : ℕ) (pos : ℕ → ℕ),\n      start + len < ss.length →\n        len < c.length →\n          0 < pos 0 →\n            (∀ j < len, ∃ gap, g[start + j + 1]? = some (some gap) ∧ pos (j + 1) = gap + pos j) →\n              frontSum (atRow rs (start + len)) len < pos len",
+      "deps": [
+        "OMA.Counterexample.Gate",
+        "OMA.Counterexample.Trace",
+        "OMA.Counterexample.atRow",
+        "OMA.Counterexample.entry",
+        "OMA.Counterexample.trace_row"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.comp_shape_one",
+      "kind": "theorem",
+      "statement": "∀ {t w : ℕ},\n  4 ≤ w →\n    complement (2 * t + 7) (w + 2) (shape t w 1) =\n      List.replicate (t + 3) (w + 2) ++ (w :: List.replicate (t + 1) 2 ++ [1, 1])",
+      "deps": [
+        "OMA.Counterexample.shape"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.comp_shape_two",
+      "kind": "theorem",
+      "statement": "∀ {t w : ℕ},\n  4 ≤ w →\n    complement (2 * t + 7) (w + 2) (shape t w 2) =\n      List.replicate (t + 2) (w + 2) ++ ([w, w] ++ (List.replicate (t + 1) 2 ++ [0, 0]))",
+      "deps": [
+        "OMA.Counterexample.shape"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.comp_target",
+      "kind": "theorem",
+      "statement": "∀ {t w : ℕ}, 4 ≤ w → complement (2 * t + 7) (w + 2) (targetShape t w) = content t w ++ List.replicate (t + 4) 0",
+      "deps": [
+        "OMA.Counterexample.content",
+        "OMA.Counterexample.targetShape"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.content",
+      "kind": "def",
+      "statement": "ℕ → ℕ → List ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.Counterexample.content_entry",
+      "kind": "theorem",
+      "statement": "∀ {t w j : ℕ}, j < t + 3 → entry (content t w) j = if j = 0 then w + 1 else if j = t + 2 then 1 else 4",
+      "deps": [
+        "OMA.Counterexample.content",
+        "OMA.Counterexample.entry"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.content_length",
+      "kind": "theorem",
+      "statement": "∀ (t w : ℕ), (content t w).length = t + 3",
+      "deps": [
+        "OMA.Counterexample.content"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.countRows_pos",
+      "kind": "theorem",
+      "statement": "∀ {c ss : List ℕ} {g : List (Option ℕ)} {i : ℕ} {u prev : List ℕ},\n  0 < countRows c ss g i u prev ↔ ∃ rows, Trace c ss g i u prev rows",
+      "deps": [
+        "OMA.Counterexample.Gate",
+        "OMA.Counterexample.Step",
+        "OMA.Counterexample.Trace",
+        "OMA.Counterexample.Trace.cons",
+        "OMA.Counterexample.Trace.nil",
+        "OMA.Counterexample.bounds",
+        "OMA.Counterexample.sum_pos_iff"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.count_with_padding",
+      "kind": "theorem",
+      "statement": "∀ (rows : List (ℕ × ℕ)) (l : List ℕ) (n : ℕ), countDiagram rows (l ++ List.replicate n 0) = countDiagram rows l",
+      "deps": []
+    },
+    {
+      "id": "OMA.Counterexample.endpoints_pos",
+      "kind": "theorem",
+      "statement": "∀ {t w : ℕ}, 4 ≤ w → 0 < lr (2 * t + 7) (w + 2) (shape t w 0) (shape t w 2) (targetShape t w)",
+      "deps": [
+        "OMA.Counterexample.comp_target",
+        "OMA.Counterexample.content",
+        "OMA.Counterexample.count_with_padding",
+        "OMA.Counterexample.leftGaps",
+        "OMA.Counterexample.leftRaw",
+        "OMA.Counterexample.leftSizes",
+        "OMA.Counterexample.left_diagram",
+        "OMA.Counterexample.left_pos",
+        "OMA.Counterexample.rectangle",
+        "OMA.Counterexample.shape",
+        "OMA.Counterexample.shape_zero",
+        "OMA.Counterexample.targetShape",
+        "OMA.Counterexample.zip_left"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.entry",
+      "kind": "def",
+      "statement": "List ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.Counterexample.entry_eq_get",
+      "kind": "theorem",
+      "statement": "∀ {l : List ℕ} {j : ℕ} (h : j < l.length), entry l j = l[j]",
+      "deps": [
+        "OMA.Counterexample.entry"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.entry_le_sum",
+      "kind": "theorem",
+      "statement": "∀ (l : List ℕ) (j : ℕ), entry l j ≤ l.sum",
+      "deps": [
+        "OMA.Counterexample.entry"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.entry_zip",
+      "kind": "theorem",
+      "statement": "∀ {l r : List ℕ} {j : ℕ},\n  j < l.length → j < r.length → entry (List.zipWith (fun x1 x2 => x1 + x2) l r) j = entry l j + entry r j",
+      "deps": [
+        "OMA.Counterexample.entry"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.ext_entry",
+      "kind": "theorem",
+      "statement": "∀ {l r : List ℕ}, l.length = r.length → (∀ j < l.length, entry l j = entry r j) → l = r",
+      "deps": [
+        "OMA.Counterexample.entry",
+        "OMA.Counterexample.entry_eq_get"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.filter_content",
+      "kind": "theorem",
+      "statement": "∀ {t w : ℕ}, List.filter (fun x => decide (0 < x)) (content t w) = content t w",
+      "deps": [
+        "OMA.Counterexample.content"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.fit_option",
+      "kind": "theorem",
+      "statement": "∀ {h w : ℕ} {p : List ℕ}, Fits h w p → OptionFits h w (some p)",
+      "deps": []
+    },
+    {
+      "id": "OMA.Counterexample.gapOf",
+      "kind": "def",
+      "statement": "ℕ × ℕ → ℕ × ℕ → Option ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.Counterexample.growth",
+      "kind": "theorem",
+      "statement": "∀ {t w : ℕ}, 4 ≤ w → ∀ (k : ℕ), grow (rectangle t w) [2] [1, 1] k = List.map Int.ofNat (shape t w k)",
+      "deps": [
+        "OMA.Counterexample.mapIdx_const",
+        "OMA.Counterexample.rectangle",
+        "OMA.Counterexample.repeat_singleton",
+        "OMA.Counterexample.shape"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.growth_part",
+      "kind": "theorem",
+      "statement": "∀ {t w : ℕ}, 4 ≤ w → ∀ (k : ℕ), asPartition (grow (rectangle t w) [2] [1, 1] k) = some (shape t w k)",
+      "deps": [
+        "OMA.Counterexample.asPartition_cast",
+        "OMA.Counterexample.growth",
+        "OMA.Counterexample.rectangle",
+        "OMA.Counterexample.shape",
+        "OMA.Counterexample.shape_part"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.inner_left",
+      "kind": "theorem",
+      "statement": "∀ (t w : ℕ),\n  rectangle t w ++ List.replicate (2 * t + 7 - (rectangle t w).length) 0 =\n    List.replicate (t + 2) w ++ ([w, 0] ++ (List.replicate (t + 1) 0 ++ [0, 0]))",
+      "deps": [
+        "OMA.Counterexample.rectangle"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.inner_right",
+      "kind": "theorem",
+      "statement": "∀ (t w : ℕ),\n  shape t w 1 ++ List.replicate (2 * t + 7 - (shape t w 1).length) 0 =\n    [w + 1, w + 1] ++ (List.replicate (t + 1) w ++ ([2] ++ (List.replicate (t + 1) 0 ++ [0, 0])))",
+      "deps": [
+        "OMA.Counterexample.shape"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.last_pos",
+      "kind": "theorem",
+      "statement": "∀ {r : List ℕ} {j c : ℕ}, r.length = j + 1 → frontSum r j < c → c ≤ r.sum → 0 < entry r j",
+      "deps": [
+        "OMA.Counterexample.entry",
+        "OMA.Counterexample.prefix_succ"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.leftGaps",
+      "kind": "def",
+      "statement": "ℕ → List (Option ℕ)",
+      "deps": []
+    },
+    {
+      "id": "OMA.Counterexample.leftRaw",
+      "kind": "def",
+      "statement": "ℕ → ℕ → List (ℕ × ℕ)",
+      "deps": []
+    },
+    {
+      "id": "OMA.Counterexample.leftRows",
+      "kind": "def",
+      "statement": "ℕ → ℕ → List (ℕ × ℕ)",
+      "deps": []
+    },
+    {
+      "id": "OMA.Counterexample.leftSizes",
+      "kind": "def",
+      "statement": "ℕ → ℕ → List ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.Counterexample.left_diagram",
+      "kind": "theorem",
+      "statement": "∀ {t w : ℕ},\n  4 ≤ w →\n    countDiagram (leftRaw t w) (content t w) =\n      countRows (content t w) (leftSizes t w) (leftGaps t) 0 (List.replicate (t + 3) 0) []",
+      "deps": [
+        "OMA.Counterexample.content",
+        "OMA.Counterexample.filter_content",
+        "OMA.Counterexample.leftGaps",
+        "OMA.Counterexample.leftRaw",
+        "OMA.Counterexample.leftRows",
+        "OMA.Counterexample.leftSizes",
+        "OMA.Counterexample.left_gaps"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.left_gap_middle",
+      "kind": "theorem",
+      "statement": "∀ (t : ℕ), (leftGaps t)[t + 2]? = some none",
+      "deps": [
+        "OMA.Counterexample.leftGaps"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.left_gaps",
+      "kind": "theorem",
+      "statement": "∀ {t w : ℕ}, 4 ≤ w → none :: rowGaps (leftRows t w) = leftGaps t",
+      "deps": [
+        "OMA.Counterexample.gapOf",
+        "OMA.Counterexample.leftGaps",
+        "OMA.Counterexample.leftRows",
+        "OMA.Counterexample.rowGaps_cons",
+        "OMA.Counterexample.rowGaps_replicate"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.left_length",
+      "kind": "theorem",
+      "statement": "∀ (t w : ℕ), (leftSizes t w).length = 2 * t + 4",
+      "deps": [
+        "OMA.Counterexample.leftSizes"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.left_pos",
+      "kind": "theorem",
+      "statement": "∀ {t w : ℕ}, 4 ≤ w → 0 < countRows (content t w) (leftSizes t w) (leftGaps t) 0 (List.replicate (t + 3) 0) []",
+      "deps": [
+        "OMA.Counterexample.Gate",
+        "OMA.Counterexample.Step",
+        "OMA.Counterexample.Trace",
+        "OMA.Counterexample.bounds",
+        "OMA.Counterexample.bounds_entry",
+        "OMA.Counterexample.bounds_length",
+        "OMA.Counterexample.choices_mem",
+        "OMA.Counterexample.content",
+        "OMA.Counterexample.content_length",
+        "OMA.Counterexample.countRows_pos",
+        "OMA.Counterexample.entry",
+        "OMA.Counterexample.entry_zip",
+        "OMA.Counterexample.ext_entry",
+        "OMA.Counterexample.leftGaps",
+        "OMA.Counterexample.leftSizes",
+        "OMA.Counterexample.left_length",
+        "OMA.Counterexample.make_trace",
+        "OMA.Counterexample.rowValue",
+        "OMA.Counterexample.usedValue",
+        "OMA.Counterexample.vec",
+        "OMA.Counterexample.vec_entry",
+        "OMA.Counterexample.vec_length",
+        "OMA.Counterexample.witnessRow",
+        "OMA.Counterexample.witnessUsed",
+        "OMA.Counterexample.witness_add",
+        "OMA.Counterexample.witness_allowed",
+        "OMA.Counterexample.witness_final",
+        "OMA.Counterexample.witness_gate",
+        "OMA.Counterexample.witness_init",
+        "OMA.Counterexample.witness_sum"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.left_size",
+      "kind": "theorem",
+      "statement": "∀ {t w i : ℕ}, i < 2 * t + 4 → entry (leftSizes t w) i = if i = t + 2 then w else 2",
+      "deps": [
+        "OMA.Counterexample.entry",
+        "OMA.Counterexample.leftSizes"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.letter",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.Counterexample.lower_gap",
+      "kind": "theorem",
+      "statement": "∀ {t j : ℕ}, j < t + 2 → (rightGaps t)[t + 4 + j + 1]? = some (some 0)",
+      "deps": [
+        "OMA.Counterexample.rightGaps"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.lower_size",
+      "kind": "theorem",
+      "statement": "∀ (t w : ℕ), entry (rightSizes t w) (t + 4 + (t + 2)) = 1",
+      "deps": [
+        "OMA.Counterexample.entry",
+        "OMA.Counterexample.rightSizes"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.make_trace",
+      "kind": "theorem",
+      "statement": "∀ (c ss : List ℕ) (g : List (Option ℕ)) (i : ℕ) (u r : ℕ → List ℕ),\n  u (i + ss.length) = c →\n    (∀ j < ss.length,\n        Step c (entry ss j) g[j]? (i + j) (u (i + j)) (if i + j = 0 then [] else r (i + j - 1)) (r (i + j)) ∧\n          u (i + j + 1) = List.zipWith (fun x1 x2 => x1 + x2) (u (i + j)) (r (i + j))) →\n      ∃ rs, Trace c ss g i (u i) (if i = 0 then [] else r (i - 1)) rs",
+      "deps": [
+        "OMA.Counterexample.Step",
+        "OMA.Counterexample.Trace",
+        "OMA.Counterexample.Trace.cons",
+        "OMA.Counterexample.Trace.nil",
+        "OMA.Counterexample.entry"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.mapIdx_const",
+      "kind": "theorem",
+      "statement": "∀ {α β : Type} (f : α → β) (l : List α), List.mapIdx (fun x => f) l = List.map f l",
+      "deps": []
+    },
+    {
+      "id": "OMA.Counterexample.middle_zero",
+      "kind": "theorem",
+      "statement": "∀ {t w : ℕ}, 4 ≤ w → lr (2 * t + 7) (w + 2) (shape t w 1) (shape t w 1) (targetShape t w) = 0",
+      "deps": [
+        "OMA.Counterexample.comp_target",
+        "OMA.Counterexample.content",
+        "OMA.Counterexample.count_with_padding",
+        "OMA.Counterexample.rightGaps",
+        "OMA.Counterexample.rightRaw",
+        "OMA.Counterexample.rightSizes",
+        "OMA.Counterexample.right_diagram",
+        "OMA.Counterexample.right_zero",
+        "OMA.Counterexample.shape",
+        "OMA.Counterexample.targetShape",
+        "OMA.Counterexample.zip_right"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.prefix_succ",
+      "kind": "theorem",
+      "statement": "∀ {r : List ℕ} {j : ℕ}, j < r.length → frontSum r (j + 1) = frontSum r j + entry r j",
+      "deps": [
+        "OMA.Counterexample.entry",
+        "OMA.Counterexample.entry_eq_get"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.prefix_vec",
+      "kind": "theorem",
+      "statement": "∀ {m j : ℕ} (f : ℕ → ℕ), j ≤ m → frontSum (vec m f) j = ∑ k ∈ Finset.range j, f k",
+      "deps": [
+        "OMA.Counterexample.vec",
+        "OMA.Counterexample.vec_take"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.rectangle",
+      "kind": "def",
+      "statement": "ℕ → ℕ → List ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.Counterexample.rectangle_part",
+      "kind": "theorem",
+      "statement": "∀ {t w : ℕ}, 4 ≤ w → IsPartition (rectangle t w)",
+      "deps": [
+        "OMA.Counterexample.rectangle"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.repeat_singleton",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), (List.replicate k [2]).flatten = List.replicate k 2",
+      "deps": []
+    },
+    {
+      "id": "OMA.Counterexample.rightGaps",
+      "kind": "def",
+      "statement": "ℕ → List (Option ℕ)",
+      "deps": []
+    },
+    {
+      "id": "OMA.Counterexample.rightRaw",
+      "kind": "def",
+      "statement": "ℕ → ℕ → List (ℕ × ℕ)",
+      "deps": []
+    },
+    {
+      "id": "OMA.Counterexample.rightSizes",
+      "kind": "def",
+      "statement": "ℕ → ℕ → List ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.Counterexample.right_diagram",
+      "kind": "theorem",
+      "statement": "∀ {t w : ℕ},\n  4 ≤ w →\n    countDiagram (rightRaw t w) (content t w) =\n      countRows (content t w) (rightSizes t w) (rightGaps t) 0 (List.replicate (t + 3) 0) []",
+      "deps": [
+        "OMA.Counterexample.content",
+        "OMA.Counterexample.filter_content",
+        "OMA.Counterexample.rightGaps",
+        "OMA.Counterexample.rightRaw",
+        "OMA.Counterexample.rightSizes",
+        "OMA.Counterexample.right_gaps"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.right_gaps",
+      "kind": "theorem",
+      "statement": "∀ {t w : ℕ}, 4 ≤ w → none :: rowGaps (rightRaw t w) = rightGaps t",
+      "deps": [
+        "OMA.Counterexample.gapOf",
+        "OMA.Counterexample.rightGaps",
+        "OMA.Counterexample.rightRaw",
+        "OMA.Counterexample.rowGaps_cons",
+        "OMA.Counterexample.rowGaps_replicate"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.right_length",
+      "kind": "theorem",
+      "statement": "∀ (t w : ℕ), (rightSizes t w).length = 2 * t + 7",
+      "deps": [
+        "OMA.Counterexample.rightSizes"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.right_zero",
+      "kind": "theorem",
+      "statement": "∀ (t w : ℕ), countRows (content t w) (rightSizes t w) (rightGaps t) 0 (List.replicate (t + 3) 0) [] = 0",
+      "deps": [
+        "OMA.Counterexample.Gate",
+        "OMA.Counterexample.Trace",
+        "OMA.Counterexample.atRow",
+        "OMA.Counterexample.column_prefix",
+        "OMA.Counterexample.content",
+        "OMA.Counterexample.content_entry",
+        "OMA.Counterexample.content_length",
+        "OMA.Counterexample.countRows_pos",
+        "OMA.Counterexample.entry",
+        "OMA.Counterexample.last_pos",
+        "OMA.Counterexample.lower_gap",
+        "OMA.Counterexample.lower_size",
+        "OMA.Counterexample.rightGaps",
+        "OMA.Counterexample.rightSizes",
+        "OMA.Counterexample.right_length",
+        "OMA.Counterexample.trace_no_two",
+        "OMA.Counterexample.trace_row",
+        "OMA.Counterexample.upper_gap",
+        "OMA.Counterexample.upper_size"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.rowGaps_cons",
+      "kind": "theorem",
+      "statement": "∀ (u v : ℕ × ℕ) (l : List (ℕ × ℕ)), rowGaps (u :: v :: l) = gapOf u v :: rowGaps (v :: l)",
+      "deps": [
+        "OMA.Counterexample.gapOf"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.rowGaps_replicate",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (u : ℕ × ℕ) (l : List (ℕ × ℕ)),\n  rowGaps (List.replicate (n + 1) u ++ l) = List.replicate n (gapOf u u) ++ rowGaps (u :: l)",
+      "deps": [
+        "OMA.Counterexample.gapOf",
+        "OMA.Counterexample.rowGaps_cons"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.rowValue",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → ℕ",
+      "deps": [
+        "OMA.Counterexample.letter"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.shape",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → List ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.Counterexample.shape_fits",
+      "kind": "theorem",
+      "statement": "∀ {t w k : ℕ}, k ≤ 2 → Fits (2 * t + 7) (w + 2) (shape t w k)",
+      "deps": [
+        "OMA.Counterexample.shape"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.shape_part",
+      "kind": "theorem",
+      "statement": "∀ {t w k : ℕ}, 4 ≤ w → IsPartition (shape t w k)",
+      "deps": [
+        "OMA.Counterexample.shape"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.shape_zero",
+      "kind": "theorem",
+      "statement": "∀ (t w : ℕ), shape t w 0 = rectangle t w",
+      "deps": [
+        "OMA.Counterexample.rectangle",
+        "OMA.Counterexample.shape"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.sum_letter",
+      "kind": "theorem",
+      "statement": "∀ (j k v : ℕ), ∑ x ∈ Finset.range j, letter k v x = if k < j then v else 0",
+      "deps": [
+        "OMA.Counterexample.letter"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.sum_pos_iff",
+      "kind": "theorem",
+      "statement": "∀ {l : List ℕ}, 0 < l.sum ↔ ∃ x ∈ l, 0 < x",
+      "deps": []
+    },
+    {
+      "id": "OMA.Counterexample.targetShape",
+      "kind": "def",
+      "statement": "ℕ → ℕ → List ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.Counterexample.target_fits",
+      "kind": "theorem",
+      "statement": "∀ {t w : ℕ}, Fits (2 * t + 7) (w + 2) (targetShape t w)",
+      "deps": [
+        "OMA.Counterexample.targetShape"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.target_part",
+      "kind": "theorem",
+      "statement": "∀ {t w : ℕ}, 4 ≤ w → IsPartition (targetShape t w)",
+      "deps": [
+        "OMA.Counterexample.targetShape"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.trace_length",
+      "kind": "theorem",
+      "statement": "∀ {c ss : List ℕ} {g : List (Option ℕ)} {i : ℕ} {u prev : List ℕ} {rs : List (List ℕ)},\n  Trace c ss g i u prev rs → rs.length = ss.length",
+      "deps": [
+        "OMA.Counterexample.Step",
+        "OMA.Counterexample.Trace",
+        "OMA.Counterexample.Trace.cons",
+        "OMA.Counterexample.Trace.nil"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.trace_no_two",
+      "kind": "theorem",
+      "statement": "∀ {c ss : List ℕ} {g : List (Option ℕ)} {i : ℕ} {u prev : List ℕ} {rs : List (List ℕ)},\n  Trace c ss g i u prev rs →\n    u.length = c.length →\n      ∀ {j x y : ℕ},\n        j < c.length →\n          entry c j = 1 → x < y → y < ss.length → 0 < entry (atRow rs x) j → 0 < entry (atRow rs y) j → False",
+      "deps": [
+        "OMA.Counterexample.Trace",
+        "OMA.Counterexample.atRow",
+        "OMA.Counterexample.entry",
+        "OMA.Counterexample.trace_length",
+        "OMA.Counterexample.trace_total",
+        "OMA.Counterexample.two_entries_le_sum"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.trace_row",
+      "kind": "theorem",
+      "statement": "∀ {c ss : List ℕ} {g : List (Option ℕ)} {i : ℕ} {u prev : List ℕ} {rs : List (List ℕ)},\n  Trace c ss g i u prev rs →\n    ∀ j < ss.length,\n      (atRow rs j).length = c.length ∧\n        (atRow rs j).sum = entry ss j ∧ Gate c g[j]? (if j = 0 then prev else atRow rs (j - 1)) (atRow rs j)",
+      "deps": [
+        "OMA.Counterexample.Gate",
+        "OMA.Counterexample.Step",
+        "OMA.Counterexample.Trace",
+        "OMA.Counterexample.Trace.cons",
+        "OMA.Counterexample.Trace.nil",
+        "OMA.Counterexample.atRow",
+        "OMA.Counterexample.bounds",
+        "OMA.Counterexample.bounds_length",
+        "OMA.Counterexample.choices_mem",
+        "OMA.Counterexample.entry"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.trace_total",
+      "kind": "theorem",
+      "statement": "∀ {c ss : List ℕ} {g : List (Option ℕ)} {i : ℕ} {u prev : List ℕ} {rs : List (List ℕ)},\n  Trace c ss g i u prev rs →\n    u.length = c.length → ∀ j < c.length, entry u j + (List.map (fun row => entry row j) rs).sum = entry c j",
+      "deps": [
+        "OMA.Counterexample.Gate",
+        "OMA.Counterexample.Step",
+        "OMA.Counterexample.Trace",
+        "OMA.Counterexample.Trace.cons",
+        "OMA.Counterexample.Trace.nil",
+        "OMA.Counterexample.bounds",
+        "OMA.Counterexample.bounds_length",
+        "OMA.Counterexample.choices_mem",
+        "OMA.Counterexample.entry",
+        "OMA.Counterexample.entry_zip"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.two_entries_le_sum",
+      "kind": "theorem",
+      "statement": "∀ (l : List ℕ) (i j : ℕ), i < j → entry l i + entry l j ≤ l.sum",
+      "deps": [
+        "OMA.Counterexample.entry",
+        "OMA.Counterexample.entry_le_sum"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.upper_gap",
+      "kind": "theorem",
+      "statement": "∀ {t j : ℕ}, j < t + 2 → (rightGaps t)[j + 1]? = some (some (if j = 1 then 1 else 0))",
+      "deps": [
+        "OMA.Counterexample.rightGaps"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.upper_size",
+      "kind": "theorem",
+      "statement": "∀ (t w : ℕ), entry (rightSizes t w) (t + 2) = 2",
+      "deps": [
+        "OMA.Counterexample.entry",
+        "OMA.Counterexample.rightSizes"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.usedValue",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.Counterexample.vec",
+      "kind": "def",
+      "statement": "ℕ → (ℕ → ℕ) → List ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.Counterexample.vec_entry",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} {f : ℕ → ℕ} {j : ℕ}, j < m → entry (vec m f) j = f j",
+      "deps": [
+        "OMA.Counterexample.entry",
+        "OMA.Counterexample.vec"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.vec_length",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ) (f : ℕ → ℕ), (vec m f).length = m",
+      "deps": [
+        "OMA.Counterexample.vec"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.vec_take",
+      "kind": "theorem",
+      "statement": "∀ (m j : ℕ) (f : ℕ → ℕ), j ≤ m → List.take j (vec m f) = vec j f",
+      "deps": [
+        "OMA.Counterexample.entry",
+        "OMA.Counterexample.ext_entry",
+        "OMA.Counterexample.vec",
+        "OMA.Counterexample.vec_length"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.witnessRow",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → List ℕ",
+      "deps": [
+        "OMA.Counterexample.rowValue",
+        "OMA.Counterexample.vec"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.witnessUsed",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → List ℕ",
+      "deps": [
+        "OMA.Counterexample.usedValue",
+        "OMA.Counterexample.vec"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.witness_add",
+      "kind": "theorem",
+      "statement": "∀ {t w i j : ℕ}, 4 ≤ w → i < 2 * t + 4 → j < t + 3 → usedValue t w (i + 1) j = usedValue t w i j + rowValue t w i j",
+      "deps": [
+        "OMA.Counterexample.letter",
+        "OMA.Counterexample.rowValue",
+        "OMA.Counterexample.usedValue"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.witness_allowed",
+      "kind": "theorem",
+      "statement": "∀ {t w i j : ℕ},\n  4 ≤ w →\n    i < 2 * t + 4 →\n      j < t + 3 →\n        rowValue t w i j ≠ 0 →\n          j ≤ i ∧\n            rowValue t w i j ≤ entry (content t w) j - usedValue t w i j ∧\n              (j ≠ 0 → rowValue t w i j ≤ usedValue t w i (j - 1) - usedValue t w i j)",
+      "deps": [
+        "OMA.Counterexample.content",
+        "OMA.Counterexample.content_entry",
+        "OMA.Counterexample.entry",
+        "OMA.Counterexample.letter",
+        "OMA.Counterexample.rowValue",
+        "OMA.Counterexample.usedValue"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.witness_final",
+      "kind": "theorem",
+      "statement": "∀ (t w : ℕ), witnessUsed t w (2 * t + 4) = content t w",
+      "deps": [
+        "OMA.Counterexample.content",
+        "OMA.Counterexample.content_entry",
+        "OMA.Counterexample.content_length",
+        "OMA.Counterexample.entry",
+        "OMA.Counterexample.ext_entry",
+        "OMA.Counterexample.usedValue",
+        "OMA.Counterexample.vec_entry",
+        "OMA.Counterexample.vec_length",
+        "OMA.Counterexample.witnessUsed"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.witness_gate",
+      "kind": "theorem",
+      "statement": "∀ {t w i : ℕ},\n  4 ≤ w → Gate (content t w) (leftGaps t)[i]? (if i = 0 then [] else witnessRow t w (i - 1)) (witnessRow t w i)",
+      "deps": [
+        "OMA.Counterexample.Gate",
+        "OMA.Counterexample.content",
+        "OMA.Counterexample.content_length",
+        "OMA.Counterexample.leftGaps",
+        "OMA.Counterexample.left_gap_middle",
+        "OMA.Counterexample.witnessRow",
+        "OMA.Counterexample.witness_prefix"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.witness_init",
+      "kind": "theorem",
+      "statement": "∀ (t w : ℕ), witnessUsed t w 0 = List.replicate (t + 3) 0",
+      "deps": [
+        "OMA.Counterexample.entry",
+        "OMA.Counterexample.ext_entry",
+        "OMA.Counterexample.usedValue",
+        "OMA.Counterexample.vec",
+        "OMA.Counterexample.vec_entry",
+        "OMA.Counterexample.vec_length",
+        "OMA.Counterexample.witnessUsed"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.witness_prefix",
+      "kind": "theorem",
+      "statement": "∀ {t w i j : ℕ},\n  j ≤ t + 3 →\n    frontSum (witnessRow t w i) j =\n      if i < t + 2 then if i < j then 2 else 0\n      else\n        if i = t + 2 then (if 0 < j then w - 1 else 0) + if t + 2 < j then 1 else 0\n        else if i - (t + 2) < j then 2 else 0",
+      "deps": [
+        "OMA.Counterexample.letter",
+        "OMA.Counterexample.prefix_vec",
+        "OMA.Counterexample.rowValue",
+        "OMA.Counterexample.sum_letter",
+        "OMA.Counterexample.vec",
+        "OMA.Counterexample.witnessRow"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.witness_sum",
+      "kind": "theorem",
+      "statement": "∀ {t w i : ℕ}, 4 ≤ w → i < 2 * t + 4 → (witnessRow t w i).sum = entry (leftSizes t w) i",
+      "deps": [
+        "OMA.Counterexample.entry",
+        "OMA.Counterexample.leftSizes",
+        "OMA.Counterexample.left_size",
+        "OMA.Counterexample.rowValue",
+        "OMA.Counterexample.vec",
+        "OMA.Counterexample.vec_length",
+        "OMA.Counterexample.witnessRow",
+        "OMA.Counterexample.witness_prefix"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.zip_left",
+      "kind": "theorem",
+      "statement": "∀ {t w : ℕ},\n  4 ≤ w →\n    (complement (2 * t + 7) (w + 2) (shape t w 2)).zip\n        (rectangle t w ++ List.replicate (2 * t + 7 - (rectangle t w).length) 0) =\n      leftRaw t w",
+      "deps": [
+        "OMA.Counterexample.comp_shape_two",
+        "OMA.Counterexample.inner_left",
+        "OMA.Counterexample.leftRaw",
+        "OMA.Counterexample.rectangle",
+        "OMA.Counterexample.shape"
+      ]
+    },
+    {
+      "id": "OMA.Counterexample.zip_right",
+      "kind": "theorem",
+      "statement": "∀ {t w : ℕ},\n  4 ≤ w →\n    (complement (2 * t + 7) (w + 2) (shape t w 1)).zip\n        (shape t w 1 ++ List.replicate (2 * t + 7 - (shape t w 1).length) 0) =\n      rightRaw t w",
+      "deps": [
+        "OMA.Counterexample.comp_shape_one",
+        "OMA.Counterexample.inner_right",
+        "OMA.Counterexample.rightRaw",
+        "OMA.Counterexample.shape"
+      ]
+    },
+    {
+      "id": "OMA.disproof",
+      "kind": "theorem",
+      "statement": "¬∀ (a : List ℤ) (b : List ℕ),\n    IsPartition b →\n      ∃ L W,\n        ∀ (p : List ℕ),\n          IsPartition p →\n            L ≤ p.length →\n              W ≤ p.getLastD 0 →\n                ∀ (n i h w : ℕ),\n                  0 < n →\n                    ∀ (g : List ℕ),\n                      IsPartition g →\n                        Fits h w g →\n                          have F := fun k => asPartition (grow p b a k);\n                          OptionFits h w (F (n - 1)) →\n                            OptionFits h w (F n) →\n                              OptionFits h w (F (n + i)) →\n                                OptionFits h w (F (n + i + 1)) →\n                                  coefficient h w (F (n - 1)) (F (n + i + 1)) g ≤ coefficient h w (F n) (F (n + i)) g",
+      "deps": [
+        "OMA.Counterexample.endpoints_pos",
+        "OMA.Counterexample.fit_option",
+        "OMA.Counterexample.growth_part",
+        "OMA.Counterexample.middle_zero",
+        "OMA.Counterexample.rectangle",
+        "OMA.Counterexample.rectangle_part",
+        "OMA.Counterexample.shape",
+        "OMA.Counterexample.shape_fits",
+        "OMA.Counterexample.targetShape",
+        "OMA.Counterexample.target_fits",
+        "OMA.Counterexample.target_part"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.false",
+    "Bool.false_eq_true",
+    "Bool.false_or",
+    "Bool.or",
+    "Bool.or_false",
+    "Bool.or_self",
+    "Bool.true",
+    "Classical.propDecidable",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "Decidable.decide.congr_simp",
+    "DistribLattice.toLattice",
+    "Eq",
+    "Eq.casesOn",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Fin",
+    "Fin.fintype",
+    "Fin.mk",
+    "Fin.sum_univ_eq_sum_range",
+    "Fin.val",
+    "Finset",
+    "Finset.decidableMem",
+    "Finset.instSetLike",
+    "Finset.mem_range._simp_1",
+    "Finset.range",
+    "Finset.sum",
+    "Finset.sum_add_distrib",
+    "Finset.sum_ite_eq'",
+    "Finset.univ",
+    "Function.comp",
+    "GE.ge",
+    "GT.gt",
+    "GetElem.getElem",
+    "GetElem.getElem.congr_simp",
+    "GetElem?.getElem?",
+    "GetElem?.toGetElem",
+    "HAdd.hAdd",
+    "HAppend.hAppend",
+    "HEq",
+    "HEq.refl",
+    "HMul.hMul",
+    "HSub.hSub",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.decLe",
+    "Int.instAdd",
+    "Int.instAddLeftMono",
+    "Int.instAddMonoid",
+    "Int.instCharZero",
+    "Int.instCommSemiring",
+    "Int.instConditionallyCompleteLinearOrder",
+    "Int.instDecidableEq",
+    "Int.instLEInt",
+    "Int.instMin",
+    "Int.instMul",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSemiring",
+    "Int.instStarOrderedRing",
+    "Int.instStarRing",
+    "Int.instSub",
+    "Int.instZeroLEOneClass",
+    "Int.min_def",
+    "Int.natCast_add",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.ofNat",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "Int.toNat",
+    "IsEmpty.forall_iff._simp_1",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsLeftCancelAdd.addLeftStrictMono_of_addLeftMono",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsOrderedCancelAddMonoid.toAddLeftReflectLE",
+    "IsRightCancelAdd.addRightReflectLE_of_addRightReflectLT",
+    "IsRightCancelAdd.addRightStrictMono_of_addRightMono",
+    "LE.le",
+    "LE.total'",
+    "LT.lt",
+    "Lattice.toSemilatticeInf",
+    "Lattice.toSemilatticeSup",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.and_not_of_not_imp",
+    "Lean.Omega.Decidable.or_not_not_of_not_and",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.lt_of_not_le",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_min",
+    "Lean.Omega.Int.ofNat_mul_nonneg",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.ofNat_sub_sub",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.and_not_not_of_not_or",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.ite_disjunction",
+    "Lean.Omega.tidy_sat",
+    "LinearOrder.toLattice",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "List",
+    "List.Pairwise",
+    "List.Pairwise.nil._simp_1",
+    "List.all",
+    "List.all_eq_true._simp_1",
+    "List.any",
+    "List.any_append",
+    "List.any_replicate",
+    "List.append_assoc",
+    "List.append_nil",
+    "List.casesOn",
+    "List.cons",
+    "List.cons.injEq",
+    "List.cons.noConfusion",
+    "List.cons_append",
+    "List.ctorIdx",
+    "List.decidableBAll",
+    "List.ext_getElem",
+    "List.filter",
+    "List.filter_append",
+    "List.filter_cons_of_neg",
+    "List.filter_cons_of_pos",
+    "List.filter_eq_self._simp_1",
+    "List.filter_replicate_of_neg",
+    "List.filter_replicate_of_pos",
+    "List.flatMap",
+    "List.flatten",
+    "List.foldl",
+    "List.getElem?_append",
+    "List.getElem?_cons",
+    "List.getElem?_eq_getElem",
+    "List.getElem?_map",
+    "List.getElem?_tail",
+    "List.getElem?_zipWith",
+    "List.getElem?_zipWith.match_1",
+    "List.getElem_append_left",
+    "List.getElem_append_right",
+    "List.getElem_append_right._proof_1",
+    "List.getElem_mapIdx",
+    "List.getElem_mapIdx._proof_1",
+    "List.getElem_ofFn",
+    "List.getElem_ofFn._proof_1",
+    "List.getElem_replicate",
+    "List.getElem_take",
+    "List.getLast?",
+    "List.getLast?_replicate",
+    "List.getLastD",
+    "List.getLastD_eq_getLast?",
+    "List.head?",
+    "List.head?_eq_getElem?",
+    "List.headD",
+    "List.instAppend",
+    "List.instDecidablePairwise",
+    "List.instGetElem?NatLtLength",
+    "List.instGetElemNatLtLength",
+    "List.instLawfulGetElemNatLtLength",
+    "List.instMembership",
+    "List.instMonad",
+    "List.length",
+    "List.length_append",
+    "List.length_eq_zero_iff._simp_1",
+    "List.length_mapIdx",
+    "List.length_ofFn",
+    "List.length_replicate",
+    "List.length_take",
+    "List.length_take_le'",
+    "List.length_zipWith",
+    "List.map",
+    "List.mapIdx",
+    "List.mapIdx_cons",
+    "List.map_append",
+    "List.map_cons",
+    "List.map_id_fun'",
+    "List.map_map",
+    "List.map_nil",
+    "List.map_replicate",
+    "List.mem_append._simp_1",
+    "List.mem_cons._simp_1",
+    "List.mem_filter",
+    "List.mem_flatMap",
+    "List.mem_flatMap._simp_1",
+    "List.mem_map",
+    "List.mem_map._simp_1",
+    "List.mem_range",
+    "List.mem_range._simp_1",
+    "List.mem_replicate._simp_1",
+    "List.mergeSort",
+    "List.mergeSort_eq_self",
+    "List.nil",
+    "List.not_mem_nil._simp_1",
+    "List.ofFn",
+    "List.pairwise_append",
+    "List.pairwise_cons._simp_1",
+    "List.pairwise_map",
+    "List.pairwise_replicate._simp_1",
+    "List.range",
+    "List.rec",
+    "List.replicate",
+    "List.replicate_add",
+    "List.replicate_succ",
+    "List.reverse",
+    "List.reverse_append",
+    "List.reverse_cons",
+    "List.reverse_replicate",
+    "List.sum",
+    "List.sum_ofFn",
+    "List.sum_take_succ",
+    "List.tail",
+    "List.take",
+    "List.take_length",
+    "List.take_of_length_le",
+    "List.zip",
+    "List.zipWith",
+    "List.zip_append",
+    "List.zip_nil_right",
+    "List.zip_replicate'",
+    "Membership.mem",
+    "Min.min",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toZero",
+    "MulZeroOneClass.toMulOneClass",
+    "Nat",
+    "Nat.Simproc.add_le_add_ge",
+    "Nat.Simproc.add_le_gt",
+    "Nat.Simproc.add_sub_add_ge",
+    "Nat.add_comm",
+    "Nat.add_eq_left._simp_1",
+    "Nat.add_eq_right._simp_1",
+    "Nat.add_eq_zero_iff._simp_1",
+    "Nat.add_le_add_left",
+    "Nat.add_left_cancel_iff._simp_1",
+    "Nat.add_right_cancel_iff._simp_1",
+    "Nat.add_sub_cancel",
+    "Nat.casesAuxOn",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_le._simp_1",
+    "Nat.cast_nonneg._simp_1",
+    "Nat.ctorIdx",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.hasNotBit",
+    "Nat.instAddCancelCommMonoid",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCanonicallyOrderedAdd",
+    "Nat.instCharZero",
+    "Nat.instCommSemiring",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instIsOrderedCancelAddMonoid",
+    "Nat.instLattice",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNoMaxOrder",
+    "Nat.instNontrivial",
+    "Nat.instOne",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.instSuccAddOrder",
+    "Nat.instZeroLEOneClass",
+    "Nat.land",
+    "Nat.le_of_not_lt",
+    "Nat.lt_of_lt_of_le",
+    "Nat.lt_of_not_le",
+    "Nat.lt_of_succ_lt_succ",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.ne_of_beq_eq_false",
+    "Nat.not_lt_of_ge",
+    "Nat.ofNat_pos._simp_1",
+    "Nat.one_le_ofNat._simp_1",
+    "Nat.pos_of_ne_zero",
+    "Nat.recAux",
+    "Nat.right_eq_add._simp_1",
+    "Nat.shiftRight",
+    "Nat.sub_self",
+    "Nat.succ.injEq",
+    "Nat.zero_add",
+    "Ne",
+    "Neg.neg",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "Not",
+    "OMA.S_arxiv_2509_22648.Fits",
+    "OMA.S_arxiv_2509_22648.IsPartition",
+    "OMA.S_arxiv_2509_22648.OptionFits",
+    "OMA.S_arxiv_2509_22648.asPartition",
+    "OMA.S_arxiv_2509_22648.choices",
+    "OMA.S_arxiv_2509_22648.coefficient",
+    "OMA.S_arxiv_2509_22648.complement",
+    "OMA.S_arxiv_2509_22648.countDiagram",
+    "OMA.S_arxiv_2509_22648.countDiagram.match_1",
+    "OMA.S_arxiv_2509_22648.countRows",
+    "OMA.S_arxiv_2509_22648.countRows.match_1",
+    "OMA.S_arxiv_2509_22648.forcedDiagonal",
+    "OMA.S_arxiv_2509_22648.frontSum",
+    "OMA.S_arxiv_2509_22648.grow",
+    "OMA.S_arxiv_2509_22648.lr",
+    "OMA.S_arxiv_2509_22648.rowGaps",
+    "OMA.S_arxiv_2509_22648.tableauCount",
+    "OfNat.ofNat",
+    "OfNat.ofNat_ne_zero._simp_1",
+    "One.toOfNat1",
+    "Option",
+    "Option.casesOn",
+    "Option.ctorIdx",
+    "Option.getD",
+    "Option.map",
+    "Option.none",
+    "Option.rec",
+    "Option.some",
+    "Option.some.injEq",
+    "Option.some.noConfusion",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Order.add_one_le_iff._simp_1",
+    "Order.lt_add_one_iff._simp_1",
+    "Order.lt_one_iff._simp_1",
+    "Order.lt_two_iff._simp_1",
+    "PartialOrder.toPreorder",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.casesOn",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.snd",
+    "Ring.toAddGroupWithOne",
+    "SemilatticeInf.toPartialOrder",
+    "SemilatticeSup.toPartialOrder",
+    "Semiring.toNonAssocSemiring",
+    "SetLike.instMembership",
+    "StarOrderedRing.toIsOrderedRing",
+    "Std.le_refl._simp_1",
+    "True",
+    "Zero.toOfNat0",
+    "addRightReflectLE_of_addLeftReflectLE",
+    "add_le_add_iff_left._simp_1",
+    "add_le_add_iff_right._simp_1",
+    "add_le_iff_nonpos_left._simp_1",
+    "add_le_iff_nonpos_right._simp_1",
+    "add_lt_iff_neg_left._simp_1",
+    "add_pos_iff._simp_1",
+    "add_tsub_cancel_left",
+    "add_tsub_cancel_right",
+    "add_zero",
+    "and_false",
+    "and_imp._simp_1",
+    "and_self",
+    "and_self_left._simp_1",
+    "and_true",
+    "congr",
+    "congrArg",
+    "congrFun",
+    "congrFun'",
+    "contravariant_lt_of_covariant_le",
+    "contravariant_swap_add_of_contravariant_add",
+    "covariant_swap_add_of_covariant_add",
+    "decide_eq_false_iff_not._simp_1",
+    "decide_eq_true_eq",
+    "decide_false",
+    "decide_true",
+    "dite",
+    "eq_comm",
+    "eq_false",
+    "eq_false'",
+    "eq_of_heq",
+    "eq_self",
+    "eq_true",
+    "exists_const._simp_1",
+    "exists_eq_or_imp._simp_1",
+    "exists_eq_right_right",
+    "false_and",
+    "forall_apply_eq_imp_iff₂._simp_1",
+    "forall_congr",
+    "forall_eq'._simp_1",
+    "forall_eq._simp_1",
+    "forall_eq_apply_imp_iff._simp_1",
+    "forall_eq_or_imp._simp_1",
+    "forall_exists_index._simp_1",
+    "forall_prop_decidable",
+    "funext",
+    "ge_iff_le._simp_1",
+    "getElem?_neg",
+    "getElem?_pos",
+    "id",
+    "if_false",
+    "if_neg",
+    "if_pos",
+    "if_true",
+    "iff_self",
+    "implies_congr",
+    "implies_congr_ctx",
+    "implies_true",
+    "inf_of_le_left",
+    "instAddNat",
+    "instAntisymmGe",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqList",
+    "instDecidableEqNat",
+    "instDecidableFalse",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDecidableTrue",
+    "instDistribLatticeOfLinearOrder",
+    "instHAdd",
+    "instHAppendOfAppend",
+    "instHMul",
+    "instHSub",
+    "instInhabitedNat",
+    "instIsEmptyFalse",
+    "instIsLeftCancelAddOfAddLeftReflectLE",
+    "instIsRightCancelAddOfAddRightReflectLE",
+    "instIsTransGe",
+    "instLENat",
+    "instLTNat",
+    "instMinNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instNonemptyOfInhabited",
+    "instNonemptyOfMonad",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instReflLe",
+    "instSubNat",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "le_add_iff_nonneg_left._simp_1",
+    "le_add_iff_nonneg_right._simp_1",
+    "le_inf_iff._simp_1",
+    "le_of_le_of_eq",
+    "le_refl",
+    "lt_add_iff_pos_left._simp_1",
+    "lt_add_iff_pos_right._simp_1",
+    "lt_inf_iff._simp_1",
+    "lt_self_iff_false._simp_1",
+    "min_self",
+    "mul_one",
+    "noConfusion_of_Nat",
+    "nonpos_iff_eq_zero._simp_1",
+    "not_false_eq_true",
+    "not_le._simp_1",
+    "not_lt_zero._simp_1",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_ne_zero._simp_1",
+    "or_false",
+    "or_self",
+    "or_self_left._simp_1",
+    "or_true",
+    "propext",
+    "rfl",
+    "true_and",
+    "tsub_le_iff_right._simp_1",
+    "tsub_self",
+    "tsub_zero",
+    "zero_add",
+    "zero_le._simp_1",
+    "zero_ne_one._simp_1"
+  ]
+}

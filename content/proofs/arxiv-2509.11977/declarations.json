@@ -1,0 +1,1468 @@
+{
+  "proofId": "arxiv-2509.11977",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (K : Type) [inst : Field K] (U : Finset (OMA.S_arxiv_2509_11977.Exponent n)),\n  OMA.S_arxiv_2509_11977.IsPolymatroidalSet U →\n    have I := OMA.S_arxiv_2509_11977.generatedIdeal K U;\n    ∀ (i s : ℕ),\n      0 < i →\n        i ≤ s → OMA.S_arxiv_2509_11977.shiftIdeal (I ^ s) i = I ^ (s - i) * OMA.S_arxiv_2509_11977.shiftIdeal (I ^ i) i",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.prove_statement"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.Box",
+      "kind": "def",
+      "statement": "{n : ℕ} →\n  OMA.S_arxiv_2509_11977.Exponent n → OMA.S_arxiv_2509_11977.Exponent n → OMA.S_arxiv_2509_11977.Support n → Prop",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.marks"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.Carries",
+      "kind": "def",
+      "statement": "{n : ℕ} →\n  {K : Type} → [Field K] → (OMA.S_arxiv_2509_11977.Support n → Prop) → ℕ → (OMA.S_arxiv_2509_11977.Support n → K) → Prop",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.Covers",
+      "kind": "def",
+      "statement": "{n : ℕ} →\n  Finset (OMA.S_arxiv_2509_11977.Exponent n) →\n    OMA.S_arxiv_2509_11977.Exponent n → OMA.S_arxiv_2509_11977.Support n → Prop",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.Box"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.Down",
+      "kind": "def",
+      "statement": "{n : ℕ} → (OMA.S_arxiv_2509_11977.Support n → Prop) → Prop",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.Edge",
+      "kind": "def",
+      "statement": "{n : ℕ} → Set (OMA.S_arxiv_2509_11977.Exponent n) → OMA.S_arxiv_2509_11977.Exponent n → Fin n → Fin n → Prop",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.move"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.Escapes",
+      "kind": "def",
+      "statement": "{n : ℕ} →\n  Set (OMA.S_arxiv_2509_11977.Exponent n) →\n    OMA.S_arxiv_2509_11977.Exponent n → OMA.S_arxiv_2509_11977.Support n → Fin n → Prop",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.Edge"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.Exchange",
+      "kind": "def",
+      "statement": "{n : ℕ} → Set (OMA.S_arxiv_2509_11977.Exponent n) → Prop",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.Edge"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.Holes",
+      "kind": "def",
+      "statement": "{n : ℕ} → OMA.S_arxiv_2509_11977.Exponent n → OMA.S_arxiv_2509_11977.Exponent n → OMA.S_arxiv_2509_11977.Support n",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.Initial",
+      "kind": "def",
+      "statement": "{n : ℕ} →\n  Set (OMA.S_arxiv_2509_11977.Exponent n) →\n    OMA.S_arxiv_2509_11977.Exponent n → (Fin n → ℕ) → Finset (OMA.S_arxiv_2509_11977.Exponent n) → Prop",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.earlier"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.b_add",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {K : Type} [inst : Field K] (z w : OMA.S_arxiv_2509_11977.Support n → K)\n  (S : OMA.S_arxiv_2509_11977.Support n),\n  OMA.S_arxiv_2509_11977.boundary (z + w) S = OMA.S_arxiv_2509_11977.boundary z S + OMA.S_arxiv_2509_11977.boundary w S",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.b_apply",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {K : Type} [inst : Field K] (z : OMA.S_arxiv_2509_11977.Support n → K) (S : OMA.S_arxiv_2509_11977.Support n),\n  OMA.S_arxiv_2509_11977.boundary z S = ∑ j with j ∉ S, Proof_S_arxiv_2509_11977.sign j S * z (insert j S)",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.sign"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.b_b",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {K : Type} [inst : Field K] (z : OMA.S_arxiv_2509_11977.Support n → K) (S : OMA.S_arxiv_2509_11977.Support n),\n  OMA.S_arxiv_2509_11977.boundary (OMA.S_arxiv_2509_11977.boundary z) S = 0",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.b_apply",
+        "Proof_S_arxiv_2509_11977.sign",
+        "Proof_S_arxiv_2509_11977.sign_cross",
+        "Proof_S_arxiv_2509_11977.sum_erase_eq"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.b_carries",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {K : Type} [inst : Field K] {P : OMA.S_arxiv_2509_11977.Support n → Prop},\n  Proof_S_arxiv_2509_11977.Down P →\n    ∀ {i : ℕ} {z : OMA.S_arxiv_2509_11977.Support n → K},\n      Proof_S_arxiv_2509_11977.Carries P (i + 1) z →\n        Proof_S_arxiv_2509_11977.Carries P i (OMA.S_arxiv_2509_11977.boundary z)",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.Carries",
+        "Proof_S_arxiv_2509_11977.Down",
+        "Proof_S_arxiv_2509_11977.b_zero_of"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.b_cone",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {K : Type} [inst : Field K] (v : Fin n) (z : OMA.S_arxiv_2509_11977.Support n → K)\n  (S : OMA.S_arxiv_2509_11977.Support n),\n  OMA.S_arxiv_2509_11977.boundary (Proof_S_arxiv_2509_11977.cone v z) S +\n      Proof_S_arxiv_2509_11977.cone v (OMA.S_arxiv_2509_11977.boundary z) S =\n    z S",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.b_apply",
+        "Proof_S_arxiv_2509_11977.cone",
+        "Proof_S_arxiv_2509_11977.sign",
+        "Proof_S_arxiv_2509_11977.sign_insert",
+        "Proof_S_arxiv_2509_11977.sign_sq",
+        "Proof_S_arxiv_2509_11977.sum_erase_eq"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.b_sub",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {K : Type} [inst : Field K] (z w : OMA.S_arxiv_2509_11977.Support n → K)\n  (S : OMA.S_arxiv_2509_11977.Support n),\n  OMA.S_arxiv_2509_11977.boundary (z - w) S = OMA.S_arxiv_2509_11977.boundary z S - OMA.S_arxiv_2509_11977.boundary w S",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.b_zero_of",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {K : Type} [inst : Field K] (z : OMA.S_arxiv_2509_11977.Support n → K) (S : OMA.S_arxiv_2509_11977.Support n),\n  (∀ j ∉ S, z (insert j S) = 0) → OMA.S_arxiv_2509_11977.boundary z S = 0",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.b_apply",
+        "Proof_S_arxiv_2509_11977.sign"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.bases",
+      "kind": "def",
+      "statement": "{n : ℕ} → {κ : Type u_1} → Set (OMA.S_arxiv_2509_11977.Exponent n) → Finset κ → Set (OMA.S_arxiv_2509_11977.Exponent n)",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.bases_degree",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {κ : Type u_1} (T : Finset κ) {B : Set (OMA.S_arxiv_2509_11977.Exponent n)} {D : ℕ},\n  (∀ a ∈ B, Proof_S_arxiv_2509_11977.degree a = D) →\n    ∀ {a : OMA.S_arxiv_2509_11977.Exponent n},\n      a ∈ Proof_S_arxiv_2509_11977.bases B T → Proof_S_arxiv_2509_11977.degree a = T.card * D",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.bases",
+        "Proof_S_arxiv_2509_11977.degree",
+        "Proof_S_arxiv_2509_11977.weight",
+        "Proof_S_arxiv_2509_11977.weight_sum"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.bases_exchange",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {κ : Type u_1} (T : Finset κ) {B : Set (OMA.S_arxiv_2509_11977.Exponent n)},\n  Proof_S_arxiv_2509_11977.Exchange B → Proof_S_arxiv_2509_11977.Exchange (Proof_S_arxiv_2509_11977.bases B T)",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.Edge",
+        "Proof_S_arxiv_2509_11977.Exchange",
+        "Proof_S_arxiv_2509_11977.bases",
+        "Proof_S_arxiv_2509_11977.dist",
+        "Proof_S_arxiv_2509_11977.dist_move",
+        "Proof_S_arxiv_2509_11977.move",
+        "Proof_S_arxiv_2509_11977.move_apply",
+        "Proof_S_arxiv_2509_11977.move_move",
+        "Proof_S_arxiv_2509_11977.update_sum"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.box_base_le",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {a b : OMA.S_arxiv_2509_11977.Exponent n} {S : OMA.S_arxiv_2509_11977.Support n},\n  Proof_S_arxiv_2509_11977.Box a b S → b ≤ a",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.Box",
+        "Proof_S_arxiv_2509_11977.marks"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.box_holes",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {a b : OMA.S_arxiv_2509_11977.Exponent n},\n  b ≤ a →\n    ∀ (S : OMA.S_arxiv_2509_11977.Support n),\n      Proof_S_arxiv_2509_11977.Box a b S ↔ S ⊆ Proof_S_arxiv_2509_11977.Holes a b",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.Box",
+        "Proof_S_arxiv_2509_11977.Holes",
+        "Proof_S_arxiv_2509_11977.box_iff"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.box_iff",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (a b : OMA.S_arxiv_2509_11977.Exponent n) (S : OMA.S_arxiv_2509_11977.Support n),\n  Proof_S_arxiv_2509_11977.Box a b S ↔ ∀ (j : Fin n), (b j + if j ∈ S then 1 else 0) ≤ a j",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.Box",
+        "Proof_S_arxiv_2509_11977.marks",
+        "Proof_S_arxiv_2509_11977.marks_apply"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.box_mark",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {b : OMA.S_arxiv_2509_11977.Exponent n} (F : OMA.S_arxiv_2509_11977.Support n),\n  Proof_S_arxiv_2509_11977.Box (b + Proof_S_arxiv_2509_11977.marks F) b F",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.Box",
+        "Proof_S_arxiv_2509_11977.marks"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.box_mono",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {a b : OMA.S_arxiv_2509_11977.Exponent n}, Proof_S_arxiv_2509_11977.Down (Proof_S_arxiv_2509_11977.Box a b)",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.Box",
+        "Proof_S_arxiv_2509_11977.Down",
+        "Proof_S_arxiv_2509_11977.box_iff"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.cancel_layer",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {K : Type} [inst : Field K] {P : OMA.S_arxiv_2509_11977.Support n → Prop},\n  Proof_S_arxiv_2509_11977.Down P →\n    ∀ {C F : OMA.S_arxiv_2509_11977.Support n},\n      C ⊆ F →\n        (∀ S ⊆ F, ¬P S ↔ C ⊆ S) →\n          ∀ {i : ℕ} {z : OMA.S_arxiv_2509_11977.Support n → K},\n            Proof_S_arxiv_2509_11977.Carries (fun S => P S ∨ S ⊆ F) i z →\n              (∀ (S : OMA.S_arxiv_2509_11977.Support n), OMA.S_arxiv_2509_11977.boundary z S = 0) →\n                C ≠ F ∨ Finset.card F ≠ i →\n                  ∃ w,\n                    Proof_S_arxiv_2509_11977.Carries (fun S => P S ∨ S ⊆ F) (i + 1) w ∧\n                      Proof_S_arxiv_2509_11977.Carries P i (z - OMA.S_arxiv_2509_11977.boundary w) ∧\n                        ∀ (S : OMA.S_arxiv_2509_11977.Support n),\n                          OMA.S_arxiv_2509_11977.boundary (z - OMA.S_arxiv_2509_11977.boundary w) S = 0",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.Carries",
+        "Proof_S_arxiv_2509_11977.Down",
+        "Proof_S_arxiv_2509_11977.b_apply",
+        "Proof_S_arxiv_2509_11977.b_b",
+        "Proof_S_arxiv_2509_11977.b_carries",
+        "Proof_S_arxiv_2509_11977.b_cone",
+        "Proof_S_arxiv_2509_11977.b_sub",
+        "Proof_S_arxiv_2509_11977.b_zero_of",
+        "Proof_S_arxiv_2509_11977.cone",
+        "Proof_S_arxiv_2509_11977.sign"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.choose_factors",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {κ : Type u_1} [DecidableEq κ] {V : Finset κ} {B : Set (OMA.S_arxiv_2509_11977.Exponent n)},\n  Proof_S_arxiv_2509_11977.Exchange B →\n    ∀ (f : κ → OMA.S_arxiv_2509_11977.Exponent n),\n      (∀ k ∈ V, f k ∈ B) →\n        ∀ (F : OMA.S_arxiv_2509_11977.Support n),\n          Finset.card F ≤ V.card →\n            (∀ r ∈ F, Proof_S_arxiv_2509_11977.Escapes (Proof_S_arxiv_2509_11977.bases B V) (∑ k ∈ V, f k) F r) →\n              ∃ T ⊆ V,\n                T.card = Finset.card F ∧\n                  ∀ r ∈ F, Proof_S_arxiv_2509_11977.Escapes (Proof_S_arxiv_2509_11977.bases B T) (∑ k ∈ T, f k) F r",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.Edge",
+        "Proof_S_arxiv_2509_11977.Escapes",
+        "Proof_S_arxiv_2509_11977.Exchange",
+        "Proof_S_arxiv_2509_11977.bases",
+        "Proof_S_arxiv_2509_11977.bases_exchange",
+        "Proof_S_arxiv_2509_11977.edge_sum_lift",
+        "Proof_S_arxiv_2509_11977.edge_trans",
+        "Proof_S_arxiv_2509_11977.move",
+        "Proof_S_arxiv_2509_11977.move_apply",
+        "Proof_S_arxiv_2509_11977.no_cross_min",
+        "Proof_S_arxiv_2509_11977.single_edge_lift",
+        "Proof_S_arxiv_2509_11977.weight",
+        "Proof_S_arxiv_2509_11977.weight_sum"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.cone",
+      "kind": "def",
+      "statement": "{n : ℕ} → {K : Type} → [Field K] → Fin n → (OMA.S_arxiv_2509_11977.Support n → K) → OMA.S_arxiv_2509_11977.Support n → K",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.sign"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.covers_down",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (A : Finset (OMA.S_arxiv_2509_11977.Exponent n)) (a : OMA.S_arxiv_2509_11977.Exponent n),\n  Proof_S_arxiv_2509_11977.Down (Proof_S_arxiv_2509_11977.Covers A a)",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.Box",
+        "Proof_S_arxiv_2509_11977.Covers",
+        "Proof_S_arxiv_2509_11977.Down",
+        "Proof_S_arxiv_2509_11977.box_mono"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.degree",
+      "kind": "def",
+      "statement": "{n : ℕ} → OMA.S_arxiv_2509_11977.Exponent n → ℕ",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.weight"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.degree_box",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {B : Set (OMA.S_arxiv_2509_11977.Exponent n)} {D : ℕ},\n  (∀ b ∈ B, Proof_S_arxiv_2509_11977.degree b = D) →\n    ∀ {a : OMA.S_arxiv_2509_11977.Exponent n} {S : OMA.S_arxiv_2509_11977.Support n},\n      (∃ b ∈ B, Proof_S_arxiv_2509_11977.Box a b S) → D + Finset.card S ≤ Proof_S_arxiv_2509_11977.degree a",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.Box",
+        "Proof_S_arxiv_2509_11977.degree",
+        "Proof_S_arxiv_2509_11977.degree_marks",
+        "Proof_S_arxiv_2509_11977.marks",
+        "Proof_S_arxiv_2509_11977.weight",
+        "Proof_S_arxiv_2509_11977.weight_add"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.degree_marks",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (S : OMA.S_arxiv_2509_11977.Support n),\n  Proof_S_arxiv_2509_11977.degree (Proof_S_arxiv_2509_11977.marks S) = Finset.card S",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.degree",
+        "Proof_S_arxiv_2509_11977.marks",
+        "Proof_S_arxiv_2509_11977.unit",
+        "Proof_S_arxiv_2509_11977.unit_apply"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.dist",
+      "kind": "def",
+      "statement": "{n : ℕ} → OMA.S_arxiv_2509_11977.Exponent n → OMA.S_arxiv_2509_11977.Exponent n → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.dist_move",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {a b : OMA.S_arxiv_2509_11977.Exponent n} {d r : Fin n},\n  b d < a d →\n    a r < b r →\n      Proof_S_arxiv_2509_11977.dist (Proof_S_arxiv_2509_11977.move a d r) b < Proof_S_arxiv_2509_11977.dist a b",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.dist",
+        "Proof_S_arxiv_2509_11977.move",
+        "Proof_S_arxiv_2509_11977.move_apply"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.earlier",
+      "kind": "def",
+      "statement": "{n : ℕ} → (Fin n → ℕ) → OMA.S_arxiv_2509_11977.Exponent n → OMA.S_arxiv_2509_11977.Exponent n → Prop",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.earlier_cover",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {B : Set (OMA.S_arxiv_2509_11977.Exponent n)},\n  Proof_S_arxiv_2509_11977.Exchange B →\n    ∀ {a b : OMA.S_arxiv_2509_11977.Exponent n},\n      b ∈ B →\n        ∀ {S : OMA.S_arxiv_2509_11977.Support n} {key : Fin n → ℕ},\n          Function.Injective key →\n            ∀ {c : OMA.S_arxiv_2509_11977.Exponent n},\n              c ∈ B →\n                Proof_S_arxiv_2509_11977.Box a c S →\n                  Proof_S_arxiv_2509_11977.earlier key c b →\n                    ∃ d r, key d < key r ∧ Proof_S_arxiv_2509_11977.Edge B b d r ∧ (b r + if r ∈ S then 1 else 0) < a r",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.Box",
+        "Proof_S_arxiv_2509_11977.Edge",
+        "Proof_S_arxiv_2509_11977.Exchange",
+        "Proof_S_arxiv_2509_11977.box_iff",
+        "Proof_S_arxiv_2509_11977.earlier",
+        "Proof_S_arxiv_2509_11977.move"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.earlier_irrefl",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {key : Fin n → ℕ} {b : OMA.S_arxiv_2509_11977.Exponent n}, ¬Proof_S_arxiv_2509_11977.earlier key b b",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.earlier"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.earlier_max",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (key : Fin n → ℕ),\n  Function.Injective key →\n    ∀ (A : Finset (OMA.S_arxiv_2509_11977.Exponent n)),\n      A.Nonempty → ∃ b ∈ A, ∀ c ∈ A, c = b ∨ Proof_S_arxiv_2509_11977.earlier key c b",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.earlier"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.earlier_trans",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {key : Fin n → ℕ} {a b c : OMA.S_arxiv_2509_11977.Exponent n},\n  Function.Injective key →\n    Proof_S_arxiv_2509_11977.earlier key a b →\n      Proof_S_arxiv_2509_11977.earlier key b c → Proof_S_arxiv_2509_11977.earlier key a c",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.earlier"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.edge_sum_lift",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {κ : Type u_1} [DecidableEq κ] {T V : Finset κ} {B : Set (OMA.S_arxiv_2509_11977.Exponent n)}\n  {f : κ → OMA.S_arxiv_2509_11977.Exponent n},\n  (∀ k ∈ V, f k ∈ B) →\n    T ⊆ V →\n      ∀ {d r : Fin n},\n        Proof_S_arxiv_2509_11977.Edge (Proof_S_arxiv_2509_11977.bases B T) (∑ k ∈ T, f k) d r →\n          Proof_S_arxiv_2509_11977.Edge (Proof_S_arxiv_2509_11977.bases B V) (∑ k ∈ V, f k) d r",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.Edge",
+        "Proof_S_arxiv_2509_11977.bases",
+        "Proof_S_arxiv_2509_11977.move",
+        "Proof_S_arxiv_2509_11977.move_apply"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.edge_trans",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {B : Set (OMA.S_arxiv_2509_11977.Exponent n)},\n  Proof_S_arxiv_2509_11977.Exchange B →\n    ∀ {a : OMA.S_arxiv_2509_11977.Exponent n} {d j r : Fin n},\n      Proof_S_arxiv_2509_11977.Edge B a d j →\n        Proof_S_arxiv_2509_11977.Edge B a j r → d ≠ r → Proof_S_arxiv_2509_11977.Edge B a d r",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.Edge",
+        "Proof_S_arxiv_2509_11977.Exchange",
+        "Proof_S_arxiv_2509_11977.move",
+        "Proof_S_arxiv_2509_11977.move_apply"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.eq_of_deg_le",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {a b : OMA.S_arxiv_2509_11977.Exponent n},\n  a ≤ b → Proof_S_arxiv_2509_11977.degree a = Proof_S_arxiv_2509_11977.degree b → a = b",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.degree",
+        "Proof_S_arxiv_2509_11977.weight"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.exact_box",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {B : Set (OMA.S_arxiv_2509_11977.Exponent n)} {D : ℕ},\n  (∀ b ∈ B, Proof_S_arxiv_2509_11977.degree b = D) →\n    ∀ {a b : OMA.S_arxiv_2509_11977.Exponent n},\n      b ∈ B →\n        ∀ {S : OMA.S_arxiv_2509_11977.Support n},\n          Proof_S_arxiv_2509_11977.Box a b S →\n            Proof_S_arxiv_2509_11977.degree a = D + Finset.card S → a = b + Proof_S_arxiv_2509_11977.marks S",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.Box",
+        "Proof_S_arxiv_2509_11977.degree",
+        "Proof_S_arxiv_2509_11977.degree_marks",
+        "Proof_S_arxiv_2509_11977.eq_of_deg_le",
+        "Proof_S_arxiv_2509_11977.marks",
+        "Proof_S_arxiv_2509_11977.weight_add"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.face_iff",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {K : Type} [inst : Field K] {B : Set (OMA.S_arxiv_2509_11977.Exponent n)}\n  (a : OMA.S_arxiv_2509_11977.Exponent n) (S : OMA.S_arxiv_2509_11977.Support n),\n  OMA.S_arxiv_2509_11977.KoszulFace (Proof_S_arxiv_2509_11977.monIdeal K B) a S ↔\n    ∃ b ∈ B, Proof_S_arxiv_2509_11977.Box a b S",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.Box",
+        "Proof_S_arxiv_2509_11977.box_iff",
+        "Proof_S_arxiv_2509_11977.marks",
+        "Proof_S_arxiv_2509_11977.marks_apply",
+        "Proof_S_arxiv_2509_11977.monIdeal",
+        "Proof_S_arxiv_2509_11977.mon_mem"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.fill",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {K : Type} [inst : Field K] {B : Set (OMA.S_arxiv_2509_11977.Exponent n)},\n  Proof_S_arxiv_2509_11977.Exchange B →\n    ∀ {D : ℕ},\n      (∀ b ∈ B, Proof_S_arxiv_2509_11977.degree b = D) →\n        ∀ {a : OMA.S_arxiv_2509_11977.Exponent n} {i : ℕ},\n          Proof_S_arxiv_2509_11977.degree a ≠ D + i →\n            ∀ {key : Fin n → ℕ},\n              Function.Injective key →\n                ∀ (A : Finset (OMA.S_arxiv_2509_11977.Exponent n)),\n                  Proof_S_arxiv_2509_11977.Initial B a key A →\n                    ∀ (z : OMA.S_arxiv_2509_11977.Support n → K),\n                      Proof_S_arxiv_2509_11977.Carries (Proof_S_arxiv_2509_11977.Covers A a) i z →\n                        (∀ (S : OMA.S_arxiv_2509_11977.Support n), OMA.S_arxiv_2509_11977.boundary z S = 0) →\n                          ∃ w,\n                            Proof_S_arxiv_2509_11977.Carries (Proof_S_arxiv_2509_11977.Covers A a) (i + 1) w ∧\n                              ∀ (S : OMA.S_arxiv_2509_11977.Support n), OMA.S_arxiv_2509_11977.boundary w S = z S",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.Box",
+        "Proof_S_arxiv_2509_11977.Carries",
+        "Proof_S_arxiv_2509_11977.Covers",
+        "Proof_S_arxiv_2509_11977.Edge",
+        "Proof_S_arxiv_2509_11977.Exchange",
+        "Proof_S_arxiv_2509_11977.Holes",
+        "Proof_S_arxiv_2509_11977.Initial",
+        "Proof_S_arxiv_2509_11977.b_add",
+        "Proof_S_arxiv_2509_11977.b_zero_of",
+        "Proof_S_arxiv_2509_11977.box_holes",
+        "Proof_S_arxiv_2509_11977.cancel_layer",
+        "Proof_S_arxiv_2509_11977.covers_down",
+        "Proof_S_arxiv_2509_11977.degree",
+        "Proof_S_arxiv_2509_11977.degree_marks",
+        "Proof_S_arxiv_2509_11977.earlier",
+        "Proof_S_arxiv_2509_11977.earlier_cover",
+        "Proof_S_arxiv_2509_11977.earlier_irrefl",
+        "Proof_S_arxiv_2509_11977.earlier_max",
+        "Proof_S_arxiv_2509_11977.earlier_trans",
+        "Proof_S_arxiv_2509_11977.marks",
+        "Proof_S_arxiv_2509_11977.marks_apply",
+        "Proof_S_arxiv_2509_11977.move",
+        "Proof_S_arxiv_2509_11977.move_box",
+        "Proof_S_arxiv_2509_11977.move_earlier",
+        "Proof_S_arxiv_2509_11977.weight",
+        "Proof_S_arxiv_2509_11977.weight_add"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.finiteBox",
+      "kind": "def",
+      "statement": "{n : ℕ} → OMA.S_arxiv_2509_11977.Exponent n → Finset (OMA.S_arxiv_2509_11977.Exponent n)",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.gen_eq",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {K : Type} [inst : Field K] {U : Finset (OMA.S_arxiv_2509_11977.Exponent n)},\n  OMA.S_arxiv_2509_11977.generatedIdeal K U = Proof_S_arxiv_2509_11977.monIdeal K ↑U",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.monIdeal"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.key_priority",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (F : OMA.S_arxiv_2509_11977.Support n), ∃ key, Function.Injective key ∧ ∀ d ∉ F, ∀ r ∈ F, key d < key r",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.marks",
+      "kind": "def",
+      "statement": "{n : ℕ} → OMA.S_arxiv_2509_11977.Support n → OMA.S_arxiv_2509_11977.Exponent n",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.unit"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.marks_apply",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (S : OMA.S_arxiv_2509_11977.Support n) (j : Fin n),\n  (Proof_S_arxiv_2509_11977.marks S) j = if j ∈ S then 1 else 0",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.marks",
+        "Proof_S_arxiv_2509_11977.unit",
+        "Proof_S_arxiv_2509_11977.unit_apply"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.mem_finiteBox",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {a b : OMA.S_arxiv_2509_11977.Exponent n}, b ∈ Proof_S_arxiv_2509_11977.finiteBox a ↔ b ≤ a",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.finiteBox"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.monIdeal",
+      "kind": "def",
+      "statement": "{n : ℕ} → (K : Type) → [inst : Field K] → Set (OMA.S_arxiv_2509_11977.Exponent n) → Ideal (MvPolynomial (Fin n) K)",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.mon_mem",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {K : Type} [inst : Field K] {B : Set (OMA.S_arxiv_2509_11977.Exponent n)}\n  {a : OMA.S_arxiv_2509_11977.Exponent n},\n  (MvPolynomial.monomial a) 1 ∈ Proof_S_arxiv_2509_11977.monIdeal K B ↔ ∃ b ∈ B, b ≤ a",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.monIdeal"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.mon_mul",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {K : Type} [inst : Field K] (B C : Set (OMA.S_arxiv_2509_11977.Exponent n)),\n  Proof_S_arxiv_2509_11977.monIdeal K B * Proof_S_arxiv_2509_11977.monIdeal K C =\n    Proof_S_arxiv_2509_11977.monIdeal K {a | ∃ b ∈ B, ∃ c ∈ C, a = b + c}",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.monIdeal"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.mon_pow",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {K : Type} [inst : Field K] {κ : Type u_1} (T : Finset κ) (B : Set (OMA.S_arxiv_2509_11977.Exponent n)),\n  Proof_S_arxiv_2509_11977.monIdeal K (Proof_S_arxiv_2509_11977.bases B T) =\n    Proof_S_arxiv_2509_11977.monIdeal K B ^ T.card",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.bases",
+        "Proof_S_arxiv_2509_11977.monIdeal",
+        "Proof_S_arxiv_2509_11977.mon_mem",
+        "Proof_S_arxiv_2509_11977.mon_mul"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.move",
+      "kind": "def",
+      "statement": "{n : ℕ} → OMA.S_arxiv_2509_11977.Exponent n → Fin n → Fin n → OMA.S_arxiv_2509_11977.Exponent n",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.unit"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.move_apply",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (a : OMA.S_arxiv_2509_11977.Exponent n) (d r k : Fin n),\n  (Proof_S_arxiv_2509_11977.move a d r) k = (a k - if k = d then 1 else 0) + if k = r then 1 else 0",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.move",
+        "Proof_S_arxiv_2509_11977.unit",
+        "Proof_S_arxiv_2509_11977.unit_apply"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.move_box",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {B : Set (OMA.S_arxiv_2509_11977.Exponent n)} {a b : OMA.S_arxiv_2509_11977.Exponent n}\n  {S : OMA.S_arxiv_2509_11977.Support n} {d r : Fin n},\n  Proof_S_arxiv_2509_11977.Box a b S →\n    Proof_S_arxiv_2509_11977.Edge B b d r →\n      (b r + if r ∈ S then 1 else 0) < a r → Proof_S_arxiv_2509_11977.Box a (Proof_S_arxiv_2509_11977.move b d r) S",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.Box",
+        "Proof_S_arxiv_2509_11977.Edge",
+        "Proof_S_arxiv_2509_11977.box_iff",
+        "Proof_S_arxiv_2509_11977.move",
+        "Proof_S_arxiv_2509_11977.move_apply"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.move_earlier",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {B : Set (OMA.S_arxiv_2509_11977.Exponent n)} {b : OMA.S_arxiv_2509_11977.Exponent n} {key : Fin n → ℕ}\n  {d r : Fin n},\n  Proof_S_arxiv_2509_11977.Edge B b d r →\n    key d < key r → Proof_S_arxiv_2509_11977.earlier key (Proof_S_arxiv_2509_11977.move b d r) b",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.Edge",
+        "Proof_S_arxiv_2509_11977.earlier",
+        "Proof_S_arxiv_2509_11977.move",
+        "Proof_S_arxiv_2509_11977.move_apply"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.move_move",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {a : OMA.S_arxiv_2509_11977.Exponent n} {d j r : Fin n},\n  Proof_S_arxiv_2509_11977.move (Proof_S_arxiv_2509_11977.move a d j) j r = Proof_S_arxiv_2509_11977.move a d r",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.move",
+        "Proof_S_arxiv_2509_11977.move_apply"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.no_cross_min",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {B : Set (OMA.S_arxiv_2509_11977.Exponent n)},\n  Proof_S_arxiv_2509_11977.Exchange B →\n    ∀ {a : OMA.S_arxiv_2509_11977.Exponent n},\n      a ∈ B →\n        ∀ (D : Finset (Fin n)),\n          (∀ d ∈ D, ∀ r ∉ D, ¬Proof_S_arxiv_2509_11977.Edge B a d r) →\n            ∀ {b : OMA.S_arxiv_2509_11977.Exponent n},\n              b ∈ B → Proof_S_arxiv_2509_11977.weight D a ≤ Proof_S_arxiv_2509_11977.weight D b",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.Edge",
+        "Proof_S_arxiv_2509_11977.Exchange",
+        "Proof_S_arxiv_2509_11977.dist",
+        "Proof_S_arxiv_2509_11977.dist_move",
+        "Proof_S_arxiv_2509_11977.move",
+        "Proof_S_arxiv_2509_11977.move_apply",
+        "Proof_S_arxiv_2509_11977.weight"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.of_polymatroidal",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {U : Finset (OMA.S_arxiv_2509_11977.Exponent n)},\n  OMA.S_arxiv_2509_11977.IsPolymatroidalSet U → Proof_S_arxiv_2509_11977.Exchange ↑U",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.Edge",
+        "Proof_S_arxiv_2509_11977.Exchange",
+        "Proof_S_arxiv_2509_11977.move"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.prove_statement",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (K : Type) [inst : Field K] (U : Finset (OMA.S_arxiv_2509_11977.Exponent n)),\n  OMA.S_arxiv_2509_11977.IsPolymatroidalSet U →\n    ∀ (i s : ℕ),\n      0 < i →\n        i ≤ s →\n          OMA.S_arxiv_2509_11977.shiftIdeal (OMA.S_arxiv_2509_11977.generatedIdeal K U ^ s) i =\n            OMA.S_arxiv_2509_11977.generatedIdeal K U ^ (s - i) *\n              OMA.S_arxiv_2509_11977.shiftIdeal (OMA.S_arxiv_2509_11977.generatedIdeal K U ^ i) i",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.gen_eq",
+        "Proof_S_arxiv_2509_11977.monIdeal",
+        "Proof_S_arxiv_2509_11977.of_polymatroidal",
+        "Proof_S_arxiv_2509_11977.shift_powers"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.shift_eq",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {K : Type} [inst : Field K] {B : Set (OMA.S_arxiv_2509_11977.Exponent n)},\n  Proof_S_arxiv_2509_11977.Exchange B →\n    ∀ {D : ℕ},\n      (∀ b ∈ B, Proof_S_arxiv_2509_11977.degree b = D) →\n        ∀ {i : ℕ},\n          0 < i →\n            OMA.S_arxiv_2509_11977.shiftIdeal (Proof_S_arxiv_2509_11977.monIdeal K B) i =\n              Proof_S_arxiv_2509_11977.monIdeal K (Proof_S_arxiv_2509_11977.shifts B i)",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.Exchange",
+        "Proof_S_arxiv_2509_11977.degree",
+        "Proof_S_arxiv_2509_11977.monIdeal",
+        "Proof_S_arxiv_2509_11977.shifts",
+        "Proof_S_arxiv_2509_11977.shifts_iff"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.shift_powers",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {K : Type} [inst : Field K] {B : Set (OMA.S_arxiv_2509_11977.Exponent n)},\n  Proof_S_arxiv_2509_11977.Exchange B →\n    ∀ {D : ℕ},\n      (∀ b ∈ B, Proof_S_arxiv_2509_11977.degree b = D) →\n        ∀ {i s : ℕ},\n          0 < i →\n            i ≤ s →\n              OMA.S_arxiv_2509_11977.shiftIdeal (Proof_S_arxiv_2509_11977.monIdeal K B ^ s) i =\n                Proof_S_arxiv_2509_11977.monIdeal K B ^ (s - i) *\n                  OMA.S_arxiv_2509_11977.shiftIdeal (Proof_S_arxiv_2509_11977.monIdeal K B ^ i) i",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.Edge",
+        "Proof_S_arxiv_2509_11977.Escapes",
+        "Proof_S_arxiv_2509_11977.Exchange",
+        "Proof_S_arxiv_2509_11977.bases",
+        "Proof_S_arxiv_2509_11977.bases_degree",
+        "Proof_S_arxiv_2509_11977.bases_exchange",
+        "Proof_S_arxiv_2509_11977.choose_factors",
+        "Proof_S_arxiv_2509_11977.degree",
+        "Proof_S_arxiv_2509_11977.edge_sum_lift",
+        "Proof_S_arxiv_2509_11977.marks",
+        "Proof_S_arxiv_2509_11977.monIdeal",
+        "Proof_S_arxiv_2509_11977.mon_mem",
+        "Proof_S_arxiv_2509_11977.mon_mul",
+        "Proof_S_arxiv_2509_11977.mon_pow",
+        "Proof_S_arxiv_2509_11977.shift_eq",
+        "Proof_S_arxiv_2509_11977.shifts"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.shifts",
+      "kind": "def",
+      "statement": "{n : ℕ} → Set (OMA.S_arxiv_2509_11977.Exponent n) → ℕ → Set (OMA.S_arxiv_2509_11977.Exponent n)",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.Escapes",
+        "Proof_S_arxiv_2509_11977.marks"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.shifts_iff",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {K : Type} [inst : Field K] {B : Set (OMA.S_arxiv_2509_11977.Exponent n)},\n  Proof_S_arxiv_2509_11977.Exchange B →\n    ∀ {D : ℕ},\n      (∀ b ∈ B, Proof_S_arxiv_2509_11977.degree b = D) →\n        ∀ {i : ℕ},\n          0 < i →\n            ∀ (a : OMA.S_arxiv_2509_11977.Exponent n),\n              OMA.S_arxiv_2509_11977.HasKoszulHomology (Proof_S_arxiv_2509_11977.monIdeal K B) a i ↔\n                a ∈ Proof_S_arxiv_2509_11977.shifts B i",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.Box",
+        "Proof_S_arxiv_2509_11977.Carries",
+        "Proof_S_arxiv_2509_11977.Covers",
+        "Proof_S_arxiv_2509_11977.Edge",
+        "Proof_S_arxiv_2509_11977.Escapes",
+        "Proof_S_arxiv_2509_11977.Exchange",
+        "Proof_S_arxiv_2509_11977.Initial",
+        "Proof_S_arxiv_2509_11977.b_apply",
+        "Proof_S_arxiv_2509_11977.b_b",
+        "Proof_S_arxiv_2509_11977.b_sub",
+        "Proof_S_arxiv_2509_11977.b_zero_of",
+        "Proof_S_arxiv_2509_11977.box_base_le",
+        "Proof_S_arxiv_2509_11977.box_mark",
+        "Proof_S_arxiv_2509_11977.box_mono",
+        "Proof_S_arxiv_2509_11977.degree",
+        "Proof_S_arxiv_2509_11977.degree_box",
+        "Proof_S_arxiv_2509_11977.degree_marks",
+        "Proof_S_arxiv_2509_11977.earlier",
+        "Proof_S_arxiv_2509_11977.earlier_irrefl",
+        "Proof_S_arxiv_2509_11977.earlier_trans",
+        "Proof_S_arxiv_2509_11977.exact_box",
+        "Proof_S_arxiv_2509_11977.face_iff",
+        "Proof_S_arxiv_2509_11977.fill",
+        "Proof_S_arxiv_2509_11977.finiteBox",
+        "Proof_S_arxiv_2509_11977.key_priority",
+        "Proof_S_arxiv_2509_11977.marks",
+        "Proof_S_arxiv_2509_11977.marks_apply",
+        "Proof_S_arxiv_2509_11977.mem_finiteBox",
+        "Proof_S_arxiv_2509_11977.monIdeal",
+        "Proof_S_arxiv_2509_11977.move",
+        "Proof_S_arxiv_2509_11977.move_apply",
+        "Proof_S_arxiv_2509_11977.move_box",
+        "Proof_S_arxiv_2509_11977.move_earlier",
+        "Proof_S_arxiv_2509_11977.shifts",
+        "Proof_S_arxiv_2509_11977.sign",
+        "Proof_S_arxiv_2509_11977.weight",
+        "Proof_S_arxiv_2509_11977.weight_add"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.sign",
+      "kind": "def",
+      "statement": "{n : ℕ} → {K : Type} → [Field K] → Fin n → OMA.S_arxiv_2509_11977.Support n → K",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.sign_cross",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {K : Type} [inst : Field K] {j v : Fin n} {S : OMA.S_arxiv_2509_11977.Support n},\n  j ∉ S →\n    v ∉ S →\n      j ≠ v →\n        Proof_S_arxiv_2509_11977.sign j S * Proof_S_arxiv_2509_11977.sign v (insert j S) =\n          -(Proof_S_arxiv_2509_11977.sign v S * Proof_S_arxiv_2509_11977.sign j (insert v S))",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.sign",
+        "Proof_S_arxiv_2509_11977.sign_insert"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.sign_insert",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {K : Type} [inst : Field K] {j v : Fin n} {S : OMA.S_arxiv_2509_11977.Support n},\n  v ∉ S →\n    Proof_S_arxiv_2509_11977.sign j (insert v S) =\n      if v < j then -Proof_S_arxiv_2509_11977.sign j S else Proof_S_arxiv_2509_11977.sign j S",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.sign"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.sign_sq",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {K : Type} [inst : Field K] (j : Fin n) (S : OMA.S_arxiv_2509_11977.Support n),\n  Proof_S_arxiv_2509_11977.sign j S * Proof_S_arxiv_2509_11977.sign j S = 1",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.sign"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.single_edge_lift",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {κ : Type u_1} [DecidableEq κ] {T : Finset κ} {B : Set (OMA.S_arxiv_2509_11977.Exponent n)}\n  {f : κ → OMA.S_arxiv_2509_11977.Exponent n},\n  (∀ k ∈ T, f k ∈ B) →\n    ∀ {t : κ},\n      t ∈ T →\n        ∀ {d r : Fin n},\n          Proof_S_arxiv_2509_11977.Edge B (f t) d r →\n            Proof_S_arxiv_2509_11977.Edge (Proof_S_arxiv_2509_11977.bases B T) (∑ k ∈ T, f k) d r",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.Edge",
+        "Proof_S_arxiv_2509_11977.bases",
+        "Proof_S_arxiv_2509_11977.move",
+        "Proof_S_arxiv_2509_11977.update_sum"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.sum_erase_eq",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (S : OMA.S_arxiv_2509_11977.Support n) (j : Fin n), {x | x ∉ insert j S} = {x | x ∉ S}.erase j",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.unit",
+      "kind": "def",
+      "statement": "{n : ℕ} → Fin n → OMA.S_arxiv_2509_11977.Exponent n",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.unit_apply",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (j k : Fin n), (Proof_S_arxiv_2509_11977.unit j) k = if k = j then 1 else 0",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.unit"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.update_sum",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {κ : Type u_1} [inst : DecidableEq κ] (T : Finset κ) (f : κ → OMA.S_arxiv_2509_11977.Exponent n) {t : κ},\n  t ∈ T →\n    ∀ {d r : Fin n},\n      0 < (f t) d →\n        ∑ k ∈ T, Function.update f t (Proof_S_arxiv_2509_11977.move (f t) d r) k =\n          Proof_S_arxiv_2509_11977.move (∑ k ∈ T, f k) d r",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.move",
+        "Proof_S_arxiv_2509_11977.move_apply"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.weight",
+      "kind": "def",
+      "statement": "{n : ℕ} → Finset (Fin n) → OMA.S_arxiv_2509_11977.Exponent n → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.weight_add",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (D : Finset (Fin n)) (a b : OMA.S_arxiv_2509_11977.Exponent n),\n  Proof_S_arxiv_2509_11977.weight D (a + b) = Proof_S_arxiv_2509_11977.weight D a + Proof_S_arxiv_2509_11977.weight D b",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.weight"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2509_11977.weight_sum",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {κ : Type u_1} (D : Finset (Fin n)) (T : Finset κ) (f : κ → OMA.S_arxiv_2509_11977.Exponent n),\n  Proof_S_arxiv_2509_11977.weight D (∑ t ∈ T, f t) = ∑ t ∈ T, Proof_S_arxiv_2509_11977.weight D (f t)",
+      "deps": [
+        "Proof_S_arxiv_2509_11977.weight"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCommGroup.toAddGroup",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid.toAddCommSemigroup",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.toSubNegMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoid.toNSMul",
+    "AddMonoidAlgebra.commRing",
+    "AddMonoidAlgebra.commSemiring",
+    "AddMonoidAlgebra.instAddCommMonoid",
+    "AddMonoidAlgebra.instModule",
+    "AddMonoidAlgebra.instMul",
+    "AddMonoidAlgebra.semiring",
+    "AddMonoidAlgebra.zero",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toOne",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "Algebra.id",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.true",
+    "Classical.byContradiction",
+    "Classical.not_not._simp_2",
+    "Classical.propDecidable",
+    "CommMonoid.toMonoid",
+    "CommRing.toCommMonoid",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemiring.toSemiring",
+    "DFunLike.coe",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.casesOn",
+    "Decidable.decide",
+    "Decidable.not_not._simp_1",
+    "DecidableEq",
+    "Distrib.leftDistribClass",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DivisionRing.toNontrivial",
+    "DivisionRing.toRing",
+    "DivisionSemiring.toSemiring",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.casesOn",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Equiv",
+    "Equiv.instEquivLike",
+    "Equiv.symm",
+    "EquivLike.toFunLike",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.choose",
+    "Exists.choose_spec",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Field",
+    "Field.toCommRing",
+    "Field.toDivisionRing",
+    "Field.toSemifield",
+    "Fin",
+    "Fin.decLt",
+    "Fin.ext",
+    "Fin.fintype",
+    "Fin.instLinearOrder",
+    "Fin.instPartialOrder",
+    "Fin.isLt",
+    "Fin.mk",
+    "Fin.val",
+    "Fin.val_injective",
+    "Finite",
+    "Finite.of_fintype",
+    "Finset",
+    "Finset.Nonempty",
+    "Finset.Subset.antisymm",
+    "Finset.Subset.refl",
+    "Finset.card",
+    "Finset.card_empty",
+    "Finset.card_erase_add_one",
+    "Finset.card_insert_le",
+    "Finset.card_insert_of_notMem",
+    "Finset.card_lt_card",
+    "Finset.card_sdiff_of_subset",
+    "Finset.decidableEq",
+    "Finset.decidableExistsAndFinsetCoe",
+    "Finset.decidableMem",
+    "Finset.empty_subset",
+    "Finset.empty_subset._simp_1",
+    "Finset.eq_empty_or_nonempty",
+    "Finset.erase",
+    "Finset.erase_eq_of_notMem",
+    "Finset.erase_insert",
+    "Finset.erase_insert_eq_erase",
+    "Finset.erase_ssubset",
+    "Finset.erase_subset",
+    "Finset.exists_max_image",
+    "Finset.exists_subsuperset_card_eq",
+    "Finset.ext",
+    "Finset.filter",
+    "Finset.filter_congr",
+    "Finset.filter_insert",
+    "Finset.filter_subset",
+    "Finset.fintype",
+    "Finset.image",
+    "Finset.induction_on",
+    "Finset.insert_comm",
+    "Finset.insert_erase",
+    "Finset.insert_subset",
+    "Finset.instDecidableLE",
+    "Finset.instEmptyCollection",
+    "Finset.instInsert",
+    "Finset.instInter",
+    "Finset.instPartialOrder",
+    "Finset.instSDiff",
+    "Finset.instSProd",
+    "Finset.instSetLike",
+    "Finset.mem_erase",
+    "Finset.mem_erase._simp_1",
+    "Finset.mem_filter",
+    "Finset.mem_filter._simp_1",
+    "Finset.mem_image",
+    "Finset.mem_insert",
+    "Finset.mem_insert._simp_1",
+    "Finset.mem_insert_of_mem",
+    "Finset.mem_insert_self",
+    "Finset.mem_powerset",
+    "Finset.mem_powerset._simp_1",
+    "Finset.mem_product",
+    "Finset.mem_sdiff",
+    "Finset.mem_sdiff._simp_1",
+    "Finset.mem_univ",
+    "Finset.mem_univ._simp_1",
+    "Finset.mul_sum",
+    "Finset.notMem_empty",
+    "Finset.notMem_empty._simp_1",
+    "Finset.notMem_erase",
+    "Finset.powerset",
+    "Finset.sdiff_subset",
+    "Finset.ssubset_iff_of_subset",
+    "Finset.strongInduction",
+    "Finset.subset_insert",
+    "Finset.sum",
+    "Finset.sum_add_distrib",
+    "Finset.sum_apply",
+    "Finset.sum_comm",
+    "Finset.sum_congr",
+    "Finset.sum_const",
+    "Finset.sum_const_zero",
+    "Finset.sum_eq_single",
+    "Finset.sum_eq_zero",
+    "Finset.sum_erase_add",
+    "Finset.sum_filter",
+    "Finset.sum_insert",
+    "Finset.sum_involution",
+    "Finset.sum_ite_eq",
+    "Finset.sum_ite_mem",
+    "Finset.sum_le_sum",
+    "Finset.sum_lt_sum",
+    "Finset.sum_neg_distrib",
+    "Finset.sum_product",
+    "Finset.sum_sdiff",
+    "Finset.sum_sub_distrib",
+    "Finset.univ",
+    "Finset.univ_inter",
+    "Finsupp",
+    "Finsupp.Lex.linearOrder",
+    "Finsupp.Lex.partialOrder",
+    "Finsupp.coe_finsetSum",
+    "Finsupp.equivFunOnFinite",
+    "Finsupp.equivFunOnFinite_symm_apply_apply",
+    "Finsupp.equivFunOnFinite_symm_coe",
+    "Finsupp.ext",
+    "Finsupp.finsetSum_apply",
+    "Finsupp.instAdd",
+    "Finsupp.instAddCommMonoid",
+    "Finsupp.instAddMonoid",
+    "Finsupp.instCanonicallyOrderedAddOfAddLeftMono",
+    "Finsupp.instDecidableEq",
+    "Finsupp.instFunLike",
+    "Finsupp.instIsRightCancelAdd",
+    "Finsupp.instLE",
+    "Finsupp.instZero",
+    "Finsupp.le_def",
+    "Finsupp.preorder",
+    "Finsupp.single",
+    "Finsupp.single_apply",
+    "Finsupp.tsub",
+    "Fintype.card_fin",
+    "Fintype.decidableExistsFintype",
+    "Function.Injective",
+    "Function.update",
+    "Function.update_of_ne",
+    "Function.update_self",
+    "GT.gt",
+    "HAdd",
+    "HAdd.hAdd",
+    "HEq",
+    "HEq.refl",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSMul.hSMul",
+    "HSub.hSub",
+    "HasDistribNeg.toInvolutiveNeg",
+    "Ideal",
+    "Ideal.eq_top_iff_one",
+    "Ideal.instIsTwoSided_1",
+    "Ideal.mul_mem_mul",
+    "Ideal.one_eq_top",
+    "Ideal.span",
+    "Ideal.span_le",
+    "Ideal.span_mul_span'",
+    "IdemSemiring.toSemiring",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.of_eq",
+    "Insert.insert",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.instAdd",
+    "Int.instLEInt",
+    "Int.instNegInt",
+    "Int.instSub",
+    "Int.natCast_add",
+    "Int.natCast_nonneg",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "Inter.inter",
+    "InvolutiveNeg.toNeg",
+    "IsDomain.to_noZeroDivisors",
+    "IsEmpty.forall_iff._simp_1",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsLeftCancelAdd.addLeftStrictMono_of_addLeftMono",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsOrderedCancelAddMonoid.toAddLeftReflectLE",
+    "IsScalarTower.left",
+    "IsScalarTower.right",
+    "LE",
+    "LE.le",
+    "LE.le.trans",
+    "LE.le.trans_lt",
+    "LT.lt",
+    "LT.lt.le",
+    "LT.lt.trans",
+    "Lattice.toSemilatticeInf",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.ofNat_sub_sub",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "Lex",
+    "LinearMap",
+    "LinearMap.instFunLike",
+    "LinearOrder",
+    "LinearOrder.lift'",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "List.cons",
+    "List.nil",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Tactic.Push.not_and_eq",
+    "Mathlib.Tactic.Push.not_exists._simp_1",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Membership",
+    "Membership.mem",
+    "Monoid.toMulAction",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toMul",
+    "MulZeroClass.toZero",
+    "MulZeroOneClass.toMulOneClass",
+    "MvPolynomial",
+    "MvPolynomial.coeff",
+    "MvPolynomial.coeff_monomial",
+    "MvPolynomial.mem_ideal_span_monomial_image",
+    "MvPolynomial.mem_support_iff._simp_1",
+    "MvPolynomial.monomial",
+    "MvPolynomial.monomial_mul",
+    "MvPolynomial.support",
+    "NPow.toPow",
+    "NSMul.toSMul",
+    "Nat",
+    "Nat.add_assoc",
+    "Nat.add_le_add_right",
+    "Nat.add_left_cancel_iff._simp_1",
+    "Nat.add_right_cancel_iff._simp_1",
+    "Nat.cast",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableExistsFin",
+    "Nat.find",
+    "Nat.find_min'",
+    "Nat.find_spec",
+    "Nat.instAddCancelCommMonoid",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instCanonicallyOrderedAdd",
+    "Nat.instCommSemiring",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instIsOrderedCancelAddMonoid",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMulOneClass",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNoMaxOrder",
+    "Nat.instOne",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSuccAddOrder",
+    "Nat.le_of_lt_succ",
+    "Nat.le_of_not_lt",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.lt_succ_of_le",
+    "Nat.not_lt_of_ge",
+    "Nat.rawCast",
+    "Nat.sub_le",
+    "Ne",
+    "Ne.symm",
+    "NeZero.one",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonUnitalCommRing.toNonUnitalCommSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalCommSemiring.toNonUnitalSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocRing.toAddCommGroup",
+    "NonUnitalNonAssocRing.toHasDistribNeg",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toAddCommMonoid",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "NonUnitalSemiring.toSemigroupWithZero",
+    "Not",
+    "OMA.S_arxiv_2509_11977.Exponent",
+    "OMA.S_arxiv_2509_11977.HasKoszulHomology",
+    "OMA.S_arxiv_2509_11977.IsKoszulChain",
+    "OMA.S_arxiv_2509_11977.IsPolymatroidalSet",
+    "OMA.S_arxiv_2509_11977.KoszulFace",
+    "OMA.S_arxiv_2509_11977.Support",
+    "OMA.S_arxiv_2509_11977.boundary",
+    "OMA.S_arxiv_2509_11977.generatedIdeal",
+    "OMA.S_arxiv_2509_11977.shiftIdeal",
+    "OfNat.ofNat",
+    "One.toOfNat1",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "Or.resolve_left",
+    "Or.resolve_right",
+    "Order.add_one_le_iff._simp_1",
+    "Order.lt_add_one_iff._simp_1",
+    "Order.lt_one_iff._simp_1",
+    "PartialOrder.toPreorder",
+    "Pi.addCommMonoid",
+    "Pi.add_apply",
+    "Pi.instAdd",
+    "Pi.instFintype",
+    "Pi.instSub",
+    "Pi.instZero",
+    "Pi.sub_apply",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.snd",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "RingHom.id",
+    "SDiff.sdiff",
+    "SProd.sprod",
+    "Semifield.toCommSemiring",
+    "Semifield.toDivisionSemiring",
+    "Semigroup",
+    "Semigroup.toMul",
+    "SemigroupWithZero.toSemigroup",
+    "SemilatticeInf.toPartialOrder",
+    "Semiring",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toModule",
+    "Semiring.toMonoid",
+    "Semiring.toMonoidWithZero",
+    "Semiring.toNonAssocSemiring",
+    "Set",
+    "Set.ext",
+    "Set.image",
+    "Set.instLE",
+    "Set.instMembership",
+    "Set.mem_image._simp_1",
+    "Set.mem_mul",
+    "Set.mul",
+    "Set.ofPred",
+    "SetLike.coe",
+    "SetLike.instMembership",
+    "SetLike.mem_coe._simp_1",
+    "Std.le_refl._simp_1",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toNeg",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubNegZeroMonoid.toSubNegMonoid",
+    "Submodule.idemSemiring",
+    "Submodule.instPartialOrder",
+    "Submodule.instPowNat",
+    "Submodule.instTop",
+    "Submodule.mul",
+    "Submodule.one",
+    "Submodule.setLike",
+    "SubtractionCommMonoid.toAddCommMonoid",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Top.top",
+    "Trans.trans",
+    "True",
+    "Zero",
+    "Zero.toOfNat0",
+    "addRightReflectLE_of_addLeftReflectLE",
+    "add_assoc",
+    "add_le_add_iff_left._simp_1",
+    "add_right_cancel",
+    "add_tsub_cancel_right",
+    "add_zero",
+    "and_comm",
+    "and_false",
+    "and_left_comm",
+    "and_self",
+    "and_true",
+    "binderNameHint",
+    "congr",
+    "congrArg",
+    "congrFun",
+    "congrFun'",
+    "contravariant_lt_of_covariant_le",
+    "dite",
+    "eq_comm",
+    "eq_false",
+    "eq_of_heq",
+    "eq_or_lt_of_le",
+    "eq_self",
+    "eq_true",
+    "false_and",
+    "forall_congr",
+    "forall_eq'._simp_1",
+    "funext",
+    "ge_iff_le._simp_1",
+    "gt_iff_lt._simp_1",
+    "id",
+    "if_neg",
+    "if_pos",
+    "if_true",
+    "iff_self",
+    "imp_false._simp_1",
+    "implies_congr",
+    "implies_true",
+    "inferInstance",
+    "instAddNat",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqFin",
+    "instDecidableEqNat",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDecidableTrue",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instHAdd",
+    "instHMul",
+    "instHPow",
+    "instHSMul",
+    "instHSub",
+    "instIsDomain",
+    "instIsEmptyFalse",
+    "instIsLeftCancelAddOfAddLeftReflectLE",
+    "instIsRightCancelAddOfAddRightReflectLE",
+    "instLENat",
+    "instLTFin",
+    "instLTNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instOfNat",
+    "instOfNatNat",
+    "instReflLe",
+    "instSubNat",
+    "instTransEq",
+    "isReduced_of_noZeroDivisors",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "ite_eq_right_iff._simp_1",
+    "le_add_iff_nonneg_right._simp_1",
+    "le_add_right",
+    "le_antisymm",
+    "le_of_le_of_eq",
+    "le_rfl",
+    "le_trans",
+    "lt_add_iff_pos_right._simp_1",
+    "lt_irrefl",
+    "lt_or_gt_of_ne",
+    "lt_self_iff_false._simp_1",
+    "lt_trichotomy",
+    "mul_add",
+    "mul_assoc",
+    "mul_ne_zero",
+    "mul_neg",
+    "mul_one",
+    "mul_pow",
+    "mul_sub",
+    "ne_comm",
+    "ne_of_lt",
+    "neg_add_cancel",
+    "neg_add_cancel_left",
+    "neg_eq_zero._simp_1",
+    "neg_mul",
+    "neg_ne_zero",
+    "neg_neg",
+    "not_false_eq_true",
+    "not_le._simp_1",
+    "not_lt._simp_1",
+    "not_lt_of_ge",
+    "not_not_intro",
+    "not_or._simp_1",
+    "not_or._simp_2",
+    "not_true_eq_false",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_mul",
+    "one_ne_zero",
+    "one_ne_zero._simp_1",
+    "one_pow",
+    "or_false",
+    "or_self",
+    "or_true",
+    "outParam",
+    "pow_ne_zero",
+    "pow_succ",
+    "pow_succ'",
+    "pow_zero",
+    "propext",
+    "rfl",
+    "sub_self",
+    "sub_zero",
+    "toLex",
+    "true_and",
+    "true_or",
+    "tsub_le_iff_right._simp_1",
+    "tsub_lt_self_iff._simp_1",
+    "tsub_zero",
+    "zero_add",
+    "zero_le._simp_1",
+    "zero_sub"
+  ]
+}
