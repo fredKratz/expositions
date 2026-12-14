@@ -1,0 +1,3024 @@
+{
+  "proofId": "arxiv-2504.18108",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "∀ (l : F₂ → ℝ), IsPurelyHyperbolic l → ∃! l', IsPurelyHyperbolic l' ∧ IsNormalized l' ∧ ∃ σ, l' = l ∘ ⇑σ",
+      "deps": [
+        "OrzechowskiComplete.normalized_formula",
+        "OrzechowskiExistence.normalized_exists",
+        "OrzechowskiFromPublished.exact_target"
+      ]
+    },
+    {
+      "id": "OrzechowskiBasic.length_inv",
+      "kind": "theorem",
+      "statement": "∀ {l : F₂ → ℝ}, IsPseudoLength l → ∀ (g : F₂), l g⁻¹ = l g",
+      "deps": [
+        "OrzechowskiBasic.length_one"
+      ]
+    },
+    {
+      "id": "OrzechowskiBasic.length_letters",
+      "kind": "theorem",
+      "statement": "∀ {l : F₂ → ℝ},\n  IsPseudoLength l →\n    ∀ (a b : F₂) (g s q t : Bool),\n      (g = q → s = t) →\n        l (letter a b g s * letter a b q t) =\n          if g = q then if g = true then 2 * l b else 2 * l a else if s = t then l (a * b) else l (a * b⁻¹)",
+      "deps": [
+        "OrzechowskiBasic.length_inv",
+        "OrzechowskiBasic.length_mul_comm",
+        "OrzechowskiBasic.length_sq",
+        "OrzechowskiBasic.letter"
+      ]
+    },
+    {
+      "id": "OrzechowskiBasic.length_mul_comm",
+      "kind": "theorem",
+      "statement": "∀ {l : F₂ → ℝ}, IsPseudoLength l → ∀ (x y : F₂), l (x * y) = l (y * x)",
+      "deps": []
+    },
+    {
+      "id": "OrzechowskiBasic.length_mul_of_lt",
+      "kind": "theorem",
+      "statement": "∀ {l : F₂ → ℝ}, IsPseudoLength l → ∀ {x y : F₂}, 0 < l x → 0 < l y → l (x * y⁻¹) < l x + l y → l (x * y) = l x + l y",
+      "deps": []
+    },
+    {
+      "id": "OrzechowskiBasic.length_one",
+      "kind": "theorem",
+      "statement": "∀ {l : F₂ → ℝ}, IsPseudoLength l → l 1 = 0",
+      "deps": []
+    },
+    {
+      "id": "OrzechowskiBasic.length_pow_pos",
+      "kind": "theorem",
+      "statement": "∀ {l : F₂ → ℝ}, IsPseudoLength l → ∀ (g : F₂), 0 < l g → ∀ (n : ℕ), l (g ^ n) = ↑n * l g",
+      "deps": [
+        "OrzechowskiBasic.length_mul_of_lt",
+        "OrzechowskiBasic.length_one"
+      ]
+    },
+    {
+      "id": "OrzechowskiBasic.length_sq",
+      "kind": "theorem",
+      "statement": "∀ {l : F₂ → ℝ}, IsPseudoLength l → ∀ (g : F₂), l (g * g) = 2 * l g",
+      "deps": [
+        "OrzechowskiBasic.length_mul_of_lt",
+        "OrzechowskiBasic.length_one"
+      ]
+    },
+    {
+      "id": "OrzechowskiBasic.letter",
+      "kind": "def",
+      "statement": "F₂ → F₂ → Bool → Bool → F₂",
+      "deps": []
+    },
+    {
+      "id": "OrzechowskiComplete.cyclic_formula",
+      "kind": "theorem",
+      "statement": "∀ {l : F₂ → ℝ},\n  IsPurelyHyperbolic l →\n    IsNormalized l →\n      ∀ (w : OrzechowskiGroup.Word),\n        FreeGroup.IsCyclicallyReduced w → 2 * l (FreeGroup.mk w) = OrzechowskiCost.loop (OrzechowskiWeights.edge l) w",
+      "deps": [
+        "OrzechowskiBasic.length_mul_of_lt",
+        "OrzechowskiBasic.length_one",
+        "OrzechowskiComplete.difference_length",
+        "OrzechowskiComplete.positive_reduced",
+        "OrzechowskiComplete.rotated_cost",
+        "OrzechowskiComplete.shorter_bound",
+        "OrzechowskiCost.Letter",
+        "OrzechowskiCost.Word",
+        "OrzechowskiCost.loop",
+        "OrzechowskiCost.loop_eq_sum",
+        "OrzechowskiCost.loop_seam_lt",
+        "OrzechowskiCost.loop_split_at_repeat",
+        "OrzechowskiDistinct.distinct_formula",
+        "OrzechowskiGroup.Letter",
+        "OrzechowskiGroup.Word",
+        "OrzechowskiSplit.length_rotated",
+        "OrzechowskiSplit.split_repeat",
+        "OrzechowskiWeights.diagonal",
+        "OrzechowskiWeights.edge",
+        "OrzechowskiWeights.inverse_pair",
+        "OrzechowskiWeights.strict_turn",
+        "OrzechowskiWeights.symmetric",
+        "OrzechowskiWeights.turn"
+      ]
+    },
+    {
+      "id": "OrzechowskiComplete.difference_length",
+      "kind": "theorem",
+      "statement": "∀ {l : F₂ → ℝ},\n  IsPseudoLength l →\n    ∀ (t : OrzechowskiGroup.Letter) (A B : OrzechowskiGroup.Word),\n      l (FreeGroup.mk (t :: A) * (FreeGroup.mk (t :: B))⁻¹) = l (FreeGroup.mk (A ++ FreeGroup.invRev B))",
+      "deps": [
+        "OrzechowskiDistinct.mk_cons",
+        "OrzechowskiFromPublished.asGroup",
+        "OrzechowskiGroup.F",
+        "OrzechowskiGroup.Letter",
+        "OrzechowskiGroup.Word"
+      ]
+    },
+    {
+      "id": "OrzechowskiComplete.normalized_formula",
+      "kind": "theorem",
+      "statement": "OrzechowskiFromPublished.normalizedWordFormula",
+      "deps": [
+        "OrzechowskiComplete.cyclic_formula",
+        "OrzechowskiCost.loop",
+        "OrzechowskiCost.loop_eq_sum",
+        "OrzechowskiFromPublished.asGroup",
+        "OrzechowskiFromPublished.normalizedWordFormula",
+        "OrzechowskiGroup.F",
+        "OrzechowskiGroup.Letter",
+        "OrzechowskiGroup.Word",
+        "OrzechowskiWeights.edge"
+      ]
+    },
+    {
+      "id": "OrzechowskiComplete.positive_reduced",
+      "kind": "theorem",
+      "statement": "∀ {l : F₂ → ℝ},\n  IsPurelyHyperbolic l →\n    ∀ {w : OrzechowskiGroup.Word}, FreeGroup.IsCyclicallyReduced w → w ≠ [] → 0 < l (FreeGroup.mk w)",
+      "deps": [
+        "OrzechowskiGroup.Letter",
+        "OrzechowskiGroup.Word"
+      ]
+    },
+    {
+      "id": "OrzechowskiComplete.rotated_cost",
+      "kind": "theorem",
+      "statement": "∀ {w v : OrzechowskiGroup.Word},\n  w ~r v →\n    ∀ (l : F₂ → ℝ),\n      OrzechowskiCost.loop (OrzechowskiWeights.edge l) w = OrzechowskiCost.loop (OrzechowskiWeights.edge l) v",
+      "deps": [
+        "OrzechowskiCost.loop",
+        "OrzechowskiCost.loop_append_swap",
+        "OrzechowskiGroup.Letter",
+        "OrzechowskiGroup.Word",
+        "OrzechowskiSplit.rotated_decompose",
+        "OrzechowskiWeights.edge"
+      ]
+    },
+    {
+      "id": "OrzechowskiComplete.shorter_bound",
+      "kind": "theorem",
+      "statement": "∀ {l : F₂ → ℝ},\n  IsPurelyHyperbolic l →\n    IsNormalized l →\n      ∀ {n : ℕ},\n        (∀ (w : OrzechowskiGroup.Word),\n            List.length w < n →\n              FreeGroup.IsCyclicallyReduced w →\n                2 * l (FreeGroup.mk w) = OrzechowskiCost.loop (OrzechowskiWeights.edge l) w) →\n          ∀ (v : OrzechowskiGroup.Word),\n            List.length v < n → 2 * l (FreeGroup.mk v) ≤ OrzechowskiCost.loop (OrzechowskiWeights.edge l) v",
+      "deps": [
+        "OrzechowskiCost.loop",
+        "OrzechowskiCost.reduceLoop_le",
+        "OrzechowskiGroup.Letter",
+        "OrzechowskiGroup.Word",
+        "OrzechowskiWeights.edge",
+        "OrzechowskiWeights.nonnegative",
+        "OrzechowskiWeights.turn"
+      ]
+    },
+    {
+      "id": "OrzechowskiCost.Letter",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "OrzechowskiCost.Word",
+      "kind": "def",
+      "statement": "Type",
+      "deps": [
+        "OrzechowskiCost.Letter"
+      ]
+    },
+    {
+      "id": "OrzechowskiCost.bar",
+      "kind": "def",
+      "statement": "OrzechowskiCost.Letter → OrzechowskiCost.Letter",
+      "deps": [
+        "OrzechowskiCost.Letter"
+      ]
+    },
+    {
+      "id": "OrzechowskiCost.bar_bar",
+      "kind": "theorem",
+      "statement": "∀ (x : OrzechowskiCost.Letter), OrzechowskiCost.bar (OrzechowskiCost.bar x) = x",
+      "deps": [
+        "OrzechowskiCost.Letter",
+        "OrzechowskiCost.bar"
+      ]
+    },
+    {
+      "id": "OrzechowskiCost.bar_injective",
+      "kind": "theorem",
+      "statement": "Function.Injective OrzechowskiCost.bar",
+      "deps": [
+        "OrzechowskiCost.Letter",
+        "OrzechowskiCost.bar",
+        "OrzechowskiCost.bar_bar"
+      ]
+    },
+    {
+      "id": "OrzechowskiCost.bar_ne_self",
+      "kind": "theorem",
+      "statement": "∀ (x : OrzechowskiCost.Letter), OrzechowskiCost.bar x ≠ x",
+      "deps": [
+        "OrzechowskiCost.Letter",
+        "OrzechowskiCost.bar"
+      ]
+    },
+    {
+      "id": "OrzechowskiCost.cyclicLoop_le",
+      "kind": "theorem",
+      "statement": "∀ (e : OrzechowskiCost.Letter → OrzechowskiCost.Letter → ℝ),\n  (∀ (x y : OrzechowskiCost.Letter), 0 ≤ e x y) →\n    (∀ (x y z : OrzechowskiCost.Letter), e y z ≤ e y (OrzechowskiCost.bar x) + e x z) →\n      ∀ (w : OrzechowskiCost.Word), OrzechowskiCost.loop e (FreeGroup.reduceCyclically w) ≤ OrzechowskiCost.loop e w",
+      "deps": [
+        "OrzechowskiCost.Letter",
+        "OrzechowskiCost.Word",
+        "OrzechowskiCost.bar",
+        "OrzechowskiCost.erase_pair_le",
+        "OrzechowskiCost.loop",
+        "OrzechowskiCost.loop_append_swap"
+      ]
+    },
+    {
+      "id": "OrzechowskiCost.endpoint",
+      "kind": "def",
+      "statement": "OrzechowskiCost.Letter → OrzechowskiCost.Word → OrzechowskiCost.Letter",
+      "deps": [
+        "OrzechowskiCost.Letter",
+        "OrzechowskiCost.Word"
+      ]
+    },
+    {
+      "id": "OrzechowskiCost.endpoint_append",
+      "kind": "theorem",
+      "statement": "∀ (x : OrzechowskiCost.Letter) (u v : OrzechowskiCost.Word),\n  OrzechowskiCost.endpoint x (u ++ v) = OrzechowskiCost.endpoint (OrzechowskiCost.endpoint x u) v",
+      "deps": [
+        "OrzechowskiCost.Letter",
+        "OrzechowskiCost.Word",
+        "OrzechowskiCost.endpoint"
+      ]
+    },
+    {
+      "id": "OrzechowskiCost.endpoint_get",
+      "kind": "theorem",
+      "statement": "∀ (x : OrzechowskiCost.Letter) (xs : OrzechowskiCost.Word),\n  OrzechowskiCost.endpoint x xs = (x :: xs).get (Fin.last (List.length xs))",
+      "deps": [
+        "OrzechowskiCost.Letter",
+        "OrzechowskiCost.Word",
+        "OrzechowskiCost.endpoint"
+      ]
+    },
+    {
+      "id": "OrzechowskiCost.ends_of_reduced",
+      "kind": "theorem",
+      "statement": "∀ {t a : OrzechowskiCost.Letter} {as : OrzechowskiCost.Word},\n  FreeGroup.IsCyclicallyReduced (t :: a :: as) →\n    a ≠ OrzechowskiCost.bar t ∧ OrzechowskiCost.endpoint a as ≠ OrzechowskiCost.bar t",
+      "deps": [
+        "OrzechowskiCost.Letter",
+        "OrzechowskiCost.Word",
+        "OrzechowskiCost.bar",
+        "OrzechowskiCost.endpoint",
+        "OrzechowskiCost.getLast?_endpoint"
+      ]
+    },
+    {
+      "id": "OrzechowskiCost.erase_pair_le",
+      "kind": "theorem",
+      "statement": "∀ (e : OrzechowskiCost.Letter → OrzechowskiCost.Letter → ℝ),\n  (∀ (x y : OrzechowskiCost.Letter), 0 ≤ e x y) →\n    (∀ (x y z : OrzechowskiCost.Letter), e y z ≤ e y (OrzechowskiCost.bar x) + e x z) →\n      ∀ (x : OrzechowskiCost.Letter) (w : OrzechowskiCost.Word),\n        OrzechowskiCost.loop e w ≤ OrzechowskiCost.loop e (x :: OrzechowskiCost.bar x :: w)",
+      "deps": [
+        "OrzechowskiCost.Letter",
+        "OrzechowskiCost.Word",
+        "OrzechowskiCost.bar",
+        "OrzechowskiCost.bar_bar",
+        "OrzechowskiCost.endpoint",
+        "OrzechowskiCost.loop",
+        "OrzechowskiCost.loop_cons",
+        "OrzechowskiCost.walk"
+      ]
+    },
+    {
+      "id": "OrzechowskiCost.getLast?_endpoint",
+      "kind": "theorem",
+      "statement": "∀ (x : OrzechowskiCost.Letter) (xs : OrzechowskiCost.Word), (x :: xs).getLast? = some (OrzechowskiCost.endpoint x xs)",
+      "deps": [
+        "OrzechowskiCost.Letter",
+        "OrzechowskiCost.Word",
+        "OrzechowskiCost.endpoint"
+      ]
+    },
+    {
+      "id": "OrzechowskiCost.inv_endpoints",
+      "kind": "theorem",
+      "statement": "∀ (b : OrzechowskiCost.Letter) (bs : OrzechowskiCost.Word),\n  ∃ v,\n    FreeGroup.invRev (b :: bs) = OrzechowskiCost.bar (OrzechowskiCost.endpoint b bs) :: v ∧\n      OrzechowskiCost.endpoint (OrzechowskiCost.bar (OrzechowskiCost.endpoint b bs)) v = OrzechowskiCost.bar b",
+      "deps": [
+        "OrzechowskiCost.Letter",
+        "OrzechowskiCost.Word",
+        "OrzechowskiCost.bar",
+        "OrzechowskiCost.endpoint",
+        "OrzechowskiCost.endpoint_append"
+      ]
+    },
+    {
+      "id": "OrzechowskiCost.loop",
+      "kind": "def",
+      "statement": "(OrzechowskiCost.Letter → OrzechowskiCost.Letter → ℝ) → OrzechowskiCost.Word → ℝ",
+      "deps": [
+        "OrzechowskiCost.Letter",
+        "OrzechowskiCost.Word",
+        "OrzechowskiCost.walk"
+      ]
+    },
+    {
+      "id": "OrzechowskiCost.loop_append_swap",
+      "kind": "theorem",
+      "statement": "∀ (e : OrzechowskiCost.Letter → OrzechowskiCost.Letter → ℝ) (u v : OrzechowskiCost.Word),\n  OrzechowskiCost.loop e (u ++ v) = OrzechowskiCost.loop e (v ++ u)",
+      "deps": [
+        "OrzechowskiCost.Letter",
+        "OrzechowskiCost.Word",
+        "OrzechowskiCost.endpoint",
+        "OrzechowskiCost.loop",
+        "OrzechowskiCost.loop_parts",
+        "OrzechowskiCost.walk"
+      ]
+    },
+    {
+      "id": "OrzechowskiCost.loop_cons",
+      "kind": "theorem",
+      "statement": "∀ (e : OrzechowskiCost.Letter → OrzechowskiCost.Letter → ℝ) (x : OrzechowskiCost.Letter) (xs : OrzechowskiCost.Word),\n  OrzechowskiCost.loop e (x :: xs) = OrzechowskiCost.walk e x xs + e (OrzechowskiCost.endpoint x xs) x",
+      "deps": [
+        "OrzechowskiCost.Letter",
+        "OrzechowskiCost.Word",
+        "OrzechowskiCost.endpoint",
+        "OrzechowskiCost.loop",
+        "OrzechowskiCost.walk",
+        "OrzechowskiCost.walk_append"
+      ]
+    },
+    {
+      "id": "OrzechowskiCost.loop_eq_sum",
+      "kind": "theorem",
+      "statement": "∀ (e : OrzechowskiCost.Letter → OrzechowskiCost.Letter → ℝ) (w : OrzechowskiCost.Word),\n  OrzechowskiCost.loop e w = ∑ i, e (List.get w i) (List.get w ((finRotate (List.length w)) i))",
+      "deps": [
+        "OrzechowskiCost.Letter",
+        "OrzechowskiCost.Word",
+        "OrzechowskiCost.endpoint",
+        "OrzechowskiCost.endpoint_get",
+        "OrzechowskiCost.loop",
+        "OrzechowskiCost.loop_cons",
+        "OrzechowskiCost.walk",
+        "OrzechowskiCost.walk_eq_sum"
+      ]
+    },
+    {
+      "id": "OrzechowskiCost.loop_invRev",
+      "kind": "theorem",
+      "statement": "∀ (e : OrzechowskiCost.Letter → OrzechowskiCost.Letter → ℝ),\n  (∀ (x y : OrzechowskiCost.Letter), e x y = e y x) →\n    (∀ (x y : OrzechowskiCost.Letter), e (OrzechowskiCost.bar x) (OrzechowskiCost.bar y) = e x y) →\n      ∀ (w : OrzechowskiCost.Word), OrzechowskiCost.loop e (FreeGroup.invRev w) = OrzechowskiCost.loop e w",
+      "deps": [
+        "OrzechowskiCost.Letter",
+        "OrzechowskiCost.Word",
+        "OrzechowskiCost.bar",
+        "OrzechowskiCost.loop",
+        "OrzechowskiCost.loop_append_swap",
+        "OrzechowskiCost.walk",
+        "OrzechowskiCost.walk_inv"
+      ]
+    },
+    {
+      "id": "OrzechowskiCost.loop_parts",
+      "kind": "theorem",
+      "statement": "∀ (e : OrzechowskiCost.Letter → OrzechowskiCost.Letter → ℝ) (x y : OrzechowskiCost.Letter)\n  (xs ys : OrzechowskiCost.Word),\n  OrzechowskiCost.loop e (x :: xs ++ y :: ys) =\n    OrzechowskiCost.walk e x xs + e (OrzechowskiCost.endpoint x xs) y +\n      (OrzechowskiCost.walk e y ys + e (OrzechowskiCost.endpoint y ys) x)",
+      "deps": [
+        "OrzechowskiCost.Letter",
+        "OrzechowskiCost.Word",
+        "OrzechowskiCost.endpoint",
+        "OrzechowskiCost.endpoint_append",
+        "OrzechowskiCost.loop",
+        "OrzechowskiCost.loop_cons",
+        "OrzechowskiCost.walk",
+        "OrzechowskiCost.walk_append"
+      ]
+    },
+    {
+      "id": "OrzechowskiCost.loop_seam_lt",
+      "kind": "theorem",
+      "statement": "∀ (e : OrzechowskiCost.Letter → OrzechowskiCost.Letter → ℝ),\n  (∀ (x y : OrzechowskiCost.Letter), e x y = e y x) →\n    (∀ (x y : OrzechowskiCost.Letter), e (OrzechowskiCost.bar x) (OrzechowskiCost.bar y) = e x y) →\n      (∀ (x y z : OrzechowskiCost.Letter), e y z ≤ e y (OrzechowskiCost.bar x) + e x z) →\n        (∀ (x y z : OrzechowskiCost.Letter),\n            y ≠ x → z ≠ OrzechowskiCost.bar x → e y z < e y (OrzechowskiCost.bar x) + e x z) →\n          (∀ (t : OrzechowskiCost.Letter), 0 < e t t) →\n            ∀ (t : OrzechowskiCost.Letter) (A B : OrzechowskiCost.Word),\n              FreeGroup.IsCyclicallyReduced (t :: A) →\n                FreeGroup.IsCyclicallyReduced (t :: B) →\n                  OrzechowskiCost.loop e (A ++ FreeGroup.invRev B) <\n                    OrzechowskiCost.loop e (t :: A) + OrzechowskiCost.loop e (t :: B)",
+      "deps": [
+        "OrzechowskiCost.Letter",
+        "OrzechowskiCost.Word",
+        "OrzechowskiCost.bar",
+        "OrzechowskiCost.bar_bar",
+        "OrzechowskiCost.bar_injective",
+        "OrzechowskiCost.endpoint",
+        "OrzechowskiCost.ends_of_reduced",
+        "OrzechowskiCost.inv_endpoints",
+        "OrzechowskiCost.loop",
+        "OrzechowskiCost.loop_cons",
+        "OrzechowskiCost.loop_invRev",
+        "OrzechowskiCost.loop_parts",
+        "OrzechowskiCost.seam_one",
+        "OrzechowskiCost.walk"
+      ]
+    },
+    {
+      "id": "OrzechowskiCost.loop_split_at_repeat",
+      "kind": "theorem",
+      "statement": "∀ (e : OrzechowskiCost.Letter → OrzechowskiCost.Letter → ℝ) (t : OrzechowskiCost.Letter) (A B : OrzechowskiCost.Word),\n  OrzechowskiCost.loop e (t :: A ++ t :: B) = OrzechowskiCost.loop e (t :: A) + OrzechowskiCost.loop e (t :: B)",
+      "deps": [
+        "OrzechowskiCost.Letter",
+        "OrzechowskiCost.Word",
+        "OrzechowskiCost.endpoint",
+        "OrzechowskiCost.loop",
+        "OrzechowskiCost.loop_cons",
+        "OrzechowskiCost.loop_parts",
+        "OrzechowskiCost.walk"
+      ]
+    },
+    {
+      "id": "OrzechowskiCost.redLoop_le",
+      "kind": "theorem",
+      "statement": "∀ (e : OrzechowskiCost.Letter → OrzechowskiCost.Letter → ℝ),\n  (∀ (x y : OrzechowskiCost.Letter), 0 ≤ e x y) →\n    (∀ (x y z : OrzechowskiCost.Letter), e y z ≤ e y (OrzechowskiCost.bar x) + e x z) →\n      ∀ {u v : OrzechowskiCost.Word}, FreeGroup.Red u v → OrzechowskiCost.loop e v ≤ OrzechowskiCost.loop e u",
+      "deps": [
+        "OrzechowskiCost.Letter",
+        "OrzechowskiCost.Word",
+        "OrzechowskiCost.bar",
+        "OrzechowskiCost.loop",
+        "OrzechowskiCost.stepLoop_le"
+      ]
+    },
+    {
+      "id": "OrzechowskiCost.reduceLoop_le",
+      "kind": "theorem",
+      "statement": "∀ (e : OrzechowskiCost.Letter → OrzechowskiCost.Letter → ℝ),\n  (∀ (x y : OrzechowskiCost.Letter), 0 ≤ e x y) →\n    (∀ (x y z : OrzechowskiCost.Letter), e y z ≤ e y (OrzechowskiCost.bar x) + e x z) →\n      ∀ (w : OrzechowskiCost.Word),\n        OrzechowskiCost.loop e (FreeGroup.reduceCyclically (FreeGroup.reduce w)) ≤ OrzechowskiCost.loop e w",
+      "deps": [
+        "OrzechowskiCost.Letter",
+        "OrzechowskiCost.Word",
+        "OrzechowskiCost.bar",
+        "OrzechowskiCost.cyclicLoop_le",
+        "OrzechowskiCost.loop",
+        "OrzechowskiCost.redLoop_le"
+      ]
+    },
+    {
+      "id": "OrzechowskiCost.seam_one",
+      "kind": "theorem",
+      "statement": "∀ (e : OrzechowskiCost.Letter → OrzechowskiCost.Letter → ℝ),\n  (∀ (x y : OrzechowskiCost.Letter), e (OrzechowskiCost.bar x) (OrzechowskiCost.bar y) = e x y) →\n    (∀ (x y z : OrzechowskiCost.Letter), e y z ≤ e y (OrzechowskiCost.bar x) + e x z) →\n      (∀ (x y z : OrzechowskiCost.Letter),\n          y ≠ x → z ≠ OrzechowskiCost.bar x → e y z < e y (OrzechowskiCost.bar x) + e x z) →\n        ∀ (t a : OrzechowskiCost.Letter) (as : OrzechowskiCost.Word),\n          FreeGroup.IsCyclicallyReduced (t :: a :: as) →\n            OrzechowskiCost.loop e (a :: as) < OrzechowskiCost.loop e (t :: a :: as) + OrzechowskiCost.loop e [t]",
+      "deps": [
+        "OrzechowskiCost.Letter",
+        "OrzechowskiCost.Word",
+        "OrzechowskiCost.bar",
+        "OrzechowskiCost.bar_bar",
+        "OrzechowskiCost.bar_ne_self",
+        "OrzechowskiCost.endpoint",
+        "OrzechowskiCost.ends_of_reduced",
+        "OrzechowskiCost.loop",
+        "OrzechowskiCost.loop_cons",
+        "OrzechowskiCost.walk"
+      ]
+    },
+    {
+      "id": "OrzechowskiCost.stepLoop_le",
+      "kind": "theorem",
+      "statement": "∀ (e : OrzechowskiCost.Letter → OrzechowskiCost.Letter → ℝ),\n  (∀ (x y : OrzechowskiCost.Letter), 0 ≤ e x y) →\n    (∀ (x y z : OrzechowskiCost.Letter), e y z ≤ e y (OrzechowskiCost.bar x) + e x z) →\n      ∀ {u v : OrzechowskiCost.Word}, FreeGroup.Red.Step u v → OrzechowskiCost.loop e v ≤ OrzechowskiCost.loop e u",
+      "deps": [
+        "OrzechowskiCost.Letter",
+        "OrzechowskiCost.Word",
+        "OrzechowskiCost.bar",
+        "OrzechowskiCost.erase_pair_le",
+        "OrzechowskiCost.loop",
+        "OrzechowskiCost.loop_append_swap"
+      ]
+    },
+    {
+      "id": "OrzechowskiCost.walk",
+      "kind": "def",
+      "statement": "(OrzechowskiCost.Letter → OrzechowskiCost.Letter → ℝ) → OrzechowskiCost.Letter → OrzechowskiCost.Word → ℝ",
+      "deps": [
+        "OrzechowskiCost.Letter",
+        "OrzechowskiCost.Word"
+      ]
+    },
+    {
+      "id": "OrzechowskiCost.walk_append",
+      "kind": "theorem",
+      "statement": "∀ (e : OrzechowskiCost.Letter → OrzechowskiCost.Letter → ℝ) (x : OrzechowskiCost.Letter) (u v : OrzechowskiCost.Word),\n  OrzechowskiCost.walk e x (u ++ v) =\n    OrzechowskiCost.walk e x u + OrzechowskiCost.walk e (OrzechowskiCost.endpoint x u) v",
+      "deps": [
+        "OrzechowskiCost.Letter",
+        "OrzechowskiCost.Word",
+        "OrzechowskiCost.endpoint",
+        "OrzechowskiCost.walk"
+      ]
+    },
+    {
+      "id": "OrzechowskiCost.walk_eq_sum",
+      "kind": "theorem",
+      "statement": "∀ (e : OrzechowskiCost.Letter → OrzechowskiCost.Letter → ℝ) (x : OrzechowskiCost.Letter) (xs : OrzechowskiCost.Word),\n  OrzechowskiCost.walk e x xs = ∑ i, e ((x :: xs).get i.castSucc) ((x :: xs).get i.succ)",
+      "deps": [
+        "OrzechowskiCost.Letter",
+        "OrzechowskiCost.Word",
+        "OrzechowskiCost.walk"
+      ]
+    },
+    {
+      "id": "OrzechowskiCost.walk_inv",
+      "kind": "theorem",
+      "statement": "∀ (e : OrzechowskiCost.Letter → OrzechowskiCost.Letter → ℝ),\n  (∀ (x y : OrzechowskiCost.Letter), e x y = e y x) →\n    (∀ (x y : OrzechowskiCost.Letter), e (OrzechowskiCost.bar x) (OrzechowskiCost.bar y) = e x y) →\n      ∀ (x y : OrzechowskiCost.Letter) (w : OrzechowskiCost.Word),\n        OrzechowskiCost.walk e x (w ++ [y]) =\n          OrzechowskiCost.walk e (OrzechowskiCost.bar y) (FreeGroup.invRev w ++ [OrzechowskiCost.bar x])",
+      "deps": [
+        "OrzechowskiCost.Letter",
+        "OrzechowskiCost.Word",
+        "OrzechowskiCost.bar",
+        "OrzechowskiCost.endpoint",
+        "OrzechowskiCost.endpoint_append",
+        "OrzechowskiCost.walk",
+        "OrzechowskiCost.walk_append"
+      ]
+    },
+    {
+      "id": "OrzechowskiCyclic.Normalized",
+      "kind": "def",
+      "statement": "ℝ → ℝ → ℝ → ℝ → Prop",
+      "deps": []
+    },
+    {
+      "id": "OrzechowskiCyclic.changeCost",
+      "kind": "def",
+      "statement": "ℝ → Bool → Bool → ℝ",
+      "deps": []
+    },
+    {
+      "id": "OrzechowskiCyclic.constant_of_no_change",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} [NeZero n] (f : Fin n → Bool), (∀ (i : Fin n), f i = f ((finRotate n) i)) → ∀ (a b : Fin n), f a = f b",
+      "deps": [
+        "OrzechowskiCyclic.switches",
+        "OrzechowskiCyclic.two_switches"
+      ]
+    },
+    {
+      "id": "OrzechowskiCyclic.cost_of_not_constant",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} [NeZero n] (x : ℝ),\n  0 ≤ x →\n    ∀ (f : Fin n → Bool) (a b : Fin n),\n      f a ≠ f b → 2 * x ≤ ∑ i, OrzechowskiCyclic.changeCost x (f i) (f ((finRotate n) i))",
+      "deps": [
+        "OrzechowskiCyclic.changeCost",
+        "OrzechowskiCyclic.switches",
+        "OrzechowskiCyclic.two_switches"
+      ]
+    },
+    {
+      "id": "OrzechowskiCyclic.derived_bound",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} [NeZero n] (g s : Fin n → Bool),\n  (∀ (i : Fin n), g i = g ((finRotate n) i) → s i = s ((finRotate n) i)) →\n    ∀ (a b : Fin n),\n      g a = false →\n        g b = false →\n          s a ≠ s b →\n            ∀ (α β γ δ : ℝ), 0 ≤ β → β ≤ α → 0 ≤ γ → 0 ≤ δ → 2 * (γ + δ) ≤ OrzechowskiCyclic.twiceLength α β γ δ g s",
+      "deps": [
+        "OrzechowskiCyclic.changeCost",
+        "OrzechowskiCyclic.cost_of_not_constant",
+        "OrzechowskiCyclic.edgeCost",
+        "OrzechowskiCyclic.twiceLength",
+        "OrzechowskiCyclic.two_costs"
+      ]
+    },
+    {
+      "id": "OrzechowskiCyclic.edgeCost",
+      "kind": "def",
+      "statement": "ℝ → ℝ → ℝ → ℝ → Bool → Bool → Bool → Bool → ℝ",
+      "deps": []
+    },
+    {
+      "id": "OrzechowskiCyclic.hasDirectedSwitch",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} [NeZero n] (f : Fin n → Bool) (a b : Fin n) (s : Bool),\n  f a = s → f b = !s → ∃ i, f i = s ∧ f ((finRotate n) i) ≠ s",
+      "deps": []
+    },
+    {
+      "id": "OrzechowskiCyclic.mixed_bound",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} [NeZero n] (g s : Fin n → Bool) (a b : Fin n),\n  g a ≠ g b → ∀ (α β γ δ : ℝ), 0 ≤ β → β ≤ α → α ≤ γ → α ≤ δ → 2 * α ≤ OrzechowskiCyclic.twiceLength α β γ δ g s",
+      "deps": [
+        "OrzechowskiCyclic.changeCost",
+        "OrzechowskiCyclic.cost_of_not_constant",
+        "OrzechowskiCyclic.edgeCost",
+        "OrzechowskiCyclic.twiceLength"
+      ]
+    },
+    {
+      "id": "OrzechowskiCyclic.recover",
+      "kind": "theorem",
+      "statement": "∀ {α β γ δ γ' δ' : ℝ},\n  OrzechowskiCyclic.Normalized α β γ δ → OrzechowskiCyclic.Normalized α β γ' δ' → γ + δ = γ' + δ' → γ = γ' ∧ δ = δ'",
+      "deps": [
+        "OrzechowskiCyclic.Normalized"
+      ]
+    },
+    {
+      "id": "OrzechowskiCyclic.switches",
+      "kind": "def",
+      "statement": "{n : ℕ} → (Fin n → Bool) → Finset (Fin n)",
+      "deps": []
+    },
+    {
+      "id": "OrzechowskiCyclic.twiceLength",
+      "kind": "def",
+      "statement": "{n : ℕ} → ℝ → ℝ → ℝ → ℝ → (Fin n → Bool) → (Fin n → Bool) → ℝ",
+      "deps": [
+        "OrzechowskiCyclic.edgeCost"
+      ]
+    },
+    {
+      "id": "OrzechowskiCyclic.two_costs",
+      "kind": "theorem",
+      "statement": "∀ (α β γ δ : ℝ),\n  0 ≤ β →\n    β ≤ α →\n      ∀ (g s h t : Bool),\n        (g = h → s = t) →\n          OrzechowskiCyclic.changeCost δ s t + OrzechowskiCyclic.changeCost γ (s ^^ g) (t ^^ h) ≤\n            OrzechowskiCyclic.edgeCost α β γ δ g s h t",
+      "deps": [
+        "OrzechowskiCyclic.changeCost",
+        "OrzechowskiCyclic.edgeCost"
+      ]
+    },
+    {
+      "id": "OrzechowskiCyclic.two_switches",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} [NeZero n] (f : Fin n → Bool) (a b : Fin n), f a ≠ f b → 2 ≤ (OrzechowskiCyclic.switches f).card",
+      "deps": [
+        "OrzechowskiCyclic.hasDirectedSwitch",
+        "OrzechowskiCyclic.switches"
+      ]
+    },
+    {
+      "id": "OrzechowskiDescent.cannot_continue",
+      "kind": "theorem",
+      "statement": "∀ (S : ℝ → ℝ → Prop) {c : ℝ},\n  0 < c → (∃ x y, S x y) → (∀ (x y : ℝ), S x y → 0 < y ∧ c ≤ x ∧ S (max (x - y) y) (min (x - y) y)) → False",
+      "deps": []
+    },
+    {
+      "id": "OrzechowskiDistinct.FormulaAt",
+      "kind": "def",
+      "statement": "(OrzechowskiGroup.F → ℝ) → OrzechowskiGroup.Word → Prop",
+      "deps": [
+        "OrzechowskiDistinct.cycleSum",
+        "OrzechowskiGroup.F",
+        "OrzechowskiGroup.Word"
+      ]
+    },
+    {
+      "id": "OrzechowskiDistinct.asGroup_inv",
+      "kind": "theorem",
+      "statement": "∀ (x : OrzechowskiGroup.Letter),\n  OrzechowskiFromPublished.asGroup (OrzechowskiDistinct.invLetter x) = (OrzechowskiFromPublished.asGroup x)⁻¹",
+      "deps": [
+        "OrzechowskiDistinct.invLetter",
+        "OrzechowskiFromPublished.asGroup",
+        "OrzechowskiGroup.F",
+        "OrzechowskiGroup.Letter"
+      ]
+    },
+    {
+      "id": "OrzechowskiDistinct.asLetter",
+      "kind": "theorem",
+      "statement": "∀ (x : OrzechowskiGroup.Letter),\n  OrzechowskiFromPublished.asGroup x = letter OrzechowskiGroup.a OrzechowskiGroup.b (OrzechowskiDistinct.bit x) x.2",
+      "deps": [
+        "OrzechowskiBasic.letter",
+        "OrzechowskiDistinct.bit",
+        "OrzechowskiFromPublished.asGroup",
+        "OrzechowskiGroup.F",
+        "OrzechowskiGroup.Letter",
+        "OrzechowskiGroup.a",
+        "OrzechowskiGroup.b"
+      ]
+    },
+    {
+      "id": "OrzechowskiDistinct.bit",
+      "kind": "def",
+      "statement": "OrzechowskiGroup.Letter → Bool",
+      "deps": [
+        "OrzechowskiGroup.Letter"
+      ]
+    },
+    {
+      "id": "OrzechowskiDistinct.classify_four",
+      "kind": "theorem",
+      "statement": "∀ (x y z t : OrzechowskiGroup.Letter),\n  [x, y, z, t].Nodup →\n    OrzechowskiDistinct.good [x, y, z, t] →\n      x.1 ≠ y.1 ∧ z = OrzechowskiDistinct.invLetter x ∧ t = OrzechowskiDistinct.invLetter y",
+      "deps": [
+        "OrzechowskiDistinct.good",
+        "OrzechowskiDistinct.invLetter",
+        "OrzechowskiGroup.Letter",
+        "OrzechowskiGroup.generatorBits",
+        "OrzechowskiGroup.signBits"
+      ]
+    },
+    {
+      "id": "OrzechowskiDistinct.comm_word",
+      "kind": "theorem",
+      "statement": "∀ {l : OrzechowskiGroup.F → ℝ},\n  IsPurelyHyperbolic l →\n    IsNormalized l →\n      ∀ (x y : OrzechowskiGroup.Letter),\n        x.1 ≠ y.1 →\n          OrzechowskiDistinct.FormulaAt l [x, y, OrzechowskiDistinct.invLetter x, OrzechowskiDistinct.invLetter y]",
+      "deps": [
+        "OrzechowskiBasic.length_inv",
+        "OrzechowskiBasic.length_mul_comm",
+        "OrzechowskiCyclic.Normalized",
+        "OrzechowskiDistinct.FormulaAt",
+        "OrzechowskiDistinct.asGroup_inv",
+        "OrzechowskiDistinct.general_comm",
+        "OrzechowskiDistinct.invLetter",
+        "OrzechowskiDistinct.letter_bound",
+        "OrzechowskiDistinct.mk_cons",
+        "OrzechowskiDistinct.transition",
+        "OrzechowskiFromPublished.asGroup",
+        "OrzechowskiGroup.F",
+        "OrzechowskiGroup.Letter",
+        "OrzechowskiGroup.a",
+        "OrzechowskiGroup.b"
+      ]
+    },
+    {
+      "id": "OrzechowskiDistinct.cycleSum",
+      "kind": "def",
+      "statement": "(OrzechowskiGroup.F → ℝ) → OrzechowskiGroup.Word → ℝ",
+      "deps": [
+        "OrzechowskiFromPublished.asGroup",
+        "OrzechowskiGroup.F",
+        "OrzechowskiGroup.Letter",
+        "OrzechowskiGroup.Word"
+      ]
+    },
+    {
+      "id": "OrzechowskiDistinct.distinctBits",
+      "kind": "theorem",
+      "statement": "∀ {x y : OrzechowskiGroup.Letter}, x.1 ≠ y.1 → OrzechowskiDistinct.bit x ≠ OrzechowskiDistinct.bit y",
+      "deps": [
+        "OrzechowskiDistinct.bit",
+        "OrzechowskiGroup.Letter"
+      ]
+    },
+    {
+      "id": "OrzechowskiDistinct.distinct_formula",
+      "kind": "theorem",
+      "statement": "∀ {l : OrzechowskiGroup.F → ℝ},\n  IsPurelyHyperbolic l →\n    IsNormalized l →\n      ∀ (w : OrzechowskiGroup.Word),\n        List.Nodup w → FreeGroup.IsCyclicallyReduced w → w ≠ [] → OrzechowskiDistinct.FormulaAt l w",
+      "deps": [
+        "OrzechowskiDistinct.FormulaAt",
+        "OrzechowskiDistinct.classify_four",
+        "OrzechowskiDistinct.comm_word",
+        "OrzechowskiDistinct.good",
+        "OrzechowskiDistinct.impossible_three",
+        "OrzechowskiDistinct.invLetter",
+        "OrzechowskiDistinct.one_letter",
+        "OrzechowskiDistinct.two_letters",
+        "OrzechowskiGroup.F",
+        "OrzechowskiGroup.Letter",
+        "OrzechowskiGroup.Word",
+        "OrzechowskiGroup.reduced_adjacent"
+      ]
+    },
+    {
+      "id": "OrzechowskiDistinct.general_comm",
+      "kind": "theorem",
+      "statement": "∀ {l : OrzechowskiGroup.F → ℝ},\n  IsPseudoLength l →\n    ∀ (x y : OrzechowskiGroup.F),\n      0 < l (x * y) →\n        0 < l (x⁻¹ * y) →\n          2 * l x < l (x * y) + l (x⁻¹ * y) →\n            2 * l y < l (x * y) + l (x⁻¹ * y) → l (x * y * x⁻¹ * y⁻¹) = l (x * y) + l (x⁻¹ * y)",
+      "deps": [
+        "OrzechowskiBasic.length_inv",
+        "OrzechowskiBasic.length_mul_of_lt",
+        "OrzechowskiBasic.length_sq",
+        "OrzechowskiGroup.F"
+      ]
+    },
+    {
+      "id": "OrzechowskiDistinct.good",
+      "kind": "def",
+      "statement": "OrzechowskiGroup.Word → Prop",
+      "deps": [
+        "OrzechowskiGroup.Letter",
+        "OrzechowskiGroup.Word",
+        "OrzechowskiGroup.generatorBits",
+        "OrzechowskiGroup.signBits"
+      ]
+    },
+    {
+      "id": "OrzechowskiDistinct.impossible_three",
+      "kind": "theorem",
+      "statement": "∀ (x y z : OrzechowskiGroup.Letter), [x, y, z].Nodup → OrzechowskiDistinct.good [x, y, z] → False",
+      "deps": [
+        "OrzechowskiDistinct.good",
+        "OrzechowskiGroup.Letter",
+        "OrzechowskiGroup.generatorBits",
+        "OrzechowskiGroup.signBits"
+      ]
+    },
+    {
+      "id": "OrzechowskiDistinct.invLetter",
+      "kind": "def",
+      "statement": "OrzechowskiGroup.Letter → OrzechowskiGroup.Letter",
+      "deps": [
+        "OrzechowskiGroup.Letter"
+      ]
+    },
+    {
+      "id": "OrzechowskiDistinct.letter_bound",
+      "kind": "theorem",
+      "statement": "∀ {l : OrzechowskiGroup.F → ℝ},\n  IsPseudoLength l →\n    IsNormalized l → ∀ (x : OrzechowskiGroup.Letter), l (OrzechowskiFromPublished.asGroup x) ≤ l OrzechowskiGroup.a",
+      "deps": [
+        "OrzechowskiBasic.length_inv",
+        "OrzechowskiFromPublished.asGroup",
+        "OrzechowskiGroup.F",
+        "OrzechowskiGroup.Letter",
+        "OrzechowskiGroup.a",
+        "OrzechowskiGroup.b"
+      ]
+    },
+    {
+      "id": "OrzechowskiDistinct.mk_cons",
+      "kind": "theorem",
+      "statement": "∀ (x : OrzechowskiGroup.Letter) (w : OrzechowskiGroup.Word),\n  FreeGroup.mk (x :: w) = OrzechowskiFromPublished.asGroup x * FreeGroup.mk w",
+      "deps": [
+        "OrzechowskiFromPublished.asGroup",
+        "OrzechowskiGroup.F",
+        "OrzechowskiGroup.Letter",
+        "OrzechowskiGroup.Word"
+      ]
+    },
+    {
+      "id": "OrzechowskiDistinct.one_letter",
+      "kind": "theorem",
+      "statement": "∀ {l : OrzechowskiGroup.F → ℝ}, IsPseudoLength l → ∀ (x : OrzechowskiGroup.Letter), OrzechowskiDistinct.FormulaAt l [x]",
+      "deps": [
+        "OrzechowskiBasic.length_sq",
+        "OrzechowskiDistinct.FormulaAt",
+        "OrzechowskiDistinct.mk_cons",
+        "OrzechowskiFromPublished.asGroup",
+        "OrzechowskiGroup.F",
+        "OrzechowskiGroup.Letter"
+      ]
+    },
+    {
+      "id": "OrzechowskiDistinct.transition",
+      "kind": "theorem",
+      "statement": "∀ {l : OrzechowskiGroup.F → ℝ},\n  IsPseudoLength l →\n    ∀ (x y : OrzechowskiGroup.Letter),\n      x.1 ≠ y.1 →\n        l (OrzechowskiFromPublished.asGroup x * OrzechowskiFromPublished.asGroup y) =\n          if x.2 = y.2 then l (OrzechowskiGroup.a * OrzechowskiGroup.b)\n          else l (OrzechowskiGroup.a * OrzechowskiGroup.b⁻¹)",
+      "deps": [
+        "OrzechowskiBasic.length_letters",
+        "OrzechowskiBasic.letter",
+        "OrzechowskiDistinct.asLetter",
+        "OrzechowskiDistinct.bit",
+        "OrzechowskiDistinct.distinctBits",
+        "OrzechowskiFromPublished.asGroup",
+        "OrzechowskiGroup.F",
+        "OrzechowskiGroup.Letter",
+        "OrzechowskiGroup.a",
+        "OrzechowskiGroup.b"
+      ]
+    },
+    {
+      "id": "OrzechowskiDistinct.two_letters",
+      "kind": "theorem",
+      "statement": "∀ {l : OrzechowskiGroup.F → ℝ},\n  IsPseudoLength l → ∀ (x y : OrzechowskiGroup.Letter), OrzechowskiDistinct.FormulaAt l [x, y]",
+      "deps": [
+        "OrzechowskiBasic.length_mul_comm",
+        "OrzechowskiDistinct.FormulaAt",
+        "OrzechowskiDistinct.mk_cons",
+        "OrzechowskiFromPublished.asGroup",
+        "OrzechowskiGroup.F",
+        "OrzechowskiGroup.Letter"
+      ]
+    },
+    {
+      "id": "OrzechowskiExistence.HasRepresentative",
+      "kind": "def",
+      "statement": "(F₂ → ℝ) → Prop",
+      "deps": []
+    },
+    {
+      "id": "OrzechowskiExistence.OrderedPair",
+      "kind": "def",
+      "statement": "(F₂ → ℝ) → F₂ → F₂ → Prop",
+      "deps": []
+    },
+    {
+      "id": "OrzechowskiExistence.Reachable",
+      "kind": "def",
+      "statement": "(F₂ → ℝ) → F₂ → F₂ → Prop",
+      "deps": [
+        "OrzechowskiExistence.a",
+        "OrzechowskiExistence.b"
+      ]
+    },
+    {
+      "id": "OrzechowskiExistence.a",
+      "kind": "def",
+      "statement": "F₂",
+      "deps": []
+    },
+    {
+      "id": "OrzechowskiExistence.b",
+      "kind": "def",
+      "statement": "F₂",
+      "deps": []
+    },
+    {
+      "id": "OrzechowskiExistence.comm_bound",
+      "kind": "theorem",
+      "statement": "∀ {l : F₂ → ℝ} {x y : F₂},\n  IsPseudoLength l → 0 < l x → 0 < l y → l y ≤ l x → 0 < l (x * y⁻¹) → l (x * y⁻¹) = l x - l y → l ⁅x, y⁆ ≤ 2 * l x",
+      "deps": [
+        "OrzechowskiBasic.length_inv",
+        "OrzechowskiBasic.length_mul_comm",
+        "OrzechowskiBasic.length_mul_of_lt",
+        "OrzechowskiBasic.length_sq"
+      ]
+    },
+    {
+      "id": "OrzechowskiExistence.comm_flip",
+      "kind": "theorem",
+      "statement": "∀ {l : F₂ → ℝ}, IsPseudoLength l → ∀ (x y : F₂), l ⁅x, y⁻¹⁆ = l ⁅x, y⁆",
+      "deps": [
+        "OrzechowskiBasic.length_inv"
+      ]
+    },
+    {
+      "id": "OrzechowskiExistence.comm_swap",
+      "kind": "theorem",
+      "statement": "∀ {l : F₂ → ℝ}, IsPseudoLength l → ∀ (x y : F₂), l ⁅y, x⁆ = l ⁅x, y⁆",
+      "deps": [
+        "OrzechowskiBasic.length_inv"
+      ]
+    },
+    {
+      "id": "OrzechowskiExistence.equality_of_no_rep",
+      "kind": "theorem",
+      "statement": "∀ {l : F₂ → ℝ} {x y : F₂},\n  IsPurelyHyperbolic l →\n    OrzechowskiExistence.Reachable l x y →\n      OrzechowskiExistence.OrderedPair l x y → ¬OrzechowskiExistence.HasRepresentative l → l (x * y⁻¹) = l x - l y",
+      "deps": [
+        "OrzechowskiExistence.HasRepresentative",
+        "OrzechowskiExistence.OrderedPair",
+        "OrzechowskiExistence.Reachable",
+        "OrzechowskiExistence.lengths_pos",
+        "OrzechowskiExistence.reach_slide",
+        "OrzechowskiExistence.representative_of_cross"
+      ]
+    },
+    {
+      "id": "OrzechowskiExistence.flip",
+      "kind": "def",
+      "statement": "F₂ ≃* F₂",
+      "deps": [
+        "OrzechowskiExistence.flipHom",
+        "OrzechowskiExistence.involution"
+      ]
+    },
+    {
+      "id": "OrzechowskiExistence.flipHom",
+      "kind": "def",
+      "statement": "F₂ →* F₂",
+      "deps": [
+        "OrzechowskiExistence.a",
+        "OrzechowskiExistence.b"
+      ]
+    },
+    {
+      "id": "OrzechowskiExistence.generators_ne",
+      "kind": "theorem",
+      "statement": "OrzechowskiExistence.a ≠ 1 ∧\n  OrzechowskiExistence.b ≠ 1 ∧\n    OrzechowskiExistence.a * OrzechowskiExistence.b⁻¹ ≠ 1 ∧ ⁅OrzechowskiExistence.a, OrzechowskiExistence.b⁆ ≠ 1",
+      "deps": [
+        "OrzechowskiExistence.a",
+        "OrzechowskiExistence.b"
+      ]
+    },
+    {
+      "id": "OrzechowskiExistence.initial",
+      "kind": "theorem",
+      "statement": "∀ (l : F₂ → ℝ), OrzechowskiExistence.Reachable l OrzechowskiExistence.a OrzechowskiExistence.b",
+      "deps": [
+        "OrzechowskiExistence.Reachable",
+        "OrzechowskiExistence.a",
+        "OrzechowskiExistence.b"
+      ]
+    },
+    {
+      "id": "OrzechowskiExistence.involution",
+      "kind": "def",
+      "statement": "(f : F₂ →* F₂) → f.comp f = MonoidHom.id F₂ → F₂ ≃* F₂",
+      "deps": []
+    },
+    {
+      "id": "OrzechowskiExistence.lengths_pos",
+      "kind": "theorem",
+      "statement": "∀ {l : F₂ → ℝ} {x y : F₂},\n  IsPurelyHyperbolic l → OrzechowskiExistence.Reachable l x y → 0 < l x ∧ 0 < l y ∧ 0 < l (x * y⁻¹)",
+      "deps": [
+        "OrzechowskiExistence.Reachable",
+        "OrzechowskiExistence.a",
+        "OrzechowskiExistence.b",
+        "OrzechowskiExistence.generators_ne"
+      ]
+    },
+    {
+      "id": "OrzechowskiExistence.normalized_basis",
+      "kind": "theorem",
+      "statement": "∀ {l : F₂ → ℝ}, IsPurelyHyperbolic l → ∃ e, IsNormalized (l ∘ ⇑e)",
+      "deps": [
+        "OrzechowskiDescent.cannot_continue",
+        "OrzechowskiExistence.HasRepresentative",
+        "OrzechowskiExistence.OrderedPair",
+        "OrzechowskiExistence.Reachable",
+        "OrzechowskiExistence.a",
+        "OrzechowskiExistence.b",
+        "OrzechowskiExistence.comm_bound",
+        "OrzechowskiExistence.equality_of_no_rep",
+        "OrzechowskiExistence.generators_ne",
+        "OrzechowskiExistence.initial",
+        "OrzechowskiExistence.lengths_pos",
+        "OrzechowskiExistence.orient",
+        "OrzechowskiExistence.reach_slide"
+      ]
+    },
+    {
+      "id": "OrzechowskiExistence.normalized_exists",
+      "kind": "theorem",
+      "statement": "∀ {l : F₂ → ℝ}, IsPurelyHyperbolic l → ∃ l', IsPurelyHyperbolic l' ∧ IsNormalized l' ∧ ∃ e, l' = l ∘ ⇑e",
+      "deps": [
+        "OrzechowskiExistence.normalized_basis",
+        "OrzechowskiExistence.pure_comp"
+      ]
+    },
+    {
+      "id": "OrzechowskiExistence.orient",
+      "kind": "theorem",
+      "statement": "∀ {l : F₂ → ℝ} {x y : F₂},\n  IsPseudoLength l →\n    OrzechowskiExistence.Reachable l x y →\n      ∃ u v,\n        OrzechowskiExistence.Reachable l u v ∧\n          OrzechowskiExistence.OrderedPair l u v ∧\n            l u = max (l x) (l y) ∧\n              l v = min (l x) (l y) ∧ min (l (u * v)) (l (u * v⁻¹)) = min (l (x * y)) (l (x * y⁻¹))",
+      "deps": [
+        "OrzechowskiBasic.length_inv",
+        "OrzechowskiBasic.length_mul_comm",
+        "OrzechowskiExistence.OrderedPair",
+        "OrzechowskiExistence.Reachable",
+        "OrzechowskiExistence.orient_second",
+        "OrzechowskiExistence.reach_swap"
+      ]
+    },
+    {
+      "id": "OrzechowskiExistence.orient_second",
+      "kind": "theorem",
+      "statement": "∀ {l : F₂ → ℝ} {x y : F₂},\n  IsPseudoLength l →\n    OrzechowskiExistence.Reachable l x y →\n      l y ≤ l x →\n        ∃ u v,\n          OrzechowskiExistence.Reachable l u v ∧\n            OrzechowskiExistence.OrderedPair l u v ∧\n              l u = l x ∧ l v = l y ∧ min (l (u * v)) (l (u * v⁻¹)) = min (l (x * y)) (l (x * y⁻¹))",
+      "deps": [
+        "OrzechowskiBasic.length_inv",
+        "OrzechowskiExistence.OrderedPair",
+        "OrzechowskiExistence.Reachable",
+        "OrzechowskiExistence.reach_flip"
+      ]
+    },
+    {
+      "id": "OrzechowskiExistence.pure_comp",
+      "kind": "theorem",
+      "statement": "∀ {l : F₂ → ℝ}, IsPurelyHyperbolic l → ∀ (e : F₂ ≃* F₂), IsPurelyHyperbolic (l ∘ ⇑e)",
+      "deps": []
+    },
+    {
+      "id": "OrzechowskiExistence.reach_flip",
+      "kind": "theorem",
+      "statement": "∀ {l : F₂ → ℝ} {x y : F₂},\n  IsPseudoLength l → OrzechowskiExistence.Reachable l x y → OrzechowskiExistence.Reachable l x y⁻¹",
+      "deps": [
+        "OrzechowskiExistence.Reachable",
+        "OrzechowskiExistence.a",
+        "OrzechowskiExistence.b",
+        "OrzechowskiExistence.comm_flip",
+        "OrzechowskiExistence.flip"
+      ]
+    },
+    {
+      "id": "OrzechowskiExistence.reach_slide",
+      "kind": "theorem",
+      "statement": "∀ {l : F₂ → ℝ} {x y : F₂}, OrzechowskiExistence.Reachable l x y → OrzechowskiExistence.Reachable l (x * y⁻¹) y",
+      "deps": [
+        "OrzechowskiExistence.Reachable",
+        "OrzechowskiExistence.a",
+        "OrzechowskiExistence.b",
+        "OrzechowskiExistence.flip",
+        "OrzechowskiExistence.slideFlip"
+      ]
+    },
+    {
+      "id": "OrzechowskiExistence.reach_swap",
+      "kind": "theorem",
+      "statement": "∀ {l : F₂ → ℝ} {x y : F₂},\n  IsPseudoLength l → OrzechowskiExistence.Reachable l x y → OrzechowskiExistence.Reachable l y x",
+      "deps": [
+        "OrzechowskiExistence.Reachable",
+        "OrzechowskiExistence.a",
+        "OrzechowskiExistence.b",
+        "OrzechowskiExistence.comm_swap",
+        "OrzechowskiExistence.swap"
+      ]
+    },
+    {
+      "id": "OrzechowskiExistence.representative_of_cross",
+      "kind": "theorem",
+      "statement": "∀ {l : F₂ → ℝ} {x y : F₂},\n  IsPurelyHyperbolic l →\n    OrzechowskiExistence.Reachable l x y →\n      max (l x) (l y) ≤ min (l (x * y)) (l (x * y⁻¹)) → OrzechowskiExistence.HasRepresentative l",
+      "deps": [
+        "OrzechowskiExistence.HasRepresentative",
+        "OrzechowskiExistence.OrderedPair",
+        "OrzechowskiExistence.Reachable",
+        "OrzechowskiExistence.a",
+        "OrzechowskiExistence.b",
+        "OrzechowskiExistence.lengths_pos",
+        "OrzechowskiExistence.orient"
+      ]
+    },
+    {
+      "id": "OrzechowskiExistence.slideFlip",
+      "kind": "def",
+      "statement": "F₂ ≃* F₂",
+      "deps": [
+        "OrzechowskiExistence.involution",
+        "OrzechowskiExistence.slideFlipHom"
+      ]
+    },
+    {
+      "id": "OrzechowskiExistence.slideFlipHom",
+      "kind": "def",
+      "statement": "F₂ →* F₂",
+      "deps": [
+        "OrzechowskiExistence.a",
+        "OrzechowskiExistence.b"
+      ]
+    },
+    {
+      "id": "OrzechowskiExistence.swap",
+      "kind": "def",
+      "statement": "F₂ ≃* F₂",
+      "deps": [
+        "OrzechowskiExistence.involution",
+        "OrzechowskiExistence.swapHom"
+      ]
+    },
+    {
+      "id": "OrzechowskiExistence.swapHom",
+      "kind": "def",
+      "statement": "F₂ →* F₂",
+      "deps": [
+        "OrzechowskiExistence.a",
+        "OrzechowskiExistence.b"
+      ]
+    },
+    {
+      "id": "OrzechowskiFromPublished.asGroup",
+      "kind": "def",
+      "statement": "OrzechowskiGroup.Letter → OrzechowskiGroup.F",
+      "deps": [
+        "OrzechowskiGroup.F",
+        "OrzechowskiGroup.Letter"
+      ]
+    },
+    {
+      "id": "OrzechowskiFromPublished.cyclicFormula",
+      "kind": "theorem",
+      "statement": "OrzechowskiFromPublished.normalizedWordFormula →\n  ∀ {l : F₂ → ℝ},\n    IsPurelyHyperbolic l →\n      IsNormalized l →\n        OrzechowskiGroup.Formula l (l OrzechowskiGroup.a) (l OrzechowskiGroup.b)\n          (l (OrzechowskiGroup.a * OrzechowskiGroup.b)) (l (OrzechowskiGroup.a * OrzechowskiGroup.b⁻¹))",
+      "deps": [
+        "OrzechowskiBasic.length_letters",
+        "OrzechowskiBasic.letter",
+        "OrzechowskiCyclic.edgeCost",
+        "OrzechowskiCyclic.twiceLength",
+        "OrzechowskiFromPublished.asGroup",
+        "OrzechowskiFromPublished.interpret",
+        "OrzechowskiFromPublished.normalizedWordFormula",
+        "OrzechowskiGroup.F",
+        "OrzechowskiGroup.Formula",
+        "OrzechowskiGroup.Letter",
+        "OrzechowskiGroup.Word",
+        "OrzechowskiGroup.a",
+        "OrzechowskiGroup.b",
+        "OrzechowskiGroup.generatorBits",
+        "OrzechowskiGroup.reduced_adjacent",
+        "OrzechowskiGroup.signBits"
+      ]
+    },
+    {
+      "id": "OrzechowskiFromPublished.exact_target",
+      "kind": "theorem",
+      "statement": "OrzechowskiFromPublished.normalizedExists →\n  OrzechowskiFromPublished.normalizedWordFormula →\n    ∀ (l : F₂ → ℝ), IsPurelyHyperbolic l → ∃! l', IsPurelyHyperbolic l' ∧ IsNormalized l' ∧ ∃ σ, l' = l ∘ ⇑σ",
+      "deps": [
+        "OrzechowskiFromPublished.normalizedExists",
+        "OrzechowskiFromPublished.normalizedWordFormula",
+        "OrzechowskiFromPublished.parameters",
+        "OrzechowskiFromPublished.realizes",
+        "OrzechowskiGroup.F",
+        "OrzechowskiGroup.orbit_uniqueness"
+      ]
+    },
+    {
+      "id": "OrzechowskiFromPublished.interpret",
+      "kind": "theorem",
+      "statement": "∀ (w : OrzechowskiGroup.Word) (i : Fin (List.length w)),\n  OrzechowskiFromPublished.asGroup (List.get w i) =\n    letter OrzechowskiGroup.a OrzechowskiGroup.b (OrzechowskiGroup.generatorBits w i) (OrzechowskiGroup.signBits w i)",
+      "deps": [
+        "OrzechowskiBasic.letter",
+        "OrzechowskiFromPublished.asGroup",
+        "OrzechowskiGroup.F",
+        "OrzechowskiGroup.Letter",
+        "OrzechowskiGroup.Word",
+        "OrzechowskiGroup.a",
+        "OrzechowskiGroup.b",
+        "OrzechowskiGroup.generatorBits",
+        "OrzechowskiGroup.signBits"
+      ]
+    },
+    {
+      "id": "OrzechowskiFromPublished.normalizedExists",
+      "kind": "def",
+      "statement": "Prop",
+      "deps": []
+    },
+    {
+      "id": "OrzechowskiFromPublished.normalizedWordFormula",
+      "kind": "def",
+      "statement": "Prop",
+      "deps": [
+        "OrzechowskiFromPublished.asGroup",
+        "OrzechowskiGroup.F",
+        "OrzechowskiGroup.Letter",
+        "OrzechowskiGroup.Word"
+      ]
+    },
+    {
+      "id": "OrzechowskiFromPublished.parameters",
+      "kind": "def",
+      "statement": "(F₂ → ℝ) → OrzechowskiGroup.Parameters",
+      "deps": [
+        "OrzechowskiGroup.F",
+        "OrzechowskiGroup.Parameters",
+        "OrzechowskiGroup.Parameters.mk",
+        "OrzechowskiGroup.a",
+        "OrzechowskiGroup.b"
+      ]
+    },
+    {
+      "id": "OrzechowskiFromPublished.realizes",
+      "kind": "theorem",
+      "statement": "OrzechowskiFromPublished.normalizedWordFormula →\n  ∀ {l : F₂ → ℝ},\n    IsPurelyHyperbolic l → IsNormalized l → OrzechowskiGroup.Realizes l (OrzechowskiFromPublished.parameters l)",
+      "deps": [
+        "OrzechowskiBasic.length_one",
+        "OrzechowskiFromPublished.cyclicFormula",
+        "OrzechowskiFromPublished.normalizedWordFormula",
+        "OrzechowskiFromPublished.parameters",
+        "OrzechowskiGroup.Realizes",
+        "OrzechowskiGroup.Realizes.mk",
+        "OrzechowskiGroup.a",
+        "OrzechowskiGroup.b"
+      ]
+    },
+    {
+      "id": "OrzechowskiGroup.F",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "OrzechowskiGroup.Formula",
+      "kind": "def",
+      "statement": "(OrzechowskiGroup.F → ℝ) → ℝ → ℝ → ℝ → ℝ → Prop",
+      "deps": [
+        "OrzechowskiCyclic.twiceLength",
+        "OrzechowskiGroup.F",
+        "OrzechowskiGroup.Letter",
+        "OrzechowskiGroup.Word",
+        "OrzechowskiGroup.generatorBits",
+        "OrzechowskiGroup.signBits"
+      ]
+    },
+    {
+      "id": "OrzechowskiGroup.Letter",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "OrzechowskiGroup.Parameters",
+      "kind": "other",
+      "statement": "Type",
+      "deps": [
+        "OrzechowskiGroup.Parameters.mk"
+      ]
+    },
+    {
+      "id": "OrzechowskiGroup.Parameters.mk",
+      "kind": "other",
+      "statement": "ℝ → ℝ → ℝ → ℝ → OrzechowskiGroup.Parameters",
+      "deps": [
+        "OrzechowskiGroup.Parameters"
+      ]
+    },
+    {
+      "id": "OrzechowskiGroup.Parameters.α",
+      "kind": "def",
+      "statement": "OrzechowskiGroup.Parameters → ℝ",
+      "deps": [
+        "OrzechowskiGroup.Parameters"
+      ]
+    },
+    {
+      "id": "OrzechowskiGroup.Parameters.β",
+      "kind": "def",
+      "statement": "OrzechowskiGroup.Parameters → ℝ",
+      "deps": [
+        "OrzechowskiGroup.Parameters"
+      ]
+    },
+    {
+      "id": "OrzechowskiGroup.Parameters.γ",
+      "kind": "def",
+      "statement": "OrzechowskiGroup.Parameters → ℝ",
+      "deps": [
+        "OrzechowskiGroup.Parameters"
+      ]
+    },
+    {
+      "id": "OrzechowskiGroup.Parameters.δ",
+      "kind": "def",
+      "statement": "OrzechowskiGroup.Parameters → ℝ",
+      "deps": [
+        "OrzechowskiGroup.Parameters"
+      ]
+    },
+    {
+      "id": "OrzechowskiGroup.Realizes",
+      "kind": "other",
+      "statement": "(OrzechowskiGroup.F → ℝ) → OrzechowskiGroup.Parameters → Prop",
+      "deps": [
+        "OrzechowskiGroup.F",
+        "OrzechowskiGroup.Parameters",
+        "OrzechowskiGroup.Realizes.mk"
+      ]
+    },
+    {
+      "id": "OrzechowskiGroup.Realizes.conj",
+      "kind": "theorem",
+      "statement": "∀ {l : OrzechowskiGroup.F → ℝ} {p : OrzechowskiGroup.Parameters},\n  OrzechowskiGroup.Realizes l p → ∀ (u v : OrzechowskiGroup.F), l (u * v * u⁻¹) = l v",
+      "deps": [
+        "OrzechowskiGroup.F",
+        "OrzechowskiGroup.Parameters",
+        "OrzechowskiGroup.Realizes"
+      ]
+    },
+    {
+      "id": "OrzechowskiGroup.Realizes.formula",
+      "kind": "theorem",
+      "statement": "∀ {l : OrzechowskiGroup.F → ℝ} {p : OrzechowskiGroup.Parameters},\n  OrzechowskiGroup.Realizes l p → OrzechowskiGroup.Formula l p.α p.β p.γ p.δ",
+      "deps": [
+        "OrzechowskiGroup.F",
+        "OrzechowskiGroup.Formula",
+        "OrzechowskiGroup.Parameters",
+        "OrzechowskiGroup.Parameters.α",
+        "OrzechowskiGroup.Parameters.β",
+        "OrzechowskiGroup.Parameters.γ",
+        "OrzechowskiGroup.Parameters.δ",
+        "OrzechowskiGroup.Realizes"
+      ]
+    },
+    {
+      "id": "OrzechowskiGroup.Realizes.genA",
+      "kind": "theorem",
+      "statement": "∀ {l : OrzechowskiGroup.F → ℝ} {p : OrzechowskiGroup.Parameters},\n  OrzechowskiGroup.Realizes l p → l OrzechowskiGroup.a = p.α",
+      "deps": [
+        "OrzechowskiGroup.F",
+        "OrzechowskiGroup.Parameters",
+        "OrzechowskiGroup.Parameters.α",
+        "OrzechowskiGroup.Realizes",
+        "OrzechowskiGroup.a"
+      ]
+    },
+    {
+      "id": "OrzechowskiGroup.Realizes.genB",
+      "kind": "theorem",
+      "statement": "∀ {l : OrzechowskiGroup.F → ℝ} {p : OrzechowskiGroup.Parameters},\n  OrzechowskiGroup.Realizes l p → l OrzechowskiGroup.b = p.β",
+      "deps": [
+        "OrzechowskiGroup.F",
+        "OrzechowskiGroup.Parameters",
+        "OrzechowskiGroup.Parameters.β",
+        "OrzechowskiGroup.Realizes",
+        "OrzechowskiGroup.b"
+      ]
+    },
+    {
+      "id": "OrzechowskiGroup.Realizes.mk",
+      "kind": "other",
+      "statement": "∀ {l : OrzechowskiGroup.F → ℝ} {p : OrzechowskiGroup.Parameters},\n  l 1 = 0 →\n    (∀ (u v : OrzechowskiGroup.F), l (u * v * u⁻¹) = l v) →\n      l OrzechowskiGroup.a = p.α →\n        l OrzechowskiGroup.b = p.β →\n          0 < p.β →\n            p.β ≤ p.α →\n              OrzechowskiCyclic.Normalized p.α p.β p.γ p.δ →\n                OrzechowskiGroup.Formula l p.α p.β p.γ p.δ → OrzechowskiGroup.Realizes l p",
+      "deps": [
+        "OrzechowskiCyclic.Normalized",
+        "OrzechowskiGroup.F",
+        "OrzechowskiGroup.Formula",
+        "OrzechowskiGroup.Parameters",
+        "OrzechowskiGroup.Parameters.α",
+        "OrzechowskiGroup.Parameters.β",
+        "OrzechowskiGroup.Parameters.γ",
+        "OrzechowskiGroup.Parameters.δ",
+        "OrzechowskiGroup.Realizes",
+        "OrzechowskiGroup.a",
+        "OrzechowskiGroup.b"
+      ]
+    },
+    {
+      "id": "OrzechowskiGroup.Realizes.normalized",
+      "kind": "theorem",
+      "statement": "∀ {l : OrzechowskiGroup.F → ℝ} {p : OrzechowskiGroup.Parameters},\n  OrzechowskiGroup.Realizes l p → OrzechowskiCyclic.Normalized p.α p.β p.γ p.δ",
+      "deps": [
+        "OrzechowskiCyclic.Normalized",
+        "OrzechowskiGroup.F",
+        "OrzechowskiGroup.Parameters",
+        "OrzechowskiGroup.Parameters.α",
+        "OrzechowskiGroup.Parameters.β",
+        "OrzechowskiGroup.Parameters.γ",
+        "OrzechowskiGroup.Parameters.δ",
+        "OrzechowskiGroup.Realizes"
+      ]
+    },
+    {
+      "id": "OrzechowskiGroup.Realizes.one",
+      "kind": "theorem",
+      "statement": "∀ {l : OrzechowskiGroup.F → ℝ} {p : OrzechowskiGroup.Parameters}, OrzechowskiGroup.Realizes l p → l 1 = 0",
+      "deps": [
+        "OrzechowskiGroup.F",
+        "OrzechowskiGroup.Parameters",
+        "OrzechowskiGroup.Realizes"
+      ]
+    },
+    {
+      "id": "OrzechowskiGroup.Realizes.pos",
+      "kind": "theorem",
+      "statement": "∀ {l : OrzechowskiGroup.F → ℝ} {p : OrzechowskiGroup.Parameters}, OrzechowskiGroup.Realizes l p → 0 < p.β",
+      "deps": [
+        "OrzechowskiGroup.F",
+        "OrzechowskiGroup.Parameters",
+        "OrzechowskiGroup.Parameters.β",
+        "OrzechowskiGroup.Realizes"
+      ]
+    },
+    {
+      "id": "OrzechowskiGroup.Realizes.sorted",
+      "kind": "theorem",
+      "statement": "∀ {l : OrzechowskiGroup.F → ℝ} {p : OrzechowskiGroup.Parameters}, OrzechowskiGroup.Realizes l p → p.β ≤ p.α",
+      "deps": [
+        "OrzechowskiGroup.F",
+        "OrzechowskiGroup.Parameters",
+        "OrzechowskiGroup.Parameters.α",
+        "OrzechowskiGroup.Parameters.β",
+        "OrzechowskiGroup.Realizes"
+      ]
+    },
+    {
+      "id": "OrzechowskiGroup.Word",
+      "kind": "def",
+      "statement": "Type",
+      "deps": [
+        "OrzechowskiGroup.Letter"
+      ]
+    },
+    {
+      "id": "OrzechowskiGroup.ZeroCharacters",
+      "kind": "def",
+      "statement": "OrzechowskiGroup.F → Prop",
+      "deps": [
+        "OrzechowskiGroup.F"
+      ]
+    },
+    {
+      "id": "OrzechowskiGroup.a",
+      "kind": "def",
+      "statement": "OrzechowskiGroup.F",
+      "deps": [
+        "OrzechowskiGroup.F"
+      ]
+    },
+    {
+      "id": "OrzechowskiGroup.b",
+      "kind": "def",
+      "statement": "OrzechowskiGroup.F",
+      "deps": [
+        "OrzechowskiGroup.F"
+      ]
+    },
+    {
+      "id": "OrzechowskiGroup.comm",
+      "kind": "def",
+      "statement": "OrzechowskiGroup.F",
+      "deps": [
+        "OrzechowskiGroup.F",
+        "OrzechowskiGroup.a",
+        "OrzechowskiGroup.b"
+      ]
+    },
+    {
+      "id": "OrzechowskiGroup.commNontrivial",
+      "kind": "theorem",
+      "statement": "OrzechowskiGroup.comm ≠ 1",
+      "deps": [
+        "OrzechowskiGroup.F",
+        "OrzechowskiGroup.comm"
+      ]
+    },
+    {
+      "id": "OrzechowskiGroup.commWord",
+      "kind": "def",
+      "statement": "OrzechowskiGroup.Word",
+      "deps": [
+        "OrzechowskiGroup.Letter",
+        "OrzechowskiGroup.Word"
+      ]
+    },
+    {
+      "id": "OrzechowskiGroup.comm_cyclic",
+      "kind": "theorem",
+      "statement": "FreeGroup.IsCyclicallyReduced OrzechowskiGroup.commWord",
+      "deps": [
+        "OrzechowskiGroup.Letter",
+        "OrzechowskiGroup.commWord"
+      ]
+    },
+    {
+      "id": "OrzechowskiGroup.comm_length",
+      "kind": "theorem",
+      "statement": "∀ {l : OrzechowskiGroup.F → ℝ} {p : OrzechowskiGroup.Parameters},\n  OrzechowskiGroup.Realizes l p → l OrzechowskiGroup.comm = p.γ + p.δ",
+      "deps": [
+        "OrzechowskiCyclic.edgeCost",
+        "OrzechowskiCyclic.twiceLength",
+        "OrzechowskiGroup.F",
+        "OrzechowskiGroup.Letter",
+        "OrzechowskiGroup.Parameters",
+        "OrzechowskiGroup.Parameters.α",
+        "OrzechowskiGroup.Parameters.β",
+        "OrzechowskiGroup.Parameters.γ",
+        "OrzechowskiGroup.Parameters.δ",
+        "OrzechowskiGroup.Realizes",
+        "OrzechowskiGroup.Realizes.formula",
+        "OrzechowskiGroup.Word",
+        "OrzechowskiGroup.comm",
+        "OrzechowskiGroup.commWord",
+        "OrzechowskiGroup.comm_cyclic",
+        "OrzechowskiGroup.eqCommWord",
+        "OrzechowskiGroup.generatorBits",
+        "OrzechowskiGroup.signBits"
+      ]
+    },
+    {
+      "id": "OrzechowskiGroup.compare_one_way",
+      "kind": "theorem",
+      "statement": "∀ {l l' : OrzechowskiGroup.F → ℝ} {p q : OrzechowskiGroup.Parameters},\n  OrzechowskiGroup.Realizes l p →\n    OrzechowskiGroup.Realizes l' q →\n      ∀ (e : OrzechowskiGroup.F ≃* OrzechowskiGroup.F),\n        (∀ (x : OrzechowskiGroup.F), l' x = l (e x)) → p.α ≤ q.α ∧ p.β ≤ q.β ∧ p.γ + p.δ ≤ q.γ + q.δ",
+      "deps": [
+        "OrzechowskiGroup.F",
+        "OrzechowskiGroup.Parameters",
+        "OrzechowskiGroup.Parameters.α",
+        "OrzechowskiGroup.Parameters.β",
+        "OrzechowskiGroup.Parameters.γ",
+        "OrzechowskiGroup.Parameters.δ",
+        "OrzechowskiGroup.Realizes",
+        "OrzechowskiGroup.Realizes.genA",
+        "OrzechowskiGroup.Realizes.genB",
+        "OrzechowskiGroup.Realizes.sorted",
+        "OrzechowskiGroup.ZeroCharacters",
+        "OrzechowskiGroup.a",
+        "OrzechowskiGroup.b",
+        "OrzechowskiGroup.comm",
+        "OrzechowskiGroup.commNontrivial",
+        "OrzechowskiGroup.comm_length",
+        "OrzechowskiGroup.derived_lower",
+        "OrzechowskiGroup.exponent",
+        "OrzechowskiGroup.generator_bound",
+        "OrzechowskiGroup.lower_short",
+        "OrzechowskiGroup.nontrivialB",
+        "OrzechowskiGroup.transported_nontrivial",
+        "OrzechowskiGroup.zeroComm"
+      ]
+    },
+    {
+      "id": "OrzechowskiGroup.cyclicRepresentative",
+      "kind": "theorem",
+      "statement": "∀ (g : OrzechowskiGroup.F), g ≠ 1 → ∃ w, w ≠ [] ∧ FreeGroup.IsCyclicallyReduced w ∧ ∃ u, g = u * FreeGroup.mk w * u⁻¹",
+      "deps": [
+        "OrzechowskiGroup.F",
+        "OrzechowskiGroup.Letter",
+        "OrzechowskiGroup.Word"
+      ]
+    },
+    {
+      "id": "OrzechowskiGroup.derived_lower",
+      "kind": "theorem",
+      "statement": "∀ {l : OrzechowskiGroup.F → ℝ} {p : OrzechowskiGroup.Parameters},\n  OrzechowskiGroup.Realizes l p →\n    ∀ (g : OrzechowskiGroup.F), g ≠ 1 → OrzechowskiGroup.ZeroCharacters g → p.γ + p.δ ≤ l g",
+      "deps": [
+        "OrzechowskiCyclic.derived_bound",
+        "OrzechowskiCyclic.twiceLength",
+        "OrzechowskiGroup.F",
+        "OrzechowskiGroup.Letter",
+        "OrzechowskiGroup.Parameters",
+        "OrzechowskiGroup.Parameters.α",
+        "OrzechowskiGroup.Parameters.β",
+        "OrzechowskiGroup.Parameters.γ",
+        "OrzechowskiGroup.Parameters.δ",
+        "OrzechowskiGroup.Realizes",
+        "OrzechowskiGroup.Realizes.conj",
+        "OrzechowskiGroup.Realizes.formula",
+        "OrzechowskiGroup.Realizes.pos",
+        "OrzechowskiGroup.Realizes.sorted",
+        "OrzechowskiGroup.Word",
+        "OrzechowskiGroup.ZeroCharacters",
+        "OrzechowskiGroup.cyclicRepresentative",
+        "OrzechowskiGroup.generatorBits",
+        "OrzechowskiGroup.product_bounds",
+        "OrzechowskiGroup.reachesA",
+        "OrzechowskiGroup.reduced_adjacent",
+        "OrzechowskiGroup.signBits"
+      ]
+    },
+    {
+      "id": "OrzechowskiGroup.digit",
+      "kind": "def",
+      "statement": "Fin 2 → OrzechowskiGroup.Letter → ℤ",
+      "deps": [
+        "OrzechowskiGroup.Letter"
+      ]
+    },
+    {
+      "id": "OrzechowskiGroup.eqCommWord",
+      "kind": "theorem",
+      "statement": "OrzechowskiGroup.comm = FreeGroup.mk OrzechowskiGroup.commWord",
+      "deps": [
+        "OrzechowskiGroup.F",
+        "OrzechowskiGroup.comm",
+        "OrzechowskiGroup.commWord"
+      ]
+    },
+    {
+      "id": "OrzechowskiGroup.equal_gen_of_equal_bits",
+      "kind": "theorem",
+      "statement": "∀ {w : OrzechowskiGroup.Word} {i j : Fin (List.length w)},\n  OrzechowskiGroup.generatorBits w i = OrzechowskiGroup.generatorBits w j → (List.get w i).1 = (List.get w j).1",
+      "deps": [
+        "OrzechowskiGroup.Letter",
+        "OrzechowskiGroup.Word",
+        "OrzechowskiGroup.generatorBits"
+      ]
+    },
+    {
+      "id": "OrzechowskiGroup.exponent",
+      "kind": "def",
+      "statement": "Fin 2 → OrzechowskiGroup.F →* Multiplicative ℤ",
+      "deps": [
+        "OrzechowskiGroup.F"
+      ]
+    },
+    {
+      "id": "OrzechowskiGroup.exponent_conj",
+      "kind": "theorem",
+      "statement": "∀ (j : Fin 2) (u v : OrzechowskiGroup.F), (OrzechowskiGroup.exponent j) (u * v * u⁻¹) = (OrzechowskiGroup.exponent j) v",
+      "deps": [
+        "OrzechowskiGroup.F",
+        "OrzechowskiGroup.exponent"
+      ]
+    },
+    {
+      "id": "OrzechowskiGroup.exponent_mk",
+      "kind": "theorem",
+      "statement": "∀ (j : Fin 2) (w : OrzechowskiGroup.Word),\n  Multiplicative.toAdd ((OrzechowskiGroup.exponent j) (FreeGroup.mk w)) = ∑ i, OrzechowskiGroup.digit j (List.get w i)",
+      "deps": [
+        "OrzechowskiGroup.F",
+        "OrzechowskiGroup.Letter",
+        "OrzechowskiGroup.Word",
+        "OrzechowskiGroup.digit",
+        "OrzechowskiGroup.exponent"
+      ]
+    },
+    {
+      "id": "OrzechowskiGroup.generatorBits",
+      "kind": "def",
+      "statement": "(w : OrzechowskiGroup.Word) → Fin (List.length w) → Bool",
+      "deps": [
+        "OrzechowskiGroup.Letter",
+        "OrzechowskiGroup.Word"
+      ]
+    },
+    {
+      "id": "OrzechowskiGroup.generator_bound",
+      "kind": "theorem",
+      "statement": "∀ {l : OrzechowskiGroup.F → ℝ} {p : OrzechowskiGroup.Parameters},\n  OrzechowskiGroup.Realizes l p →\n    ∀ (e : OrzechowskiGroup.F ≃* OrzechowskiGroup.F), p.α ≤ max (l (e OrzechowskiGroup.a)) (l (e OrzechowskiGroup.b))",
+      "deps": [
+        "OrzechowskiGroup.F",
+        "OrzechowskiGroup.Parameters",
+        "OrzechowskiGroup.Parameters.α",
+        "OrzechowskiGroup.Parameters.β",
+        "OrzechowskiGroup.Realizes",
+        "OrzechowskiGroup.a",
+        "OrzechowskiGroup.b",
+        "OrzechowskiGroup.exponent",
+        "OrzechowskiGroup.lower_short",
+        "OrzechowskiGroup.nontrivialA",
+        "OrzechowskiGroup.nontrivialB",
+        "OrzechowskiGroup.transported_nontrivial"
+      ]
+    },
+    {
+      "id": "OrzechowskiGroup.lower_short",
+      "kind": "theorem",
+      "statement": "∀ {l : OrzechowskiGroup.F → ℝ} {p : OrzechowskiGroup.Parameters},\n  OrzechowskiGroup.Realizes l p →\n    ∀ (g : OrzechowskiGroup.F), g ≠ 1 → p.β ≤ l g ∧ (l g < p.α → (OrzechowskiGroup.exponent 0) g = 1)",
+      "deps": [
+        "OrzechowskiGroup.F",
+        "OrzechowskiGroup.Letter",
+        "OrzechowskiGroup.Parameters",
+        "OrzechowskiGroup.Parameters.α",
+        "OrzechowskiGroup.Parameters.β",
+        "OrzechowskiGroup.Realizes",
+        "OrzechowskiGroup.Realizes.conj",
+        "OrzechowskiGroup.Word",
+        "OrzechowskiGroup.cyclicRepresentative",
+        "OrzechowskiGroup.exponent",
+        "OrzechowskiGroup.exponent_conj",
+        "OrzechowskiGroup.word_lower_short"
+      ]
+    },
+    {
+      "id": "OrzechowskiGroup.noAExponent",
+      "kind": "theorem",
+      "statement": "∀ {w : OrzechowskiGroup.Word},\n  (∀ (i : Fin (List.length w)), OrzechowskiGroup.generatorBits w i = true) →\n    (OrzechowskiGroup.exponent 0) (FreeGroup.mk w) = 1",
+      "deps": [
+        "OrzechowskiGroup.F",
+        "OrzechowskiGroup.Letter",
+        "OrzechowskiGroup.Word",
+        "OrzechowskiGroup.digit",
+        "OrzechowskiGroup.exponent",
+        "OrzechowskiGroup.exponent_mk",
+        "OrzechowskiGroup.generatorBits"
+      ]
+    },
+    {
+      "id": "OrzechowskiGroup.nontrivialA",
+      "kind": "theorem",
+      "statement": "OrzechowskiGroup.a ≠ 1",
+      "deps": [
+        "OrzechowskiGroup.F",
+        "OrzechowskiGroup.a"
+      ]
+    },
+    {
+      "id": "OrzechowskiGroup.nontrivialB",
+      "kind": "theorem",
+      "statement": "OrzechowskiGroup.b ≠ 1",
+      "deps": [
+        "OrzechowskiGroup.F",
+        "OrzechowskiGroup.b"
+      ]
+    },
+    {
+      "id": "OrzechowskiGroup.orbit_uniqueness",
+      "kind": "theorem",
+      "statement": "∀ {l l' : OrzechowskiGroup.F → ℝ} {p q : OrzechowskiGroup.Parameters},\n  OrzechowskiGroup.Realizes l p →\n    OrzechowskiGroup.Realizes l' q →\n      ∀ (e : OrzechowskiGroup.F ≃* OrzechowskiGroup.F), (∀ (x : OrzechowskiGroup.F), l' x = l (e x)) → l = l'",
+      "deps": [
+        "OrzechowskiCyclic.Normalized",
+        "OrzechowskiCyclic.recover",
+        "OrzechowskiCyclic.twiceLength",
+        "OrzechowskiGroup.F",
+        "OrzechowskiGroup.Letter",
+        "OrzechowskiGroup.Parameters",
+        "OrzechowskiGroup.Parameters.α",
+        "OrzechowskiGroup.Parameters.β",
+        "OrzechowskiGroup.Parameters.γ",
+        "OrzechowskiGroup.Parameters.δ",
+        "OrzechowskiGroup.Realizes",
+        "OrzechowskiGroup.Realizes.conj",
+        "OrzechowskiGroup.Realizes.formula",
+        "OrzechowskiGroup.Realizes.normalized",
+        "OrzechowskiGroup.Realizes.one",
+        "OrzechowskiGroup.Word",
+        "OrzechowskiGroup.compare_one_way",
+        "OrzechowskiGroup.cyclicRepresentative",
+        "OrzechowskiGroup.generatorBits",
+        "OrzechowskiGroup.signBits"
+      ]
+    },
+    {
+      "id": "OrzechowskiGroup.product_bounds",
+      "kind": "theorem",
+      "statement": "∀ {l : OrzechowskiGroup.F → ℝ} {p : OrzechowskiGroup.Parameters}, OrzechowskiGroup.Realizes l p → p.α ≤ p.γ ∧ p.α ≤ p.δ",
+      "deps": [
+        "OrzechowskiCyclic.Normalized",
+        "OrzechowskiGroup.F",
+        "OrzechowskiGroup.Parameters",
+        "OrzechowskiGroup.Parameters.α",
+        "OrzechowskiGroup.Parameters.β",
+        "OrzechowskiGroup.Parameters.γ",
+        "OrzechowskiGroup.Parameters.δ",
+        "OrzechowskiGroup.Realizes",
+        "OrzechowskiGroup.Realizes.normalized",
+        "OrzechowskiGroup.Realizes.pos"
+      ]
+    },
+    {
+      "id": "OrzechowskiGroup.pureWeight",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (g s : Fin n → Bool) {t : Bool},\n  (∀ (i : Fin n), g i = t) →\n    ∀ (α β γ δ : ℝ), OrzechowskiCyclic.twiceLength α β γ δ g s = ↑n * if t = true then 2 * β else 2 * α",
+      "deps": [
+        "OrzechowskiCyclic.edgeCost",
+        "OrzechowskiCyclic.twiceLength"
+      ]
+    },
+    {
+      "id": "OrzechowskiGroup.reachesA",
+      "kind": "theorem",
+      "statement": "∀ {w : OrzechowskiGroup.Word},\n  FreeGroup.IsCyclicallyReduced w →\n    w ≠ [] →\n      OrzechowskiGroup.ZeroCharacters (FreeGroup.mk w) →\n        ∃ i j,\n          OrzechowskiGroup.generatorBits w i = false ∧\n            OrzechowskiGroup.generatorBits w j = false ∧ OrzechowskiGroup.signBits w i ≠ OrzechowskiGroup.signBits w j",
+      "deps": [
+        "OrzechowskiCyclic.constant_of_no_change",
+        "OrzechowskiGroup.F",
+        "OrzechowskiGroup.Letter",
+        "OrzechowskiGroup.Word",
+        "OrzechowskiGroup.ZeroCharacters",
+        "OrzechowskiGroup.digit",
+        "OrzechowskiGroup.exponent",
+        "OrzechowskiGroup.exponent_mk",
+        "OrzechowskiGroup.generatorBits",
+        "OrzechowskiGroup.reduced_adjacent",
+        "OrzechowskiGroup.signBits",
+        "OrzechowskiGroup.signs_at_letter"
+      ]
+    },
+    {
+      "id": "OrzechowskiGroup.reduced_adjacent",
+      "kind": "theorem",
+      "statement": "∀ {w : OrzechowskiGroup.Word},\n  FreeGroup.IsCyclicallyReduced w →\n    ∀ (i : Fin (List.length w)),\n      OrzechowskiGroup.generatorBits w i = OrzechowskiGroup.generatorBits w ((finRotate (List.length w)) i) →\n        OrzechowskiGroup.signBits w i = OrzechowskiGroup.signBits w ((finRotate (List.length w)) i)",
+      "deps": [
+        "OrzechowskiGroup.Letter",
+        "OrzechowskiGroup.Word",
+        "OrzechowskiGroup.equal_gen_of_equal_bits",
+        "OrzechowskiGroup.generatorBits",
+        "OrzechowskiGroup.rotate_value",
+        "OrzechowskiGroup.signBits"
+      ]
+    },
+    {
+      "id": "OrzechowskiGroup.rotate_value",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (i : Fin n), ↑((finRotate n) i) = if ↑i + 1 < n then ↑i + 1 else 0",
+      "deps": []
+    },
+    {
+      "id": "OrzechowskiGroup.signBits",
+      "kind": "def",
+      "statement": "(w : OrzechowskiGroup.Word) → Fin (List.length w) → Bool",
+      "deps": [
+        "OrzechowskiGroup.Letter",
+        "OrzechowskiGroup.Word"
+      ]
+    },
+    {
+      "id": "OrzechowskiGroup.signs_at_letter",
+      "kind": "theorem",
+      "statement": "∀ {w : OrzechowskiGroup.Word} (j : Fin 2),\n  ∑ i, OrzechowskiGroup.digit j (List.get w i) = 0 →\n    ∀ (a : Fin (List.length w)),\n      (List.get w a).1 = j →\n        (∃ i, (List.get w i).1 = j ∧ (List.get w i).2 = true) ∧ ∃ i, (List.get w i).1 = j ∧ (List.get w i).2 = false",
+      "deps": [
+        "OrzechowskiGroup.Letter",
+        "OrzechowskiGroup.Word",
+        "OrzechowskiGroup.digit"
+      ]
+    },
+    {
+      "id": "OrzechowskiGroup.transported_nontrivial",
+      "kind": "theorem",
+      "statement": "∀ (e : OrzechowskiGroup.F ≃* OrzechowskiGroup.F) {g : OrzechowskiGroup.F}, g ≠ 1 → e g ≠ 1",
+      "deps": [
+        "OrzechowskiGroup.F"
+      ]
+    },
+    {
+      "id": "OrzechowskiGroup.word_lower_short",
+      "kind": "theorem",
+      "statement": "∀ {l : OrzechowskiGroup.F → ℝ} {p : OrzechowskiGroup.Parameters},\n  OrzechowskiGroup.Realizes l p →\n    ∀ (w : OrzechowskiGroup.Word),\n      FreeGroup.IsCyclicallyReduced w →\n        w ≠ [] →\n          p.β ≤ l (FreeGroup.mk w) ∧ (l (FreeGroup.mk w) < p.α → (OrzechowskiGroup.exponent 0) (FreeGroup.mk w) = 1)",
+      "deps": [
+        "OrzechowskiCyclic.mixed_bound",
+        "OrzechowskiCyclic.twiceLength",
+        "OrzechowskiGroup.F",
+        "OrzechowskiGroup.Letter",
+        "OrzechowskiGroup.Parameters",
+        "OrzechowskiGroup.Parameters.α",
+        "OrzechowskiGroup.Parameters.β",
+        "OrzechowskiGroup.Parameters.γ",
+        "OrzechowskiGroup.Parameters.δ",
+        "OrzechowskiGroup.Realizes",
+        "OrzechowskiGroup.Realizes.formula",
+        "OrzechowskiGroup.Realizes.pos",
+        "OrzechowskiGroup.Realizes.sorted",
+        "OrzechowskiGroup.Word",
+        "OrzechowskiGroup.exponent",
+        "OrzechowskiGroup.generatorBits",
+        "OrzechowskiGroup.noAExponent",
+        "OrzechowskiGroup.product_bounds",
+        "OrzechowskiGroup.pureWeight",
+        "OrzechowskiGroup.signBits"
+      ]
+    },
+    {
+      "id": "OrzechowskiGroup.zeroComm",
+      "kind": "theorem",
+      "statement": "OrzechowskiGroup.ZeroCharacters OrzechowskiGroup.comm",
+      "deps": [
+        "OrzechowskiGroup.F",
+        "OrzechowskiGroup.ZeroCharacters",
+        "OrzechowskiGroup.a",
+        "OrzechowskiGroup.b",
+        "OrzechowskiGroup.comm"
+      ]
+    },
+    {
+      "id": "OrzechowskiSplit.cyclic_cons",
+      "kind": "theorem",
+      "statement": "∀ {t : OrzechowskiGroup.Letter} {A : OrzechowskiGroup.Word},\n  FreeGroup.IsReduced (t :: A ++ [t]) → FreeGroup.IsCyclicallyReduced (t :: A)",
+      "deps": [
+        "OrzechowskiGroup.Letter",
+        "OrzechowskiGroup.Word"
+      ]
+    },
+    {
+      "id": "OrzechowskiSplit.cyclic_iff_square",
+      "kind": "theorem",
+      "statement": "∀ (w : OrzechowskiGroup.Word), FreeGroup.IsCyclicallyReduced w ↔ FreeGroup.IsReduced (w ++ w)",
+      "deps": [
+        "OrzechowskiGroup.Letter",
+        "OrzechowskiGroup.Word"
+      ]
+    },
+    {
+      "id": "OrzechowskiSplit.find_repeat",
+      "kind": "theorem",
+      "statement": "∀ (w : OrzechowskiGroup.Word), ¬List.Nodup w → ∃ P t A S, w = P ++ (t :: A ++ t :: S)",
+      "deps": [
+        "OrzechowskiGroup.Letter",
+        "OrzechowskiGroup.Word"
+      ]
+    },
+    {
+      "id": "OrzechowskiSplit.left_cyclic",
+      "kind": "theorem",
+      "statement": "∀ {t : OrzechowskiGroup.Letter} {A B : OrzechowskiGroup.Word},\n  FreeGroup.IsCyclicallyReduced (t :: A ++ t :: B) → FreeGroup.IsCyclicallyReduced (t :: A)",
+      "deps": [
+        "OrzechowskiGroup.Letter",
+        "OrzechowskiGroup.Word",
+        "OrzechowskiSplit.cyclic_cons"
+      ]
+    },
+    {
+      "id": "OrzechowskiSplit.length_rotated",
+      "kind": "theorem",
+      "statement": "∀ {w v : OrzechowskiGroup.Word} {l : OrzechowskiGroup.F → ℝ},\n  IsPseudoLength l → w ~r v → l (FreeGroup.mk w) = l (FreeGroup.mk v)",
+      "deps": [
+        "OrzechowskiGroup.F",
+        "OrzechowskiGroup.Letter",
+        "OrzechowskiGroup.Word",
+        "OrzechowskiSplit.rotated_conjugate"
+      ]
+    },
+    {
+      "id": "OrzechowskiSplit.rotate_cut",
+      "kind": "theorem",
+      "statement": "∀ {P S : OrzechowskiGroup.Word}, FreeGroup.IsCyclicallyReduced (P ++ S) → FreeGroup.IsCyclicallyReduced (S ++ P)",
+      "deps": [
+        "OrzechowskiGroup.Letter",
+        "OrzechowskiGroup.Word",
+        "OrzechowskiSplit.cyclic_iff_square"
+      ]
+    },
+    {
+      "id": "OrzechowskiSplit.rotated_conjugate",
+      "kind": "theorem",
+      "statement": "∀ {w v : OrzechowskiGroup.Word}, w ~r v → ∃ u, FreeGroup.mk w = u * FreeGroup.mk v * u⁻¹",
+      "deps": [
+        "OrzechowskiGroup.F",
+        "OrzechowskiGroup.Letter",
+        "OrzechowskiGroup.Word",
+        "OrzechowskiSplit.rotated_decompose"
+      ]
+    },
+    {
+      "id": "OrzechowskiSplit.rotated_cyclic",
+      "kind": "theorem",
+      "statement": "∀ {w v : OrzechowskiGroup.Word}, w ~r v → FreeGroup.IsCyclicallyReduced w → FreeGroup.IsCyclicallyReduced v",
+      "deps": [
+        "OrzechowskiGroup.Letter",
+        "OrzechowskiGroup.Word",
+        "OrzechowskiSplit.rotate_cut",
+        "OrzechowskiSplit.rotated_decompose"
+      ]
+    },
+    {
+      "id": "OrzechowskiSplit.rotated_decompose",
+      "kind": "theorem",
+      "statement": "∀ {w v : OrzechowskiGroup.Word}, w ~r v → ∃ P S, w = P ++ S ∧ v = S ++ P",
+      "deps": [
+        "OrzechowskiGroup.Letter",
+        "OrzechowskiGroup.Word"
+      ]
+    },
+    {
+      "id": "OrzechowskiSplit.split_repeat",
+      "kind": "theorem",
+      "statement": "∀ (w : OrzechowskiGroup.Word),\n  ¬List.Nodup w →\n    FreeGroup.IsCyclicallyReduced w →\n      ∃ t A B,\n        FreeGroup.IsCyclicallyReduced (t :: A) ∧\n          FreeGroup.IsCyclicallyReduced (t :: B) ∧\n            (t :: A).length < List.length w ∧\n              (t :: B).length < List.length w ∧ (A ++ FreeGroup.invRev B).length < List.length w ∧ w ~r t :: A ++ t :: B",
+      "deps": [
+        "OrzechowskiGroup.Letter",
+        "OrzechowskiGroup.Word",
+        "OrzechowskiSplit.find_repeat",
+        "OrzechowskiSplit.left_cyclic",
+        "OrzechowskiSplit.rotate_cut",
+        "OrzechowskiSplit.rotated_cyclic"
+      ]
+    },
+    {
+      "id": "OrzechowskiWeights.as_bar",
+      "kind": "theorem",
+      "statement": "∀ (x : OrzechowskiGroup.Letter),\n  OrzechowskiFromPublished.asGroup (OrzechowskiCost.bar x) = (OrzechowskiFromPublished.asGroup x)⁻¹",
+      "deps": [
+        "OrzechowskiCost.Letter",
+        "OrzechowskiCost.bar",
+        "OrzechowskiFromPublished.asGroup",
+        "OrzechowskiGroup.F",
+        "OrzechowskiGroup.Letter"
+      ]
+    },
+    {
+      "id": "OrzechowskiWeights.diagonal",
+      "kind": "theorem",
+      "statement": "∀ {l : F₂ → ℝ}, IsPurelyHyperbolic l → ∀ (x : OrzechowskiGroup.Letter), 0 < OrzechowskiWeights.edge l x x",
+      "deps": [
+        "OrzechowskiBasic.length_sq",
+        "OrzechowskiFromPublished.asGroup",
+        "OrzechowskiGroup.F",
+        "OrzechowskiGroup.Letter",
+        "OrzechowskiWeights.edge"
+      ]
+    },
+    {
+      "id": "OrzechowskiWeights.edge",
+      "kind": "def",
+      "statement": "(F₂ → ℝ) → OrzechowskiGroup.Letter → OrzechowskiGroup.Letter → ℝ",
+      "deps": [
+        "OrzechowskiFromPublished.asGroup",
+        "OrzechowskiGroup.F",
+        "OrzechowskiGroup.Letter"
+      ]
+    },
+    {
+      "id": "OrzechowskiWeights.edge_table",
+      "kind": "theorem",
+      "statement": "∀ {l : F₂ → ℝ},\n  IsPseudoLength l →\n    ∀ (x y : OrzechowskiGroup.Letter),\n      OrzechowskiWeights.edge l x y =\n        OrzechowskiWeights.table (l OrzechowskiGroup.a) (l OrzechowskiGroup.b)\n          (l (OrzechowskiGroup.a * OrzechowskiGroup.b)) (l (OrzechowskiGroup.a * OrzechowskiGroup.b⁻¹)) x y",
+      "deps": [
+        "OrzechowskiBasic.length_inv",
+        "OrzechowskiBasic.length_mul_comm",
+        "OrzechowskiBasic.length_one",
+        "OrzechowskiBasic.length_sq",
+        "OrzechowskiFromPublished.asGroup",
+        "OrzechowskiGroup.F",
+        "OrzechowskiGroup.Letter",
+        "OrzechowskiGroup.a",
+        "OrzechowskiGroup.b",
+        "OrzechowskiWeights.edge",
+        "OrzechowskiWeights.table"
+      ]
+    },
+    {
+      "id": "OrzechowskiWeights.inverse_pair",
+      "kind": "theorem",
+      "statement": "∀ {l : F₂ → ℝ},\n  IsPseudoLength l →\n    ∀ (x y : OrzechowskiGroup.Letter),\n      OrzechowskiWeights.edge l (OrzechowskiCost.bar x) (OrzechowskiCost.bar y) = OrzechowskiWeights.edge l x y",
+      "deps": [
+        "OrzechowskiBasic.length_inv",
+        "OrzechowskiBasic.length_mul_comm",
+        "OrzechowskiCost.bar",
+        "OrzechowskiFromPublished.asGroup",
+        "OrzechowskiGroup.F",
+        "OrzechowskiGroup.Letter",
+        "OrzechowskiWeights.as_bar",
+        "OrzechowskiWeights.edge"
+      ]
+    },
+    {
+      "id": "OrzechowskiWeights.nonnegative",
+      "kind": "theorem",
+      "statement": "∀ {l : F₂ → ℝ}, IsPseudoLength l → ∀ (x y : OrzechowskiGroup.Letter), 0 ≤ OrzechowskiWeights.edge l x y",
+      "deps": [
+        "OrzechowskiFromPublished.asGroup",
+        "OrzechowskiGroup.F",
+        "OrzechowskiGroup.Letter",
+        "OrzechowskiWeights.edge"
+      ]
+    },
+    {
+      "id": "OrzechowskiWeights.strict_turn",
+      "kind": "theorem",
+      "statement": "∀ {l : F₂ → ℝ},\n  IsPurelyHyperbolic l →\n    IsNormalized l →\n      ∀ (x y z : OrzechowskiGroup.Letter),\n        y ≠ x →\n          z ≠ OrzechowskiCost.bar x →\n            OrzechowskiWeights.edge l y z <\n              OrzechowskiWeights.edge l y (OrzechowskiCost.bar x) + OrzechowskiWeights.edge l x z",
+      "deps": [
+        "OrzechowskiCost.bar",
+        "OrzechowskiGroup.F",
+        "OrzechowskiGroup.Letter",
+        "OrzechowskiGroup.a",
+        "OrzechowskiGroup.b",
+        "OrzechowskiWeights.edge",
+        "OrzechowskiWeights.edge_table",
+        "OrzechowskiWeights.table",
+        "OrzechowskiWeights.table_strict"
+      ]
+    },
+    {
+      "id": "OrzechowskiWeights.symmetric",
+      "kind": "theorem",
+      "statement": "∀ {l : F₂ → ℝ},\n  IsPseudoLength l → ∀ (x y : OrzechowskiGroup.Letter), OrzechowskiWeights.edge l x y = OrzechowskiWeights.edge l y x",
+      "deps": [
+        "OrzechowskiBasic.length_mul_comm",
+        "OrzechowskiFromPublished.asGroup",
+        "OrzechowskiGroup.Letter",
+        "OrzechowskiWeights.edge"
+      ]
+    },
+    {
+      "id": "OrzechowskiWeights.table",
+      "kind": "def",
+      "statement": "ℝ → ℝ → ℝ → ℝ → OrzechowskiGroup.Letter → OrzechowskiGroup.Letter → ℝ",
+      "deps": [
+        "OrzechowskiGroup.Letter"
+      ]
+    },
+    {
+      "id": "OrzechowskiWeights.table_strict",
+      "kind": "theorem",
+      "statement": "∀ {α β γ δ : ℝ},\n  0 < β →\n    β ≤ α →\n      γ = α + β ∧ δ < γ ∧ α ≤ δ ∨ γ = δ ∧ α + β ≤ γ →\n        ∀ (x y z : OrzechowskiGroup.Letter),\n          y ≠ x →\n            z ≠ OrzechowskiCost.bar x →\n              OrzechowskiWeights.table α β γ δ y z <\n                OrzechowskiWeights.table α β γ δ y (OrzechowskiCost.bar x) + OrzechowskiWeights.table α β γ δ x z",
+      "deps": [
+        "OrzechowskiCost.Letter",
+        "OrzechowskiCost.bar",
+        "OrzechowskiGroup.Letter",
+        "OrzechowskiWeights.table"
+      ]
+    },
+    {
+      "id": "OrzechowskiWeights.turn",
+      "kind": "theorem",
+      "statement": "∀ {l : F₂ → ℝ},\n  IsPurelyHyperbolic l →\n    IsNormalized l →\n      ∀ (x y z : OrzechowskiGroup.Letter),\n        OrzechowskiWeights.edge l y z ≤\n          OrzechowskiWeights.edge l y (OrzechowskiCost.bar x) + OrzechowskiWeights.edge l x z",
+      "deps": [
+        "OrzechowskiCost.bar",
+        "OrzechowskiGroup.Letter",
+        "OrzechowskiWeights.edge",
+        "OrzechowskiWeights.nonnegative",
+        "OrzechowskiWeights.strict_turn"
+      ]
+    }
+  ],
+  "premises": [
+    "Add",
+    "AddCommGroup.toAddCommMonoid",
+    "AddCommGroup.toAddGroup",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid.toAddCommSemigroup",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.addLeftReflectLE_of_addLeftMono",
+    "AddGroup.toSubNegMonoid",
+    "AddGroup.toSubtractionMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoid.toNSMul",
+    "AddMonoidWithOne",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.bne_false",
+    "Bool.bne_true",
+    "Bool.casesOn",
+    "Bool.cond_self",
+    "Bool.ctorIdx",
+    "Bool.false",
+    "Bool.false_eq_true",
+    "Bool.fintype",
+    "Bool.not",
+    "Bool.not_false",
+    "Bool.not_ne_self",
+    "Bool.not_not",
+    "Bool.not_true",
+    "Bool.true",
+    "Bool.true_eq_false",
+    "Bool.xor",
+    "Bracket.bracket",
+    "CharP.cast_eq_zero",
+    "CharP.ofCharZero",
+    "Classical.byContradiction",
+    "Classical.not_forall",
+    "Classical.not_not",
+    "Classical.not_not._simp_2",
+    "CommMonoid.toMonoid",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemiring.toSemiring",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "DFunLike.coe",
+    "DFunLike.congr_fun",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.casesOn",
+    "Decidable.decide",
+    "DecidablePred",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DivInvMonoid",
+    "DivInvMonoid.toDiv",
+    "DivInvMonoid.toInv",
+    "DivInvMonoid.toMonoid",
+    "DivInvMonoid.toZPow",
+    "DivInvOneMonoid.toInvOneClass",
+    "DivisionMonoid",
+    "DivisionMonoid.toDivInvMonoid",
+    "DivisionMonoid.toDivInvOneMonoid",
+    "DivisionMonoid.toInvolutiveInv",
+    "DivisionRing.toDivInvMonoid",
+    "DivisionRing.toRing",
+    "DivisionSemiring.toGroupWithZero",
+    "DivisionSemiring.toSemiring",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.casesOn",
+    "Eq.ge",
+    "Eq.le",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Equiv",
+    "Equiv.Perm",
+    "Equiv.injective",
+    "Equiv.instEquivLike",
+    "Equiv.mk",
+    "EquivLike.toFunLike",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "ExistsUnique",
+    "False",
+    "False.elim",
+    "Field.toCommRing",
+    "Field.toDivisionRing",
+    "Field.toSemifield",
+    "Fin",
+    "Fin.addCommGroup",
+    "Fin.castSucc",
+    "Fin.elim0",
+    "Fin.ext",
+    "Fin.fintype",
+    "Fin.instAdd",
+    "Fin.instCommMonoid",
+    "Fin.instLawfulEqOrd",
+    "Fin.instLinearOrder",
+    "Fin.instNeZeroHAddNatOfNat_mathlib_1",
+    "Fin.instNonUnitalCommRing",
+    "Fin.instOfNat",
+    "Fin.instSub",
+    "Fin.isEmpty'",
+    "Fin.isLt",
+    "Fin.last",
+    "Fin.mk",
+    "Fin.neZero",
+    "Fin.neg",
+    "Fin.succ",
+    "Fin.sum_ofFn",
+    "Fin.sum_univ_castSucc",
+    "Fin.sum_univ_four",
+    "Fin.sum_univ_one",
+    "Fin.sum_univ_succ",
+    "Fin.sum_univ_two",
+    "Fin.val",
+    "Fin.val_eq_zero",
+    "Fin.val_lt_last",
+    "Finset",
+    "Finset.card",
+    "Finset.card_le_card",
+    "Finset.card_pair",
+    "Finset.eq_empty_iff_forall_notMem",
+    "Finset.filter",
+    "Finset.filter_congr",
+    "Finset.instEmptyCollection",
+    "Finset.instInsert",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.mem_filter",
+    "Finset.mem_filter._simp_1",
+    "Finset.mem_insert",
+    "Finset.mem_singleton",
+    "Finset.mem_univ",
+    "Finset.mem_univ._simp_1",
+    "Finset.sum",
+    "Finset.sum_add_distrib",
+    "Finset.sum_congr",
+    "Finset.sum_const",
+    "Finset.sum_eq_zero",
+    "Finset.sum_filter",
+    "Finset.sum_ite_irrel",
+    "Finset.sum_le_sum",
+    "Finset.sum_neg'",
+    "Finset.sum_pos'",
+    "Finset.univ",
+    "Finset.univ_eq_empty",
+    "Fintype",
+    "Fintype.card",
+    "Fintype.card_fin",
+    "Fintype.card_prod",
+    "Fintype.complete",
+    "Fintype.decidableForallFintype",
+    "Fintype.elems",
+    "FloorRing.toFloorSemiring",
+    "FloorSemiring.instCharZero",
+    "FreeGroup",
+    "FreeGroup.IsCyclicallyReduced",
+    "FreeGroup.IsCyclicallyReduced.flatten_replicate",
+    "FreeGroup.IsReduced",
+    "FreeGroup.IsReduced.reduce_eq",
+    "FreeGroup.Red",
+    "FreeGroup.Red.Step",
+    "FreeGroup.Red.Step.casesOn",
+    "FreeGroup.Red.Step.not",
+    "FreeGroup.Red.length_le",
+    "FreeGroup.ext_hom",
+    "FreeGroup.instDecidableEq",
+    "FreeGroup.instGroup",
+    "FreeGroup.instInv",
+    "FreeGroup.instMul",
+    "FreeGroup.instOne",
+    "FreeGroup.invRev",
+    "FreeGroup.invRev_cons",
+    "FreeGroup.invRev_empty",
+    "FreeGroup.invRev_length",
+    "FreeGroup.inv_mk",
+    "FreeGroup.isReduced_cons_cons",
+    "FreeGroup.isReduced_iff_reduce_eq",
+    "FreeGroup.isReduced_toWord",
+    "FreeGroup.lift",
+    "FreeGroup.lift_apply_of",
+    "FreeGroup.mk",
+    "FreeGroup.mk_toWord",
+    "FreeGroup.mul_mk",
+    "FreeGroup.of",
+    "FreeGroup.one_eq_mk",
+    "FreeGroup.reduce",
+    "FreeGroup.reduce.idem",
+    "FreeGroup.reduce.red",
+    "FreeGroup.reduce.self",
+    "FreeGroup.reduceCyclically",
+    "FreeGroup.reduceCyclically.conj_conjugator_reduceCyclically",
+    "FreeGroup.reduceCyclically.conjugator",
+    "FreeGroup.reduceCyclically.cons_append",
+    "FreeGroup.reduceCyclically.isCyclicallyReduced",
+    "FreeGroup.reduceCyclically.nil",
+    "FreeGroup.reduceCyclically.singleton",
+    "FreeGroup.toWord",
+    "Function.Injective",
+    "Function.Injective.ne",
+    "Function.comp",
+    "Function.iterate_succ_apply'",
+    "GT.gt",
+    "GetElem.getElem",
+    "GetElem.getElem.congr_simp",
+    "Group.toDivInvMonoid",
+    "Group.toDivisionMonoid",
+    "GroupWithZero.toDivInvMonoid",
+    "GroupWithZero.toDivisionMonoid",
+    "GroupWithZero.toMonoidWithZero",
+    "HAdd.hAdd",
+    "HAppend.hAppend",
+    "HDiv.hDiv",
+    "HEq",
+    "HEq.refl",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSMul.hSMul",
+    "HSub.hSub",
+    "HasDistribNeg.toInvolutiveNeg",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.of_eq",
+    "Insert.insert",
+    "Int",
+    "Int.add_one_le_iff",
+    "Int.add_one_le_of_lt",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddCommMonoid",
+    "Int.instAddGroup",
+    "Int.instAddLeftMono",
+    "Int.instAddMonoid",
+    "Int.instCharZero",
+    "Int.instCommRing",
+    "Int.instCommSemiring",
+    "Int.instConditionallyCompleteLinearOrder",
+    "Int.instDecidableEq",
+    "Int.instIsOrderedAddMonoid",
+    "Int.instIsStrictOrderedRing",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instMul",
+    "Int.instNegInt",
+    "Int.instNontrivial",
+    "Int.instRing",
+    "Int.instSemiring",
+    "Int.instStarOrderedRing",
+    "Int.instStarRing",
+    "Int.instSub",
+    "Int.mul_neg",
+    "Int.natCast_add",
+    "Int.natCast_nonneg",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "Inv.inv",
+    "InvOneClass.toInv",
+    "InvOneClass.toOne",
+    "InvolutiveInv.toInv",
+    "IsLeftCancelAdd.addLeftStrictMono_of_addLeftMono",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsOrderedRing.toMulPosMono",
+    "IsStrictOrderedRing.toIsOrderedCancelAddMonoid",
+    "IsStrictOrderedRing.toMulPosStrictMono",
+    "IsStrictOrderedRing.toPosMulStrictMono",
+    "LE.le",
+    "LE.le.antisymm",
+    "LE.le.eq_or_lt",
+    "LE.le.trans",
+    "LT.lt",
+    "LT.lt.le",
+    "Lattice.toSemilatticeInf",
+    "Lattice.toSemilatticeSup",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "LinearOrder.toMax",
+    "LinearOrder.toMin",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "List",
+    "List.IsChain",
+    "List.IsChain.singleton._simp_1",
+    "List.IsRotated",
+    "List.Mem",
+    "List.Mem.casesOn",
+    "List.Mem.head",
+    "List.Mem.tail",
+    "List.Nodup",
+    "List.Nodup.length_le_card",
+    "List.append_assoc",
+    "List.append_nil",
+    "List.append_of_mem",
+    "List.below",
+    "List.bidirectionalRec",
+    "List.brecOn",
+    "List.casesOn",
+    "List.cons",
+    "List.cons.noConfusion",
+    "List.ctorIdx",
+    "List.drop",
+    "List.finRange",
+    "List.flatten",
+    "List.get",
+    "List.getLast",
+    "List.getLast?",
+    "List.getLast?_cons_cons",
+    "List.getLast?_eq_some_getLast",
+    "List.getLast_eq_getElem",
+    "List.getLast_eq_getElem._proof_3",
+    "List.head",
+    "List.head?",
+    "List.head?_eq_some_head",
+    "List.head_eq_getElem",
+    "List.instAppend",
+    "List.instDecidableEqNil",
+    "List.instDecidableMemOfLawfulBEq",
+    "List.instGetElemNatLtLength",
+    "List.instMembership",
+    "List.isChain_append",
+    "List.isChain_cons_cons._simp_1",
+    "List.isChain_iff_getElem",
+    "List.isChain_iff_getElem._proof_2",
+    "List.isRotated_append",
+    "List.isRotated_iff_mod",
+    "List.length",
+    "List.length_append",
+    "List.length_eq_zero_iff._simp_1",
+    "List.length_map",
+    "List.length_pos_iff",
+    "List.length_reverse",
+    "List.map",
+    "List.map_append",
+    "List.map_cons",
+    "List.map_nil",
+    "List.nil",
+    "List.nil_append",
+    "List.nodupDecidable",
+    "List.nodup_cons",
+    "List.nodup_nil._simp_1",
+    "List.ofFn",
+    "List.ofFn_getElem_eq_map",
+    "List.ofFn_getElem_eq_map._proof_2",
+    "List.prod",
+    "List.rec",
+    "List.replicate",
+    "List.reverse",
+    "List.reverse_append",
+    "List.rotate",
+    "List.rotate_eq_drop_append_take",
+    "List.sum",
+    "List.take",
+    "List.take_append_drop",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNNRat.to_isNat",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_isNNRat",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne'",
+    "Mathlib.Meta.NormNum.instAtLeastTwo",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_le_true",
+    "Mathlib.Meta.NormNum.isInt_lt_true",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isNNRat_div",
+    "Mathlib.Meta.NormNum.isNNRat_inv_pos",
+    "Mathlib.Meta.NormNum.isNNRat_mul",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_le_true",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.Positivity.pos_of_isNat",
+    "Mathlib.Tactic.Abel.const_add_termg",
+    "Mathlib.Tactic.Abel.subst_into_addg",
+    "Mathlib.Tactic.Abel.subst_into_negg",
+    "Mathlib.Tactic.Abel.term_add_termg",
+    "Mathlib.Tactic.Abel.term_atomg",
+    "Mathlib.Tactic.Abel.term_neg",
+    "Mathlib.Tactic.Abel.termg",
+    "Mathlib.Tactic.Abel.unfold_sub",
+    "Mathlib.Tactic.Abel.zero_termg",
+    "Mathlib.Tactic.CancelDenoms.add_subst",
+    "Mathlib.Tactic.CancelDenoms.div_subst",
+    "Mathlib.Tactic.CancelDenoms.mul_subst",
+    "Mathlib.Tactic.CancelDenoms.sub_subst",
+    "Mathlib.Tactic.Group._zpow_trick_one",
+    "Mathlib.Tactic.Linarith.add_lt_of_le_of_neg",
+    "Mathlib.Tactic.Linarith.add_lt_of_neg_of_le",
+    "Mathlib.Tactic.Linarith.add_neg",
+    "Mathlib.Tactic.Linarith.add_nonpos",
+    "Mathlib.Tactic.Linarith.eq_of_eq_of_eq",
+    "Mathlib.Tactic.Linarith.eq_of_not_lt_of_not_gt",
+    "Mathlib.Tactic.Linarith.le_of_eq_of_le",
+    "Mathlib.Tactic.Linarith.le_of_le_of_eq",
+    "Mathlib.Tactic.Linarith.lt_irrefl",
+    "Mathlib.Tactic.Linarith.lt_of_eq_of_lt",
+    "Mathlib.Tactic.Linarith.lt_of_lt_of_eq",
+    "Mathlib.Tactic.Linarith.mul_eq",
+    "Mathlib.Tactic.Linarith.mul_neg",
+    "Mathlib.Tactic.Linarith.mul_nonpos",
+    "Mathlib.Tactic.Linarith.sub_neg_of_lt",
+    "Mathlib.Tactic.Linarith.sub_nonpos_of_le",
+    "Mathlib.Tactic.Linarith.without_one_mul",
+    "Mathlib.Tactic.Linarith.zero_lt_one",
+    "Mathlib.Tactic.Push.not_and_eq",
+    "Mathlib.Tactic.Push.not_exists._simp_1",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Matrix.cons_val_fin_one",
+    "Matrix.vecCons",
+    "Matrix.vecEmpty",
+    "Max.max",
+    "Membership.mem",
+    "Min.min",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "Monoid.toSemigroup",
+    "MonoidHom",
+    "MonoidHom.comp",
+    "MonoidHom.id",
+    "MonoidHom.id_apply",
+    "MonoidHom.instFunLike",
+    "MonoidHom.instMonoidHomClass",
+    "MonoidHom.map_mul",
+    "MonoidHomClass.toMulHomClass",
+    "MonoidHomClass.toOneHomClass",
+    "MonoidWithZero.toMulZeroOneClass",
+    "Mul",
+    "MulEquiv",
+    "MulEquiv.apply_symm_apply",
+    "MulEquiv.injective",
+    "MulEquiv.instEquivLike",
+    "MulEquiv.instMulEquivClass",
+    "MulEquiv.map_inv",
+    "MulEquiv.map_one",
+    "MulEquiv.mk",
+    "MulEquiv.refl",
+    "MulEquiv.symm",
+    "MulEquiv.toMonoidHom",
+    "MulEquiv.trans",
+    "MulEquivClass.instMonoidHomClass",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulPosReflectLE.toMulPosReflectLT",
+    "MulPosStrictMono.toMulPosReflectLE",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toMul",
+    "MulZeroClass.toZero",
+    "MulZeroClass.zero_mul",
+    "MulZeroOneClass.toMulOneClass",
+    "MulZeroOneClass.toMulZeroClass",
+    "Multiplicative",
+    "Multiplicative.commGroup",
+    "Multiplicative.divisionMonoid",
+    "Multiplicative.group",
+    "Multiplicative.monoid",
+    "Multiplicative.mul",
+    "Multiplicative.mulOneClass",
+    "Multiplicative.ofAdd",
+    "Multiplicative.toAdd",
+    "NPow.toPow",
+    "NSMul.toSMul",
+    "Nat",
+    "Nat.AtLeastTwo",
+    "Nat.ble",
+    "Nat.casesAuxOn",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_le._simp_1",
+    "Nat.cast_nonneg'",
+    "Nat.cast_one",
+    "Nat.cast_succ",
+    "Nat.cast_zero",
+    "Nat.decLt",
+    "Nat.decidableExistsFin",
+    "Nat.decidableForallFin",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCharZero",
+    "Nat.instCommSemiring",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNoMaxOrder",
+    "Nat.instOne",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSuccAddOrder",
+    "Nat.iterate",
+    "Nat.le_of_lt",
+    "Nat.le_of_not_lt",
+    "Nat.le_refl",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.mul",
+    "Nat.ofNat_pos._simp_1",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.strong_induction_on",
+    "Nat.succ",
+    "Ne",
+    "Ne.symm",
+    "NeZero",
+    "NeZero.mk",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocRing.toHasDistribNeg",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "NonUnitalNonAssocSemiring.toMulZeroClass",
+    "Not",
+    "Not.intro",
+    "OMA.S_arxiv_2504_18108.F₂",
+    "OMA.S_arxiv_2504_18108.IsNormalized",
+    "OMA.S_arxiv_2504_18108.IsNormalized._proof_1",
+    "OMA.S_arxiv_2504_18108.IsPseudoLength",
+    "OMA.S_arxiv_2504_18108.IsPurelyHyperbolic",
+    "OfNat.ofNat",
+    "OfNat.ofNat_ne_zero._simp_1",
+    "One.toOfNat1",
+    "Option",
+    "Option.instMembership",
+    "Option.mem_def._simp_1",
+    "Option.mem_some_iff",
+    "Option.none",
+    "Option.some",
+    "Option.some.injEq",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "Ord.compare",
+    "Order.add_one_le_iff._simp_1",
+    "PartialOrder.toPreorder",
+    "PosMulReflectLE.toPosMulReflectLT",
+    "PosMulStrictMono.toPosMulReflectLE",
+    "Preorder",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.casesOn",
+    "Prod.ext",
+    "Prod.fst",
+    "Prod.instLawfulBEq",
+    "Prod.mk",
+    "Prod.mk.eta",
+    "Prod.snd",
+    "Real",
+    "Real.commRing",
+    "Real.decidableEq",
+    "Real.decidableLE",
+    "Real.decidableLT",
+    "Real.instAdd",
+    "Real.instAddCommGroup",
+    "Real.instAddCommMonoid",
+    "Real.instAddCommSemigroup",
+    "Real.instAddGroup",
+    "Real.instAddMonoid",
+    "Real.instAddSemigroup",
+    "Real.instArchimedean",
+    "Real.instCommSemiring",
+    "Real.instDivInvMonoid",
+    "Real.instField",
+    "Real.instFloorRing",
+    "Real.instIsOrderedAddMonoid",
+    "Real.instIsOrderedRing",
+    "Real.instIsStrictOrderedRing",
+    "Real.instLE",
+    "Real.instLT",
+    "Real.instMax",
+    "Real.instMin",
+    "Real.instMul",
+    "Real.instNatCast",
+    "Real.instNontrivial",
+    "Real.instOne",
+    "Real.instPreorder",
+    "Real.instRing",
+    "Real.instSub",
+    "Real.instZero",
+    "Real.instZeroLEOneClass",
+    "Real.linearOrder",
+    "Real.partialOrder",
+    "Real.semiring",
+    "Relation.ReflTransGen",
+    "Relation.ReflTransGen.rec",
+    "Right.add_pos_of_nonneg_of_pos",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "Semifield.toDivisionSemiring",
+    "Semigroup",
+    "Semigroup.toMul",
+    "SemilatticeInf.toMin",
+    "SemilatticeInf.toPartialOrder",
+    "SemilatticeSup.toMax",
+    "Semiring.toMonoid",
+    "Semiring.toNonAssocSemiring",
+    "SetLike.instMembership",
+    "Singleton.singleton",
+    "StarOrderedRing.toIsOrderedRing",
+    "Std.LawfulBCmp.toLawfulBEqCmp",
+    "Std.LawfulBEqOrd.lawfulBEq",
+    "Std.le_refl._simp_1",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toNeg",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Trans.trans",
+    "True",
+    "Unit",
+    "Unit.unit",
+    "ZPow.toPow",
+    "Zero",
+    "Zero.ofOfNat0",
+    "Zero.toOfNat0",
+    "absurd",
+    "add_assoc",
+    "add_comm",
+    "add_nonneg",
+    "add_pos",
+    "add_zero",
+    "and_self",
+    "binderNameHint",
+    "bne",
+    "bne_self_eq_false",
+    "cast",
+    "coe_finRotate",
+    "commutatorElement",
+    "cond",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "covariant_swap_add_of_covariant_add",
+    "decide_eq_true",
+    "dite",
+    "div_lt_iff₀",
+    "eq_false",
+    "eq_false'",
+    "eq_of_heq",
+    "eq_self",
+    "eq_true",
+    "exists_nat_gt",
+    "finCycle",
+    "finCycle_apply",
+    "finCycle_eq_finRotate_iterate",
+    "finRotate",
+    "finRotate_apply",
+    "finRotate_last",
+    "finRotate_of_lt",
+    "forall_congr",
+    "forall_eq'._simp_1",
+    "forall_prop_decidable",
+    "funext",
+    "id",
+    "if_false",
+    "if_neg",
+    "if_pos",
+    "if_true",
+    "imp_false._simp_1",
+    "imp_self._simp_1",
+    "implies_congr",
+    "implies_congr_ctx",
+    "implies_true",
+    "inferInstance",
+    "instAddNat",
+    "instBEqOfDecidableEq",
+    "instBEqProd",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqFin",
+    "instDecidableEqMultiplicative",
+    "instDecidableEqNat",
+    "instDecidableEqProd",
+    "instDecidableFalse",
+    "instDecidableNot",
+    "instDecidableTrue",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instFintypeProd",
+    "instHAdd",
+    "instHAppendOfAppend",
+    "instHDiv",
+    "instHMul",
+    "instHPow",
+    "instHSMul",
+    "instHSub",
+    "instIsLeftCancelAddOfAddLeftReflectLE",
+    "instLENat",
+    "instLTNat",
+    "instLawfulBCmpCompare_mathlib",
+    "instLawfulBEqBool",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instNeZeroNatHAdd_1",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instOneMonoidHom",
+    "instOneMultiplicativeOfZero",
+    "instOrdFin",
+    "instReflLe",
+    "instSubNat",
+    "instTransEq",
+    "instTransEq_1",
+    "instTransLE",
+    "inv_inv",
+    "inv_mul_cancel",
+    "inv_mul_cancel_left",
+    "inv_mul_cancel_right",
+    "inv_one",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "le_antisymm",
+    "le_max_left",
+    "le_max_right",
+    "le_min",
+    "le_of_eq",
+    "le_of_le_of_eq",
+    "le_of_not_ge",
+    "le_of_not_gt",
+    "le_refl",
+    "le_rfl",
+    "le_total",
+    "lt_of_le_of_lt",
+    "lt_of_le_of_ne",
+    "lt_of_not_ge",
+    "lt_self_iff_false._simp_1",
+    "map_inv",
+    "map_mul",
+    "map_one",
+    "max_add_min",
+    "max_eq_left",
+    "max_eq_right",
+    "max_le",
+    "max_self",
+    "min_comm",
+    "min_eq_left",
+    "min_eq_right",
+    "mul_assoc",
+    "mul_inv_cancel",
+    "mul_inv_cancel_comm",
+    "mul_inv_cancel_left",
+    "mul_inv_cancel_right",
+    "mul_inv_rev",
+    "mul_ite",
+    "mul_le_mul_of_nonneg_right",
+    "mul_nonneg_iff_of_pos_left._simp_1",
+    "mul_one",
+    "mul_pos",
+    "mul_pos_iff_of_pos_left._simp_1",
+    "mul_zpow_neg_one",
+    "ne_comm",
+    "ne_self_iff_false",
+    "neg_add_cancel",
+    "neg_eq_zero",
+    "neg_neg",
+    "neg_neg_of_pos",
+    "neg_zero",
+    "noConfusion_of_Nat",
+    "nonpos_iff_eq_zero._simp_1",
+    "not_false_eq_true",
+    "not_le._simp_1",
+    "not_lt._simp_1",
+    "not_lt_of_ge",
+    "not_lt_zero._simp_1",
+    "not_true_eq_false",
+    "nsmul_eq_mul",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_mul",
+    "one_ne_zero._simp_1",
+    "pos_add_self_iff._simp_1",
+    "pow_one",
+    "pow_succ",
+    "pow_zero",
+    "propext",
+    "rfl",
+    "sub_eq_zero_of_eq",
+    "sub_zero",
+    "toAdd_mul",
+    "true_and",
+    "zero_add",
+    "zero_ne_one._simp_1",
+    "zero_nsmul",
+    "zpow_mul",
+    "zpow_neg_one",
+    "zpow_one",
+    "zpow_zero"
+  ]
+}
