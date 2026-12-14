@@ -1,0 +1,2642 @@
+{
+  "proofId": "arxiv-2203.14815",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.disproof",
+  "nodes": [
+    {
+      "id": "JSantalo.BoxRow",
+      "kind": "other",
+      "statement": "Type",
+      "deps": [
+        "JSantalo.BoxRow.mk"
+      ]
+    },
+    {
+      "id": "JSantalo.BoxRow.edge",
+      "kind": "def",
+      "statement": "BoxRow → Fin 4 → Fin 16",
+      "deps": [
+        "JSantalo.BoxRow"
+      ]
+    },
+    {
+      "id": "JSantalo.BoxRow.hi",
+      "kind": "def",
+      "statement": "BoxRow → ℤ",
+      "deps": [
+        "JSantalo.BoxRow"
+      ]
+    },
+    {
+      "id": "JSantalo.BoxRow.lo",
+      "kind": "def",
+      "statement": "BoxRow → ℤ",
+      "deps": [
+        "JSantalo.BoxRow"
+      ]
+    },
+    {
+      "id": "JSantalo.BoxRow.mk",
+      "kind": "other",
+      "statement": "ℤ → ℤ → (Fin 4 → Fin 16) → BoxRow",
+      "deps": [
+        "JSantalo.BoxRow"
+      ]
+    },
+    {
+      "id": "JSantalo.E",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "JSantalo.affine_bound_hull",
+      "kind": "theorem",
+      "statement": "∀ (A B C M : ℝ) {s : Set E}, (∀ x ∈ s, A * x 0 + B * x 1 + C ≤ M) → ∀ x ∈ (convexHull ℝ) s, A * x 0 + B * x 1 + C ≤ M",
+      "deps": [
+        "JSantalo.E"
+      ]
+    },
+    {
+      "id": "JSantalo.areaNumerator",
+      "kind": "def",
+      "statement": "Fin 4 → ℤ",
+      "deps": []
+    },
+    {
+      "id": "JSantalo.area_sum_body_0",
+      "kind": "theorem",
+      "statement": "∑ r, (upper 0 r - lower 0 r) = areaNumerator 0",
+      "deps": [
+        "JSantalo.areaNumerator",
+        "JSantalo.lower",
+        "JSantalo.upper"
+      ]
+    },
+    {
+      "id": "JSantalo.area_sum_body_1",
+      "kind": "theorem",
+      "statement": "∑ r, (upper 1 r - lower 1 r) = areaNumerator 1",
+      "deps": [
+        "JSantalo.areaNumerator",
+        "JSantalo.lower",
+        "JSantalo.upper"
+      ]
+    },
+    {
+      "id": "JSantalo.area_sum_body_2",
+      "kind": "theorem",
+      "statement": "∑ r, (upper 2 r - lower 2 r) = areaNumerator 2",
+      "deps": [
+        "JSantalo.areaNumerator",
+        "JSantalo.lower",
+        "JSantalo.upper"
+      ]
+    },
+    {
+      "id": "JSantalo.area_sum_body_3",
+      "kind": "theorem",
+      "statement": "∑ r, (upper 3 r - lower 3 r) = areaNumerator 3",
+      "deps": [
+        "JSantalo.areaNumerator",
+        "JSantalo.lower",
+        "JSantalo.upper"
+      ]
+    },
+    {
+      "id": "JSantalo.area_sum_checked",
+      "kind": "theorem",
+      "statement": "∀ (b : Fin 4), ∑ r, (upper b r - lower b r) = areaNumerator b",
+      "deps": [
+        "JSantalo.areaNumerator",
+        "JSantalo.area_sum_body_0",
+        "JSantalo.area_sum_body_1",
+        "JSantalo.area_sum_body_2",
+        "JSantalo.area_sum_body_3",
+        "JSantalo.lower",
+        "JSantalo.upper"
+      ]
+    },
+    {
+      "id": "JSantalo.areas_nonnegative",
+      "kind": "theorem",
+      "statement": "∀ (b : Fin 4), 0 ≤ ↑(areaNumerator b) / 16384",
+      "deps": [
+        "JSantalo.areaNumerator"
+      ]
+    },
+    {
+      "id": "JSantalo.ball3",
+      "kind": "def",
+      "statement": "Set E",
+      "deps": [
+        "JSantalo.E"
+      ]
+    },
+    {
+      "id": "JSantalo.ball3_volume_upper",
+      "kind": "theorem",
+      "statement": "volume ball3 ≤ ENNReal.ofReal (71 / 20)",
+      "deps": [
+        "JSantalo.E",
+        "JSantalo.ball3",
+        "JSantalo.ball_cover",
+        "JSantalo.outerBox",
+        "JSantalo.outer_sum"
+      ]
+    },
+    {
+      "id": "JSantalo.ball_cover",
+      "kind": "theorem",
+      "statement": "ball3 ⊆ (⋃ r, outerBox true r) ∪ ⋃ r, outerBox false r",
+      "deps": [
+        "JSantalo.E",
+        "JSantalo.ball3",
+        "JSantalo.grid_bracket",
+        "JSantalo.height",
+        "JSantalo.outerBox",
+        "JSantalo.outer_height"
+      ]
+    },
+    {
+      "id": "JSantalo.bodies_symmetric_convex",
+      "kind": "theorem",
+      "statement": "∀ (b : Fin 4), OMA.S_arxiv_2203_14815.SymmetricConvexBody (body b)",
+      "deps": [
+        "JSantalo.E",
+        "JSantalo.body",
+        "JSantalo.body_interior",
+        "JSantalo.hull_neg",
+        "JSantalo.symmIndex",
+        "JSantalo.vertex",
+        "JSantalo.vertex_symmetry"
+      ]
+    },
+    {
+      "id": "JSantalo.body",
+      "kind": "def",
+      "statement": "Fin 4 → Set E",
+      "deps": [
+        "JSantalo.E",
+        "JSantalo.vertex"
+      ]
+    },
+    {
+      "id": "JSantalo.body_interior",
+      "kind": "theorem",
+      "statement": "∀ (b : Fin 4), (interior (body b)).Nonempty",
+      "deps": [
+        "JSantalo.E",
+        "JSantalo.body",
+        "JSantalo.center_row_positive",
+        "JSantalo.interior_nonempty_of_rectangle",
+        "JSantalo.lower",
+        "JSantalo.row_rectangle_subset",
+        "JSantalo.upper"
+      ]
+    },
+    {
+      "id": "JSantalo.body_polarity",
+      "kind": "theorem",
+      "statement": "∀ {a b c d : E}, a ∈ body 0 → b ∈ body 1 → c ∈ body 2 → d ∈ body 3 → pairing a b c d ≤ 4",
+      "deps": [
+        "JSantalo.E",
+        "JSantalo.body",
+        "JSantalo.pairing",
+        "JSantalo.pairing_bound_hulls",
+        "JSantalo.pairing_vertices",
+        "JSantalo.vertex"
+      ]
+    },
+    {
+      "id": "JSantalo.body_volume_lower",
+      "kind": "theorem",
+      "statement": "∀ (b : Fin 4), ENNReal.ofReal (↑(areaNumerator b) / 16384) ≤ volume (body b)",
+      "deps": [
+        "JSantalo.BoxRow.edge",
+        "JSantalo.E",
+        "JSantalo.areaNumerator",
+        "JSantalo.area_sum_checked",
+        "JSantalo.body",
+        "JSantalo.boxRow",
+        "JSantalo.boxes_checked",
+        "JSantalo.cornerInt",
+        "JSantalo.lower",
+        "JSantalo.nextVertex",
+        "JSantalo.rectangles_lower_bound",
+        "JSantalo.row_subset",
+        "JSantalo.triangleCheck",
+        "JSantalo.upper",
+        "JSantalo.verticesInt"
+      ]
+    },
+    {
+      "id": "JSantalo.body_zero",
+      "kind": "theorem",
+      "statement": "∀ (b : Fin 4), 0 ∈ body b",
+      "deps": [
+        "JSantalo.E",
+        "JSantalo.body",
+        "JSantalo.hull_zero",
+        "JSantalo.symmIndex",
+        "JSantalo.vertex",
+        "JSantalo.vertex_symmetry"
+      ]
+    },
+    {
+      "id": "JSantalo.boxCheck",
+      "kind": "def",
+      "statement": "Fin 4 → Fin 280 → Prop",
+      "deps": [
+        "JSantalo.BoxRow.edge",
+        "JSantalo.boxRow",
+        "JSantalo.cornerInt",
+        "JSantalo.lower",
+        "JSantalo.nextVertex",
+        "JSantalo.triangleCheck",
+        "JSantalo.upper",
+        "JSantalo.verticesInt"
+      ]
+    },
+    {
+      "id": "JSantalo.boxData",
+      "kind": "def",
+      "statement": "Fin 4 → Fin 14 → Fin 20 → BoxRow",
+      "deps": [
+        "JSantalo.BoxRow",
+        "JSantalo.BoxRow.mk"
+      ]
+    },
+    {
+      "id": "JSantalo.boxRow",
+      "kind": "def",
+      "statement": "Fin 4 → Fin 280 → BoxRow",
+      "deps": [
+        "JSantalo.BoxRow",
+        "JSantalo.boxData"
+      ]
+    },
+    {
+      "id": "JSantalo.boxes_batch_0_0",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 20), boxCheck 0 (rowBlock 0 t)",
+      "deps": [
+        "JSantalo.boxCheck",
+        "JSantalo.instDecidableBoxCheck",
+        "JSantalo.rowBlock"
+      ]
+    },
+    {
+      "id": "JSantalo.boxes_batch_0_1",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 20), boxCheck 0 (rowBlock 1 t)",
+      "deps": [
+        "JSantalo.boxCheck",
+        "JSantalo.instDecidableBoxCheck",
+        "JSantalo.rowBlock"
+      ]
+    },
+    {
+      "id": "JSantalo.boxes_batch_0_10",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 20), boxCheck 0 (rowBlock 10 t)",
+      "deps": [
+        "JSantalo.boxCheck",
+        "JSantalo.instDecidableBoxCheck",
+        "JSantalo.rowBlock"
+      ]
+    },
+    {
+      "id": "JSantalo.boxes_batch_0_11",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 20), boxCheck 0 (rowBlock 11 t)",
+      "deps": [
+        "JSantalo.boxCheck",
+        "JSantalo.instDecidableBoxCheck",
+        "JSantalo.rowBlock"
+      ]
+    },
+    {
+      "id": "JSantalo.boxes_batch_0_12",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 20), boxCheck 0 (rowBlock 12 t)",
+      "deps": [
+        "JSantalo.boxCheck",
+        "JSantalo.instDecidableBoxCheck",
+        "JSantalo.rowBlock"
+      ]
+    },
+    {
+      "id": "JSantalo.boxes_batch_0_13",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 20), boxCheck 0 (rowBlock 13 t)",
+      "deps": [
+        "JSantalo.boxCheck",
+        "JSantalo.instDecidableBoxCheck",
+        "JSantalo.rowBlock"
+      ]
+    },
+    {
+      "id": "JSantalo.boxes_batch_0_2",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 20), boxCheck 0 (rowBlock 2 t)",
+      "deps": [
+        "JSantalo.boxCheck",
+        "JSantalo.instDecidableBoxCheck",
+        "JSantalo.rowBlock"
+      ]
+    },
+    {
+      "id": "JSantalo.boxes_batch_0_3",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 20), boxCheck 0 (rowBlock 3 t)",
+      "deps": [
+        "JSantalo.boxCheck",
+        "JSantalo.instDecidableBoxCheck",
+        "JSantalo.rowBlock"
+      ]
+    },
+    {
+      "id": "JSantalo.boxes_batch_0_4",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 20), boxCheck 0 (rowBlock 4 t)",
+      "deps": [
+        "JSantalo.boxCheck",
+        "JSantalo.instDecidableBoxCheck",
+        "JSantalo.rowBlock"
+      ]
+    },
+    {
+      "id": "JSantalo.boxes_batch_0_5",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 20), boxCheck 0 (rowBlock 5 t)",
+      "deps": [
+        "JSantalo.boxCheck",
+        "JSantalo.instDecidableBoxCheck",
+        "JSantalo.rowBlock"
+      ]
+    },
+    {
+      "id": "JSantalo.boxes_batch_0_6",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 20), boxCheck 0 (rowBlock 6 t)",
+      "deps": [
+        "JSantalo.boxCheck",
+        "JSantalo.instDecidableBoxCheck",
+        "JSantalo.rowBlock"
+      ]
+    },
+    {
+      "id": "JSantalo.boxes_batch_0_7",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 20), boxCheck 0 (rowBlock 7 t)",
+      "deps": [
+        "JSantalo.boxCheck",
+        "JSantalo.instDecidableBoxCheck",
+        "JSantalo.rowBlock"
+      ]
+    },
+    {
+      "id": "JSantalo.boxes_batch_0_8",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 20), boxCheck 0 (rowBlock 8 t)",
+      "deps": [
+        "JSantalo.boxCheck",
+        "JSantalo.instDecidableBoxCheck",
+        "JSantalo.rowBlock"
+      ]
+    },
+    {
+      "id": "JSantalo.boxes_batch_0_9",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 20), boxCheck 0 (rowBlock 9 t)",
+      "deps": [
+        "JSantalo.boxCheck",
+        "JSantalo.instDecidableBoxCheck",
+        "JSantalo.rowBlock"
+      ]
+    },
+    {
+      "id": "JSantalo.boxes_batch_1_0",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 20), boxCheck 1 (rowBlock 0 t)",
+      "deps": [
+        "JSantalo.boxCheck",
+        "JSantalo.instDecidableBoxCheck",
+        "JSantalo.rowBlock"
+      ]
+    },
+    {
+      "id": "JSantalo.boxes_batch_1_1",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 20), boxCheck 1 (rowBlock 1 t)",
+      "deps": [
+        "JSantalo.boxCheck",
+        "JSantalo.instDecidableBoxCheck",
+        "JSantalo.rowBlock"
+      ]
+    },
+    {
+      "id": "JSantalo.boxes_batch_1_10",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 20), boxCheck 1 (rowBlock 10 t)",
+      "deps": [
+        "JSantalo.boxCheck",
+        "JSantalo.instDecidableBoxCheck",
+        "JSantalo.rowBlock"
+      ]
+    },
+    {
+      "id": "JSantalo.boxes_batch_1_11",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 20), boxCheck 1 (rowBlock 11 t)",
+      "deps": [
+        "JSantalo.boxCheck",
+        "JSantalo.instDecidableBoxCheck",
+        "JSantalo.rowBlock"
+      ]
+    },
+    {
+      "id": "JSantalo.boxes_batch_1_12",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 20), boxCheck 1 (rowBlock 12 t)",
+      "deps": [
+        "JSantalo.boxCheck",
+        "JSantalo.instDecidableBoxCheck",
+        "JSantalo.rowBlock"
+      ]
+    },
+    {
+      "id": "JSantalo.boxes_batch_1_13",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 20), boxCheck 1 (rowBlock 13 t)",
+      "deps": [
+        "JSantalo.boxCheck",
+        "JSantalo.instDecidableBoxCheck",
+        "JSantalo.rowBlock"
+      ]
+    },
+    {
+      "id": "JSantalo.boxes_batch_1_2",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 20), boxCheck 1 (rowBlock 2 t)",
+      "deps": [
+        "JSantalo.boxCheck",
+        "JSantalo.instDecidableBoxCheck",
+        "JSantalo.rowBlock"
+      ]
+    },
+    {
+      "id": "JSantalo.boxes_batch_1_3",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 20), boxCheck 1 (rowBlock 3 t)",
+      "deps": [
+        "JSantalo.boxCheck",
+        "JSantalo.instDecidableBoxCheck",
+        "JSantalo.rowBlock"
+      ]
+    },
+    {
+      "id": "JSantalo.boxes_batch_1_4",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 20), boxCheck 1 (rowBlock 4 t)",
+      "deps": [
+        "JSantalo.boxCheck",
+        "JSantalo.instDecidableBoxCheck",
+        "JSantalo.rowBlock"
+      ]
+    },
+    {
+      "id": "JSantalo.boxes_batch_1_5",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 20), boxCheck 1 (rowBlock 5 t)",
+      "deps": [
+        "JSantalo.boxCheck",
+        "JSantalo.instDecidableBoxCheck",
+        "JSantalo.rowBlock"
+      ]
+    },
+    {
+      "id": "JSantalo.boxes_batch_1_6",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 20), boxCheck 1 (rowBlock 6 t)",
+      "deps": [
+        "JSantalo.boxCheck",
+        "JSantalo.instDecidableBoxCheck",
+        "JSantalo.rowBlock"
+      ]
+    },
+    {
+      "id": "JSantalo.boxes_batch_1_7",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 20), boxCheck 1 (rowBlock 7 t)",
+      "deps": [
+        "JSantalo.boxCheck",
+        "JSantalo.instDecidableBoxCheck",
+        "JSantalo.rowBlock"
+      ]
+    },
+    {
+      "id": "JSantalo.boxes_batch_1_8",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 20), boxCheck 1 (rowBlock 8 t)",
+      "deps": [
+        "JSantalo.boxCheck",
+        "JSantalo.instDecidableBoxCheck",
+        "JSantalo.rowBlock"
+      ]
+    },
+    {
+      "id": "JSantalo.boxes_batch_1_9",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 20), boxCheck 1 (rowBlock 9 t)",
+      "deps": [
+        "JSantalo.boxCheck",
+        "JSantalo.instDecidableBoxCheck",
+        "JSantalo.rowBlock"
+      ]
+    },
+    {
+      "id": "JSantalo.boxes_batch_2_0",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 20), boxCheck 2 (rowBlock 0 t)",
+      "deps": [
+        "JSantalo.boxCheck",
+        "JSantalo.instDecidableBoxCheck",
+        "JSantalo.rowBlock"
+      ]
+    },
+    {
+      "id": "JSantalo.boxes_batch_2_1",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 20), boxCheck 2 (rowBlock 1 t)",
+      "deps": [
+        "JSantalo.boxCheck",
+        "JSantalo.instDecidableBoxCheck",
+        "JSantalo.rowBlock"
+      ]
+    },
+    {
+      "id": "JSantalo.boxes_batch_2_10",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 20), boxCheck 2 (rowBlock 10 t)",
+      "deps": [
+        "JSantalo.boxCheck",
+        "JSantalo.instDecidableBoxCheck",
+        "JSantalo.rowBlock"
+      ]
+    },
+    {
+      "id": "JSantalo.boxes_batch_2_11",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 20), boxCheck 2 (rowBlock 11 t)",
+      "deps": [
+        "JSantalo.boxCheck",
+        "JSantalo.instDecidableBoxCheck",
+        "JSantalo.rowBlock"
+      ]
+    },
+    {
+      "id": "JSantalo.boxes_batch_2_12",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 20), boxCheck 2 (rowBlock 12 t)",
+      "deps": [
+        "JSantalo.boxCheck",
+        "JSantalo.instDecidableBoxCheck",
+        "JSantalo.rowBlock"
+      ]
+    },
+    {
+      "id": "JSantalo.boxes_batch_2_13",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 20), boxCheck 2 (rowBlock 13 t)",
+      "deps": [
+        "JSantalo.boxCheck",
+        "JSantalo.instDecidableBoxCheck",
+        "JSantalo.rowBlock"
+      ]
+    },
+    {
+      "id": "JSantalo.boxes_batch_2_2",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 20), boxCheck 2 (rowBlock 2 t)",
+      "deps": [
+        "JSantalo.boxCheck",
+        "JSantalo.instDecidableBoxCheck",
+        "JSantalo.rowBlock"
+      ]
+    },
+    {
+      "id": "JSantalo.boxes_batch_2_3",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 20), boxCheck 2 (rowBlock 3 t)",
+      "deps": [
+        "JSantalo.boxCheck",
+        "JSantalo.instDecidableBoxCheck",
+        "JSantalo.rowBlock"
+      ]
+    },
+    {
+      "id": "JSantalo.boxes_batch_2_4",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 20), boxCheck 2 (rowBlock 4 t)",
+      "deps": [
+        "JSantalo.boxCheck",
+        "JSantalo.instDecidableBoxCheck",
+        "JSantalo.rowBlock"
+      ]
+    },
+    {
+      "id": "JSantalo.boxes_batch_2_5",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 20), boxCheck 2 (rowBlock 5 t)",
+      "deps": [
+        "JSantalo.boxCheck",
+        "JSantalo.instDecidableBoxCheck",
+        "JSantalo.rowBlock"
+      ]
+    },
+    {
+      "id": "JSantalo.boxes_batch_2_6",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 20), boxCheck 2 (rowBlock 6 t)",
+      "deps": [
+        "JSantalo.boxCheck",
+        "JSantalo.instDecidableBoxCheck",
+        "JSantalo.rowBlock"
+      ]
+    },
+    {
+      "id": "JSantalo.boxes_batch_2_7",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 20), boxCheck 2 (rowBlock 7 t)",
+      "deps": [
+        "JSantalo.boxCheck",
+        "JSantalo.instDecidableBoxCheck",
+        "JSantalo.rowBlock"
+      ]
+    },
+    {
+      "id": "JSantalo.boxes_batch_2_8",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 20), boxCheck 2 (rowBlock 8 t)",
+      "deps": [
+        "JSantalo.boxCheck",
+        "JSantalo.instDecidableBoxCheck",
+        "JSantalo.rowBlock"
+      ]
+    },
+    {
+      "id": "JSantalo.boxes_batch_2_9",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 20), boxCheck 2 (rowBlock 9 t)",
+      "deps": [
+        "JSantalo.boxCheck",
+        "JSantalo.instDecidableBoxCheck",
+        "JSantalo.rowBlock"
+      ]
+    },
+    {
+      "id": "JSantalo.boxes_batch_3_0",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 20), boxCheck 3 (rowBlock 0 t)",
+      "deps": [
+        "JSantalo.boxCheck",
+        "JSantalo.instDecidableBoxCheck",
+        "JSantalo.rowBlock"
+      ]
+    },
+    {
+      "id": "JSantalo.boxes_batch_3_1",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 20), boxCheck 3 (rowBlock 1 t)",
+      "deps": [
+        "JSantalo.boxCheck",
+        "JSantalo.instDecidableBoxCheck",
+        "JSantalo.rowBlock"
+      ]
+    },
+    {
+      "id": "JSantalo.boxes_batch_3_10",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 20), boxCheck 3 (rowBlock 10 t)",
+      "deps": [
+        "JSantalo.boxCheck",
+        "JSantalo.instDecidableBoxCheck",
+        "JSantalo.rowBlock"
+      ]
+    },
+    {
+      "id": "JSantalo.boxes_batch_3_11",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 20), boxCheck 3 (rowBlock 11 t)",
+      "deps": [
+        "JSantalo.boxCheck",
+        "JSantalo.instDecidableBoxCheck",
+        "JSantalo.rowBlock"
+      ]
+    },
+    {
+      "id": "JSantalo.boxes_batch_3_12",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 20), boxCheck 3 (rowBlock 12 t)",
+      "deps": [
+        "JSantalo.boxCheck",
+        "JSantalo.instDecidableBoxCheck",
+        "JSantalo.rowBlock"
+      ]
+    },
+    {
+      "id": "JSantalo.boxes_batch_3_13",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 20), boxCheck 3 (rowBlock 13 t)",
+      "deps": [
+        "JSantalo.boxCheck",
+        "JSantalo.instDecidableBoxCheck",
+        "JSantalo.rowBlock"
+      ]
+    },
+    {
+      "id": "JSantalo.boxes_batch_3_2",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 20), boxCheck 3 (rowBlock 2 t)",
+      "deps": [
+        "JSantalo.boxCheck",
+        "JSantalo.instDecidableBoxCheck",
+        "JSantalo.rowBlock"
+      ]
+    },
+    {
+      "id": "JSantalo.boxes_batch_3_3",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 20), boxCheck 3 (rowBlock 3 t)",
+      "deps": [
+        "JSantalo.boxCheck",
+        "JSantalo.instDecidableBoxCheck",
+        "JSantalo.rowBlock"
+      ]
+    },
+    {
+      "id": "JSantalo.boxes_batch_3_4",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 20), boxCheck 3 (rowBlock 4 t)",
+      "deps": [
+        "JSantalo.boxCheck",
+        "JSantalo.instDecidableBoxCheck",
+        "JSantalo.rowBlock"
+      ]
+    },
+    {
+      "id": "JSantalo.boxes_batch_3_5",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 20), boxCheck 3 (rowBlock 5 t)",
+      "deps": [
+        "JSantalo.boxCheck",
+        "JSantalo.instDecidableBoxCheck",
+        "JSantalo.rowBlock"
+      ]
+    },
+    {
+      "id": "JSantalo.boxes_batch_3_6",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 20), boxCheck 3 (rowBlock 6 t)",
+      "deps": [
+        "JSantalo.boxCheck",
+        "JSantalo.instDecidableBoxCheck",
+        "JSantalo.rowBlock"
+      ]
+    },
+    {
+      "id": "JSantalo.boxes_batch_3_7",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 20), boxCheck 3 (rowBlock 7 t)",
+      "deps": [
+        "JSantalo.boxCheck",
+        "JSantalo.instDecidableBoxCheck",
+        "JSantalo.rowBlock"
+      ]
+    },
+    {
+      "id": "JSantalo.boxes_batch_3_8",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 20), boxCheck 3 (rowBlock 8 t)",
+      "deps": [
+        "JSantalo.boxCheck",
+        "JSantalo.instDecidableBoxCheck",
+        "JSantalo.rowBlock"
+      ]
+    },
+    {
+      "id": "JSantalo.boxes_batch_3_9",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 20), boxCheck 3 (rowBlock 9 t)",
+      "deps": [
+        "JSantalo.boxCheck",
+        "JSantalo.instDecidableBoxCheck",
+        "JSantalo.rowBlock"
+      ]
+    },
+    {
+      "id": "JSantalo.boxes_body_0",
+      "kind": "theorem",
+      "statement": "∀ (q : Fin 14) (t : Fin 20), boxCheck 0 (rowBlock q t)",
+      "deps": [
+        "JSantalo.boxCheck",
+        "JSantalo.boxes_batch_0_0",
+        "JSantalo.boxes_batch_0_1",
+        "JSantalo.boxes_batch_0_10",
+        "JSantalo.boxes_batch_0_11",
+        "JSantalo.boxes_batch_0_12",
+        "JSantalo.boxes_batch_0_13",
+        "JSantalo.boxes_batch_0_2",
+        "JSantalo.boxes_batch_0_3",
+        "JSantalo.boxes_batch_0_4",
+        "JSantalo.boxes_batch_0_5",
+        "JSantalo.boxes_batch_0_6",
+        "JSantalo.boxes_batch_0_7",
+        "JSantalo.boxes_batch_0_8",
+        "JSantalo.boxes_batch_0_9",
+        "JSantalo.rowBlock"
+      ]
+    },
+    {
+      "id": "JSantalo.boxes_body_1",
+      "kind": "theorem",
+      "statement": "∀ (q : Fin 14) (t : Fin 20), boxCheck 1 (rowBlock q t)",
+      "deps": [
+        "JSantalo.boxCheck",
+        "JSantalo.boxes_batch_1_0",
+        "JSantalo.boxes_batch_1_1",
+        "JSantalo.boxes_batch_1_10",
+        "JSantalo.boxes_batch_1_11",
+        "JSantalo.boxes_batch_1_12",
+        "JSantalo.boxes_batch_1_13",
+        "JSantalo.boxes_batch_1_2",
+        "JSantalo.boxes_batch_1_3",
+        "JSantalo.boxes_batch_1_4",
+        "JSantalo.boxes_batch_1_5",
+        "JSantalo.boxes_batch_1_6",
+        "JSantalo.boxes_batch_1_7",
+        "JSantalo.boxes_batch_1_8",
+        "JSantalo.boxes_batch_1_9",
+        "JSantalo.rowBlock"
+      ]
+    },
+    {
+      "id": "JSantalo.boxes_body_2",
+      "kind": "theorem",
+      "statement": "∀ (q : Fin 14) (t : Fin 20), boxCheck 2 (rowBlock q t)",
+      "deps": [
+        "JSantalo.boxCheck",
+        "JSantalo.boxes_batch_2_0",
+        "JSantalo.boxes_batch_2_1",
+        "JSantalo.boxes_batch_2_10",
+        "JSantalo.boxes_batch_2_11",
+        "JSantalo.boxes_batch_2_12",
+        "JSantalo.boxes_batch_2_13",
+        "JSantalo.boxes_batch_2_2",
+        "JSantalo.boxes_batch_2_3",
+        "JSantalo.boxes_batch_2_4",
+        "JSantalo.boxes_batch_2_5",
+        "JSantalo.boxes_batch_2_6",
+        "JSantalo.boxes_batch_2_7",
+        "JSantalo.boxes_batch_2_8",
+        "JSantalo.boxes_batch_2_9",
+        "JSantalo.rowBlock"
+      ]
+    },
+    {
+      "id": "JSantalo.boxes_body_3",
+      "kind": "theorem",
+      "statement": "∀ (q : Fin 14) (t : Fin 20), boxCheck 3 (rowBlock q t)",
+      "deps": [
+        "JSantalo.boxCheck",
+        "JSantalo.boxes_batch_3_0",
+        "JSantalo.boxes_batch_3_1",
+        "JSantalo.boxes_batch_3_10",
+        "JSantalo.boxes_batch_3_11",
+        "JSantalo.boxes_batch_3_12",
+        "JSantalo.boxes_batch_3_13",
+        "JSantalo.boxes_batch_3_2",
+        "JSantalo.boxes_batch_3_3",
+        "JSantalo.boxes_batch_3_4",
+        "JSantalo.boxes_batch_3_5",
+        "JSantalo.boxes_batch_3_6",
+        "JSantalo.boxes_batch_3_7",
+        "JSantalo.boxes_batch_3_8",
+        "JSantalo.boxes_batch_3_9",
+        "JSantalo.rowBlock"
+      ]
+    },
+    {
+      "id": "JSantalo.boxes_checked",
+      "kind": "theorem",
+      "statement": "∀ (b : Fin 4) (r : Fin 280), boxCheck b r",
+      "deps": [
+        "JSantalo.boxCheck",
+        "JSantalo.boxes_body_0",
+        "JSantalo.boxes_body_1",
+        "JSantalo.boxes_body_2",
+        "JSantalo.boxes_body_3",
+        "JSantalo.rowBlock"
+      ]
+    },
+    {
+      "id": "JSantalo.center_row_positive",
+      "kind": "theorem",
+      "statement": "∀ (b : Fin 4), lower b 140 < upper b 140",
+      "deps": [
+        "JSantalo.lower",
+        "JSantalo.upper"
+      ]
+    },
+    {
+      "id": "JSantalo.coefficient",
+      "kind": "def",
+      "statement": "Fin 16 → Fin 16 → Fin 16 → ℤ × ℤ",
+      "deps": [
+        "JSantalo.verticesInt"
+      ]
+    },
+    {
+      "id": "JSantalo.constantTerm",
+      "kind": "def",
+      "statement": "Fin 16 → Fin 16 → Fin 16 → ℤ",
+      "deps": [
+        "JSantalo.verticesInt"
+      ]
+    },
+    {
+      "id": "JSantalo.cornerInt",
+      "kind": "def",
+      "statement": "Fin 4 → Fin 280 → Fin 4 → ℤ × ℤ",
+      "deps": [
+        "JSantalo.lower",
+        "JSantalo.upper"
+      ]
+    },
+    {
+      "id": "JSantalo.corner_member",
+      "kind": "theorem",
+      "statement": "∀ (b : Fin 4) (r : Fin 280), lower b r < upper b r → ∀ (c : Fin 4), rvec 128 (cornerInt b r c) ∈ body b",
+      "deps": [
+        "JSantalo.BoxRow.edge",
+        "JSantalo.E",
+        "JSantalo.body",
+        "JSantalo.body_zero",
+        "JSantalo.boxRow",
+        "JSantalo.boxes_checked",
+        "JSantalo.cornerInt",
+        "JSantalo.grid_triangle_member",
+        "JSantalo.lower",
+        "JSantalo.nextVertex",
+        "JSantalo.rvec",
+        "JSantalo.triangleCheck",
+        "JSantalo.upper",
+        "JSantalo.vertex",
+        "JSantalo.verticesInt"
+      ]
+    },
+    {
+      "id": "JSantalo.cross",
+      "kind": "def",
+      "statement": "E → E → ℝ",
+      "deps": [
+        "JSantalo.E"
+      ]
+    },
+    {
+      "id": "JSantalo.crossInt",
+      "kind": "def",
+      "statement": "ℤ × ℤ → ℤ × ℤ → ℤ",
+      "deps": []
+    },
+    {
+      "id": "JSantalo.cross_rvec",
+      "kind": "theorem",
+      "statement": "∀ (D G : ℝ) (a b : ℤ × ℤ), cross (rvec D a) (rvec G b) = ↑(crossInt a b) / (D * G)",
+      "deps": [
+        "JSantalo.cross",
+        "JSantalo.crossInt",
+        "JSantalo.rvec"
+      ]
+    },
+    {
+      "id": "JSantalo.cubic4",
+      "kind": "def",
+      "statement": "ℝ → ℝ → ℝ → ℝ → ℝ",
+      "deps": []
+    },
+    {
+      "id": "JSantalo.dotInt",
+      "kind": "def",
+      "statement": "ℤ × ℤ → ℤ × ℤ → ℤ",
+      "deps": []
+    },
+    {
+      "id": "JSantalo.dualCheck",
+      "kind": "def",
+      "statement": "Fin 16 → Fin 16 → Fin 16 → Prop",
+      "deps": [
+        "JSantalo.coefficient",
+        "JSantalo.constantTerm",
+        "JSantalo.crossInt",
+        "JSantalo.height0",
+        "JSantalo.height1",
+        "JSantalo.normal0",
+        "JSantalo.normal1"
+      ]
+    },
+    {
+      "id": "JSantalo.dual_bound",
+      "kind": "theorem",
+      "statement": "∀ {p n m x : ℤ × ℤ} {C T : ℤ},\n  0 < crossInt n m →\n    0 ≤ crossInt p m →\n      0 ≤ crossInt n p →\n        ∀ {hn hm : ℤ},\n          dotInt n x ≤ hn →\n            dotInt m x ≤ hm →\n              crossInt p m * hn + crossInt n p * hm + crossInt n m * C ≤ crossInt n m * T → dotInt p x + C ≤ T",
+      "deps": [
+        "JSantalo.crossInt",
+        "JSantalo.dotInt",
+        "JSantalo.dual_identity"
+      ]
+    },
+    {
+      "id": "JSantalo.dual_checked",
+      "kind": "theorem",
+      "statement": "∀ (a b d : Fin 16), dualCheck a b d",
+      "deps": [
+        "JSantalo.dualCheck",
+        "JSantalo.instDecidableDualCheck"
+      ]
+    },
+    {
+      "id": "JSantalo.dual_identity",
+      "kind": "theorem",
+      "statement": "∀ (p n m x : ℤ × ℤ), crossInt n m * dotInt p x = crossInt p m * dotInt n x + crossInt n p * dotInt m x",
+      "deps": [
+        "JSantalo.crossInt",
+        "JSantalo.dotInt"
+      ]
+    },
+    {
+      "id": "JSantalo.facetHeight",
+      "kind": "def",
+      "statement": "Fin 12 → ℤ",
+      "deps": [
+        "JSantalo.dotInt",
+        "JSantalo.facetNormal",
+        "JSantalo.facetVertex"
+      ]
+    },
+    {
+      "id": "JSantalo.facetNormal",
+      "kind": "def",
+      "statement": "Fin 12 → ℤ × ℤ",
+      "deps": [
+        "JSantalo.facetVertex",
+        "JSantalo.nextFacet"
+      ]
+    },
+    {
+      "id": "JSantalo.facetVertex",
+      "kind": "def",
+      "statement": "Fin 12 → ℤ × ℤ",
+      "deps": [
+        "JSantalo.verticesInt"
+      ]
+    },
+    {
+      "id": "JSantalo.facet_bounds",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 12) (c : Fin 16), dotInt (facetNormal i) (verticesInt 2 c) ≤ facetHeight i",
+      "deps": [
+        "JSantalo.dotInt",
+        "JSantalo.facetHeight",
+        "JSantalo.facetNormal",
+        "JSantalo.verticesInt"
+      ]
+    },
+    {
+      "id": "JSantalo.grid_bracket",
+      "kind": "theorem",
+      "statement": "∀ {z : ℝ}, 0 ≤ z → z ≤ 1 → ∃ r, ↑↑r / 256 ≤ z ∧ z ≤ (↑↑r + 1) / 256",
+      "deps": []
+    },
+    {
+      "id": "JSantalo.grid_triangle_member",
+      "kind": "theorem",
+      "statement": "∀ {K : Set E},\n  Convex ℝ K →\n    0 ∈ K → ∀ {u v p : ℤ × ℤ}, rvec 100000000 u ∈ K → rvec 100000000 v ∈ K → triangleCheck u v p → rvec 128 p ∈ K",
+      "deps": [
+        "JSantalo.E",
+        "JSantalo.cross",
+        "JSantalo.crossInt",
+        "JSantalo.cross_rvec",
+        "JSantalo.rvec",
+        "JSantalo.triangleCheck",
+        "JSantalo.triangle_mem"
+      ]
+    },
+    {
+      "id": "JSantalo.height",
+      "kind": "def",
+      "statement": "Fin 256 → ℕ",
+      "deps": [
+        "JSantalo.heightsData"
+      ]
+    },
+    {
+      "id": "JSantalo.height0",
+      "kind": "def",
+      "statement": "Fin 16 → Fin 16 → Fin 16 → ℤ",
+      "deps": [
+        "JSantalo.facetHeight",
+        "JSantalo.prevFacet",
+        "JSantalo.supportIndex"
+      ]
+    },
+    {
+      "id": "JSantalo.height1",
+      "kind": "def",
+      "statement": "Fin 16 → Fin 16 → Fin 16 → ℤ",
+      "deps": [
+        "JSantalo.facetHeight",
+        "JSantalo.supportIndex"
+      ]
+    },
+    {
+      "id": "JSantalo.heightsData",
+      "kind": "def",
+      "statement": "Array ℕ",
+      "deps": []
+    },
+    {
+      "id": "JSantalo.heights_cube",
+      "kind": "theorem",
+      "statement": "∀ (r : Fin 256), 256 ^ 3 * 1000 ^ 3 ≤ ↑r ^ 3 * 1000 ^ 3 + height r ^ 3",
+      "deps": [
+        "JSantalo.height"
+      ]
+    },
+    {
+      "id": "JSantalo.heights_sum",
+      "kind": "theorem",
+      "statement": "∑ r, height r = 58001220",
+      "deps": [
+        "JSantalo.height"
+      ]
+    },
+    {
+      "id": "JSantalo.hull_neg",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} (v : ι → E),\n  (∀ (i : ι), ∃ j, v j = -v i) → ∀ x ∈ (convexHull ℝ) (range v), -x ∈ (convexHull ℝ) (range v)",
+      "deps": [
+        "JSantalo.E"
+      ]
+    },
+    {
+      "id": "JSantalo.hull_zero",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [Nonempty ι] (v : ι → E), (∀ (i : ι), ∃ j, v j = -v i) → 0 ∈ (convexHull ℝ) (range v)",
+      "deps": [
+        "JSantalo.E",
+        "JSantalo.hull_neg"
+      ]
+    },
+    {
+      "id": "JSantalo.instDecidableBoxCheck",
+      "kind": "def",
+      "statement": "(b : Fin 4) → (r : Fin 280) → Decidable (boxCheck b r)",
+      "deps": [
+        "JSantalo.BoxRow.edge",
+        "JSantalo.boxCheck",
+        "JSantalo.boxRow",
+        "JSantalo.cornerInt",
+        "JSantalo.instDecidableTriangleCheck",
+        "JSantalo.lower",
+        "JSantalo.nextVertex",
+        "JSantalo.triangleCheck",
+        "JSantalo.upper",
+        "JSantalo.verticesInt"
+      ]
+    },
+    {
+      "id": "JSantalo.instDecidableDualCheck",
+      "kind": "def",
+      "statement": "(a b d : Fin 16) → Decidable (dualCheck a b d)",
+      "deps": [
+        "JSantalo.coefficient",
+        "JSantalo.constantTerm",
+        "JSantalo.crossInt",
+        "JSantalo.dualCheck",
+        "JSantalo.height0",
+        "JSantalo.height1",
+        "JSantalo.normal0",
+        "JSantalo.normal1"
+      ]
+    },
+    {
+      "id": "JSantalo.instDecidableTriangleCheck",
+      "kind": "def",
+      "statement": "(u v p : ℤ × ℤ) → Decidable (triangleCheck u v p)",
+      "deps": [
+        "JSantalo.crossInt",
+        "JSantalo.triangleCheck"
+      ]
+    },
+    {
+      "id": "JSantalo.instInhabitedBoxRow",
+      "kind": "def",
+      "statement": "Inhabited BoxRow",
+      "deps": [
+        "JSantalo.BoxRow",
+        "JSantalo.instInhabitedBoxRow.default"
+      ]
+    },
+    {
+      "id": "JSantalo.instInhabitedBoxRow.default",
+      "kind": "def",
+      "statement": "BoxRow",
+      "deps": [
+        "JSantalo.BoxRow",
+        "JSantalo.BoxRow.mk"
+      ]
+    },
+    {
+      "id": "JSantalo.intCubic4",
+      "kind": "def",
+      "statement": "ℤ → ℤ → ℤ → ℤ → ℤ",
+      "deps": []
+    },
+    {
+      "id": "JSantalo.intPairing",
+      "kind": "def",
+      "statement": "Fin 16 → Fin 16 → Fin 16 → Fin 16 → ℤ",
+      "deps": [
+        "JSantalo.intCubic4",
+        "JSantalo.verticesInt"
+      ]
+    },
+    {
+      "id": "JSantalo.intPairing_linear",
+      "kind": "theorem",
+      "statement": "∀ (a b c d : Fin 16), intPairing a b c d = dotInt (coefficient a b d) (verticesInt 2 c) + constantTerm a b d",
+      "deps": [
+        "JSantalo.coefficient",
+        "JSantalo.constantTerm",
+        "JSantalo.dotInt",
+        "JSantalo.intPairing",
+        "JSantalo.verticesInt"
+      ]
+    },
+    {
+      "id": "JSantalo.interior_nonempty_of_rectangle",
+      "kind": "theorem",
+      "statement": "∀ {K : Set E} {a b c d : ℝ}, a < b → c < d → Icc ![a, c] ![b, d] ⊆ K → (interior K).Nonempty",
+      "deps": [
+        "JSantalo.E",
+        "JSantalo.isOpen_openBox",
+        "JSantalo.openBox",
+        "JSantalo.openBox_subset_Icc"
+      ]
+    },
+    {
+      "id": "JSantalo.isOpen_openBox",
+      "kind": "theorem",
+      "statement": "∀ (a b : E), IsOpen (openBox a b)",
+      "deps": [
+        "JSantalo.E",
+        "JSantalo.openBox"
+      ]
+    },
+    {
+      "id": "JSantalo.lower",
+      "kind": "def",
+      "statement": "Fin 4 → Fin 280 → ℤ",
+      "deps": [
+        "JSantalo.BoxRow.lo",
+        "JSantalo.boxRow"
+      ]
+    },
+    {
+      "id": "JSantalo.nextFacet",
+      "kind": "def",
+      "statement": "Fin 12 → Fin 12",
+      "deps": []
+    },
+    {
+      "id": "JSantalo.nextVertex",
+      "kind": "def",
+      "statement": "Fin 16 → Fin 16",
+      "deps": []
+    },
+    {
+      "id": "JSantalo.normal0",
+      "kind": "def",
+      "statement": "Fin 16 → Fin 16 → Fin 16 → ℤ × ℤ",
+      "deps": [
+        "JSantalo.facetNormal",
+        "JSantalo.prevFacet",
+        "JSantalo.supportIndex"
+      ]
+    },
+    {
+      "id": "JSantalo.normal1",
+      "kind": "def",
+      "statement": "Fin 16 → Fin 16 → Fin 16 → ℤ × ℤ",
+      "deps": [
+        "JSantalo.facetNormal",
+        "JSantalo.supportIndex"
+      ]
+    },
+    {
+      "id": "JSantalo.openBox",
+      "kind": "def",
+      "statement": "E → E → Set E",
+      "deps": [
+        "JSantalo.E"
+      ]
+    },
+    {
+      "id": "JSantalo.openBox_subset_Icc",
+      "kind": "theorem",
+      "statement": "∀ (a b : E), openBox a b ⊆ Icc a b",
+      "deps": [
+        "JSantalo.E",
+        "JSantalo.openBox"
+      ]
+    },
+    {
+      "id": "JSantalo.outerBox",
+      "kind": "def",
+      "statement": "Bool → Fin 256 → Set E",
+      "deps": [
+        "JSantalo.E",
+        "JSantalo.height"
+      ]
+    },
+    {
+      "id": "JSantalo.outer_height",
+      "kind": "theorem",
+      "statement": "∀ (r : Fin 256) {x : E}, x ∈ ball3 → ↑↑r / 256 ≤ |x 0| → |x 1| ≤ ↑(height r) / 256000",
+      "deps": [
+        "JSantalo.E",
+        "JSantalo.ball3",
+        "JSantalo.height",
+        "JSantalo.heights_cube"
+      ]
+    },
+    {
+      "id": "JSantalo.outer_sum",
+      "kind": "theorem",
+      "statement": "∀ (b : Bool), ∑ r, volume (outerBox b r) = ENNReal.ofReal (58001220 / 32768000)",
+      "deps": [
+        "JSantalo.E",
+        "JSantalo.height",
+        "JSantalo.heights_sum",
+        "JSantalo.outerBox",
+        "JSantalo.outer_volume"
+      ]
+    },
+    {
+      "id": "JSantalo.outer_volume",
+      "kind": "theorem",
+      "statement": "∀ (b : Bool) (r : Fin 256), volume (outerBox b r) = ENNReal.ofReal (↑(height r) / 32768000)",
+      "deps": [
+        "JSantalo.E",
+        "JSantalo.height",
+        "JSantalo.outerBox"
+      ]
+    },
+    {
+      "id": "JSantalo.pairing",
+      "kind": "def",
+      "statement": "E → E → E → E → ℝ",
+      "deps": [
+        "JSantalo.E",
+        "JSantalo.cubic4"
+      ]
+    },
+    {
+      "id": "JSantalo.pairing_bound_hull_first",
+      "kind": "theorem",
+      "statement": "∀ {s : Set E} {b c d : E} {M : ℝ}, (∀ a ∈ s, pairing a b c d ≤ M) → ∀ a ∈ (convexHull ℝ) s, pairing a b c d ≤ M",
+      "deps": [
+        "JSantalo.E",
+        "JSantalo.affine_bound_hull",
+        "JSantalo.pairing"
+      ]
+    },
+    {
+      "id": "JSantalo.pairing_bound_hulls",
+      "kind": "theorem",
+      "statement": "∀ {s t u v : Set E} {M : ℝ},\n  (∀ a ∈ s, ∀ b ∈ t, ∀ c ∈ u, ∀ d ∈ v, pairing a b c d ≤ M) →\n    ∀ a ∈ (convexHull ℝ) s, ∀ b ∈ (convexHull ℝ) t, ∀ c ∈ (convexHull ℝ) u, ∀ d ∈ (convexHull ℝ) v, pairing a b c d ≤ M",
+      "deps": [
+        "JSantalo.E",
+        "JSantalo.pairing",
+        "JSantalo.pairing_bound_hull_first",
+        "JSantalo.pairing_swap_first_fourth",
+        "JSantalo.pairing_swap_first_second",
+        "JSantalo.pairing_swap_first_third"
+      ]
+    },
+    {
+      "id": "JSantalo.pairing_swap_first_fourth",
+      "kind": "theorem",
+      "statement": "∀ (a b c d : E), pairing a b c d = pairing d b c a",
+      "deps": [
+        "JSantalo.E",
+        "JSantalo.pairing"
+      ]
+    },
+    {
+      "id": "JSantalo.pairing_swap_first_second",
+      "kind": "theorem",
+      "statement": "∀ (a b c d : E), pairing a b c d = pairing b a c d",
+      "deps": [
+        "JSantalo.E",
+        "JSantalo.pairing"
+      ]
+    },
+    {
+      "id": "JSantalo.pairing_swap_first_third",
+      "kind": "theorem",
+      "statement": "∀ (a b c d : E), pairing a b c d = pairing c b a d",
+      "deps": [
+        "JSantalo.E",
+        "JSantalo.pairing"
+      ]
+    },
+    {
+      "id": "JSantalo.pairing_vertices",
+      "kind": "theorem",
+      "statement": "∀ (a b c d : Fin 16), pairing (vertex 0 a) (vertex 1 b) (vertex 2 c) (vertex 3 d) ≤ 4",
+      "deps": [
+        "JSantalo.intPairing",
+        "JSantalo.pairing",
+        "JSantalo.pairing_vertices_eq",
+        "JSantalo.vertex",
+        "JSantalo.vertices_int_polarity"
+      ]
+    },
+    {
+      "id": "JSantalo.pairing_vertices_eq",
+      "kind": "theorem",
+      "statement": "∀ (a b c d : Fin 16),\n  pairing (vertex 0 a) (vertex 1 b) (vertex 2 c) (vertex 3 d) = ↑(intPairing a b c d) / 100000000 ^ 3",
+      "deps": [
+        "JSantalo.intPairing",
+        "JSantalo.pairing",
+        "JSantalo.vertex",
+        "JSantalo.verticesInt"
+      ]
+    },
+    {
+      "id": "JSantalo.prevFacet",
+      "kind": "def",
+      "statement": "Fin 12 → Fin 12",
+      "deps": []
+    },
+    {
+      "id": "JSantalo.rect",
+      "kind": "def",
+      "statement": "{N : ℕ} → (Fin N → ℤ) → (Fin N → ℤ) → Fin N → Set E",
+      "deps": [
+        "JSantalo.E",
+        "JSantalo.openBox",
+        "JSantalo.rectHi",
+        "JSantalo.rectLo"
+      ]
+    },
+    {
+      "id": "JSantalo.rectHi",
+      "kind": "def",
+      "statement": "{N : ℕ} → (Fin N → ℤ) → Fin N → E",
+      "deps": [
+        "JSantalo.E"
+      ]
+    },
+    {
+      "id": "JSantalo.rectLo",
+      "kind": "def",
+      "statement": "{N : ℕ} → (Fin N → ℤ) → Fin N → E",
+      "deps": [
+        "JSantalo.E"
+      ]
+    },
+    {
+      "id": "JSantalo.rect_disjoint",
+      "kind": "theorem",
+      "statement": "∀ {N : ℕ} (l h : Fin N → ℤ) {i j : Fin N}, i ≠ j → Disjoint (rect l h i) (rect l h j)",
+      "deps": [
+        "JSantalo.E",
+        "JSantalo.rect",
+        "JSantalo.rectHi",
+        "JSantalo.rectLo"
+      ]
+    },
+    {
+      "id": "JSantalo.rect_measurable",
+      "kind": "theorem",
+      "statement": "∀ {N : ℕ} (l h : Fin N → ℤ) (r : Fin N), MeasurableSet (rect l h r)",
+      "deps": [
+        "JSantalo.E",
+        "JSantalo.rect",
+        "JSantalo.rectHi",
+        "JSantalo.rectLo"
+      ]
+    },
+    {
+      "id": "JSantalo.rect_volume",
+      "kind": "theorem",
+      "statement": "∀ {N : ℕ} (l h : Fin N → ℤ) (r : Fin N), volume (rect l h r) = ENNReal.ofReal (↑(h r - l r) / 16384)",
+      "deps": [
+        "JSantalo.E",
+        "JSantalo.openBox",
+        "JSantalo.rect",
+        "JSantalo.rectHi",
+        "JSantalo.rectLo"
+      ]
+    },
+    {
+      "id": "JSantalo.rectangle_subset",
+      "kind": "theorem",
+      "statement": "∀ {K : Set E},\n  Convex ℝ K →\n    ∀ {a b c d : ℝ}, a < b → c < d → ![a, c] ∈ K → ![a, d] ∈ K → ![b, c] ∈ K → ![b, d] ∈ K → Icc ![a, c] ![b, d] ⊆ K",
+      "deps": [
+        "JSantalo.E"
+      ]
+    },
+    {
+      "id": "JSantalo.rectangles_lower_bound",
+      "kind": "theorem",
+      "statement": "∀ {N : ℕ} (l h : Fin N → ℤ) (A : ℤ),\n  (∀ (r : Fin N), l r ≤ h r) →\n    ∑ r, (h r - l r) = A → ∀ {K : Set E}, (∀ (r : Fin N), rect l h r ⊆ K) → ENNReal.ofReal (↑A / 16384) ≤ volume K",
+      "deps": [
+        "JSantalo.E",
+        "JSantalo.rect",
+        "JSantalo.rect_disjoint",
+        "JSantalo.rect_measurable",
+        "JSantalo.rect_volume"
+      ]
+    },
+    {
+      "id": "JSantalo.rowBlock",
+      "kind": "def",
+      "statement": "Fin 14 → Fin 20 → Fin 280",
+      "deps": []
+    },
+    {
+      "id": "JSantalo.row_rectangle_subset",
+      "kind": "theorem",
+      "statement": "∀ (b : Fin 4) (r : Fin 280), lower b r < upper b r → Icc (rectLo (lower b) r) (rectHi (upper b) r) ⊆ body b",
+      "deps": [
+        "JSantalo.E",
+        "JSantalo.body",
+        "JSantalo.cornerInt",
+        "JSantalo.corner_member",
+        "JSantalo.lower",
+        "JSantalo.rectHi",
+        "JSantalo.rectLo",
+        "JSantalo.rectangle_subset",
+        "JSantalo.rvec",
+        "JSantalo.upper",
+        "JSantalo.vertex"
+      ]
+    },
+    {
+      "id": "JSantalo.row_subset",
+      "kind": "theorem",
+      "statement": "∀ (b : Fin 4) (r : Fin 280), rect (lower b) (upper b) r ⊆ body b",
+      "deps": [
+        "JSantalo.E",
+        "JSantalo.body",
+        "JSantalo.lower",
+        "JSantalo.openBox",
+        "JSantalo.openBox_subset_Icc",
+        "JSantalo.rect",
+        "JSantalo.rectHi",
+        "JSantalo.rectLo",
+        "JSantalo.row_rectangle_subset",
+        "JSantalo.upper"
+      ]
+    },
+    {
+      "id": "JSantalo.rvec",
+      "kind": "def",
+      "statement": "ℝ → ℤ × ℤ → E",
+      "deps": [
+        "JSantalo.E"
+      ]
+    },
+    {
+      "id": "JSantalo.strict_volume_comparison",
+      "kind": "theorem",
+      "statement": "ENNReal.ofReal (71 / 20) ^ 4 < ∏ b, ENNReal.ofReal (↑(areaNumerator b) / 16384)",
+      "deps": [
+        "JSantalo.areaNumerator",
+        "JSantalo.areas_nonnegative"
+      ]
+    },
+    {
+      "id": "JSantalo.supportData",
+      "kind": "def",
+      "statement": "Fin 16 → Fin 16 → Fin 16 → Fin 12",
+      "deps": []
+    },
+    {
+      "id": "JSantalo.supportIndex",
+      "kind": "def",
+      "statement": "Fin 16 → Fin 16 → Fin 16 → Fin 12",
+      "deps": [
+        "JSantalo.supportData"
+      ]
+    },
+    {
+      "id": "JSantalo.symmIndex",
+      "kind": "def",
+      "statement": "Fin 4 → Fin 16 → Fin 16",
+      "deps": []
+    },
+    {
+      "id": "JSantalo.target_ball",
+      "kind": "theorem",
+      "statement": "OMA.S_arxiv_2203_14815.lpUnitBall 2 3 = ball3",
+      "deps": [
+        "JSantalo.ball3"
+      ]
+    },
+    {
+      "id": "JSantalo.target_pairing",
+      "kind": "theorem",
+      "statement": "∀ (x : Fin 4 → E), OMA.S_arxiv_2203_14815.elementaryPairing 3 x = pairing (x 0) (x 1) (x 2) (x 3)",
+      "deps": [
+        "JSantalo.E",
+        "JSantalo.pairing"
+      ]
+    },
+    {
+      "id": "JSantalo.triangleCheck",
+      "kind": "def",
+      "statement": "ℤ × ℤ → ℤ × ℤ → ℤ × ℤ → Prop",
+      "deps": [
+        "JSantalo.crossInt"
+      ]
+    },
+    {
+      "id": "JSantalo.triangle_mem",
+      "kind": "theorem",
+      "statement": "∀ {K : Set E},\n  Convex ℝ K →\n    0 ∈ K →\n      ∀ {u v x : E},\n        u ∈ K → v ∈ K → 0 < cross u v → 0 ≤ cross x v → 0 ≤ cross u x → cross x v + cross u x ≤ cross u v → x ∈ K",
+      "deps": [
+        "JSantalo.E",
+        "JSantalo.cross"
+      ]
+    },
+    {
+      "id": "JSantalo.upper",
+      "kind": "def",
+      "statement": "Fin 4 → Fin 280 → ℤ",
+      "deps": [
+        "JSantalo.BoxRow.hi",
+        "JSantalo.boxRow"
+      ]
+    },
+    {
+      "id": "JSantalo.vertex",
+      "kind": "def",
+      "statement": "Fin 4 → Fin 16 → E",
+      "deps": [
+        "JSantalo.E",
+        "JSantalo.rvec",
+        "JSantalo.verticesInt"
+      ]
+    },
+    {
+      "id": "JSantalo.vertex_symmetry",
+      "kind": "theorem",
+      "statement": "∀ (b : Fin 4) (i : Fin 16), vertex b (symmIndex b i) = -vertex b i",
+      "deps": [
+        "JSantalo.E",
+        "JSantalo.symmIndex",
+        "JSantalo.vertex",
+        "JSantalo.verticesInt",
+        "JSantalo.vertices_int_symmetric"
+      ]
+    },
+    {
+      "id": "JSantalo.verticesInt",
+      "kind": "def",
+      "statement": "Fin 4 → Fin 16 → ℤ × ℤ",
+      "deps": []
+    },
+    {
+      "id": "JSantalo.vertices_int_polarity",
+      "kind": "theorem",
+      "statement": "∀ (a b c d : Fin 16), intPairing a b c d ≤ 4 * 100000000 ^ 3",
+      "deps": [
+        "JSantalo.coefficient",
+        "JSantalo.constantTerm",
+        "JSantalo.crossInt",
+        "JSantalo.dotInt",
+        "JSantalo.dualCheck",
+        "JSantalo.dual_bound",
+        "JSantalo.dual_checked",
+        "JSantalo.facetHeight",
+        "JSantalo.facet_bounds",
+        "JSantalo.height0",
+        "JSantalo.height1",
+        "JSantalo.intPairing",
+        "JSantalo.intPairing_linear",
+        "JSantalo.normal0",
+        "JSantalo.normal1",
+        "JSantalo.prevFacet",
+        "JSantalo.supportIndex",
+        "JSantalo.verticesInt"
+      ]
+    },
+    {
+      "id": "JSantalo.vertices_int_symmetric",
+      "kind": "theorem",
+      "statement": "∀ (b : Fin 4) (i : Fin 16), verticesInt b (symmIndex b i) = (-(verticesInt b i).1, -(verticesInt b i).2)",
+      "deps": [
+        "JSantalo.symmIndex",
+        "JSantalo.verticesInt"
+      ]
+    },
+    {
+      "id": "JSantalo.volume_openBox",
+      "kind": "theorem",
+      "statement": "∀ (a b : E), volume (openBox a b) = ENNReal.ofReal (b 0 - a 0) * ENNReal.ofReal (b 1 - a 1)",
+      "deps": [
+        "JSantalo.E",
+        "JSantalo.openBox"
+      ]
+    },
+    {
+      "id": "OMA.disproof",
+      "kind": "theorem",
+      "statement": "¬∀ (n j k : ℕ),\n    0 < n →\n      2 ≤ j →\n        j ≤ k →\n          ∀ (K : Fin k → Set (OMA.S_arxiv_2203_14815.Point n)),\n            (∀ (i : Fin k), OMA.S_arxiv_2203_14815.SymmetricConvexBody (K i)) →\n              (∀ (x : Fin k → OMA.S_arxiv_2203_14815.Point n),\n                  (∀ (i : Fin k), x i ∈ K i) → OMA.S_arxiv_2203_14815.elementaryPairing j x ≤ ↑(k.choose j)) →\n                ∏ i, volume (K i) ≤ volume (OMA.S_arxiv_2203_14815.lpUnitBall n j) ^ k",
+      "deps": [
+        "JSantalo.E",
+        "JSantalo.areaNumerator",
+        "JSantalo.ball3",
+        "JSantalo.ball3_volume_upper",
+        "JSantalo.bodies_symmetric_convex",
+        "JSantalo.body",
+        "JSantalo.body_polarity",
+        "JSantalo.body_volume_lower",
+        "JSantalo.pairing",
+        "JSantalo.strict_volume_comparison",
+        "JSantalo.target_ball",
+        "JSantalo.target_pairing"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCommGroup.toAddCommMonoid",
+    "AddCommGroup.toAddGroup",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommGroupWithOne.toAddGroupWithOne",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid.toAddCommSemigroup",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.existsAddOfLE",
+    "AddGroup.toSubNegMonoid",
+    "AddGroup.toSubtractionMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddGroupWithOne.toIntCast",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoid.toNSMul",
+    "AddMonoidWithOne",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Array",
+    "Array.instGetElem?NatLtSize",
+    "Array.size",
+    "Bool",
+    "Bool.casesOn",
+    "Bool.false",
+    "Bool.false_eq_true",
+    "Bool.true",
+    "BorelSpace.opensMeasurable",
+    "BoundedOrder.toOrderBot",
+    "ChainCompletePartialOrder.instOfCompleteLattice",
+    "ChainCompletePartialOrder.toPartialOrder",
+    "ClosureOperator",
+    "ClosureOperator.instFunLike",
+    "CommGroupWithZero",
+    "CommGroupWithZero.toDivisionCommMonoid",
+    "CommGroupWithZero.toGroupWithZero",
+    "CommMagma.toMul",
+    "CommMonoid.toMonoid",
+    "CommRing.toNonAssocCommRing",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemiring.toCommMonoid",
+    "CommSemiring.toNonUnitalCommSemiring",
+    "CommSemiring.toSemiring",
+    "CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra",
+    "CompleteBooleanAlgebra.toCompleteDistribLattice",
+    "CompleteBooleanAlgebra.toCompleteLattice",
+    "CompleteDistribLattice.toFrame",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLinearOrder.toCompactIccSpace",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "Convex",
+    "Convex.sum_mem",
+    "DFunLike.coe",
+    "Decidable",
+    "Decidable.decide",
+    "Disjoint",
+    "Distrib.leftDistribClass",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DistribMulAction.toDistribSMul",
+    "DistribMulAction.toMulAction",
+    "DistribSMul.toSMulZeroClass",
+    "DivInvMonoid.toDiv",
+    "DivInvMonoid.toInv",
+    "DivInvMonoid.toMonoid",
+    "DivInvOneMonoid.toInvOneClass",
+    "DivisionCommMonoid.toCommMonoid",
+    "DivisionCommMonoid.toDivisionMonoid",
+    "DivisionMonoid.toDivInvMonoid",
+    "DivisionMonoid.toDivInvOneMonoid",
+    "DivisionRing",
+    "DivisionRing.toDivInvMonoid",
+    "DivisionRing.toDivisionSemiring",
+    "DivisionRing.toRing",
+    "DivisionSemiring.toGroupWithZero",
+    "DivisionSemiring.toSemiring",
+    "ENNReal",
+    "ENNReal.instAdd",
+    "ENNReal.instAddCommMonoid",
+    "ENNReal.instCommSemiring",
+    "ENNReal.instIsOrderedAddMonoid",
+    "ENNReal.instIsOrderedMonoid",
+    "ENNReal.instLE",
+    "ENNReal.instPartialOrder",
+    "ENNReal.ofReal",
+    "ENNReal.ofReal_add",
+    "ENNReal.ofReal_le_ofReal",
+    "ENNReal.ofReal_lt_ofReal_iff",
+    "ENNReal.ofReal_mul",
+    "ENNReal.ofReal_pow",
+    "ENNReal.ofReal_prod_of_nonneg",
+    "ENNReal.ofReal_sum_of_nonneg",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.casesOn",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Field.toCommRing",
+    "Field.toDivisionRing",
+    "Field.toSemifield",
+    "Fin",
+    "Fin.ext",
+    "Fin.fintype",
+    "Fin.instCommMonoid",
+    "Fin.instInhabited",
+    "Fin.instNeZeroHAddNatOfNat_mathlib_1",
+    "Fin.instNonUnitalCommRing",
+    "Fin.instOfNat",
+    "Fin.instUnique",
+    "Fin.instUnique._proof_1",
+    "Fin.isLt",
+    "Fin.mk",
+    "Fin.mk.congr_simp",
+    "Fin.prod_univ_succ",
+    "Fin.succ",
+    "Fin.sum_univ_succ",
+    "Fin.val",
+    "Finite.of_fintype",
+    "Finset",
+    "Finset.card",
+    "Finset.card_singleton",
+    "Finset.cons",
+    "Finset.decidableEq",
+    "Finset.decidableMem",
+    "Finset.empty",
+    "Finset.instEmptyCollection",
+    "Finset.instInsert",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.mem_insert._simp_1",
+    "Finset.mem_singleton._simp_1",
+    "Finset.mk",
+    "Finset.mk_cons",
+    "Finset.mk_zero",
+    "Finset.powersetCard",
+    "Finset.prod",
+    "Finset.prod_congr",
+    "Finset.prod_cons",
+    "Finset.prod_const",
+    "Finset.prod_div_distrib",
+    "Finset.prod_insert",
+    "Finset.prod_le_prod'",
+    "Finset.prod_singleton",
+    "Finset.sum",
+    "Finset.sum_congr",
+    "Finset.sum_const",
+    "Finset.sum_div",
+    "Finset.sum_insert",
+    "Finset.sum_singleton",
+    "Finset.univ",
+    "Finset.univ_unique",
+    "Fintype.complete",
+    "Fintype.elems",
+    "FloorRing.toFloorSemiring",
+    "FloorSemiring.instCharZero",
+    "Function.hasSMul",
+    "GetElem?.getElem!",
+    "GroupWithZero",
+    "GroupWithZero.toDivInvMonoid",
+    "GroupWithZero.toDivisionMonoid",
+    "GroupWithZero.toMonoidWithZero",
+    "GroupWithZero.toNontrivial",
+    "HAdd.hAdd",
+    "HDiv.hDiv",
+    "HEq",
+    "HEq.refl",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSMul.hSMul",
+    "HSub.hSub",
+    "HasDistribNeg.toInvolutiveNeg",
+    "HasSolidNorm.orderClosedTopology",
+    "HeytingAlgebra.toOrderBot",
+    "Iff",
+    "Iff.mp",
+    "Iff.mpr",
+    "Inhabited",
+    "Inhabited.default",
+    "Inhabited.mk",
+    "Insert.insert",
+    "Int",
+    "Int.cast",
+    "Int.cast_add",
+    "Int.cast_add._simp_1",
+    "Int.cast_inj._simp_1",
+    "Int.cast_le._simp_1",
+    "Int.cast_lt._simp_1",
+    "Int.cast_mul",
+    "Int.cast_mul._simp_1",
+    "Int.cast_natCast",
+    "Int.cast_neg",
+    "Int.cast_ofNat",
+    "Int.cast_sub",
+    "Int.cast_sum._simp_1",
+    "Int.cast_zero",
+    "Int.decLe",
+    "Int.decLt",
+    "Int.instAdd",
+    "Int.instAddCommMonoid",
+    "Int.instAddCommSemigroup",
+    "Int.instAddGroup",
+    "Int.instAddLeftMono",
+    "Int.instCommRing",
+    "Int.instCommSemiring",
+    "Int.instConditionallyCompleteLinearOrder",
+    "Int.instDecidableEq",
+    "Int.instDistrib",
+    "Int.instInhabited",
+    "Int.instIsStrictOrderedRing",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instLinearOrder",
+    "Int.instMonoid",
+    "Int.instMul",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSemiring",
+    "Int.instSub",
+    "Int.instTransLe",
+    "Int.mul",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.rawCast",
+    "Inv.inv",
+    "InvOneClass.toInv",
+    "InvOneClass.toOne",
+    "InvolutiveNeg.toNeg",
+    "IsCancelMulZero.toIsLeftCancelMulZero",
+    "IsCompact",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsModuleTopology.toContinuousSMul",
+    "IsOpen",
+    "IsOpen.measurableSet",
+    "IsOpen.subset_interior_iff",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsOrderedMonoid.toMulLeftMono",
+    "IsOrderedRing.toPosMulMono",
+    "IsRightCancelAdd.addRightStrictMono_of_addRightMono",
+    "IsSemitopologicalRing.toIsSemitopologicalSemiring",
+    "IsSemitopologicalSemiring.toContinuousAdd",
+    "IsStrictOrderedRing.toIsOrderedRing",
+    "IsStrictOrderedRing.toMulPosStrictMono",
+    "IsStrictOrderedRing.toPosMulStrictMono",
+    "IsTopologicalRing.toIsSemitopologicalRing",
+    "IsTopologicalRing.toIsTopologicalSemiring",
+    "IsTopologicalSemiring.toIsModuleTopology",
+    "LE.le",
+    "LE.le.trans",
+    "LT.lt",
+    "LT.lt.le",
+    "LT.lt.not_ge",
+    "Lattice.toSemilatticeInf",
+    "LinearOrder.toPartialOrder",
+    "List",
+    "List.Mem",
+    "List.Mem.casesOn",
+    "List.Mem.head",
+    "List.Mem.tail",
+    "List.cons",
+    "List.cons.noConfusion",
+    "List.ctorIdx",
+    "List.finRange",
+    "List.finRange_succ",
+    "List.finRange_zero",
+    "List.map",
+    "List.map_cons",
+    "List.map_nil",
+    "List.mem_finRange",
+    "List.nil",
+    "List.nodup_finRange",
+    "List.toArray",
+    "Mathlib.Meta.Finset.univ_eq_elems",
+    "Mathlib.Meta.NormNum.Finset.prod_empty",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_isRat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNNRat.den_nz",
+    "Mathlib.Meta.NormNum.IsNNRat.of_raw",
+    "Mathlib.Meta.NormNum.IsNNRat.to_eq",
+    "Mathlib.Meta.NormNum.IsNNRat.to_isNat",
+    "Mathlib.Meta.NormNum.IsNNRat.to_isRat",
+    "Mathlib.Meta.NormNum.IsNNRat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.raw_refl",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_isNNRat",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit0",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit1",
+    "Mathlib.Meta.NormNum.IsNatPowT.run",
+    "Mathlib.Meta.NormNum.IsNatPowT.trans",
+    "Mathlib.Meta.NormNum.IsRat.den_nz",
+    "Mathlib.Meta.NormNum.IsRat.of_raw",
+    "Mathlib.Meta.NormNum.IsRat.to_isInt",
+    "Mathlib.Meta.NormNum.IsRat.to_isNNRat",
+    "Mathlib.Meta.NormNum.IsRat.to_raw_eq",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne'",
+    "Mathlib.Meta.NormNum.instAtLeastTwo",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isInt_sub",
+    "Mathlib.Meta.NormNum.isNNRat_add",
+    "Mathlib.Meta.NormNum.isNNRat_div",
+    "Mathlib.Meta.NormNum.isNNRat_eq_true",
+    "Mathlib.Meta.NormNum.isNNRat_inv_pos",
+    "Mathlib.Meta.NormNum.isNNRat_lt_true",
+    "Mathlib.Meta.NormNum.isNNRat_mul",
+    "Mathlib.Meta.NormNum.isNNRat_pow",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_le_true",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_natCast",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.NormNum.isNat_pow",
+    "Mathlib.Meta.NormNum.isRat_add",
+    "Mathlib.Meta.NormNum.isRat_le_true",
+    "Mathlib.Meta.NormNum.isRat_mul",
+    "Mathlib.Meta.NormNum.isRat_neg",
+    "Mathlib.Meta.NormNum.one_natPow",
+    "Mathlib.Meta.Positivity.div_nonneg_of_nonneg_of_pos",
+    "Mathlib.Meta.Positivity.pos_of_isNat",
+    "Mathlib.Tactic.CancelDenoms.add_subst",
+    "Mathlib.Tactic.CancelDenoms.div_subst",
+    "Mathlib.Tactic.CancelDenoms.neg_subst",
+    "Mathlib.Tactic.CancelDenoms.pow_subst",
+    "Mathlib.Tactic.CancelDenoms.sub_subst",
+    "Mathlib.Tactic.FieldSimp.NF.atom_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.cons",
+    "Mathlib.Tactic.FieldSimp.NF.cons_eq_div_of_eq_div",
+    "Mathlib.Tactic.FieldSimp.NF.cons_ne_zero",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval₃",
+    "Mathlib.Tactic.FieldSimp.NF.eval",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_mul_eval",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_mul_eval_cons_neg",
+    "Mathlib.Tactic.FieldSimp.NF.eval_mul_eval_cons",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₁",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₃",
+    "Mathlib.Tactic.FieldSimp.NF.one_eq_eval",
+    "Mathlib.Tactic.FieldSimp.eq_div_of_eq_one_of_subst",
+    "Mathlib.Tactic.FieldSimp.eq_eq_cancel_eq",
+    "Mathlib.Tactic.FieldSimp.eq_mul_of_eq_eq_eq_mul",
+    "Mathlib.Tactic.FieldSimp.subst_add",
+    "Mathlib.Tactic.FieldSimp.subst_sub",
+    "Mathlib.Tactic.FieldSimp.zpow'",
+    "Mathlib.Tactic.FieldSimp.zpow'_one",
+    "Mathlib.Tactic.Linarith.add_lt_of_le_of_neg",
+    "Mathlib.Tactic.Linarith.add_lt_of_neg_of_le",
+    "Mathlib.Tactic.Linarith.add_neg",
+    "Mathlib.Tactic.Linarith.add_nonpos",
+    "Mathlib.Tactic.Linarith.lt_irrefl",
+    "Mathlib.Tactic.Linarith.mul_neg",
+    "Mathlib.Tactic.Linarith.mul_nonpos",
+    "Mathlib.Tactic.Linarith.sub_neg_of_lt",
+    "Mathlib.Tactic.Linarith.sub_nonpos_of_le",
+    "Mathlib.Tactic.Linarith.zero_lt_one",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.atom_pf'",
+    "Mathlib.Tactic.Ring.Common.div_congr",
+    "Mathlib.Tactic.Ring.Common.div_pf",
+    "Mathlib.Tactic.Ring.Common.inv_mul",
+    "Mathlib.Tactic.Ring.Common.inv_single",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Matrix.cons_val_fin_one",
+    "Matrix.cons_val_succ",
+    "Matrix.cons_val_succ'",
+    "Matrix.smul_cons",
+    "Matrix.smul_empty",
+    "Matrix.vecCons",
+    "Matrix.vecEmpty",
+    "MeasurableSet",
+    "MeasurableSpace.pi",
+    "MeasureTheory.Measure",
+    "MeasureTheory.Measure.instFunLike",
+    "MeasureTheory.Measure.instOuterMeasureClass",
+    "MeasureTheory.MeasureSpace.pi",
+    "MeasureTheory.MeasureSpace.toMeasurableSpace",
+    "MeasureTheory.MeasureSpace.volume",
+    "MeasureTheory.measure_biUnion_finset",
+    "MeasureTheory.measure_iUnion_fintype_le",
+    "MeasureTheory.measure_mono",
+    "MeasureTheory.measure_union_le",
+    "Membership",
+    "Membership.mem",
+    "Module.toDistribMulAction",
+    "Monoid.toMulAction",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "Monoid.toSemigroup",
+    "MonoidWithZero.toMulZeroOneClass",
+    "Mul",
+    "MulAction.toSemigroupAction",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulPosReflectLE.toMulPosReflectLT",
+    "MulPosStrictMono.toMulPosReflectLE",
+    "MulZeroClass.toMul",
+    "MulZeroClass.toZero",
+    "MulZeroOneClass.toMulOneClass",
+    "MulZeroOneClass.toMulZeroClass",
+    "Multiset",
+    "Multiset.Nodup",
+    "Multiset.coe_nil",
+    "Multiset.cons",
+    "Multiset.cons_coe",
+    "Multiset.instMembership",
+    "Multiset.instZero",
+    "Multiset.nodup_cons",
+    "Multiset.nodup_zero",
+    "Multiset.ofList",
+    "NNRat.rawCast",
+    "NPow.toPow",
+    "NSMul.toSMul",
+    "Nat",
+    "Nat.AtLeastTwo",
+    "Nat.add_le_add",
+    "Nat.ble",
+    "Nat.cast",
+    "Nat.cast_add._simp_1",
+    "Nat.cast_inj._simp_1",
+    "Nat.cast_le._simp_1",
+    "Nat.cast_mul._simp_1",
+    "Nat.cast_nonneg'",
+    "Nat.cast_one",
+    "Nat.cast_pow._simp_1",
+    "Nat.cast_sum._simp_1",
+    "Nat.cast_zero",
+    "Nat.choose",
+    "Nat.choose_succ_self_right",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableForallFin",
+    "Nat.div_add_mod",
+    "Nat.div_lt_iff_lt_mul",
+    "Nat.floor",
+    "Nat.floor_le",
+    "Nat.floor_lt",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCharZero",
+    "Nat.instCommSemiring",
+    "Nat.instDecidablePredOdd",
+    "Nat.instDiv",
+    "Nat.instIsStrictOrderedRing",
+    "Nat.instLinearOrder",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instNeZeroSucc",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemiring",
+    "Nat.le_of_lt",
+    "Nat.le_of_lt_succ",
+    "Nat.le_refl",
+    "Nat.lt_floor_add_one",
+    "Nat.lt_of_succ_lt_succ",
+    "Nat.lt_trans",
+    "Nat.mod_lt",
+    "Nat.mul",
+    "Nat.mul_comm",
+    "Nat.mul_le_mul_right",
+    "Nat.pow",
+    "Nat.rawCast",
+    "Nat.succ",
+    "Ne",
+    "NeZero",
+    "NeZero.charZero_one",
+    "NeZero.one",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocCommRing.toNonAssocRing",
+    "NonAssocRing.toAddCommGroupWithOne",
+    "NonAssocRing.toNonUnitalNonAssocRing",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalCommSemiring.toCommSemigroup",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocCommSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocCommSemiring.toCommMagma",
+    "NonUnitalNonAssocRing.toHasDistribNeg",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "NonUnitalNonAssocSemiring.toDistribSMul",
+    "NonUnitalNonAssocSemiring.toMulZeroClass",
+    "Nonempty",
+    "Nonempty.casesOn",
+    "Not",
+    "OMA.S_arxiv_2203_14815.Point",
+    "OMA.S_arxiv_2203_14815.SymmetricConvexBody",
+    "OMA.S_arxiv_2203_14815.elementaryPairing",
+    "OMA.S_arxiv_2203_14815.lpUnitBall",
+    "Odd",
+    "Odd.strictMono_pow",
+    "OfNat.ofNat",
+    "One.toOfNat1",
+    "Or",
+    "Or.casesOn",
+    "Or.inl",
+    "Or.inr",
+    "Order.Frame.toHeytingAlgebra",
+    "PartialOrder.toPreorder",
+    "Pi.Function.module",
+    "Pi.addCommGroup",
+    "Pi.addCommMagma",
+    "Pi.addCommMonoid",
+    "Pi.addGroup",
+    "Pi.addMonoid",
+    "Pi.addZeroClass",
+    "Pi.distribSMul",
+    "Pi.instAdd",
+    "Pi.instInhabited",
+    "Pi.instNeg",
+    "Pi.instSMul",
+    "Pi.instZero",
+    "Pi.mulAction",
+    "Pi.opensMeasurableSpace",
+    "Pi.preorder",
+    "Pi.smulZeroClass",
+    "Pi.subtractionMonoid",
+    "Pi.topologicalAddGroup",
+    "Pi.topologicalSpace",
+    "PosMulReflectLE.toPosMulReflectLT",
+    "PosMulStrictMono.toPosMulReflectLE",
+    "Preorder",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.snd",
+    "PseudoMetricSpace.toUniformSpace",
+    "Rat.rawCast",
+    "Real",
+    "Real.borelSpace",
+    "Real.commRing",
+    "Real.decidableEq",
+    "Real.decidableLE",
+    "Real.instAdd",
+    "Real.instAddCommGroup",
+    "Real.instAddCommMonoid",
+    "Real.instAddCommSemigroup",
+    "Real.instAddGroup",
+    "Real.instAddLeftCancelSemigroup",
+    "Real.instAddMonoid",
+    "Real.instCommMonoid",
+    "Real.instCommSemiring",
+    "Real.instConditionallyCompleteLinearOrder",
+    "Real.instDivInvMonoid",
+    "Real.instDivisionRing",
+    "Real.instField",
+    "Real.instFloorRing",
+    "Real.instIntCast",
+    "Real.instInv",
+    "Real.instIsOrderedAddMonoid",
+    "Real.instIsOrderedRing",
+    "Real.instIsStrictOrderedRing",
+    "Real.instLE",
+    "Real.instLT",
+    "Real.instMonoid",
+    "Real.instMonoidWithZero",
+    "Real.instMul",
+    "Real.instNatCast",
+    "Real.instNeg",
+    "Real.instNontrivial",
+    "Real.instOne",
+    "Real.instPreorder",
+    "Real.instRing",
+    "Real.instSub",
+    "Real.instZero",
+    "Real.instZeroLEOneClass",
+    "Real.lattice",
+    "Real.le",
+    "Real.linearOrder",
+    "Real.measurableSpace",
+    "Real.measureSpace",
+    "Real.normedAddCommGroup",
+    "Real.partialOrder",
+    "Real.pseudoMetricSpace",
+    "Real.semiring",
+    "Real.volume_Icc_pi",
+    "Real.volume_pi_Ioo",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "SMulZeroClass.toSMul",
+    "Semifield.toCommGroupWithZero",
+    "Semifield.toDivisionSemiring",
+    "SemigroupAction.toSMul",
+    "SemilatticeInf.toPartialOrder",
+    "Semiring",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toModule",
+    "Semiring.toMonoid",
+    "Semiring.toNonAssocSemiring",
+    "Set",
+    "Set.Finite.isCompact_convexHull",
+    "Set.Icc",
+    "Set.Ioo",
+    "Set.Nonempty",
+    "Set.PairwiseDisjoint",
+    "Set.disjoint_left",
+    "Set.ext",
+    "Set.finite_range",
+    "Set.finite_univ",
+    "Set.iUnion",
+    "Set.instBoundedOrder",
+    "Set.instCompleteAtomicBooleanAlgebra",
+    "Set.instDistribLattice",
+    "Set.instLE",
+    "Set.instMembership",
+    "Set.instUnion",
+    "Set.mem_Icc",
+    "Set.mem_iUnion",
+    "Set.mem_univ",
+    "Set.ofPred",
+    "Set.pi",
+    "Set.preimage",
+    "Set.range",
+    "Set.univ",
+    "SetLike.coe",
+    "SetLike.instMembership",
+    "Singleton.singleton",
+    "StrictMono.le_iff_le",
+    "StrictMono.monotone",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toNeg",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Trans.trans",
+    "True",
+    "UniformSpace.toTopologicalSpace",
+    "Union.union",
+    "Zero.ofOfNat0",
+    "Zero.toOfNat0",
+    "abs",
+    "abs_nonneg",
+    "abs_of_nonneg",
+    "abs_of_nonpos",
+    "addRightReflectLE_of_addLeftReflectLE",
+    "add_comm",
+    "add_div",
+    "add_le_add",
+    "add_neg_cancel",
+    "cast",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "congr_arg",
+    "congr_arg₂",
+    "congr_fun",
+    "contravariant_lt_of_covariant_le",
+    "convexHull",
+    "convexHull_min",
+    "convex_convexHull",
+    "covariant_swap_add_of_covariant_add",
+    "covariant_swap_mul_of_covariant_mul",
+    "dite",
+    "div_eq_mul_inv",
+    "div_le_iff₀",
+    "div_le_one",
+    "div_lt_div_of_pos_right",
+    "div_mul_div_comm",
+    "div_nonneg",
+    "div_one",
+    "div_pos",
+    "div_pos_iff_of_pos_left._simp_1",
+    "div_pow",
+    "eq_false",
+    "eq_false_of_decide",
+    "eq_of_heq",
+    "eq_self",
+    "eq_true",
+    "forall_congr",
+    "forall_prop_decidable",
+    "funext",
+    "ge_iff_le._simp_1",
+    "id",
+    "iff_self",
+    "implies_congr",
+    "inferInstance",
+    "instAddNat",
+    "instContinuousSMulForall",
+    "instCountableFin",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqFin",
+    "instDecidableEqNat",
+    "instDecidableEqProd",
+    "instDecidableNot",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instHAdd",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSMul",
+    "instHSub",
+    "instHasSolidNormReal",
+    "instInhabitedNat",
+    "instIsCancelMulZero",
+    "instIsRightCancelAddOfAddRightReflectLE",
+    "instIsTopologicalAddGroupReal",
+    "instIsTopologicalRingReal",
+    "instLENat",
+    "instLTNat",
+    "instMulActionNatOfAddMonoid",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instNeZeroNatHAdd_1",
+    "instNonemptyOfInhabited",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instOrderTopologyReal",
+    "instSMulOfMul",
+    "instSecondCountableTopologyReal",
+    "instTransEq",
+    "instTransEq_1",
+    "instTransLE",
+    "interior",
+    "inv_mul_cancel₀",
+    "isOpen_Ioo",
+    "isOpen_set_pi",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "le_of_abs_le",
+    "le_of_lt",
+    "le_of_not_ge",
+    "le_of_not_gt",
+    "le_refl",
+    "lt_of_le_of_lt",
+    "lt_of_le_of_ne",
+    "lt_of_not_ge",
+    "lt_or_gt_of_ne",
+    "mul_add",
+    "mul_comm",
+    "mul_le_mul_iff_of_pos_left",
+    "mul_le_mul_of_nonneg_left",
+    "mul_lt_iff_lt_one_right._simp_1",
+    "mul_nonneg",
+    "mul_one",
+    "ne_of_gt",
+    "neg_add_rev",
+    "neg_div",
+    "neg_le_of_abs_le",
+    "neg_neg_of_pos",
+    "noConfusion_of_Nat",
+    "not_false_eq_true",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_div",
+    "one_mul",
+    "one_ne_zero",
+    "one_smul",
+    "or_self",
+    "outParam",
+    "pow_le_pow_left'",
+    "pow_nonneg",
+    "pow_one",
+    "propext",
+    "rfl",
+    "smul_add",
+    "smul_neg",
+    "smul_smul",
+    "smul_zero",
+    "sub_add_add_cancel",
+    "sub_add_cancel",
+    "sub_div",
+    "sub_nonneg",
+    "sub_pos",
+    "subset_convexHull",
+    "zero_add",
+    "zero_ne_one._simp_1"
+  ]
+}

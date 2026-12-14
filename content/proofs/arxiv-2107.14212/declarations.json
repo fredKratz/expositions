@@ -1,0 +1,2137 @@
+{
+  "proofId": "arxiv-2107.14212",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "∀ (D E : Finset Cell),\n  frayed D →\n    frayed E →\n      (∀ (m : ℕ) (w : Fin m → ℕ), qCoefficient D m w = qCoefficient E m w) → sameShape D E ∨ sameShape D (antipode E)",
+      "deps": [
+        "Proof2107.solves_main"
+      ]
+    },
+    {
+      "id": "Proof2107.A_antitone_aux",
+      "kind": "theorem",
+      "statement": "∀ (l : List ℕ), partitionRows false l → ∀ (i j : ℕ), i ≤ j → l.getD j 0 ≤ l.getD i 0",
+      "deps": [
+        "Proof2107.A_getD_cons_succ",
+        "Proof2107.A_getD_cons_zero",
+        "Proof2107.A_getD_eq_zero_aux",
+        "Proof2107.A_getD_mem",
+        "Proof2107.A_getD_nil",
+        "Proof2107.A_partitionRows_cons"
+      ]
+    },
+    {
+      "id": "Proof2107.A_box",
+      "kind": "theorem",
+      "statement": "∀ {X : Finset Cell},\n  Proof2107.boxClosed X → ∀ {a b c d r s : ℤ}, (a, b) ∈ X → (c, d) ∈ X → a ≤ r → r ≤ c → b ≤ s → s ≤ d → (r, s) ∈ X",
+      "deps": [
+        "Proof2107.boxClosed"
+      ]
+    },
+    {
+      "id": "Proof2107.A_cellShift_insert",
+      "kind": "theorem",
+      "statement": "∀ (v a : Cell) (S : Finset Cell),\n  Proof2107.cellShift v (insert a S) = insert (a.1 + v.1, a.2 + v.2) (Proof2107.cellShift v S)",
+      "deps": [
+        "Proof2107.cellShift"
+      ]
+    },
+    {
+      "id": "Proof2107.A_defect",
+      "kind": "theorem",
+      "statement": "∀ {D : Finset Cell} {x : Cell},\n  Proof2107.boxClosed (D.erase x) →\n    ∀ {a b c d r s : ℤ},\n      (a, b) ∈ D → (c, d) ∈ D → (r, s) ∉ D → a ≤ r → r ≤ c → b ≤ s → s ≤ d → x.1 = a ∧ x.2 = b ∨ x.1 = c ∧ x.2 = d",
+      "deps": [
+        "Proof2107.A_eq_pair",
+        "Proof2107.boxClosed",
+        "Proof2107.defect_mem"
+      ]
+    },
+    {
+      "id": "Proof2107.A_diag_in",
+      "kind": "theorem",
+      "statement": "∀ {D : Finset Cell} {lam mu : List ℕ},\n  partitionRows true lam →\n    D = diagram true lam \\ diagram true mu → ∀ {r : ℤ} (i : ℕ), r = ↑i → mu.length ≤ i → i < lam.length → (r, r) ∈ D",
+      "deps": [
+        "Proof2107.A_mem_of",
+        "Proof2107.getD_eq_zero",
+        "Proof2107.getD_pos"
+      ]
+    },
+    {
+      "id": "Proof2107.A_eq_pair",
+      "kind": "theorem",
+      "statement": "∀ {z : Cell} {a b : ℤ}, z = (a, b) ↔ z.1 = a ∧ z.2 = b",
+      "deps": []
+    },
+    {
+      "id": "Proof2107.A_getD_cons_succ",
+      "kind": "theorem",
+      "statement": "∀ (a : ℕ) (t : List ℕ) (n : ℕ), (a :: t).getD (n + 1) 0 = t.getD n 0",
+      "deps": []
+    },
+    {
+      "id": "Proof2107.A_getD_cons_zero",
+      "kind": "theorem",
+      "statement": "∀ (a : ℕ) (t : List ℕ), (a :: t).getD 0 0 = a",
+      "deps": []
+    },
+    {
+      "id": "Proof2107.A_getD_eq_zero_aux",
+      "kind": "theorem",
+      "statement": "∀ (l : List ℕ) (i : ℕ), l.length ≤ i → l.getD i 0 = 0",
+      "deps": [
+        "Proof2107.A_getD_cons_succ",
+        "Proof2107.A_getD_nil"
+      ]
+    },
+    {
+      "id": "Proof2107.A_getD_mem",
+      "kind": "theorem",
+      "statement": "∀ {l : List ℕ} {i : ℕ}, i < l.length → l.getD i 0 ∈ l",
+      "deps": [
+        "Proof2107.A_getD_mem_aux"
+      ]
+    },
+    {
+      "id": "Proof2107.A_getD_mem_aux",
+      "kind": "theorem",
+      "statement": "∀ (l : List ℕ), ∀ i < l.length, l.getD i 0 ∈ l",
+      "deps": [
+        "Proof2107.A_getD_cons_succ",
+        "Proof2107.A_getD_cons_zero"
+      ]
+    },
+    {
+      "id": "Proof2107.A_getD_nil",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), [].getD n 0 = 0",
+      "deps": []
+    },
+    {
+      "id": "Proof2107.A_le_of_mem",
+      "kind": "theorem",
+      "statement": "∀ {D : Finset Cell} {lam mu : List ℕ},\n  D = diagram true lam \\ diagram true mu → ∀ {z : Cell}, z ∈ D → 0 ≤ z.1 ∧ z.1 ≤ z.2",
+      "deps": [
+        "Proof2107.mem_sdiff_diagram_true"
+      ]
+    },
+    {
+      "id": "Proof2107.A_mem_erase_of",
+      "kind": "theorem",
+      "statement": "∀ {D : Finset Cell} {lam mu : List ℕ},\n  D = diagram true lam \\ diagram true mu →\n    ∀ {x : Cell} {r c : ℤ} (i : ℕ),\n      r = ↑i →\n        i < lam.length → ↑i + ↑(mu.getD i 0) ≤ c → c < ↑i + ↑(lam.getD i 0) → ¬(x.1 = r ∧ x.2 = c) → (r, c) ∈ D.erase x",
+      "deps": [
+        "Proof2107.A_eq_pair",
+        "Proof2107.A_mem_of"
+      ]
+    },
+    {
+      "id": "Proof2107.A_mem_of",
+      "kind": "theorem",
+      "statement": "∀ {D : Finset Cell} {lam mu : List ℕ},\n  D = diagram true lam \\ diagram true mu →\n    ∀ {r c : ℤ} (i : ℕ), r = ↑i → i < lam.length → ↑i + ↑(mu.getD i 0) ≤ c → c < ↑i + ↑(lam.getD i 0) → (r, c) ∈ D",
+      "deps": [
+        "Proof2107.mem_sdiff_diagram_true"
+      ]
+    },
+    {
+      "id": "Proof2107.A_nat_of_nonneg",
+      "kind": "theorem",
+      "statement": "∀ {a : ℤ}, 0 ≤ a → ∃ n, a = ↑n",
+      "deps": []
+    },
+    {
+      "id": "Proof2107.A_ne_of_mem_erase",
+      "kind": "theorem",
+      "statement": "∀ {D : Finset Cell} {x : Cell} {a b : ℤ}, (a, b) ∈ D.erase x → ¬(x.1 = a ∧ x.2 = b)",
+      "deps": [
+        "Proof2107.A_eq_pair"
+      ]
+    },
+    {
+      "id": "Proof2107.A_not_mem_below",
+      "kind": "theorem",
+      "statement": "∀ {D : Finset Cell} {lam mu : List ℕ}, D = diagram true lam \\ diagram true mu → ∀ {r c : ℤ}, c < r → (r, c) ∉ D",
+      "deps": [
+        "Proof2107.A_le_of_mem"
+      ]
+    },
+    {
+      "id": "Proof2107.A_not_three",
+      "kind": "theorem",
+      "statement": "∀ {D : Finset Cell} {lam mu : List ℕ} {x : Cell},\n  partitionRows true lam →\n    D = diagram true lam \\ diagram true mu → Proof2107.boxClosed (D.erase x) → mu.length + 3 ≤ lam.length → False",
+      "deps": [
+        "Proof2107.A_defect",
+        "Proof2107.A_diag_in",
+        "Proof2107.A_not_mem_below",
+        "Proof2107.boxClosed"
+      ]
+    },
+    {
+      "id": "Proof2107.A_pair_ne",
+      "kind": "theorem",
+      "statement": "∀ {a b c d : ℤ}, a ≠ c → (a, b) ≠ (c, d)",
+      "deps": []
+    },
+    {
+      "id": "Proof2107.A_pair_ne'",
+      "kind": "theorem",
+      "statement": "∀ {a b c d : ℤ}, b ≠ d → (a, b) ≠ (c, d)",
+      "deps": []
+    },
+    {
+      "id": "Proof2107.A_partitionRows_cons",
+      "kind": "theorem",
+      "statement": "∀ {b : Bool} {a : ℕ} {t : List ℕ},\n  partitionRows b (a :: t) → partitionRows b t ∧ ∀ n ∈ t, if b = true then n < a else n ≤ a",
+      "deps": []
+    },
+    {
+      "id": "Proof2107.A_square",
+      "kind": "theorem",
+      "statement": "∀ {X : Finset Cell},\n  Proof2107.noSquare X → ∀ {r c : ℤ}, (r, c) ∈ X → (r + 1, c) ∈ X → (r, c + 1) ∈ X → (r + 1, c + 1) ∈ X → False",
+      "deps": [
+        "Proof2107.noSquare"
+      ]
+    },
+    {
+      "id": "Proof2107.A_strict_aux",
+      "kind": "theorem",
+      "statement": "∀ (l : List ℕ), partitionRows true l → ∀ (i j : ℕ), i ≤ j → j < l.length → l.getD j 0 + (j - i) ≤ l.getD i 0",
+      "deps": [
+        "Proof2107.A_getD_cons_succ",
+        "Proof2107.A_getD_cons_zero",
+        "Proof2107.A_getD_mem",
+        "Proof2107.A_partitionRows_cons"
+      ]
+    },
+    {
+      "id": "Proof2107.A_two_rows",
+      "kind": "theorem",
+      "statement": "∀ {D : Finset Cell} {lam mu : List ℕ},\n  partitionRows true mu →\n    D = diagram true lam \\ diagram true mu → 2 ≤ {x ∈ D | x.1 = x.2}.card → mu.length + 2 ≤ lam.length",
+      "deps": [
+        "Proof2107.getD_pos",
+        "Proof2107.mem_sdiff_diagram_true"
+      ]
+    },
+    {
+      "id": "Proof2107.B_R1_t0",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool) (L k : ℕ),\n  s (L + 1) = true →\n    (2 * Proof2107.cform s L 0 k 0 + Proof2107.cform s L 1 k 0) % 16 = Proof2107.cform s (L + 1) 1 (k + 1) 0",
+      "deps": [
+        "Proof2107.B_bR_succR",
+        "Proof2107.B_bitR_le",
+        "Proof2107.B_c00",
+        "Proof2107.B_c10",
+        "Proof2107.bitR",
+        "Proof2107.bitU",
+        "Proof2107.cform"
+      ]
+    },
+    {
+      "id": "Proof2107.B_R1_t1",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool) (L k : ℕ),\n  s (L + 1) = true →\n    (2 * Proof2107.cform s L 0 k 1 + Proof2107.cform s L 1 k 1) % 16 = Proof2107.cform s (L + 1) 1 (k + 1) 1",
+      "deps": [
+        "Proof2107.B_bR_succR",
+        "Proof2107.B_bitR_le",
+        "Proof2107.B_c01",
+        "Proof2107.B_c11",
+        "Proof2107.bitR",
+        "Proof2107.bitU",
+        "Proof2107.cform"
+      ]
+    },
+    {
+      "id": "Proof2107.B_U1_t0",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool) (L k : ℕ),\n  s (L + 1) = false →\n    (Proof2107.cform s L 1 k 0 + 2 * Proof2107.cform s L 2 k 0) % 16 = Proof2107.cform s (L + 1) 1 (k + 1) 0",
+      "deps": [
+        "Proof2107.B_bR_succU",
+        "Proof2107.B_c10",
+        "Proof2107.B_c20",
+        "Proof2107.bitR",
+        "Proof2107.cform"
+      ]
+    },
+    {
+      "id": "Proof2107.B_U1_t1",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool) (L k : ℕ),\n  s (L + 1) = false →\n    (Proof2107.cform s L 1 k 1 + 2 * Proof2107.cform s L 2 k 1) % 16 = Proof2107.cform s (L + 1) 1 (k + 1) 1",
+      "deps": [
+        "Proof2107.B_bR_succU",
+        "Proof2107.B_bitR_le",
+        "Proof2107.B_c11",
+        "Proof2107.B_c21",
+        "Proof2107.bitR",
+        "Proof2107.cform"
+      ]
+    },
+    {
+      "id": "Proof2107.B_bR_R",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool) (L : ℕ),\n  s (L + 1) = true → ∀ (i : ℕ), Proof2107.bitR s (L + 1) i = true ↔ Proof2107.bitR s L i = true ∨ i = L + 1",
+      "deps": [
+        "Proof2107.B_bitR_iff",
+        "Proof2107.bitR"
+      ]
+    },
+    {
+      "id": "Proof2107.B_bR_U",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool) (L : ℕ), s (L + 1) = false → ∀ (i : ℕ), Proof2107.bitR s (L + 1) i = true ↔ Proof2107.bitR s L i = true",
+      "deps": [
+        "Proof2107.B_bitR_iff",
+        "Proof2107.bitR"
+      ]
+    },
+    {
+      "id": "Proof2107.B_bR_succR",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool) (L : ℕ),\n  s (L + 1) = true → ∀ (i : ℕ), Proof2107.bitR s (L + 1) i = (Proof2107.bitR s L i || decide (i = L + 1))",
+      "deps": [
+        "Proof2107.B_bR_R",
+        "Proof2107.bitR"
+      ]
+    },
+    {
+      "id": "Proof2107.B_bR_succU",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool) (L : ℕ), s (L + 1) = false → ∀ (i : ℕ), Proof2107.bitR s (L + 1) i = Proof2107.bitR s L i",
+      "deps": [
+        "Proof2107.B_bR_U",
+        "Proof2107.bitR"
+      ]
+    },
+    {
+      "id": "Proof2107.B_bU_R",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool) (L : ℕ), s (L + 1) = true → ∀ (i : ℕ), Proof2107.bitU s (L + 1) i = true ↔ Proof2107.bitU s L i = true",
+      "deps": [
+        "Proof2107.B_bitU_iff",
+        "Proof2107.bitU"
+      ]
+    },
+    {
+      "id": "Proof2107.B_bU_U",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool) (L : ℕ),\n  s (L + 1) = false → ∀ (i : ℕ), Proof2107.bitU s (L + 1) i = true ↔ Proof2107.bitU s L i = true ∨ i = L + 1",
+      "deps": [
+        "Proof2107.B_bitU_iff",
+        "Proof2107.bitU"
+      ]
+    },
+    {
+      "id": "Proof2107.B_base_card",
+      "kind": "theorem",
+      "statement": "∀ (w : Fin 3 → ℕ) (u : ℕ),\n  Proof2107.stCount (insert (0, 0) (insert (1, 1) (insert (0, 1) ∅))) (0, 1) w u =\n    ∑ c0,\n      ∑ c1,\n        ∑ c2,\n          if\n              ((↑c0 ≤ ↑c2 ∧ (↑c0 = ↑c2 → ↑c0 % 2 = 1)) ∧ ↑c2 ≤ ↑c1 ∧ (↑c2 = ↑c1 → ↑c2 % 2 = 0)) ∧\n                (∀ (i : Fin 3),\n                    (if ↑c0 / 2 = ↑i then 1 else 0) +\n                        ((if ↑c1 / 2 = ↑i then 1 else 0) + ((if ↑c2 / 2 = ↑i then 1 else 0) + 0)) =\n                      w i) ∧\n                  ↑c2 / 2 = u then\n            1\n          else 0",
+      "deps": [
+        "Proof2107.B_base_hc",
+        "Proof2107.B_base_ss",
+        "Proof2107.B_natCard_eq_sum",
+        "Proof2107.hasContent",
+        "Proof2107.stCount"
+      ]
+    },
+    {
+      "id": "Proof2107.B_base_hc",
+      "kind": "theorem",
+      "statement": "∀ (T : ↥(insert (0, 0) (insert (1, 1) (insert (0, 1) ∅))) → Fin (2 * 3)) (w : Fin 3 → ℕ)\n  (h00 : (0, 0) ∈ insert (0, 0) (insert (1, 1) (insert (0, 1) ∅)))\n  (h11 : (1, 1) ∈ insert (0, 0) (insert (1, 1) (insert (0, 1) ∅)))\n  (h01 : (0, 1) ∈ insert (0, 0) (insert (1, 1) (insert (0, 1) ∅))),\n  Proof2107.hasContent T w ↔\n    ∀ (i : Fin 3),\n      (if ↑(T ⟨(0, 0), h00⟩) / 2 = ↑i then 1 else 0) +\n          ((if ↑(T ⟨(1, 1), h11⟩) / 2 = ↑i then 1 else 0) + ((if ↑(T ⟨(0, 1), h01⟩) / 2 = ↑i then 1 else 0) + 0)) =\n        w i",
+      "deps": [
+        "Proof2107.B_card_filter_empty",
+        "Proof2107.B_card_filter_insert",
+        "Proof2107.hasContent"
+      ]
+    },
+    {
+      "id": "Proof2107.B_base_shape",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool), Proof2107.wordShape s 0 = insert (0, 0) (insert (1, 1) (insert (0, 1) ∅))",
+      "deps": [
+        "Proof2107.pathCell",
+        "Proof2107.wordShape"
+      ]
+    },
+    {
+      "id": "Proof2107.B_base_ss",
+      "kind": "theorem",
+      "statement": "∀ (T : ↥(insert (0, 0) (insert (1, 1) (insert (0, 1) ∅))) → Fin (2 * 3))\n  (h00 : (0, 0) ∈ insert (0, 0) (insert (1, 1) (insert (0, 1) ∅)))\n  (h11 : (1, 1) ∈ insert (0, 0) (insert (1, 1) (insert (0, 1) ∅)))\n  (h01 : (0, 1) ∈ insert (0, 0) (insert (1, 1) (insert (0, 1) ∅))),\n  semistandard T ↔\n    (↑(T ⟨(0, 0), h00⟩) ≤ ↑(T ⟨(0, 1), h01⟩) ∧ (↑(T ⟨(0, 0), h00⟩) = ↑(T ⟨(0, 1), h01⟩) → ↑(T ⟨(0, 0), h00⟩) % 2 = 1)) ∧\n      ↑(T ⟨(0, 1), h01⟩) ≤ ↑(T ⟨(1, 1), h11⟩) ∧ (↑(T ⟨(0, 1), h01⟩) = ↑(T ⟨(1, 1), h11⟩) → ↑(T ⟨(0, 1), h01⟩) % 2 = 0)",
+      "deps": [
+        "Proof2107.B_ss_iff"
+      ]
+    },
+    {
+      "id": "Proof2107.B_bitR_L0",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool) (k : ℕ), Proof2107.bitR s 0 k = false",
+      "deps": [
+        "Proof2107.B_bitR_gt",
+        "Proof2107.bitR"
+      ]
+    },
+    {
+      "id": "Proof2107.B_bitR_gt",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool) {L i : ℕ}, L < i → Proof2107.bitR s L i = false",
+      "deps": [
+        "Proof2107.bitR"
+      ]
+    },
+    {
+      "id": "Proof2107.B_bitR_iff",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool) (L i : ℕ), Proof2107.bitR s L i = true ↔ 1 ≤ i ∧ i ≤ L ∧ (s i).toNat = 1",
+      "deps": [
+        "Proof2107.bitR"
+      ]
+    },
+    {
+      "id": "Proof2107.B_bitR_le",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool) (L i : ℕ), Proof2107.bitR s L i = true → 1 ≤ i ∧ i ≤ L",
+      "deps": [
+        "Proof2107.B_bitR_iff",
+        "Proof2107.bitR"
+      ]
+    },
+    {
+      "id": "Proof2107.B_bitR_of",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool) {L i : ℕ}, 1 ≤ i → i ≤ L → Proof2107.bitR s L i = s i",
+      "deps": [
+        "Proof2107.bitR"
+      ]
+    },
+    {
+      "id": "Proof2107.B_bitR_top",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool) (L : ℕ), s (L + 1) = true → Proof2107.bitR s (L + 1) (L + 1) = true",
+      "deps": [
+        "Proof2107.B_bR_succR",
+        "Proof2107.bitR"
+      ]
+    },
+    {
+      "id": "Proof2107.B_bitR_zero",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool) (L : ℕ), Proof2107.bitR s L 0 = false",
+      "deps": [
+        "Proof2107.bitR"
+      ]
+    },
+    {
+      "id": "Proof2107.B_bitU_L0",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool) (k : ℕ), Proof2107.bitU s 0 k = false",
+      "deps": [
+        "Proof2107.B_bitU_gt",
+        "Proof2107.bitU"
+      ]
+    },
+    {
+      "id": "Proof2107.B_bitU_gt",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool) {L i : ℕ}, L < i → Proof2107.bitU s L i = false",
+      "deps": [
+        "Proof2107.bitU"
+      ]
+    },
+    {
+      "id": "Proof2107.B_bitU_iff",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool) (L i : ℕ), Proof2107.bitU s L i = true ↔ 1 ≤ i ∧ i ≤ L ∧ (s i).toNat = 0",
+      "deps": [
+        "Proof2107.bitU"
+      ]
+    },
+    {
+      "id": "Proof2107.B_bitU_of",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool) {L i : ℕ}, 1 ≤ i → i ≤ L → Proof2107.bitU s L i = !s i",
+      "deps": [
+        "Proof2107.bitU"
+      ]
+    },
+    {
+      "id": "Proof2107.B_bitU_zero",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool) (L : ℕ), Proof2107.bitU s L 0 = false",
+      "deps": [
+        "Proof2107.bitU"
+      ]
+    },
+    {
+      "id": "Proof2107.B_bnd0",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool) (L j t : ℕ), t ≤ 1 → j + t = L + 4 → Proof2107.cform s (L + 1) 0 j t = 0",
+      "deps": [
+        "Proof2107.B_bitR_iff",
+        "Proof2107.B_bitU_iff",
+        "Proof2107.bitR",
+        "Proof2107.bitU",
+        "Proof2107.cform"
+      ]
+    },
+    {
+      "id": "Proof2107.B_bnd1",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool) (L t : ℕ), t ≤ 1 → Proof2107.cform s (L + 1) 1 0 t = 0",
+      "deps": [
+        "Proof2107.B_bitR_gt",
+        "Proof2107.B_c10",
+        "Proof2107.B_c11",
+        "Proof2107.bitR",
+        "Proof2107.cform"
+      ]
+    },
+    {
+      "id": "Proof2107.B_bnd2",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool) (L j : ℕ), Proof2107.cform s (L + 1) 2 j 0 = 0",
+      "deps": [
+        "Proof2107.cform"
+      ]
+    },
+    {
+      "id": "Proof2107.B_c00",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool) (L j : ℕ),\n  Proof2107.cform s L 0 j 0 = (if j = 1 then 4 else 0) + if Proof2107.bitU s L (j - 1) = true then 8 else 0",
+      "deps": [
+        "Proof2107.bitU",
+        "Proof2107.cform"
+      ]
+    },
+    {
+      "id": "Proof2107.B_c01",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool) (L j : ℕ),\n  Proof2107.cform s L 0 j 1 = (if j = 0 then 4 else 0) + if Proof2107.bitU s L (j - 1) = true then 8 else 0",
+      "deps": [
+        "Proof2107.bitU",
+        "Proof2107.cform"
+      ]
+    },
+    {
+      "id": "Proof2107.B_c10",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool) (L j : ℕ),\n  Proof2107.cform s L 1 j 0 = (if j = L + 2 then 4 else 0) + if Proof2107.bitR s L (L + 2 - j) = true then 8 else 0",
+      "deps": [
+        "Proof2107.bitR",
+        "Proof2107.cform"
+      ]
+    },
+    {
+      "id": "Proof2107.B_c11",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool) (L j : ℕ),\n  Proof2107.cform s L 1 j 1 =\n    ((if j = L + 2 then 4 else 0) + if j = L + 1 then 8 else 0) + if Proof2107.bitR s L (L + 1 - j) = true then 8 else 0",
+      "deps": [
+        "Proof2107.bitR",
+        "Proof2107.cform"
+      ]
+    },
+    {
+      "id": "Proof2107.B_c20",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool) (L j : ℕ), Proof2107.cform s L 2 j 0 = 0",
+      "deps": [
+        "Proof2107.cform"
+      ]
+    },
+    {
+      "id": "Proof2107.B_c21",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool) (L j : ℕ),\n  Proof2107.cform s L 2 j 1 = if (Proof2107.bitR s L L && (decide (j = 1) || decide (j = L + 1))) = true then 8 else 0",
+      "deps": [
+        "Proof2107.bitR",
+        "Proof2107.cform"
+      ]
+    },
+    {
+      "id": "Proof2107.B_card_filter_empty",
+      "kind": "theorem",
+      "statement": "∀ (p : ↥∅ → Prop) [inst : DecidablePred p], (Finset.filter p Finset.univ).card = 0",
+      "deps": []
+    },
+    {
+      "id": "Proof2107.B_card_filter_insert",
+      "kind": "theorem",
+      "statement": "∀ {S : Finset Cell} {a : Cell},\n  a ∉ S →\n    ∀ (p : ↥(insert a S) → Prop) [inst : DecidablePred p],\n      (Finset.filter p Finset.univ).card = (if p ⟨a, ⋯⟩ then 1 else 0) + {x | p ⟨↑x, ⋯⟩}.card",
+      "deps": []
+    },
+    {
+      "id": "Proof2107.B_cform_lt",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool) (L u j t : ℕ), Proof2107.cform s L u j t < 16",
+      "deps": [
+        "Proof2107.B_bitR_iff",
+        "Proof2107.B_bitU_iff",
+        "Proof2107.bitR",
+        "Proof2107.bitU",
+        "Proof2107.cform"
+      ]
+    },
+    {
+      "id": "Proof2107.B_natCard_eq_sum",
+      "kind": "theorem",
+      "statement": "∀ {F : Type} [inst : Fintype F] (R : F → Prop) [inst_1 : DecidablePred R],\n  Nat.card { f // R f } = ∑ f, if R f then 1 else 0",
+      "deps": []
+    },
+    {
+      "id": "Proof2107.B_ss_iff",
+      "kind": "theorem",
+      "statement": "∀ {D : Finset Cell} {m : ℕ} (T : ↥D → Fin (2 * m)),\n  semistandard T ↔\n    (∀ (x y : ↥D), (↑x).1 = (↑y).1 → (↑x).2 < (↑y).2 → ↑(T x) ≤ ↑(T y) ∧ (↑(T x) = ↑(T y) → ↑(T x) % 2 = 1)) ∧\n      ∀ (x y : ↥D), (↑x).2 = (↑y).2 → (↑x).1 < (↑y).1 → ↑(T x) ≤ ↑(T y) ∧ (↑(T x) = ↑(T y) → ↑(T x) % 2 = 0)",
+      "deps": []
+    },
+    {
+      "id": "Proof2107.B_stCount_insert",
+      "kind": "theorem",
+      "statement": "∀ {S : Finset Cell} {p : Cell} (b : Bool),\n  p ∈ S →\n    (∀ y ∈ S, p.1 ≤ y.1 ∧ y.2 ≤ p.2) →\n      p + Proof2107.stepCell b ∉ S →\n        ∀ (w : Fin 3 → ℕ) (v : Fin 3),\n          Proof2107.stCount (insert (p + Proof2107.stepCell b) S) (p + Proof2107.stepCell b) w ↑v =\n            if 1 ≤ w v then ∑ u ∈ Finset.range 3, Proof2107.twt b u ↑v * Proof2107.stCount S p (Proof2107.wdec w v) u\n            else 0",
+      "deps": [
+        "Proof2107.B_natCard_eq_sum",
+        "Proof2107.hasContent",
+        "Proof2107.hasContent_insert",
+        "Proof2107.natCard_insert_split",
+        "Proof2107.ss_insert_step",
+        "Proof2107.stCount",
+        "Proof2107.stepCell",
+        "Proof2107.stepRel",
+        "Proof2107.twt",
+        "Proof2107.twt_count",
+        "Proof2107.wdec"
+      ]
+    },
+    {
+      "id": "Proof2107.B_step_R0",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool) (L j t : ℕ),\n  t ≤ 1 → s (L + 1) = true → Proof2107.cform s L 0 j t % 16 = Proof2107.cform s (L + 1) 0 j t",
+      "deps": [
+        "Proof2107.B_bU_R",
+        "Proof2107.B_bitR_iff",
+        "Proof2107.B_bitU_iff",
+        "Proof2107.bitR",
+        "Proof2107.bitU",
+        "Proof2107.cform"
+      ]
+    },
+    {
+      "id": "Proof2107.B_step_R1",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool) (L j t : ℕ),\n  t ≤ 1 →\n    1 ≤ j →\n      s (L + 1) = true →\n        (2 * Proof2107.cform s L 0 (j - 1) t + Proof2107.cform s L 1 (j - 1) t) % 16 = Proof2107.cform s (L + 1) 1 j t",
+      "deps": [
+        "Proof2107.B_R1_t0",
+        "Proof2107.B_R1_t1",
+        "Proof2107.cform"
+      ]
+    },
+    {
+      "id": "Proof2107.B_step_R2",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool) (L j : ℕ),\n  s (L + 1) = true →\n    (2 * Proof2107.cform s L 0 j 0 + 2 * Proof2107.cform s L 1 j 0 + Proof2107.cform s L 2 j 0) % 16 =\n      Proof2107.cform s (L + 1) 2 j 1",
+      "deps": [
+        "Proof2107.B_bitR_top",
+        "Proof2107.B_c00",
+        "Proof2107.B_c10",
+        "Proof2107.B_c20",
+        "Proof2107.B_c21",
+        "Proof2107.bitR",
+        "Proof2107.bitU",
+        "Proof2107.cform"
+      ]
+    },
+    {
+      "id": "Proof2107.B_step_U0",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool) (L j t : ℕ),\n  t ≤ 1 →\n    s (L + 1) = false →\n      (Proof2107.cform s L 0 j t + 2 * Proof2107.cform s L 1 j t + 2 * Proof2107.cform s L 2 j t) % 16 =\n        Proof2107.cform s (L + 1) 0 j t",
+      "deps": [
+        "Proof2107.B_bU_U",
+        "Proof2107.B_bitR_iff",
+        "Proof2107.B_bitU_iff",
+        "Proof2107.bitR",
+        "Proof2107.bitU",
+        "Proof2107.cform"
+      ]
+    },
+    {
+      "id": "Proof2107.B_step_U1",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool) (L j t : ℕ),\n  t ≤ 1 →\n    1 ≤ j →\n      s (L + 1) = false →\n        (Proof2107.cform s L 1 (j - 1) t + 2 * Proof2107.cform s L 2 (j - 1) t) % 16 = Proof2107.cform s (L + 1) 1 j t",
+      "deps": [
+        "Proof2107.B_U1_t0",
+        "Proof2107.B_U1_t1",
+        "Proof2107.cform"
+      ]
+    },
+    {
+      "id": "Proof2107.B_step_U2",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool) (L j : ℕ), s (L + 1) = false → Proof2107.cform s L 2 j 0 % 16 = Proof2107.cform s (L + 1) 2 j 1",
+      "deps": [
+        "Proof2107.B_bR_U",
+        "Proof2107.B_bitR_iff",
+        "Proof2107.B_bitU_iff",
+        "Proof2107.bitR",
+        "Proof2107.bitU",
+        "Proof2107.cform"
+      ]
+    },
+    {
+      "id": "Proof2107.B_succ_lab",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool) (L : ℕ) (w : Fin 3 → ℕ) (u : ℕ) (v : Fin 3),\n  ↑v = u →\n    Proof2107.stCount (Proof2107.wordShape s (L + 1)) (Proof2107.pathCell s (L + 1)) w u =\n      if 1 ≤ w v then\n        ∑ u' ∈ Finset.range 3,\n          Proof2107.twt (s (L + 1)) u' u *\n            Proof2107.stCount (Proof2107.wordShape s L) (Proof2107.pathCell s L) (Proof2107.wdec w v) u'\n      else 0",
+      "deps": [
+        "Proof2107.pathCell",
+        "Proof2107.stCount",
+        "Proof2107.stCount_succ",
+        "Proof2107.twt",
+        "Proof2107.wdec",
+        "Proof2107.wordShape"
+      ]
+    },
+    {
+      "id": "Proof2107.B_vec0",
+      "kind": "theorem",
+      "statement": "∀ (x y z : ℕ), ![x, y, z] 0 = x",
+      "deps": []
+    },
+    {
+      "id": "Proof2107.B_vec1",
+      "kind": "theorem",
+      "statement": "∀ (x y z : ℕ), ![x, y, z] 1 = y",
+      "deps": []
+    },
+    {
+      "id": "Proof2107.B_vec2",
+      "kind": "theorem",
+      "statement": "∀ (x y z : ℕ), ![x, y, z] 2 = z",
+      "deps": []
+    },
+    {
+      "id": "Proof2107.B_wdec_0",
+      "kind": "theorem",
+      "statement": "∀ (x y z : ℕ), Proof2107.wdec ![x, y, z] 0 = ![x - 1, y, z]",
+      "deps": [
+        "Proof2107.wdec"
+      ]
+    },
+    {
+      "id": "Proof2107.B_wdec_1",
+      "kind": "theorem",
+      "statement": "∀ (x y z : ℕ), Proof2107.wdec ![x, y, z] 1 = ![x, y - 1, z]",
+      "deps": [
+        "Proof2107.wdec"
+      ]
+    },
+    {
+      "id": "Proof2107.B_wdec_2",
+      "kind": "theorem",
+      "statement": "∀ (x y z : ℕ), Proof2107.wdec ![x, y, z] 2 = ![x, y, z - 1]",
+      "deps": [
+        "Proof2107.wdec"
+      ]
+    },
+    {
+      "id": "Proof2107.C_adj_cases",
+      "kind": "theorem",
+      "statement": "∀ {u v : Cell},\n  Proof2107.cellAdj u v →\n    v.1 = u.1 ∧ v.2 = u.2 + 1 ∨ v.1 = u.1 ∧ v.2 = u.2 - 1 ∨ v.1 = u.1 + 1 ∧ v.2 = u.2 ∨ v.1 = u.1 - 1 ∧ v.2 = u.2",
+      "deps": [
+        "Proof2107.cellAdj"
+      ]
+    },
+    {
+      "id": "Proof2107.C_antipode_pathCell",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool) (j : ℕ),\n  -(Proof2107.pathCell s j).2 = (Proof2107.pathCell (fun i => !s i) j).1 - 1 ∧\n    -(Proof2107.pathCell s j).1 = (Proof2107.pathCell (fun i => !s i) j).2 - 1",
+      "deps": [
+        "Proof2107.C_pathCell_step",
+        "Proof2107.pathCell"
+      ]
+    },
+    {
+      "id": "Proof2107.C_beq_of_iff",
+      "kind": "theorem",
+      "statement": "∀ (x y x' y' : Bool), (x = y ↔ x' = y') → (x == x') = (y == y')",
+      "deps": []
+    },
+    {
+      "id": "Proof2107.C_diag_inj",
+      "kind": "theorem",
+      "statement": "∀ {R : Finset Cell},\n  Proof2107.boxClosed R → Proof2107.noSquare R → ∀ {z z' : Cell}, z ∈ R → z' ∈ R → z.2 - z.1 = z'.2 - z'.1 → z = z'",
+      "deps": [
+        "Proof2107.boxClosed",
+        "Proof2107.noSquare"
+      ]
+    },
+    {
+      "id": "Proof2107.C_diag_le",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool) (L : ℕ), ∀ y ∈ Proof2107.wordShape s L, y.2 - y.1 ≤ ↑L + 1",
+      "deps": [
+        "Proof2107.mem_wordShape",
+        "Proof2107.pathCell",
+        "Proof2107.pathCell_diag",
+        "Proof2107.wordShape"
+      ]
+    },
+    {
+      "id": "Proof2107.C_hc_shift",
+      "kind": "theorem",
+      "statement": "∀ {S S' : Finset Cell} {m : ℕ} (e : ↥S ≃ ↥S') (T : ↥S' → Fin (2 * m)) (w : Fin m → ℕ),\n  Proof2107.hasContent T w ↔ Proof2107.hasContent (fun x => T (e x)) w",
+      "deps": [
+        "Proof2107.hasContent"
+      ]
+    },
+    {
+      "id": "Proof2107.C_pathCell_step",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool) (j : ℕ),\n  (Proof2107.pathCell s (j + 1)).1 = (Proof2107.pathCell s j).1 ∧\n      (Proof2107.pathCell s (j + 1)).2 = (Proof2107.pathCell s j).2 + 1 ∧ s (j + 1) = true ∨\n    (Proof2107.pathCell s (j + 1)).1 = (Proof2107.pathCell s j).1 - 1 ∧\n      (Proof2107.pathCell s (j + 1)).2 = (Proof2107.pathCell s j).2 ∧ s (j + 1) = false",
+      "deps": [
+        "Proof2107.pathCell",
+        "Proof2107.pathCell_succ",
+        "Proof2107.stepCell"
+      ]
+    },
+    {
+      "id": "Proof2107.C_ss_shift",
+      "kind": "theorem",
+      "statement": "∀ {S S' : Finset Cell} {m : ℕ} (v : Cell) (e : ↥S ≃ ↥S'),\n  (∀ (x : ↥S), ↑(e x) = ((↑x).1 + v.1, (↑x).2 + v.2)) →\n    ∀ (T : ↥S' → Fin (2 * m)), semistandard T ↔ semistandard fun x => T (e x)",
+      "deps": []
+    },
+    {
+      "id": "Proof2107.C_unshift_mem",
+      "kind": "theorem",
+      "statement": "∀ (v : Cell) (D : Finset Cell) {y : Cell}, y ∈ Proof2107.cellShift v D → (y.1 - v.1, y.2 - v.2) ∈ D",
+      "deps": [
+        "Proof2107.cellShift"
+      ]
+    },
+    {
+      "id": "Proof2107.MainStmt",
+      "kind": "def",
+      "statement": "Prop",
+      "deps": []
+    },
+    {
+      "id": "Proof2107.antipode_cellShift",
+      "kind": "theorem",
+      "statement": "∀ (v : Cell) (X : Finset Cell), antipode (Proof2107.cellShift v X) = Proof2107.cellShift (-v.2, -v.1) (antipode X)",
+      "deps": [
+        "Proof2107.cellShift"
+      ]
+    },
+    {
+      "id": "Proof2107.antipode_shift_wordShape",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool) (L : ℕ) (v : Cell),\n  antipode (Proof2107.cellShift v (Proof2107.wordShape s L)) =\n    Proof2107.cellShift (-1 - v.2, -1 - v.1) (Proof2107.wordShape (fun i => !s i) L)",
+      "deps": [
+        "Proof2107.antipode_cellShift",
+        "Proof2107.antipode_wordShape",
+        "Proof2107.cellShift",
+        "Proof2107.cellShift_cellShift",
+        "Proof2107.wordShape"
+      ]
+    },
+    {
+      "id": "Proof2107.antipode_wordShape",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool) (L : ℕ),\n  antipode (Proof2107.wordShape s L) = Proof2107.cellShift (-1, -1) (Proof2107.wordShape (fun i => !s i) L)",
+      "deps": [
+        "Proof2107.C_antipode_pathCell",
+        "Proof2107.cellShift",
+        "Proof2107.mem_wordShape",
+        "Proof2107.pathCell",
+        "Proof2107.wordShape"
+      ]
+    },
+    {
+      "id": "Proof2107.bitR",
+      "kind": "def",
+      "statement": "(ℕ → Bool) → ℕ → ℕ → Bool",
+      "deps": []
+    },
+    {
+      "id": "Proof2107.bitU",
+      "kind": "def",
+      "statement": "(ℕ → Bool) → ℕ → ℕ → Bool",
+      "deps": []
+    },
+    {
+      "id": "Proof2107.boxClosed",
+      "kind": "def",
+      "statement": "Finset Cell → Prop",
+      "deps": []
+    },
+    {
+      "id": "Proof2107.boxClosed_of_ribbon",
+      "kind": "theorem",
+      "statement": "∀ {X : Finset Cell}, ribbon X → Proof2107.boxClosed X",
+      "deps": [
+        "Proof2107.A_nat_of_nonneg",
+        "Proof2107.boxClosed",
+        "Proof2107.getD_antitone_false",
+        "Proof2107.mem_sdiff_diagram_false"
+      ]
+    },
+    {
+      "id": "Proof2107.card_wordShape",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool) (L : ℕ), (Proof2107.wordShape s L).card = L + 3",
+      "deps": [
+        "Proof2107.pathCell",
+        "Proof2107.pathCell_diag",
+        "Proof2107.pathCell_injective",
+        "Proof2107.wordShape"
+      ]
+    },
+    {
+      "id": "Proof2107.cellAdj",
+      "kind": "def",
+      "statement": "Cell → Cell → Prop",
+      "deps": []
+    },
+    {
+      "id": "Proof2107.cellShift",
+      "kind": "def",
+      "statement": "Cell → Finset Cell → Finset Cell",
+      "deps": []
+    },
+    {
+      "id": "Proof2107.cellShift_cellShift",
+      "kind": "theorem",
+      "statement": "∀ (v v' : Cell) (X : Finset Cell),\n  Proof2107.cellShift v (Proof2107.cellShift v' X) = Proof2107.cellShift (v.1 + v'.1, v.2 + v'.2) X",
+      "deps": [
+        "Proof2107.cellShift"
+      ]
+    },
+    {
+      "id": "Proof2107.cform",
+      "kind": "def",
+      "statement": "(ℕ → Bool) → ℕ → ℕ → ℕ → ℕ → ℕ",
+      "deps": [
+        "Proof2107.bitR",
+        "Proof2107.bitU"
+      ]
+    },
+    {
+      "id": "Proof2107.coeffC_mod",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool) (L a : ℕ),\n  1 ≤ a →\n    a ≤ L → qCoefficient (Proof2107.wordShape s L) 3 ![L + 2 - a, a + 1, 0] % 16 = if s a = s (L + 1 - a) then 8 else 0",
+      "deps": [
+        "Proof2107.B_bitR_of",
+        "Proof2107.B_bitU_of",
+        "Proof2107.bitR",
+        "Proof2107.bitU",
+        "Proof2107.cform",
+        "Proof2107.pathCell",
+        "Proof2107.pathCell_mem_wordShape",
+        "Proof2107.qCoefficient_eq_sum_stCount",
+        "Proof2107.stCount",
+        "Proof2107.stCount_mod",
+        "Proof2107.wordShape"
+      ]
+    },
+    {
+      "id": "Proof2107.coeffC_one",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool) (L : ℕ), qCoefficient (Proof2107.wordShape s L) 3 ![L + 2, 1, 0] % 16 = 4",
+      "deps": [
+        "Proof2107.B_bitR_gt",
+        "Proof2107.bitR",
+        "Proof2107.cform",
+        "Proof2107.pathCell",
+        "Proof2107.pathCell_mem_wordShape",
+        "Proof2107.qCoefficient_eq_sum_stCount",
+        "Proof2107.stCount",
+        "Proof2107.stCount_mod",
+        "Proof2107.wordShape"
+      ]
+    },
+    {
+      "id": "Proof2107.coeffG_mod",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool) (L a : ℕ),\n  1 ≤ a →\n    a + 1 ≤ L → qCoefficient (Proof2107.wordShape s L) 3 ![L + 1 - a, a + 1, 1] % 16 = if s a = s (L - a) then 8 else 0",
+      "deps": [
+        "Proof2107.B_bitR_of",
+        "Proof2107.B_bitU_of",
+        "Proof2107.bitR",
+        "Proof2107.bitU",
+        "Proof2107.cform",
+        "Proof2107.pathCell",
+        "Proof2107.pathCell_mem_wordShape",
+        "Proof2107.qCoefficient_eq_sum_stCount",
+        "Proof2107.stCount",
+        "Proof2107.stCount_mod",
+        "Proof2107.wordShape"
+      ]
+    },
+    {
+      "id": "Proof2107.core_boxClosed",
+      "kind": "theorem",
+      "statement": "∀ {D : Finset Cell} {q : ℤ} {x : Cell},\n  x = (q - 1, q - 1) ∨ x = (q, q) →\n    ribbon (D.erase x) →\n      (∀ z ∈ D, z ≠ (q - 1, q - 1) → z ≠ (q, q) → z.1 ≤ q - 1 ∧ q ≤ z.2) →\n        Proof2107.boxClosed ((D.erase (q - 1, q - 1)).erase (q, q))",
+      "deps": [
+        "Proof2107.boxClosed",
+        "Proof2107.boxClosed_of_ribbon"
+      ]
+    },
+    {
+      "id": "Proof2107.core_cut",
+      "kind": "theorem",
+      "statement": "∀ {D : Finset Cell} {q : ℤ},\n  edgeConnected D →\n    (∀ z ∈ D, z ≠ (q - 1, q - 1) → z ≠ (q, q) → z.1 ≤ q - 1 ∧ q ≤ z.2) →\n      Proof2107.cutConnected ((D.erase (q - 1, q - 1)).erase (q, q))",
+      "deps": [
+        "Proof2107.A_eq_pair",
+        "Proof2107.cellAdj",
+        "Proof2107.cutConnected",
+        "Proof2107.cutConnected_of_edgeConnected"
+      ]
+    },
+    {
+      "id": "Proof2107.core_noSquare",
+      "kind": "theorem",
+      "statement": "∀ {D : Finset Cell} {q : ℤ} {x : Cell},\n  x = (q - 1, q - 1) ∨ x = (q, q) → ribbon (D.erase x) → Proof2107.noSquare ((D.erase (q - 1, q - 1)).erase (q, q))",
+      "deps": [
+        "Proof2107.noSquare",
+        "Proof2107.noSquare_of_ribbon"
+      ]
+    },
+    {
+      "id": "Proof2107.cutConnected",
+      "kind": "def",
+      "statement": "Finset Cell → Prop",
+      "deps": [
+        "Proof2107.cellAdj"
+      ]
+    },
+    {
+      "id": "Proof2107.cutConnected_of_edgeConnected",
+      "kind": "theorem",
+      "statement": "∀ {X : Finset Cell}, edgeConnected X → Proof2107.cutConnected X",
+      "deps": [
+        "Proof2107.cellAdj",
+        "Proof2107.cutConnected"
+      ]
+    },
+    {
+      "id": "Proof2107.decode_word",
+      "kind": "theorem",
+      "statement": "∀ (s s' : ℕ → Bool) (L : ℕ),\n  (∀ (a : ℕ), 1 ≤ a → a ≤ L → (s a = s (L + 1 - a) ↔ s' a = s' (L + 1 - a))) →\n    (∀ (a : ℕ), 1 ≤ a → a + 1 ≤ L → (s a = s (L - a) ↔ s' a = s' (L - a))) →\n      (∀ (i : ℕ), 1 ≤ i → i ≤ L → s i = s' i) ∨ ∀ (i : ℕ), 1 ≤ i → i ≤ L → s i = !s' i",
+      "deps": [
+        "Proof2107.C_beq_of_iff"
+      ]
+    },
+    {
+      "id": "Proof2107.defect_mem",
+      "kind": "theorem",
+      "statement": "∀ {D : Finset Cell} {x u u' z : Cell},\n  Proof2107.boxClosed (D.erase x) →\n    u ∈ D → u' ∈ D → z ∉ D → u.1 ≤ z.1 → z.1 ≤ u'.1 → u.2 ≤ z.2 → z.2 ≤ u'.2 → x = u ∨ x = u'",
+      "deps": [
+        "Proof2107.boxClosed"
+      ]
+    },
+    {
+      "id": "Proof2107.frayed_eq_shift_wordShape",
+      "kind": "theorem",
+      "statement": "∀ {D : Finset Cell}, frayed D → ∃ s L v, D = Proof2107.cellShift v (Proof2107.wordShape s L)",
+      "deps": [
+        "Proof2107.A_cellShift_insert",
+        "Proof2107.A_pair_ne",
+        "Proof2107.A_pair_ne'",
+        "Proof2107.cellShift",
+        "Proof2107.core_boxClosed",
+        "Proof2107.core_cut",
+        "Proof2107.core_noSquare",
+        "Proof2107.frayed_extract",
+        "Proof2107.pathCell",
+        "Proof2107.path_of_boxClosed",
+        "Proof2107.wordShape"
+      ]
+    },
+    {
+      "id": "Proof2107.frayed_extract",
+      "kind": "theorem",
+      "statement": "∀ {D : Finset Cell},\n  frayed D →\n    ∃ q x,\n      (x = (q - 1, q - 1) ∨ x = (q, q)) ∧\n        ribbon (D.erase x) ∧\n          (q - 1, q - 1) ∈ D ∧\n            (q, q) ∈ D ∧ (q - 1, q) ∈ D ∧ ∀ z ∈ D, z ≠ (q - 1, q - 1) → z ≠ (q, q) → z.1 ≤ q - 1 ∧ q ≤ z.2",
+      "deps": [
+        "Proof2107.A_box",
+        "Proof2107.A_defect",
+        "Proof2107.A_diag_in",
+        "Proof2107.A_eq_pair",
+        "Proof2107.A_mem_erase_of",
+        "Proof2107.A_mem_of",
+        "Proof2107.A_ne_of_mem_erase",
+        "Proof2107.A_not_mem_below",
+        "Proof2107.A_not_three",
+        "Proof2107.A_square",
+        "Proof2107.A_two_rows",
+        "Proof2107.boxClosed",
+        "Proof2107.boxClosed_of_ribbon",
+        "Proof2107.getD_eq_zero",
+        "Proof2107.getD_pos",
+        "Proof2107.getD_strict_true",
+        "Proof2107.mem_sdiff_diagram_true",
+        "Proof2107.noSquare",
+        "Proof2107.noSquare_of_ribbon"
+      ]
+    },
+    {
+      "id": "Proof2107.getD_antitone_false",
+      "kind": "theorem",
+      "statement": "∀ {l : List ℕ}, partitionRows false l → ∀ {i j : ℕ}, i ≤ j → l.getD j 0 ≤ l.getD i 0",
+      "deps": [
+        "Proof2107.A_antitone_aux"
+      ]
+    },
+    {
+      "id": "Proof2107.getD_eq_zero",
+      "kind": "theorem",
+      "statement": "∀ {l : List ℕ} {i : ℕ}, l.length ≤ i → l.getD i 0 = 0",
+      "deps": [
+        "Proof2107.A_getD_eq_zero_aux"
+      ]
+    },
+    {
+      "id": "Proof2107.getD_pos",
+      "kind": "theorem",
+      "statement": "∀ {b : Bool} {l : List ℕ}, partitionRows b l → ∀ {i : ℕ}, i < l.length → 0 < l.getD i 0",
+      "deps": [
+        "Proof2107.A_getD_mem"
+      ]
+    },
+    {
+      "id": "Proof2107.getD_strict_true",
+      "kind": "theorem",
+      "statement": "∀ {l : List ℕ}, partitionRows true l → ∀ {i j : ℕ}, i ≤ j → j < l.length → l.getD j 0 + (j - i) ≤ l.getD i 0",
+      "deps": [
+        "Proof2107.A_strict_aux"
+      ]
+    },
+    {
+      "id": "Proof2107.hasContent",
+      "kind": "def",
+      "statement": "{S : Finset Cell} → {m : ℕ} → (↥S → Fin (2 * m)) → (Fin m → ℕ) → Prop",
+      "deps": []
+    },
+    {
+      "id": "Proof2107.hasContent_insert",
+      "kind": "theorem",
+      "statement": "∀ {S : Finset Cell} {a : Cell},\n  a ∉ S →\n    ∀ (T : ↥(insert a S) → Fin (2 * 3)) (w : Fin 3 → ℕ) (v : Fin 3),\n      ↑(T ⟨a, ⋯⟩) / 2 = ↑v →\n        (Proof2107.hasContent T w ↔ 1 ≤ w v ∧ Proof2107.hasContent (fun x => T ⟨↑x, ⋯⟩) (Proof2107.wdec w v))",
+      "deps": [
+        "Proof2107.B_card_filter_insert",
+        "Proof2107.hasContent",
+        "Proof2107.wdec"
+      ]
+    },
+    {
+      "id": "Proof2107.ite8_iff",
+      "kind": "theorem",
+      "statement": "∀ {p q : Prop} [inst : Decidable p] [inst_1 : Decidable q], ((if p then 8 else 0) = if q then 8 else 0) → (p ↔ q)",
+      "deps": []
+    },
+    {
+      "id": "Proof2107.mem_diagram_false",
+      "kind": "theorem",
+      "statement": "∀ (l : List ℕ) (z : Cell), z ∈ diagram false l ↔ ∃ i, z.1 = ↑i ∧ i < l.length ∧ 0 ≤ z.2 ∧ z.2 < ↑(l.getD i 0)",
+      "deps": [
+        "Proof2107.A_nat_of_nonneg"
+      ]
+    },
+    {
+      "id": "Proof2107.mem_diagram_true",
+      "kind": "theorem",
+      "statement": "∀ (l : List ℕ) (z : Cell), z ∈ diagram true l ↔ ∃ i, z.1 = ↑i ∧ i < l.length ∧ ↑i ≤ z.2 ∧ z.2 < ↑i + ↑(l.getD i 0)",
+      "deps": [
+        "Proof2107.A_nat_of_nonneg"
+      ]
+    },
+    {
+      "id": "Proof2107.mem_sdiff_diagram_false",
+      "kind": "theorem",
+      "statement": "∀ (lam mu : List ℕ) (z : Cell),\n  z ∈ diagram false lam \\ diagram false mu ↔\n    ∃ i, z.1 = ↑i ∧ i < lam.length ∧ ↑(mu.getD i 0) ≤ z.2 ∧ z.2 < ↑(lam.getD i 0)",
+      "deps": [
+        "Proof2107.A_getD_eq_zero_aux",
+        "Proof2107.mem_diagram_false"
+      ]
+    },
+    {
+      "id": "Proof2107.mem_sdiff_diagram_true",
+      "kind": "theorem",
+      "statement": "∀ (lam mu : List ℕ) (z : Cell),\n  z ∈ diagram true lam \\ diagram true mu ↔\n    ∃ i, z.1 = ↑i ∧ i < lam.length ∧ ↑i + ↑(mu.getD i 0) ≤ z.2 ∧ z.2 < ↑i + ↑(lam.getD i 0)",
+      "deps": [
+        "Proof2107.A_getD_eq_zero_aux",
+        "Proof2107.mem_diagram_true"
+      ]
+    },
+    {
+      "id": "Proof2107.mem_wordShape",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool) (L : ℕ) (z : Cell),\n  z ∈ Proof2107.wordShape s L ↔ z = (0, 0) ∨ z = (1, 1) ∨ ∃ j ≤ L, Proof2107.pathCell s j = z",
+      "deps": [
+        "Proof2107.pathCell",
+        "Proof2107.wordShape"
+      ]
+    },
+    {
+      "id": "Proof2107.natCard_insert_split",
+      "kind": "theorem",
+      "statement": "∀ {α : Type} [inst : Fintype α] {S : Finset Cell} {a : Cell},\n  a ∉ S →\n    ∀ (P : (↥(insert a S) → α) → Prop) (Q : (↥S → α) → α → Prop),\n      (∀ (T : ↥(insert a S) → α), P T ↔ Q (fun x => T ⟨↑x, ⋯⟩) (T ⟨a, ⋯⟩)) →\n        Nat.card { T // P T } = ∑ c, Nat.card { f // Q f c }",
+      "deps": []
+    },
+    {
+      "id": "Proof2107.noSquare",
+      "kind": "def",
+      "statement": "Finset Cell → Prop",
+      "deps": []
+    },
+    {
+      "id": "Proof2107.noSquare_of_ribbon",
+      "kind": "theorem",
+      "statement": "∀ {X : Finset Cell}, ribbon X → Proof2107.noSquare X",
+      "deps": [
+        "Proof2107.noSquare"
+      ]
+    },
+    {
+      "id": "Proof2107.pathCell",
+      "kind": "def",
+      "statement": "(ℕ → Bool) → ℕ → Cell",
+      "deps": [
+        "Proof2107.stepCell"
+      ]
+    },
+    {
+      "id": "Proof2107.pathCell_diag",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool) (j : ℕ), (Proof2107.pathCell s j).2 - (Proof2107.pathCell s j).1 = ↑j + 1",
+      "deps": [
+        "Proof2107.C_pathCell_step",
+        "Proof2107.pathCell"
+      ]
+    },
+    {
+      "id": "Proof2107.pathCell_injective",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool), Function.Injective (Proof2107.pathCell s)",
+      "deps": [
+        "Proof2107.pathCell",
+        "Proof2107.pathCell_diag"
+      ]
+    },
+    {
+      "id": "Proof2107.pathCell_mem_wordShape",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool) (L : ℕ), Proof2107.pathCell s L ∈ Proof2107.wordShape s L",
+      "deps": [
+        "Proof2107.mem_wordShape",
+        "Proof2107.pathCell",
+        "Proof2107.wordShape"
+      ]
+    },
+    {
+      "id": "Proof2107.pathCell_mono",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool) {i j : ℕ},\n  i ≤ j →\n    (Proof2107.pathCell s j).1 ≤ (Proof2107.pathCell s i).1 ∧ (Proof2107.pathCell s i).2 ≤ (Proof2107.pathCell s j).2",
+      "deps": [
+        "Proof2107.C_pathCell_step",
+        "Proof2107.pathCell"
+      ]
+    },
+    {
+      "id": "Proof2107.pathCell_succ",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool) (j : ℕ), Proof2107.pathCell s (j + 1) = Proof2107.pathCell s j + Proof2107.stepCell (s (j + 1))",
+      "deps": [
+        "Proof2107.pathCell",
+        "Proof2107.stepCell"
+      ]
+    },
+    {
+      "id": "Proof2107.pathCell_succ_not_mem",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool) (L : ℕ), Proof2107.pathCell s (L + 1) ∉ Proof2107.wordShape s L",
+      "deps": [
+        "Proof2107.C_diag_le",
+        "Proof2107.pathCell",
+        "Proof2107.pathCell_diag",
+        "Proof2107.wordShape"
+      ]
+    },
+    {
+      "id": "Proof2107.pathCell_zero",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool), Proof2107.pathCell s 0 = (0, 1)",
+      "deps": [
+        "Proof2107.pathCell"
+      ]
+    },
+    {
+      "id": "Proof2107.path_of_boxClosed",
+      "kind": "theorem",
+      "statement": "∀ {R : Finset Cell} {b : Cell},\n  b ∈ R →\n    (∀ z ∈ R, z.1 ≤ b.1 ∧ b.2 ≤ z.2) →\n      Proof2107.boxClosed R →\n        Proof2107.noSquare R →\n          Proof2107.cutConnected R →\n            ∃ s L, R = Proof2107.cellShift (b.1, b.2 - 1) (Finset.image (Proof2107.pathCell s) (Finset.range (L + 1)))",
+      "deps": [
+        "Proof2107.C_adj_cases",
+        "Proof2107.C_diag_inj",
+        "Proof2107.C_pathCell_step",
+        "Proof2107.boxClosed",
+        "Proof2107.cellAdj",
+        "Proof2107.cellShift",
+        "Proof2107.cutConnected",
+        "Proof2107.noSquare",
+        "Proof2107.pathCell"
+      ]
+    },
+    {
+      "id": "Proof2107.qCoefficient_card",
+      "kind": "theorem",
+      "statement": "∀ {D : Finset Cell} {m : ℕ} {w : Fin m → ℕ}, qCoefficient D m w ≠ 0 → Finset.univ.sum w = D.card",
+      "deps": [
+        "Proof2107.hasContent",
+        "Proof2107.qCoefficient_eq_natCard"
+      ]
+    },
+    {
+      "id": "Proof2107.qCoefficient_eq_natCard",
+      "kind": "theorem",
+      "statement": "∀ (D : Finset Cell) (m : ℕ) (w : Fin m → ℕ),\n  qCoefficient D m w = Nat.card { T // semistandard T ∧ Proof2107.hasContent T w }",
+      "deps": [
+        "Proof2107.hasContent"
+      ]
+    },
+    {
+      "id": "Proof2107.qCoefficient_eq_sum_stCount",
+      "kind": "theorem",
+      "statement": "∀ (S : Finset Cell), ∀ p ∈ S, ∀ (w : Fin 3 → ℕ), qCoefficient S 3 w = ∑ u ∈ Finset.range 3, Proof2107.stCount S p w u",
+      "deps": [
+        "Proof2107.hasContent",
+        "Proof2107.qCoefficient_eq_natCard",
+        "Proof2107.stCount"
+      ]
+    },
+    {
+      "id": "Proof2107.qCoefficient_shift",
+      "kind": "theorem",
+      "statement": "∀ (v : Cell) (D : Finset Cell) (m : ℕ) (w : Fin m → ℕ), qCoefficient (Proof2107.cellShift v D) m w = qCoefficient D m w",
+      "deps": [
+        "Proof2107.C_hc_shift",
+        "Proof2107.C_ss_shift",
+        "Proof2107.C_unshift_mem",
+        "Proof2107.cellShift",
+        "Proof2107.hasContent",
+        "Proof2107.qCoefficient_eq_natCard"
+      ]
+    },
+    {
+      "id": "Proof2107.sameShape_shift",
+      "kind": "theorem",
+      "statement": "∀ (v v' : Cell) (X : Finset Cell), sameShape (Proof2107.cellShift v X) (Proof2107.cellShift v' X)",
+      "deps": [
+        "Proof2107.cellShift",
+        "Proof2107.cellShift_cellShift"
+      ]
+    },
+    {
+      "id": "Proof2107.solves_main",
+      "kind": "theorem",
+      "statement": "Proof2107.MainStmt",
+      "deps": [
+        "Proof2107.MainStmt",
+        "Proof2107.antipode_shift_wordShape",
+        "Proof2107.card_wordShape",
+        "Proof2107.cellShift",
+        "Proof2107.coeffC_mod",
+        "Proof2107.coeffC_one",
+        "Proof2107.coeffG_mod",
+        "Proof2107.decode_word",
+        "Proof2107.frayed_eq_shift_wordShape",
+        "Proof2107.ite8_iff",
+        "Proof2107.qCoefficient_card",
+        "Proof2107.qCoefficient_shift",
+        "Proof2107.sameShape_shift",
+        "Proof2107.wordShape",
+        "Proof2107.wordShape_congr"
+      ]
+    },
+    {
+      "id": "Proof2107.ss_insert_step",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} {S : Finset Cell} {p : Cell} (b : Bool) (hp : p ∈ S),\n  (∀ y ∈ S, p.1 ≤ y.1 ∧ y.2 ≤ p.2) →\n    ∀ (T : ↥(insert (p + Proof2107.stepCell b) S) → Fin (2 * m)),\n      semistandard T ↔\n        (semistandard fun x => T ⟨↑x, ⋯⟩) ∧ Proof2107.stepRel b ↑(T ⟨p, ⋯⟩) ↑(T ⟨p + Proof2107.stepCell b, ⋯⟩) = true",
+      "deps": [
+        "Proof2107.B_ss_iff",
+        "Proof2107.stepCell",
+        "Proof2107.stepRel"
+      ]
+    },
+    {
+      "id": "Proof2107.stCount",
+      "kind": "def",
+      "statement": "Finset Cell → Cell → (Fin 3 → ℕ) → ℕ → ℕ",
+      "deps": [
+        "Proof2107.hasContent"
+      ]
+    },
+    {
+      "id": "Proof2107.stCount_base",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool) (j t u : ℕ),\n  t ≤ 1 →\n    j + t ≤ 3 →\n      u < 3 →\n        Proof2107.stCount (Proof2107.wordShape s 0) (Proof2107.pathCell s 0) ![3 - j - t, j, t] u =\n          Proof2107.cform s 0 u j t",
+      "deps": [
+        "Proof2107.B_base_card",
+        "Proof2107.B_base_shape",
+        "Proof2107.B_bitR_L0",
+        "Proof2107.B_bitU_L0",
+        "Proof2107.bitR",
+        "Proof2107.bitU",
+        "Proof2107.cform",
+        "Proof2107.pathCell",
+        "Proof2107.pathCell_zero",
+        "Proof2107.stCount",
+        "Proof2107.wordShape"
+      ]
+    },
+    {
+      "id": "Proof2107.stCount_mod",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool) (L j t u : ℕ),\n  t ≤ 1 →\n    j + t ≤ L + 3 →\n      u < 3 →\n        Proof2107.stCount (Proof2107.wordShape s L) (Proof2107.pathCell s L) ![L + 3 - j - t, j, t] u % 16 =\n          Proof2107.cform s L u j t",
+      "deps": [
+        "Proof2107.B_bnd0",
+        "Proof2107.B_bnd1",
+        "Proof2107.B_bnd2",
+        "Proof2107.B_cform_lt",
+        "Proof2107.B_step_R0",
+        "Proof2107.B_step_R1",
+        "Proof2107.B_step_R2",
+        "Proof2107.B_step_U0",
+        "Proof2107.B_step_U1",
+        "Proof2107.B_step_U2",
+        "Proof2107.B_succ_lab",
+        "Proof2107.B_vec0",
+        "Proof2107.B_vec1",
+        "Proof2107.B_vec2",
+        "Proof2107.B_wdec_0",
+        "Proof2107.B_wdec_1",
+        "Proof2107.B_wdec_2",
+        "Proof2107.cform",
+        "Proof2107.pathCell",
+        "Proof2107.stCount",
+        "Proof2107.stCount_base",
+        "Proof2107.twt",
+        "Proof2107.wdec",
+        "Proof2107.wordShape"
+      ]
+    },
+    {
+      "id": "Proof2107.stCount_succ",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool) (L : ℕ) (w : Fin 3 → ℕ) (v : Fin 3),\n  Proof2107.stCount (Proof2107.wordShape s (L + 1)) (Proof2107.pathCell s (L + 1)) w ↑v =\n    if 1 ≤ w v then\n      ∑ u ∈ Finset.range 3,\n        Proof2107.twt (s (L + 1)) u ↑v *\n          Proof2107.stCount (Proof2107.wordShape s L) (Proof2107.pathCell s L) (Proof2107.wdec w v) u\n    else 0",
+      "deps": [
+        "Proof2107.B_stCount_insert",
+        "Proof2107.pathCell",
+        "Proof2107.pathCell_mem_wordShape",
+        "Proof2107.pathCell_succ",
+        "Proof2107.pathCell_succ_not_mem",
+        "Proof2107.stCount",
+        "Proof2107.stepCell",
+        "Proof2107.twt",
+        "Proof2107.wdec",
+        "Proof2107.wordShape",
+        "Proof2107.wordShape_NE",
+        "Proof2107.wordShape_succ"
+      ]
+    },
+    {
+      "id": "Proof2107.stepCell",
+      "kind": "def",
+      "statement": "Bool → Cell",
+      "deps": []
+    },
+    {
+      "id": "Proof2107.stepRel",
+      "kind": "def",
+      "statement": "Bool → ℕ → ℕ → Bool",
+      "deps": []
+    },
+    {
+      "id": "Proof2107.twt",
+      "kind": "def",
+      "statement": "Bool → ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Proof2107.twt_count",
+      "kind": "theorem",
+      "statement": "∀ (b : Bool) (c : Fin (2 * 3)) (v : Fin 3),\n  {c' | ↑c' / 2 = ↑v ∧ Proof2107.stepRel b ↑c ↑c' = true}.card = Proof2107.twt b (↑c / 2) ↑v",
+      "deps": [
+        "Proof2107.stepRel",
+        "Proof2107.twt"
+      ]
+    },
+    {
+      "id": "Proof2107.wdec",
+      "kind": "def",
+      "statement": "(Fin 3 → ℕ) → Fin 3 → Fin 3 → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Proof2107.wordShape",
+      "kind": "def",
+      "statement": "(ℕ → Bool) → ℕ → Finset Cell",
+      "deps": [
+        "Proof2107.pathCell"
+      ]
+    },
+    {
+      "id": "Proof2107.wordShape_NE",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool) (L : ℕ),\n  ∀ y ∈ Proof2107.wordShape s L, (Proof2107.pathCell s L).1 ≤ y.1 ∧ y.2 ≤ (Proof2107.pathCell s L).2",
+      "deps": [
+        "Proof2107.mem_wordShape",
+        "Proof2107.pathCell",
+        "Proof2107.pathCell_mono",
+        "Proof2107.wordShape"
+      ]
+    },
+    {
+      "id": "Proof2107.wordShape_congr",
+      "kind": "theorem",
+      "statement": "∀ {s s' : ℕ → Bool} {L : ℕ},\n  (∀ (i : ℕ), 1 ≤ i → i ≤ L → s i = s' i) → Proof2107.wordShape s L = Proof2107.wordShape s' L",
+      "deps": [
+        "Proof2107.mem_wordShape",
+        "Proof2107.pathCell",
+        "Proof2107.pathCell_succ",
+        "Proof2107.stepCell",
+        "Proof2107.wordShape"
+      ]
+    },
+    {
+      "id": "Proof2107.wordShape_succ",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ → Bool) (L : ℕ),\n  Proof2107.wordShape s (L + 1) = insert (Proof2107.pathCell s (L + 1)) (Proof2107.wordShape s L)",
+      "deps": [
+        "Proof2107.mem_wordShape",
+        "Proof2107.pathCell",
+        "Proof2107.wordShape"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddGroup.addLeftReflectLE_of_addLeftMono",
+    "AddGroup.toSubNegMonoid",
+    "AddGroup.toSubtractionMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toOne",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "BEq.beq",
+    "Bool",
+    "Bool.and",
+    "Bool.and_eq_true",
+    "Bool.and_false",
+    "Bool.and_true",
+    "Bool.casesOn",
+    "Bool.decide_and",
+    "Bool.decide_or",
+    "Bool.false",
+    "Bool.false_eq_true",
+    "Bool.false_or",
+    "Bool.instDecidableForallOfDecidablePred",
+    "Bool.not",
+    "Bool.not_eq_eq_eq_not._simp_1",
+    "Bool.not_false",
+    "Bool.not_true",
+    "Bool.or",
+    "Bool.or_eq_true",
+    "Bool.or_false",
+    "Bool.or_self",
+    "Bool.or_true",
+    "Bool.toNat",
+    "Bool.toNat_false",
+    "Bool.toNat_true",
+    "Bool.true",
+    "Bool.true_and",
+    "Bool.true_eq_false",
+    "Bool.true_or",
+    "CharP.cast_eq_zero",
+    "CharP.ofCharZero",
+    "Classical.choose",
+    "Classical.choose_spec",
+    "Classical.propDecidable",
+    "CommRing.toRing",
+    "CommSemiring.toSemiring",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "DFunLike.coe",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "Decidable.decide.congr_simp",
+    "Decidable.not_or_of_imp",
+    "DecidableEq",
+    "DecidablePred",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.casesOn",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Equiv",
+    "Equiv.apply_symm_apply",
+    "Equiv.instEquivLike",
+    "Equiv.mk",
+    "Equiv.subtypeEquiv",
+    "Equiv.sum_comp",
+    "Equiv.symm",
+    "Equiv.symm_apply_apply",
+    "Equiv.trans",
+    "EquivLike.toFunLike",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Fin",
+    "Fin.ext",
+    "Fin.ext_iff",
+    "Fin.fintype",
+    "Fin.instOfNat",
+    "Fin.isLt",
+    "Fin.le_iff_val_le_val",
+    "Fin.mk",
+    "Fin.sum_univ_three",
+    "Fin.val",
+    "Finite.of_fintype",
+    "Finset",
+    "Finset.Nonempty",
+    "Finset.Subtype.fintype",
+    "Finset.attach",
+    "Finset.biUnion",
+    "Finset.card",
+    "Finset.card_eq_sum_card_fiberwise",
+    "Finset.card_eq_zero",
+    "Finset.card_equiv",
+    "Finset.card_filter",
+    "Finset.card_image_of_injective",
+    "Finset.card_insert_of_notMem",
+    "Finset.card_range",
+    "Finset.card_univ",
+    "Finset.decidableMem",
+    "Finset.erase",
+    "Finset.exists_max_image",
+    "Finset.ext",
+    "Finset.filter",
+    "Finset.filter_congr",
+    "Finset.filter_filter",
+    "Finset.image",
+    "Finset.image_image",
+    "Finset.image_insert",
+    "Finset.image_singleton",
+    "Finset.insert_erase",
+    "Finset.instEmptyCollection",
+    "Finset.instInsert",
+    "Finset.instLawfulSingleton",
+    "Finset.instPartialOrder",
+    "Finset.instSDiff",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.mem_attach._simp_1",
+    "Finset.mem_biUnion",
+    "Finset.mem_coe",
+    "Finset.mem_erase",
+    "Finset.mem_filter",
+    "Finset.mem_filter._simp_1",
+    "Finset.mem_image",
+    "Finset.mem_image_of_mem",
+    "Finset.mem_insert",
+    "Finset.mem_insert._simp_1",
+    "Finset.mem_insert_of_mem",
+    "Finset.mem_insert_self",
+    "Finset.mem_of_mem_erase",
+    "Finset.mem_range",
+    "Finset.mem_range._simp_1",
+    "Finset.mem_sdiff",
+    "Finset.mem_singleton._simp_1",
+    "Finset.mem_univ",
+    "Finset.mul_sum",
+    "Finset.notMem_empty._simp_1",
+    "Finset.one_lt_card",
+    "Finset.range",
+    "Finset.sum",
+    "Finset.sum_comm",
+    "Finset.sum_congr",
+    "Finset.sum_const_zero",
+    "Finset.sum_ite_eq",
+    "Finset.sum_range_succ",
+    "Finset.sum_range_zero",
+    "Finset.univ",
+    "Fintype",
+    "Fintype.card",
+    "Fintype.card_coe",
+    "Fintype.card_subtype",
+    "Fintype.complete",
+    "Fintype.elems",
+    "Fintype.sum_option",
+    "Fintype.sum_prod_type",
+    "Function.Injective",
+    "Function.comp",
+    "Function.update",
+    "Function.update_apply",
+    "GE.ge",
+    "GT.gt",
+    "GetElem?.getElem?",
+    "HAdd",
+    "HAdd.hAdd",
+    "HDiv.hDiv",
+    "HEq",
+    "HEq.refl",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSub.hSub",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.of_eq",
+    "Iff.rfl",
+    "Insert.insert",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.decLe",
+    "Int.decLt",
+    "Int.emod_def",
+    "Int.eq_ofNat_of_zero_le",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddCommSemigroup",
+    "Int.instAddGroup",
+    "Int.instAddLeftMono",
+    "Int.instAddMonoid",
+    "Int.instCharZero",
+    "Int.instCommRing",
+    "Int.instCommSemiring",
+    "Int.instConditionallyCompleteLinearOrder",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instLinearOrder",
+    "Int.instMod",
+    "Int.instMul",
+    "Int.instNeZeroOfNatOfNat",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSemiring",
+    "Int.instStarOrderedRing",
+    "Int.instStarRing",
+    "Int.instSub",
+    "Int.instZeroLEOneClass",
+    "Int.lt_mul_ediv_self_add",
+    "Int.lt_or_gt_of_ne",
+    "Int.mul_ediv_self_le",
+    "Int.natAbs",
+    "Int.natAbs_eq",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_emod",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "Int.toNat",
+    "Int.toNat_of_nonneg",
+    "IsEmpty",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsLeftCancelAdd.addLeftStrictMono_of_addLeftMono",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "LE.le",
+    "LT.lt",
+    "LawfulSingleton.insert_empty_eq",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.or_not_not_of_not_and",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.le_of_not_lt",
+    "Lean.Omega.Int.lt_of_not_le",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.neg_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_natAbs",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.ofNat_sub_sub",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instNeg",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.neg_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.Prod.fst_mk",
+    "Lean.Omega.Prod.snd_mk",
+    "Lean.Omega.and_not_not_of_not_or",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.ite_disjunction",
+    "Lean.Omega.tidy_sat",
+    "LinearOrder.toPartialOrder",
+    "List",
+    "List.Mem",
+    "List.Mem.casesOn",
+    "List.Mem.head",
+    "List.Mem.tail",
+    "List.Pairwise",
+    "List.cons",
+    "List.cons.noConfusion",
+    "List.ctorIdx",
+    "List.decidableBAll",
+    "List.finRange",
+    "List.getD",
+    "List.getD_eq_getElem?_getD",
+    "List.instDecidableMemOfLawfulBEq",
+    "List.instGetElem?NatLtLength",
+    "List.instMembership",
+    "List.length",
+    "List.mem_cons",
+    "List.nil",
+    "List.pairwise_cons",
+    "List.rec",
+    "Mathlib.Meta.NormNum.IsInt.neg_to_eq",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_eq_true",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isInt_sub",
+    "Mathlib.Meta.NormNum.isNat_eq_false",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Tactic.IntervalCases.of_le_right",
+    "Mathlib.Tactic.IntervalCases.of_lt_right",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Matrix.vecCons",
+    "Matrix.vecEmpty",
+    "Membership.mem",
+    "Monoid.toNPow",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toZero",
+    "NPow.toPow",
+    "Nat",
+    "Nat.add_left_cancel_iff._simp_1",
+    "Nat.add_right_cancel_iff._simp_1",
+    "Nat.add_sub_cancel",
+    "Nat.below",
+    "Nat.brecOn",
+    "Nat.card",
+    "Nat.card_congr",
+    "Nat.card_eq_fintype_card",
+    "Nat.card_of_isEmpty",
+    "Nat.card_sigma",
+    "Nat.casesAuxOn",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.cast_lt._simp_1",
+    "Nat.cast_nonneg._simp_1",
+    "Nat.ctorIdx",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableForallFin",
+    "Nat.eq_zero_or_pos",
+    "Nat.exists_eq_add_of_le",
+    "Nat.ge_of_not_lt",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCharZero",
+    "Nat.instCommSemiring",
+    "Nat.instDiv",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instLawfulBEq",
+    "Nat.instLinearOrder",
+    "Nat.instMod",
+    "Nat.instMulOneClass",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNonUnitalNonAssocSemiring",
+    "Nat.instNontrivial",
+    "Nat.instOne",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.instZeroLEOneClass",
+    "Nat.le_of_lt",
+    "Nat.le_of_not_lt",
+    "Nat.le_refl",
+    "Nat.lt_add_one._simp_1",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_ge",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.mod_eq_of_lt",
+    "Nat.ofNat_pos._simp_1",
+    "Nat.one_lt_ofNat._simp_1",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.succ",
+    "Nat.zero_le",
+    "Ne",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonUnitalNonAssocSemiring.toAddCommMonoid",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "Nonempty",
+    "Nonempty.casesOn",
+    "Not",
+    "OMA.S_arxiv_2107_14212.Cell",
+    "OMA.S_arxiv_2107_14212.antipode",
+    "OMA.S_arxiv_2107_14212.diagram",
+    "OMA.S_arxiv_2107_14212.edgeConnected",
+    "OMA.S_arxiv_2107_14212.frayed",
+    "OMA.S_arxiv_2107_14212.partitionRows",
+    "OMA.S_arxiv_2107_14212.qCoefficient",
+    "OMA.S_arxiv_2107_14212.ribbon",
+    "OMA.S_arxiv_2107_14212.sameShape",
+    "OMA.S_arxiv_2107_14212.semistandard",
+    "OMA.S_arxiv_2107_14212.skewShape",
+    "OfNat.ofNat",
+    "OfNat.ofNat_ne_zero._simp_1",
+    "OfNat.zero_ne_ofNat._simp_1",
+    "Option",
+    "Option.casesOn",
+    "Option.getD",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "Or.resolve_left",
+    "PartialOrder.toPreorder",
+    "Pi.finite",
+    "Pi.instFintype",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.casesOn",
+    "Prod.ext",
+    "Prod.fst",
+    "Prod.instAdd",
+    "Prod.mk",
+    "Prod.mk.injEq",
+    "Prod.snd",
+    "Relation.ReflTransGen",
+    "Relation.ReflTransGen.rec",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "SDiff.sdiff",
+    "Semiring.toMonoid",
+    "Semiring.toNonAssocSemiring",
+    "Set",
+    "Set.instMembership",
+    "SetLike.coe",
+    "SetLike.instMembership",
+    "Sigma",
+    "Sigma.fst",
+    "Sigma.mk",
+    "Sigma.snd",
+    "Singleton.singleton",
+    "StarOrderedRing.toIsOrderedRing",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Subtype",
+    "Subtype.casesOn",
+    "Subtype.coe_eta",
+    "Subtype.ext",
+    "Subtype.finite",
+    "Subtype.fintype",
+    "Subtype.instDecidableEq",
+    "Subtype.mk",
+    "Subtype.property",
+    "Subtype.val",
+    "Trans.trans",
+    "True",
+    "True.intro",
+    "Unit",
+    "Unit.unit",
+    "Zero.toOfNat0",
+    "absurd",
+    "add_lt_add_iff_left._simp_1",
+    "add_zero",
+    "and_congr",
+    "and_false",
+    "and_self",
+    "and_true",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "contravariant_lt_of_covariant_le",
+    "covariant_swap_add_of_covariant_add",
+    "decide_eq_false",
+    "decide_eq_false_iff_not._simp_1",
+    "decide_eq_true",
+    "decide_eq_true_eq",
+    "decide_false",
+    "decide_not",
+    "decide_true",
+    "dite",
+    "dite_cond_eq_false",
+    "dite_cond_eq_true",
+    "eq_false",
+    "eq_false'",
+    "eq_false_of_decide",
+    "eq_of_heq",
+    "eq_self",
+    "eq_true",
+    "exists_prop_congr",
+    "exists_prop_decidable",
+    "false_and",
+    "forall_congr",
+    "forall_congr'",
+    "forall_prop_decidable",
+    "funext",
+    "id",
+    "if_neg",
+    "if_pos",
+    "iff_false",
+    "iff_of_eq",
+    "iff_self",
+    "iff_true",
+    "implies_congr",
+    "inferInstance",
+    "instAddNat",
+    "instBEqOfDecidableEq",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqFin",
+    "instDecidableEqNat",
+    "instDecidableEqProd",
+    "instDecidableFalse",
+    "instDecidableIff",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDecidableTrue",
+    "instDistribOfSemiring",
+    "instFintypeOption",
+    "instFintypeProd",
+    "instHAdd",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSub",
+    "instIsLeftCancelAddOfAddLeftReflectLE",
+    "instLEFin",
+    "instLENat",
+    "instLTNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instNatCastInt",
+    "instOfNat",
+    "instOfNatNat",
+    "instSubNat",
+    "instTransEq",
+    "isEmpty_or_nonempty",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "le_add_iff_nonneg_right._simp_1",
+    "le_antisymm",
+    "le_of_le_of_eq",
+    "le_refl",
+    "lt_self_iff_false._simp_1",
+    "lt_trichotomy",
+    "mul_ite",
+    "mul_one",
+    "noConfusion_of_Nat",
+    "not_false_eq_true",
+    "not_lt",
+    "not_or._simp_2",
+    "not_true_eq_false",
+    "of_decide_eq_true",
+    "of_eq_false",
+    "of_eq_true",
+    "one_ne_zero._simp_1",
+    "or_false",
+    "or_self",
+    "or_true",
+    "propext",
+    "rfl",
+    "sub_add_cancel",
+    "sub_nonneg",
+    "sub_zero",
+    "true_and",
+    "zero_add",
+    "zero_ne_one._simp_1"
+  ]
+}

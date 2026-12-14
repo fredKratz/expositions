@@ -1,0 +1,2822 @@
+{
+  "proofId": "arxiv-2107.11106",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.WaveSpeedProof.BoundedU",
+      "kind": "other",
+      "statement": "(ℝ → ℝ) → Prop",
+      "deps": [
+        "OMA.WaveSpeedProof.BoundedU.mk"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.BoundedU.bound",
+      "kind": "theorem",
+      "statement": "∀ {U : ℝ → ℝ}, OMA.WaveSpeedProof.BoundedU U → ∀ (s : ℝ), U s ∈ Set.Icc 0 (1 / 2)",
+      "deps": [
+        "OMA.WaveSpeedProof.BoundedU"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.BoundedU.height_bound",
+      "kind": "theorem",
+      "statement": "∀ {U : ℝ → ℝ}, OMA.WaveSpeedProof.BoundedU U → ∀ (s : ℝ), OMA.WaveSpeedProof.height U s ∈ Set.Icc 0 1",
+      "deps": [
+        "OMA.WaveSpeedProof.BoundedU",
+        "OMA.WaveSpeedProof.BoundedU.bound",
+        "OMA.WaveSpeedProof.height"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.BoundedU.height_meas",
+      "kind": "theorem",
+      "statement": "∀ {U : ℝ → ℝ}, OMA.WaveSpeedProof.BoundedU U → Measurable (OMA.WaveSpeedProof.height U)",
+      "deps": [
+        "OMA.WaveSpeedProof.BoundedU",
+        "OMA.WaveSpeedProof.BoundedU.meas",
+        "OMA.WaveSpeedProof.height"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.BoundedU.meas",
+      "kind": "theorem",
+      "statement": "∀ {U : ℝ → ℝ}, OMA.WaveSpeedProof.BoundedU U → Measurable U",
+      "deps": [
+        "OMA.WaveSpeedProof.BoundedU"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.BoundedU.mk",
+      "kind": "other",
+      "statement": "∀ {U : ℝ → ℝ}, Measurable U → (∀ (s : ℝ), U s ∈ Set.Icc 0 (1 / 2)) → OMA.WaveSpeedProof.BoundedU U",
+      "deps": [
+        "OMA.WaveSpeedProof.BoundedU"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.Coordinates",
+      "kind": "other",
+      "statement": "Type",
+      "deps": [
+        "OMA.WaveSpeedProof.Coordinates.mk"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.Coordinates.antiMass",
+      "kind": "theorem",
+      "statement": "∀ (self : OMA.WaveSpeedProof.Coordinates), StrictAnti self.mass",
+      "deps": [
+        "OMA.WaveSpeedProof.Coordinates",
+        "OMA.WaveSpeedProof.Coordinates.mass"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.Coordinates.antiTime",
+      "kind": "theorem",
+      "statement": "∀ (self : OMA.WaveSpeedProof.Coordinates), StrictAntiOn self.time (Set.Ioi 0)",
+      "deps": [
+        "OMA.WaveSpeedProof.Coordinates",
+        "OMA.WaveSpeedProof.Coordinates.time"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.Coordinates.mass",
+      "kind": "def",
+      "statement": "OMA.WaveSpeedProof.Coordinates → ℝ → ℝ",
+      "deps": [
+        "OMA.WaveSpeedProof.Coordinates"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.Coordinates.mass_back",
+      "kind": "theorem",
+      "statement": "∀ (p : OMA.WaveSpeedProof.Coordinates), Filter.Tendsto p.mass Filter.atBot Filter.atTop",
+      "deps": [
+        "OMA.WaveSpeedProof.Coordinates",
+        "OMA.WaveSpeedProof.Coordinates.antiMass",
+        "OMA.WaveSpeedProof.Coordinates.mass",
+        "OMA.WaveSpeedProof.Coordinates.mass_time",
+        "OMA.WaveSpeedProof.Coordinates.time"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.Coordinates.mass_cont",
+      "kind": "theorem",
+      "statement": "∀ (p : OMA.WaveSpeedProof.Coordinates), Continuous p.mass",
+      "deps": [
+        "OMA.WaveSpeedProof.Coordinates",
+        "OMA.WaveSpeedProof.Coordinates.antiMass",
+        "OMA.WaveSpeedProof.Coordinates.mass",
+        "OMA.WaveSpeedProof.Coordinates.mass_time",
+        "OMA.WaveSpeedProof.Coordinates.pos",
+        "OMA.WaveSpeedProof.Coordinates.time"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.Coordinates.mass_deriv",
+      "kind": "theorem",
+      "statement": "∀ {p : OMA.WaveSpeedProof.Coordinates} {y d : ℝ}, HasDerivAt p.time d (p.mass y) → d ≠ 0 → HasDerivAt p.mass d⁻¹ y",
+      "deps": [
+        "OMA.WaveSpeedProof.Coordinates",
+        "OMA.WaveSpeedProof.Coordinates.mass",
+        "OMA.WaveSpeedProof.Coordinates.mass_cont",
+        "OMA.WaveSpeedProof.Coordinates.time",
+        "OMA.WaveSpeedProof.Coordinates.time_mass"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.Coordinates.mass_front",
+      "kind": "theorem",
+      "statement": "∀ (p : OMA.WaveSpeedProof.Coordinates), Filter.Tendsto p.mass Filter.atTop (nhdsWithin 0 (Set.Ioi 0))",
+      "deps": [
+        "OMA.WaveSpeedProof.Coordinates",
+        "OMA.WaveSpeedProof.Coordinates.antiMass",
+        "OMA.WaveSpeedProof.Coordinates.mass",
+        "OMA.WaveSpeedProof.Coordinates.mass_time",
+        "OMA.WaveSpeedProof.Coordinates.pos",
+        "OMA.WaveSpeedProof.Coordinates.time"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.Coordinates.mass_time",
+      "kind": "theorem",
+      "statement": "∀ (self : OMA.WaveSpeedProof.Coordinates) (s : ℝ), 0 < s → self.mass (self.time s) = s",
+      "deps": [
+        "OMA.WaveSpeedProof.Coordinates",
+        "OMA.WaveSpeedProof.Coordinates.mass",
+        "OMA.WaveSpeedProof.Coordinates.time"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.Coordinates.mk",
+      "kind": "other",
+      "statement": "(mass time : ℝ → ℝ) →\n  (∀ (y : ℝ), 0 < mass y) →\n    (∀ (s : ℝ), 0 < s → mass (time s) = s) →\n      (∀ (y : ℝ), time (mass y) = y) → StrictAnti mass → StrictAntiOn time (Set.Ioi 0) → OMA.WaveSpeedProof.Coordinates",
+      "deps": [
+        "OMA.WaveSpeedProof.Coordinates"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.Coordinates.pos",
+      "kind": "theorem",
+      "statement": "∀ (self : OMA.WaveSpeedProof.Coordinates) (y : ℝ), 0 < self.mass y",
+      "deps": [
+        "OMA.WaveSpeedProof.Coordinates",
+        "OMA.WaveSpeedProof.Coordinates.mass"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.Coordinates.time",
+      "kind": "def",
+      "statement": "OMA.WaveSpeedProof.Coordinates → ℝ → ℝ",
+      "deps": [
+        "OMA.WaveSpeedProof.Coordinates"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.Coordinates.time_cont",
+      "kind": "theorem",
+      "statement": "∀ {p : OMA.WaveSpeedProof.Coordinates} {s : ℝ}, 0 < s → ContinuousAt p.time s",
+      "deps": [
+        "OMA.WaveSpeedProof.Coordinates",
+        "OMA.WaveSpeedProof.Coordinates.antiMass",
+        "OMA.WaveSpeedProof.Coordinates.antiTime",
+        "OMA.WaveSpeedProof.Coordinates.mass",
+        "OMA.WaveSpeedProof.Coordinates.mass_time",
+        "OMA.WaveSpeedProof.Coordinates.pos",
+        "OMA.WaveSpeedProof.Coordinates.time",
+        "OMA.WaveSpeedProof.Coordinates.time_mass"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.Coordinates.time_deriv",
+      "kind": "theorem",
+      "statement": "∀ {p : OMA.WaveSpeedProof.Coordinates} {s d : ℝ},\n  0 < s → HasDerivAt p.mass d (p.time s) → d ≠ 0 → HasDerivAt p.time d⁻¹ s",
+      "deps": [
+        "OMA.WaveSpeedProof.Coordinates",
+        "OMA.WaveSpeedProof.Coordinates.mass",
+        "OMA.WaveSpeedProof.Coordinates.mass_time",
+        "OMA.WaveSpeedProof.Coordinates.time",
+        "OMA.WaveSpeedProof.Coordinates.time_cont"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.Coordinates.time_infty",
+      "kind": "theorem",
+      "statement": "∀ (p : OMA.WaveSpeedProof.Coordinates), Filter.Tendsto p.time Filter.atTop Filter.atBot",
+      "deps": [
+        "OMA.WaveSpeedProof.Coordinates",
+        "OMA.WaveSpeedProof.Coordinates.antiTime",
+        "OMA.WaveSpeedProof.Coordinates.mass",
+        "OMA.WaveSpeedProof.Coordinates.pos",
+        "OMA.WaveSpeedProof.Coordinates.time",
+        "OMA.WaveSpeedProof.Coordinates.time_mass"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.Coordinates.time_mass",
+      "kind": "theorem",
+      "statement": "∀ (self : OMA.WaveSpeedProof.Coordinates) (y : ℝ), self.time (self.mass y) = y",
+      "deps": [
+        "OMA.WaveSpeedProof.Coordinates",
+        "OMA.WaveSpeedProof.Coordinates.mass",
+        "OMA.WaveSpeedProof.Coordinates.time"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.Coordinates.time_zero",
+      "kind": "theorem",
+      "statement": "∀ (p : OMA.WaveSpeedProof.Coordinates), Filter.Tendsto p.time (nhdsWithin 0 (Set.Ioi 0)) Filter.atTop",
+      "deps": [
+        "OMA.WaveSpeedProof.Coordinates",
+        "OMA.WaveSpeedProof.Coordinates.antiTime",
+        "OMA.WaveSpeedProof.Coordinates.mass",
+        "OMA.WaveSpeedProof.Coordinates.pos",
+        "OMA.WaveSpeedProof.Coordinates.time",
+        "OMA.WaveSpeedProof.Coordinates.time_mass"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.OldWave",
+      "kind": "other",
+      "statement": "ℝ → ℝ → ℝ → Type",
+      "deps": [
+        "OMA.WaveSpeedProof.OldWave.mk"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.OldWave.dc",
+      "kind": "theorem",
+      "statement": "∀ {κ d c : ℝ} (self : OMA.WaveSpeedProof.OldWave κ d c), 0 < c",
+      "deps": [
+        "OMA.WaveSpeedProof.OldWave"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.OldWave.dm",
+      "kind": "theorem",
+      "statement": "∀ {κ d c : ℝ} (self : OMA.WaveSpeedProof.OldWave κ d c) (y : ℝ),\n  HasDerivAt self.m (κ / c * self.m y * (1 - self.m y) * self.n y) y",
+      "deps": [
+        "OMA.WaveSpeedProof.OldWave",
+        "OMA.WaveSpeedProof.OldWave.m",
+        "OMA.WaveSpeedProof.OldWave.n"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.OldWave.dn",
+      "kind": "theorem",
+      "statement": "∀ {κ d c : ℝ} (self : OMA.WaveSpeedProof.OldWave κ d c) (y : ℝ), HasDerivAt self.n (self.p y) y",
+      "deps": [
+        "OMA.WaveSpeedProof.OldWave",
+        "OMA.WaveSpeedProof.OldWave.n",
+        "OMA.WaveSpeedProof.OldWave.p"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.OldWave.dp",
+      "kind": "theorem",
+      "statement": "∀ {κ d c : ℝ} (self : OMA.WaveSpeedProof.OldWave κ d c) (y : ℝ),\n  HasDerivAt self.p (-c * self.p y - (1 - self.n y) * self.n y * (1 - self.m y)) y",
+      "deps": [
+        "OMA.WaveSpeedProof.OldWave",
+        "OMA.WaveSpeedProof.OldWave.m",
+        "OMA.WaveSpeedProof.OldWave.n",
+        "OMA.WaveSpeedProof.OldWave.p"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.OldWave.falling",
+      "kind": "theorem",
+      "statement": "∀ {κ d c : ℝ} (self : OMA.WaveSpeedProof.OldWave κ d c) (y : ℝ), self.p y < 0",
+      "deps": [
+        "OMA.WaveSpeedProof.OldWave",
+        "OMA.WaveSpeedProof.OldWave.p"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.OldWave.m",
+      "kind": "def",
+      "statement": "{κ d c : ℝ} → OMA.WaveSpeedProof.OldWave κ d c → ℝ → ℝ",
+      "deps": [
+        "OMA.WaveSpeedProof.OldWave"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.OldWave.mEnd",
+      "kind": "theorem",
+      "statement": "∀ {κ d c : ℝ} (self : OMA.WaveSpeedProof.OldWave κ d c), Filter.Tendsto self.m Filter.atTop (nhds d)",
+      "deps": [
+        "OMA.WaveSpeedProof.OldWave",
+        "OMA.WaveSpeedProof.OldWave.m"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.OldWave.mf",
+      "kind": "theorem",
+      "statement": "∀ {κ d c : ℝ} (self : OMA.WaveSpeedProof.OldWave κ d c) (y : ℝ), self.m y ≤ d",
+      "deps": [
+        "OMA.WaveSpeedProof.OldWave",
+        "OMA.WaveSpeedProof.OldWave.m"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.OldWave.mk",
+      "kind": "other",
+      "statement": "{κ d c : ℝ} →\n  (n p m : ℝ → ℝ) →\n    0 < c →\n      (∀ (y : ℝ), HasDerivAt n (p y) y) →\n        (∀ (y : ℝ), HasDerivAt p (-c * p y - (1 - n y) * n y * (1 - m y)) y) →\n          (∀ (y : ℝ), HasDerivAt m (κ / c * m y * (1 - m y) * n y) y) →\n            (∀ (y : ℝ), 0 < n y) →\n              (∀ (y : ℝ), n y < 1) →\n                (∀ (y : ℝ), p y < 0) →\n                  (∀ (y : ℝ), m y ≤ d) →\n                    Filter.Tendsto n Filter.atTop (nhds 0) →\n                      Filter.Tendsto p Filter.atTop (nhds 0) →\n                        Filter.Tendsto m Filter.atTop (nhds d) → OMA.WaveSpeedProof.OldWave κ d c",
+      "deps": [
+        "OMA.WaveSpeedProof.OldWave"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.OldWave.n",
+      "kind": "def",
+      "statement": "{κ d c : ℝ} → OMA.WaveSpeedProof.OldWave κ d c → ℝ → ℝ",
+      "deps": [
+        "OMA.WaveSpeedProof.OldWave"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.OldWave.nEnd",
+      "kind": "theorem",
+      "statement": "∀ {κ d c : ℝ} (self : OMA.WaveSpeedProof.OldWave κ d c), Filter.Tendsto self.n Filter.atTop (nhds 0)",
+      "deps": [
+        "OMA.WaveSpeedProof.OldWave",
+        "OMA.WaveSpeedProof.OldWave.n"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.OldWave.p",
+      "kind": "def",
+      "statement": "{κ d c : ℝ} → OMA.WaveSpeedProof.OldWave κ d c → ℝ → ℝ",
+      "deps": [
+        "OMA.WaveSpeedProof.OldWave"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.OldWave.pEnd",
+      "kind": "theorem",
+      "statement": "∀ {κ d c : ℝ} (self : OMA.WaveSpeedProof.OldWave κ d c), Filter.Tendsto self.p Filter.atTop (nhds 0)",
+      "deps": [
+        "OMA.WaveSpeedProof.OldWave",
+        "OMA.WaveSpeedProof.OldWave.p"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.OldWave.positive",
+      "kind": "theorem",
+      "statement": "∀ {κ d c : ℝ} (self : OMA.WaveSpeedProof.OldWave κ d c) (y : ℝ), 0 < self.n y",
+      "deps": [
+        "OMA.WaveSpeedProof.OldWave",
+        "OMA.WaveSpeedProof.OldWave.n"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.OldWave.small",
+      "kind": "theorem",
+      "statement": "∀ {κ d c : ℝ} (self : OMA.WaveSpeedProof.OldWave κ d c) (y : ℝ), self.n y < 1",
+      "deps": [
+        "OMA.WaveSpeedProof.OldWave",
+        "OMA.WaveSpeedProof.OldWave.n"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.Segment",
+      "kind": "other",
+      "statement": "ℝ → (ℝ → ℝ) → ℝ → ℝ → Type",
+      "deps": [
+        "OMA.WaveSpeedProof.Segment.mk"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.Segment.F",
+      "kind": "def",
+      "statement": "{c : ℝ} → {a : ℝ → ℝ} → {b e : ℝ} → OMA.WaveSpeedProof.Segment c a b e → ℝ → ℝ",
+      "deps": [
+        "OMA.WaveSpeedProof.Segment"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.Segment.U",
+      "kind": "def",
+      "statement": "{c : ℝ} → {a : ℝ → ℝ} → {b e : ℝ} → OMA.WaveSpeedProof.Segment c a b e → ℝ → ℝ",
+      "deps": [
+        "OMA.WaveSpeedProof.Segment"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.Segment.contF",
+      "kind": "theorem",
+      "statement": "∀ {c b e : ℝ} {a : ℝ → ℝ} (q : OMA.WaveSpeedProof.Segment c a b e), ContinuousOn q.F (Set.Icc b e)",
+      "deps": [
+        "OMA.WaveSpeedProof.Segment",
+        "OMA.WaveSpeedProof.Segment.F",
+        "OMA.WaveSpeedProof.Segment.U",
+        "OMA.WaveSpeedProof.Segment.dF",
+        "OMA.WaveSpeedProof.height"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.Segment.contU",
+      "kind": "theorem",
+      "statement": "∀ {c b e : ℝ} {a : ℝ → ℝ} (q : OMA.WaveSpeedProof.Segment c a b e), ContinuousOn q.U (Set.Icc b e)",
+      "deps": [
+        "OMA.WaveSpeedProof.Segment",
+        "OMA.WaveSpeedProof.Segment.F",
+        "OMA.WaveSpeedProof.Segment.U",
+        "OMA.WaveSpeedProof.Segment.dU",
+        "OMA.WaveSpeedProof.height"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.Segment.dF",
+      "kind": "theorem",
+      "statement": "∀ {c : ℝ} {a : ℝ → ℝ} {b e : ℝ} (self : OMA.WaveSpeedProof.Segment c a b e),\n  ∀ t ∈ Set.Icc b e, HasDerivWithinAt self.F (-c ^ 2 * a t * (1 - OMA.WaveSpeedProof.height self.U t)) (Set.Icc b e) t",
+      "deps": [
+        "OMA.WaveSpeedProof.Segment",
+        "OMA.WaveSpeedProof.Segment.F",
+        "OMA.WaveSpeedProof.Segment.U",
+        "OMA.WaveSpeedProof.height"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.Segment.dU",
+      "kind": "theorem",
+      "statement": "∀ {c : ℝ} {a : ℝ → ℝ} {b e : ℝ} (self : OMA.WaveSpeedProof.Segment c a b e),\n  ∀ t ∈ Set.Icc b e, HasDerivWithinAt self.U (self.F t + c ^ 2 * OMA.WaveSpeedProof.height self.U t) (Set.Icc b e) t",
+      "deps": [
+        "OMA.WaveSpeedProof.Segment",
+        "OMA.WaveSpeedProof.Segment.F",
+        "OMA.WaveSpeedProof.Segment.U",
+        "OMA.WaveSpeedProof.height"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.Segment.lower",
+      "kind": "theorem",
+      "statement": "∀ {c : ℝ} {a : ℝ → ℝ} {b e : ℝ} (self : OMA.WaveSpeedProof.Segment c a b e),\n  ∃ h, 0 < h ∧ ∀ t ∈ Set.Icc b e, h ^ 2 ≤ 2 * self.U t",
+      "deps": [
+        "OMA.WaveSpeedProof.Segment",
+        "OMA.WaveSpeedProof.Segment.U"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.Segment.mk",
+      "kind": "other",
+      "statement": "{c : ℝ} →\n  {a : ℝ → ℝ} →\n    {b e : ℝ} →\n      (U F : ℝ → ℝ) →\n        (∃ h, 0 < h ∧ ∀ t ∈ Set.Icc b e, h ^ 2 ≤ 2 * U t) →\n          (∀ t ∈ Set.Icc b e, HasDerivWithinAt U (F t + c ^ 2 * OMA.WaveSpeedProof.height U t) (Set.Icc b e) t) →\n            (∀ t ∈ Set.Icc b e,\n                HasDerivWithinAt F (-c ^ 2 * a t * (1 - OMA.WaveSpeedProof.height U t)) (Set.Icc b e) t) →\n              OMA.WaveSpeedProof.Segment c a b e",
+      "deps": [
+        "OMA.WaveSpeedProof.Segment",
+        "OMA.WaveSpeedProof.height"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.Segment.pos",
+      "kind": "theorem",
+      "statement": "∀ {c b e : ℝ} {a : ℝ → ℝ} (q : OMA.WaveSpeedProof.Segment c a b e) {s : ℝ}, s ∈ Set.Icc b e → 0 < q.U s",
+      "deps": [
+        "OMA.WaveSpeedProof.Segment",
+        "OMA.WaveSpeedProof.Segment.U",
+        "OMA.WaveSpeedProof.Segment.lower"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.SmoothMass",
+      "kind": "other",
+      "statement": "ℝ → (ℝ → ℝ) → Type",
+      "deps": [
+        "OMA.WaveSpeedProof.SmoothMass.mk"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.SmoothMass.F",
+      "kind": "def",
+      "statement": "{c : ℝ} → {a : ℝ → ℝ} → OMA.WaveSpeedProof.SmoothMass c a → ℝ → ℝ",
+      "deps": [
+        "OMA.WaveSpeedProof.SmoothMass"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.SmoothMass.U",
+      "kind": "def",
+      "statement": "{c : ℝ} → {a : ℝ → ℝ} → OMA.WaveSpeedProof.SmoothMass c a → ℝ → ℝ",
+      "deps": [
+        "OMA.WaveSpeedProof.SmoothMass"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.SmoothMass.bound",
+      "kind": "theorem",
+      "statement": "∀ {c : ℝ} {a : ℝ → ℝ} (self : OMA.WaveSpeedProof.SmoothMass c a) (t : ℝ), 0 < t → 0 ≤ self.U t ∧ self.U t < 1 / 2",
+      "deps": [
+        "OMA.WaveSpeedProof.SmoothMass",
+        "OMA.WaveSpeedProof.SmoothMass.U"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.SmoothMass.contF",
+      "kind": "theorem",
+      "statement": "∀ {c : ℝ} {a : ℝ → ℝ} (self : OMA.WaveSpeedProof.SmoothMass c a), Continuous self.F",
+      "deps": [
+        "OMA.WaveSpeedProof.SmoothMass",
+        "OMA.WaveSpeedProof.SmoothMass.F"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.SmoothMass.dF",
+      "kind": "theorem",
+      "statement": "∀ {c : ℝ} {a : ℝ → ℝ} (self : OMA.WaveSpeedProof.SmoothMass c a) (t : ℝ),\n  0 < t → HasDerivAt self.F (-c ^ 2 * a t * (1 - OMA.WaveSpeedProof.height self.U t)) t",
+      "deps": [
+        "OMA.WaveSpeedProof.SmoothMass",
+        "OMA.WaveSpeedProof.SmoothMass.F",
+        "OMA.WaveSpeedProof.SmoothMass.U",
+        "OMA.WaveSpeedProof.height"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.SmoothMass.dU",
+      "kind": "theorem",
+      "statement": "∀ {c : ℝ} {a : ℝ → ℝ} (self : OMA.WaveSpeedProof.SmoothMass c a) (t : ℝ),\n  0 < t → HasDerivAt self.U (self.F t + c ^ 2 * OMA.WaveSpeedProof.height self.U t) t",
+      "deps": [
+        "OMA.WaveSpeedProof.SmoothMass",
+        "OMA.WaveSpeedProof.SmoothMass.F",
+        "OMA.WaveSpeedProof.SmoothMass.U",
+        "OMA.WaveSpeedProof.height"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.SmoothMass.measurableU",
+      "kind": "theorem",
+      "statement": "∀ {c : ℝ} {a : ℝ → ℝ} (self : OMA.WaveSpeedProof.SmoothMass c a), Measurable self.U",
+      "deps": [
+        "OMA.WaveSpeedProof.SmoothMass",
+        "OMA.WaveSpeedProof.SmoothMass.U"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.SmoothMass.mk",
+      "kind": "other",
+      "statement": "{c : ℝ} →\n  {a : ℝ → ℝ} →\n    (U F : ℝ → ℝ) →\n      Measurable U →\n        (∀ (t : ℝ), 0 < t → 0 ≤ U t ∧ U t < 1 / 2) →\n          (∃ C, 0 < C ∧ ∀ (t : ℝ), 0 < t → OMA.WaveSpeedProof.height U t ≤ C * t) →\n            Continuous F →\n              (∀ (t : ℝ), 0 < t → HasDerivAt U (F t + c ^ 2 * OMA.WaveSpeedProof.height U t) t) →\n                (∀ (t : ℝ), 0 < t → HasDerivAt F (-c ^ 2 * a t * (1 - OMA.WaveSpeedProof.height U t)) t) →\n                  OMA.WaveSpeedProof.SmoothMass c a",
+      "deps": [
+        "OMA.WaveSpeedProof.SmoothMass",
+        "OMA.WaveSpeedProof.height"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.SmoothMass.small",
+      "kind": "theorem",
+      "statement": "∀ {c : ℝ} {a : ℝ → ℝ} (self : OMA.WaveSpeedProof.SmoothMass c a),\n  ∃ C, 0 < C ∧ ∀ (t : ℝ), 0 < t → OMA.WaveSpeedProof.height self.U t ≤ C * t",
+      "deps": [
+        "OMA.WaveSpeedProof.SmoothMass",
+        "OMA.WaveSpeedProof.SmoothMass.U",
+        "OMA.WaveSpeedProof.height"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.Upper",
+      "kind": "other",
+      "statement": "ℝ → (ℝ → ℝ) → Type",
+      "deps": [
+        "OMA.WaveSpeedProof.Upper.mk"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.Upper.F",
+      "kind": "def",
+      "statement": "{c : ℝ} → {a : ℝ → ℝ} → OMA.WaveSpeedProof.Upper c a → ℝ → ℝ",
+      "deps": [
+        "OMA.WaveSpeedProof.Upper"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.Upper.H",
+      "kind": "def",
+      "statement": "{c : ℝ} → {a : ℝ → ℝ} → OMA.WaveSpeedProof.Upper c a → ℝ → ℝ",
+      "deps": [
+        "OMA.WaveSpeedProof.Upper"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.Upper.cont",
+      "kind": "theorem",
+      "statement": "∀ {c : ℝ} {a : ℝ → ℝ} (self : OMA.WaveSpeedProof.Upper c a), ContinuousOn self.H (Set.Ioi 0)",
+      "deps": [
+        "OMA.WaveSpeedProof.Upper",
+        "OMA.WaveSpeedProof.Upper.H"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.Upper.derivF",
+      "kind": "theorem",
+      "statement": "∀ {c : ℝ} {a : ℝ → ℝ} (self : OMA.WaveSpeedProof.Upper c a) (s : ℝ),\n  0 < s → ∃ j, HasDerivAt self.F j s ∧ j ≤ -c ^ 2 * a s * (1 - self.H s)",
+      "deps": [
+        "OMA.WaveSpeedProof.Upper",
+        "OMA.WaveSpeedProof.Upper.F",
+        "OMA.WaveSpeedProof.Upper.H"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.Upper.derivU",
+      "kind": "theorem",
+      "statement": "∀ {c : ℝ} {a : ℝ → ℝ} (self : OMA.WaveSpeedProof.Upper c a) (s : ℝ),\n  0 < s → HasDerivAt (fun t => self.H t ^ 2 / 2) (self.F s + c ^ 2 * self.H s) s",
+      "deps": [
+        "OMA.WaveSpeedProof.Upper",
+        "OMA.WaveSpeedProof.Upper.F",
+        "OMA.WaveSpeedProof.Upper.H"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.Upper.linBound",
+      "kind": "theorem",
+      "statement": "∀ {c : ℝ} {a : ℝ → ℝ} (self : OMA.WaveSpeedProof.Upper c a), ∃ C, 0 < C ∧ ∀ (s : ℝ), 0 < s → self.H s ≤ C * s",
+      "deps": [
+        "OMA.WaveSpeedProof.Upper",
+        "OMA.WaveSpeedProof.Upper.H"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.Upper.lowerCoef",
+      "kind": "def",
+      "statement": "{c : ℝ} → {a b : ℝ → ℝ} → OMA.WaveSpeedProof.Upper c b → (∀ (s : ℝ), 0 < s → a s ≤ b s) → OMA.WaveSpeedProof.Upper c a",
+      "deps": [
+        "OMA.WaveSpeedProof.Upper",
+        "OMA.WaveSpeedProof.Upper.F",
+        "OMA.WaveSpeedProof.Upper.H",
+        "OMA.WaveSpeedProof.Upper.cont",
+        "OMA.WaveSpeedProof.Upper.derivF",
+        "OMA.WaveSpeedProof.Upper.derivU",
+        "OMA.WaveSpeedProof.Upper.linBound",
+        "OMA.WaveSpeedProof.Upper.ltOne",
+        "OMA.WaveSpeedProof.Upper.mk",
+        "OMA.WaveSpeedProof.Upper.mono",
+        "OMA.WaveSpeedProof.Upper.pos"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.Upper.ltOne",
+      "kind": "theorem",
+      "statement": "∀ {c : ℝ} {a : ℝ → ℝ} (self : OMA.WaveSpeedProof.Upper c a) (s : ℝ), 0 < s → self.H s < 1",
+      "deps": [
+        "OMA.WaveSpeedProof.Upper",
+        "OMA.WaveSpeedProof.Upper.H"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.Upper.mk",
+      "kind": "other",
+      "statement": "{c : ℝ} →\n  {a : ℝ → ℝ} →\n    (H F : ℝ → ℝ) →\n      (∀ (s : ℝ), 0 < s → 0 < H s) →\n        (∀ (s : ℝ), 0 < s → H s < 1) →\n          MonotoneOn H (Set.Ioi 0) →\n            (∃ C, 0 < C ∧ ∀ (s : ℝ), 0 < s → H s ≤ C * s) →\n              ContinuousOn H (Set.Ioi 0) →\n                (∀ (s : ℝ), 0 < s → HasDerivAt (fun t => H t ^ 2 / 2) (F s + c ^ 2 * H s) s) →\n                  (∀ (s : ℝ), 0 < s → ∃ j, HasDerivAt F j s ∧ j ≤ -c ^ 2 * a s * (1 - H s)) →\n                    OMA.WaveSpeedProof.Upper c a",
+      "deps": [
+        "OMA.WaveSpeedProof.Upper"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.Upper.mono",
+      "kind": "theorem",
+      "statement": "∀ {c : ℝ} {a : ℝ → ℝ} (self : OMA.WaveSpeedProof.Upper c a), MonotoneOn self.H (Set.Ioi 0)",
+      "deps": [
+        "OMA.WaveSpeedProof.Upper",
+        "OMA.WaveSpeedProof.Upper.H"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.Upper.pos",
+      "kind": "theorem",
+      "statement": "∀ {c : ℝ} {a : ℝ → ℝ} (self : OMA.WaveSpeedProof.Upper c a) (s : ℝ), 0 < s → 0 < self.H s",
+      "deps": [
+        "OMA.WaveSpeedProof.Upper",
+        "OMA.WaveSpeedProof.Upper.H"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.bounded_flow",
+      "kind": "theorem",
+      "statement": "∀ {b e : ℝ},\n  b < e →\n    ∀ (p : ℝ × ℝ) (R L K : NNReal) (f : ℝ → ℝ × ℝ → ℝ × ℝ),\n      (∀ s ∈ Set.Icc b e, LipschitzWith K (f s)) →\n        (∀ (x : ℝ × ℝ), ContinuousOn (fun s => f s x) (Set.Icc b e)) →\n          (∀ s ∈ Set.Icc b e, ∀ (x : ℝ × ℝ), ‖f s x‖ ≤ ↑L) →\n            ∃ flow,\n              (∀ x ∈ Metric.closedBall p ↑R,\n                  flow x b = x ∧ ∀ s ∈ Set.Icc b e, HasDerivWithinAt (flow x) (f s (flow x s)) (Set.Icc b e) s) ∧\n                ContinuousOn (fun x => flow x e) (Metric.closedBall p ↑R)",
+      "deps": []
+    },
+    {
+      "id": "OMA.WaveSpeedProof.capN",
+      "kind": "def",
+      "statement": "ℝ → ℝ → ℝ → ℝ",
+      "deps": []
+    },
+    {
+      "id": "OMA.WaveSpeedProof.capN_bounds",
+      "kind": "theorem",
+      "statement": "∀ {h H : ℝ}, 0 ≤ h → h ≤ H → ∀ (u : ℝ), h ≤ OMA.WaveSpeedProof.capN h H u ∧ OMA.WaveSpeedProof.capN h H u ≤ H",
+      "deps": [
+        "OMA.WaveSpeedProof.capN"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.capN_lip",
+      "kind": "theorem",
+      "statement": "∀ {h : ℝ}, 0 < h → ∀ (H x y : ℝ), |OMA.WaveSpeedProof.capN h H x - OMA.WaveSpeedProof.capN h H y| ≤ h⁻¹ * |x - y|",
+      "deps": [
+        "OMA.WaveSpeedProof.capN"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.capN_lower",
+      "kind": "theorem",
+      "statement": "∀ {h H u : ℝ}, 0 ≤ h → h ≤ H → 2 * u ≤ h ^ 2 → OMA.WaveSpeedProof.capN h H u = h",
+      "deps": [
+        "OMA.WaveSpeedProof.capN"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.capN_mid",
+      "kind": "theorem",
+      "statement": "∀ {h H u : ℝ}, 0 ≤ h → h ≤ H → h ^ 2 ≤ 2 * u → 2 * u ≤ H ^ 2 → OMA.WaveSpeedProof.capN h H u = √(2 * u)",
+      "deps": [
+        "OMA.WaveSpeedProof.capN"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.capN_upper",
+      "kind": "theorem",
+      "statement": "∀ {h H u : ℝ}, 0 ≤ h → h ≤ H → H ^ 2 ≤ 2 * u → OMA.WaveSpeedProof.capN h H u = H",
+      "deps": [
+        "OMA.WaveSpeedProof.capN"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.central_inside",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  1 ∈ Set.Ioo (OMA.WaveSpeedProof.leftEnd n) (OMA.WaveSpeedProof.rightEnd n) ∧\n    2 ∈ Set.Ioo (OMA.WaveSpeedProof.leftEnd n) (OMA.WaveSpeedProof.rightEnd n)",
+      "deps": [
+        "OMA.WaveSpeedProof.leftEnd",
+        "OMA.WaveSpeedProof.rightEnd"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.clippedField",
+      "kind": "def",
+      "statement": "ℝ → ℝ → (ℝ → ℝ) → (ℝ → ℝ → ℝ) → ℝ → ℝ × ℝ → ℝ × ℝ",
+      "deps": [
+        "OMA.WaveSpeedProof.cut"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.clipped_bound",
+      "kind": "theorem",
+      "statement": "∀ {P : ℝ → ℝ → ℝ} {a : ℝ → ℝ} {s c T : ℝ},\n  0 ≤ T →\n    (∀ (u : ℝ), P s u ∈ Set.Icc 0 1) →\n      a s ∈ Set.Icc 0 1 → ∀ (x : ℝ × ℝ), ‖OMA.WaveSpeedProof.clippedField c T a P s x‖ ≤ T + c ^ 2",
+      "deps": [
+        "OMA.WaveSpeedProof.clippedField",
+        "OMA.WaveSpeedProof.cut",
+        "OMA.WaveSpeedProof.cut_abs"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.clipped_lip",
+      "kind": "theorem",
+      "statement": "∀ {P : ℝ → ℝ → ℝ} {a : ℝ → ℝ} {s c T K : ℝ},\n  0 ≤ K →\n    (∀ (x y : ℝ), |P s x - P s y| ≤ K * |x - y|) →\n      0 ≤ a s → a s ≤ 1 → LipschitzWith (1 + c ^ 2 * K).toNNReal (OMA.WaveSpeedProof.clippedField c T a P s)",
+      "deps": [
+        "OMA.WaveSpeedProof.clippedField",
+        "OMA.WaveSpeedProof.cut",
+        "OMA.WaveSpeedProof.cut_lip"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.coef",
+      "kind": "def",
+      "statement": "ℝ → ℝ → ℝ → ℝ",
+      "deps": [
+        "OMA.WaveSpeedProof.oddsDen"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.coef_anti_density",
+      "kind": "theorem",
+      "statement": "∀ {d e : ℝ},\n  d ∈ Set.Ico 0 1 → e ∈ Set.Ico 0 1 → d ≤ e → ∀ (k s : ℝ), OMA.WaveSpeedProof.coef k e s ≤ OMA.WaveSpeedProof.coef k d s",
+      "deps": [
+        "OMA.WaveSpeedProof.coef",
+        "OMA.WaveSpeedProof.den_pos",
+        "OMA.WaveSpeedProof.oddsDen"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.coef_bounds",
+      "kind": "theorem",
+      "statement": "∀ {d : ℝ},\n  d ∈ Set.Ico 0 1 →\n    ∀ {κ s : ℝ}, 0 ≤ κ → 0 ≤ s → 1 - d ≤ OMA.WaveSpeedProof.coef κ d s ∧ OMA.WaveSpeedProof.coef κ d s ≤ 1",
+      "deps": [
+        "OMA.WaveSpeedProof.coef",
+        "OMA.WaveSpeedProof.den_pos",
+        "OMA.WaveSpeedProof.oddsDen"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.coef_cont",
+      "kind": "theorem",
+      "statement": "∀ {d : ℝ}, d ∈ Set.Ico 0 1 → ∀ (κ : ℝ), Continuous (OMA.WaveSpeedProof.coef κ d)",
+      "deps": [
+        "OMA.WaveSpeedProof.coef",
+        "OMA.WaveSpeedProof.den_pos",
+        "OMA.WaveSpeedProof.oddsDen"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.coef_deriv",
+      "kind": "theorem",
+      "statement": "∀ {d : ℝ},\n  d ∈ Set.Ico 0 1 →\n    ∀ (k s : ℝ),\n      HasDerivAt (OMA.WaveSpeedProof.coef k d) (k * OMA.WaveSpeedProof.coef k d s * (1 - OMA.WaveSpeedProof.coef k d s))\n        s",
+      "deps": [
+        "OMA.WaveSpeedProof.coef",
+        "OMA.WaveSpeedProof.den_pos",
+        "OMA.WaveSpeedProof.oddsDen"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.coef_infty",
+      "kind": "theorem",
+      "statement": "∀ {κ d : ℝ}, 0 < κ → d ∈ Set.Ico 0 1 → Filter.Tendsto (OMA.WaveSpeedProof.coef κ d) Filter.atTop (nhds 1)",
+      "deps": [
+        "OMA.WaveSpeedProof.coef",
+        "OMA.WaveSpeedProof.oddsDen"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.coef_mono_rate",
+      "kind": "theorem",
+      "statement": "∀ {d : ℝ},\n  d ∈ Set.Ico 0 1 → ∀ {k l s : ℝ}, k ≤ l → 0 ≤ s → OMA.WaveSpeedProof.coef k d s ≤ OMA.WaveSpeedProof.coef l d s",
+      "deps": [
+        "OMA.WaveSpeedProof.coef",
+        "OMA.WaveSpeedProof.den_pos",
+        "OMA.WaveSpeedProof.oddsDen"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.coef_range",
+      "kind": "theorem",
+      "statement": "∀ {κ d : ℝ}, d ∈ Set.Ico 0 1 → ∀ (s : ℝ), OMA.WaveSpeedProof.coef κ d s ∈ Set.Icc 0 1",
+      "deps": [
+        "OMA.WaveSpeedProof.coef",
+        "OMA.WaveSpeedProof.den_pos",
+        "OMA.WaveSpeedProof.oddsDen"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.coef_strict",
+      "kind": "theorem",
+      "statement": "∀ {κ d s : ℝ},\n  d ∈ Set.Ico 0 1 → 0 < κ → 0 < s → 0 < d → 1 - d < OMA.WaveSpeedProof.coef κ d s ∧ OMA.WaveSpeedProof.coef κ d s < 1",
+      "deps": [
+        "OMA.WaveSpeedProof.coef",
+        "OMA.WaveSpeedProof.den_pos",
+        "OMA.WaveSpeedProof.oddsDen"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.coef_zero",
+      "kind": "theorem",
+      "statement": "∀ (κ d : ℝ), OMA.WaveSpeedProof.coef κ d 0 = 1 - d",
+      "deps": [
+        "OMA.WaveSpeedProof.coef",
+        "OMA.WaveSpeedProof.oddsDen"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.cut",
+      "kind": "def",
+      "statement": "ℝ → ℝ → ℝ",
+      "deps": []
+    },
+    {
+      "id": "OMA.WaveSpeedProof.cut_abs",
+      "kind": "theorem",
+      "statement": "∀ {T : ℝ}, 0 ≤ T → ∀ (x : ℝ), |OMA.WaveSpeedProof.cut T x| ≤ T",
+      "deps": [
+        "OMA.WaveSpeedProof.cut"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.cut_lip",
+      "kind": "theorem",
+      "statement": "∀ (T x y : ℝ), |OMA.WaveSpeedProof.cut T x - OMA.WaveSpeedProof.cut T y| ≤ |x - y|",
+      "deps": [
+        "OMA.WaveSpeedProof.cut"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.cut_same",
+      "kind": "theorem",
+      "statement": "∀ {T x : ℝ}, |x| ≤ T → OMA.WaveSpeedProof.cut T x = x",
+      "deps": [
+        "OMA.WaveSpeedProof.cut"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.decreases_on",
+      "kind": "theorem",
+      "statement": "∀ {f : ℝ → ℝ}, (∀ (t : ℝ), 0 < t → ∃ z, HasDerivAt f z t ∧ z ≤ 0) → AntitoneOn f (Set.Ioi 0)",
+      "deps": []
+    },
+    {
+      "id": "OMA.WaveSpeedProof.den_pos",
+      "kind": "theorem",
+      "statement": "∀ {d : ℝ}, d ∈ Set.Ico 0 1 → ∀ (κ s : ℝ), 0 < OMA.WaveSpeedProof.oddsDen κ d s",
+      "deps": [
+        "OMA.WaveSpeedProof.oddsDen"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.dirichlet",
+      "kind": "theorem",
+      "statement": "∀ {c b e : ℝ},\n  0 < b →\n    b < e →\n      ∀ {a : ℝ → ℝ},\n        ContinuousOn a (Set.Ioi 0) →\n          (∀ (s : ℝ), 0 < s → a s ∈ Set.Icc 0 1) →\n            ∀ (p : OMA.WaveSpeedProof.Upper c a),\n              ∃ q, q.U b = p.H b ^ 2 / 2 ∧ q.U e = p.H e ^ 2 / 2 ∧ ∀ t ∈ Set.Icc b e, q.U t ≤ p.H t ^ 2 / 2",
+      "deps": [
+        "OMA.WaveSpeedProof.Segment",
+        "OMA.WaveSpeedProof.Segment.U",
+        "OMA.WaveSpeedProof.Segment.mk",
+        "OMA.WaveSpeedProof.Upper",
+        "OMA.WaveSpeedProof.Upper.F",
+        "OMA.WaveSpeedProof.Upper.H",
+        "OMA.WaveSpeedProof.Upper.cont",
+        "OMA.WaveSpeedProof.Upper.derivF",
+        "OMA.WaveSpeedProof.Upper.derivU",
+        "OMA.WaveSpeedProof.Upper.ltOne",
+        "OMA.WaveSpeedProof.Upper.mono",
+        "OMA.WaveSpeedProof.Upper.pos",
+        "OMA.WaveSpeedProof.capN",
+        "OMA.WaveSpeedProof.capN_bounds",
+        "OMA.WaveSpeedProof.capN_lip",
+        "OMA.WaveSpeedProof.capN_lower",
+        "OMA.WaveSpeedProof.capN_mid",
+        "OMA.WaveSpeedProof.capN_upper",
+        "OMA.WaveSpeedProof.flux_barrier",
+        "OMA.WaveSpeedProof.height",
+        "OMA.WaveSpeedProof.shoot_dirichlet"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.domain_comparison",
+      "kind": "theorem",
+      "statement": "∀ {c b e l r : ℝ} {a : ℝ → ℝ} (p : OMA.WaveSpeedProof.Segment c a l r) (q : OMA.WaveSpeedProof.Segment c a b e),\n  l ≤ b → e ≤ r → (∀ t ∈ Set.Icc b e, 0 ≤ a t) → p.U b ≤ q.U b → p.U e ≤ q.U e → ∀ t ∈ Set.Icc b e, p.U t ≤ q.U t",
+      "deps": [
+        "OMA.WaveSpeedProof.Segment",
+        "OMA.WaveSpeedProof.Segment.F",
+        "OMA.WaveSpeedProof.Segment.U",
+        "OMA.WaveSpeedProof.Segment.contF",
+        "OMA.WaveSpeedProof.Segment.contU",
+        "OMA.WaveSpeedProof.Segment.dF",
+        "OMA.WaveSpeedProof.Segment.dU",
+        "OMA.WaveSpeedProof.Segment.lower",
+        "OMA.WaveSpeedProof.Segment.pos",
+        "OMA.WaveSpeedProof.flux_barrier",
+        "OMA.WaveSpeedProof.height"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.entire_statement",
+      "kind": "theorem",
+      "statement": "(∀ d ∈ Set.Ico 0 1, MonotoneOn (fun κ => OMA.S_arxiv_2107_11106.minimalSpeed κ d) (Set.Ioi 0)) ∧\n  ∀ κ ∈ Set.Ioi 0, AntitoneOn (OMA.S_arxiv_2107_11106.minimalSpeed κ) (Set.Ico 0 1)",
+      "deps": [
+        "OMA.WaveSpeedProof.Upper",
+        "OMA.WaveSpeedProof.Upper.lowerCoef",
+        "OMA.WaveSpeedProof.coef",
+        "OMA.WaveSpeedProof.coef_anti_density",
+        "OMA.WaveSpeedProof.coef_mono_rate",
+        "OMA.WaveSpeedProof.speeds_nonempty",
+        "OMA.WaveSpeedProof.upper_to_wave",
+        "OMA.WaveSpeedProof.wave_to_upper"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.eventually_inside",
+      "kind": "theorem",
+      "statement": "∀ {t : ℝ},\n  0 < t → ∀ᶠ (n : ℕ) in Filter.atTop, t ∈ Set.Ioo (OMA.WaveSpeedProof.leftEnd n) (OMA.WaveSpeedProof.rightEnd n)",
+      "deps": [
+        "OMA.WaveSpeedProof.leftEnd",
+        "OMA.WaveSpeedProof.rightEnd"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.exceeds_level",
+      "kind": "theorem",
+      "statement": "∀ {c : ℝ} {a : ℝ → ℝ} (p : OMA.WaveSpeedProof.SmoothMass c a),\n  0 < c →\n    ∀ {δ : ℝ},\n      0 < δ →\n        (∀ (s : ℝ), 0 < s → δ ≤ a s) → ∀ {b k : ℝ}, 0 < b → k < 1 → ∃ t, b ≤ t ∧ k < OMA.WaveSpeedProof.height p.U t",
+      "deps": [
+        "OMA.WaveSpeedProof.SmoothMass",
+        "OMA.WaveSpeedProof.SmoothMass.F",
+        "OMA.WaveSpeedProof.SmoothMass.U",
+        "OMA.WaveSpeedProof.SmoothMass.dF",
+        "OMA.WaveSpeedProof.flux_lower",
+        "OMA.WaveSpeedProof.height",
+        "OMA.WaveSpeedProof.ray_lower"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.exhaust_limit",
+      "kind": "theorem",
+      "statement": "∀ {c : ℝ} {a : ℝ → ℝ},\n  Continuous a →\n    (∀ (s : ℝ), a s ∈ Set.Icc 0 1) →\n      ∀ (p : OMA.WaveSpeedProof.Upper c a),\n        ∃ U v,\n          OMA.WaveSpeedProof.BoundedU U ∧\n            ∀ (t : ℝ), 0 < t → U t ≤ p.H t ^ 2 / 2 ∧ U t = U 1 + (t - 1) * v + OMA.WaveSpeedProof.secondI c a U t",
+      "deps": [
+        "OMA.WaveSpeedProof.BoundedU",
+        "OMA.WaveSpeedProof.BoundedU.bound",
+        "OMA.WaveSpeedProof.BoundedU.meas",
+        "OMA.WaveSpeedProof.BoundedU.mk",
+        "OMA.WaveSpeedProof.Segment",
+        "OMA.WaveSpeedProof.Segment.F",
+        "OMA.WaveSpeedProof.Segment.U",
+        "OMA.WaveSpeedProof.Upper",
+        "OMA.WaveSpeedProof.Upper.H",
+        "OMA.WaveSpeedProof.Upper.ltOne",
+        "OMA.WaveSpeedProof.Upper.pos",
+        "OMA.WaveSpeedProof.central_inside",
+        "OMA.WaveSpeedProof.dirichlet",
+        "OMA.WaveSpeedProof.domain_comparison",
+        "OMA.WaveSpeedProof.eventually_inside",
+        "OMA.WaveSpeedProof.extendU",
+        "OMA.WaveSpeedProof.extend_bound",
+        "OMA.WaveSpeedProof.firstI",
+        "OMA.WaveSpeedProof.leftEnd",
+        "OMA.WaveSpeedProof.left_pos",
+        "OMA.WaveSpeedProof.left_step",
+        "OMA.WaveSpeedProof.prim_limits",
+        "OMA.WaveSpeedProof.rightEnd",
+        "OMA.WaveSpeedProof.right_step",
+        "OMA.WaveSpeedProof.secondI",
+        "OMA.WaveSpeedProof.segment_identity"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.extendU",
+      "kind": "def",
+      "statement": "{c : ℝ} → {a : ℝ → ℝ} → {b e : ℝ} → OMA.WaveSpeedProof.Segment c a b e → ℝ → ℝ",
+      "deps": [
+        "OMA.WaveSpeedProof.Segment",
+        "OMA.WaveSpeedProof.Segment.U"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.extend_bound",
+      "kind": "theorem",
+      "statement": "∀ {c : ℝ} {a : ℝ → ℝ} {b e : ℝ} (q : OMA.WaveSpeedProof.Segment c a b e),\n  b ≤ e → (∀ t ∈ Set.Icc b e, q.U t ≤ 1 / 2) → OMA.WaveSpeedProof.BoundedU (OMA.WaveSpeedProof.extendU q)",
+      "deps": [
+        "OMA.WaveSpeedProof.BoundedU",
+        "OMA.WaveSpeedProof.BoundedU.mk",
+        "OMA.WaveSpeedProof.Segment",
+        "OMA.WaveSpeedProof.Segment.U",
+        "OMA.WaveSpeedProof.Segment.contU",
+        "OMA.WaveSpeedProof.Segment.pos",
+        "OMA.WaveSpeedProof.extendU"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.firstI",
+      "kind": "def",
+      "statement": "ℝ → (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ",
+      "deps": [
+        "OMA.WaveSpeedProof.reaction"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.firstI_bound",
+      "kind": "theorem",
+      "statement": "∀ {c : ℝ} {a U : ℝ → ℝ},\n  (∀ (s : ℝ), a s ∈ Set.Icc 0 1) →\n    OMA.WaveSpeedProof.BoundedU U → ∀ (t : ℝ), ‖OMA.WaveSpeedProof.firstI c a U t‖ ≤ c ^ 2 * |t - 1|",
+      "deps": [
+        "OMA.WaveSpeedProof.BoundedU",
+        "OMA.WaveSpeedProof.firstI",
+        "OMA.WaveSpeedProof.reaction",
+        "OMA.WaveSpeedProof.reaction_bound"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.firstI_cont",
+      "kind": "theorem",
+      "statement": "∀ {c : ℝ} {a U : ℝ → ℝ},\n  Measurable a →\n    (∀ (s : ℝ), a s ∈ Set.Icc 0 1) → OMA.WaveSpeedProof.BoundedU U → Continuous (OMA.WaveSpeedProof.firstI c a U)",
+      "deps": [
+        "OMA.WaveSpeedProof.BoundedU",
+        "OMA.WaveSpeedProof.firstI",
+        "OMA.WaveSpeedProof.primitive_integrable",
+        "OMA.WaveSpeedProof.reaction",
+        "OMA.WaveSpeedProof.reaction_bound",
+        "OMA.WaveSpeedProof.reaction_meas"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.flux_barrier",
+      "kind": "theorem",
+      "statement": "∀ {D V : ℝ → ℝ} {a b : ℝ},\n  ContinuousOn D (Set.Icc a b) →\n    ContinuousOn V (Set.Icc a b) →\n      D a ≤ 0 →\n        D b ≤ 0 →\n          ∀ (K : ℝ),\n            (∀ t ∈ Set.Ioo a b,\n                0 < D t → ∃ d v, HasDerivAt D d t ∧ HasDerivAt V v t ∧ V t ≤ d ∧ d ≤ V t + K * D t ∧ 0 ≤ v) →\n              ∀ x ∈ Set.Icc a b, D x ≤ 0",
+      "deps": [
+        "OMA.WaveSpeedProof.pos_interval"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.flux_decreases",
+      "kind": "theorem",
+      "statement": "∀ {c : ℝ} {a : ℝ → ℝ} (p : OMA.WaveSpeedProof.SmoothMass c a),\n  0 < c → (∀ (s : ℝ), 0 < s → 0 < a s) → StrictAntiOn p.F (Set.Ioi 0)",
+      "deps": [
+        "OMA.WaveSpeedProof.SmoothMass",
+        "OMA.WaveSpeedProof.SmoothMass.F",
+        "OMA.WaveSpeedProof.SmoothMass.U",
+        "OMA.WaveSpeedProof.SmoothMass.contF",
+        "OMA.WaveSpeedProof.SmoothMass.dF",
+        "OMA.WaveSpeedProof.height",
+        "OMA.WaveSpeedProof.height_lt"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.flux_lower",
+      "kind": "theorem",
+      "statement": "∀ {c : ℝ} {a : ℝ → ℝ} (p : OMA.WaveSpeedProof.SmoothMass c a),\n  0 < c → (∀ (s : ℝ), 0 < s → 0 < a s) → ∀ {b : ℝ}, 0 < b → -c ^ 2 ≤ p.F b",
+      "deps": [
+        "OMA.WaveSpeedProof.SmoothMass",
+        "OMA.WaveSpeedProof.SmoothMass.F",
+        "OMA.WaveSpeedProof.SmoothMass.U",
+        "OMA.WaveSpeedProof.SmoothMass.bound",
+        "OMA.WaveSpeedProof.SmoothMass.dU",
+        "OMA.WaveSpeedProof.flux_decreases",
+        "OMA.WaveSpeedProof.height",
+        "OMA.WaveSpeedProof.height_lt",
+        "OMA.WaveSpeedProof.ray_lower"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.front_upper",
+      "kind": "theorem",
+      "statement": "∀ {f : ℝ → ℝ},\n  AntitoneOn f (Set.Ioi 0) → Filter.Tendsto f (nhdsWithin 0 (Set.Ioi 0)) (nhds 0) → ∀ {s : ℝ}, 0 < s → f s ≤ 0",
+      "deps": []
+    },
+    {
+      "id": "OMA.WaveSpeedProof.height",
+      "kind": "def",
+      "statement": "(ℝ → ℝ) → ℝ → ℝ",
+      "deps": []
+    },
+    {
+      "id": "OMA.WaveSpeedProof.height_at_zero",
+      "kind": "theorem",
+      "statement": "∀ {c : ℝ} {a : ℝ → ℝ} (p : OMA.WaveSpeedProof.SmoothMass c a),\n  Filter.Tendsto (OMA.WaveSpeedProof.height p.U) (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)",
+      "deps": [
+        "OMA.WaveSpeedProof.SmoothMass",
+        "OMA.WaveSpeedProof.SmoothMass.U",
+        "OMA.WaveSpeedProof.SmoothMass.small",
+        "OMA.WaveSpeedProof.height"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.height_deriv",
+      "kind": "theorem",
+      "statement": "∀ {c : ℝ} {a : ℝ → ℝ} (p : OMA.WaveSpeedProof.SmoothMass c a),\n  0 < c →\n    (∀ (t : ℝ), 0 < t → 0 < a t) →\n      ∀ {s : ℝ},\n        0 < s →\n          HasDerivAt (OMA.WaveSpeedProof.height p.U)\n            (OMA.WaveSpeedProof.speedSlope p s / OMA.WaveSpeedProof.height p.U s) s",
+      "deps": [
+        "OMA.WaveSpeedProof.SmoothMass",
+        "OMA.WaveSpeedProof.SmoothMass.F",
+        "OMA.WaveSpeedProof.SmoothMass.U",
+        "OMA.WaveSpeedProof.SmoothMass.dU",
+        "OMA.WaveSpeedProof.height",
+        "OMA.WaveSpeedProof.mass_pos",
+        "OMA.WaveSpeedProof.speedSlope"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.height_infty",
+      "kind": "theorem",
+      "statement": "∀ {c : ℝ} {a : ℝ → ℝ} (p : OMA.WaveSpeedProof.SmoothMass c a),\n  0 < c →\n    ∀ {δ : ℝ},\n      0 < δ → (∀ (s : ℝ), 0 < s → δ ≤ a s) → Filter.Tendsto (OMA.WaveSpeedProof.height p.U) Filter.atTop (nhds 1)",
+      "deps": [
+        "OMA.WaveSpeedProof.SmoothMass",
+        "OMA.WaveSpeedProof.SmoothMass.U",
+        "OMA.WaveSpeedProof.exceeds_level",
+        "OMA.WaveSpeedProof.height",
+        "OMA.WaveSpeedProof.height_lt",
+        "OMA.WaveSpeedProof.height_mono"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.height_lt",
+      "kind": "theorem",
+      "statement": "∀ {c : ℝ} {a : ℝ → ℝ} (p : OMA.WaveSpeedProof.SmoothMass c a) {t : ℝ}, 0 < t → OMA.WaveSpeedProof.height p.U t < 1",
+      "deps": [
+        "OMA.WaveSpeedProof.SmoothMass",
+        "OMA.WaveSpeedProof.SmoothMass.U",
+        "OMA.WaveSpeedProof.SmoothMass.bound",
+        "OMA.WaveSpeedProof.height"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.height_mono",
+      "kind": "theorem",
+      "statement": "∀ {c : ℝ} {a : ℝ → ℝ} (p : OMA.WaveSpeedProof.SmoothMass c a),\n  0 < c → ∀ {δ : ℝ}, 0 < δ → (∀ (s : ℝ), 0 < s → δ ≤ a s) → MonotoneOn (OMA.WaveSpeedProof.height p.U) (Set.Ioi 0)",
+      "deps": [
+        "OMA.WaveSpeedProof.SmoothMass",
+        "OMA.WaveSpeedProof.SmoothMass.U",
+        "OMA.WaveSpeedProof.height",
+        "OMA.WaveSpeedProof.height_deriv",
+        "OMA.WaveSpeedProof.slope_pos",
+        "OMA.WaveSpeedProof.speedSlope"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.initial_barrier",
+      "kind": "theorem",
+      "statement": "∀ {D : ℝ → ℝ} {a b : ℝ},\n  a ≤ b →\n    ContinuousOn D (Set.Icc a b) →\n      D a ≤ 0 → ∀ (K : ℝ), (∀ t ∈ Set.Ioo a b, 0 < D t → ∃ d, HasDerivAt D d t ∧ d ≤ K * D t) → D b ≤ 0",
+      "deps": []
+    },
+    {
+      "id": "OMA.WaveSpeedProof.leftEnd",
+      "kind": "def",
+      "statement": "ℕ → ℝ",
+      "deps": []
+    },
+    {
+      "id": "OMA.WaveSpeedProof.left_pos",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), 0 < OMA.WaveSpeedProof.leftEnd n",
+      "deps": [
+        "OMA.WaveSpeedProof.leftEnd"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.left_step",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.WaveSpeedProof.leftEnd (n + 1) ≤ OMA.WaveSpeedProof.leftEnd n",
+      "deps": [
+        "OMA.WaveSpeedProof.leftEnd"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.logistic_identification",
+      "kind": "theorem",
+      "statement": "∀ {κ d : ℝ} {M : ℝ → ℝ},\n  d ∈ Set.Ico 0 1 →\n    (∀ (s : ℝ), 0 < s → M s < 1) →\n      Filter.Tendsto M (nhdsWithin 0 (Set.Ioi 0)) (nhds d) →\n        (∀ (s : ℝ), 0 < s → HasDerivAt M (-κ * M s * (1 - M s)) s) →\n          ∀ {s : ℝ}, 0 < s → 1 - M s = OMA.WaveSpeedProof.coef κ d s",
+      "deps": [
+        "OMA.WaveSpeedProof.coef",
+        "OMA.WaveSpeedProof.den_pos",
+        "OMA.WaveSpeedProof.oddsDen"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.mass_pos",
+      "kind": "theorem",
+      "statement": "∀ {c : ℝ} {a : ℝ → ℝ} (p : OMA.WaveSpeedProof.SmoothMass c a),\n  0 < c → (∀ (s : ℝ), 0 < s → 0 < a s) → ∀ {s : ℝ}, 0 < s → 0 < p.U s",
+      "deps": [
+        "OMA.WaveSpeedProof.SmoothMass",
+        "OMA.WaveSpeedProof.SmoothMass.F",
+        "OMA.WaveSpeedProof.SmoothMass.U",
+        "OMA.WaveSpeedProof.SmoothMass.bound",
+        "OMA.WaveSpeedProof.SmoothMass.dU",
+        "OMA.WaveSpeedProof.flux_decreases",
+        "OMA.WaveSpeedProof.height"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.oddsDen",
+      "kind": "def",
+      "statement": "ℝ → ℝ → ℝ → ℝ",
+      "deps": []
+    },
+    {
+      "id": "OMA.WaveSpeedProof.ofMass",
+      "kind": "def",
+      "statement": "(S : ℝ → ℝ) → (∀ (y : ℝ), 0 < S y) → StrictAnti S → (∀ (s : ℝ), 0 < s → ∃ y, S y = s) → OMA.WaveSpeedProof.Coordinates",
+      "deps": [
+        "OMA.WaveSpeedProof.Coordinates",
+        "OMA.WaveSpeedProof.Coordinates.mk"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.ofTime",
+      "kind": "def",
+      "statement": "(Y : ℝ → ℝ) → StrictAntiOn Y (Set.Ioi 0) → (∀ (y : ℝ), ∃ s, 0 < s ∧ Y s = y) → OMA.WaveSpeedProof.Coordinates",
+      "deps": [
+        "OMA.WaveSpeedProof.Coordinates",
+        "OMA.WaveSpeedProof.Coordinates.mk"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.old_chart",
+      "kind": "theorem",
+      "statement": "∀ {c κ d : ℝ} (w : OMA.WaveSpeedProof.OldWave κ d c), d < 1 → ∃ ch, ∀ (y : ℝ), HasDerivAt ch.mass (-w.n y / c) y",
+      "deps": [
+        "OMA.WaveSpeedProof.Coordinates",
+        "OMA.WaveSpeedProof.Coordinates.mass",
+        "OMA.WaveSpeedProof.OldWave",
+        "OMA.WaveSpeedProof.OldWave.dc",
+        "OMA.WaveSpeedProof.OldWave.dn",
+        "OMA.WaveSpeedProof.OldWave.dp",
+        "OMA.WaveSpeedProof.OldWave.falling",
+        "OMA.WaveSpeedProof.OldWave.m",
+        "OMA.WaveSpeedProof.OldWave.mf",
+        "OMA.WaveSpeedProof.OldWave.n",
+        "OMA.WaveSpeedProof.OldWave.nEnd",
+        "OMA.WaveSpeedProof.OldWave.p",
+        "OMA.WaveSpeedProof.OldWave.pEnd",
+        "OMA.WaveSpeedProof.OldWave.positive",
+        "OMA.WaveSpeedProof.OldWave.small",
+        "OMA.WaveSpeedProof.decreases_on",
+        "OMA.WaveSpeedProof.ofMass",
+        "OMA.WaveSpeedProof.ray_lower"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.old_of_speed",
+      "kind": "theorem",
+      "statement": "∀ {c κ d : ℝ}, c ∈ OMA.S_arxiv_2107_11106.waveSpeeds κ d → Nonempty (OMA.WaveSpeedProof.OldWave κ d c)",
+      "deps": [
+        "OMA.WaveSpeedProof.OldWave",
+        "OMA.WaveSpeedProof.OldWave.mk"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.physClock",
+      "kind": "def",
+      "statement": "{c : ℝ} → {a : ℝ → ℝ} → OMA.WaveSpeedProof.SmoothMass c a → ℝ → ℝ",
+      "deps": [
+        "OMA.WaveSpeedProof.SmoothMass",
+        "OMA.WaveSpeedProof.SmoothMass.U",
+        "OMA.WaveSpeedProof.height"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.phys_chart",
+      "kind": "theorem",
+      "statement": "∀ {c : ℝ} {a : ℝ → ℝ} (p : OMA.WaveSpeedProof.SmoothMass c a),\n  0 < c → (∀ (t : ℝ), 0 < t → 0 < a t) → ∃ ch, ch.time = OMA.WaveSpeedProof.physClock p",
+      "deps": [
+        "OMA.WaveSpeedProof.Coordinates",
+        "OMA.WaveSpeedProof.Coordinates.time",
+        "OMA.WaveSpeedProof.SmoothMass",
+        "OMA.WaveSpeedProof.SmoothMass.U",
+        "OMA.WaveSpeedProof.SmoothMass.small",
+        "OMA.WaveSpeedProof.decreases_on",
+        "OMA.WaveSpeedProof.height",
+        "OMA.WaveSpeedProof.height_lt",
+        "OMA.WaveSpeedProof.mass_pos",
+        "OMA.WaveSpeedProof.ofTime",
+        "OMA.WaveSpeedProof.physClock",
+        "OMA.WaveSpeedProof.phys_deriv"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.phys_deriv",
+      "kind": "theorem",
+      "statement": "∀ {c : ℝ} {a : ℝ → ℝ} (p : OMA.WaveSpeedProof.SmoothMass c a),\n  0 < c →\n    (∀ (t : ℝ), 0 < t → 0 < a t) →\n      ∀ {s : ℝ}, 0 < s → HasDerivAt (OMA.WaveSpeedProof.physClock p) (-c / OMA.WaveSpeedProof.height p.U s) s",
+      "deps": [
+        "OMA.WaveSpeedProof.SmoothMass",
+        "OMA.WaveSpeedProof.SmoothMass.U",
+        "OMA.WaveSpeedProof.SmoothMass.measurableU",
+        "OMA.WaveSpeedProof.height",
+        "OMA.WaveSpeedProof.height_deriv",
+        "OMA.WaveSpeedProof.mass_pos",
+        "OMA.WaveSpeedProof.physClock",
+        "OMA.WaveSpeedProof.speedSlope"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.pos_interval",
+      "kind": "theorem",
+      "statement": "∀ {D : ℝ → ℝ} {a x b : ℝ},\n  x ∈ Set.Icc a b →\n    ContinuousOn D (Set.Icc a b) →\n      D a ≤ 0 →\n        D b ≤ 0 → 0 < D x → ∃ l r, a ≤ l ∧ l < x ∧ x < r ∧ r ≤ b ∧ D l ≤ 0 ∧ D r ≤ 0 ∧ ∀ t ∈ Set.Ioo l r, 0 < D t",
+      "deps": []
+    },
+    {
+      "id": "OMA.WaveSpeedProof.prim_limits",
+      "kind": "theorem",
+      "statement": "∀ {c : ℝ} {a U : ℝ → ℝ} {u : ℕ → ℝ → ℝ},\n  Measurable a →\n    (∀ (s : ℝ), a s ∈ Set.Icc 0 1) →\n      (∀ (n : ℕ), OMA.WaveSpeedProof.BoundedU (u n)) →\n        (∀ (s : ℝ), Filter.Tendsto (fun n => u n s) Filter.atTop (nhds (U s))) →\n          (∀ (t : ℝ),\n              Filter.Tendsto (fun n => OMA.WaveSpeedProof.firstI c a (u n) t) Filter.atTop\n                (nhds (OMA.WaveSpeedProof.firstI c a U t))) ∧\n            ∀ (t : ℝ),\n              Filter.Tendsto (fun n => OMA.WaveSpeedProof.secondI c a (u n) t) Filter.atTop\n                (nhds (OMA.WaveSpeedProof.secondI c a U t))",
+      "deps": [
+        "OMA.WaveSpeedProof.BoundedU",
+        "OMA.WaveSpeedProof.BoundedU.height_meas",
+        "OMA.WaveSpeedProof.firstI",
+        "OMA.WaveSpeedProof.firstI_cont",
+        "OMA.WaveSpeedProof.height",
+        "OMA.WaveSpeedProof.primitive_limit",
+        "OMA.WaveSpeedProof.reaction",
+        "OMA.WaveSpeedProof.reaction_bound",
+        "OMA.WaveSpeedProof.reaction_meas",
+        "OMA.WaveSpeedProof.secondI",
+        "OMA.WaveSpeedProof.second_integrand_bound"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.primitive_integrable",
+      "kind": "theorem",
+      "statement": "∀ {f B : ℝ → ℝ},\n  Measurable f → Continuous B → (∀ (x : ℝ), ‖f x‖ ≤ B x) → ∀ (a b : ℝ), IntervalIntegrable f MeasureTheory.volume a b",
+      "deps": []
+    },
+    {
+      "id": "OMA.WaveSpeedProof.primitive_limit",
+      "kind": "theorem",
+      "statement": "∀ {f : ℕ → ℝ → ℝ} {g B : ℝ → ℝ},\n  (∀ (n : ℕ), Measurable (f n)) →\n    Continuous B →\n      (∀ (n : ℕ) (x : ℝ), ‖f n x‖ ≤ B x) →\n        (∀ (x : ℝ), Filter.Tendsto (fun n => f n x) Filter.atTop (nhds (g x))) →\n          ∀ (a b : ℝ), Filter.Tendsto (fun n => ∫ (x : ℝ) in a..b, f n x) Filter.atTop (nhds (∫ (x : ℝ) in a..b, g x))",
+      "deps": []
+    },
+    {
+      "id": "OMA.WaveSpeedProof.ray_lower",
+      "kind": "theorem",
+      "statement": "∀ {f : ℝ → ℝ} {b C B : ℝ}, (∀ (s : ℝ), b ≤ s → B ≤ f s) → (∀ (t : ℝ), b ≤ t → ∃ v, HasDerivAt f v t ∧ v ≤ C) → 0 ≤ C",
+      "deps": []
+    },
+    {
+      "id": "OMA.WaveSpeedProof.reaction",
+      "kind": "def",
+      "statement": "ℝ → (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ",
+      "deps": [
+        "OMA.WaveSpeedProof.height"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.reaction_bound",
+      "kind": "theorem",
+      "statement": "∀ {c : ℝ} {a U : ℝ → ℝ},\n  (∀ (s : ℝ), a s ∈ Set.Icc 0 1) →\n    OMA.WaveSpeedProof.BoundedU U → ∀ (s : ℝ), ‖OMA.WaveSpeedProof.reaction c a U s‖ ≤ c ^ 2",
+      "deps": [
+        "OMA.WaveSpeedProof.BoundedU",
+        "OMA.WaveSpeedProof.BoundedU.height_bound",
+        "OMA.WaveSpeedProof.height",
+        "OMA.WaveSpeedProof.reaction"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.reaction_meas",
+      "kind": "theorem",
+      "statement": "∀ {c : ℝ} {a U : ℝ → ℝ}, Measurable a → OMA.WaveSpeedProof.BoundedU U → Measurable (OMA.WaveSpeedProof.reaction c a U)",
+      "deps": [
+        "OMA.WaveSpeedProof.BoundedU",
+        "OMA.WaveSpeedProof.BoundedU.height_meas",
+        "OMA.WaveSpeedProof.height",
+        "OMA.WaveSpeedProof.reaction"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.rightEnd",
+      "kind": "def",
+      "statement": "ℕ → ℝ",
+      "deps": []
+    },
+    {
+      "id": "OMA.WaveSpeedProof.right_step",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.WaveSpeedProof.rightEnd n ≤ OMA.WaveSpeedProof.rightEnd (n + 1)",
+      "deps": [
+        "OMA.WaveSpeedProof.rightEnd"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.secondI",
+      "kind": "def",
+      "statement": "ℝ → (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ",
+      "deps": [
+        "OMA.WaveSpeedProof.firstI",
+        "OMA.WaveSpeedProof.height"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.secondI_cont",
+      "kind": "theorem",
+      "statement": "∀ {c : ℝ} {a U : ℝ → ℝ},\n  Measurable a →\n    (∀ (s : ℝ), a s ∈ Set.Icc 0 1) → OMA.WaveSpeedProof.BoundedU U → Continuous (OMA.WaveSpeedProof.secondI c a U)",
+      "deps": [
+        "OMA.WaveSpeedProof.BoundedU",
+        "OMA.WaveSpeedProof.firstI",
+        "OMA.WaveSpeedProof.height",
+        "OMA.WaveSpeedProof.secondI",
+        "OMA.WaveSpeedProof.second_integrable"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.second_integrable",
+      "kind": "theorem",
+      "statement": "∀ {c : ℝ} {a U : ℝ → ℝ},\n  Measurable a →\n    (∀ (s : ℝ), a s ∈ Set.Icc 0 1) →\n      OMA.WaveSpeedProof.BoundedU U →\n        ∀ (b e : ℝ),\n          IntervalIntegrable (fun s => c ^ 2 * OMA.WaveSpeedProof.height U s - OMA.WaveSpeedProof.firstI c a U s)\n            MeasureTheory.volume b e",
+      "deps": [
+        "OMA.WaveSpeedProof.BoundedU",
+        "OMA.WaveSpeedProof.BoundedU.height_meas",
+        "OMA.WaveSpeedProof.firstI",
+        "OMA.WaveSpeedProof.firstI_cont",
+        "OMA.WaveSpeedProof.height",
+        "OMA.WaveSpeedProof.primitive_integrable",
+        "OMA.WaveSpeedProof.second_integrand_bound"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.second_integrand_bound",
+      "kind": "theorem",
+      "statement": "∀ {c : ℝ} {a U : ℝ → ℝ},\n  (∀ (s : ℝ), a s ∈ Set.Icc 0 1) →\n    OMA.WaveSpeedProof.BoundedU U →\n      ∀ (t : ℝ), ‖c ^ 2 * OMA.WaveSpeedProof.height U t - OMA.WaveSpeedProof.firstI c a U t‖ ≤ c ^ 2 + c ^ 2 * |t - 1|",
+      "deps": [
+        "OMA.WaveSpeedProof.BoundedU",
+        "OMA.WaveSpeedProof.BoundedU.height_bound",
+        "OMA.WaveSpeedProof.firstI",
+        "OMA.WaveSpeedProof.firstI_bound",
+        "OMA.WaveSpeedProof.height"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.segment_identity",
+      "kind": "theorem",
+      "statement": "∀ {c : ℝ} {a : ℝ → ℝ} {b e : ℝ} (q : OMA.WaveSpeedProof.Segment c a b e) {u : ℝ → ℝ},\n  OMA.WaveSpeedProof.BoundedU u →\n    (∀ t ∈ Set.Icc b e, u t = q.U t) →\n      Measurable a →\n        (∀ (s : ℝ), a s ∈ Set.Icc 0 1) →\n          1 ∈ Set.Ioo b e →\n            ∀ {t : ℝ}, t ∈ Set.Ioo b e → q.U t = q.U 1 + (t - 1) * q.F 1 + OMA.WaveSpeedProof.secondI c a u t",
+      "deps": [
+        "OMA.WaveSpeedProof.BoundedU",
+        "OMA.WaveSpeedProof.Segment",
+        "OMA.WaveSpeedProof.Segment.F",
+        "OMA.WaveSpeedProof.Segment.U",
+        "OMA.WaveSpeedProof.Segment.dF",
+        "OMA.WaveSpeedProof.Segment.dU",
+        "OMA.WaveSpeedProof.firstI",
+        "OMA.WaveSpeedProof.height",
+        "OMA.WaveSpeedProof.primitive_integrable",
+        "OMA.WaveSpeedProof.reaction",
+        "OMA.WaveSpeedProof.reaction_bound",
+        "OMA.WaveSpeedProof.reaction_meas",
+        "OMA.WaveSpeedProof.secondI",
+        "OMA.WaveSpeedProof.second_integrable"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.shoot_dirichlet",
+      "kind": "theorem",
+      "statement": "∀ {b e c u0 u1 K : ℝ},\n  b < e →\n    ∀ {P : ℝ → ℝ → ℝ} {a : ℝ → ℝ},\n      (∀ (x : ℝ), ContinuousOn (fun t => P t x) (Set.Icc b e)) →\n        0 ≤ K →\n          (∀ t ∈ Set.Icc b e, ∀ (x y : ℝ), |P t x - P t y| ≤ K * |x - y|) →\n            (∀ t ∈ Set.Icc b e, ∀ (x : ℝ), P t x ∈ Set.Icc 0 1) →\n              ContinuousOn a (Set.Icc b e) →\n                (∀ t ∈ Set.Icc b e, a t ∈ Set.Icc 0 1) →\n                  ∃ U F,\n                    U b = u0 ∧\n                      U e = u1 ∧\n                        ∀ t ∈ Set.Icc b e,\n                          HasDerivWithinAt U (F t + c ^ 2 * P t (U t)) (Set.Icc b e) t ∧\n                            HasDerivWithinAt F (-c ^ 2 * a t * (1 - P t (U t))) (Set.Icc b e) t",
+      "deps": [
+        "OMA.WaveSpeedProof.bounded_flow",
+        "OMA.WaveSpeedProof.clippedField",
+        "OMA.WaveSpeedProof.clipped_bound",
+        "OMA.WaveSpeedProof.clipped_lip",
+        "OMA.WaveSpeedProof.cut",
+        "OMA.WaveSpeedProof.cut_same",
+        "OMA.WaveSpeedProof.slope_bounds"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.slope_bounds",
+      "kind": "theorem",
+      "statement": "∀ {b e lo hi : ℝ} {f : ℝ → ℝ},\n  ContinuousOn f (Set.Icc b e) →\n    (∀ s ∈ Set.Ioo b e, ∃ d, HasDerivAt f d s ∧ lo ≤ d ∧ d ≤ hi) →\n      ∀ {t : ℝ}, t ∈ Set.Icc b e → lo * (t - b) ≤ f t - f b ∧ f t - f b ≤ hi * (t - b)",
+      "deps": []
+    },
+    {
+      "id": "OMA.WaveSpeedProof.slope_endpoints",
+      "kind": "theorem",
+      "statement": "∀ {c : ℝ} {a : ℝ → ℝ} (p : OMA.WaveSpeedProof.SmoothMass c a),\n  0 < c →\n    ∀ {δ : ℝ},\n      0 < δ →\n        (∀ (s : ℝ), 0 < s → δ ≤ a s) →\n          Filter.Tendsto (OMA.WaveSpeedProof.speedSlope p) (nhdsWithin 0 (Set.Ioi 0)) (nhds 0) ∧\n            Filter.Tendsto (OMA.WaveSpeedProof.speedSlope p) Filter.atTop (nhds 0)",
+      "deps": [
+        "OMA.WaveSpeedProof.SmoothMass",
+        "OMA.WaveSpeedProof.SmoothMass.F",
+        "OMA.WaveSpeedProof.SmoothMass.U",
+        "OMA.WaveSpeedProof.SmoothMass.bound",
+        "OMA.WaveSpeedProof.SmoothMass.dU",
+        "OMA.WaveSpeedProof.SmoothMass.small",
+        "OMA.WaveSpeedProof.flux_decreases",
+        "OMA.WaveSpeedProof.height",
+        "OMA.WaveSpeedProof.height_infty",
+        "OMA.WaveSpeedProof.height_lt",
+        "OMA.WaveSpeedProof.height_mono",
+        "OMA.WaveSpeedProof.slope_pos",
+        "OMA.WaveSpeedProof.speedSlope"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.slope_pos",
+      "kind": "theorem",
+      "statement": "∀ {c : ℝ} {a : ℝ → ℝ} (p : OMA.WaveSpeedProof.SmoothMass c a),\n  0 < c → ∀ {δ : ℝ}, 0 < δ → (∀ (s : ℝ), 0 < s → δ ≤ a s) → ∀ {b : ℝ}, 0 < b → 0 < OMA.WaveSpeedProof.speedSlope p b",
+      "deps": [
+        "OMA.WaveSpeedProof.SmoothMass",
+        "OMA.WaveSpeedProof.SmoothMass.F",
+        "OMA.WaveSpeedProof.SmoothMass.U",
+        "OMA.WaveSpeedProof.SmoothMass.bound",
+        "OMA.WaveSpeedProof.SmoothMass.dU",
+        "OMA.WaveSpeedProof.exceeds_level",
+        "OMA.WaveSpeedProof.flux_decreases",
+        "OMA.WaveSpeedProof.height",
+        "OMA.WaveSpeedProof.height_lt",
+        "OMA.WaveSpeedProof.initial_barrier",
+        "OMA.WaveSpeedProof.mass_pos",
+        "OMA.WaveSpeedProof.speedSlope"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.smooth_mass",
+      "kind": "theorem",
+      "statement": "∀ {c : ℝ} {a : ℝ → ℝ},\n  Continuous a →\n    (∀ (s : ℝ), a s ∈ Set.Icc 0 1) → ∀ (p : OMA.WaveSpeedProof.Upper c a), Nonempty (OMA.WaveSpeedProof.SmoothMass c a)",
+      "deps": [
+        "OMA.WaveSpeedProof.BoundedU",
+        "OMA.WaveSpeedProof.BoundedU.bound",
+        "OMA.WaveSpeedProof.BoundedU.height_meas",
+        "OMA.WaveSpeedProof.BoundedU.meas",
+        "OMA.WaveSpeedProof.SmoothMass",
+        "OMA.WaveSpeedProof.SmoothMass.mk",
+        "OMA.WaveSpeedProof.Upper",
+        "OMA.WaveSpeedProof.Upper.H",
+        "OMA.WaveSpeedProof.Upper.linBound",
+        "OMA.WaveSpeedProof.Upper.ltOne",
+        "OMA.WaveSpeedProof.Upper.pos",
+        "OMA.WaveSpeedProof.exhaust_limit",
+        "OMA.WaveSpeedProof.firstI",
+        "OMA.WaveSpeedProof.firstI_cont",
+        "OMA.WaveSpeedProof.height",
+        "OMA.WaveSpeedProof.primitive_integrable",
+        "OMA.WaveSpeedProof.reaction",
+        "OMA.WaveSpeedProof.reaction_bound",
+        "OMA.WaveSpeedProof.reaction_meas",
+        "OMA.WaveSpeedProof.secondI",
+        "OMA.WaveSpeedProof.secondI_cont",
+        "OMA.WaveSpeedProof.second_integrable"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.speedSlope",
+      "kind": "def",
+      "statement": "{c : ℝ} → {a : ℝ → ℝ} → OMA.WaveSpeedProof.SmoothMass c a → ℝ → ℝ",
+      "deps": [
+        "OMA.WaveSpeedProof.SmoothMass",
+        "OMA.WaveSpeedProof.SmoothMass.F",
+        "OMA.WaveSpeedProof.SmoothMass.U",
+        "OMA.WaveSpeedProof.height"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.speeds_nonempty",
+      "kind": "theorem",
+      "statement": "∀ {κ d : ℝ}, 0 < κ → d ∈ Set.Ico 0 1 → (OMA.S_arxiv_2107_11106.waveSpeeds κ d).Nonempty",
+      "deps": [
+        "OMA.WaveSpeedProof.coef",
+        "OMA.WaveSpeedProof.coef_range",
+        "OMA.WaveSpeedProof.trialUpper",
+        "OMA.WaveSpeedProof.upper_to_wave"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.trialUpper",
+      "kind": "def",
+      "statement": "(a : ℝ → ℝ) → (∀ (s : ℝ), 0 < s → a s ≤ 1) → OMA.WaveSpeedProof.Upper 3 a",
+      "deps": [
+        "OMA.WaveSpeedProof.Upper",
+        "OMA.WaveSpeedProof.Upper.mk"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.upper_to_wave",
+      "kind": "theorem",
+      "statement": "∀ {c κ d : ℝ},\n  0 < c →\n    0 < κ →\n      d ∈ Set.Ico 0 1 →\n        ∀ (up : OMA.WaveSpeedProof.Upper c (OMA.WaveSpeedProof.coef κ d)), c ∈ OMA.S_arxiv_2107_11106.waveSpeeds κ d",
+      "deps": [
+        "OMA.WaveSpeedProof.Coordinates",
+        "OMA.WaveSpeedProof.Coordinates.mass",
+        "OMA.WaveSpeedProof.Coordinates.mass_back",
+        "OMA.WaveSpeedProof.Coordinates.mass_deriv",
+        "OMA.WaveSpeedProof.Coordinates.mass_front",
+        "OMA.WaveSpeedProof.Coordinates.pos",
+        "OMA.WaveSpeedProof.Coordinates.time",
+        "OMA.WaveSpeedProof.SmoothMass",
+        "OMA.WaveSpeedProof.SmoothMass.F",
+        "OMA.WaveSpeedProof.SmoothMass.U",
+        "OMA.WaveSpeedProof.SmoothMass.dF",
+        "OMA.WaveSpeedProof.Upper",
+        "OMA.WaveSpeedProof.coef",
+        "OMA.WaveSpeedProof.coef_bounds",
+        "OMA.WaveSpeedProof.coef_cont",
+        "OMA.WaveSpeedProof.coef_deriv",
+        "OMA.WaveSpeedProof.coef_infty",
+        "OMA.WaveSpeedProof.coef_range",
+        "OMA.WaveSpeedProof.coef_strict",
+        "OMA.WaveSpeedProof.coef_zero",
+        "OMA.WaveSpeedProof.height",
+        "OMA.WaveSpeedProof.height_at_zero",
+        "OMA.WaveSpeedProof.height_deriv",
+        "OMA.WaveSpeedProof.height_infty",
+        "OMA.WaveSpeedProof.height_lt",
+        "OMA.WaveSpeedProof.mass_pos",
+        "OMA.WaveSpeedProof.oddsDen",
+        "OMA.WaveSpeedProof.physClock",
+        "OMA.WaveSpeedProof.phys_chart",
+        "OMA.WaveSpeedProof.phys_deriv",
+        "OMA.WaveSpeedProof.slope_endpoints",
+        "OMA.WaveSpeedProof.slope_pos",
+        "OMA.WaveSpeedProof.smooth_mass",
+        "OMA.WaveSpeedProof.speedSlope"
+      ]
+    },
+    {
+      "id": "OMA.WaveSpeedProof.wave_to_upper",
+      "kind": "theorem",
+      "statement": "∀ {κ d c : ℝ},\n  d ∈ Set.Ico 0 1 →\n    c ∈ OMA.S_arxiv_2107_11106.waveSpeeds κ d → Nonempty (OMA.WaveSpeedProof.Upper c (OMA.WaveSpeedProof.coef κ d))",
+      "deps": [
+        "OMA.WaveSpeedProof.Coordinates",
+        "OMA.WaveSpeedProof.Coordinates.antiTime",
+        "OMA.WaveSpeedProof.Coordinates.mass",
+        "OMA.WaveSpeedProof.Coordinates.time",
+        "OMA.WaveSpeedProof.Coordinates.time_deriv",
+        "OMA.WaveSpeedProof.Coordinates.time_zero",
+        "OMA.WaveSpeedProof.OldWave",
+        "OMA.WaveSpeedProof.OldWave.dc",
+        "OMA.WaveSpeedProof.OldWave.dm",
+        "OMA.WaveSpeedProof.OldWave.dn",
+        "OMA.WaveSpeedProof.OldWave.dp",
+        "OMA.WaveSpeedProof.OldWave.falling",
+        "OMA.WaveSpeedProof.OldWave.m",
+        "OMA.WaveSpeedProof.OldWave.mEnd",
+        "OMA.WaveSpeedProof.OldWave.mf",
+        "OMA.WaveSpeedProof.OldWave.n",
+        "OMA.WaveSpeedProof.OldWave.nEnd",
+        "OMA.WaveSpeedProof.OldWave.p",
+        "OMA.WaveSpeedProof.OldWave.pEnd",
+        "OMA.WaveSpeedProof.OldWave.positive",
+        "OMA.WaveSpeedProof.OldWave.small",
+        "OMA.WaveSpeedProof.Upper",
+        "OMA.WaveSpeedProof.Upper.mk",
+        "OMA.WaveSpeedProof.coef",
+        "OMA.WaveSpeedProof.coef_range",
+        "OMA.WaveSpeedProof.decreases_on",
+        "OMA.WaveSpeedProof.front_upper",
+        "OMA.WaveSpeedProof.logistic_identification",
+        "OMA.WaveSpeedProof.old_chart",
+        "OMA.WaveSpeedProof.old_of_speed"
+      ]
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "(∀ density ∈ Set.Ico 0 1, MonotoneOn (fun κ => OMA.S_arxiv_2107_11106.minimalSpeed κ density) (Set.Ioi 0)) ∧\n  ∀ κ ∈ Set.Ioi 0, AntitoneOn (OMA.S_arxiv_2107_11106.minimalSpeed κ) (Set.Ico 0 1)",
+      "deps": [
+        "OMA.WaveSpeedProof.entire_statement"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCommGroup",
+    "AddCommGroup.toAddCommMonoid",
+    "AddCommGroup.toAddGroup",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid.toAddCommSemigroup",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup",
+    "AddGroup.addLeftReflectLE_of_addLeftMono",
+    "AddGroup.existsAddOfLE",
+    "AddGroup.toOrderedSub",
+    "AddGroup.toSubNegMonoid",
+    "AddGroup.toSubtractionMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddLeftMono",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoidWithOne",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddRightMono",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Antitone",
+    "Antitone.le_of_tendsto",
+    "AntitoneOn",
+    "BddAbove",
+    "BddBelow",
+    "Bool",
+    "Bool.false",
+    "Bool.true",
+    "BorelSpace.opensMeasurable",
+    "Classical.byContradiction",
+    "Classical.choose",
+    "Classical.choose_spec",
+    "CommGroupWithZero",
+    "CommGroupWithZero.toDivisionCommMonoid",
+    "CommGroupWithZero.toGroupWithZero",
+    "CommMagma.toMul",
+    "CommRing.toCommSemiring",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemiring.toSemiring",
+    "CompleteSpace.prod",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLinearOrder.toCompactIccSpace",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderInf",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderInf.toPartialOrder",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "Continuous",
+    "Continuous.abs",
+    "Continuous.add",
+    "Continuous.comp_continuousOn",
+    "Continuous.const_add",
+    "Continuous.const_mul",
+    "Continuous.continuousAt",
+    "Continuous.continuousOn",
+    "Continuous.continuousWithinAt",
+    "Continuous.div",
+    "Continuous.div_const",
+    "Continuous.inf",
+    "Continuous.intervalIntegrable",
+    "Continuous.measurable",
+    "Continuous.mul",
+    "Continuous.prodMk",
+    "Continuous.rexp",
+    "Continuous.stronglyMeasurable",
+    "Continuous.sub",
+    "Continuous.sup",
+    "ContinuousAt",
+    "ContinuousAt.comp",
+    "ContinuousAt.congr",
+    "ContinuousAt.continuousWithinAt",
+    "ContinuousAt.inv₀",
+    "ContinuousAt.mul",
+    "ContinuousAt.sub",
+    "ContinuousAt.tendsto",
+    "ContinuousInv₀.measurableInv",
+    "ContinuousLinearMap.toSpanSingleton",
+    "ContinuousMul.measurableMul₂",
+    "ContinuousMul.to_continuousSMul",
+    "ContinuousOn",
+    "ContinuousOn.add",
+    "ContinuousOn.comp",
+    "ContinuousOn.comp_continuous",
+    "ContinuousOn.div_const",
+    "ContinuousOn.intervalIntegrable",
+    "ContinuousOn.mono",
+    "ContinuousOn.mul",
+    "ContinuousOn.neg",
+    "ContinuousOn.pow",
+    "ContinuousOn.prodMk",
+    "ContinuousOn.sub",
+    "ContinuousSMul",
+    "ContinuousSub.measurableSub₂",
+    "ContinuousWithinAt",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "DenselyNormedField.toNontriviallyNormedField",
+    "DenselyNormedField.toNormedField",
+    "DifferentiableAt.differentiableWithinAt",
+    "DifferentiableAt.hasDerivAt",
+    "Dist.dist",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DistribMulAction.toDistribSMul",
+    "DistribMulAction.toMulAction",
+    "DistribSMul.toSMulZeroClass",
+    "DivInvMonoid.toDiv",
+    "DivInvMonoid.toInv",
+    "DivInvMonoid.toMonoid",
+    "DivInvOneMonoid.toInvOneClass",
+    "DivisionCommMonoid.toDivisionMonoid",
+    "DivisionMonoid.toDivInvMonoid",
+    "DivisionMonoid.toDivInvOneMonoid",
+    "DivisionRing.toDivInvMonoid",
+    "DivisionRing.toDivisionSemiring",
+    "DivisionRing.toRing",
+    "DivisionSemiring.toGroupWithZero",
+    "DivisionSemiring.toSemiring",
+    "EMetricSpace.metrizableSpace",
+    "EMetricSpace.toPseudoEMetricSpace",
+    "ENormedAddMonoid.toESeminormedAddMonoid",
+    "ESeminormedAddMonoid.toContinuousENorm",
+    "Eq",
+    "Eq.casesOn",
+    "Eq.le",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Eq.trans_le",
+    "Even.pow_nonneg",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.choose",
+    "Exists.choose_spec",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Field.toCommRing",
+    "Field.toDivisionRing",
+    "Field.toSemifield",
+    "Filter",
+    "Filter.Eventually",
+    "Filter.Eventually.exists",
+    "Filter.Eventually.filter_mono",
+    "Filter.Eventually.mono",
+    "Filter.Eventually.of_forall",
+    "Filter.EventuallyEq",
+    "Filter.EventuallyEq.symm",
+    "Filter.Tendsto",
+    "Filter.Tendsto.add",
+    "Filter.Tendsto.atTop_div_const",
+    "Filter.Tendsto.comp",
+    "Filter.Tendsto.congr'",
+    "Filter.Tendsto.const_mul",
+    "Filter.Tendsto.div",
+    "Filter.Tendsto.div_atTop",
+    "Filter.Tendsto.div_const",
+    "Filter.Tendsto.eventually_lt_const",
+    "Filter.Tendsto.fst_nhds",
+    "Filter.Tendsto.mul",
+    "Filter.Tendsto.neg",
+    "Filter.Tendsto.prodMk_nhds",
+    "Filter.Tendsto.snd_nhds",
+    "Filter.Tendsto.squeeze'",
+    "Filter.Tendsto.sub",
+    "Filter.atBot",
+    "Filter.atTop",
+    "Filter.atTop_neBot",
+    "Filter.eventually_ge_atTop",
+    "Filter.eventually_gt_atTop",
+    "Filter.eventually_le_atBot",
+    "Filter.instMembership",
+    "Filter.instPure",
+    "Filter.instSProd",
+    "Filter.mp_mem",
+    "Filter.tendsto_atBot",
+    "Filter.tendsto_atTop",
+    "Filter.tendsto_const_mul_atBot_of_neg",
+    "Filter.tendsto_id",
+    "Filter.univ_mem'",
+    "FloorRing.toFloorSemiring",
+    "FloorSemiring.instCharZero",
+    "Function.LeftInverse",
+    "Function.comp",
+    "Function.invFun",
+    "Function.invFunOn",
+    "Function.invFun_eq",
+    "Function.leftInverse_invFun",
+    "GT.gt",
+    "GroupWithZero",
+    "GroupWithZero.toDivInvMonoid",
+    "GroupWithZero.toDivisionMonoid",
+    "GroupWithZero.toMonoidWithZero",
+    "GroupWithZero.toNontrivial",
+    "HAdd.hAdd",
+    "HDiv.hDiv",
+    "HEq",
+    "HEq.casesOn",
+    "HEq.refl",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSub.hSub",
+    "HasDerivAt",
+    "HasDerivAt.add",
+    "HasDerivAt.add_const",
+    "HasDerivAt.comp",
+    "HasDerivAt.congr_of_eventuallyEq",
+    "HasDerivAt.congr_simp",
+    "HasDerivAt.const_add",
+    "HasDerivAt.const_mul",
+    "HasDerivAt.const_sub",
+    "HasDerivAt.continuousAt",
+    "HasDerivAt.deriv",
+    "HasDerivAt.differentiableAt",
+    "HasDerivAt.div",
+    "HasDerivAt.div_const",
+    "HasDerivAt.exp",
+    "HasDerivAt.mul",
+    "HasDerivAt.mul_const",
+    "HasDerivAt.neg",
+    "HasDerivAt.of_local_left_inverse",
+    "HasDerivAt.pow",
+    "HasDerivAt.sqrt",
+    "HasDerivAt.sub",
+    "HasDerivAt.sub_const",
+    "HasDerivWithinAt",
+    "HasDerivWithinAt.congr_simp",
+    "HasDerivWithinAt.continuousWithinAt",
+    "HasDerivWithinAt.hasDerivAt",
+    "HasDistribNeg.toInvolutiveNeg",
+    "HasFDerivAtFilter.fst",
+    "HasFDerivAtFilter.snd",
+    "HasSolidNorm.orderClosedTopology",
+    "HasSolidNorm.toTopologicalLattice",
+    "Icc_mem_nhds",
+    "Iff.mp",
+    "Iff.mpr",
+    "InnerProductSpace.toNormedSpace",
+    "Int",
+    "Int.instDecidableEq",
+    "Int.instNegInt",
+    "Int.mul",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.rawCast",
+    "IntervalIntegrable",
+    "Inv.inv",
+    "InvOneClass.toInv",
+    "InvOneClass.toOne",
+    "InvolutiveNeg.toNeg",
+    "IsBoundedSMul.continuousSMul",
+    "IsCancelMulZero.toIsLeftCancelMulZero",
+    "IsClosed.isCompact",
+    "IsClosed.mem_of_tendsto",
+    "IsCompact",
+    "IsCompact.exists_isMaxOn",
+    "IsCompact.exists_isMinOn",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsLeftCancelAdd.addLeftStrictMono_of_addLeftMono",
+    "IsLocalMin",
+    "IsLocalMin.deriv_eq_zero",
+    "IsMaxOn",
+    "IsMinOn",
+    "IsModuleTopology.toContinuousSMul",
+    "IsOpen.exists_is_const_of_deriv_eq_zero",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsOrderedRing.toMulPosMono",
+    "IsOrderedRing.toPosMulMono",
+    "IsPicardLindelof",
+    "IsPicardLindelof.exists_forall_mem_closedBall_eq_hasDerivWithinAt_lipschitzOnWith",
+    "IsPicardLindelof.mk",
+    "IsRightCancelAdd.addRightReflectLE_of_addRightReflectLT",
+    "IsRightCancelAdd.addRightStrictMono_of_addRightMono",
+    "IsSemitopologicalRing.toContinuousNeg",
+    "IsSemitopologicalRing.toIsSemitopologicalSemiring",
+    "IsSemitopologicalSemiring.toContinuousAdd",
+    "IsSemitopologicalSemiring.toSeparatelyContinuousMul",
+    "IsStrictOrderedRing.toIsOrderedRing",
+    "IsStrictOrderedRing.toMulPosStrictMono",
+    "IsStrictOrderedRing.toPosMulStrictMono",
+    "IsTopologicalAddGroup.to_continuousSub",
+    "IsTopologicalDivisionRing.toContinuousInv₀",
+    "IsTopologicalRing.toIsSemitopologicalRing",
+    "IsTopologicalRing.toIsTopologicalSemiring",
+    "IsTopologicalSemiring.toContinuousMul",
+    "IsTopologicalSemiring.toIsModuleTopology",
+    "LE",
+    "LE.le",
+    "LE.le.eq_or_lt",
+    "LE.le.lt_of_ne",
+    "LE.le.trans",
+    "LE.le.trans_lt",
+    "LT.lt",
+    "LT.lt.le",
+    "LT.lt.ne",
+    "LT.lt.ne'",
+    "LT.lt.not_ge",
+    "LT.lt.trans",
+    "LT.lt.trans_le",
+    "Lattice",
+    "Lattice.toSemilatticeInf",
+    "Lattice.toSemilatticeSup",
+    "LinearOrder.infConvergenceClass",
+    "LinearOrder.supConvergenceClass",
+    "LinearOrder.toMax",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedSemiField.toDenselyOrdered",
+    "LipschitzOnWith",
+    "LipschitzOnWith.continuousOn",
+    "LipschitzWith",
+    "LipschitzWith.lipschitzOnWith",
+    "LipschitzWith.of_dist_le_mul",
+    "List.nil",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_isRat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNNRat.den_nz",
+    "Mathlib.Meta.NormNum.IsNNRat.of_raw",
+    "Mathlib.Meta.NormNum.IsNNRat.to_eq",
+    "Mathlib.Meta.NormNum.IsNNRat.to_isNat",
+    "Mathlib.Meta.NormNum.IsNNRat.to_isRat",
+    "Mathlib.Meta.NormNum.IsNNRat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.raw_refl",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_isNNRat",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit0",
+    "Mathlib.Meta.NormNum.IsNatPowT.run",
+    "Mathlib.Meta.NormNum.IsRat.den_nz",
+    "Mathlib.Meta.NormNum.IsRat.of_raw",
+    "Mathlib.Meta.NormNum.IsRat.to_isInt",
+    "Mathlib.Meta.NormNum.IsRat.to_isNNRat",
+    "Mathlib.Meta.NormNum.IsRat.to_raw_eq",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne'",
+    "Mathlib.Meta.NormNum.instAtLeastTwo",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isNNRat_div",
+    "Mathlib.Meta.NormNum.isNNRat_inv_pos",
+    "Mathlib.Meta.NormNum.isNNRat_mul",
+    "Mathlib.Meta.NormNum.isNNRat_pow",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_eq_false",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.NormNum.isNat_pow",
+    "Mathlib.Meta.NormNum.isRat_add",
+    "Mathlib.Meta.NormNum.isRat_inv_neg",
+    "Mathlib.Meta.NormNum.isRat_mul",
+    "Mathlib.Meta.NormNum.isRat_neg",
+    "Mathlib.Meta.NormNum.one_natPow",
+    "Mathlib.Meta.Positivity.div_nonneg_of_nonneg_of_pos",
+    "Mathlib.Meta.Positivity.pos_of_isNat",
+    "Mathlib.Tactic.CancelDenoms.add_subst",
+    "Mathlib.Tactic.CancelDenoms.derive_trans",
+    "Mathlib.Tactic.CancelDenoms.div_subst",
+    "Mathlib.Tactic.CancelDenoms.mul_subst",
+    "Mathlib.Tactic.CancelDenoms.neg_subst",
+    "Mathlib.Tactic.CancelDenoms.pow_subst",
+    "Mathlib.Tactic.CancelDenoms.sub_subst",
+    "Mathlib.Tactic.FieldSimp.NF.atom_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.cons",
+    "Mathlib.Tactic.FieldSimp.NF.cons_eq_div_of_eq_div",
+    "Mathlib.Tactic.FieldSimp.NF.cons_ne_zero",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval₁",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval₂",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval₃",
+    "Mathlib.Tactic.FieldSimp.NF.eval",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_mul_eval",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_mul_eval_cons_neg",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_of_pow_eq_zero",
+    "Mathlib.Tactic.FieldSimp.NF.eval_mul_eval_cons",
+    "Mathlib.Tactic.FieldSimp.NF.eval_mul_eval_cons_zero",
+    "Mathlib.Tactic.FieldSimp.NF.inv_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₁",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₂",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₃",
+    "Mathlib.Tactic.FieldSimp.NF.one_div_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.one_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.pow_eq_eval",
+    "Mathlib.Tactic.FieldSimp.eq_div_of_eq_one_of_subst",
+    "Mathlib.Tactic.FieldSimp.eq_eq_cancel_eq",
+    "Mathlib.Tactic.FieldSimp.eq_mul_of_eq_eq_eq_mul",
+    "Mathlib.Tactic.FieldSimp.subst_add",
+    "Mathlib.Tactic.FieldSimp.subst_sub",
+    "Mathlib.Tactic.FieldSimp.zpow'",
+    "Mathlib.Tactic.FieldSimp.zpow'_ofNat",
+    "Mathlib.Tactic.FieldSimp.zpow'_one",
+    "Mathlib.Tactic.Linarith.add_lt_of_le_of_neg",
+    "Mathlib.Tactic.Linarith.add_lt_of_neg_of_le",
+    "Mathlib.Tactic.Linarith.add_neg",
+    "Mathlib.Tactic.Linarith.add_nonpos",
+    "Mathlib.Tactic.Linarith.eq_of_not_lt_of_not_gt",
+    "Mathlib.Tactic.Linarith.le_of_eq_of_le",
+    "Mathlib.Tactic.Linarith.le_of_le_of_eq",
+    "Mathlib.Tactic.Linarith.lt_irrefl",
+    "Mathlib.Tactic.Linarith.lt_of_eq_of_lt",
+    "Mathlib.Tactic.Linarith.lt_of_lt_of_eq",
+    "Mathlib.Tactic.Linarith.mul_neg",
+    "Mathlib.Tactic.Linarith.mul_nonpos",
+    "Mathlib.Tactic.Linarith.natCast_nonneg",
+    "Mathlib.Tactic.Linarith.sub_neg_of_lt",
+    "Mathlib.Tactic.Linarith.sub_nonpos_of_le",
+    "Mathlib.Tactic.Linarith.without_one_mul",
+    "Mathlib.Tactic.Linarith.zero_lt_one",
+    "Mathlib.Tactic.Push.not_and_eq",
+    "Mathlib.Tactic.Push.not_exists._simp_1",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.atom_pf'",
+    "Mathlib.Tactic.Ring.Common.coeff_one",
+    "Mathlib.Tactic.Ring.Common.div_congr",
+    "Mathlib.Tactic.Ring.Common.div_pf",
+    "Mathlib.Tactic.Ring.Common.inv_congr",
+    "Mathlib.Tactic.Ring.Common.inv_mul",
+    "Mathlib.Tactic.Ring.Common.inv_single",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_bit0",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_nat",
+    "Mathlib.Tactic.Ring.Common.pow_one",
+    "Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Max.max",
+    "Measurable",
+    "Measurable.aestronglyMeasurable",
+    "Measurable.comp",
+    "Measurable.iInf",
+    "Measurable.inv",
+    "Measurable.mul",
+    "Measurable.piecewise",
+    "Measurable.stronglyMeasurable",
+    "Measurable.sub",
+    "MeasureTheory.Integrable.mono'",
+    "MeasureTheory.IntegrableOn",
+    "MeasureTheory.Measure",
+    "MeasureTheory.Measure.instFunLike",
+    "MeasureTheory.Measure.instOuterMeasureClass",
+    "MeasureTheory.Measure.restrict",
+    "MeasureTheory.MeasureSpace.toMeasurableSpace",
+    "MeasureTheory.MeasureSpace.volume",
+    "MeasureTheory.StronglyMeasurable.stronglyMeasurableAtFilter",
+    "MeasureTheory.ae",
+    "MeasureTheory.integral",
+    "MeasureTheory.tendsto_integral_of_dominated_convergence",
+    "Membership.mem",
+    "Metric.closedBall",
+    "Metric.mem_closedBall._simp_1",
+    "MetricSpace.toEMetricSpace",
+    "Min.min",
+    "Module",
+    "Module.toDistribMulAction",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "Monoid.toSemigroup",
+    "MonoidWithZero.toMonoid",
+    "MonoidWithZero.toMulZeroOneClass",
+    "MonotoneOn",
+    "Mul",
+    "MulAction.toSemigroupAction",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulPosReflectLE.toMulPosReflectLT",
+    "MulPosStrictMono.toMulPosReflectLE",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toMul",
+    "MulZeroClass.toZero",
+    "MulZeroClass.zero_mul",
+    "MulZeroOneClass.toMulOneClass",
+    "MulZeroOneClass.toMulZeroClass",
+    "NNRat.rawCast",
+    "NNReal",
+    "NNReal.instSemiring",
+    "NNReal.toReal",
+    "NPow.toPow",
+    "Nat",
+    "Nat.AtLeastTwo",
+    "Nat.abs_ofNat",
+    "Nat.ble",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_le._simp_1",
+    "Nat.cast_nonneg'",
+    "Nat.cast_one",
+    "Nat.cast_zero",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCommSemiring",
+    "Nat.instNeZeroSucc",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.mul",
+    "Nat.ofNat_nonneg._simp_1",
+    "Nat.ofNat_pos._simp_1",
+    "Nat.rawCast",
+    "Ne",
+    "Ne.symm",
+    "NeZero.charZero_one",
+    "NeZero.one",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonUnitalCommRing.toNonUnitalCommSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalCommSemiring.toNonUnitalSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocCommSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocCommSemiring.toCommMagma",
+    "NonUnitalNonAssocRing",
+    "NonUnitalNonAssocRing.toAddCommGroup",
+    "NonUnitalNonAssocRing.toHasDistribNeg",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "NonUnitalNormedRing.toNonUnitalSeminormedRing",
+    "NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing",
+    "NonUnitalSeminormedRing.toSeminormedAddCommGroup",
+    "Nonempty",
+    "Nonempty.casesOn",
+    "Nonempty.intro",
+    "NontriviallyNormedField",
+    "NontriviallyNormedField.toNormedField",
+    "Norm.norm",
+    "NormedAddCommGroup.toAddCommGroup",
+    "NormedAddCommGroup.toMetricSpace",
+    "NormedAddCommGroup.toNorm",
+    "NormedAddCommGroup.toNormedAddGroup",
+    "NormedAddCommGroup.toSeminormedAddCommGroup",
+    "NormedAddGroup.toENormedAddMonoid",
+    "NormedAlgebra.toNormedSpace",
+    "NormedCommRing.toCommRing",
+    "NormedCommRing.toNormedRing",
+    "NormedCommRing.toSeminormedCommRing",
+    "NormedDivisionRing.toDivisionRing",
+    "NormedDivisionRing.toNormedRing",
+    "NormedField.toField",
+    "NormedField.toNormedCommRing",
+    "NormedField.toNormedDivisionRing",
+    "NormedRing.toNonUnitalNormedRing",
+    "NormedRing.toRing",
+    "NormedRing.toSeminormedRing",
+    "NormedSpace.toIsBoundedSMul",
+    "NormedSpace.toModule",
+    "Not",
+    "Not.intro",
+    "OMA.S_arxiv_2107_11106.minimalSpeed",
+    "OMA.S_arxiv_2107_11106.waveSpeeds",
+    "OMA.S_arxiv_2107_11106.waveSpeeds._proof_1",
+    "OfNat.ofNat",
+    "One.toOfNat1",
+    "Or",
+    "Or.casesOn",
+    "Or.inl",
+    "Or.inr",
+    "PartialOrder.toPreorder",
+    "Pi.instAdd",
+    "Pi.instDiv",
+    "Pi.instMul",
+    "Pi.instNeg",
+    "Pi.instPow",
+    "Pi.instSub",
+    "PosMulReflectLE.toPosMulReflectLT",
+    "PosMulStrictMono.toPosMulReflectLE",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.continuousSMul",
+    "Prod.dist_eq",
+    "Prod.fst",
+    "Prod.instAddCommGroup",
+    "Prod.instModule",
+    "Prod.mk",
+    "Prod.normedAddCommGroup",
+    "Prod.normedSpace",
+    "Prod.pseudoEMetricSpaceMax",
+    "Prod.pseudoMetricSpaceMax",
+    "Prod.snd",
+    "Prod.toNorm",
+    "PseudoEMetricSpace.pseudoMetrizableSpace",
+    "PseudoEMetricSpace.toUniformSpace",
+    "PseudoMetricSpace.toDist",
+    "PseudoMetricSpace.toPseudoEMetricSpace",
+    "PseudoMetricSpace.toUniformSpace",
+    "Pure.pure",
+    "RCLike.toDenselyNormedField",
+    "RCLike.toInnerProductSpaceReal",
+    "RCLike.toNormedAlgebra",
+    "Rat.rawCast",
+    "Real",
+    "Real.add_one_le_exp",
+    "Real.borelSpace",
+    "Real.coe_toNNReal",
+    "Real.commRing",
+    "Real.continuous_sqrt",
+    "Real.decidableLE",
+    "Real.decidableLT",
+    "Real.denselyNormedField",
+    "Real.exp",
+    "Real.exp_le_exp",
+    "Real.exp_le_one_iff",
+    "Real.exp_lt_one_iff",
+    "Real.exp_neg",
+    "Real.exp_pos",
+    "Real.exp_zero",
+    "Real.hasDerivAt_log",
+    "Real.instAdd",
+    "Real.instAddCommGroup",
+    "Real.instAddCommMonoid",
+    "Real.instAddCommSemigroup",
+    "Real.instAddGroup",
+    "Real.instAddLeftCancelSemigroup",
+    "Real.instAddMonoid",
+    "Real.instArchimedean",
+    "Real.instCommSemiring",
+    "Real.instCompleteSpace",
+    "Real.instConditionallyCompleteLinearOrder",
+    "Real.instDivInvMonoid",
+    "Real.instDivisionRing",
+    "Real.instField",
+    "Real.instFloorRing",
+    "Real.instInfSet",
+    "Real.instInhabited",
+    "Real.instInv",
+    "Real.instIsOrderedAddMonoid",
+    "Real.instIsOrderedRing",
+    "Real.instIsStrictOrderedRing",
+    "Real.instLE",
+    "Real.instLT",
+    "Real.instMax",
+    "Real.instMin",
+    "Real.instMonoid",
+    "Real.instMonoidWithZero",
+    "Real.instMul",
+    "Real.instNatCast",
+    "Real.instNeg",
+    "Real.instNontrivial",
+    "Real.instOne",
+    "Real.instPreorder",
+    "Real.instRCLike",
+    "Real.instRing",
+    "Real.instSemilatticeSup",
+    "Real.instStarOrderedRing",
+    "Real.instSub",
+    "Real.instSupSet",
+    "Real.instZero",
+    "Real.instZeroLEOneClass",
+    "Real.lattice",
+    "Real.le_sqrt_of_sq_le",
+    "Real.linearOrder",
+    "Real.locallyFinite_volume",
+    "Real.log",
+    "Real.log_exp",
+    "Real.log_one",
+    "Real.measurableSpace",
+    "Real.measureSpace",
+    "Real.metricSpace",
+    "Real.norm",
+    "Real.norm_of_nonneg",
+    "Real.normedAddCommGroup",
+    "Real.normedCommRing",
+    "Real.normedField",
+    "Real.nullSingletonClass_volume",
+    "Real.partialOrder",
+    "Real.pseudoMetricSpace",
+    "Real.semiring",
+    "Real.sq_sqrt",
+    "Real.sqrt",
+    "Real.sqrt_le_iff",
+    "Real.sqrt_le_one",
+    "Real.sqrt_le_sqrt",
+    "Real.sqrt_lt'",
+    "Real.sqrt_lt_sqrt",
+    "Real.sqrt_mul",
+    "Real.sqrt_nonneg",
+    "Real.sqrt_pos",
+    "Real.sqrt_sq",
+    "Real.sqrt_zero",
+    "Real.tendsto_exp_atBot",
+    "Real.toNNReal",
+    "Right.add_pos_of_nonneg_of_pos",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "SMulZeroClass.toSMul",
+    "SProd.sprod",
+    "Semifield.toCommGroupWithZero",
+    "Semifield.toDivisionSemiring",
+    "SemigroupAction.toSMul",
+    "SemilatticeInf.toMin",
+    "SemilatticeInf.toPartialOrder",
+    "SemilatticeSup.toMax",
+    "SemilatticeSup.toPartialOrder",
+    "SeminormedAddCommGroup.toPseudoMetricSpace",
+    "SeminormedAddCommGroup.toSeminormedAddGroup",
+    "SeminormedAddGroup.toAddGroup",
+    "SeminormedAddGroup.toNorm",
+    "SeminormedAddGroup.toPseudoMetricSpace",
+    "SeminormedCommRing.toNonUnitalSeminormedCommRing",
+    "SeminormedCommRing.toSeminormedRing",
+    "SeminormedRing.toPseudoMetricSpace",
+    "Semiring",
+    "Semiring.toModule",
+    "Semiring.toMonoid",
+    "Semiring.toNonAssocSemiring",
+    "Set",
+    "Set.Elem",
+    "Set.Icc",
+    "Set.Icc_subset_Icc",
+    "Set.Icc_subset_Icc_left",
+    "Set.Icc_subset_Icc_right",
+    "Set.Ico",
+    "Set.InjOn.leftInvOn_invFunOn",
+    "Set.Ioc",
+    "Set.Ioi",
+    "Set.Ioo",
+    "Set.Ioo_subset_Icc_self",
+    "Set.Nonempty",
+    "Set.OrdConnected.uIcc_subset",
+    "Set.SurjOn",
+    "Set.SurjOn.mapsTo_invFunOn",
+    "Set.SurjOn.rightInvOn_invFunOn",
+    "Set.decidableMemIcc",
+    "Set.domRestrict",
+    "Set.image",
+    "Set.instLE",
+    "Set.instMembership",
+    "Set.left_mem_Icc",
+    "Set.mapsTo_univ",
+    "Set.mem_Icc._simp_1",
+    "Set.mem_Ioi._simp_1",
+    "Set.mem_univ",
+    "Set.ofPred",
+    "Set.ordConnected_Ioi",
+    "Set.ordConnected_Ioo",
+    "Set.piecewise",
+    "Set.piecewise.congr_simp",
+    "Set.piecewise_eq_of_mem",
+    "Set.piecewise_eq_of_notMem",
+    "Set.range",
+    "Set.right_mem_Icc",
+    "Set.uIcc",
+    "Set.uIoc",
+    "Set.univ",
+    "StarOrderedRing.toExistsAddOfLE",
+    "StarOrderedRing.toIsOrderedRing",
+    "Std.le_refl._simp_1",
+    "StrictAnti",
+    "StrictAnti.antitone",
+    "StrictAnti.injective",
+    "StrictAntiOn",
+    "StrictAntiOn.antitoneOn",
+    "StrictAntiOn.injOn",
+    "StrictMono",
+    "StrictMono.monotone",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toNeg",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Subtype",
+    "Subtype.mk",
+    "Subtype.property",
+    "Subtype.val",
+    "T5Space.toT1Space",
+    "T6Space.toT5Space",
+    "TopologicalLattice.toContinuousInf",
+    "TopologicalLattice.toContinuousSup",
+    "TopologicalSpace",
+    "TopologicalSpace.t2Space_of_metrizableSpace",
+    "True",
+    "UniformSpace.toTopologicalSpace",
+    "Zero.toOfNat0",
+    "abs",
+    "abs_add_le",
+    "abs_le",
+    "abs_max_sub_max_le_max",
+    "abs_min_sub_min_le_max",
+    "abs_mul",
+    "abs_nonneg",
+    "abs_nonneg._simp_1",
+    "abs_of_nonneg",
+    "abs_of_nonpos",
+    "abs_zero",
+    "addRightReflectLE_of_addLeftReflectLE",
+    "add_le_add",
+    "add_le_add_iff_right._simp_1",
+    "add_nonneg",
+    "add_pos'",
+    "add_pos_of_pos_of_nonneg",
+    "add_sub_cancel_left",
+    "add_zero",
+    "and_self",
+    "antitone_nat_of_succ_le",
+    "binderNameHint",
+    "cast",
+    "compactSpace_Icc",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "congr_arg",
+    "congr_arg₂",
+    "continuousAt_const",
+    "continuousOn_const",
+    "continuousOn_iff_continuous_restrict",
+    "continuous_const",
+    "continuous_fst",
+    "continuous_id",
+    "continuous_id'",
+    "continuous_iff_continuousAt",
+    "continuous_min",
+    "continuous_subtype_val",
+    "contravariant_lt_of_covariant_le",
+    "contravariant_swap_add_of_contravariant_add",
+    "covariant_swap_add_of_covariant_add",
+    "csInf_le_csInf",
+    "deriv",
+    "dist_nonneg",
+    "dist_self",
+    "dist_zero_right",
+    "dite",
+    "div_eq_inv_mul",
+    "div_eq_mul_inv",
+    "div_le_div_iff₀",
+    "div_le_div_of_nonneg_left",
+    "div_le_div_of_nonneg_right",
+    "div_le_iff₀",
+    "div_lt_iff₀",
+    "div_mul_cancel₀",
+    "div_mul_eq_div_div",
+    "div_mul_eq_mul_div",
+    "div_ne_zero",
+    "div_neg",
+    "div_neg_of_neg_of_pos",
+    "div_nonneg",
+    "div_one",
+    "div_pos",
+    "div_pos_iff_of_pos_right",
+    "div_self",
+    "eq_div_iff",
+    "eq_false",
+    "eq_of_heq",
+    "eq_self",
+    "eq_true",
+    "even_two_mul",
+    "eventually_gt_nhds",
+    "eventually_lt_nhds",
+    "exists_hasDerivAt_eq_slope",
+    "exists_nat_gt",
+    "forall_congr",
+    "funext",
+    "ge_iff_le._simp_1",
+    "ge_of_tendsto",
+    "half_le_self",
+    "half_lt_self",
+    "half_pos",
+    "hasDerivAt_const",
+    "hasDerivAt_id",
+    "heq_of_eq",
+    "iInf",
+    "iSup",
+    "id",
+    "if_neg",
+    "if_pos",
+    "implies_congr",
+    "inferInstance",
+    "instAddNat",
+    "instArchimedeanNat",
+    "instClosedIciTopology",
+    "instClosedIicTopology",
+    "instCountableNat",
+    "instDecidableEqNat",
+    "instDecidableNot",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instHAdd",
+    "instHDiv",
+    "instHMul",
+    "instHPow",
+    "instHSub",
+    "instHasSolidNormReal",
+    "instInhabitedNat",
+    "instIsCancelMulZero",
+    "instIsDirectedOrder",
+    "instIsLeftCancelAddOfAddLeftReflectLE",
+    "instIsRightCancelAddOfAddRightReflectLE",
+    "instIsTopologicalAddGroupReal",
+    "instIsTopologicalDivisionRingReal",
+    "instIsTopologicalRingReal",
+    "instLENat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNeZeroNatHAdd_1",
+    "instNoMaxOrderOfNontrivial",
+    "instNoTopOrderOfNoMaxOrder",
+    "instNonemptyOfInhabited",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instOrderTopologyReal",
+    "instReflLe",
+    "instSecondCountableTopologyReal",
+    "instSeparatelyContinuousAddOfContinuousAdd",
+    "instStarRingReal",
+    "instSubNat",
+    "instT6SpaceOfMetrizableSpace",
+    "instTopologicalSpaceProd",
+    "instTopologicalSpaceSubtype",
+    "intermediate_value_Icc",
+    "intermediate_value_Icc'",
+    "intervalIntegrable_iff",
+    "intervalIntegral",
+    "intervalIntegral.continuous_primitive",
+    "intervalIntegral.integral_eq_sub_of_hasDerivAt",
+    "intervalIntegral.integral_hasDerivAt_right",
+    "intervalIntegral.integral_same",
+    "intervalIntegral.norm_integral_le_of_norm_le_const",
+    "inv_div",
+    "inv_neg",
+    "inv_nonneg",
+    "inv_nonneg._simp_1",
+    "isClosed_Icc",
+    "isClosed_le",
+    "isOpen_Ioi",
+    "isPreconnected_Ioi",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "le_abs_self",
+    "le_add_iff_nonneg_right._simp_1",
+    "le_add_of_nonneg_right",
+    "le_antisymm",
+    "le_ciSup",
+    "le_div_iff₀",
+    "le_max_left",
+    "le_max_right",
+    "le_min",
+    "le_of_lt",
+    "le_of_not_gt",
+    "le_of_tendsto",
+    "le_refl",
+    "le_rfl",
+    "le_total",
+    "le_trans",
+    "lowerBounds",
+    "lt_add_one",
+    "lt_div_iff₀",
+    "lt_of_le_of_lt",
+    "lt_of_lt_of_le",
+    "lt_of_not_ge",
+    "lt_trans",
+    "max_eq_left",
+    "max_eq_right",
+    "max_le",
+    "measurableSet_Icc",
+    "measurable_const",
+    "min_eq_left",
+    "min_eq_right",
+    "min_le_left",
+    "mul_comm",
+    "mul_le_mul",
+    "mul_le_mul_of_nonneg_left",
+    "mul_neg",
+    "mul_neg_of_neg_of_pos",
+    "mul_neg_one",
+    "mul_nonneg",
+    "mul_nonneg_iff_of_pos_left._simp_1",
+    "mul_nonpos_of_nonneg_of_nonpos",
+    "mul_nonpos_of_nonpos_of_nonneg",
+    "mul_one",
+    "mul_pos",
+    "mul_sub",
+    "ne_of_gt",
+    "neg_abs_le",
+    "neg_add_rev",
+    "neg_div",
+    "neg_eq_zero",
+    "neg_le_neg_iff",
+    "neg_lt_zero",
+    "neg_mul",
+    "neg_mul_neg",
+    "neg_ne_zero",
+    "neg_neg",
+    "neg_neg_of_pos",
+    "neg_nonpos",
+    "neg_of_div_neg_left",
+    "neg_pos",
+    "neg_zero",
+    "nhds",
+    "nhdsGT_neBot",
+    "nhdsWithin",
+    "nhdsWithin_le_nhds",
+    "norm_sub_le",
+    "not_false_eq_true",
+    "not_le._simp_1",
+    "not_le_of_gt",
+    "not_lt._simp_1",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_div",
+    "one_div_le_one_div_of_le",
+    "one_mul",
+    "one_ne_zero",
+    "one_ne_zero._simp_1",
+    "pos_of_mul_pos_right",
+    "pow_one",
+    "propext",
+    "rfl",
+    "secondCountableTopologyEither_of_right",
+    "self_mem_nhdsWithin",
+    "sq_le_sq'",
+    "sq_nonneg",
+    "sq_pos_of_pos",
+    "strictAnti_of_hasDerivAt_neg",
+    "strictMono_of_hasDerivAt_pos",
+    "sub_add_cancel",
+    "sub_eq_zero_of_eq",
+    "sub_le_sub_left",
+    "sub_neg",
+    "sub_nonneg",
+    "sub_nonpos",
+    "sub_pos",
+    "sub_pos_of_lt",
+    "sub_self",
+    "sub_sub_cancel",
+    "sub_zero",
+    "sup_of_le_right",
+    "tendsto_atTop_ciInf",
+    "tendsto_atTop_ciSup",
+    "tendsto_const_nhds",
+    "tendsto_nhdsWithin_iff",
+    "tendsto_nhds_unique",
+    "tendsto_order",
+    "tsub_le_iff_right._simp_1",
+    "upperBounds",
+    "zero_add",
+    "zero_div",
+    "zero_le_one._simp_1",
+    "zero_lt_one",
+    "zero_sub"
+  ]
+}

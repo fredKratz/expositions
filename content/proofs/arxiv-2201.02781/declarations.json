@@ -1,0 +1,2306 @@
+{
+  "proofId": "arxiv-2201.02781",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (G : SimpleGraph (Fin n)),\n  G.Connected →\n    3 ≤ n →\n      ∃ fv fe,\n        (∀ (v : Fin n), fv v ∈ Finset.Icc 1 3) ∧\n          (∀ (x y : Fin n), G.Adj x y → fe s(x, y) ∈ Finset.Icc 1 3) ∧\n            ∀ (x y : Fin n), G.Adj x y → OMA.S_arxiv_2201_02781.phi G fv fe x ≠ OMA.S_arxiv_2201_02781.phi G fv fe y",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.VC",
+        "Proof_S_arxiv_2201_02781.connected_case",
+        "Proof_S_arxiv_2201_02781.filter_eq_single",
+        "Proof_S_arxiv_2201_02781.sd"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.Base",
+      "kind": "other",
+      "statement": "{V : Type} → [DecidableEq V] → SimpleGraph V → Finset V → Finset V → Finset V → Prop",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.Base.mk"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.Base.RU",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : DecidableEq V] {G : SimpleGraph V} {U X R : Finset V},\n  Proof_S_arxiv_2201_02781.Base G U X R → R ⊆ U \\ X",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.Base"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.Base.conn",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : DecidableEq V] {G : SimpleGraph V} {U X R : Finset V},\n  Proof_S_arxiv_2201_02781.Base G U X R →\n    ∀ a ∈ U \\ X, ∀ b ∈ U \\ X, (Proof_S_arxiv_2201_02781.bip G R ((U \\ X) \\ R)).Reachable a b",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.Base",
+        "Proof_S_arxiv_2201_02781.bip"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.Base.ind",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : DecidableEq V] {G : SimpleGraph V} {U X R : Finset V},\n  Proof_S_arxiv_2201_02781.Base G U X R → ∀ a ∈ R, ∀ b ∈ R, ¬G.Adj a b",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.Base"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.Base.mk",
+      "kind": "other",
+      "statement": "∀ {V : Type} [inst : DecidableEq V] {G : SimpleGraph V} {U X R : Finset V},\n  R ⊆ U \\ X →\n    (∀ a ∈ R, ∀ b ∈ R, ¬G.Adj a b) →\n      (∀ a ∈ U \\ X, ∀ b ∈ U \\ X, (Proof_S_arxiv_2201_02781.bip G R ((U \\ X) \\ R)).Reachable a b) →\n        Proof_S_arxiv_2201_02781.Base G U X R",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.Base",
+        "Proof_S_arxiv_2201_02781.bip"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.Good",
+      "kind": "other",
+      "statement": "{V : Type} → [DecidableEq V] → SimpleGraph V → Finset V → Finset V → Prop",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.Good.mk"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.Good.conn",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : DecidableEq V] {G : SimpleGraph V} {R B : Finset V},\n  Proof_S_arxiv_2201_02781.Good G R B → ∀ a ∈ R ∪ B, ∀ b ∈ R ∪ B, (Proof_S_arxiv_2201_02781.bip G R B).Reachable a b",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.Good",
+        "Proof_S_arxiv_2201_02781.bip"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.Good.disj",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : DecidableEq V] {G : SimpleGraph V} {R B : Finset V},\n  Proof_S_arxiv_2201_02781.Good G R B → Disjoint R B",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.Good"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.Good.even",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : DecidableEq V] {G : SimpleGraph V} {R B : Finset V},\n  Proof_S_arxiv_2201_02781.Good G R B → Even B.card",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.Good"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.Good.indep",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : DecidableEq V] {G : SimpleGraph V} {R B : Finset V},\n  Proof_S_arxiv_2201_02781.Good G R B → ∀ a ∈ R, ∀ b ∈ R, ¬G.Adj a b",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.Good"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.Good.mk",
+      "kind": "other",
+      "statement": "∀ {V : Type} [inst : DecidableEq V] {G : SimpleGraph V} {R B : Finset V},\n  Disjoint R B →\n    (∀ a ∈ R, ∀ b ∈ R, ¬G.Adj a b) →\n      (∀ a ∈ R ∪ B, ∀ b ∈ R ∪ B, (Proof_S_arxiv_2201_02781.bip G R B).Reachable a b) →\n        Even B.card → (∀ (a b : V), G.Adj a b → a ∈ R ∪ B) → Proof_S_arxiv_2201_02781.Good G R B",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.Good",
+        "Proof_S_arxiv_2201_02781.bip"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.Good.supp",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : DecidableEq V] {G : SimpleGraph V} {R B : Finset V},\n  Proof_S_arxiv_2201_02781.Good G R B → ∀ (a b : V), G.Adj a b → a ∈ R ∪ B",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.Good"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.VC",
+      "kind": "def",
+      "statement": "{V : Type} → [Fintype V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → (Sym2 V → ℤ) → Prop",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.sd"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.atv",
+      "kind": "def",
+      "statement": "{V : Type} → [DecidableEq V] → V → (V → ℤ) → (Sym2 V → ℤ) → Sym2 V → ℤ",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.atv.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} {inst : DecidableEq V} [inst_1 : DecidableEq V] (v0 v0_1 : V),\n  v0 = v0_1 →\n    ∀ (c3 c3_1 : V → ℤ),\n      c3 = c3_1 →\n        ∀ (w w_1 : Sym2 V → ℤ),\n          w = w_1 →\n            ∀ (a a_1 : Sym2 V),\n              a = a_1 → Proof_S_arxiv_2201_02781.atv v0 c3 w a = Proof_S_arxiv_2201_02781.atv v0_1 c3_1 w_1 a_1",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.atv"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.atv_mk",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : DecidableEq V] (v0 : V) (c3 : V → ℤ) (w : Sym2 V → ℤ) (a b : V),\n  Proof_S_arxiv_2201_02781.atv v0 c3 w s(a, b) = if a = v0 then c3 b else if b = v0 then c3 a else w s(a, b)",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.atv"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.base_disj",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : DecidableEq V] (_G : SimpleGraph V) (U X R : Finset V), Disjoint R ((U \\ X) \\ R)",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.base_mem",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : DecidableEq V] (G : SimpleGraph V) (U X R : Finset V),\n  Proof_S_arxiv_2201_02781.Base G U X R → ∀ (v : V), v ∈ R ∪ (U \\ X) \\ R ↔ v ∈ U \\ X",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.Base",
+        "Proof_S_arxiv_2201_02781.Base.RU"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.base_of_divide",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [Fintype V] [inst : DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (U X : Finset V),\n  (∀ (a b : V), G.Adj a b → a ∈ U) →\n    (∀ a ∈ U \\ X, ∀ b ∈ U \\ X, (Proof_S_arxiv_2201_02781.delv G X).Reachable a b) →\n      ∀ (P R0 : Finset V),\n        P ⊆ U \\ X →\n          R0 ⊆ P →\n            ∀ p0 ∈ P,\n              (∀ a ∈ R0, ∀ b ∈ R0, ¬G.Adj a b) →\n                (∀ a ∈ P,\n                    (Proof_S_arxiv_2201_02781.bip (Proof_S_arxiv_2201_02781.delv G X) R0 (P \\ R0)).Reachable p0 a) →\n                  ∃ R, Proof_S_arxiv_2201_02781.Base G U X R ∧ ∀ v ∈ P, v ∈ R ↔ v ∈ R0",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.Base",
+        "Proof_S_arxiv_2201_02781.Base.mk",
+        "Proof_S_arxiv_2201_02781.bip",
+        "Proof_S_arxiv_2201_02781.bip_delv_le",
+        "Proof_S_arxiv_2201_02781.delv",
+        "Proof_S_arxiv_2201_02781.delv_dec",
+        "Proof_S_arxiv_2201_02781.divide"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.basic",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]\n  (R B : Finset V),\n  Proof_S_arxiv_2201_02781.Good G R B →\n    ∀ (o : V → ℤ),\n      (∀ (v : V), Even (o v)) →\n        ∃ w,\n          (∀ (u v : V), G.Adj u v → 3 ≤ w s(u, v) ∧ w s(u, v) ≤ 5) ∧\n            (∀ v ∈ B, Odd (Proof_S_arxiv_2201_02781.sd G w v + o v)) ∧\n              (∀ v ∈ R, Even (Proof_S_arxiv_2201_02781.sd G w v)) ∧\n                ∀ u ∈ B,\n                  ∀ v ∈ B, G.Adj u v → Proof_S_arxiv_2201_02781.sd G w u + o u ≠ Proof_S_arxiv_2201_02781.sd G w v + o v",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.Good",
+        "Proof_S_arxiv_2201_02781.Good.conn",
+        "Proof_S_arxiv_2201_02781.Good.disj",
+        "Proof_S_arxiv_2201_02781.Good.even",
+        "Proof_S_arxiv_2201_02781.Good.indep",
+        "Proof_S_arxiv_2201_02781.Good.supp",
+        "Proof_S_arxiv_2201_02781.between",
+        "Proof_S_arxiv_2201_02781.bip",
+        "Proof_S_arxiv_2201_02781.bip_adj",
+        "Proof_S_arxiv_2201_02781.bip_dec",
+        "Proof_S_arxiv_2201_02781.blue_step",
+        "Proof_S_arxiv_2201_02781.comb",
+        "Proof_S_arxiv_2201_02781.comb_mk",
+        "Proof_S_arxiv_2201_02781.even_sum_of_odd",
+        "Proof_S_arxiv_2201_02781.indB",
+        "Proof_S_arxiv_2201_02781.indB_adj",
+        "Proof_S_arxiv_2201_02781.indB_dec",
+        "Proof_S_arxiv_2201_02781.sd",
+        "Proof_S_arxiv_2201_02781.sd_split"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.basic_vc",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]\n  (R B : Finset V), Proof_S_arxiv_2201_02781.Good G R B → ∃ w, Proof_S_arxiv_2201_02781.VC G w",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.Good",
+        "Proof_S_arxiv_2201_02781.VC",
+        "Proof_S_arxiv_2201_02781.basic",
+        "Proof_S_arxiv_2201_02781.sd",
+        "Proof_S_arxiv_2201_02781.vc_of_good"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.between",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (K : SimpleGraph V) [inst_2 : DecidableRel K.Adj]\n  (B Rp : Finset V),\n  (∀ (u v : V), K.Adj u v → (u ∈ B ↔ v ∉ B)) →\n    Disjoint Rp B →\n      ∀ (α : V → ℤ),\n        (∀ v ∈ B, |α v - 4 * ↑(Finset.filter (K.Adj v) Finset.univ).card| ≤ 1) →\n          Even (↑Rp.card + ∑ v ∈ B, α v) →\n            (∀ a ∈ B ∪ Rp, ∀ b ∈ B ∪ Rp, K.Reachable a b) →\n              ∀ (pa pc en : V → V) (pairOn endOn : Finset V),\n                (∀ v ∈ pairOn, v ∉ endOn) →\n                  ∃ w,\n                    (∀ (u v : V), K.Adj u v → 3 ≤ w s(u, v) ∧ w s(u, v) ≤ 5) ∧\n                      (∀ v ∉ B, Odd (Proof_S_arxiv_2201_02781.sd K w v) ↔ v ∈ Rp) ∧\n                        (∀ v ∈ B, Proof_S_arxiv_2201_02781.sd K w v = α v) ∧\n                          (∀ v ∈ B,\n                              v ∈ pairOn →\n                                pa v ≠ pc v →\n                                  K.Adj v (pa v) →\n                                    K.Adj v (pc v) →\n                                      7 ≤ w s(v, pa v) + w s(v, pc v) ∧ w s(v, pa v) + w s(v, pc v) ≤ 9) ∧\n                            ∀ v ∈ B,\n                              v ∈ endOn →\n                                K.Adj v (en v) →\n                                  (α v = 4 * ↑(Finset.filter (K.Adj v) Finset.univ).card + 1 → w s(v, en v) ≠ 3) ∧\n                                    (α v ≠ 4 * ↑(Finset.filter (K.Adj v) Finset.univ).card + 1 → w s(v, en v) ≠ 5)",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.cutCap",
+        "Proof_S_arxiv_2201_02781.cutCap_nonneg",
+        "Proof_S_arxiv_2201_02781.even_sum_sub_card_odd",
+        "Proof_S_arxiv_2201_02781.flow_exists",
+        "Proof_S_arxiv_2201_02781.local_choice",
+        "Proof_S_arxiv_2201_02781.reach_cross",
+        "Proof_S_arxiv_2201_02781.sd"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.bip",
+      "kind": "def",
+      "statement": "{V : Type} → [DecidableEq V] → SimpleGraph V → Finset V → Finset V → SimpleGraph V",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.bip_adj",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : DecidableEq V] (G : SimpleGraph V) (R B : Finset V) (a b : V),\n  (Proof_S_arxiv_2201_02781.bip G R B).Adj a b ↔ G.Adj a b ∧ (a ∈ R ∧ b ∈ B ∨ a ∈ B ∧ b ∈ R)",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.bip"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.bip_dec",
+      "kind": "def",
+      "statement": "{V : Type} →\n  [inst : DecidableEq V] →\n    (G : SimpleGraph V) →\n      [DecidableRel G.Adj] → (R B : Finset V) → DecidableRel (Proof_S_arxiv_2201_02781.bip G R B).Adj",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.bip"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.bip_delv_le",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : DecidableEq V] (G : SimpleGraph V) (X R B : Finset V),\n  Proof_S_arxiv_2201_02781.bip (Proof_S_arxiv_2201_02781.delv G X) R B ≤ Proof_S_arxiv_2201_02781.bip G R B",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.bip",
+        "Proof_S_arxiv_2201_02781.bip_adj",
+        "Proof_S_arxiv_2201_02781.delv",
+        "Proof_S_arxiv_2201_02781.delv_adj"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.bip_mono",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : DecidableEq V] (G : SimpleGraph V) {R B R1 B1 : Finset V},\n  R ⊆ R1 → B ⊆ B1 → Proof_S_arxiv_2201_02781.bip G R B ≤ Proof_S_arxiv_2201_02781.bip G R1 B1",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.bip",
+        "Proof_S_arxiv_2201_02781.bip_adj"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.blocks",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]\n  (U : Finset V),\n  (∀ (a b : V), G.Adj a b → a ∈ U) →\n    (∀ a ∈ U, ∀ b ∈ U, G.Reachable a b) →\n      (∀ v ∈ U, 2 ≤ (Finset.filter (G.Adj v) Finset.univ).card) →\n        3 ≤ U.card →\n          ∃ x y, G.Adj x y ∧ ∀ a ∈ U \\ {x, y}, ∀ b ∈ U \\ {x, y}, (Proof_S_arxiv_2201_02781.delv G {x, y}).Reachable a b",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.delv",
+        "Proof_S_arxiv_2201_02781.delv_adj",
+        "Proof_S_arxiv_2201_02781.delv_dec",
+        "Proof_S_arxiv_2201_02781.delv_reach_out",
+        "Proof_S_arxiv_2201_02781.reach_cross",
+        "Proof_S_arxiv_2201_02781.reach_delv_mono",
+        "Proof_S_arxiv_2201_02781.reach_mem"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.blue_step",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]\n  (B : Finset V) (o : V → ℤ),\n  (∀ (v : V), Even (o v)) →\n    ∃ w1 f,\n      (∀ (u v : V), (Proof_S_arxiv_2201_02781.indB G B).Adj u v → 3 ≤ w1 s(u, v) ∧ w1 s(u, v) ≤ 5) ∧\n        (∀ (v : V), Odd (f v)) ∧\n          (∀ (u v : V), (Proof_S_arxiv_2201_02781.indB G B).Adj u v → f u ≠ f v) ∧\n            ∀ (v : V),\n              |f v - Proof_S_arxiv_2201_02781.sd (Proof_S_arxiv_2201_02781.indB G B) w1 v - o v -\n                    4 * ↑{u | G.Adj v u ∧ u ∉ B}.card| =\n                1",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.indB",
+        "Proof_S_arxiv_2201_02781.indB_dec",
+        "Proof_S_arxiv_2201_02781.sd",
+        "Proof_S_arxiv_2201_02781.weighting"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.card_two_of",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [DecidableEq V] (s : Finset V) (a b : V), a ∈ s → b ∈ s → a ≠ b → 2 ≤ s.card",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.caseA",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] [DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj] (U : Finset V),\n  (∀ (a b : V), G.Adj a b → a ∈ U) →\n    (∀ a ∈ U, ∀ b ∈ U, G.Reachable a b) →\n      ∀ (x y : V),\n        x ∈ U → (∀ (u : V), G.Adj x u ↔ u = y) → (∃ u, u ≠ x ∧ G.Adj y u) → ∃ w, Proof_S_arxiv_2201_02781.VC G w",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.Base",
+        "Proof_S_arxiv_2201_02781.Base.RU",
+        "Proof_S_arxiv_2201_02781.Base.conn",
+        "Proof_S_arxiv_2201_02781.Base.ind",
+        "Proof_S_arxiv_2201_02781.Good",
+        "Proof_S_arxiv_2201_02781.Good.mk",
+        "Proof_S_arxiv_2201_02781.VC",
+        "Proof_S_arxiv_2201_02781.atv",
+        "Proof_S_arxiv_2201_02781.base_disj",
+        "Proof_S_arxiv_2201_02781.base_mem",
+        "Proof_S_arxiv_2201_02781.base_of_divide",
+        "Proof_S_arxiv_2201_02781.basic",
+        "Proof_S_arxiv_2201_02781.basic_vc",
+        "Proof_S_arxiv_2201_02781.bip",
+        "Proof_S_arxiv_2201_02781.bip_adj",
+        "Proof_S_arxiv_2201_02781.bip_mono",
+        "Proof_S_arxiv_2201_02781.conn_cover",
+        "Proof_S_arxiv_2201_02781.delv",
+        "Proof_S_arxiv_2201_02781.delv_adj",
+        "Proof_S_arxiv_2201_02781.delv_dec",
+        "Proof_S_arxiv_2201_02781.leaf_conn",
+        "Proof_S_arxiv_2201_02781.sd",
+        "Proof_S_arxiv_2201_02781.sd_atv_gen",
+        "Proof_S_arxiv_2201_02781.sd_atv_v0",
+        "Proof_S_arxiv_2201_02781.sd_pos",
+        "Proof_S_arxiv_2201_02781.vc_of_parity"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.caseB1",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]\n  (U : Finset V),\n  (∀ (a b : V), G.Adj a b → a ∈ U) →\n    ∀ (x y zx zy : V),\n      x ∈ U →\n        y ∈ U →\n          (∀ (u : V), G.Adj x u ↔ u = y ∨ u = zx) →\n            (∀ (u : V), G.Adj y u ↔ u = x ∨ u = zy) →\n              zx ≠ y →\n                zy ≠ x →\n                  (∀ a ∈ U \\ {x, y}, ∀ b ∈ U \\ {x, y}, (Proof_S_arxiv_2201_02781.delv G {x, y}).Reachable a b) →\n                    ∃ w, Proof_S_arxiv_2201_02781.VC G w",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.Base",
+        "Proof_S_arxiv_2201_02781.Base.RU",
+        "Proof_S_arxiv_2201_02781.VC",
+        "Proof_S_arxiv_2201_02781.base_of_divide",
+        "Proof_S_arxiv_2201_02781.bip",
+        "Proof_S_arxiv_2201_02781.bip_adj",
+        "Proof_S_arxiv_2201_02781.caseB1_gadget",
+        "Proof_S_arxiv_2201_02781.delv",
+        "Proof_S_arxiv_2201_02781.good_place",
+        "Proof_S_arxiv_2201_02781.rem_place"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.caseB1_gadget",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]\n  (U : Finset V),\n  (∀ (a b : V), G.Adj a b → a ∈ U) →\n    ∀ (x y zx zy : V),\n      x ∈ U →\n        y ∈ U →\n          (∀ (u : V), G.Adj x u ↔ u = y ∨ u = zx) →\n            (∀ (u : V), G.Adj y u ↔ u = x ∨ u = zy) →\n              zx ≠ y →\n                zy ≠ x →\n                  ∀ (R : Finset V),\n                    Proof_S_arxiv_2201_02781.Base G U {x, y} R →\n                      zx ∈ R → zy ∈ R → Odd ((U \\ {x, y}) \\ R).card → ∃ w, Proof_S_arxiv_2201_02781.VC G w",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.Base",
+        "Proof_S_arxiv_2201_02781.Base.RU",
+        "Proof_S_arxiv_2201_02781.Base.conn",
+        "Proof_S_arxiv_2201_02781.Base.ind",
+        "Proof_S_arxiv_2201_02781.Good",
+        "Proof_S_arxiv_2201_02781.Good.mk",
+        "Proof_S_arxiv_2201_02781.VC",
+        "Proof_S_arxiv_2201_02781.base_disj",
+        "Proof_S_arxiv_2201_02781.base_mem",
+        "Proof_S_arxiv_2201_02781.basic",
+        "Proof_S_arxiv_2201_02781.bip",
+        "Proof_S_arxiv_2201_02781.bip_adj",
+        "Proof_S_arxiv_2201_02781.conn_cover",
+        "Proof_S_arxiv_2201_02781.delv",
+        "Proof_S_arxiv_2201_02781.delv_adj",
+        "Proof_S_arxiv_2201_02781.delv_dec",
+        "Proof_S_arxiv_2201_02781.filter_adj_pair",
+        "Proof_S_arxiv_2201_02781.s2ne",
+        "Proof_S_arxiv_2201_02781.s2ne'",
+        "Proof_S_arxiv_2201_02781.sd",
+        "Proof_S_arxiv_2201_02781.sd_nbr_congr",
+        "Proof_S_arxiv_2201_02781.vc_of_parity"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.caseB2",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]\n  (U : Finset V),\n  (∀ (a b : V), G.Adj a b → a ∈ U) →\n    ∀ (x y : V),\n      x ∈ U →\n        y ∈ U →\n          G.Adj x y →\n            3 ≤ (Finset.filter (G.Adj x) Finset.univ).card →\n              2 ≤ (Finset.filter (G.Adj y) Finset.univ).card →\n                (∀ a ∈ U \\ {x, y}, ∀ b ∈ U \\ {x, y}, (Proof_S_arxiv_2201_02781.delv G {x, y}).Reachable a b) →\n                  ∃ w, Proof_S_arxiv_2201_02781.VC G w",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.Base",
+        "Proof_S_arxiv_2201_02781.Base.RU",
+        "Proof_S_arxiv_2201_02781.Base.conn",
+        "Proof_S_arxiv_2201_02781.VC",
+        "Proof_S_arxiv_2201_02781.base_mem",
+        "Proof_S_arxiv_2201_02781.base_of_divide",
+        "Proof_S_arxiv_2201_02781.bip",
+        "Proof_S_arxiv_2201_02781.bip_adj",
+        "Proof_S_arxiv_2201_02781.bip_mono",
+        "Proof_S_arxiv_2201_02781.card_two_of",
+        "Proof_S_arxiv_2201_02781.delv",
+        "Proof_S_arxiv_2201_02781.delv_adj",
+        "Proof_S_arxiv_2201_02781.delv_dec",
+        "Proof_S_arxiv_2201_02781.delv_le_of",
+        "Proof_S_arxiv_2201_02781.erase_pair_l",
+        "Proof_S_arxiv_2201_02781.erase_pair_r",
+        "Proof_S_arxiv_2201_02781.first_hit",
+        "Proof_S_arxiv_2201_02781.gadgetE",
+        "Proof_S_arxiv_2201_02781.gadgetL",
+        "Proof_S_arxiv_2201_02781.good_place",
+        "Proof_S_arxiv_2201_02781.path_seed",
+        "Proof_S_arxiv_2201_02781.reach_mem",
+        "Proof_S_arxiv_2201_02781.rearr_place",
+        "Proof_S_arxiv_2201_02781.rem_place"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.chg",
+      "kind": "def",
+      "statement": "{V : Type} → [Fintype V] → (Sym2 V → ℤ) → V → ℤ",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.comb",
+      "kind": "def",
+      "statement": "{V : Type} → [DecidableEq V] → Finset V → (Sym2 V → ℤ) → (Sym2 V → ℤ) → Sym2 V → ℤ",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.comb.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} {inst : DecidableEq V} [inst_1 : DecidableEq V] (B B_1 : Finset V),\n  B = B_1 →\n    ∀ (w1 w1_1 : Sym2 V → ℤ),\n      w1 = w1_1 →\n        ∀ (w2 w2_1 : Sym2 V → ℤ),\n          w2 = w2_1 →\n            ∀ (a a_1 : Sym2 V),\n              a = a_1 → Proof_S_arxiv_2201_02781.comb B w1 w2 a = Proof_S_arxiv_2201_02781.comb B_1 w1_1 w2_1 a_1",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.comb"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.comb_choice",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : DecidableEq V] (A : Finset V),\n  2 ≤ A.card → ∀ (b : V → ℤ), ∃ U ⊆ A, ∀ r ∈ A, ↑U.card ≠ b r + if r ∈ U then 1 else 0",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.comb_choice_of_m"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.comb_choice_of_m",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : DecidableEq V] (A : Finset V) (b : V → ℤ) (m : ℤ),\n  0 ≤ m →\n    ↑{r ∈ A | b r = m}.card ≤ m →\n      ↑{r ∈ A | b r = m - 1}.card + m ≤ ↑A.card → ∃ U ⊆ A, ∀ r ∈ A, ↑U.card ≠ b r + if r ∈ U then 1 else 0",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.comb_mk",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : DecidableEq V] (B : Finset V) (w1 w2 : Sym2 V → ℤ) (a b : V),\n  Proof_S_arxiv_2201_02781.comb B w1 w2 s(a, b) = if a ∈ B ∧ b ∈ B then w1 s(a, b) else w2 s(a, b)",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.comb"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.comb_pt",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : DecidableEq V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj] (R B : Finset V),\n  Disjoint R B →\n    (∀ a ∈ R, ∀ b ∈ R, ¬G.Adj a b) →\n      ∀ (w1 w2 : Sym2 V → ℤ) (v u : V),\n        v ∈ R ∪ B →\n          u ∈ R ∪ B →\n            G.Adj v u →\n              Proof_S_arxiv_2201_02781.comb B w1 w2 s(v, u) =\n                (if (Proof_S_arxiv_2201_02781.indB G B).Adj v u then w1 s(v, u) else 0) +\n                  if (Proof_S_arxiv_2201_02781.bip G R B).Adj v u then w2 s(v, u) else 0",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.bip",
+        "Proof_S_arxiv_2201_02781.bip_adj",
+        "Proof_S_arxiv_2201_02781.bip_dec",
+        "Proof_S_arxiv_2201_02781.comb",
+        "Proof_S_arxiv_2201_02781.indB",
+        "Proof_S_arxiv_2201_02781.indB_adj",
+        "Proof_S_arxiv_2201_02781.indB_dec"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.comb_wt",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (R B : Finset V),\n  (∀ a ∈ R, ∀ b ∈ R, ¬G.Adj a b) →\n    ∀ (w1 w2 : Sym2 V → ℤ),\n      (∀ (u v : V), (Proof_S_arxiv_2201_02781.indB G B).Adj u v → 3 ≤ w1 s(u, v) ∧ w1 s(u, v) ≤ 5) →\n        (∀ (u v : V), (Proof_S_arxiv_2201_02781.bip G R B).Adj u v → 3 ≤ w2 s(u, v) ∧ w2 s(u, v) ≤ 5) →\n          ∀ (u v : V),\n            u ∈ R ∪ B →\n              v ∈ R ∪ B →\n                G.Adj u v →\n                  3 ≤ Proof_S_arxiv_2201_02781.comb B w1 w2 s(u, v) ∧ Proof_S_arxiv_2201_02781.comb B w1 w2 s(u, v) ≤ 5",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.bip",
+        "Proof_S_arxiv_2201_02781.comb",
+        "Proof_S_arxiv_2201_02781.comb_mk",
+        "Proof_S_arxiv_2201_02781.indB"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.conn_cover",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : DecidableEq V] {H : SimpleGraph V} (S T R1 B1 : Finset V),\n  (∀ a ∈ S, ∀ b ∈ S, H.Reachable a b) →\n    (∀ (v : V), v ∈ R1 ∪ B1 ↔ v ∈ S ∨ v ∈ T) →\n      (∀ t ∈ T, ∃ s ∈ S, H.Reachable t s) → ∀ a ∈ R1 ∪ B1, ∀ b ∈ R1 ∪ B1, H.Reachable a b",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.conn_ext"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.conn_ext",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : DecidableEq V] {H : SimpleGraph V} (S T : Finset V),\n  (∀ a ∈ S, ∀ b ∈ S, H.Reachable a b) → (∀ t ∈ T, ∃ s ∈ S, H.Reachable t s) → ∀ a ∈ S ∪ T, ∀ b ∈ S ∪ T, H.Reachable a b",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.connected_case",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] [DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj] (U : Finset V),\n  (∀ (a b : V), G.Adj a b → a ∈ U) →\n    (∀ a ∈ U, ∀ b ∈ U, G.Reachable a b) →\n      (∀ (u v : V),\n          G.Adj u v → 2 ≤ (Finset.filter (G.Adj u) Finset.univ).card ∨ 2 ≤ (Finset.filter (G.Adj v) Finset.univ).card) →\n        3 ≤ U.card → ∃ w, Proof_S_arxiv_2201_02781.VC G w",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.VC",
+        "Proof_S_arxiv_2201_02781.blocks",
+        "Proof_S_arxiv_2201_02781.caseA",
+        "Proof_S_arxiv_2201_02781.caseB1",
+        "Proof_S_arxiv_2201_02781.caseB2",
+        "Proof_S_arxiv_2201_02781.delv",
+        "Proof_S_arxiv_2201_02781.filter_eq_single",
+        "Proof_S_arxiv_2201_02781.nbr_other"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.cutCap",
+      "kind": "def",
+      "statement": "{V : Type} → [Fintype V] → [DecidableEq V] → (V → V → ℕ) → Finset V → ℤ",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.cutCap.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] {inst_1 : DecidableEq V} [inst_2 : DecidableEq V] (c c_1 : V → V → ℕ),\n  c = c_1 →\n    ∀ (X X_1 : Finset V), X = X_1 → Proof_S_arxiv_2201_02781.cutCap c X = Proof_S_arxiv_2201_02781.cutCap c_1 X_1",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.cutCap"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.cutCap_dec",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (c : V → V → ℕ) (x y : V),\n  0 < c x y →\n    ∀ (X : Finset V),\n      Proof_S_arxiv_2201_02781.cutCap (fun a b => if a = x ∧ b = y then c a b - 1 else c a b) X =\n        Proof_S_arxiv_2201_02781.cutCap c X - if x ∈ X ∧ y ∉ X then 1 else 0",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.cutCap"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.cutCap_eq",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (c : V → V → ℕ) (X : Finset V),\n  Proof_S_arxiv_2201_02781.cutCap c X = ∑ a ∈ X, ∑ b ∈ Finset.univ \\ X, ↑(c a b)",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.cutCap",
+        "Proof_S_arxiv_2201_02781.sum_XnotX"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.cutCap_nonneg",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (c : V → V → ℕ) (X : Finset V),\n  0 ≤ Proof_S_arxiv_2201_02781.cutCap c X",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.cutCap"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.cutCap_submod",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (c : V → V → ℕ) (A B : Finset V) (x y : V),\n  x ∈ A →\n    x ∉ B →\n      y ∉ A →\n        y ∈ B →\n          Proof_S_arxiv_2201_02781.cutCap c (A ∩ B) + Proof_S_arxiv_2201_02781.cutCap c (A ∪ B) + ↑(c x y) ≤\n            Proof_S_arxiv_2201_02781.cutCap c A + Proof_S_arxiv_2201_02781.cutCap c B",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.cutCap",
+        "Proof_S_arxiv_2201_02781.pt_submod"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.dR_facts",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]\n  (R B : Finset V),\n  Disjoint R B →\n    ∀ v0 ∉ R ∪ B,\n      (∀ (a b : V), G.Adj a b → a ≠ v0 → a ∈ R ∪ B) →\n        ∀ v ∈ B,\n          ↑(Finset.filter ((Proof_S_arxiv_2201_02781.bip G R B).Adj v) Finset.univ).card =\n              ↑{u | G.Adj v u ∧ u ∈ R}.card ∧\n            ↑{u | G.Adj v u ∧ u ∉ B}.card = ↑{u | G.Adj v u ∧ u ∈ R}.card + if G.Adj v v0 then 1 else 0",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.bip",
+        "Proof_S_arxiv_2201_02781.bip_adj",
+        "Proof_S_arxiv_2201_02781.bip_dec"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.del2",
+      "kind": "def",
+      "statement": "{V : Type} → SimpleGraph V → Sym2 V → Sym2 V → SimpleGraph V",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.del2_adj",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} (G : SimpleGraph V) (e1 e2 : Sym2 V) (a b : V),\n  (Proof_S_arxiv_2201_02781.del2 G e1 e2).Adj a b ↔ G.Adj a b ∧ s(a, b) ≠ e1 ∧ s(a, b) ≠ e2",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.del2"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.del2_dec",
+      "kind": "def",
+      "statement": "{V : Type} →\n  [DecidableEq V] →\n    (G : SimpleGraph V) →\n      [DecidableRel G.Adj] → (e1 e2 : Sym2 V) → DecidableRel (Proof_S_arxiv_2201_02781.del2 G e1 e2).Adj",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.del2"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.delv",
+      "kind": "def",
+      "statement": "{V : Type} → SimpleGraph V → Finset V → SimpleGraph V",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.delv_adj",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} (H : SimpleGraph V) (X : Finset V) (x y : V),\n  (Proof_S_arxiv_2201_02781.delv H X).Adj x y ↔ H.Adj x y ∧ x ∉ X ∧ y ∉ X",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.delv"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.delv_dec",
+      "kind": "def",
+      "statement": "{V : Type} →\n  [DecidableEq V] →\n    (H : SimpleGraph V) → [DecidableRel H.Adj] → (X : Finset V) → DecidableRel (Proof_S_arxiv_2201_02781.delv H X).Adj",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.delv"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.delv_le_of",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} {H1 H2 : SimpleGraph V} (X : Finset V),\n  H1 ≤ H2 → Proof_S_arxiv_2201_02781.delv H1 X ≤ Proof_S_arxiv_2201_02781.delv H2 X",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.delv"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.delv_reach_out",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} (H : SimpleGraph V) (X : Finset V) {c v : V},\n  (Proof_S_arxiv_2201_02781.delv H X).Reachable c v → c ∉ X → v ∉ X",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.delv",
+        "Proof_S_arxiv_2201_02781.delv_adj"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.desig",
+      "kind": "def",
+      "statement": "{V : Type} → [DecidableEq V] → Finset V → (V → ℤ) → V → ℤ → ℤ",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.desig.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} {inst : DecidableEq V} [inst_1 : DecidableEq V] (S S_1 : Finset V),\n  S = S_1 →\n    ∀ (s0 s0_1 : V → ℤ),\n      s0 = s0_1 →\n        ∀ (v v_1 : V),\n          v = v_1 →\n            ∀ (t t_1 : ℤ),\n              t = t_1 → Proof_S_arxiv_2201_02781.desig S s0 v t = Proof_S_arxiv_2201_02781.desig S_1 s0_1 v_1 t_1",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.desig"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.desig_dist",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : DecidableEq V] (S : Finset V) (s0 : V → ℤ) (v : V) (t : ℤ),\n  |s0 v + 2 * t - Proof_S_arxiv_2201_02781.desig S s0 v t| = 1",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.desig"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.desig_fiber",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : DecidableEq V] (S : Finset V) (s0 : V → ℤ) (v : V) (I : Finset ℤ) (a : ℤ),\n  {t ∈ I | Proof_S_arxiv_2201_02781.desig S s0 v t = a}.card ≤ 2",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.desig"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.desig_mod",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : DecidableEq V] (S : Finset V) (s0 : V → ℤ),\n  (∀ (v : V), Even (s0 v)) →\n    ∀ (v : V) (t : ℤ),\n      (v ∈ S → Proof_S_arxiv_2201_02781.desig S s0 v t % 4 = 1) ∧\n        (v ∉ S → Proof_S_arxiv_2201_02781.desig S s0 v t % 4 = 3)",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.desig"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.desig_odd",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : DecidableEq V] (S : Finset V) (s0 : V → ℤ),\n  (∀ (v : V), Even (s0 v)) → ∀ (v : V) (t : ℤ), Odd (Proof_S_arxiv_2201_02781.desig S s0 v t)",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.desig"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.divide",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [Fintype V] [inst : DecidableEq V] (H : SimpleGraph V) [DecidableRel H.Adj] (U : Finset V),\n  (∀ (a b : V), H.Adj a b → a ∈ U) →\n    (∀ a ∈ U, ∀ b ∈ U, H.Reachable a b) →\n      ∀ (P R0 : Finset V),\n        P ⊆ U →\n          R0 ⊆ P →\n            ∀ p0 ∈ P,\n              (∀ a ∈ R0, ∀ b ∈ R0, ¬H.Adj a b) →\n                (∀ a ∈ P, (Proof_S_arxiv_2201_02781.bip H R0 (P \\ R0)).Reachable p0 a) →\n                  ∃ R ⊆ U,\n                    (∀ a ∈ R, ∀ b ∈ R, ¬H.Adj a b) ∧\n                      (∀ v ∈ P, v ∈ R ↔ v ∈ R0) ∧\n                        ∀ a ∈ U, ∀ b ∈ U, (Proof_S_arxiv_2201_02781.bip H R (U \\ R)).Reachable a b",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.bip",
+        "Proof_S_arxiv_2201_02781.bip_adj",
+        "Proof_S_arxiv_2201_02781.bip_dec",
+        "Proof_S_arxiv_2201_02781.reach_cross",
+        "Proof_S_arxiv_2201_02781.reach_mono_on"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.dval",
+      "kind": "def",
+      "statement": "{V : Type} → [DecidableEq V] → Finset V → (V → ℤ) → V → V → ℤ",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.dval.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} {inst : DecidableEq V} [inst_1 : DecidableEq V] (B B_1 : Finset V),\n  B = B_1 →\n    ∀ (σ σ_1 : V → ℤ),\n      σ = σ_1 →\n        ∀ (u u_1 : V),\n          u = u_1 →\n            ∀ (v v_1 : V),\n              v = v_1 → Proof_S_arxiv_2201_02781.dval B σ u v = Proof_S_arxiv_2201_02781.dval B_1 σ_1 u_1 v_1",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.dval"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.erase_pair_l",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : DecidableEq V] {x y : V}, x ≠ y → {x, y}.erase x = {y}",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.erase_pair_r",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : DecidableEq V] {x y : V}, x ≠ y → {x, y}.erase y = {x}",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.erase_pair_l"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.even_sum_of_odd",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [DecidableEq V] (s : Finset V) (f : V → ℤ), (∀ v ∈ s, Odd (f v)) → Even s.card → Even (∑ v ∈ s, f v)",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.even_sum_sub_card_odd"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.even_sum_sub_card_odd",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [DecidableEq V] (s : Finset V) (f : V → ℤ), Even (∑ u ∈ s, f u - ↑{u ∈ s | Odd (f u)}.card)",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.filter_adj_pair",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj] (x a b : V),\n  (∀ (u : V), G.Adj x u ↔ u = a ∨ u = b) → Finset.filter (G.Adj x) Finset.univ = {a, b}",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.filter_eq_single",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj] (v : V),\n  (Finset.filter (G.Adj v) Finset.univ).card = 1 → ∃ y, ∀ (u : V), G.Adj v u ↔ u = y",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.first_hit",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [DecidableEq V] {H : SimpleGraph V} {s t b : V},\n  H.Reachable s t →\n    s ≠ b →\n      b ≠ t → (Proof_S_arxiv_2201_02781.delv H {b}).Reachable s t ∨ (Proof_S_arxiv_2201_02781.delv H {t}).Reachable s b",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.delv",
+        "Proof_S_arxiv_2201_02781.delv_adj"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.flow_exists",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (N : ℕ) (c : V → V → ℕ),\n  ∑ a, ∑ b, c a b = N →\n    ∀ (b : V → ℤ),\n      ∑ v, b v = 0 →\n        (∀ (X : Finset V), ∑ x ∈ X, b x ≤ Proof_S_arxiv_2201_02781.cutCap c X) →\n          ∃ φ, (∀ (x y : V), φ x y ≤ c x y) ∧ ∀ (x : V), ∑ y, ↑(φ x y) - ∑ y, ↑(φ y x) = b x",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.cutCap",
+        "Proof_S_arxiv_2201_02781.cutCap_dec",
+        "Proof_S_arxiv_2201_02781.cutCap_submod",
+        "Proof_S_arxiv_2201_02781.sum_shift"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.gadgetE",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]\n  (U : Finset V),\n  (∀ (a b : V), G.Adj a b → a ∈ U) →\n    ∀ (x y q : V),\n      G.Adj x y →\n        ∀ (R : Finset V),\n          Proof_S_arxiv_2201_02781.Base G U {x, y} R →\n            q ∈ R →\n              (∀ r ∈ R, G.Adj x r ↔ r = q) →\n                (∀ r ∈ R, G.Adj y r ↔ r = q) →\n                  (∃ z, G.Adj x z ∧ z ≠ y ∧ z ≠ q) → Odd ((U \\ {x, y}) \\ R).card → ∃ w, Proof_S_arxiv_2201_02781.VC G w",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.Base",
+        "Proof_S_arxiv_2201_02781.Base.RU",
+        "Proof_S_arxiv_2201_02781.Base.conn",
+        "Proof_S_arxiv_2201_02781.Base.ind",
+        "Proof_S_arxiv_2201_02781.Good",
+        "Proof_S_arxiv_2201_02781.Good.mk",
+        "Proof_S_arxiv_2201_02781.VC",
+        "Proof_S_arxiv_2201_02781.base_disj",
+        "Proof_S_arxiv_2201_02781.base_mem",
+        "Proof_S_arxiv_2201_02781.basic",
+        "Proof_S_arxiv_2201_02781.bip",
+        "Proof_S_arxiv_2201_02781.bip_adj",
+        "Proof_S_arxiv_2201_02781.conn_cover",
+        "Proof_S_arxiv_2201_02781.del2",
+        "Proof_S_arxiv_2201_02781.del2_dec",
+        "Proof_S_arxiv_2201_02781.s2ne",
+        "Proof_S_arxiv_2201_02781.s2ne'",
+        "Proof_S_arxiv_2201_02781.s2ne_l",
+        "Proof_S_arxiv_2201_02781.sd",
+        "Proof_S_arxiv_2201_02781.sd_nbr_congr",
+        "Proof_S_arxiv_2201_02781.vc_of_parity"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.gadgetL",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]\n  (U : Finset V),\n  (∀ (a b : V), G.Adj a b → a ∈ U) →\n    ∀ (x y zy : V),\n      G.Adj x y →\n        ∀ (R : Finset V),\n          Proof_S_arxiv_2201_02781.Base G U {x, y} R →\n            zy ∈ R →\n              G.Adj y zy →\n                (∀ r ∈ R, ¬G.Adj x r) →\n                  (∀ b ∈ (U \\ {x, y}) \\ R, ¬G.Adj y b) →\n                    (∃ r0, G.Adj y r0 ∧ r0 ≠ x ∧ r0 ≠ zy) →\n                      Even ((U \\ {x, y}) \\ R).card → ∃ w, Proof_S_arxiv_2201_02781.VC G w",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.Base",
+        "Proof_S_arxiv_2201_02781.Base.RU",
+        "Proof_S_arxiv_2201_02781.Base.conn",
+        "Proof_S_arxiv_2201_02781.Base.ind",
+        "Proof_S_arxiv_2201_02781.Good",
+        "Proof_S_arxiv_2201_02781.Good.mk",
+        "Proof_S_arxiv_2201_02781.VC",
+        "Proof_S_arxiv_2201_02781.base_disj",
+        "Proof_S_arxiv_2201_02781.base_mem",
+        "Proof_S_arxiv_2201_02781.basic",
+        "Proof_S_arxiv_2201_02781.bip",
+        "Proof_S_arxiv_2201_02781.bip_adj",
+        "Proof_S_arxiv_2201_02781.conn_cover",
+        "Proof_S_arxiv_2201_02781.odd_term_of_odd_sum",
+        "Proof_S_arxiv_2201_02781.s2ne",
+        "Proof_S_arxiv_2201_02781.s2ne_l",
+        "Proof_S_arxiv_2201_02781.s2ne_lft",
+        "Proof_S_arxiv_2201_02781.s2ne_r",
+        "Proof_S_arxiv_2201_02781.sd",
+        "Proof_S_arxiv_2201_02781.sd_nbr_congr",
+        "Proof_S_arxiv_2201_02781.swapE",
+        "Proof_S_arxiv_2201_02781.swapE_dec",
+        "Proof_S_arxiv_2201_02781.vc_of_split"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.good_place",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]\n  (U : Finset V),\n  (∀ (a b : V), G.Adj a b → a ∈ U) →\n    ∀ (X R : Finset V),\n      Proof_S_arxiv_2201_02781.Base G U X R →\n        ∀ (Rn Bn : Finset V),\n          Rn ⊆ X →\n            Bn ⊆ X →\n              (∀ v ∈ X, v ∈ Rn ∨ v ∈ Bn) →\n                Disjoint Rn Bn →\n                  (∀ a ∈ Rn, ∀ b ∈ R ∪ Rn, ¬G.Adj a b) →\n                    (∀ t ∈ Rn ∪ Bn,\n                        ∃ s ∈ U \\ X, (Proof_S_arxiv_2201_02781.bip G (R ∪ Rn) ((U \\ X) \\ R ∪ Bn)).Reachable t s) →\n                      Even ((U \\ X) \\ R ∪ Bn).card → ∃ w, Proof_S_arxiv_2201_02781.VC G w",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.Base",
+        "Proof_S_arxiv_2201_02781.Good.mk",
+        "Proof_S_arxiv_2201_02781.VC",
+        "Proof_S_arxiv_2201_02781.base_mem",
+        "Proof_S_arxiv_2201_02781.basic_vc",
+        "Proof_S_arxiv_2201_02781.bip",
+        "Proof_S_arxiv_2201_02781.place_common"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.indB",
+      "kind": "def",
+      "statement": "{V : Type} → SimpleGraph V → Finset V → SimpleGraph V",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.indB_adj",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} (G : SimpleGraph V) (B : Finset V) (a b : V),\n  (Proof_S_arxiv_2201_02781.indB G B).Adj a b ↔ G.Adj a b ∧ a ∈ B ∧ b ∈ B",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.indB"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.indB_dec",
+      "kind": "def",
+      "statement": "{V : Type} →\n  [DecidableEq V] →\n    (G : SimpleGraph V) → [DecidableRel G.Adj] → (B : Finset V) → DecidableRel (Proof_S_arxiv_2201_02781.indB G B).Adj",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.indB"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.leaf_conn",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [Fintype V] [inst : DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (U : Finset V),\n  (∀ a ∈ U, ∀ b ∈ U, G.Reachable a b) →\n    ∀ (x : V),\n      (∀ (u1 u2 : V), G.Adj x u1 → G.Adj x u2 → u1 = u2) →\n        ∀ a ∈ U \\ {x}, ∀ b ∈ U \\ {x}, (Proof_S_arxiv_2201_02781.delv G {x}).Reachable a b",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.delv",
+        "Proof_S_arxiv_2201_02781.path_two_nbrs",
+        "Proof_S_arxiv_2201_02781.reach_avoid"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.local_choice",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [DecidableEq V] (N : Finset V) (δ : ℤ),\n  |δ| ≤ 1 →\n    Even (↑N.card - δ) →\n      ∀ (a c e : V) (pf ef : Prop),\n        ¬(pf ∧ ef) →\n          ∃ P ⊆ N,\n            2 * ↑P.card - ↑N.card = δ ∧ (pf → a ∈ N → c ∈ N → a ≠ c → (a ∈ P ↔ c ∉ P)) ∧ (ef → e ∈ N → (e ∈ P ↔ δ = 1))",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.maxcut_exists",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (H : SimpleGraph V) [inst_2 : DecidableRel H.Adj],\n  ∃ S,\n    ∀ (X : Finset V),\n      (∑ a ∈ X, ∑ b ∈ Finset.univ \\ X, if H.Adj a b ∧ (a ∈ S ↔ b ∈ S) then 1 else 0) ≤\n        ∑ a ∈ X, ∑ b ∈ Finset.univ \\ X, if H.Adj a b ∧ ¬(a ∈ S ↔ b ∈ S) then 1 else 0",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.sum_XnotX"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.natAbs_mul_sign'",
+      "kind": "theorem",
+      "statement": "∀ (g : ℤ), ↑g.natAbs * g.sign = g",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.nbr_other",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] [DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj] (v a : V),\n  2 ≤ (Finset.filter (G.Adj v) Finset.univ).card → ∃ u, G.Adj v u ∧ u ≠ a",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.netout_sum",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (ψ : V → V → ℤ) (X : Finset V),\n  ∑ v ∈ X, (∑ u, ψ v u - ∑ u, ψ u v) = ∑ a ∈ X, ∑ u ∈ Finset.univ \\ X, (ψ a u - ψ u a)",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.odd_term_of_odd_sum",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} (s : Finset V) (f : V → ℤ), Odd (∑ u ∈ s, f u) → ∃ u ∈ s, Odd (f u)",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.path_seed",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : DecidableEq V] (H : SimpleGraph V) [DecidableRel H.Adj] (A Bs : Finset V) (a0 b0 : V),\n  a0 ∈ A →\n    b0 ∈ Bs →\n      H.Reachable a0 b0 →\n        ∃ za ∈ A,\n          ∃ zb ∈ Bs,\n            ∃ P R0,\n              za ∈ P ∧\n                zb ∈ P ∧\n                  za ∉ R0 ∧\n                    R0 ⊆ P ∧\n                      (∀ c ∈ R0, ∀ d ∈ R0, ¬H.Adj c d) ∧\n                        (∀ c ∈ P, (Proof_S_arxiv_2201_02781.bip H R0 (P \\ R0)).Reachable za c) ∧\n                          (∀ v ∈ P, v ∈ A ∨ v ∈ Bs → v = za ∨ v = zb) ∧\n                            (za = zb ∨ za ∉ Bs ∧ zb ∉ A) ∧ ∀ v ∈ P, H.Reachable za v",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.bip",
+        "Proof_S_arxiv_2201_02781.bip_adj"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.path_two_nbrs",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [DecidableEq V] {H : SimpleGraph V} {a b : V} (q : H.Walk a b),\n  q.IsPath → ∀ v ∈ q.support, v ≠ a → v ≠ b → ∃ u1 u2, u1 ≠ u2 ∧ H.Adj v u1 ∧ H.Adj v u2",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.walk_dart_edge_inj",
+        "Proof_S_arxiv_2201_02781.walk_in_dart",
+        "Proof_S_arxiv_2201_02781.walk_out_dart"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.place_common",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [Fintype V] [inst : DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (U : Finset V),\n  (∀ (a b : V), G.Adj a b → a ∈ U) →\n    ∀ (X R : Finset V),\n      Proof_S_arxiv_2201_02781.Base G U X R →\n        ∀ (Rn Bn : Finset V),\n          Rn ⊆ X →\n            Bn ⊆ X →\n              Disjoint Rn Bn →\n                (∀ a ∈ Rn, ∀ b ∈ R ∪ Rn, ¬G.Adj a b) →\n                  (∀ t ∈ Rn ∪ Bn,\n                      ∃ s ∈ U \\ X, (Proof_S_arxiv_2201_02781.bip G (R ∪ Rn) ((U \\ X) \\ R ∪ Bn)).Reachable t s) →\n                    Disjoint (R ∪ Rn) ((U \\ X) \\ R ∪ Bn) ∧\n                      (∀ a ∈ R ∪ Rn, ∀ b ∈ R ∪ Rn, ¬G.Adj a b) ∧\n                        ∀ a ∈ R ∪ Rn ∪ ((U \\ X) \\ R ∪ Bn),\n                          ∀ b ∈ R ∪ Rn ∪ ((U \\ X) \\ R ∪ Bn),\n                            (Proof_S_arxiv_2201_02781.bip G (R ∪ Rn) ((U \\ X) \\ R ∪ Bn)).Reachable a b",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.Base",
+        "Proof_S_arxiv_2201_02781.Base.RU",
+        "Proof_S_arxiv_2201_02781.Base.conn",
+        "Proof_S_arxiv_2201_02781.Base.ind",
+        "Proof_S_arxiv_2201_02781.base_disj",
+        "Proof_S_arxiv_2201_02781.base_mem",
+        "Proof_S_arxiv_2201_02781.bip",
+        "Proof_S_arxiv_2201_02781.bip_mono",
+        "Proof_S_arxiv_2201_02781.conn_cover"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.pt_submod",
+      "kind": "theorem",
+      "statement": "∀ (c : ℤ),\n  0 ≤ c →\n    ∀ (p q r s : Prop) [inst : Decidable p] [inst_1 : Decidable q] [inst_2 : Decidable r] [inst_3 : Decidable s],\n      (((if (p ∧ r) ∧ ¬(q ∧ s) then c else 0) + if (p ∨ r) ∧ ¬(q ∨ s) then c else 0) +\n          if (p ∧ ¬r) ∧ s ∧ ¬q then c else 0) ≤\n        (if p ∧ ¬q then c else 0) + if r ∧ ¬s then c else 0",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.reach_avoid",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} {H : SimpleGraph V} {a b : V} (w : H.Walk a b) (X : Finset V),\n  (∀ v ∈ w.support, v ∉ X) → (Proof_S_arxiv_2201_02781.delv H X).Reachable a b",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.delv",
+        "Proof_S_arxiv_2201_02781.delv_adj"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.reach_cross",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [DecidableEq V] (K : SimpleGraph V) (X : Finset V) {a b : V},\n  K.Reachable a b → a ∈ X → b ∉ X → ∃ u v, K.Adj u v ∧ u ∈ X ∧ v ∉ X",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.reach_delv_mono",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} (H : SimpleGraph V) (X Y : Finset V) {c v : V},\n  (Proof_S_arxiv_2201_02781.delv H X).Reachable c v →\n    (∀ (z : V), (Proof_S_arxiv_2201_02781.delv H X).Reachable c z → z ∉ Y) →\n      (Proof_S_arxiv_2201_02781.delv H Y).Reachable c v",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.delv",
+        "Proof_S_arxiv_2201_02781.delv_adj",
+        "Proof_S_arxiv_2201_02781.reach_mono_on"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.reach_mem",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} (H : SimpleGraph V) (U : Finset V),\n  (∀ (a b : V), H.Adj a b → a ∈ U) → ∀ {a b : V}, H.Reachable a b → a ∈ U → b ∈ U",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.reach_mono_on",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} {H1 H2 : SimpleGraph V} {p v : V},\n  H1.Reachable p v → (∀ (x y : V), H1.Reachable p x → H1.Adj x y → H2.Adj x y) → H2.Reachable p v",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.rearr",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj] (v0 u0 : V)\n  (R B : Finset V),\n  Disjoint R B →\n    v0 ∉ R ∪ B →\n      (∀ a ∈ R, ∀ b ∈ R, ¬G.Adj a b) →\n        (∀ a ∈ R ∪ B, ∀ b ∈ R ∪ B, (Proof_S_arxiv_2201_02781.bip G R B).Reachable a b) →\n          Even B.card →\n            (∀ (a b : V), G.Adj a b → a ≠ v0 → a ∈ R ∪ B) →\n              u0 ∈ R →\n                (∀ r ∈ R, G.Adj v0 r ↔ r = u0) →\n                  ∀ (a b : V),\n                    a ∈ B →\n                      b ∈ B →\n                        a ≠ b →\n                          G.Adj v0 a →\n                            G.Adj v0 b →\n                              (Proof_S_arxiv_2201_02781.delv (Proof_S_arxiv_2201_02781.bip G R B) {u0}).Reachable a b →\n                                ∃ w, Proof_S_arxiv_2201_02781.VC G w",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.VC",
+        "Proof_S_arxiv_2201_02781.atv",
+        "Proof_S_arxiv_2201_02781.between",
+        "Proof_S_arxiv_2201_02781.bip",
+        "Proof_S_arxiv_2201_02781.bip_adj",
+        "Proof_S_arxiv_2201_02781.bip_dec",
+        "Proof_S_arxiv_2201_02781.blue_step",
+        "Proof_S_arxiv_2201_02781.chg",
+        "Proof_S_arxiv_2201_02781.comb",
+        "Proof_S_arxiv_2201_02781.comb.congr_simp",
+        "Proof_S_arxiv_2201_02781.comb_wt",
+        "Proof_S_arxiv_2201_02781.dR_facts",
+        "Proof_S_arxiv_2201_02781.delv",
+        "Proof_S_arxiv_2201_02781.delv_adj",
+        "Proof_S_arxiv_2201_02781.dval",
+        "Proof_S_arxiv_2201_02781.even_sum_of_odd",
+        "Proof_S_arxiv_2201_02781.even_sum_sub_card_odd",
+        "Proof_S_arxiv_2201_02781.indB",
+        "Proof_S_arxiv_2201_02781.indB_adj",
+        "Proof_S_arxiv_2201_02781.indB_dec",
+        "Proof_S_arxiv_2201_02781.sd",
+        "Proof_S_arxiv_2201_02781.sd_add",
+        "Proof_S_arxiv_2201_02781.sd_atv",
+        "Proof_S_arxiv_2201_02781.sd_atv_v0",
+        "Proof_S_arxiv_2201_02781.sigma_choice",
+        "Proof_S_arxiv_2201_02781.sum_sym2_ind",
+        "Proof_S_arxiv_2201_02781.swD",
+        "Proof_S_arxiv_2201_02781.swD_dart",
+        "Proof_S_arxiv_2201_02781.swD_zero",
+        "Proof_S_arxiv_2201_02781.switch_walk",
+        "Proof_S_arxiv_2201_02781.vc_of_parity",
+        "Proof_S_arxiv_2201_02781.walk_dart_edge_inj",
+        "Proof_S_arxiv_2201_02781.walk_fst_ne_end",
+        "Proof_S_arxiv_2201_02781.walk_in_dart",
+        "Proof_S_arxiv_2201_02781.walk_out_dart",
+        "Proof_S_arxiv_2201_02781.walk_snd_ne_start",
+        "Proof_S_arxiv_2201_02781.wnxt",
+        "Proof_S_arxiv_2201_02781.wnxt_dart",
+        "Proof_S_arxiv_2201_02781.wprv",
+        "Proof_S_arxiv_2201_02781.wprv_dart"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.rearr_place",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]\n  (U : Finset V),\n  (∀ (a b : V), G.Adj a b → a ∈ U) →\n    ∀ (X R : Finset V),\n      Proof_S_arxiv_2201_02781.Base G U X R →\n        ∀ v0 ∈ X,\n          ∀ (Rn Bn : Finset V),\n            Rn ⊆ X.erase v0 →\n              Bn ⊆ X.erase v0 →\n                (∀ v ∈ X.erase v0, v ∈ Rn ∨ v ∈ Bn) →\n                  Disjoint Rn Bn →\n                    (∀ a ∈ Rn, ∀ b ∈ R ∪ Rn, ¬G.Adj a b) →\n                      (∀ t ∈ Rn ∪ Bn,\n                          ∃ s ∈ U \\ X, (Proof_S_arxiv_2201_02781.bip G (R ∪ Rn) ((U \\ X) \\ R ∪ Bn)).Reachable t s) →\n                        Even ((U \\ X) \\ R ∪ Bn).card →\n                          ∀ u0 ∈ R ∪ Rn,\n                            (∀ r ∈ R ∪ Rn, G.Adj v0 r ↔ r = u0) →\n                              ∀ (a b : V),\n                                a ∈ (U \\ X) \\ R ∪ Bn →\n                                  b ∈ (U \\ X) \\ R ∪ Bn →\n                                    a ≠ b →\n                                      G.Adj v0 a →\n                                        G.Adj v0 b →\n                                          (Proof_S_arxiv_2201_02781.delv\n                                                  (Proof_S_arxiv_2201_02781.bip G (R ∪ Rn) ((U \\ X) \\ R ∪ Bn))\n                                                  {u0}).Reachable\n                                              a b →\n                                            ∃ w, Proof_S_arxiv_2201_02781.VC G w",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.Base",
+        "Proof_S_arxiv_2201_02781.Base.RU",
+        "Proof_S_arxiv_2201_02781.VC",
+        "Proof_S_arxiv_2201_02781.base_mem",
+        "Proof_S_arxiv_2201_02781.bip",
+        "Proof_S_arxiv_2201_02781.delv",
+        "Proof_S_arxiv_2201_02781.place_common",
+        "Proof_S_arxiv_2201_02781.rearr"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.rem_place",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]\n  (U : Finset V),\n  (∀ (a b : V), G.Adj a b → a ∈ U) →\n    ∀ (X R : Finset V),\n      Proof_S_arxiv_2201_02781.Base G U X R →\n        ∀ v0 ∈ X,\n          ∀ (Rn Bn : Finset V),\n            Rn ⊆ X.erase v0 →\n              Bn ⊆ X.erase v0 →\n                (∀ v ∈ X.erase v0, v ∈ Rn ∨ v ∈ Bn) →\n                  Disjoint Rn Bn →\n                    (∀ a ∈ Rn, ∀ b ∈ R ∪ Rn, ¬G.Adj a b) →\n                      (∀ t ∈ Rn ∪ Bn,\n                          ∃ s ∈ U \\ X, (Proof_S_arxiv_2201_02781.bip G (R ∪ Rn) ((U \\ X) \\ R ∪ Bn)).Reachable t s) →\n                        Even ((U \\ X) \\ R ∪ Bn).card →\n                          2 ≤ {u | G.Adj v0 u ∧ u ∈ R ∪ Rn}.card →\n                            Even {u | G.Adj v0 u ∧ u ∈ R ∪ Rn}.card ∨ 1 ≤ {u | G.Adj v0 u ∧ u ∈ (U \\ X) \\ R ∪ Bn}.card →\n                              ∃ w, Proof_S_arxiv_2201_02781.VC G w",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.Base",
+        "Proof_S_arxiv_2201_02781.Base.RU",
+        "Proof_S_arxiv_2201_02781.VC",
+        "Proof_S_arxiv_2201_02781.base_mem",
+        "Proof_S_arxiv_2201_02781.bip",
+        "Proof_S_arxiv_2201_02781.place_common",
+        "Proof_S_arxiv_2201_02781.remaining"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.remaining",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj] (v0 : V)\n  (R B : Finset V),\n  Disjoint R B →\n    v0 ∉ R ∪ B →\n      (∀ a ∈ R, ∀ b ∈ R, ¬G.Adj a b) →\n        (∀ a ∈ R ∪ B, ∀ b ∈ R ∪ B, (Proof_S_arxiv_2201_02781.bip G R B).Reachable a b) →\n          Even B.card →\n            (∀ (a b : V), G.Adj a b → a ≠ v0 → a ∈ R ∪ B) →\n              2 ≤ {u | G.Adj v0 u ∧ u ∈ R}.card →\n                Even {u | G.Adj v0 u ∧ u ∈ R}.card ∨ 1 ≤ {u | G.Adj v0 u ∧ u ∈ B}.card →\n                  ∃ w, Proof_S_arxiv_2201_02781.VC G w",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.VC",
+        "Proof_S_arxiv_2201_02781.atv",
+        "Proof_S_arxiv_2201_02781.between",
+        "Proof_S_arxiv_2201_02781.bip",
+        "Proof_S_arxiv_2201_02781.bip_adj",
+        "Proof_S_arxiv_2201_02781.bip_dec",
+        "Proof_S_arxiv_2201_02781.blue_step",
+        "Proof_S_arxiv_2201_02781.comb",
+        "Proof_S_arxiv_2201_02781.comb_choice",
+        "Proof_S_arxiv_2201_02781.comb_wt",
+        "Proof_S_arxiv_2201_02781.even_sum_of_odd",
+        "Proof_S_arxiv_2201_02781.even_sum_sub_card_odd",
+        "Proof_S_arxiv_2201_02781.indB",
+        "Proof_S_arxiv_2201_02781.indB_adj",
+        "Proof_S_arxiv_2201_02781.indB_dec",
+        "Proof_S_arxiv_2201_02781.sd",
+        "Proof_S_arxiv_2201_02781.sd_atv",
+        "Proof_S_arxiv_2201_02781.sd_atv_v0"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.s2ne",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} {a b c d : V}, a ≠ c → a ≠ d → s(a, b) ≠ s(c, d)",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.s2ne'",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} {a b c d : V}, b ≠ c → b ≠ d → s(a, b) ≠ s(c, d)",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.s2ne"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.s2ne_l",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} {a u v : V}, u ≠ v → a ≠ v → s(a, u) ≠ s(a, v)",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.s2ne_lft",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} {a b c v : V}, v ≠ a → v ≠ b → s(a, b) ≠ s(v, c)",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.s2ne_r"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.s2ne_r",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} {a b c v : V}, v ≠ a → v ≠ b → s(a, b) ≠ s(c, v)",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.sd",
+      "kind": "def",
+      "statement": "{V : Type} → [Fintype V] → (H : SimpleGraph V) → [DecidableRel H.Adj] → (Sym2 V → ℤ) → V → ℤ",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.sd.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] (H H_1 : SimpleGraph V),\n  H = H_1 →\n    ∀ {inst_1 : DecidableRel H.Adj} [inst_2 : DecidableRel H_1.Adj] (w w_1 : Sym2 V → ℤ),\n      w = w_1 → ∀ (v v_1 : V), v = v_1 → Proof_S_arxiv_2201_02781.sd H w v = Proof_S_arxiv_2201_02781.sd H_1 w_1 v_1",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.sd"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.sd_add",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj] (W D : Sym2 V → ℤ) (v : V),\n  (∀ (x y : V), D s(x, y) ≠ 0 → G.Adj x y) →\n    Proof_S_arxiv_2201_02781.sd G (fun e => W e + D e) v =\n      Proof_S_arxiv_2201_02781.sd G W v + Proof_S_arxiv_2201_02781.chg D v",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.chg",
+        "Proof_S_arxiv_2201_02781.sd"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.sd_atv",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]\n  (R B : Finset V),\n  Disjoint R B →\n    (∀ a ∈ R, ∀ b ∈ R, ¬G.Adj a b) →\n      ∀ v0 ∉ R ∪ B,\n        (∀ (a b : V), G.Adj a b → a ≠ v0 → a ∈ R ∪ B) →\n          ∀ (c3 : V → ℤ) (w1 w2 : Sym2 V → ℤ),\n            ∀ v ∈ R ∪ B,\n              Proof_S_arxiv_2201_02781.sd G (Proof_S_arxiv_2201_02781.atv v0 c3 (Proof_S_arxiv_2201_02781.comb B w1 w2))\n                  v =\n                Proof_S_arxiv_2201_02781.sd (Proof_S_arxiv_2201_02781.indB G B) w1 v +\n                    Proof_S_arxiv_2201_02781.sd (Proof_S_arxiv_2201_02781.bip G R B) w2 v +\n                  if G.Adj v v0 then c3 v else 0",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.atv",
+        "Proof_S_arxiv_2201_02781.atv_mk",
+        "Proof_S_arxiv_2201_02781.bip",
+        "Proof_S_arxiv_2201_02781.bip_adj",
+        "Proof_S_arxiv_2201_02781.bip_dec",
+        "Proof_S_arxiv_2201_02781.comb",
+        "Proof_S_arxiv_2201_02781.comb_pt",
+        "Proof_S_arxiv_2201_02781.indB",
+        "Proof_S_arxiv_2201_02781.indB_adj",
+        "Proof_S_arxiv_2201_02781.indB_dec",
+        "Proof_S_arxiv_2201_02781.sd"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.sd_atv_gen",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj] (v0 : V)\n  (c : V → ℤ) (w : Sym2 V → ℤ) (v : V),\n  v ≠ v0 →\n    Proof_S_arxiv_2201_02781.sd G (Proof_S_arxiv_2201_02781.atv v0 c w) v =\n      Proof_S_arxiv_2201_02781.sd (Proof_S_arxiv_2201_02781.delv G {v0}) w v + if G.Adj v v0 then c v else 0",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.atv",
+        "Proof_S_arxiv_2201_02781.atv_mk",
+        "Proof_S_arxiv_2201_02781.delv",
+        "Proof_S_arxiv_2201_02781.delv_adj",
+        "Proof_S_arxiv_2201_02781.delv_dec",
+        "Proof_S_arxiv_2201_02781.sd"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.sd_atv_v0",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj] (v0 : V)\n  (c3 : V → ℤ) (w : Sym2 V → ℤ),\n  Proof_S_arxiv_2201_02781.sd G (Proof_S_arxiv_2201_02781.atv v0 c3 w) v0 = ∑ u with (G.Adj v0) u, c3 u",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.atv",
+        "Proof_S_arxiv_2201_02781.sd"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.sd_nbr_congr",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] (G1 G2 : SimpleGraph V) [inst_1 : DecidableRel G1.Adj] [inst_2 : DecidableRel G2.Adj]\n  (w1 w2 : Sym2 V → ℤ) (v : V) (S : Finset V),\n  (∀ u ∉ S, (if G1.Adj v u then w1 s(v, u) else 0) = if G2.Adj v u then w2 s(v, u) else 0) →\n    Proof_S_arxiv_2201_02781.sd G2 w2 v =\n      Proof_S_arxiv_2201_02781.sd G1 w1 v +\n        ∑ u ∈ S, ((if G2.Adj v u then w2 s(v, u) else 0) - if G1.Adj v u then w1 s(v, u) else 0)",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.sd"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.sd_pos",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] (H : SimpleGraph V) [inst_1 : DecidableRel H.Adj] (w : Sym2 V → ℤ) (v u : V),\n  H.Adj v u → (∀ (a : V), H.Adj v a → 1 ≤ w s(v, a)) → 1 ≤ Proof_S_arxiv_2201_02781.sd H w v",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.sd"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.sd_split",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] (G H1 H2 : SimpleGraph V) [inst_1 : DecidableRel G.Adj] [inst_2 : DecidableRel H1.Adj]\n  [inst_3 : DecidableRel H2.Adj] (w w1 w2 : Sym2 V → ℤ) (v : V),\n  (∀ (u : V),\n      (if G.Adj v u then w s(v, u) else 0) =\n        (if H1.Adj v u then w1 s(v, u) else 0) + if H2.Adj v u then w2 s(v, u) else 0) →\n    Proof_S_arxiv_2201_02781.sd G w v = Proof_S_arxiv_2201_02781.sd H1 w1 v + Proof_S_arxiv_2201_02781.sd H2 w2 v",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.sd"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.sigma_choice",
+      "kind": "theorem",
+      "statement": "∀ (P N : ℤ),\n  3 ≤ P ∧ P ≤ 5 →\n    3 ≤ N ∧ N ≤ 5 →\n      7 ≤ P + N ∧ P + N ≤ 9 →\n        have σ := if N ≤ 4 ∧ 4 ≤ P then 1 else -1;\n        (3 ≤ N + σ ∧ N + σ ≤ 5) ∧ 3 ≤ P - σ ∧ P - σ ≤ 5",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.sign_abs_le",
+      "kind": "theorem",
+      "statement": "∀ (g : ℤ), -1 ≤ g.sign ∧ g.sign ≤ 1",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.sum_XnotX",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (t : V → V → ℤ) (X : Finset V),\n  (∑ a, ∑ b, if a ∈ X ∧ b ∉ X then t a b else 0) = ∑ a ∈ X, ∑ b ∈ Finset.univ \\ X, t a b",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.sum_shift",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : DecidableEq V] (b : V → ℤ) (x y : V) (X : Finset V),\n  ∑ v ∈ X, ((b v - if v = x then 1 else 0) + if v = y then 1 else 0) =\n    (∑ v ∈ X, b v - if x ∈ X then 1 else 0) + if y ∈ X then 1 else 0",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.sum_sym2_ind",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (v x c : V),\n  x ≠ c → ∀ (t : ℤ), (∑ u, if s(v, u) = s(x, c) then t else 0) = (if v = x then t else 0) + if v = c then t else 0",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.swD",
+      "kind": "def",
+      "statement": "{V : Type} → [DecidableEq V] → {H : SimpleGraph V} → Finset V → (V → ℤ) → {a b : V} → H.Walk a b → Sym2 V → ℤ",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.dval"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.swD.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} {inst : DecidableEq V} [inst_1 : DecidableEq V] {H : SimpleGraph V} (B B_1 : Finset V),\n  B = B_1 →\n    ∀ (σ σ_1 : V → ℤ),\n      σ = σ_1 →\n        ∀ {a b : V} (a_1 a_2 : H.Walk a b),\n          a_1 = a_2 →\n            ∀ (a_3 a_4 : Sym2 V),\n              a_3 = a_4 → Proof_S_arxiv_2201_02781.swD B σ a_1 a_3 = Proof_S_arxiv_2201_02781.swD B_1 σ_1 a_2 a_4",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.swD"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.swD_dart",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : DecidableEq V] {H : SimpleGraph V} {a b : V} (B : Finset V) (σ : V → ℤ) (q : H.Walk a b),\n  q.IsPath →\n    ∀ d ∈ q.darts, Proof_S_arxiv_2201_02781.swD B σ q d.edge = Proof_S_arxiv_2201_02781.dval B σ d.toProd.1 d.toProd.2",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.dval",
+        "Proof_S_arxiv_2201_02781.swD",
+        "Proof_S_arxiv_2201_02781.swD_zero"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.swD_zero",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : DecidableEq V] {H : SimpleGraph V} {a b : V} (B : Finset V) (σ : V → ℤ) (q : H.Walk a b),\n  ∀ e ∉ q.edges, Proof_S_arxiv_2201_02781.swD B σ q e = 0",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.dval",
+        "Proof_S_arxiv_2201_02781.swD"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.swapE",
+      "kind": "def",
+      "statement": "{V : Type} → SimpleGraph V → Sym2 V → Sym2 V → V → V → SimpleGraph V",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.swapE_adj",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} (G : SimpleGraph V) (e1 e2 : Sym2 V) (p1 p2 a b : V),\n  (Proof_S_arxiv_2201_02781.swapE G e1 e2 p1 p2).Adj a b ↔\n    G.Adj a b ∧ s(a, b) ≠ e1 ∧ s(a, b) ≠ e2 ∨ s(a, b) = s(p1, p2) ∧ a ≠ b",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.swapE"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.swapE_dec",
+      "kind": "def",
+      "statement": "{V : Type} →\n  [DecidableEq V] →\n    (G : SimpleGraph V) →\n      [DecidableRel G.Adj] →\n        (e1 e2 : Sym2 V) → (p1 p2 : V) → DecidableRel (Proof_S_arxiv_2201_02781.swapE G e1 e2 p1 p2).Adj",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.swapE"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.switch_walk",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] {H : SimpleGraph V} (B : Finset V) (σ : V → ℤ),\n  (∀ (v : V), σ v = 1 ∨ σ v = -1) →\n    (∀ (u v : V), H.Adj u v → (u ∈ B ↔ v ∉ B)) →\n      ∀ {x y : V} (q : H.Walk x y),\n        q.IsPath →\n          (∀ v ∉ q.support, Proof_S_arxiv_2201_02781.chg (Proof_S_arxiv_2201_02781.swD B σ q) v = 0) ∧\n            (¬q.Nil →\n                Proof_S_arxiv_2201_02781.chg (Proof_S_arxiv_2201_02781.swD B σ q) x =\n                  Proof_S_arxiv_2201_02781.dval B σ x (q.getVert 1)) ∧\n              (¬q.Nil →\n                  Proof_S_arxiv_2201_02781.chg (Proof_S_arxiv_2201_02781.swD B σ q) y =\n                    Proof_S_arxiv_2201_02781.dval B σ q.penultimate y) ∧\n                ∀ v ∈ q.support,\n                  v ≠ x →\n                    v ≠ y →\n                      (v ∈ B → Proof_S_arxiv_2201_02781.chg (Proof_S_arxiv_2201_02781.swD B σ q) v = 0) ∧\n                        (v ∉ B → Even (Proof_S_arxiv_2201_02781.chg (Proof_S_arxiv_2201_02781.swD B σ q) v))",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.chg",
+        "Proof_S_arxiv_2201_02781.dval",
+        "Proof_S_arxiv_2201_02781.dval.congr_simp",
+        "Proof_S_arxiv_2201_02781.sum_sym2_ind",
+        "Proof_S_arxiv_2201_02781.swD"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.vc_of_good",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]\n  (R B : Finset V),\n  Proof_S_arxiv_2201_02781.Good G R B →\n    ∀ (w : Sym2 V → ℤ),\n      (∀ (u v : V), G.Adj u v → 3 ≤ w s(u, v) ∧ w s(u, v) ≤ 5) →\n        (∀ v ∈ B, Odd (Proof_S_arxiv_2201_02781.sd G w v)) →\n          (∀ v ∈ R, Even (Proof_S_arxiv_2201_02781.sd G w v)) →\n            (∀ u ∈ B, ∀ v ∈ B, G.Adj u v → Proof_S_arxiv_2201_02781.sd G w u ≠ Proof_S_arxiv_2201_02781.sd G w v) →\n              Proof_S_arxiv_2201_02781.VC G w",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.Good",
+        "Proof_S_arxiv_2201_02781.Good.indep",
+        "Proof_S_arxiv_2201_02781.Good.supp",
+        "Proof_S_arxiv_2201_02781.VC",
+        "Proof_S_arxiv_2201_02781.sd"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.vc_of_parity",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]\n  (R B : Finset V),\n  Disjoint R B →\n    (∀ a ∈ R, ∀ b ∈ R, ¬G.Adj a b) →\n      ∀ (v0 : V),\n        (∀ (a b : V), G.Adj a b → a ≠ v0 → a ∈ R ∪ B) →\n          ∀ (W : Sym2 V → ℤ),\n            (∀ (u v : V), G.Adj u v → 3 ≤ W s(u, v) ∧ W s(u, v) ≤ 5) →\n              (∀ v ∈ B, Odd (Proof_S_arxiv_2201_02781.sd G W v)) →\n                (∀ v ∈ R, Even (Proof_S_arxiv_2201_02781.sd G W v)) →\n                  Even (Proof_S_arxiv_2201_02781.sd G W v0) →\n                    (∀ u ∈ B,\n                        ∀ v ∈ B, G.Adj u v → Proof_S_arxiv_2201_02781.sd G W u ≠ Proof_S_arxiv_2201_02781.sd G W v) →\n                      (∀ r ∈ R, G.Adj v0 r → Proof_S_arxiv_2201_02781.sd G W v0 ≠ Proof_S_arxiv_2201_02781.sd G W r) →\n                        Proof_S_arxiv_2201_02781.VC G W",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.VC",
+        "Proof_S_arxiv_2201_02781.sd"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.vc_of_split",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]\n  (R B : Finset V),\n  (∀ a ∈ R, ∀ b ∈ R, ¬G.Adj a b) →\n    (∀ (a b : V), G.Adj a b → a ∈ R ∪ B) →\n      ∀ (w : Sym2 V → ℤ),\n        (∀ (u v : V), G.Adj u v → 3 ≤ w s(u, v) ∧ w s(u, v) ≤ 5) →\n          (∀ v ∈ B, Odd (Proof_S_arxiv_2201_02781.sd G w v)) →\n            (∀ v ∈ R, Even (Proof_S_arxiv_2201_02781.sd G w v)) →\n              (∀ u ∈ B, ∀ v ∈ B, G.Adj u v → Proof_S_arxiv_2201_02781.sd G w u ≠ Proof_S_arxiv_2201_02781.sd G w v) →\n                Proof_S_arxiv_2201_02781.VC G w",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.VC",
+        "Proof_S_arxiv_2201_02781.sd"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.walk_dart_edge_inj",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} {H : SimpleGraph V} {a b : V} (q : H.Walk a b),\n  q.IsPath → ∀ (d1 d2 : H.Dart), d1 ∈ q.darts → d2 ∈ q.darts → d1.edge = d2.edge → d1 = d2",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.walk_fst_ne_end",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} {H : SimpleGraph V} {c y : V} (q : H.Walk c y), q.IsPath → ∀ d ∈ q.darts, d.toProd.1 ≠ y",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.walk_in_dart",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [DecidableEq V] {H : SimpleGraph V} {a b : V} (q : H.Walk a b),\n  ∀ v ∈ q.support, v ≠ a → ∃ d ∈ q.darts, d.toProd.2 = v",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.walk_out_dart",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} {H : SimpleGraph V} {a b : V} (q : H.Walk a b), ∀ v ∈ q.support, v ≠ b → ∃ d ∈ q.darts, d.toProd.1 = v",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.walk_snd_ne_start",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} {H : SimpleGraph V} {c y : V} (q : H.Walk c y), q.IsPath → ∀ d ∈ q.darts, d.toProd.2 ≠ c",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.weighting",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] [DecidableEq V] (H : SimpleGraph V) [inst_2 : DecidableRel H.Adj] (h : V → ℤ),\n  (∀ (v : V), Even (h v)) →\n    ∃ w f,\n      (∀ (u v : V), H.Adj u v → 3 ≤ w s(u, v) ∧ w s(u, v) ≤ 5) ∧\n        (∀ (v : V), Odd (f v)) ∧\n          (∀ (u v : V), H.Adj u v → f u ≠ f v) ∧ ∀ (v : V), |Proof_S_arxiv_2201_02781.sd H w v + h v - f v| = 1",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.cutCap",
+        "Proof_S_arxiv_2201_02781.cutCap_eq",
+        "Proof_S_arxiv_2201_02781.desig",
+        "Proof_S_arxiv_2201_02781.desig_dist",
+        "Proof_S_arxiv_2201_02781.desig_fiber",
+        "Proof_S_arxiv_2201_02781.desig_mod",
+        "Proof_S_arxiv_2201_02781.desig_odd",
+        "Proof_S_arxiv_2201_02781.flow_exists",
+        "Proof_S_arxiv_2201_02781.maxcut_exists",
+        "Proof_S_arxiv_2201_02781.natAbs_mul_sign'",
+        "Proof_S_arxiv_2201_02781.netout_sum",
+        "Proof_S_arxiv_2201_02781.sd",
+        "Proof_S_arxiv_2201_02781.sign_abs_le"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.wnxt",
+      "kind": "def",
+      "statement": "{V : Type} → [DecidableEq V] → {H : SimpleGraph V} → {a b : V} → H.Walk a b → V → V",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.wnxt_dart",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : DecidableEq V] {H : SimpleGraph V} {a b : V} (q : H.Walk a b),\n  q.IsPath → ∀ d ∈ q.darts, Proof_S_arxiv_2201_02781.wnxt q d.toProd.1 = d.toProd.2",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.wnxt"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.wprv",
+      "kind": "def",
+      "statement": "{V : Type} → [DecidableEq V] → {H : SimpleGraph V} → {a b : V} → H.Walk a b → V → V",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2201_02781.wprv_dart",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : DecidableEq V] {H : SimpleGraph V} {a b : V} (q : H.Walk a b),\n  q.IsPath → ∀ d ∈ q.darts, Proof_S_arxiv_2201_02781.wprv q d.toProd.2 = d.toProd.1",
+      "deps": [
+        "Proof_S_arxiv_2201_02781.walk_snd_ne_start",
+        "Proof_S_arxiv_2201_02781.wprv"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCommGroup.toAddCancelCommMonoid",
+    "AddCommGroup.toAddGroup",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddCommMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup",
+    "AddGroup.addLeftReflectLE_of_addLeftMono",
+    "AddGroup.toSubNegMonoid",
+    "AddGroup.toSubtractionMonoid",
+    "AddGroupWithOne",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoid.toNSMul",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.false",
+    "Bool.true",
+    "CharP.cast_eq_zero",
+    "CharP.ofCharZero",
+    "Classical.byContradiction",
+    "Classical.choose",
+    "Classical.choose_spec",
+    "Classical.not_imp._simp_2",
+    "Classical.not_not",
+    "Classical.not_not._simp_2",
+    "Classical.or_iff_not_imp_left",
+    "Classical.propDecidable",
+    "CommMagma.toMul",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemiring.toSemiring",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "DFunLike.coe",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "Decidable.iff_iff_and_or_not_and_not",
+    "Decidable.not_and_iff_not_or_not'",
+    "Decidable.not_not._simp_1",
+    "Decidable.not_or_of_imp",
+    "Decidable.of_not_not",
+    "DecidableEq",
+    "DecidablePred",
+    "DecidableRel",
+    "Disjoint",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "Dvd.dvd",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.casesOn",
+    "Eq.le",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Equiv",
+    "Equiv.injective",
+    "Equiv.instEquivLike",
+    "EquivLike.toFunLike",
+    "EuclideanDomain.mod_eq_zero._simp_1",
+    "EuclideanDomain.toCommRing",
+    "Even",
+    "Even.add",
+    "Even.add_one",
+    "Even.zero._simp_1",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.choose",
+    "Exists.choose_spec",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Fin",
+    "Fin.ext",
+    "Fin.fintype",
+    "Fin.isLt",
+    "Fin.val",
+    "Finset",
+    "Finset.Icc",
+    "Finset.Nonempty",
+    "Finset.add_sum_erase",
+    "Finset.card",
+    "Finset.card_eq_one",
+    "Finset.card_eq_sum_card_fiberwise",
+    "Finset.card_eq_sum_ones",
+    "Finset.card_erase_le",
+    "Finset.card_erase_of_mem",
+    "Finset.card_image_le",
+    "Finset.card_insert_le",
+    "Finset.card_insert_of_notMem",
+    "Finset.card_le_card",
+    "Finset.card_le_mul_card_image_of_maps_to",
+    "Finset.card_le_two",
+    "Finset.card_le_univ",
+    "Finset.card_lt_card",
+    "Finset.card_pair",
+    "Finset.card_pos",
+    "Finset.card_sdiff_of_subset",
+    "Finset.card_singleton",
+    "Finset.card_union_of_disjoint",
+    "Finset.decidableExistsAndFinsetCoe",
+    "Finset.decidableMem",
+    "Finset.disjoint_empty_left",
+    "Finset.disjoint_empty_right",
+    "Finset.disjoint_insert_right",
+    "Finset.disjoint_left",
+    "Finset.disjoint_of_subset_right",
+    "Finset.disjoint_sdiff",
+    "Finset.disjoint_singleton",
+    "Finset.disjoint_singleton_left",
+    "Finset.disjoint_singleton_right",
+    "Finset.disjoint_union_left",
+    "Finset.disjoint_union_right",
+    "Finset.empty_subset",
+    "Finset.empty_union",
+    "Finset.eq_of_subset_of_card_le",
+    "Finset.erase",
+    "Finset.erase_insert_eq_erase",
+    "Finset.erase_subset",
+    "Finset.even_sum",
+    "Finset.exists_max_image",
+    "Finset.ext",
+    "Finset.filter",
+    "Finset.filter_congr",
+    "Finset.filter_empty",
+    "Finset.filter_filter",
+    "Finset.filter_insert",
+    "Finset.filter_mem_eq_inter",
+    "Finset.filter_mem_eq_of_subset",
+    "Finset.filter_subset",
+    "Finset.filter_true_of_mem",
+    "Finset.fintype",
+    "Finset.image",
+    "Finset.image_subset_image",
+    "Finset.induction_on",
+    "Finset.inhabitedFinset",
+    "Finset.insert_union",
+    "Finset.instEmptyCollection",
+    "Finset.instInsert",
+    "Finset.instInter",
+    "Finset.instOrderBot",
+    "Finset.instPartialOrder",
+    "Finset.instSDiff",
+    "Finset.instSProd",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.instUnion",
+    "Finset.instUsesSetNotationForOrder",
+    "Finset.inter_eq_right",
+    "Finset.le_card_iff_exists_subset_card",
+    "Finset.mem_Icc",
+    "Finset.mem_Icc._simp_1",
+    "Finset.mem_erase",
+    "Finset.mem_erase._simp_1",
+    "Finset.mem_filter",
+    "Finset.mem_filter._simp_1",
+    "Finset.mem_image",
+    "Finset.mem_image_of_mem",
+    "Finset.mem_insert",
+    "Finset.mem_insert._simp_1",
+    "Finset.mem_insert_of_mem",
+    "Finset.mem_insert_self",
+    "Finset.mem_inter._simp_1",
+    "Finset.mem_of_mem_erase",
+    "Finset.mem_powerset",
+    "Finset.mem_product",
+    "Finset.mem_product._simp_1",
+    "Finset.mem_range",
+    "Finset.mem_range._simp_1",
+    "Finset.mem_sdiff",
+    "Finset.mem_sdiff._simp_1",
+    "Finset.mem_singleton",
+    "Finset.mem_singleton._simp_1",
+    "Finset.mem_singleton_self",
+    "Finset.mem_union",
+    "Finset.mem_union._simp_1",
+    "Finset.mem_union_left",
+    "Finset.mem_union_right",
+    "Finset.mem_univ",
+    "Finset.mem_univ._simp_1",
+    "Finset.mul_sum",
+    "Finset.ne_of_mem_erase",
+    "Finset.notMem_empty",
+    "Finset.notMem_empty._simp_1",
+    "Finset.pair_comm",
+    "Finset.powerset",
+    "Finset.pred_card_le_card_erase",
+    "Finset.range",
+    "Finset.single_le_sum",
+    "Finset.singleton_subset_iff",
+    "Finset.singleton_subset_iff._simp_1",
+    "Finset.subset_insert",
+    "Finset.subset_insert._simp_1",
+    "Finset.subset_union_left",
+    "Finset.subset_univ",
+    "Finset.subset_univ._simp_1",
+    "Finset.sum",
+    "Finset.sum_add_distrib",
+    "Finset.sum_boole",
+    "Finset.sum_comm",
+    "Finset.sum_congr",
+    "Finset.sum_const",
+    "Finset.sum_const_zero",
+    "Finset.sum_eq_single",
+    "Finset.sum_eq_zero",
+    "Finset.sum_eq_zero_iff_of_nonpos",
+    "Finset.sum_filter",
+    "Finset.sum_filter_add_sum_filter_not",
+    "Finset.sum_insert",
+    "Finset.sum_ite_eq'",
+    "Finset.sum_le_sum",
+    "Finset.sum_lt_sum",
+    "Finset.sum_neg_distrib",
+    "Finset.sum_nonneg",
+    "Finset.sum_pair",
+    "Finset.sum_pos",
+    "Finset.sum_sdiff",
+    "Finset.sum_singleton",
+    "Finset.sum_sub_distrib",
+    "Finset.sum_subset",
+    "Finset.sum_union",
+    "Finset.sum_union_inter",
+    "Finset.union_empty",
+    "Finset.union_insert",
+    "Finset.union_sdiff_of_subset",
+    "Finset.union_singleton",
+    "Finset.union_subset",
+    "Finset.univ",
+    "Finset.univ_inter",
+    "Finset.univ_nonempty",
+    "Fintype",
+    "Fintype.card",
+    "Fintype.card_fin",
+    "Fintype.decidableExistsFintype",
+    "Fintype.decidableForallFintype",
+    "Fintype.equivFin",
+    "Function.update",
+    "Function.update_of_ne",
+    "Function.update_self",
+    "GT.gt",
+    "HAdd",
+    "HAdd.hAdd",
+    "HDiv.hDiv",
+    "HEq",
+    "HEq.refl",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSMul.hSMul",
+    "HSub",
+    "HSub.hSub",
+    "HasDistribNeg.toInvolutiveNeg",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.of_eq",
+    "Iff.rfl",
+    "Iff.symm",
+    "Insert.insert",
+    "Int",
+    "Int.add_one_le_iff",
+    "Int.add_one_le_of_lt",
+    "Int.card_Icc",
+    "Int.ctorIdx",
+    "Int.decLe",
+    "Int.decLt",
+    "Int.decidableDvd",
+    "Int.emod_def",
+    "Int.emod_eq_zero_of_dvd",
+    "Int.emod_pos_of_not_dvd",
+    "Int.euclideanDomain",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddCommMonoid",
+    "Int.instAddCommSemigroup",
+    "Int.instAddGroup",
+    "Int.instAddLeftMono",
+    "Int.instAddMonoid",
+    "Int.instCharZero",
+    "Int.instCommRing",
+    "Int.instCommSemiring",
+    "Int.instConditionallyCompleteLinearOrder",
+    "Int.instDecidableEq",
+    "Int.instDecidablePredEven",
+    "Int.instDecidablePredOdd",
+    "Int.instDiv",
+    "Int.instIsOrderedAddMonoid",
+    "Int.instIsStrictOrderedRing",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instLinearOrder",
+    "Int.instLocallyFiniteOrder",
+    "Int.instMax",
+    "Int.instMin",
+    "Int.instMod",
+    "Int.instMonoid",
+    "Int.instMul",
+    "Int.instNeZeroOfNatOfNat",
+    "Int.instNegInt",
+    "Int.instNontrivial",
+    "Int.instPredSubOrder",
+    "Int.instRing",
+    "Int.instSemiring",
+    "Int.instStarOrderedRing",
+    "Int.instStarRing",
+    "Int.instSub",
+    "Int.instTransLe",
+    "Int.instZeroLEOneClass",
+    "Int.lt_mul_ediv_self_add",
+    "Int.lt_or_gt_of_ne",
+    "Int.max_def",
+    "Int.min_def",
+    "Int.mul_ediv_self_le",
+    "Int.natAbs",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_emod",
+    "Int.natCast_mul",
+    "Int.natCast_natAbs",
+    "Int.natCast_nonneg",
+    "Int.negOfNat",
+    "Int.not_even_iff_odd",
+    "Int.not_odd_iff_even",
+    "Int.not_odd_zero._simp_1",
+    "Int.ofNat",
+    "Int.ofNat_lt._simp_2",
+    "Int.rawCast",
+    "Int.sign",
+    "Int.sign_mul_natAbs",
+    "Int.sign_trichotomy",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg._simp_1",
+    "Int.sub_nonneg_of_le",
+    "Int.toNat",
+    "Int.toNat_eq_max",
+    "Int.toNat_of_nonneg",
+    "Inter.inter",
+    "InvolutiveNeg.toNeg",
+    "IsEmpty.forall_iff._simp_1",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsLeftCancelAdd.addLeftStrictMono_of_addLeftMono",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsOrderedCancelAddMonoid.toAddLeftReflectLE",
+    "IsRightCancelAdd.addRightStrictMono_of_addRightMono",
+    "IsStrictOrderedRing.toIsOrderedCancelAddMonoid",
+    "LE.le",
+    "LE.le.trans",
+    "LE.ofSetLike",
+    "LT.lt",
+    "Lattice",
+    "Lattice.toSemilatticeInf",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.or_not_not_of_not_and",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.lt_of_not_le",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.neg_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_min",
+    "Lean.Omega.Int.ofNat_natAbs",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.ofNat_sub_sub",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instNeg",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.neg_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.and_not_not_of_not_or",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.ite_disjunction",
+    "Lean.Omega.tidy_sat",
+    "Left.neg_nonpos_iff._simp_1",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "List",
+    "List.cons",
+    "List.decidableBAll",
+    "List.instDecidableMemOfLawfulBEq",
+    "List.instMembership",
+    "List.map",
+    "List.mem_cons",
+    "List.mem_cons._simp_1",
+    "List.mem_map._simp_1",
+    "List.nil",
+    "List.not_mem_nil._simp_1",
+    "LocallyFiniteOrder",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_eq_true",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_eq_false",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Tactic.Linarith.add_lt_of_neg_of_le",
+    "Mathlib.Tactic.Linarith.eq_of_not_lt_of_not_gt",
+    "Mathlib.Tactic.Linarith.lt_irrefl",
+    "Mathlib.Tactic.Linarith.lt_of_lt_of_eq",
+    "Mathlib.Tactic.Linarith.mul_neg",
+    "Mathlib.Tactic.Linarith.mul_nonpos",
+    "Mathlib.Tactic.Linarith.sub_nonpos_of_le",
+    "Mathlib.Tactic.Linarith.zero_lt_one",
+    "Mathlib.Tactic.Push.not_and_eq",
+    "Mathlib.Tactic.Push.not_exists._simp_1",
+    "Mathlib.Tactic.Push.not_forall_eq",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Mathlib.Tactic.RingNF.nat_rawCast_1",
+    "Max.max",
+    "Membership.mem",
+    "Min.min",
+    "Monoid.toNPow",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toZero",
+    "MulZeroOneClass.toMulOneClass",
+    "NPow.toPow",
+    "NSMul.toSMul",
+    "Nat",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_inj._simp_1",
+    "Nat.cast_ite",
+    "Nat.cast_le._simp_1",
+    "Nat.cast_mul",
+    "Nat.cast_mul._simp_1",
+    "Nat.cast_nonneg'",
+    "Nat.cast_nonneg._simp_1",
+    "Nat.cast_one",
+    "Nat.cast_sub",
+    "Nat.cast_sum",
+    "Nat.cast_zero",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.find",
+    "Nat.find_min",
+    "Nat.find_min'",
+    "Nat.find_spec",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCharZero",
+    "Nat.instCommSemiring",
+    "Nat.instDecidablePredEven",
+    "Nat.instDecidablePredOdd",
+    "Nat.instDiv",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instIsOrderedCancelAddMonoid",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instLocallyFiniteOrder",
+    "Nat.instMod",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNoMaxOrder",
+    "Nat.instOne",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemiring",
+    "Nat.instSuccAddOrder",
+    "Nat.instZeroLEOneClass",
+    "Nat.le_of_not_lt",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.not_even_iff_odd",
+    "Nat.not_lt_zero",
+    "Nat.not_odd_iff_even",
+    "Nat.not_odd_zero._simp_1",
+    "Nat.one_le_cast._simp_1",
+    "Nat.one_le_ofNat._simp_1",
+    "Nat.one_lt_cast._simp_1",
+    "Nat.pos_of_ne_zero",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.strong_induction_on",
+    "Nat.succ_ne_self._simp_1",
+    "NatCast",
+    "Ne",
+    "Ne.symm",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalCommRing.toNonUnitalCommSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalCommSemiring.toNonUnitalSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocCommSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocCommSemiring.toCommMagma",
+    "NonUnitalNonAssocRing.toHasDistribNeg",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toAddCommMonoid",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "NonUnitalSemiring.toSemigroupWithZero",
+    "Nonempty.casesOn",
+    "Nonempty.intro",
+    "Nonempty.some",
+    "Not",
+    "Not.intro",
+    "OMA.S_arxiv_2201_02781.phi",
+    "Odd",
+    "Odd._proof_1",
+    "Odd.add_one",
+    "OfNat.ofNat",
+    "OfNat.ofNat_eq_ofNat._simp_1",
+    "One.toOfNat1",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "Order.add_one_le_iff._simp_1",
+    "Order.le_sub_one_iff._simp_1",
+    "Order.lt_add_one_iff._simp_1",
+    "PartialOrder.toPreorder",
+    "Pi.instSubsingleton",
+    "Preorder",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.casesOn",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.snd",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "SDiff.sdiff",
+    "SProd.sprod",
+    "SemigroupWithZero.toSemigroup",
+    "SemilatticeInf.toPartialOrder",
+    "Semiring.toMonoid",
+    "Semiring.toNonAssocSemiring",
+    "Set",
+    "Set.instMembership",
+    "SetLike.coe",
+    "SetLike.instMembership",
+    "SimpleGraph",
+    "SimpleGraph.Adj",
+    "SimpleGraph.Adj.ne",
+    "SimpleGraph.Adj.reachable",
+    "SimpleGraph.Adj.symm",
+    "SimpleGraph.Connected",
+    "SimpleGraph.Connected.preconnected",
+    "SimpleGraph.Dart",
+    "SimpleGraph.Dart.adj",
+    "SimpleGraph.Dart.casesOn",
+    "SimpleGraph.Dart.edge",
+    "SimpleGraph.Dart.edge.eq_1",
+    "SimpleGraph.Dart.mk",
+    "SimpleGraph.Dart.toProd",
+    "SimpleGraph.Path",
+    "SimpleGraph.Reachable",
+    "SimpleGraph.Reachable.mono",
+    "SimpleGraph.Reachable.refl",
+    "SimpleGraph.Reachable.rfl._simp_1",
+    "SimpleGraph.Reachable.symm",
+    "SimpleGraph.Reachable.trans",
+    "SimpleGraph.Walk",
+    "SimpleGraph.Walk.IsPath",
+    "SimpleGraph.Walk.Nil",
+    "SimpleGraph.Walk.Nil.eq",
+    "SimpleGraph.Walk.Nil.nil",
+    "SimpleGraph.Walk.adj_getVert_succ",
+    "SimpleGraph.Walk.adj_of_mem_edges",
+    "SimpleGraph.Walk.adj_penultimate",
+    "SimpleGraph.Walk.adj_snd",
+    "SimpleGraph.Walk.append",
+    "SimpleGraph.Walk.below",
+    "SimpleGraph.Walk.brecOn",
+    "SimpleGraph.Walk.casesOn",
+    "SimpleGraph.Walk.cons",
+    "SimpleGraph.Walk.cons_isPath_iff",
+    "SimpleGraph.Walk.copy",
+    "SimpleGraph.Walk.dart_fst_mem_support_of_mem_darts",
+    "SimpleGraph.Walk.dart_snd_mem_support_of_mem_darts",
+    "SimpleGraph.Walk.darts",
+    "SimpleGraph.Walk.drop",
+    "SimpleGraph.Walk.drop_length",
+    "SimpleGraph.Walk.edges",
+    "SimpleGraph.Walk.edges.eq_1",
+    "SimpleGraph.Walk.end_mem_support",
+    "SimpleGraph.Walk.eq_nil_iff_nil",
+    "SimpleGraph.Walk.fst_mem_support_of_mem_edges",
+    "SimpleGraph.Walk.getVert",
+    "SimpleGraph.Walk.getVert_length",
+    "SimpleGraph.Walk.getVert_zero",
+    "SimpleGraph.Walk.instDecidableIsPathOfDecidableEq",
+    "SimpleGraph.Walk.instDecidableNil",
+    "SimpleGraph.Walk.isPath_iff_nil",
+    "SimpleGraph.Walk.length",
+    "SimpleGraph.Walk.length_append",
+    "SimpleGraph.Walk.length_copy",
+    "SimpleGraph.Walk.nil",
+    "SimpleGraph.Walk.penultimate",
+    "SimpleGraph.Walk.penultimate_cons_of_not_nil",
+    "SimpleGraph.Walk.rec",
+    "SimpleGraph.Walk.snd",
+    "SimpleGraph.Walk.start_mem_support",
+    "SimpleGraph.Walk.support",
+    "SimpleGraph.Walk.take",
+    "SimpleGraph.Walk.take_length",
+    "SimpleGraph.Walk.toPath",
+    "SimpleGraph.instDecidableRelReachable",
+    "SimpleGraph.instLE",
+    "SimpleGraph.mk",
+    "SimpleGraph.ne_of_adj",
+    "Singleton.singleton",
+    "StarOrderedRing.toIsOrderedRing",
+    "Std.Irrefl",
+    "Std.Irrefl.mk",
+    "Std.Symm",
+    "Std.Symm.mk",
+    "Std.le_refl._simp_1",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toNeg",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "Subsingleton.elim",
+    "SubtractionCommMonoid",
+    "SubtractionCommMonoid.toAddCommMonoid",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Subtype",
+    "Subtype.casesOn",
+    "Subtype.mk",
+    "Sym2",
+    "Sym2.eq_iff",
+    "Sym2.eq_swap",
+    "Sym2.instDecidableEq",
+    "Sym2.instSetLike",
+    "Sym2.lift",
+    "Sym2.mem_iff",
+    "Sym2.mem_mk_left",
+    "Sym2.mem_mk_right",
+    "Sym2.mk",
+    "Trans.trans",
+    "True",
+    "True.intro",
+    "Union.union",
+    "Zero.toOfNat0",
+    "abs",
+    "abs_eq",
+    "abs_le",
+    "abs_neg",
+    "abs_one",
+    "abs_zero",
+    "absurd",
+    "addRightReflectLE_of_addLeftReflectLE",
+    "add_comm",
+    "add_lt_iff_neg_left._simp_1",
+    "add_neg_cancel",
+    "add_neg_cancel_right",
+    "add_sub_cancel_right",
+    "add_zero",
+    "and_comm",
+    "and_false",
+    "and_self",
+    "and_true",
+    "binderNameHint",
+    "cast",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "contravariant_lt_of_covariant_le",
+    "covariant_swap_add_of_covariant_add",
+    "dite",
+    "eq_false",
+    "eq_false'",
+    "eq_false_of_decide",
+    "eq_iff_iff._simp_1",
+    "eq_of_heq",
+    "eq_self",
+    "eq_true",
+    "eq_true_of_decide",
+    "false_and",
+    "forall_congr",
+    "forall_eq_or_imp",
+    "forall_prop_decidable",
+    "funext",
+    "ge_iff_le._simp_1",
+    "gt_iff_lt._simp_1",
+    "id",
+    "if_false",
+    "if_neg",
+    "if_pos",
+    "if_true",
+    "iff_false",
+    "iff_self",
+    "iff_true",
+    "imp_false._simp_1",
+    "implies_congr",
+    "implies_true",
+    "inferInstance",
+    "instAddNat",
+    "instBEqOfDecidableEq",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqFin",
+    "instDecidableEqNat",
+    "instDecidableFalse",
+    "instDecidableIff",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDecidableTrue",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instHAdd",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSMul",
+    "instHSub",
+    "instIsEmptyFalse",
+    "instIsLeftCancelAddOfAddLeftReflectLE",
+    "instIsRightCancelAddOfAddRightReflectLE",
+    "instLENat",
+    "instLTNat",
+    "instLatticeInt",
+    "instLawfulBEq",
+    "instMinNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instNeZeroNatHAdd_1",
+    "instNoMinOrderOfNontrivial",
+    "instNonemptyOfInhabited",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instReflLe",
+    "instSubNat",
+    "instSubsingletonDecidable",
+    "instTransEq_1",
+    "ite",
+    "ite.congr_simp",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "ite_eq_right_iff._simp_1",
+    "ite_self",
+    "le_of_le_of_eq",
+    "le_of_not_gt",
+    "le_refl",
+    "le_rfl",
+    "le_trans",
+    "lt_trichotomy",
+    "mul_comm",
+    "mul_neg",
+    "mul_one",
+    "neg_add_cancel",
+    "neg_eq_zero",
+    "neg_le_self_iff._simp_1",
+    "neg_neg",
+    "neg_neg_of_pos",
+    "neg_zero",
+    "noConfusion_of_Nat",
+    "not_and",
+    "not_and._simp_1",
+    "not_false_eq_true",
+    "not_le._simp_1",
+    "not_lt_of_gt",
+    "not_or",
+    "not_or._simp_1",
+    "not_or._simp_2",
+    "not_true",
+    "not_true_eq_false",
+    "nsmul_eq_mul",
+    "odd_one",
+    "odd_one._simp_1",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_ne_zero._simp_1",
+    "or_false",
+    "or_self",
+    "or_true",
+    "pow_one",
+    "propext",
+    "rfl",
+    "semigroupDvd",
+    "sub_add_cancel_left",
+    "sub_eq_iff_eq_add'",
+    "sub_eq_zero_of_eq",
+    "sub_lt_sub_iff_right._simp_1",
+    "sub_self",
+    "sub_sub_cancel",
+    "sub_zero",
+    "subset_refl",
+    "trivial",
+    "true_and",
+    "true_or",
+    "zero_add",
+    "zero_le._simp_1",
+    "zero_le_one",
+    "zero_le_one._simp_1",
+    "zero_sub"
+  ]
+}
