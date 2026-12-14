@@ -1,0 +1,5460 @@
+{
+  "proofId": "oeis-a235146",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.disproof",
+  "nodes": [
+    {
+      "id": "A235146Bridge.Base",
+      "kind": "def",
+      "statement": "ℕ → Prop",
+      "deps": []
+    },
+    {
+      "id": "A235146Bridge.Good",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Prop",
+      "deps": [
+        "A235146Bridge.Base"
+      ]
+    },
+    {
+      "id": "A235146Bridge.bad_child",
+      "kind": "theorem",
+      "statement": "∀ {h p : ℕ}, Nat.Prime p → ¬Good (h + 1) p → ∃ q ∈ (revbits p).primeFactors, Nat.Prime q ∧ Odd q ∧ q < p ∧ ¬Good h q",
+      "deps": [
+        "A235146Bridge.Base",
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Bridge.revbits_lt_twice",
+        "A235146Bridge.revbits_odd"
+      ]
+    },
+    {
+      "id": "A235146Bridge.bad_factor",
+      "kind": "theorem",
+      "statement": "∀ {h k : ℕ}, h < A235145 k → ∃ p ∈ k.primeFactors, Nat.Prime p ∧ p ≤ k ∧ ¬Good h p",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.goodDecidable",
+        "A235146Bridge.preperiod_le"
+      ]
+    },
+    {
+      "id": "A235146Bridge.base_of_rev_prime",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ}, Nat.Prime p → Nat.Prime (revbits p) → Base p",
+      "deps": [
+        "A235146Bridge.Base",
+        "A235146Bridge.reversal_involutive"
+      ]
+    },
+    {
+      "id": "A235146Bridge.base_period",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ}, Nat.Prime p → Base p → A235027^[2] p = p",
+      "deps": [
+        "A235146Bridge.Base",
+        "A235146Bridge.map_prime"
+      ]
+    },
+    {
+      "id": "A235146Bridge.combine",
+      "kind": "theorem",
+      "statement": "∀ (h k : ℕ), (∀ p ∈ k.primeFactors, A235027^[h + 2] p = A235027^[h] p) → A235027^[h + 2] k = A235027^[h] k",
+      "deps": [
+        "A235146Bridge.iterHom",
+        "A235146Bridge.iterHom_apply"
+      ]
+    },
+    {
+      "id": "A235146Bridge.goodDecidable",
+      "kind": "def",
+      "statement": "(h p : ℕ) → Decidable (Good h p)",
+      "deps": [
+        "A235146Bridge.Base",
+        "A235146Bridge.Good",
+        "A235146Bridge.instDecidableBase"
+      ]
+    },
+    {
+      "id": "A235146Bridge.hom",
+      "kind": "def",
+      "statement": "ℕ →* ℕ",
+      "deps": [
+        "A235146Bridge.map_mul"
+      ]
+    },
+    {
+      "id": "A235146Bridge.instDecidableBase",
+      "kind": "def",
+      "statement": "(p : ℕ) → Decidable (Base p)",
+      "deps": [
+        "A235146Bridge.Base"
+      ]
+    },
+    {
+      "id": "A235146Bridge.iterHom",
+      "kind": "def",
+      "statement": "ℕ → ℕ →* ℕ",
+      "deps": [
+        "A235146Bridge.hom"
+      ]
+    },
+    {
+      "id": "A235146Bridge.iterHom_apply",
+      "kind": "theorem",
+      "statement": "∀ (h k : ℕ), (iterHom h) k = A235027^[h] k",
+      "deps": [
+        "A235146Bridge.iterHom"
+      ]
+    },
+    {
+      "id": "A235146Bridge.map_mul",
+      "kind": "theorem",
+      "statement": "∀ (a b : ℕ), A235027 (a * b) = A235027 a * A235027 b",
+      "deps": []
+    },
+    {
+      "id": "A235146Bridge.map_prime",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ}, Nat.Prime p → A235027 p = if p = 2 then 2 else revbits p",
+      "deps": []
+    },
+    {
+      "id": "A235146Bridge.period_of_good",
+      "kind": "theorem",
+      "statement": "∀ (h k : ℕ), (∀ p ∈ k.primeFactors, Good h p) → A235027^[h + 2] k = A235027^[h] k",
+      "deps": [
+        "A235146Bridge.Base",
+        "A235146Bridge.Good",
+        "A235146Bridge.base_period",
+        "A235146Bridge.combine",
+        "A235146Bridge.map_prime"
+      ]
+    },
+    {
+      "id": "A235146Bridge.preperiod_le",
+      "kind": "theorem",
+      "statement": "∀ (h k : ℕ), (∀ p ∈ k.primeFactors, Good h p) → A235145 k ≤ h",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.period_of_good"
+      ]
+    },
+    {
+      "id": "A235146Bridge.revbits_bound",
+      "kind": "theorem",
+      "statement": "∀ {n k : ℕ}, n < 2 ^ k → revbits n < 2 ^ k",
+      "deps": []
+    },
+    {
+      "id": "A235146Bridge.revbits_lt_twice",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ}, n ≠ 0 → revbits n < 2 * n",
+      "deps": []
+    },
+    {
+      "id": "A235146Bridge.revbits_odd",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ}, n ≠ 0 → Odd (revbits n)",
+      "deps": []
+    },
+    {
+      "id": "A235146Bridge.reversal_involutive",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ}, Odd n → revbits (revbits n) = n",
+      "deps": []
+    },
+    {
+      "id": "A235146Chain.UpChain",
+      "kind": "other",
+      "statement": "ℕ → ℕ → Prop",
+      "deps": [
+        "A235146Chain.UpChain.base",
+        "A235146Chain.UpChain.step"
+      ]
+    },
+    {
+      "id": "A235146Chain.UpChain.base",
+      "kind": "other",
+      "statement": "∀ {p : ℕ}, Nat.Prime p → 19 ≤ p → A235146Chain.UpChain 0 p",
+      "deps": [
+        "A235146Chain.UpChain"
+      ]
+    },
+    {
+      "id": "A235146Chain.UpChain.step",
+      "kind": "other",
+      "statement": "∀ {d p q c : ℕ},\n  Nat.Prime p →\n    revbits (q * c) = p →\n      revbits p = q * c → 3 ≤ c → c % 2 = 1 → A235146Chain.UpChain d q → A235146Chain.UpChain (d + 1) p",
+      "deps": [
+        "A235146Chain.UpChain"
+      ]
+    },
+    {
+      "id": "A235146Chain.disproof_of_prime_check",
+      "kind": "theorem",
+      "statement": "(∀ p < 133819379, Nat.Prime p → A235146Chain.UpChain 8 p → Good 8 p) →\n  ¬∀ (n : ℕ), 1 ≤ n → ∀ (k : ℕ), IsLeast {k | A235145 k = n} k → Nat.Prime k ∧ ¬Nat.Prime (revbits k) ∧ k < A056539 k",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.goodDecidable",
+        "A235146Bridge.preperiod_le",
+        "A235146Chain.UpChain",
+        "A235146Chain.of_bad",
+        "A235146Counterexample.disproof_of_minimality"
+      ]
+    },
+    {
+      "id": "A235146Chain.of_bad",
+      "kind": "theorem",
+      "statement": "∀ {h p : ℕ}, Nat.Prime p → ¬Good h p → A235146Chain.UpChain h p",
+      "deps": [
+        "A235146Bridge.Base",
+        "A235146Bridge.Good",
+        "A235146Bridge.bad_child",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Bridge.instDecidableBase",
+        "A235146Bridge.revbits_odd",
+        "A235146Bridge.reversal_involutive",
+        "A235146Chain.UpChain",
+        "A235146Chain.UpChain.base",
+        "A235146Chain.UpChain.step"
+      ]
+    },
+    {
+      "id": "A235146Counterexample.comparison",
+      "kind": "theorem",
+      "statement": "A056539 133819379 < 133819379",
+      "deps": []
+    },
+    {
+      "id": "A235146Counterexample.disproof_of_minimality",
+      "kind": "theorem",
+      "statement": "(∀ k < 133819379, A235145 k ≠ 9) →\n  ¬∀ (n : ℕ), 1 ≤ n → ∀ (k : ℕ), IsLeast {k | A235145 k = n} k → Nat.Prime k ∧ ¬Nat.Prime (revbits k) ∧ k < A056539 k",
+      "deps": [
+        "A235146Counterexample.comparison",
+        "A235146Counterexample.preperiod"
+      ]
+    },
+    {
+      "id": "A235146Counterexample.map_mul",
+      "kind": "theorem",
+      "statement": "∀ (m n : ℕ), A235027 (m * n) = A235027 m * A235027 n",
+      "deps": []
+    },
+    {
+      "id": "A235146Counterexample.preperiod",
+      "kind": "theorem",
+      "statement": "A235145 133819379 = 9",
+      "deps": [
+        "A235146Counterexample.repeated_eq_fixed",
+        "A235146Counterexample.step_0",
+        "A235146Counterexample.step_1",
+        "A235146Counterexample.step_2",
+        "A235146Counterexample.step_3",
+        "A235146Counterexample.step_4",
+        "A235146Counterexample.step_5",
+        "A235146Counterexample.step_6",
+        "A235146Counterexample.step_7",
+        "A235146Counterexample.step_8",
+        "A235146Counterexample.step_9"
+      ]
+    },
+    {
+      "id": "A235146Counterexample.prime",
+      "kind": "theorem",
+      "statement": "Nat.Prime 133819379",
+      "deps": []
+    },
+    {
+      "id": "A235146Counterexample.prime_11",
+      "kind": "theorem",
+      "statement": "A235027 11 = 13",
+      "deps": [
+        "A235146Counterexample.prime_map"
+      ]
+    },
+    {
+      "id": "A235146Counterexample.prime_13",
+      "kind": "theorem",
+      "statement": "A235027 13 = 11",
+      "deps": [
+        "A235146Counterexample.prime_map"
+      ]
+    },
+    {
+      "id": "A235146Counterexample.prime_133819379",
+      "kind": "theorem",
+      "statement": "A235027 133819379 = 108969215",
+      "deps": [
+        "A235146Counterexample.prime_map"
+      ]
+    },
+    {
+      "id": "A235146Counterexample.prime_19",
+      "kind": "theorem",
+      "statement": "A235027 19 = 25",
+      "deps": [
+        "A235146Counterexample.prime_map"
+      ]
+    },
+    {
+      "id": "A235146Counterexample.prime_21793843",
+      "kind": "theorem",
+      "statement": "A235027 21793843 = 26763877",
+      "deps": [
+        "A235146Counterexample.prime_map"
+      ]
+    },
+    {
+      "id": "A235146Counterexample.prime_25253",
+      "kind": "theorem",
+      "statement": "A235027 25253 = 21155",
+      "deps": [
+        "A235146Counterexample.prime_map"
+      ]
+    },
+    {
+      "id": "A235146Counterexample.prime_379",
+      "kind": "theorem",
+      "statement": "A235027 379 = 445",
+      "deps": [
+        "A235146Counterexample.prime_map"
+      ]
+    },
+    {
+      "id": "A235146Counterexample.prime_3823411",
+      "kind": "theorem",
+      "statement": "A235027 3823411 = 3357335",
+      "deps": [
+        "A235146Counterexample.prime_map"
+      ]
+    },
+    {
+      "id": "A235146Counterexample.prime_4231",
+      "kind": "theorem",
+      "statement": "A235027 4231 = 7201",
+      "deps": [
+        "A235146Counterexample.prime_map"
+      ]
+    },
+    {
+      "id": "A235146Counterexample.prime_5",
+      "kind": "theorem",
+      "statement": "A235027 5 = 5",
+      "deps": [
+        "A235146Counterexample.prime_map"
+      ]
+    },
+    {
+      "id": "A235146Counterexample.prime_671467",
+      "kind": "theorem",
+      "statement": "A235027 671467 = 882629",
+      "deps": [
+        "A235146Counterexample.prime_map"
+      ]
+    },
+    {
+      "id": "A235146Counterexample.prime_7",
+      "kind": "theorem",
+      "statement": "A235027 7 = 7",
+      "deps": [
+        "A235146Counterexample.prime_map"
+      ]
+    },
+    {
+      "id": "A235146Counterexample.prime_80239",
+      "kind": "theorem",
+      "statement": "A235027 80239 = 126265",
+      "deps": [
+        "A235146Counterexample.prime_map"
+      ]
+    },
+    {
+      "id": "A235146Counterexample.prime_89",
+      "kind": "theorem",
+      "statement": "A235027 89 = 77",
+      "deps": [
+        "A235146Counterexample.prime_map"
+      ]
+    },
+    {
+      "id": "A235146Counterexample.prime_map",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ}, Nat.Prime p → p ≠ 2 → A235027 p = revbits p",
+      "deps": []
+    },
+    {
+      "id": "A235146Counterexample.repeated_eq_fixed",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} (f : α → α) (x y : α) (M j m : ℕ), 0 < m → f^[M] x = y → f y = y → f^[j + m] x = f^[j] x → f^[j] x = y",
+      "deps": []
+    },
+    {
+      "id": "A235146Counterexample.reversal",
+      "kind": "theorem",
+      "statement": "revbits 133819379 = 108969215",
+      "deps": []
+    },
+    {
+      "id": "A235146Counterexample.reversed_composite",
+      "kind": "theorem",
+      "statement": "¬Nat.Prime (revbits 133819379)",
+      "deps": [
+        "A235146Counterexample.reversal"
+      ]
+    },
+    {
+      "id": "A235146Counterexample.run_reversal",
+      "kind": "theorem",
+      "statement": "A056539 133819379 = 108969215",
+      "deps": []
+    },
+    {
+      "id": "A235146Counterexample.step_0",
+      "kind": "theorem",
+      "statement": "A235027 133819379 = 108969215",
+      "deps": [
+        "A235146Counterexample.prime_133819379"
+      ]
+    },
+    {
+      "id": "A235146Counterexample.step_1",
+      "kind": "theorem",
+      "statement": "A235027 108969215 = 133819385",
+      "deps": [
+        "A235146Counterexample.map_mul",
+        "A235146Counterexample.prime_21793843",
+        "A235146Counterexample.prime_5"
+      ]
+    },
+    {
+      "id": "A235146Counterexample.step_2",
+      "kind": "theorem",
+      "statement": "A235027 133819385 = 117506725",
+      "deps": [
+        "A235146Counterexample.map_mul",
+        "A235146Counterexample.prime_3823411",
+        "A235146Counterexample.prime_5",
+        "A235146Counterexample.prime_7"
+      ]
+    },
+    {
+      "id": "A235146Counterexample.step_3",
+      "kind": "theorem",
+      "statement": "A235027 117506725 = 154460075",
+      "deps": [
+        "A235146Counterexample.map_mul",
+        "A235146Counterexample.prime_5",
+        "A235146Counterexample.prime_671467",
+        "A235146Counterexample.prime_7"
+      ]
+    },
+    {
+      "id": "A235146Counterexample.step_4",
+      "kind": "theorem",
+      "statement": "A235027 154460075 = 287252875",
+      "deps": [
+        "A235146Counterexample.map_mul",
+        "A235146Counterexample.prime_11",
+        "A235146Counterexample.prime_5",
+        "A235146Counterexample.prime_7",
+        "A235146Counterexample.prime_80239"
+      ]
+    },
+    {
+      "id": "A235146Counterexample.step_5",
+      "kind": "theorem",
+      "statement": "A235027 287252875 = 203616875",
+      "deps": [
+        "A235146Counterexample.map_mul",
+        "A235146Counterexample.prime_13",
+        "A235146Counterexample.prime_25253",
+        "A235146Counterexample.prime_5",
+        "A235146Counterexample.prime_7"
+      ]
+    },
+    {
+      "id": "A235146Counterexample.step_6",
+      "kind": "theorem",
+      "statement": "A235027 203616875 = 409556875",
+      "deps": [
+        "A235146Counterexample.map_mul",
+        "A235146Counterexample.prime_11",
+        "A235146Counterexample.prime_4231",
+        "A235146Counterexample.prime_5",
+        "A235146Counterexample.prime_7"
+      ]
+    },
+    {
+      "id": "A235146Counterexample.step_7",
+      "kind": "theorem",
+      "statement": "A235027 409556875 = 535390625",
+      "deps": [
+        "A235146Counterexample.map_mul",
+        "A235146Counterexample.prime_13",
+        "A235146Counterexample.prime_19",
+        "A235146Counterexample.prime_379",
+        "A235146Counterexample.prime_5",
+        "A235146Counterexample.prime_7"
+      ]
+    },
+    {
+      "id": "A235146Counterexample.step_8",
+      "kind": "theorem",
+      "statement": "A235027 535390625 = 547421875",
+      "deps": [
+        "A235146Counterexample.map_mul",
+        "A235146Counterexample.prime_11",
+        "A235146Counterexample.prime_5",
+        "A235146Counterexample.prime_7",
+        "A235146Counterexample.prime_89"
+      ]
+    },
+    {
+      "id": "A235146Counterexample.step_9",
+      "kind": "theorem",
+      "statement": "A235027 547421875 = 547421875",
+      "deps": [
+        "A235146Counterexample.map_mul",
+        "A235146Counterexample.prime_11",
+        "A235146Counterexample.prime_13",
+        "A235146Counterexample.prime_5",
+        "A235146Counterexample.prime_7"
+      ]
+    },
+    {
+      "id": "A235146Enumeration.allBefore",
+      "kind": "def",
+      "statement": "(ℕ → Bool) → ℕ → Bool",
+      "deps": [
+        "A235146Enumeration.allBlock"
+      ]
+    },
+    {
+      "id": "A235146Enumeration.allBlock",
+      "kind": "def",
+      "statement": "(ℕ → Bool) → ℕ → ℕ → Bool",
+      "deps": []
+    },
+    {
+      "id": "A235146Enumeration.cap",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "A235146Enumeration.cap_lt_pow",
+      "kind": "theorem",
+      "statement": "∀ {r : ℕ}, r < 8 → A235146Enumeration.cap r < 2 ^ (27 - 2 * r)",
+      "deps": [
+        "A235146Enumeration.cap"
+      ]
+    },
+    {
+      "id": "A235146Enumeration.leaf_of_chain",
+      "kind": "theorem",
+      "statement": "∀ (rev : ℕ → ℕ) (leaf : ℕ → Bool),\n  (∀ n < 2 ^ 27, rev n = revbits n) →\n    (∀ (q : ℕ),\n        Nat.Prime q → q % 2 = 1 → 19 ≤ q → q ≤ A235146Enumeration.cap 8 → A235146Enumeration.scan rev leaf 8 q = true) →\n      ∀ {p : ℕ}, A235146Chain.UpChain 8 p → p ≤ A235146Enumeration.cap 0 → leaf p = true",
+      "deps": [
+        "A235146Bridge.revbits_bound",
+        "A235146Chain.UpChain",
+        "A235146Chain.UpChain.base",
+        "A235146Chain.UpChain.step",
+        "A235146Enumeration.cap",
+        "A235146Enumeration.cap_lt_pow",
+        "A235146Enumeration.next_cap",
+        "A235146Enumeration.of_allBefore",
+        "A235146Enumeration.possible",
+        "A235146Enumeration.possible_of_prime",
+        "A235146Enumeration.scan",
+        "A235146ReverseThree.cofactor_ge_five"
+      ]
+    },
+    {
+      "id": "A235146Enumeration.next_cap",
+      "kind": "theorem",
+      "statement": "∀ {r : ℕ}, r < 8 → A235146Enumeration.cap (r + 1) = (2 ^ (27 - 2 * r) - 1) / 5",
+      "deps": [
+        "A235146Enumeration.cap"
+      ]
+    },
+    {
+      "id": "A235146Enumeration.of_allBefore",
+      "kind": "theorem",
+      "statement": "∀ {test : ℕ → Bool} {n i : ℕ}, A235146Enumeration.allBefore test n = true → i < n → test i = true",
+      "deps": [
+        "A235146Enumeration.allBefore",
+        "A235146Enumeration.of_allBlock"
+      ]
+    },
+    {
+      "id": "A235146Enumeration.of_allBlock",
+      "kind": "theorem",
+      "statement": "∀ {test : ℕ → Bool} {h start : ℕ},\n  A235146Enumeration.allBlock test h start = true → ∀ {i : ℕ}, start ≤ i → i < start + 2 ^ h → test i = true",
+      "deps": [
+        "A235146Enumeration.allBlock"
+      ]
+    },
+    {
+      "id": "A235146Enumeration.possible",
+      "kind": "def",
+      "statement": "ℕ → Bool",
+      "deps": [
+        "A235146Enumeration.smallPrimes",
+        "A235146Enumeration.wheel"
+      ]
+    },
+    {
+      "id": "A235146Enumeration.possible_of_prime",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ}, Nat.Prime p → A235146Enumeration.possible p = true",
+      "deps": [
+        "A235146Enumeration.possible",
+        "A235146Enumeration.smallPrimes",
+        "A235146Enumeration.wheel"
+      ]
+    },
+    {
+      "id": "A235146Enumeration.scan",
+      "kind": "def",
+      "statement": "(ℕ → ℕ) → (ℕ → Bool) → ℕ → ℕ → Bool",
+      "deps": [
+        "A235146Enumeration.allBefore",
+        "A235146Enumeration.cap",
+        "A235146Enumeration.possible"
+      ]
+    },
+    {
+      "id": "A235146Enumeration.smallPrimes",
+      "kind": "def",
+      "statement": "List ℕ",
+      "deps": []
+    },
+    {
+      "id": "A235146Enumeration.wheel",
+      "kind": "def",
+      "statement": "ℕ",
+      "deps": []
+    },
+    {
+      "id": "A235146Fast.byte",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "A235146Fast.byteTable"
+      ]
+    },
+    {
+      "id": "A235146Fast.byteTable",
+      "kind": "def",
+      "statement": "ℕ",
+      "deps": []
+    },
+    {
+      "id": "A235146Fast.byte_eq",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), A235146Fast.byte n = A235146Fast.fixed 8 n",
+      "deps": [
+        "A235146Fast.byte",
+        "A235146Fast.byteTable",
+        "A235146Fast.fixed",
+        "A235146Fast.fixed_mod"
+      ]
+    },
+    {
+      "id": "A235146Fast.fixed",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "A235146Fast.fixed_add",
+      "kind": "theorem",
+      "statement": "∀ (a b n : ℕ), A235146Fast.fixed (a + b) n = A235146Fast.fixed a n * 2 ^ b + A235146Fast.fixed b (n / 2 ^ a)",
+      "deps": [
+        "A235146Fast.fixed"
+      ]
+    },
+    {
+      "id": "A235146Fast.fixed_digits",
+      "kind": "theorem",
+      "statement": "∀ (l : List ℕ), (∀ a ∈ l, a < 2) → A235146Fast.fixed l.length (Nat.ofDigits 2 l) = Nat.ofDigits 2 l.reverse",
+      "deps": [
+        "A235146Fast.fixed"
+      ]
+    },
+    {
+      "id": "A235146Fast.fixed_mod",
+      "kind": "theorem",
+      "statement": "∀ (w n : ℕ), A235146Fast.fixed w (n % 2 ^ w) = A235146Fast.fixed w n",
+      "deps": [
+        "A235146Fast.fixed"
+      ]
+    },
+    {
+      "id": "A235146Fast.fixed_zero",
+      "kind": "theorem",
+      "statement": "∀ (w : ℕ), A235146Fast.fixed w 0 = 0",
+      "deps": [
+        "A235146Fast.fixed"
+      ]
+    },
+    {
+      "id": "A235146Fast.reverse",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "A235146Fast.word"
+      ]
+    },
+    {
+      "id": "A235146Fast.reverse_eq",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ}, n < 2 ^ 27 → A235146Fast.reverse n = revbits n",
+      "deps": [
+        "A235146Fast.fixed",
+        "A235146Fast.fixed_add",
+        "A235146Fast.fixed_digits",
+        "A235146Fast.fixed_zero",
+        "A235146Fast.reverse",
+        "A235146Fast.word",
+        "A235146Fast.word_eq"
+      ]
+    },
+    {
+      "id": "A235146Fast.word",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "A235146Fast.byte"
+      ]
+    },
+    {
+      "id": "A235146Fast.word_eq",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), A235146Fast.word n = A235146Fast.fixed 32 n",
+      "deps": [
+        "A235146Fast.byte",
+        "A235146Fast.byte_eq",
+        "A235146Fast.fixed",
+        "A235146Fast.fixed_add",
+        "A235146Fast.word"
+      ]
+    },
+    {
+      "id": "A235146Leaves.binary_pow",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) {M : Type u_1} [inst : Monoid M] (a : M), npowBinRec n a = a ^ n",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.g0_23",
+      "kind": "theorem",
+      "statement": "Good 0 23",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p23",
+        "A235146Leaves.p29"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g0_37",
+      "kind": "theorem",
+      "statement": "Good 0 37",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p37",
+        "A235146Leaves.p41"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g0_41",
+      "kind": "theorem",
+      "statement": "Good 0 41",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p37",
+        "A235146Leaves.p41"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g0_5",
+      "kind": "theorem",
+      "statement": "Good 0 5",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p5"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g1_103",
+      "kind": "theorem",
+      "statement": "Good 1 103",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g0_23",
+        "A235146Leaves.g0_5",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p23",
+        "A235146Leaves.p5"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g1_157",
+      "kind": "theorem",
+      "statement": "Good 1 157",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g0_37",
+        "A235146Leaves.g0_5",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p37",
+        "A235146Leaves.p5"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g1_179",
+      "kind": "theorem",
+      "statement": "Good 1 179",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g0_41",
+        "A235146Leaves.g0_5",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p41",
+        "A235146Leaves.p5"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g1_5",
+      "kind": "theorem",
+      "statement": "Good 1 5",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p5"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g1_7",
+      "kind": "theorem",
+      "statement": "Good 1 7",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p7"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g2_1019",
+      "kind": "theorem",
+      "statement": "Good 2 1019",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g1_179",
+        "A235146Leaves.g1_5",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p179",
+        "A235146Leaves.p5"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g2_11",
+      "kind": "theorem",
+      "statement": "Good 2 11",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p11",
+        "A235146Leaves.p13"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g2_547",
+      "kind": "theorem",
+      "statement": "Good 2 547",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g1_157",
+        "A235146Leaves.g1_5",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p157",
+        "A235146Leaves.p5"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g2_557",
+      "kind": "theorem",
+      "statement": "Good 2 557",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g1_103",
+        "A235146Leaves.g1_7",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p103",
+        "A235146Leaves.p7"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g2_7",
+      "kind": "theorem",
+      "statement": "Good 2 7",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p7"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g3_23",
+      "kind": "theorem",
+      "statement": "Good 3 23",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p23",
+        "A235146Leaves.p29"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g3_4157",
+      "kind": "theorem",
+      "statement": "Good 3 4157",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g2_11",
+        "A235146Leaves.g2_547",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p11",
+        "A235146Leaves.p547"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g3_47",
+      "kind": "theorem",
+      "statement": "Good 3 47",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p47",
+        "A235146Leaves.p61"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g3_5",
+      "kind": "theorem",
+      "statement": "Good 3 5",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p5"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g3_6011",
+      "kind": "theorem",
+      "statement": "Good 3 6011",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g2_1019",
+        "A235146Leaves.g2_7",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p1019",
+        "A235146Leaves.p7"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g3_7",
+      "kind": "theorem",
+      "statement": "Good 3 7",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p7"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g3_7933",
+      "kind": "theorem",
+      "statement": "Good 3 7933",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g2_11",
+        "A235146Leaves.g2_557",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p11",
+        "A235146Leaves.p557"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g4_103",
+      "kind": "theorem",
+      "statement": "Good 4 103",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g3_23",
+        "A235146Leaves.g3_5",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p23",
+        "A235146Leaves.p5"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g4_107",
+      "kind": "theorem",
+      "statement": "Good 4 107",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p107"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g4_1249",
+      "kind": "theorem",
+      "statement": "Good 4 1249",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g3_23",
+        "A235146Leaves.g3_47",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p23",
+        "A235146Leaves.p47"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g4_17",
+      "kind": "theorem",
+      "statement": "Good 4 17",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p17"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g4_17989",
+      "kind": "theorem",
+      "statement": "Good 4 17989",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g3_4157",
+        "A235146Leaves.g3_5",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p4157",
+        "A235146Leaves.p5"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g4_19",
+      "kind": "theorem",
+      "statement": "Good 4 19",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g3_5",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p5"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g4_29527",
+      "kind": "theorem",
+      "statement": "Good 4 29527",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g3_5",
+        "A235146Leaves.g3_6011",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p5",
+        "A235146Leaves.p6011"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g4_31",
+      "kind": "theorem",
+      "statement": "Good 4 31",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p31"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g4_36697",
+      "kind": "theorem",
+      "statement": "Good 4 36697",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g3_5",
+        "A235146Leaves.g3_7933",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p5",
+        "A235146Leaves.p7933"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g4_37",
+      "kind": "theorem",
+      "statement": "Good 4 37",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p37",
+        "A235146Leaves.p41"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g4_41",
+      "kind": "theorem",
+      "statement": "Good 4 41",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p37",
+        "A235146Leaves.p41"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g4_43",
+      "kind": "theorem",
+      "statement": "Good 4 43",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p43",
+        "A235146Leaves.p53"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g4_47653",
+      "kind": "theorem",
+      "statement": "Good 4 47653",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g3_6011",
+        "A235146Leaves.g3_7",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p6011",
+        "A235146Leaves.p7"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g4_5",
+      "kind": "theorem",
+      "statement": "Good 4 5",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p5"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g4_7",
+      "kind": "theorem",
+      "statement": "Good 4 7",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p7"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g5_11",
+      "kind": "theorem",
+      "statement": "Good 5 11",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p11",
+        "A235146Leaves.p13"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g5_113",
+      "kind": "theorem",
+      "statement": "Good 5 113",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p113",
+        "A235146Leaves.p71"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g5_13",
+      "kind": "theorem",
+      "statement": "Good 5 13",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p11",
+        "A235146Leaves.p13"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g5_1381",
+      "kind": "theorem",
+      "statement": "Good 5 1381",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g4_31",
+        "A235146Leaves.g4_43",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p31",
+        "A235146Leaves.p43"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g5_161047",
+      "kind": "theorem",
+      "statement": "Good 5 161047",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g4_47653",
+        "A235146Leaves.g4_5",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p47653",
+        "A235146Leaves.p5"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g5_17",
+      "kind": "theorem",
+      "statement": "Good 5 17",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p17"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g5_179",
+      "kind": "theorem",
+      "statement": "Good 5 179",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g4_41",
+        "A235146Leaves.g4_5",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p41",
+        "A235146Leaves.p5"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g5_19",
+      "kind": "theorem",
+      "statement": "Good 5 19",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g4_5",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p5"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g5_193741",
+      "kind": "theorem",
+      "statement": "Good 5 193741",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g4_36697",
+        "A235146Leaves.g4_5",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p36697",
+        "A235146Leaves.p5"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g5_209929",
+      "kind": "theorem",
+      "statement": "Good 5 209929",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g4_29527",
+        "A235146Leaves.g4_5",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p29527",
+        "A235146Leaves.p5"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g5_23",
+      "kind": "theorem",
+      "statement": "Good 5 23",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p23",
+        "A235146Leaves.p29"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g5_389",
+      "kind": "theorem",
+      "statement": "Good 5 389",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g4_17",
+        "A235146Leaves.g4_19",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p17",
+        "A235146Leaves.p19"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g5_5",
+      "kind": "theorem",
+      "statement": "Good 5 5",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p5"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g5_557",
+      "kind": "theorem",
+      "statement": "Good 5 557",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g4_103",
+        "A235146Leaves.g4_7",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p103",
+        "A235146Leaves.p7"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g5_631",
+      "kind": "theorem",
+      "statement": "Good 5 631",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p631",
+        "A235146Leaves.p953"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g5_654917",
+      "kind": "theorem",
+      "statement": "Good 5 654917",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g4_17989",
+        "A235146Leaves.g4_37",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p17989",
+        "A235146Leaves.p37"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g5_7",
+      "kind": "theorem",
+      "statement": "Good 5 7",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p7"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g5_730663",
+      "kind": "theorem",
+      "statement": "Good 5 730663",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g4_107",
+        "A235146Leaves.g4_1249",
+        "A235146Leaves.g4_7",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p107",
+        "A235146Leaves.p1249",
+        "A235146Leaves.p7"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g5_937",
+      "kind": "theorem",
+      "statement": "Good 5 937",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p599",
+        "A235146Leaves.p937"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g6_101",
+      "kind": "theorem",
+      "statement": "Good 6 101",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p101",
+        "A235146Leaves.p83"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g6_1019",
+      "kind": "theorem",
+      "statement": "Good 6 1019",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g5_179",
+        "A235146Leaves.g5_5",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p179",
+        "A235146Leaves.p5"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g6_103",
+      "kind": "theorem",
+      "statement": "Good 6 103",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g5_23",
+        "A235146Leaves.g5_5",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p23",
+        "A235146Leaves.p5"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g6_10651",
+      "kind": "theorem",
+      "statement": "Good 6 10651",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g5_5",
+        "A235146Leaves.g5_557",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p5",
+        "A235146Leaves.p557"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g6_109",
+      "kind": "theorem",
+      "statement": "Good 6 109",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g5_13",
+        "A235146Leaves.g5_7",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p13",
+        "A235146Leaves.p7"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g6_11",
+      "kind": "theorem",
+      "statement": "Good 6 11",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p11",
+        "A235146Leaves.p13"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g6_113",
+      "kind": "theorem",
+      "statement": "Good 6 113",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p113",
+        "A235146Leaves.p71"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g6_13",
+      "kind": "theorem",
+      "statement": "Good 6 13",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p11",
+        "A235146Leaves.p13"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g6_17",
+      "kind": "theorem",
+      "statement": "Good 6 17",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p17"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g6_19",
+      "kind": "theorem",
+      "statement": "Good 6 19",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g5_5",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p5"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g6_1987",
+      "kind": "theorem",
+      "statement": "Good 6 1987",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p1567",
+        "A235146Leaves.p1987"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g6_23",
+      "kind": "theorem",
+      "statement": "Good 6 23",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p23",
+        "A235146Leaves.p29"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g6_2480447",
+      "kind": "theorem",
+      "statement": "Good 6 2480447",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g5_631",
+        "A235146Leaves.g5_7",
+        "A235146Leaves.g5_937",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p631",
+        "A235146Leaves.p7",
+        "A235146Leaves.p937"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g6_2538467",
+      "kind": "theorem",
+      "statement": "Good 6 2538467",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g5_5",
+        "A235146Leaves.g5_654917",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p5",
+        "A235146Leaves.p654917"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g6_2835293",
+      "kind": "theorem",
+      "statement": "Good 6 2835293",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g5_161047",
+        "A235146Leaves.g5_19",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p161047",
+        "A235146Leaves.p19"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g6_29",
+      "kind": "theorem",
+      "statement": "Good 6 29",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p23",
+        "A235146Leaves.p29"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g6_3202939",
+      "kind": "theorem",
+      "statement": "Good 6 3202939",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g5_5",
+        "A235146Leaves.g5_730663",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p5",
+        "A235146Leaves.p730663"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g6_32563",
+      "kind": "theorem",
+      "statement": "Good 6 32563",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g5_1381",
+        "A235146Leaves.g5_19",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p1381",
+        "A235146Leaves.p19"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g6_349",
+      "kind": "theorem",
+      "statement": "Good 6 349",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p349",
+        "A235146Leaves.p373"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g6_3493583",
+      "kind": "theorem",
+      "statement": "Good 6 3493583",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g5_19",
+        "A235146Leaves.g5_209929",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p19",
+        "A235146Leaves.p209929"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g6_37",
+      "kind": "theorem",
+      "statement": "Good 6 37",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p37",
+        "A235146Leaves.p41"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g6_4201",
+      "kind": "theorem",
+      "statement": "Good 6 4201",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p4201",
+        "A235146Leaves.p4801"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g6_43",
+      "kind": "theorem",
+      "statement": "Good 6 43",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p43",
+        "A235146Leaves.p53"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g6_44501",
+      "kind": "theorem",
+      "statement": "Good 6 44501",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g5_113",
+        "A235146Leaves.g5_389",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p113",
+        "A235146Leaves.p389"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g6_5",
+      "kind": "theorem",
+      "statement": "Good 6 5",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p5"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g6_521",
+      "kind": "theorem",
+      "statement": "Good 6 521",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p521",
+        "A235146Leaves.p577"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g6_524599",
+      "kind": "theorem",
+      "statement": "Good 6 524599",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g5_193741",
+        "A235146Leaves.g5_5",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p193741",
+        "A235146Leaves.p5"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g6_53",
+      "kind": "theorem",
+      "statement": "Good 6 53",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p43",
+        "A235146Leaves.p53"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g6_57709",
+      "kind": "theorem",
+      "statement": "Good 6 57709",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p46727",
+        "A235146Leaves.p57709"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g6_61",
+      "kind": "theorem",
+      "statement": "Good 6 61",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p47",
+        "A235146Leaves.p61"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g6_7",
+      "kind": "theorem",
+      "statement": "Good 6 7",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p7"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g6_71",
+      "kind": "theorem",
+      "statement": "Good 6 71",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p113",
+        "A235146Leaves.p71"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g6_73",
+      "kind": "theorem",
+      "statement": "Good 6 73",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p73"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g6_919",
+      "kind": "theorem",
+      "statement": "Good 6 919",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g5_11",
+        "A235146Leaves.g5_17",
+        "A235146Leaves.g5_5",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p11",
+        "A235146Leaves.p17",
+        "A235146Leaves.p5"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g6_97",
+      "kind": "theorem",
+      "statement": "Good 6 97",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p67",
+        "A235146Leaves.p97"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g7_103",
+      "kind": "theorem",
+      "statement": "Good 7 103",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g6_23",
+        "A235146Leaves.g6_5",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p23",
+        "A235146Leaves.p5"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g7_103049",
+      "kind": "theorem",
+      "statement": "Good 7 103049",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g6_1019",
+        "A235146Leaves.g6_73",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p1019",
+        "A235146Leaves.p73"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g7_107",
+      "kind": "theorem",
+      "statement": "Good 7 107",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p107"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g7_11",
+      "kind": "theorem",
+      "statement": "Good 7 11",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p11",
+        "A235146Leaves.p13"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g7_11399",
+      "kind": "theorem",
+      "statement": "Good 7 11399",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g6_29",
+        "A235146Leaves.g6_7",
+        "A235146Leaves.g6_71",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p29",
+        "A235146Leaves.p7",
+        "A235146Leaves.p71"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g7_11419493",
+      "kind": "theorem",
+      "statement": "Good 7 11419493",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g6_4201",
+        "A235146Leaves.g6_5",
+        "A235146Leaves.g6_521",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p4201",
+        "A235146Leaves.p5",
+        "A235146Leaves.p521"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g7_1217",
+      "kind": "theorem",
+      "statement": "Good 7 1217",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p1049",
+        "A235146Leaves.p1217"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g7_122167",
+      "kind": "theorem",
+      "statement": "Good 7 122167",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g6_1987",
+        "A235146Leaves.g6_61",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p1987",
+        "A235146Leaves.p61"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g7_13",
+      "kind": "theorem",
+      "statement": "Good 7 13",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p11",
+        "A235146Leaves.p13"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g7_13103",
+      "kind": "theorem",
+      "statement": "Good 7 13103",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p13103",
+        "A235146Leaves.p15667"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g7_1327",
+      "kind": "theorem",
+      "statement": "Good 7 1327",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g6_103",
+        "A235146Leaves.g6_19",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p103",
+        "A235146Leaves.p19"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g7_13587047",
+      "kind": "theorem",
+      "statement": "Good 7 13587047",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g6_10651",
+        "A235146Leaves.g6_109",
+        "A235146Leaves.g6_13",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p10651",
+        "A235146Leaves.p109",
+        "A235146Leaves.p13"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g7_14468119",
+      "kind": "theorem",
+      "statement": "Good 7 14468119",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g6_29",
+        "A235146Leaves.g6_524599",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p29",
+        "A235146Leaves.p524599"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g7_15120943",
+      "kind": "theorem",
+      "statement": "Good 7 15120943",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g6_3202939",
+        "A235146Leaves.g6_5",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p3202939",
+        "A235146Leaves.p5"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g7_152219",
+      "kind": "theorem",
+      "statement": "Good 7 152219",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g6_44501",
+        "A235146Leaves.g6_5",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p44501",
+        "A235146Leaves.p5"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g7_157",
+      "kind": "theorem",
+      "statement": "Good 7 157",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g6_37",
+        "A235146Leaves.g6_5",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p37",
+        "A235146Leaves.p5"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g7_1663",
+      "kind": "theorem",
+      "statement": "Good 7 1663",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g6_11",
+        "A235146Leaves.g6_37",
+        "A235146Leaves.g6_5",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p11",
+        "A235146Leaves.p37",
+        "A235146Leaves.p5"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g7_170363",
+      "kind": "theorem",
+      "statement": "Good 7 170363",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g6_32563",
+        "A235146Leaves.g6_7",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p32563",
+        "A235146Leaves.p7"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g7_17207467",
+      "kind": "theorem",
+      "statement": "Good 7 17207467",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g6_11",
+        "A235146Leaves.g6_2538467",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p11",
+        "A235146Leaves.p2538467"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g7_18039583",
+      "kind": "theorem",
+      "statement": "Good 7 18039583",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g6_113",
+        "A235146Leaves.g6_5",
+        "A235146Leaves.g6_57709",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p113",
+        "A235146Leaves.p5",
+        "A235146Leaves.p57709"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g7_181",
+      "kind": "theorem",
+      "statement": "Good 7 181",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p173",
+        "A235146Leaves.p181"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g7_18252859",
+      "kind": "theorem",
+      "statement": "Good 7 18252859",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g6_11",
+        "A235146Leaves.g6_5",
+        "A235146Leaves.g6_524599",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p11",
+        "A235146Leaves.p5",
+        "A235146Leaves.p524599"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g7_1933",
+      "kind": "theorem",
+      "statement": "Good 7 1933",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p1423",
+        "A235146Leaves.p1933"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g7_1949",
+      "kind": "theorem",
+      "statement": "Good 7 1949",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p1487",
+        "A235146Leaves.p1949"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g7_19646813",
+      "kind": "theorem",
+      "statement": "Good 7 19646813",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g6_3493583",
+        "A235146Leaves.g6_7",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p3493583",
+        "A235146Leaves.p7"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g7_20586017",
+      "kind": "theorem",
+      "statement": "Good 7 20586017",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g6_2480447",
+        "A235146Leaves.g6_7",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p2480447",
+        "A235146Leaves.p7"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g7_24664117",
+      "kind": "theorem",
+      "statement": "Good 7 24664117",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g6_43",
+        "A235146Leaves.g6_524599",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p43",
+        "A235146Leaves.p524599"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g7_317",
+      "kind": "theorem",
+      "statement": "Good 7 317",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g6_13",
+        "A235146Leaves.g6_29",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p13",
+        "A235146Leaves.p29"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g7_3343",
+      "kind": "theorem",
+      "statement": "Good 7 3343",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p3343",
+        "A235146Leaves.p3851"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g7_347",
+      "kind": "theorem",
+      "statement": "Good 7 347",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g6_19",
+        "A235146Leaves.g6_23",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p19",
+        "A235146Leaves.p23"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g7_36241",
+      "kind": "theorem",
+      "statement": "Good 7 36241",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g6_101",
+        "A235146Leaves.g6_349",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p101",
+        "A235146Leaves.p349"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g7_4243",
+      "kind": "theorem",
+      "statement": "Good 7 4243",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g6_7",
+        "A235146Leaves.g6_919",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p7",
+        "A235146Leaves.p919"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g7_46471",
+      "kind": "theorem",
+      "statement": "Good 7 46471",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p46471",
+        "A235146Leaves.p57773"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g7_4691",
+      "kind": "theorem",
+      "statement": "Good 7 4691",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p4691",
+        "A235146Leaves.p6473"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g7_5",
+      "kind": "theorem",
+      "statement": "Good 7 5",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p5"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g7_5381",
+      "kind": "theorem",
+      "statement": "Good 7 5381",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g6_53",
+        "A235146Leaves.g6_97",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p53",
+        "A235146Leaves.p97"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g7_6121",
+      "kind": "theorem",
+      "statement": "Good 7 6121",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p4861",
+        "A235146Leaves.p6121"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g7_631",
+      "kind": "theorem",
+      "statement": "Good 7 631",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p631",
+        "A235146Leaves.p953"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g7_6317",
+      "kind": "theorem",
+      "statement": "Good 7 6317",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g6_19",
+        "A235146Leaves.g6_5",
+        "A235146Leaves.g6_61",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p19",
+        "A235146Leaves.p5",
+        "A235146Leaves.p61"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g7_647",
+      "kind": "theorem",
+      "statement": "Good 7 647",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g6_17",
+        "A235146Leaves.g6_53",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p17",
+        "A235146Leaves.p53"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g7_6944779",
+      "kind": "theorem",
+      "statement": "Good 7 6944779",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g6_13",
+        "A235146Leaves.g6_524599",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p13",
+        "A235146Leaves.p524599"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g7_7",
+      "kind": "theorem",
+      "statement": "Good 7 7",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p7"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g7_7577",
+      "kind": "theorem",
+      "statement": "Good 7 7577",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p4919",
+        "A235146Leaves.p7577"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g7_827",
+      "kind": "theorem",
+      "statement": "Good 7 827",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.base_of_rev_prime",
+        "A235146Leaves.goodBase",
+        "A235146Leaves.p827",
+        "A235146Leaves.p883"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g7_8969",
+      "kind": "theorem",
+      "statement": "Good 7 8969",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g6_109",
+        "A235146Leaves.g6_17",
+        "A235146Leaves.g6_5",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p109",
+        "A235146Leaves.p17",
+        "A235146Leaves.p5"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g7_9112091",
+      "kind": "theorem",
+      "statement": "Good 7 9112091",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g6_2835293",
+        "A235146Leaves.g6_5",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p2835293",
+        "A235146Leaves.p5"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g8_100780417",
+      "kind": "theorem",
+      "statement": "Good 8 100780417",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g7_13587047",
+        "A235146Leaves.g7_5",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p13587047",
+        "A235146Leaves.p5"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g8_106265713",
+      "kind": "theorem",
+      "statement": "Good 8 106265713",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g7_1663",
+        "A235146Leaves.g7_5",
+        "A235146Leaves.g7_8969",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p1663",
+        "A235146Leaves.p5",
+        "A235146Leaves.p8969"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g8_106412539",
+      "kind": "theorem",
+      "statement": "Good 8 106412539",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g7_36241",
+        "A235146Leaves.g7_5",
+        "A235146Leaves.g7_647",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p36241",
+        "A235146Leaves.p5",
+        "A235146Leaves.p647"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g8_109174943",
+      "kind": "theorem",
+      "statement": "Good 8 109174943",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g7_103049",
+        "A235146Leaves.g7_181",
+        "A235146Leaves.g7_7",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p103049",
+        "A235146Leaves.p181",
+        "A235146Leaves.p7"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g8_111290623",
+      "kind": "theorem",
+      "statement": "Good 8 111290623",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g7_157",
+        "A235146Leaves.g7_170363",
+        "A235146Leaves.g7_5",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p157",
+        "A235146Leaves.p170363",
+        "A235146Leaves.p5"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g8_112997099",
+      "kind": "theorem",
+      "statement": "Good 8 112997099",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g7_347",
+        "A235146Leaves.g7_46471",
+        "A235146Leaves.g7_7",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p347",
+        "A235146Leaves.p46471",
+        "A235146Leaves.p7"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g8_113597711",
+      "kind": "theorem",
+      "statement": "Good 8 113597711",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g7_4691",
+        "A235146Leaves.g7_5",
+        "A235146Leaves.g7_5381",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p4691",
+        "A235146Leaves.p5",
+        "A235146Leaves.p5381"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g8_119883893",
+      "kind": "theorem",
+      "statement": "Good 8 119883893",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g7_18252859",
+        "A235146Leaves.g7_5",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p18252859",
+        "A235146Leaves.p5"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g8_120412013",
+      "kind": "theorem",
+      "statement": "Good 8 120412013",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g7_122167",
+        "A235146Leaves.g7_157",
+        "A235146Leaves.g7_5",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p122167",
+        "A235146Leaves.p157",
+        "A235146Leaves.p5"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g8_120677399",
+      "kind": "theorem",
+      "statement": "Good 8 120677399",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g7_13103",
+        "A235146Leaves.g7_1327",
+        "A235146Leaves.g7_7",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p13103",
+        "A235146Leaves.p1327",
+        "A235146Leaves.p7"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g8_123005431",
+      "kind": "theorem",
+      "statement": "Good 8 123005431",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g7_11",
+        "A235146Leaves.g7_11419493",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p11",
+        "A235146Leaves.p11419493"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g8_123482719",
+      "kind": "theorem",
+      "statement": "Good 8 123482719",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g7_11",
+        "A235146Leaves.g7_1949",
+        "A235146Leaves.g7_6121",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p11",
+        "A235146Leaves.p1949",
+        "A235146Leaves.p6121"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g8_124358657",
+      "kind": "theorem",
+      "statement": "Good 8 124358657",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g7_1217",
+        "A235146Leaves.g7_13",
+        "A235146Leaves.g7_4243",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p1217",
+        "A235146Leaves.p13",
+        "A235146Leaves.p4243"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g8_128919187",
+      "kind": "theorem",
+      "statement": "Good 8 128919187",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g7_3343",
+        "A235146Leaves.g7_5",
+        "A235146Leaves.g7_6317",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p3343",
+        "A235146Leaves.p5",
+        "A235146Leaves.p6317"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g8_133672603",
+      "kind": "theorem",
+      "statement": "Good 8 133672603",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g7_107",
+        "A235146Leaves.g7_152219",
+        "A235146Leaves.g7_7",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p107",
+        "A235146Leaves.p152219",
+        "A235146Leaves.p7"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g8_35943373",
+      "kind": "theorem",
+      "statement": "Good 8 35943373",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g7_11399",
+        "A235146Leaves.g7_5",
+        "A235146Leaves.g7_827",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p11399",
+        "A235146Leaves.p5",
+        "A235146Leaves.p827"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g8_41743259",
+      "kind": "theorem",
+      "statement": "Good 8 41743259",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g7_11419493",
+        "A235146Leaves.g7_5",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p11419493",
+        "A235146Leaves.p5"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g8_49646287",
+      "kind": "theorem",
+      "statement": "Good 8 49646287",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g7_7",
+        "A235146Leaves.g7_9112091",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p7",
+        "A235146Leaves.p9112091"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g8_59061173",
+      "kind": "theorem",
+      "statement": "Good 8 59061173",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g7_5",
+        "A235146Leaves.g7_9112091",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p5",
+        "A235146Leaves.p9112091"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g8_61894177",
+      "kind": "theorem",
+      "statement": "Good 8 61894177",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g7_5",
+        "A235146Leaves.g7_6944779",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p5",
+        "A235146Leaves.p6944779"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g8_69850243",
+      "kind": "theorem",
+      "statement": "Good 8 69850243",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g7_14468119",
+        "A235146Leaves.g7_7",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p14468119",
+        "A235146Leaves.p7"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g8_71556643",
+      "kind": "theorem",
+      "statement": "Good 8 71556643",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g7_103",
+        "A235146Leaves.g7_317",
+        "A235146Leaves.g7_5",
+        "A235146Leaves.g7_631",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p103",
+        "A235146Leaves.p317",
+        "A235146Leaves.p5",
+        "A235146Leaves.p631"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g8_73120477",
+      "kind": "theorem",
+      "statement": "Good 8 73120477",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g7_19646813",
+        "A235146Leaves.g7_5",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p19646813",
+        "A235146Leaves.p5"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g8_75820247",
+      "kind": "theorem",
+      "statement": "Good 8 75820247",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g7_24664117",
+        "A235146Leaves.g7_5",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p24664117",
+        "A235146Leaves.p5"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g8_77023123",
+      "kind": "theorem",
+      "statement": "Good 8 77023123",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g7_15120943",
+        "A235146Leaves.g7_7",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p15120943",
+        "A235146Leaves.p7"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g8_81114577",
+      "kind": "theorem",
+      "statement": "Good 8 81114577",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g7_1933",
+        "A235146Leaves.g7_5",
+        "A235146Leaves.g7_7577",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p1933",
+        "A235146Leaves.p5",
+        "A235146Leaves.p7577"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g8_81615631",
+      "kind": "theorem",
+      "statement": "Good 8 81615631",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g7_18039583",
+        "A235146Leaves.g7_7",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p18039583",
+        "A235146Leaves.p7"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g8_86723107",
+      "kind": "theorem",
+      "statement": "Good 8 86723107",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g7_20586017",
+        "A235146Leaves.g7_5",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p20586017",
+        "A235146Leaves.p5"
+      ]
+    },
+    {
+      "id": "A235146Leaves.g8_94993831",
+      "kind": "theorem",
+      "statement": "Good 8 94993831",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Leaves.g7_17207467",
+        "A235146Leaves.g7_7",
+        "A235146Leaves.goodCons",
+        "A235146Leaves.goodFactors",
+        "A235146Leaves.goodNil",
+        "A235146Leaves.p17207467",
+        "A235146Leaves.p7"
+      ]
+    },
+    {
+      "id": "A235146Leaves.goodBase",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ}, Base p → ∀ (h : ℕ), Good h p",
+      "deps": [
+        "A235146Bridge.Base",
+        "A235146Bridge.Good"
+      ]
+    },
+    {
+      "id": "A235146Leaves.goodCons",
+      "kind": "theorem",
+      "statement": "∀ {p h : ℕ} {fs : List ℕ},\n  Nat.Prime p → Good h p → (∀ q ∈ fs, Nat.Prime q ∧ Good h q) → ∀ q ∈ p :: fs, Nat.Prime q ∧ Good h q",
+      "deps": [
+        "A235146Bridge.Good"
+      ]
+    },
+    {
+      "id": "A235146Leaves.goodFactors",
+      "kind": "theorem",
+      "statement": "∀ {p h : ℕ} (fs : List ℕ), revbits p = fs.prod → (∀ q ∈ fs, Nat.Prime q ∧ Good h q) → Good (h + 1) p",
+      "deps": [
+        "A235146Bridge.Base",
+        "A235146Bridge.Good"
+      ]
+    },
+    {
+      "id": "A235146Leaves.goodNil",
+      "kind": "theorem",
+      "statement": "∀ (h q : ℕ), q ∈ [] → Nat.Prime q ∧ Good h q",
+      "deps": [
+        "A235146Bridge.Good"
+      ]
+    },
+    {
+      "id": "A235146Leaves.good_leaf",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Nat.Prime p → A235146Numeric.leaf p = true → Good 8 p",
+      "deps": [
+        "A235146Bridge.Good",
+        "A235146Bridge.goodDecidable",
+        "A235146Leaves.g8_100780417",
+        "A235146Leaves.g8_106265713",
+        "A235146Leaves.g8_106412539",
+        "A235146Leaves.g8_109174943",
+        "A235146Leaves.g8_111290623",
+        "A235146Leaves.g8_112997099",
+        "A235146Leaves.g8_113597711",
+        "A235146Leaves.g8_119883893",
+        "A235146Leaves.g8_120412013",
+        "A235146Leaves.g8_120677399",
+        "A235146Leaves.g8_123005431",
+        "A235146Leaves.g8_123482719",
+        "A235146Leaves.g8_124358657",
+        "A235146Leaves.g8_128919187",
+        "A235146Leaves.g8_133672603",
+        "A235146Leaves.g8_35943373",
+        "A235146Leaves.g8_41743259",
+        "A235146Leaves.g8_49646287",
+        "A235146Leaves.g8_59061173",
+        "A235146Leaves.g8_61894177",
+        "A235146Leaves.g8_69850243",
+        "A235146Leaves.g8_71556643",
+        "A235146Leaves.g8_73120477",
+        "A235146Leaves.g8_75820247",
+        "A235146Leaves.g8_77023123",
+        "A235146Leaves.g8_81114577",
+        "A235146Leaves.g8_81615631",
+        "A235146Leaves.g8_86723107",
+        "A235146Leaves.g8_94993831",
+        "A235146Numeric.candidates",
+        "A235146Numeric.leaf"
+      ]
+    },
+    {
+      "id": "A235146Leaves.lucas",
+      "kind": "theorem",
+      "statement": "∀ (n a : ℕ) (fs : List ℕ),\n  fs.prod = n - 1 →\n    npowBinRec (n - 1) ↑a = 1 →\n      (fs.all fun q => decide (npowBinRec ((n - 1) / q) ↑a ≠ 1)) = true → (∀ q ∈ fs, Nat.Prime q) → Nat.Prime n",
+      "deps": [
+        "A235146Leaves.binary_pow"
+      ]
+    },
+    {
+      "id": "A235146Leaves.p101",
+      "kind": "theorem",
+      "statement": "Nat.Prime 101",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p1019",
+      "kind": "theorem",
+      "statement": "Nat.Prime 1019",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p103",
+      "kind": "theorem",
+      "statement": "Nat.Prime 103",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p103049",
+      "kind": "theorem",
+      "statement": "Nat.Prime 103049",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p1049",
+      "kind": "theorem",
+      "statement": "Nat.Prime 1049",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p10651",
+      "kind": "theorem",
+      "statement": "Nat.Prime 10651",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p107",
+      "kind": "theorem",
+      "statement": "Nat.Prime 107",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p109",
+      "kind": "theorem",
+      "statement": "Nat.Prime 109",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p11",
+      "kind": "theorem",
+      "statement": "Nat.Prime 11",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p113",
+      "kind": "theorem",
+      "statement": "Nat.Prime 113",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p11399",
+      "kind": "theorem",
+      "statement": "Nat.Prime 11399",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p11419493",
+      "kind": "theorem",
+      "statement": "Nat.Prime 11419493",
+      "deps": [
+        "A235146Leaves.lucas",
+        "A235146Leaves.p1303",
+        "A235146Leaves.p2",
+        "A235146Leaves.p313",
+        "A235146Leaves.p7",
+        "A235146Leaves.primeCons",
+        "A235146Leaves.primeNil"
+      ]
+    },
+    {
+      "id": "A235146Leaves.p1171",
+      "kind": "theorem",
+      "statement": "Nat.Prime 1171",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p12041",
+      "kind": "theorem",
+      "statement": "Nat.Prime 12041",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p1217",
+      "kind": "theorem",
+      "statement": "Nat.Prime 1217",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p122167",
+      "kind": "theorem",
+      "statement": "Nat.Prime 122167",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p1249",
+      "kind": "theorem",
+      "statement": "Nat.Prime 1249",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p13",
+      "kind": "theorem",
+      "statement": "Nat.Prime 13",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p1303",
+      "kind": "theorem",
+      "statement": "Nat.Prime 1303",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p13103",
+      "kind": "theorem",
+      "statement": "Nat.Prime 13103",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p1327",
+      "kind": "theorem",
+      "statement": "Nat.Prime 1327",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p13587047",
+      "kind": "theorem",
+      "statement": "Nat.Prime 13587047",
+      "deps": [
+        "A235146Leaves.lucas",
+        "A235146Leaves.p11",
+        "A235146Leaves.p17",
+        "A235146Leaves.p2",
+        "A235146Leaves.p2137",
+        "A235146Leaves.primeCons",
+        "A235146Leaves.primeNil"
+      ]
+    },
+    {
+      "id": "A235146Leaves.p1381",
+      "kind": "theorem",
+      "statement": "Nat.Prime 1381",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p139",
+      "kind": "theorem",
+      "statement": "Nat.Prime 139",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p1423",
+      "kind": "theorem",
+      "statement": "Nat.Prime 1423",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p14468119",
+      "kind": "theorem",
+      "statement": "Nat.Prime 14468119",
+      "deps": [
+        "A235146Leaves.lucas",
+        "A235146Leaves.p2",
+        "A235146Leaves.p3",
+        "A235146Leaves.p344479",
+        "A235146Leaves.p7",
+        "A235146Leaves.primeCons",
+        "A235146Leaves.primeNil"
+      ]
+    },
+    {
+      "id": "A235146Leaves.p1487",
+      "kind": "theorem",
+      "statement": "Nat.Prime 1487",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p149",
+      "kind": "theorem",
+      "statement": "Nat.Prime 149",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p1499",
+      "kind": "theorem",
+      "statement": "Nat.Prime 1499",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p151",
+      "kind": "theorem",
+      "statement": "Nat.Prime 151",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p15120943",
+      "kind": "theorem",
+      "statement": "Nat.Prime 15120943",
+      "deps": [
+        "A235146Leaves.lucas",
+        "A235146Leaves.p2",
+        "A235146Leaves.p25981",
+        "A235146Leaves.p3",
+        "A235146Leaves.p97",
+        "A235146Leaves.primeCons",
+        "A235146Leaves.primeNil"
+      ]
+    },
+    {
+      "id": "A235146Leaves.p152219",
+      "kind": "theorem",
+      "statement": "Nat.Prime 152219",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p1549",
+      "kind": "theorem",
+      "statement": "Nat.Prime 1549",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p15667",
+      "kind": "theorem",
+      "statement": "Nat.Prime 15667",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p1567",
+      "kind": "theorem",
+      "statement": "Nat.Prime 1567",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p157",
+      "kind": "theorem",
+      "statement": "Nat.Prime 157",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p161047",
+      "kind": "theorem",
+      "statement": "Nat.Prime 161047",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p163",
+      "kind": "theorem",
+      "statement": "Nat.Prime 163",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p163729",
+      "kind": "theorem",
+      "statement": "Nat.Prime 163729",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p1663",
+      "kind": "theorem",
+      "statement": "Nat.Prime 1663",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p17",
+      "kind": "theorem",
+      "statement": "Nat.Prime 17",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p170363",
+      "kind": "theorem",
+      "statement": "Nat.Prime 170363",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p17207467",
+      "kind": "theorem",
+      "statement": "Nat.Prime 17207467",
+      "deps": [
+        "A235146Leaves.lucas",
+        "A235146Leaves.p2",
+        "A235146Leaves.p2867911",
+        "A235146Leaves.p3",
+        "A235146Leaves.primeCons",
+        "A235146Leaves.primeNil"
+      ]
+    },
+    {
+      "id": "A235146Leaves.p173",
+      "kind": "theorem",
+      "statement": "Nat.Prime 173",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p1777",
+      "kind": "theorem",
+      "statement": "Nat.Prime 1777",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p179",
+      "kind": "theorem",
+      "statement": "Nat.Prime 179",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p17989",
+      "kind": "theorem",
+      "statement": "Nat.Prime 17989",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p18039583",
+      "kind": "theorem",
+      "statement": "Nat.Prime 18039583",
+      "deps": [
+        "A235146Leaves.lucas",
+        "A235146Leaves.p11",
+        "A235146Leaves.p2",
+        "A235146Leaves.p2939",
+        "A235146Leaves.p3",
+        "A235146Leaves.p31",
+        "A235146Leaves.primeCons",
+        "A235146Leaves.primeNil"
+      ]
+    },
+    {
+      "id": "A235146Leaves.p181",
+      "kind": "theorem",
+      "statement": "Nat.Prime 181",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p18252859",
+      "kind": "theorem",
+      "statement": "Nat.Prime 18252859",
+      "deps": [
+        "A235146Leaves.lucas",
+        "A235146Leaves.p13",
+        "A235146Leaves.p2",
+        "A235146Leaves.p241",
+        "A235146Leaves.p3",
+        "A235146Leaves.p971",
+        "A235146Leaves.primeCons",
+        "A235146Leaves.primeNil"
+      ]
+    },
+    {
+      "id": "A235146Leaves.p19",
+      "kind": "theorem",
+      "statement": "Nat.Prime 19",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p1933",
+      "kind": "theorem",
+      "statement": "Nat.Prime 1933",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p193741",
+      "kind": "theorem",
+      "statement": "Nat.Prime 193741",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p1949",
+      "kind": "theorem",
+      "statement": "Nat.Prime 1949",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p19646813",
+      "kind": "theorem",
+      "statement": "Nat.Prime 19646813",
+      "deps": [
+        "A235146Leaves.lucas",
+        "A235146Leaves.p2",
+        "A235146Leaves.p67",
+        "A235146Leaves.p73309",
+        "A235146Leaves.primeCons",
+        "A235146Leaves.primeNil"
+      ]
+    },
+    {
+      "id": "A235146Leaves.p1987",
+      "kind": "theorem",
+      "statement": "Nat.Prime 1987",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p2",
+      "kind": "theorem",
+      "statement": "Nat.Prime 2",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p20586017",
+      "kind": "theorem",
+      "statement": "Nat.Prime 20586017",
+      "deps": [
+        "A235146Leaves.lucas",
+        "A235146Leaves.p11",
+        "A235146Leaves.p2",
+        "A235146Leaves.p233",
+        "A235146Leaves.p251",
+        "A235146Leaves.primeCons",
+        "A235146Leaves.primeNil"
+      ]
+    },
+    {
+      "id": "A235146Leaves.p209929",
+      "kind": "theorem",
+      "statement": "Nat.Prime 209929",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p2137",
+      "kind": "theorem",
+      "statement": "Nat.Prime 2137",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p229",
+      "kind": "theorem",
+      "statement": "Nat.Prime 229",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p23",
+      "kind": "theorem",
+      "statement": "Nat.Prime 23",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p233",
+      "kind": "theorem",
+      "statement": "Nat.Prime 233",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p23899",
+      "kind": "theorem",
+      "statement": "Nat.Prime 23899",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p241",
+      "kind": "theorem",
+      "statement": "Nat.Prime 241",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p2417",
+      "kind": "theorem",
+      "statement": "Nat.Prime 2417",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p24664117",
+      "kind": "theorem",
+      "statement": "Nat.Prime 24664117",
+      "deps": [
+        "A235146Leaves.lucas",
+        "A235146Leaves.p2",
+        "A235146Leaves.p26017",
+        "A235146Leaves.p3",
+        "A235146Leaves.p79",
+        "A235146Leaves.primeCons",
+        "A235146Leaves.primeNil"
+      ]
+    },
+    {
+      "id": "A235146Leaves.p2480447",
+      "kind": "theorem",
+      "statement": "Nat.Prime 2480447",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p251",
+      "kind": "theorem",
+      "statement": "Nat.Prime 251",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p2538467",
+      "kind": "theorem",
+      "statement": "Nat.Prime 2538467",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p2591",
+      "kind": "theorem",
+      "statement": "Nat.Prime 2591",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p25981",
+      "kind": "theorem",
+      "statement": "Nat.Prime 25981",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p26017",
+      "kind": "theorem",
+      "statement": "Nat.Prime 26017",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p263",
+      "kind": "theorem",
+      "statement": "Nat.Prime 263",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p271",
+      "kind": "theorem",
+      "statement": "Nat.Prime 271",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p2835293",
+      "kind": "theorem",
+      "statement": "Nat.Prime 2835293",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p2867911",
+      "kind": "theorem",
+      "statement": "Nat.Prime 2867911",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p29",
+      "kind": "theorem",
+      "statement": "Nat.Prime 29",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p2939",
+      "kind": "theorem",
+      "statement": "Nat.Prime 2939",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p29527",
+      "kind": "theorem",
+      "statement": "Nat.Prime 29527",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p3",
+      "kind": "theorem",
+      "statement": "Nat.Prime 3",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p31",
+      "kind": "theorem",
+      "statement": "Nat.Prime 31",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p313",
+      "kind": "theorem",
+      "statement": "Nat.Prime 313",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p317",
+      "kind": "theorem",
+      "statement": "Nat.Prime 317",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p3202939",
+      "kind": "theorem",
+      "statement": "Nat.Prime 3202939",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p3229",
+      "kind": "theorem",
+      "statement": "Nat.Prime 3229",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p32563",
+      "kind": "theorem",
+      "statement": "Nat.Prime 32563",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p3343",
+      "kind": "theorem",
+      "statement": "Nat.Prime 3343",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p344479",
+      "kind": "theorem",
+      "statement": "Nat.Prime 344479",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p347",
+      "kind": "theorem",
+      "statement": "Nat.Prime 347",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p349",
+      "kind": "theorem",
+      "statement": "Nat.Prime 349",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p3493583",
+      "kind": "theorem",
+      "statement": "Nat.Prime 3493583",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p36241",
+      "kind": "theorem",
+      "statement": "Nat.Prime 36241",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p3643",
+      "kind": "theorem",
+      "statement": "Nat.Prime 3643",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p36697",
+      "kind": "theorem",
+      "statement": "Nat.Prime 36697",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p37",
+      "kind": "theorem",
+      "statement": "Nat.Prime 37",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p373",
+      "kind": "theorem",
+      "statement": "Nat.Prime 373",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p379",
+      "kind": "theorem",
+      "statement": "Nat.Prime 379",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p383",
+      "kind": "theorem",
+      "statement": "Nat.Prime 383",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p3851",
+      "kind": "theorem",
+      "statement": "Nat.Prime 3851",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p389",
+      "kind": "theorem",
+      "statement": "Nat.Prime 389",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p41",
+      "kind": "theorem",
+      "statement": "Nat.Prime 41",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p4157",
+      "kind": "theorem",
+      "statement": "Nat.Prime 4157",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p4201",
+      "kind": "theorem",
+      "statement": "Nat.Prime 4201",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p4243",
+      "kind": "theorem",
+      "statement": "Nat.Prime 4243",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p43",
+      "kind": "theorem",
+      "statement": "Nat.Prime 43",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p433",
+      "kind": "theorem",
+      "statement": "Nat.Prime 433",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p44501",
+      "kind": "theorem",
+      "statement": "Nat.Prime 44501",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p463",
+      "kind": "theorem",
+      "statement": "Nat.Prime 463",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p46471",
+      "kind": "theorem",
+      "statement": "Nat.Prime 46471",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p46727",
+      "kind": "theorem",
+      "statement": "Nat.Prime 46727",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p4691",
+      "kind": "theorem",
+      "statement": "Nat.Prime 4691",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p47",
+      "kind": "theorem",
+      "statement": "Nat.Prime 47",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p47653",
+      "kind": "theorem",
+      "statement": "Nat.Prime 47653",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p4801",
+      "kind": "theorem",
+      "statement": "Nat.Prime 4801",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p4861",
+      "kind": "theorem",
+      "statement": "Nat.Prime 4861",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p4919",
+      "kind": "theorem",
+      "statement": "Nat.Prime 4919",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p5",
+      "kind": "theorem",
+      "statement": "Nat.Prime 5",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p521",
+      "kind": "theorem",
+      "statement": "Nat.Prime 521",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p524599",
+      "kind": "theorem",
+      "statement": "Nat.Prime 524599",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p53",
+      "kind": "theorem",
+      "statement": "Nat.Prime 53",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p5381",
+      "kind": "theorem",
+      "statement": "Nat.Prime 5381",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p547",
+      "kind": "theorem",
+      "statement": "Nat.Prime 547",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p557",
+      "kind": "theorem",
+      "statement": "Nat.Prime 557",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p569",
+      "kind": "theorem",
+      "statement": "Nat.Prime 569",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p57413",
+      "kind": "theorem",
+      "statement": "Nat.Prime 57413",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p577",
+      "kind": "theorem",
+      "statement": "Nat.Prime 577",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p57709",
+      "kind": "theorem",
+      "statement": "Nat.Prime 57709",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p57773",
+      "kind": "theorem",
+      "statement": "Nat.Prime 57773",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p5849",
+      "kind": "theorem",
+      "statement": "Nat.Prime 5849",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p599",
+      "kind": "theorem",
+      "statement": "Nat.Prime 599",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p6011",
+      "kind": "theorem",
+      "statement": "Nat.Prime 6011",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p61",
+      "kind": "theorem",
+      "statement": "Nat.Prime 61",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p6121",
+      "kind": "theorem",
+      "statement": "Nat.Prime 6121",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p617",
+      "kind": "theorem",
+      "statement": "Nat.Prime 617",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p631",
+      "kind": "theorem",
+      "statement": "Nat.Prime 631",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p6317",
+      "kind": "theorem",
+      "statement": "Nat.Prime 6317",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p647",
+      "kind": "theorem",
+      "statement": "Nat.Prime 647",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p6473",
+      "kind": "theorem",
+      "statement": "Nat.Prime 6473",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p654917",
+      "kind": "theorem",
+      "statement": "Nat.Prime 654917",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p6551",
+      "kind": "theorem",
+      "statement": "Nat.Prime 6551",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p67",
+      "kind": "theorem",
+      "statement": "Nat.Prime 67",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p6944779",
+      "kind": "theorem",
+      "statement": "Nat.Prime 6944779",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p7",
+      "kind": "theorem",
+      "statement": "Nat.Prime 7",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p708823",
+      "kind": "theorem",
+      "statement": "Nat.Prime 708823",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p71",
+      "kind": "theorem",
+      "statement": "Nat.Prime 71",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p73",
+      "kind": "theorem",
+      "statement": "Nat.Prime 73",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p730663",
+      "kind": "theorem",
+      "statement": "Nat.Prime 730663",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p73309",
+      "kind": "theorem",
+      "statement": "Nat.Prime 73309",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p743",
+      "kind": "theorem",
+      "statement": "Nat.Prime 743",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p7577",
+      "kind": "theorem",
+      "statement": "Nat.Prime 7577",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p79",
+      "kind": "theorem",
+      "statement": "Nat.Prime 79",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p7933",
+      "kind": "theorem",
+      "statement": "Nat.Prime 7933",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p827",
+      "kind": "theorem",
+      "statement": "Nat.Prime 827",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p83",
+      "kind": "theorem",
+      "statement": "Nat.Prime 83",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p87433",
+      "kind": "theorem",
+      "statement": "Nat.Prime 87433",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p8747",
+      "kind": "theorem",
+      "statement": "Nat.Prime 8747",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p883",
+      "kind": "theorem",
+      "statement": "Nat.Prime 883",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p89",
+      "kind": "theorem",
+      "statement": "Nat.Prime 89",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p8969",
+      "kind": "theorem",
+      "statement": "Nat.Prime 8969",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p9112091",
+      "kind": "theorem",
+      "statement": "Nat.Prime 9112091",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p919",
+      "kind": "theorem",
+      "statement": "Nat.Prime 919",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p937",
+      "kind": "theorem",
+      "statement": "Nat.Prime 937",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p953",
+      "kind": "theorem",
+      "statement": "Nat.Prime 953",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p95597",
+      "kind": "theorem",
+      "statement": "Nat.Prime 95597",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p97",
+      "kind": "theorem",
+      "statement": "Nat.Prime 97",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p971",
+      "kind": "theorem",
+      "statement": "Nat.Prime 971",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.p983",
+      "kind": "theorem",
+      "statement": "Nat.Prime 983",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.primeCons",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} {fs : List ℕ}, Nat.Prime p → (∀ q ∈ fs, Nat.Prime q) → ∀ q ∈ p :: fs, Nat.Prime q",
+      "deps": []
+    },
+    {
+      "id": "A235146Leaves.primeNil",
+      "kind": "theorem",
+      "statement": "∀ q ∈ [], Nat.Prime q",
+      "deps": []
+    },
+    {
+      "id": "A235146Numeric.candidates",
+      "kind": "def",
+      "statement": "List ℕ",
+      "deps": []
+    },
+    {
+      "id": "A235146Numeric.edge",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → Bool",
+      "deps": [
+        "A235146Enumeration.cap",
+        "A235146Enumeration.possible",
+        "A235146Enumeration.scan",
+        "A235146Fast.reverse",
+        "A235146Numeric.leaf"
+      ]
+    },
+    {
+      "id": "A235146Numeric.edgeBlock",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → Prop",
+      "deps": [
+        "A235146Enumeration.allBlock",
+        "A235146Numeric.edge"
+      ]
+    },
+    {
+      "id": "A235146Numeric.fromChild",
+      "kind": "theorem",
+      "statement": "∀ {r q i p : ℕ},\n  A235146Fast.reverse (q * (2 * i + 5)) = p → A235146Numeric.passed r p → A235146Numeric.edgeBlock r q 0 i",
+      "deps": [
+        "A235146Enumeration.allBlock",
+        "A235146Enumeration.cap",
+        "A235146Enumeration.possible",
+        "A235146Enumeration.scan",
+        "A235146Fast.reverse",
+        "A235146Numeric.edge",
+        "A235146Numeric.edgeBlock",
+        "A235146Numeric.leaf",
+        "A235146Numeric.passed"
+      ]
+    },
+    {
+      "id": "A235146Numeric.fromEdges",
+      "kind": "theorem",
+      "statement": "∀ {r q h : ℕ},\n  (((2 ^ (27 - 2 * r) - 1) / q - 3) / 2).log2.succ = h →\n    A235146Numeric.edgeBlock r q h 0 → A235146Numeric.passed (r + 1) q",
+      "deps": [
+        "A235146Numeric.edgeBlock",
+        "A235146Numeric.passed"
+      ]
+    },
+    {
+      "id": "A235146Numeric.grp0",
+      "kind": "theorem",
+      "statement": "A235146Numeric.edgeBlock 7 19 1 0 ∧\n  A235146Numeric.edgeBlock 7 19 0 2 ∧ A235146Numeric.edgeBlock 6 139 0 0 ∧ A235146Numeric.edgeBlock 5 719 4 0",
+      "deps": [
+        "A235146Enumeration.allBlock",
+        "A235146Fast.reverse",
+        "A235146Numeric.edge",
+        "A235146Numeric.edgeBlock",
+        "A235146Numeric.fromChild",
+        "A235146Numeric.fromEdges",
+        "A235146Numeric.joinBlocks",
+        "A235146Numeric.passed"
+      ]
+    },
+    {
+      "id": "A235146Numeric.grp1",
+      "kind": "theorem",
+      "statement": "A235146Numeric.edgeBlock 6 139 6 0 ∧ A235146Numeric.edgeBlock 6 139 6 64",
+      "deps": [
+        "A235146Enumeration.allBlock",
+        "A235146Fast.reverse",
+        "A235146Numeric.edge",
+        "A235146Numeric.edgeBlock",
+        "A235146Numeric.fromChild",
+        "A235146Numeric.fromEdges",
+        "A235146Numeric.grp0",
+        "A235146Numeric.joinBlocks",
+        "A235146Numeric.passed"
+      ]
+    },
+    {
+      "id": "A235146Numeric.grp10",
+      "kind": "theorem",
+      "statement": "A235146Numeric.seedBlock 3 0 ∧\n  A235146Numeric.seedBlock 0 8 ∧\n    A235146Numeric.edgeBlock 5 547 1 0 ∧\n      A235146Numeric.edgeBlock 5 547 0 2 ∧ A235146Numeric.edgeBlock 4 4157 3 0 ∧ A235146Numeric.edgeBlock 4 4157 3 8",
+      "deps": [
+        "A235146Enumeration.allBlock",
+        "A235146Fast.reverse",
+        "A235146Numeric.edge",
+        "A235146Numeric.edgeBlock",
+        "A235146Numeric.fromChild",
+        "A235146Numeric.fromEdges",
+        "A235146Numeric.grp8",
+        "A235146Numeric.grp9",
+        "A235146Numeric.joinBlocks",
+        "A235146Numeric.passed",
+        "A235146Numeric.seed",
+        "A235146Numeric.seedBlock"
+      ]
+    },
+    {
+      "id": "A235146Numeric.grp11",
+      "kind": "theorem",
+      "statement": "A235146Numeric.passed 6 547",
+      "deps": [
+        "A235146Enumeration.allBlock",
+        "A235146Fast.reverse",
+        "A235146Numeric.edge",
+        "A235146Numeric.edgeBlock",
+        "A235146Numeric.fromChild",
+        "A235146Numeric.fromEdges",
+        "A235146Numeric.grp10",
+        "A235146Numeric.joinBlocks",
+        "A235146Numeric.passed",
+        "A235146Numeric.seedBlock"
+      ]
+    },
+    {
+      "id": "A235146Numeric.grp12",
+      "kind": "theorem",
+      "statement": "A235146Numeric.edgeBlock 7 37 0 0 ∧ A235146Numeric.edgeBlock 7 37 0 1",
+      "deps": [
+        "A235146Enumeration.allBlock",
+        "A235146Fast.reverse",
+        "A235146Numeric.edge",
+        "A235146Numeric.edgeBlock",
+        "A235146Numeric.fromChild",
+        "A235146Numeric.fromEdges",
+        "A235146Numeric.grp11",
+        "A235146Numeric.joinBlocks",
+        "A235146Numeric.passed"
+      ]
+    },
+    {
+      "id": "A235146Numeric.grp13",
+      "kind": "theorem",
+      "statement": "A235146Numeric.seedBlock 1 8 ∧\n  A235146Numeric.seedBlock 0 10 ∧\n    A235146Numeric.edgeBlock 5 1019 0 0 ∧ A235146Numeric.edgeBlock 4 6011 4 0 ∧ A235146Numeric.edgeBlock 4 6011 4 16",
+      "deps": [
+        "A235146Enumeration.allBlock",
+        "A235146Numeric.edge",
+        "A235146Numeric.edgeBlock",
+        "A235146Numeric.fromEdges",
+        "A235146Numeric.grp10",
+        "A235146Numeric.grp12",
+        "A235146Numeric.joinBlocks",
+        "A235146Numeric.passed",
+        "A235146Numeric.seed",
+        "A235146Numeric.seedBlock",
+        "A235146Numeric.seedFromChild"
+      ]
+    },
+    {
+      "id": "A235146Numeric.grp14",
+      "kind": "theorem",
+      "statement": "A235146Numeric.edgeBlock 6 179 1 0",
+      "deps": [
+        "A235146Enumeration.allBlock",
+        "A235146Fast.reverse",
+        "A235146Numeric.edge",
+        "A235146Numeric.edgeBlock",
+        "A235146Numeric.fromChild",
+        "A235146Numeric.fromEdges",
+        "A235146Numeric.grp13",
+        "A235146Numeric.joinBlocks",
+        "A235146Numeric.passed",
+        "A235146Numeric.seedBlock"
+      ]
+    },
+    {
+      "id": "A235146Numeric.grp15",
+      "kind": "theorem",
+      "statement": "A235146Numeric.edgeBlock 7 41 3 0",
+      "deps": [
+        "A235146Enumeration.allBlock",
+        "A235146Fast.reverse",
+        "A235146Numeric.edge",
+        "A235146Numeric.edgeBlock",
+        "A235146Numeric.fromChild",
+        "A235146Numeric.fromEdges",
+        "A235146Numeric.grp14",
+        "A235146Numeric.joinBlocks",
+        "A235146Numeric.passed"
+      ]
+    },
+    {
+      "id": "A235146Numeric.grp16",
+      "kind": "theorem",
+      "statement": "A235146Numeric.seedBlock 2 8 ∧ A235146Numeric.edgeBlock 7 43 5 0 ∧ A235146Numeric.edgeBlock 7 43 5 32",
+      "deps": [
+        "A235146Enumeration.allBlock",
+        "A235146Numeric.edge",
+        "A235146Numeric.edgeBlock",
+        "A235146Numeric.fromEdges",
+        "A235146Numeric.grp13",
+        "A235146Numeric.grp15",
+        "A235146Numeric.joinBlocks",
+        "A235146Numeric.passed",
+        "A235146Numeric.seed",
+        "A235146Numeric.seedBlock",
+        "A235146Numeric.seedFromChild"
+      ]
+    },
+    {
+      "id": "A235146Numeric.grp17",
+      "kind": "theorem",
+      "statement": "A235146Numeric.seedBlock 1 12 ∧ A235146Numeric.seedBlock 1 14",
+      "deps": [
+        "A235146Enumeration.allBlock",
+        "A235146Numeric.edge",
+        "A235146Numeric.edgeBlock",
+        "A235146Numeric.fromEdges",
+        "A235146Numeric.grp16",
+        "A235146Numeric.joinBlocks",
+        "A235146Numeric.passed",
+        "A235146Numeric.seed",
+        "A235146Numeric.seedBlock",
+        "A235146Numeric.seedFromChild"
+      ]
+    },
+    {
+      "id": "A235146Numeric.grp18",
+      "kind": "theorem",
+      "statement": "A235146Numeric.seedBlock 4 0 ∧\n  A235146Numeric.seedBlock 3 16 ∧ A235146Numeric.seedBlock 1 24 ∧ A235146Numeric.seedBlock 0 26",
+      "deps": [
+        "A235146Enumeration.allBlock",
+        "A235146Numeric.edge",
+        "A235146Numeric.edgeBlock",
+        "A235146Numeric.fromEdges",
+        "A235146Numeric.grp10",
+        "A235146Numeric.grp16",
+        "A235146Numeric.grp17",
+        "A235146Numeric.joinBlocks",
+        "A235146Numeric.passed",
+        "A235146Numeric.seed",
+        "A235146Numeric.seedBlock",
+        "A235146Numeric.seedFromChild"
+      ]
+    },
+    {
+      "id": "A235146Numeric.grp19",
+      "kind": "theorem",
+      "statement": "A235146Numeric.seedBlock 2 24 ∧\n  A235146Numeric.seedBlock 1 28 ∧ A235146Numeric.seedBlock 0 30 ∧ A235146Numeric.seedBlock 0 31",
+      "deps": [
+        "A235146Enumeration.allBlock",
+        "A235146Numeric.edge",
+        "A235146Numeric.edgeBlock",
+        "A235146Numeric.fromEdges",
+        "A235146Numeric.grp18",
+        "A235146Numeric.joinBlocks",
+        "A235146Numeric.passed",
+        "A235146Numeric.seed",
+        "A235146Numeric.seedBlock",
+        "A235146Numeric.seedFromChild"
+      ]
+    },
+    {
+      "id": "A235146Numeric.grp2",
+      "kind": "theorem",
+      "statement": "A235146Numeric.edgeBlock 7 19 2 0 ∧\n  A235146Numeric.edgeBlock 7 19 1 4 ∧ A235146Numeric.edgeBlock 6 389 2 0 ∧ A235146Numeric.edgeBlock 6 389 2 4",
+      "deps": [
+        "A235146Enumeration.allBlock",
+        "A235146Fast.reverse",
+        "A235146Numeric.edge",
+        "A235146Numeric.edgeBlock",
+        "A235146Numeric.fromChild",
+        "A235146Numeric.fromEdges",
+        "A235146Numeric.grp0",
+        "A235146Numeric.grp1",
+        "A235146Numeric.joinBlocks",
+        "A235146Numeric.passed"
+      ]
+    },
+    {
+      "id": "A235146Numeric.grp20",
+      "kind": "theorem",
+      "statement": "A235146Numeric.seedBlock 5 0 ∧\n  A235146Numeric.seedBlock 1 32 ∧ A235146Numeric.seedBlock 0 34 ∧ A235146Numeric.edgeBlock 7 89 4 0",
+      "deps": [
+        "A235146Enumeration.allBlock",
+        "A235146Numeric.edge",
+        "A235146Numeric.edgeBlock",
+        "A235146Numeric.fromEdges",
+        "A235146Numeric.grp18",
+        "A235146Numeric.grp19",
+        "A235146Numeric.joinBlocks",
+        "A235146Numeric.passed",
+        "A235146Numeric.seed",
+        "A235146Numeric.seedBlock",
+        "A235146Numeric.seedFromChild"
+      ]
+    },
+    {
+      "id": "A235146Numeric.grp21",
+      "kind": "theorem",
+      "statement": "A235146Numeric.seedBlock 4 32 ∧ A235146Numeric.seedBlock 3 48 ∧ A235146Numeric.seedBlock 3 56",
+      "deps": [
+        "A235146Enumeration.allBlock",
+        "A235146Numeric.edge",
+        "A235146Numeric.edgeBlock",
+        "A235146Numeric.fromEdges",
+        "A235146Numeric.grp20",
+        "A235146Numeric.joinBlocks",
+        "A235146Numeric.passed",
+        "A235146Numeric.seed",
+        "A235146Numeric.seedBlock",
+        "A235146Numeric.seedFromChild"
+      ]
+    },
+    {
+      "id": "A235146Numeric.grp22",
+      "kind": "theorem",
+      "statement": "A235146Numeric.seedBlock 7 0 ∧ A235146Numeric.seedBlock 6 128",
+      "deps": [
+        "A235146Enumeration.allBlock",
+        "A235146Numeric.edgeBlock",
+        "A235146Numeric.grp20",
+        "A235146Numeric.grp21",
+        "A235146Numeric.joinBlocks",
+        "A235146Numeric.seed",
+        "A235146Numeric.seedBlock"
+      ]
+    },
+    {
+      "id": "A235146Numeric.grp23",
+      "kind": "theorem",
+      "statement": "A235146Numeric.seedBlock 10 0",
+      "deps": [
+        "A235146Enumeration.allBlock",
+        "A235146Numeric.grp22",
+        "A235146Numeric.joinBlocks",
+        "A235146Numeric.seed",
+        "A235146Numeric.seedBlock"
+      ]
+    },
+    {
+      "id": "A235146Numeric.grp3",
+      "kind": "theorem",
+      "statement": "A235146Numeric.edgeBlock 7 19 4 0 ∧ A235146Numeric.edgeBlock 7 19 4 16",
+      "deps": [
+        "A235146Enumeration.allBlock",
+        "A235146Fast.reverse",
+        "A235146Numeric.edge",
+        "A235146Numeric.edgeBlock",
+        "A235146Numeric.fromChild",
+        "A235146Numeric.fromEdges",
+        "A235146Numeric.grp2",
+        "A235146Numeric.joinBlocks",
+        "A235146Numeric.passed"
+      ]
+    },
+    {
+      "id": "A235146Numeric.grp4",
+      "kind": "theorem",
+      "statement": "A235146Numeric.seedBlock 1 0 ∧\n  A235146Numeric.edgeBlock 6 103 0 0 ∧\n    A235146Numeric.edgeBlock 5 557 1 0 ∧ A235146Numeric.edgeBlock 5 557 0 2 ∧ A235146Numeric.passed 5 7933",
+      "deps": [
+        "A235146Enumeration.allBlock",
+        "A235146Numeric.edge",
+        "A235146Numeric.edgeBlock",
+        "A235146Numeric.fromEdges",
+        "A235146Numeric.grp3",
+        "A235146Numeric.joinBlocks",
+        "A235146Numeric.passed",
+        "A235146Numeric.seed",
+        "A235146Numeric.seedBlock",
+        "A235146Numeric.seedFromChild"
+      ]
+    },
+    {
+      "id": "A235146Numeric.grp5",
+      "kind": "theorem",
+      "statement": "A235146Numeric.edgeBlock 6 103 2 0",
+      "deps": [
+        "A235146Enumeration.allBlock",
+        "A235146Fast.reverse",
+        "A235146Numeric.edge",
+        "A235146Numeric.edgeBlock",
+        "A235146Numeric.fromChild",
+        "A235146Numeric.fromEdges",
+        "A235146Numeric.grp4",
+        "A235146Numeric.joinBlocks",
+        "A235146Numeric.passed",
+        "A235146Numeric.seedBlock"
+      ]
+    },
+    {
+      "id": "A235146Numeric.grp6",
+      "kind": "theorem",
+      "statement": "A235146Numeric.edgeBlock 7 23 1 0 ∧ A235146Numeric.edgeBlock 7 23 0 2 ∧ A235146Numeric.edgeBlock 6 191 3 0",
+      "deps": [
+        "A235146Enumeration.allBlock",
+        "A235146Fast.reverse",
+        "A235146Numeric.edge",
+        "A235146Numeric.edgeBlock",
+        "A235146Numeric.fromChild",
+        "A235146Numeric.fromEdges",
+        "A235146Numeric.grp5",
+        "A235146Numeric.joinBlocks",
+        "A235146Numeric.passed"
+      ]
+    },
+    {
+      "id": "A235146Numeric.grp7",
+      "kind": "theorem",
+      "statement": "A235146Numeric.edgeBlock 7 23 6 0",
+      "deps": [
+        "A235146Enumeration.allBlock",
+        "A235146Fast.reverse",
+        "A235146Numeric.edge",
+        "A235146Numeric.edgeBlock",
+        "A235146Numeric.fromChild",
+        "A235146Numeric.fromEdges",
+        "A235146Numeric.grp6",
+        "A235146Numeric.joinBlocks",
+        "A235146Numeric.passed"
+      ]
+    },
+    {
+      "id": "A235146Numeric.grp8",
+      "kind": "theorem",
+      "statement": "A235146Numeric.seedBlock 2 0 ∧\n  A235146Numeric.seedBlock 0 4 ∧ A235146Numeric.edgeBlock 7 29 0 0 ∧ A235146Numeric.edgeBlock 7 29 0 1",
+      "deps": [
+        "A235146Enumeration.allBlock",
+        "A235146Fast.reverse",
+        "A235146Numeric.edge",
+        "A235146Numeric.edgeBlock",
+        "A235146Numeric.fromChild",
+        "A235146Numeric.fromEdges",
+        "A235146Numeric.grp4",
+        "A235146Numeric.grp7",
+        "A235146Numeric.joinBlocks",
+        "A235146Numeric.passed",
+        "A235146Numeric.seed",
+        "A235146Numeric.seedBlock",
+        "A235146Numeric.seedFromChild"
+      ]
+    },
+    {
+      "id": "A235146Numeric.grp9",
+      "kind": "theorem",
+      "statement": "A235146Numeric.seedBlock 1 4",
+      "deps": [
+        "A235146Enumeration.allBlock",
+        "A235146Numeric.edge",
+        "A235146Numeric.edgeBlock",
+        "A235146Numeric.fromEdges",
+        "A235146Numeric.grp8",
+        "A235146Numeric.joinBlocks",
+        "A235146Numeric.passed",
+        "A235146Numeric.seed",
+        "A235146Numeric.seedBlock",
+        "A235146Numeric.seedFromChild"
+      ]
+    },
+    {
+      "id": "A235146Numeric.joinBlocks",
+      "kind": "theorem",
+      "statement": "∀ {f : ℕ → Bool} {h a : ℕ},\n  A235146Enumeration.allBlock f h a = true →\n    A235146Enumeration.allBlock f h (a + 2 ^ h) = true → A235146Enumeration.allBlock f (h + 1) a = true",
+      "deps": [
+        "A235146Enumeration.allBlock"
+      ]
+    },
+    {
+      "id": "A235146Numeric.leaf",
+      "kind": "def",
+      "statement": "ℕ → Bool",
+      "deps": [
+        "A235146Numeric.candidates"
+      ]
+    },
+    {
+      "id": "A235146Numeric.passed",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Prop",
+      "deps": [
+        "A235146Enumeration.scan",
+        "A235146Fast.reverse",
+        "A235146Numeric.leaf"
+      ]
+    },
+    {
+      "id": "A235146Numeric.seed",
+      "kind": "def",
+      "statement": "ℕ → Bool",
+      "deps": [
+        "A235146Enumeration.cap",
+        "A235146Enumeration.possible",
+        "A235146Enumeration.scan",
+        "A235146Fast.reverse",
+        "A235146Numeric.leaf"
+      ]
+    },
+    {
+      "id": "A235146Numeric.seedBlock",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Prop",
+      "deps": [
+        "A235146Enumeration.allBlock",
+        "A235146Numeric.seed"
+      ]
+    },
+    {
+      "id": "A235146Numeric.seedFromChild",
+      "kind": "theorem",
+      "statement": "∀ {i : ℕ}, A235146Numeric.passed 8 (2 * i + 19) → A235146Numeric.seedBlock 0 i",
+      "deps": [
+        "A235146Enumeration.allBlock",
+        "A235146Enumeration.cap",
+        "A235146Enumeration.possible",
+        "A235146Enumeration.scan",
+        "A235146Fast.reverse",
+        "A235146Numeric.leaf",
+        "A235146Numeric.passed",
+        "A235146Numeric.seed",
+        "A235146Numeric.seedBlock"
+      ]
+    },
+    {
+      "id": "A235146Numeric.seed_of_blocks",
+      "kind": "theorem",
+      "statement": "A235146Numeric.seedBlock 10 0 →\n  ∀ (q : ℕ), Nat.Prime q → q % 2 = 1 → 19 ≤ q → q ≤ A235146Enumeration.cap 8 → A235146Numeric.passed 8 q",
+      "deps": [
+        "A235146Enumeration.cap",
+        "A235146Enumeration.of_allBlock",
+        "A235146Enumeration.possible",
+        "A235146Enumeration.possible_of_prime",
+        "A235146Enumeration.scan",
+        "A235146Fast.reverse",
+        "A235146Numeric.leaf",
+        "A235146Numeric.passed",
+        "A235146Numeric.seed",
+        "A235146Numeric.seedBlock"
+      ]
+    },
+    {
+      "id": "A235146Numeric.seed_scan",
+      "kind": "theorem",
+      "statement": "∀ (q : ℕ), Nat.Prime q → q % 2 = 1 → 19 ≤ q → q ≤ A235146Enumeration.cap 8 → A235146Numeric.passed 8 q",
+      "deps": [
+        "A235146Enumeration.cap",
+        "A235146Numeric.grp23",
+        "A235146Numeric.passed",
+        "A235146Numeric.seed_of_blocks"
+      ]
+    },
+    {
+      "id": "A235146ReverseThree.cofactor_ge_five",
+      "kind": "theorem",
+      "statement": "∀ {p q c : ℕ}, Nat.Prime p → revbits p = q * c → 3 ≤ c → c % 2 = 1 → Nat.Prime q → 5 ≤ c",
+      "deps": [
+        "A235146ReverseThree.three_dvd_revbits_iff"
+      ]
+    },
+    {
+      "id": "A235146ReverseThree.reversed_binary_mod_three",
+      "kind": "theorem",
+      "statement": "∀ (l : List ℕ), ↑(Nat.ofDigits 2 l.reverse) * 2 = 2 ^ l.length * ↑(Nat.ofDigits 2 l)",
+      "deps": []
+    },
+    {
+      "id": "A235146ReverseThree.three_dvd_revbits_iff",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), 3 ∣ revbits n ↔ 3 ∣ n",
+      "deps": [
+        "A235146ReverseThree.reversed_binary_mod_three"
+      ]
+    },
+    {
+      "id": "OMA.disproof",
+      "kind": "theorem",
+      "statement": "¬∀ (n : ℕ), 1 ≤ n → ∀ (k : ℕ), IsLeast {k | A235145 k = n} k → Nat.Prime k ∧ ¬Nat.Prime (revbits k) ∧ k < A056539 k",
+      "deps": [
+        "A235146Chain.UpChain",
+        "A235146Chain.disproof_of_prime_check",
+        "A235146Enumeration.cap",
+        "A235146Enumeration.leaf_of_chain",
+        "A235146Fast.reverse",
+        "A235146Fast.reverse_eq",
+        "A235146Leaves.good_leaf",
+        "A235146Numeric.leaf",
+        "A235146Numeric.seed_scan"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelMonoid.toAddRightCancelMonoid",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommMagma.toAdd",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.toAddCancelMonoid",
+    "AddGroup.toSubNegMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddRightCancelMonoid.toAddRightCancelSemigroup",
+    "AddRightCancelSemigroup.toIsRightCancelAdd",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "BEq.beq",
+    "Bool",
+    "Bool.and",
+    "Bool.and_eq_true",
+    "Bool.and_self",
+    "Bool.false",
+    "Bool.false_or",
+    "Bool.not",
+    "Bool.not_true",
+    "Bool.or",
+    "Bool.or_self",
+    "Bool.or_true",
+    "Bool.true",
+    "Classical.not_imp._simp_2",
+    "Classical.not_not._simp_2",
+    "CommMonoid.toMonoid",
+    "CommMonoidWithZero.toMonoidWithZero",
+    "CommRing.toCommSemiring",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemiring.toSemiring",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "DFunLike.coe",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "Decidable.decide.congr_simp",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DivisionRing.toRing",
+    "DivisionSemiring.toSemiring",
+    "Dvd.dvd",
+    "Dvd.dvd.trans",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.substr",
+    "Eq.symm",
+    "Eq.trans",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Field.toDivisionRing",
+    "Field.toSemifield",
+    "Fin",
+    "Fin.mk",
+    "Fin.val",
+    "Finset",
+    "Finset.decidableDforallFinset",
+    "Finset.decidableExistsAndFinsetCoe",
+    "Finset.instEmptyCollection",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.notMem_empty._simp_1",
+    "Finset.prod",
+    "Finset.prod_congr",
+    "Finset.prod_const_one",
+    "Finset.prod_singleton",
+    "Finsupp",
+    "Finsupp.instAdd",
+    "Finsupp.instFunLike",
+    "Finsupp.instZero",
+    "Finsupp.prod",
+    "Finsupp.prod_add_index'",
+    "Finsupp.single",
+    "Finsupp.single_eq_same",
+    "Function.IsFixedPt.iterate",
+    "Function.comp",
+    "Function.iterate_add_apply",
+    "Function.iterate_fixed",
+    "Function.iterate_mul",
+    "Function.iterate_succ_apply",
+    "Function.iterate_succ_apply'",
+    "GE.ge",
+    "GT.gt",
+    "HAdd.hAdd",
+    "HAppend.hAppend",
+    "HDiv.hDiv",
+    "HEq",
+    "HEq.refl",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HShiftRight.hShiftRight",
+    "HSub.hSub",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "InfSet.sInf",
+    "Int",
+    "Int.add_one_le_iff",
+    "Int.add_one_le_of_lt",
+    "Int.decLt",
+    "Int.emod_def",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddCommSemigroup",
+    "Int.instAddGroup",
+    "Int.instAddLeftMono",
+    "Int.instAddMonoid",
+    "Int.instCommRing",
+    "Int.instCommSemiring",
+    "Int.instConditionallyCompleteLinearOrder",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instIsOrderedAddMonoid",
+    "Int.instIsStrictOrderedRing",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instLinearOrder",
+    "Int.instMod",
+    "Int.instMul",
+    "Int.instNatPow",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSemiring",
+    "Int.instStarOrderedRing",
+    "Int.instStarRing",
+    "Int.instSub",
+    "Int.lt_mul_ediv_self_add",
+    "Int.mul_ediv_self_le",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_emod",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.natCast_succ",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.ofNat_lt._simp_2",
+    "Int.pow_succ",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "IsDomain.to_noZeroDivisors",
+    "IsEmpty.forall_iff._simp_1",
+    "IsLeast",
+    "IsOrderedRing.toMulPosMono",
+    "IsRightCancelAdd.addRightReflectLE_of_addRightReflectLT",
+    "IsStrictOrderedRing.noZeroDivisors",
+    "IsStrictOrderedRing.toPosMulStrictMono",
+    "IsStrictOrderedRing.toZeroLEOneClass",
+    "LE.le",
+    "LE.le.trans_lt",
+    "LT.lt",
+    "LT.lt.le",
+    "LT.lt.ne",
+    "LT.lt.trans_le",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_pow",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "LinearOrder.toPartialOrder",
+    "List",
+    "List.all",
+    "List.all_eq_true",
+    "List.append_eq_nil_iff._simp_1",
+    "List.cons",
+    "List.cons_ne_self._simp_1",
+    "List.contains",
+    "List.contains_iff_mem",
+    "List.decidableBAll",
+    "List.dropLast",
+    "List.dropLast_append_getLast",
+    "List.getLast",
+    "List.getLast.congr_simp",
+    "List.getLast_append_of_ne_nil",
+    "List.getLast_mem",
+    "List.instAppend",
+    "List.instMembership",
+    "List.length",
+    "List.length_cons",
+    "List.length_reverse",
+    "List.mem_cons",
+    "List.mem_cons._simp_1",
+    "List.mem_cons_of_mem",
+    "List.mem_reverse",
+    "List.nil",
+    "List.not_mem_nil",
+    "List.not_mem_nil._simp_1",
+    "List.prod",
+    "List.rec",
+    "List.reverse",
+    "List.reverse_append",
+    "List.reverse_cons",
+    "List.reverse_eq_nil_iff._simp_1",
+    "List.reverse_reverse",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.raw_refl",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit0",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit1",
+    "Mathlib.Meta.NormNum.IsNatPowT.run",
+    "Mathlib.Meta.NormNum.IsNatPowT.trans",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.instAtLeastTwo",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_minFac_2",
+    "Mathlib.Meta.NormNum.isNat_minFac_4",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_not_prime",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.NormNum.isNat_pow",
+    "Mathlib.Meta.NormNum.isNat_prime_2",
+    "Mathlib.Meta.NormNum.minFacHelper_0",
+    "Mathlib.Meta.NormNum.minFacHelper_2",
+    "Mathlib.Meta.NormNum.minFacHelper_3",
+    "Mathlib.Meta.NormNum.not_prime_mul_of_ble",
+    "Mathlib.Meta.Positivity.pos_of_isNat",
+    "Mathlib.Tactic.IntervalCases.of_lt_right",
+    "Mathlib.Tactic.Linarith.add_lt_of_neg_of_le",
+    "Mathlib.Tactic.Linarith.lt_irrefl",
+    "Mathlib.Tactic.Linarith.natCast_nonneg",
+    "Mathlib.Tactic.Linarith.sub_nonpos_of_le",
+    "Mathlib.Tactic.Linarith.zero_lt_one",
+    "Mathlib.Tactic.Push.not_and_eq",
+    "Mathlib.Tactic.Push.not_exists._simp_1",
+    "Mathlib.Tactic.Push.not_forall_eq",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_prod_atom",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Membership.mem",
+    "Monoid",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "Monoid.toSemigroup",
+    "MonoidHom",
+    "MonoidHom.comp",
+    "MonoidHom.id",
+    "MonoidHom.instFunLike",
+    "MonoidHom.instMonoidHomClass",
+    "MonoidHom.mk",
+    "MonoidWithZero.toMulZeroOneClass",
+    "MonoidWithZero.toSemigroupWithZero",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toMul",
+    "MulZeroClass.toZero",
+    "MulZeroClass.zero_mul",
+    "MulZeroOneClass.toMulOneClass",
+    "MulZeroOneClass.toMulZeroClass",
+    "NPow.toPow",
+    "Nat",
+    "Nat.Coprime",
+    "Nat.Prime",
+    "Nat.Prime.coprime_iff_not_dvd",
+    "Nat.Prime.dvd_factorial",
+    "Nat.Prime.factorization",
+    "Nat.Prime.factorization_self",
+    "Nat.Prime.ne_zero",
+    "Nat.Prime.odd_of_ne_two",
+    "Nat.Prime.one_lt",
+    "Nat.Prime.pos",
+    "Nat.Prime.prime",
+    "Nat.Prime.primeFactors",
+    "Nat.Prime.two_le",
+    "Nat.add_comm",
+    "Nat.base_pow_length_digits_le'",
+    "Nat.below",
+    "Nat.ble",
+    "Nat.brecOn",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_mul",
+    "Nat.cast_pow",
+    "Nat.cast_zero",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableForallFin",
+    "Nat.decidablePrime",
+    "Nat.decidable_dvd",
+    "Nat.digits",
+    "Nat.digits_def'",
+    "Nat.digits_length_le_iff",
+    "Nat.digits_lt_base",
+    "Nat.digits_ne_nil_iff_ne_zero",
+    "Nat.digits_ofDigits",
+    "Nat.div_div_eq_div_mul",
+    "Nat.div_eq_of_lt",
+    "Nat.div_one",
+    "Nat.dvd_of_mem_primeFactors",
+    "Nat.dvd_prime",
+    "Nat.fact_prime_three",
+    "Nat.factorial",
+    "Nat.factorization",
+    "Nat.factorization_mul",
+    "Nat.factorization_one",
+    "Nat.gcd",
+    "Nat.ge_of_not_lt",
+    "Nat.getLast_digit_ne_zero",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCommMonoid",
+    "Nat.instCommMonoidWithZero",
+    "Nat.instCommSemigroup",
+    "Nat.instCommSemiring",
+    "Nat.instDiv",
+    "Nat.instDvd",
+    "Nat.instInfSet",
+    "Nat.instIsStrictOrderedRing",
+    "Nat.instLawfulBEq",
+    "Nat.instLinearOrder",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMulOneClass",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNonUnitalSemiring",
+    "Nat.instNontrivial",
+    "Nat.instOne",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemigroup",
+    "Nat.instSemiring",
+    "Nat.instShiftRight",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.iterate",
+    "Nat.le_div_iff_mul_le",
+    "Nat.le_of_mem_primeFactors",
+    "Nat.le_of_not_lt",
+    "Nat.length_digits",
+    "Nat.log",
+    "Nat.log2",
+    "Nat.log2_eq_log_two",
+    "Nat.log2_lt",
+    "Nat.lt_base_pow_length_digits",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.mod_eq_zero_of_dvd",
+    "Nat.mod_lt",
+    "Nat.mod_mod",
+    "Nat.mod_mul_right_div_self",
+    "Nat.mod_mul_right_mod",
+    "Nat.mul_comm",
+    "Nat.mul_div_cancel",
+    "Nat.mul_le_mul_left",
+    "Nat.not_lt",
+    "Nat.not_lt_of_ge",
+    "Nat.odd_iff",
+    "Nat.odd_mul",
+    "Nat.ofDigits",
+    "Nat.ofDigits_append",
+    "Nat.ofDigits_cons",
+    "Nat.ofDigits_digits",
+    "Nat.ofDigits_lt_base_pow_length",
+    "Nat.ofDigits_singleton",
+    "Nat.pow",
+    "Nat.pow_le_pow_right",
+    "Nat.primeFactors",
+    "Nat.primeFactors_one",
+    "Nat.primeFactors_zero",
+    "Nat.prime_dvd_prime_iff_eq",
+    "Nat.prime_of_mem_primeFactors",
+    "Nat.prime_two",
+    "Nat.prod_factorization_eq_prod_primeFactors",
+    "Nat.prod_primeFactors_pow_factorization",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.sInf_le",
+    "Nat.sInf_mem",
+    "Nat.shiftRight_eq_div_pow",
+    "Nat.succ",
+    "Nat.succ_add",
+    "Nat.zero_div",
+    "Nat.zero_le",
+    "Ne",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalCommRing.toNonUnitalCommSemiring",
+    "NonUnitalCommSemiring.toNonUnitalSemiring",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "Not",
+    "OMA.S_oeis_a235146.A056539",
+    "OMA.S_oeis_a235146.A235027",
+    "OMA.S_oeis_a235146.A235145",
+    "OMA.S_oeis_a235146.revbits",
+    "Odd",
+    "Odd._proof_1",
+    "OfNat.ofNat",
+    "One.toOfNat1",
+    "OneHom.mk",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "Or.resolve_left",
+    "Or.resolve_right",
+    "PartialOrder.toPreorder",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prime.dvd_prod_iff",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "Semifield.toCommSemiring",
+    "Semifield.toDivisionSemiring",
+    "Semigroup.toMul",
+    "SemigroupWithZero.toSemigroup",
+    "Semiring.toMonoid",
+    "Semiring.toMonoidWithZero",
+    "Semiring.toNonAssocSemiring",
+    "Set",
+    "Set.instMembership",
+    "Set.ofPred",
+    "SetLike.instMembership",
+    "Singleton.singleton",
+    "StarOrderedRing.toExistsAddOfLE",
+    "StarOrderedRing.toIsOrderedRing",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Trans.trans",
+    "True",
+    "Unit",
+    "Unit.unit",
+    "ZMod",
+    "ZMod.commRing",
+    "ZMod.decidableEq",
+    "ZMod.instField",
+    "ZMod.instIsDomain",
+    "ZMod.natCast_eq_zero_iff",
+    "Zero.toOfNat0",
+    "add_zero",
+    "and_false",
+    "beq_iff_eq",
+    "binderNameHint",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "contravariant_lt_of_covariant_le",
+    "contravariant_swap_add_of_contravariant_add",
+    "covariant_swap_add_of_covariant_add",
+    "decide_false",
+    "dite",
+    "dvd_mul_left",
+    "eq_false",
+    "eq_self",
+    "eq_true",
+    "forall_congr",
+    "forall_prop_decidable",
+    "forall_prop_domain_congr",
+    "funext",
+    "ge_iff_le._simp_1",
+    "gt_iff_lt._simp_1",
+    "id",
+    "if_neg",
+    "if_pos",
+    "imp_self._simp_1",
+    "implies_congr",
+    "implies_true",
+    "inferInstance",
+    "instAddNat",
+    "instBEqOfDecidableEq",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqNat",
+    "instDecidableFalse",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDistribOfSemiring",
+    "instHAdd",
+    "instHAppendOfAppend",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHShiftRightOfShiftRight",
+    "instHSub",
+    "instIsEmptyFalse",
+    "instLENat",
+    "instLTNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instNatPowNat",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instPowNat",
+    "instSubNat",
+    "instTransEq",
+    "isReduced_of_noZeroDivisors",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "ite_pow",
+    "ite_self",
+    "le_antisymm",
+    "le_of_le_of_eq",
+    "le_of_not_gt",
+    "lowerBounds",
+    "lucas_primality",
+    "map_pow",
+    "map_prod",
+    "mul_eq_zero",
+    "mul_ite",
+    "mul_ne_zero",
+    "mul_nonneg_of_nonpos_of_nonpos",
+    "mul_one",
+    "neg_neg_of_pos",
+    "not_false_eq_true",
+    "not_le._simp_1",
+    "not_le_of_gt",
+    "not_lt_of_ge",
+    "not_true_eq_false",
+    "npowBinRec",
+    "npowBinRec_succ",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_ne_zero._simp_1",
+    "or_false",
+    "pow_add",
+    "pow_ne_zero",
+    "pow_one",
+    "pow_pos",
+    "pow_succ",
+    "pow_succ'",
+    "pow_zero",
+    "propext",
+    "rfl",
+    "semigroupDvd",
+    "true_or",
+    "zero_add"
+  ]
+}

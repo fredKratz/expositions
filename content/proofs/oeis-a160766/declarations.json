@@ -1,0 +1,2432 @@
+{
+  "proofId": "oeis-a160766",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.disproof",
+  "nodes": [
+    {
+      "id": "CurlJump.Absent",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Prop",
+      "deps": [
+        "CurlJump.LastSteps",
+        "CurlJump.hasPower",
+        "CurlJump.stem"
+      ]
+    },
+    {
+      "id": "CurlJump.Binary",
+      "kind": "def",
+      "statement": "List ℕ → Prop",
+      "deps": []
+    },
+    {
+      "id": "CurlJump.Bits",
+      "kind": "other",
+      "statement": "Type",
+      "deps": [
+        "CurlJump.Bits.mk"
+      ]
+    },
+    {
+      "id": "CurlJump.Bits.a",
+      "kind": "def",
+      "statement": "CurlJump.Bits → ℕ",
+      "deps": [
+        "CurlJump.Bits"
+      ]
+    },
+    {
+      "id": "CurlJump.Bits.b",
+      "kind": "def",
+      "statement": "CurlJump.Bits → ℕ",
+      "deps": [
+        "CurlJump.Bits"
+      ]
+    },
+    {
+      "id": "CurlJump.Bits.mk",
+      "kind": "other",
+      "statement": "ℕ → ℕ → CurlJump.Bits",
+      "deps": [
+        "CurlJump.Bits"
+      ]
+    },
+    {
+      "id": "CurlJump.ExactDigit",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → Prop",
+      "deps": [
+        "CurlJump.hasPower"
+      ]
+    },
+    {
+      "id": "CurlJump.Labels",
+      "kind": "other",
+      "statement": "ℕ → ℕ → CurlJump.Bits → Prop",
+      "deps": [
+        "CurlJump.Bits",
+        "CurlJump.Labels.mk"
+      ]
+    },
+    {
+      "id": "CurlJump.Labels.clear",
+      "kind": "theorem",
+      "statement": "∀ {x l : ℕ} {z : CurlJump.Bits}, CurlJump.Labels x l z → CurlJump.collide z = false",
+      "deps": [
+        "CurlJump.Bits",
+        "CurlJump.Bits.a",
+        "CurlJump.Bits.b",
+        "CurlJump.Labels",
+        "CurlJump.Labels.no",
+        "CurlJump.Labels.yes",
+        "CurlJump.collide"
+      ]
+    },
+    {
+      "id": "CurlJump.Labels.covered",
+      "kind": "theorem",
+      "statement": "∀ {x l : ℕ} {z : CurlJump.Bits}, CurlJump.Labels x l z → ∀ i < l - 72, z.a.testBit i = true ∨ z.b.testBit i = true",
+      "deps": [
+        "CurlJump.Bits",
+        "CurlJump.Bits.a",
+        "CurlJump.Bits.b",
+        "CurlJump.Labels"
+      ]
+    },
+    {
+      "id": "CurlJump.Labels.digit_eq",
+      "kind": "theorem",
+      "statement": "∀ {x l : ℕ} {z : CurlJump.Bits},\n  CurlJump.Labels x l z → ∀ {d : ℕ}, 0 < d → d + 72 ≤ l → CurlJump.digit z d = 2 + x >>> (d - 1) % 2",
+      "deps": [
+        "CurlJump.Bits",
+        "CurlJump.Bits.a",
+        "CurlJump.Bits.b",
+        "CurlJump.Labels",
+        "CurlJump.Labels.covered",
+        "CurlJump.Labels.no",
+        "CurlJump.Labels.yes",
+        "CurlJump.digit"
+      ]
+    },
+    {
+      "id": "CurlJump.Labels.mk",
+      "kind": "other",
+      "statement": "∀ {x l : ℕ} {z : CurlJump.Bits},\n  (∀ (i : ℕ), z.a.testBit i = true → x.testBit i = true) →\n    (∀ (i : ℕ), z.b.testBit i = true → x.testBit i = false) →\n      (∀ i < l - 72, z.a.testBit i = true ∨ z.b.testBit i = true) → CurlJump.Labels x l z",
+      "deps": [
+        "CurlJump.Bits",
+        "CurlJump.Bits.a",
+        "CurlJump.Bits.b",
+        "CurlJump.Labels"
+      ]
+    },
+    {
+      "id": "CurlJump.Labels.no",
+      "kind": "theorem",
+      "statement": "∀ {x l : ℕ} {z : CurlJump.Bits}, CurlJump.Labels x l z → ∀ (i : ℕ), z.b.testBit i = true → x.testBit i = false",
+      "deps": [
+        "CurlJump.Bits",
+        "CurlJump.Bits.b",
+        "CurlJump.Labels"
+      ]
+    },
+    {
+      "id": "CurlJump.Labels.not_blocked",
+      "kind": "theorem",
+      "statement": "∀ {x l p m : ℕ} {z : CurlJump.Bits}, CurlJump.Labels x l z → CurlJump.Linked x p m → CurlJump.blocked z p m = false",
+      "deps": [
+        "CurlJump.Bits",
+        "CurlJump.Bits.a",
+        "CurlJump.Bits.b",
+        "CurlJump.Labels",
+        "CurlJump.Labels.no",
+        "CurlJump.Labels.yes",
+        "CurlJump.Linked",
+        "CurlJump.blocked"
+      ]
+    },
+    {
+      "id": "CurlJump.Labels.yes",
+      "kind": "theorem",
+      "statement": "∀ {x l : ℕ} {z : CurlJump.Bits}, CurlJump.Labels x l z → ∀ (i : ℕ), z.a.testBit i = true → x.testBit i = true",
+      "deps": [
+        "CurlJump.Bits",
+        "CurlJump.Bits.a",
+        "CurlJump.Labels"
+      ]
+    },
+    {
+      "id": "CurlJump.LastSteps",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → Prop",
+      "deps": [
+        "CurlJump.ExactDigit"
+      ]
+    },
+    {
+      "id": "CurlJump.Link",
+      "kind": "other",
+      "statement": "Type",
+      "deps": [
+        "CurlJump.Link.mk"
+      ]
+    },
+    {
+      "id": "CurlJump.Link.m",
+      "kind": "def",
+      "statement": "CurlJump.Link → ℕ",
+      "deps": [
+        "CurlJump.Link"
+      ]
+    },
+    {
+      "id": "CurlJump.Link.mk",
+      "kind": "other",
+      "statement": "ℕ → ℕ → CurlJump.Link",
+      "deps": [
+        "CurlJump.Link"
+      ]
+    },
+    {
+      "id": "CurlJump.Link.p",
+      "kind": "def",
+      "statement": "CurlJump.Link → ℕ",
+      "deps": [
+        "CurlJump.Link"
+      ]
+    },
+    {
+      "id": "CurlJump.Linked",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → Prop",
+      "deps": []
+    },
+    {
+      "id": "CurlJump.Links",
+      "kind": "def",
+      "statement": "ℕ → List CurlJump.Link → Prop",
+      "deps": [
+        "CurlJump.Link",
+        "CurlJump.Link.m",
+        "CurlJump.Link.p",
+        "CurlJump.Linked"
+      ]
+    },
+    {
+      "id": "CurlJump.NoTrace",
+      "kind": "def",
+      "statement": "Prop",
+      "deps": [
+        "CurlJump.LastSteps",
+        "CurlJump.hasPower"
+      ]
+    },
+    {
+      "id": "CurlJump.NodeFun",
+      "kind": "def",
+      "statement": "Type",
+      "deps": [
+        "CurlJump.Bits",
+        "CurlJump.Link"
+      ]
+    },
+    {
+      "id": "CurlJump.Power",
+      "kind": "def",
+      "statement": "List ℕ → ℕ → Prop",
+      "deps": [
+        "CurlJump.copies"
+      ]
+    },
+    {
+      "id": "CurlJump.Required",
+      "kind": "other",
+      "statement": "ℕ → ℕ → Prop",
+      "deps": [
+        "CurlJump.Required.mk"
+      ]
+    },
+    {
+      "id": "CurlJump.Required.at_digit",
+      "kind": "theorem",
+      "statement": "∀ {x l d : ℕ} {z : CurlJump.Bits},\n  CurlJump.Required x l →\n    CurlJump.Labels x l z → 0 < d → d + 72 ≤ l → CurlJump.ExactDigit (l - d) (x >>> d) (CurlJump.digit z d)",
+      "deps": [
+        "CurlJump.Bits",
+        "CurlJump.ExactDigit",
+        "CurlJump.Labels",
+        "CurlJump.Labels.digit_eq",
+        "CurlJump.Required",
+        "CurlJump.Required.entry",
+        "CurlJump.digit"
+      ]
+    },
+    {
+      "id": "CurlJump.Required.entry",
+      "kind": "theorem",
+      "statement": "∀ {x l : ℕ},\n  CurlJump.Required x l → ∀ (i : ℕ), 0 < i → i + 72 ≤ l → CurlJump.ExactDigit (l - i) (x >>> i) (2 + x >>> (i - 1) % 2)",
+      "deps": [
+        "CurlJump.ExactDigit",
+        "CurlJump.Required"
+      ]
+    },
+    {
+      "id": "CurlJump.Required.final",
+      "kind": "theorem",
+      "statement": "∀ {x l : ℕ}, CurlJump.Required x l → l = 204 → CurlJump.hasPower l x 2 = true",
+      "deps": [
+        "CurlJump.Required",
+        "CurlJump.hasPower"
+      ]
+    },
+    {
+      "id": "CurlJump.Required.mk",
+      "kind": "other",
+      "statement": "∀ {x l : ℕ},\n  (∀ (i : ℕ), 0 < i → i + 72 ≤ l → CurlJump.ExactDigit (l - i) (x >>> i) (2 + x >>> (i - 1) % 2)) →\n    (l = 204 → CurlJump.hasPower l x 2 = true) → CurlJump.Required x l",
+      "deps": [
+        "CurlJump.ExactDigit",
+        "CurlJump.Required",
+        "CurlJump.hasPower"
+      ]
+    },
+    {
+      "id": "CurlJump.Sound",
+      "kind": "def",
+      "statement": "ℕ → ℕ → CurlJump.NodeFun → Prop",
+      "deps": [
+        "CurlJump.Bits",
+        "CurlJump.Labels",
+        "CurlJump.Link",
+        "CurlJump.Links",
+        "CurlJump.NodeFun"
+      ]
+    },
+    {
+      "id": "CurlJump.Strict",
+      "kind": "def",
+      "statement": "CurlJump.NodeFun → Prop",
+      "deps": [
+        "CurlJump.Bits",
+        "CurlJump.Link",
+        "CurlJump.NodeFun"
+      ]
+    },
+    {
+      "id": "CurlJump.allowed",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → Bool",
+      "deps": [
+        "CurlJump.ends",
+        "CurlJump.hasPower"
+      ]
+    },
+    {
+      "id": "CurlJump.allowed_spec",
+      "kind": "theorem",
+      "statement": "∀ {s : List ℕ} {k p : ℕ},\n  CurlJump.Binary s → CurlJump.allowed s.length (CurlJump.code s) k p = true → (k = 2 ∨ k = 3) ∧ step s = s ++ [k]",
+      "deps": [
+        "CurlJump.Binary",
+        "CurlJump.Power",
+        "CurlJump.allowed",
+        "CurlJump.bounded_power",
+        "CurlJump.code",
+        "CurlJump.ends",
+        "CurlJump.hasPower",
+        "CurlJump.hasPower_spec",
+        "CurlJump.power_iff",
+        "CurlJump.power_le",
+        "CurlJump.tile"
+      ]
+    },
+    {
+      "id": "CurlJump.ask",
+      "kind": "def",
+      "statement": "ℕ → (List CurlJump.Link → CurlJump.Bits → ℕ → ℕ) → List CurlJump.Link → CurlJump.Bits → ℕ → ℕ → ℕ",
+      "deps": [
+        "CurlJump.Bits",
+        "CurlJump.Link",
+        "CurlJump.digit",
+        "CurlJump.oneCase",
+        "CurlJump.periods"
+      ]
+    },
+    {
+      "id": "CurlJump.ask_zero",
+      "kind": "theorem",
+      "statement": "∀ {x l d r : ℕ} {ls : List CurlJump.Link} {z : CurlJump.Bits} {f : CurlJump.NodeFun},\n  CurlJump.Required x l →\n    CurlJump.Labels x l z →\n      CurlJump.Links x ls → CurlJump.Sound x l f → CurlJump.Strict f → CurlJump.ask l f ls z d r = 0",
+      "deps": [
+        "CurlJump.Bits",
+        "CurlJump.Bits.a",
+        "CurlJump.Labels",
+        "CurlJump.Link",
+        "CurlJump.Linked",
+        "CurlJump.Links",
+        "CurlJump.NodeFun",
+        "CurlJump.Required",
+        "CurlJump.Required.at_digit",
+        "CurlJump.Required.final",
+        "CurlJump.Sound",
+        "CurlJump.Strict",
+        "CurlJump.ask",
+        "CurlJump.case_strict",
+        "CurlJump.case_zero",
+        "CurlJump.digit",
+        "CurlJump.hasPower",
+        "CurlJump.has_shift_iff",
+        "CurlJump.oneCase",
+        "CurlJump.periods",
+        "CurlJump.periods_hit",
+        "CurlJump.stripe"
+      ]
+    },
+    {
+      "id": "CurlJump.batch0",
+      "kind": "theorem",
+      "statement": "CurlJump.Absent 10 68",
+      "deps": [
+        "CurlJump.Absent",
+        "CurlJump.cert",
+        "CurlJump.checkTree",
+        "CurlJump.fork"
+      ]
+    },
+    {
+      "id": "CurlJump.batch1",
+      "kind": "theorem",
+      "statement": "CurlJump.Absent 10 69",
+      "deps": [
+        "CurlJump.Absent",
+        "CurlJump.cert",
+        "CurlJump.checkTree",
+        "CurlJump.fork"
+      ]
+    },
+    {
+      "id": "CurlJump.batch10",
+      "kind": "theorem",
+      "statement": "CurlJump.Absent 8 35",
+      "deps": [
+        "CurlJump.Absent",
+        "CurlJump.cert",
+        "CurlJump.checkTree",
+        "CurlJump.fork"
+      ]
+    },
+    {
+      "id": "CurlJump.batch11",
+      "kind": "theorem",
+      "statement": "CurlJump.Absent 6 9",
+      "deps": [
+        "CurlJump.Absent",
+        "CurlJump.cert",
+        "CurlJump.checkTree",
+        "CurlJump.fork"
+      ]
+    },
+    {
+      "id": "CurlJump.batch12",
+      "kind": "theorem",
+      "statement": "CurlJump.Absent 6 10",
+      "deps": [
+        "CurlJump.Absent",
+        "CurlJump.cert",
+        "CurlJump.checkTree",
+        "CurlJump.fork"
+      ]
+    },
+    {
+      "id": "CurlJump.batch13",
+      "kind": "theorem",
+      "statement": "CurlJump.Absent 6 11",
+      "deps": [
+        "CurlJump.Absent",
+        "CurlJump.cert",
+        "CurlJump.checkTree",
+        "CurlJump.fork"
+      ]
+    },
+    {
+      "id": "CurlJump.batch14",
+      "kind": "theorem",
+      "statement": "CurlJump.Absent 6 12",
+      "deps": [
+        "CurlJump.Absent",
+        "CurlJump.cert",
+        "CurlJump.checkTree",
+        "CurlJump.fork"
+      ]
+    },
+    {
+      "id": "CurlJump.batch15",
+      "kind": "theorem",
+      "statement": "CurlJump.Absent 6 13",
+      "deps": [
+        "CurlJump.Absent",
+        "CurlJump.cert",
+        "CurlJump.checkTree",
+        "CurlJump.fork"
+      ]
+    },
+    {
+      "id": "CurlJump.batch16",
+      "kind": "theorem",
+      "statement": "CurlJump.Absent 11 546",
+      "deps": [
+        "CurlJump.Absent",
+        "CurlJump.cert",
+        "CurlJump.checkTree",
+        "CurlJump.fork"
+      ]
+    },
+    {
+      "id": "CurlJump.batch17",
+      "kind": "theorem",
+      "statement": "CurlJump.Absent 11 547",
+      "deps": [
+        "CurlJump.Absent",
+        "CurlJump.cert",
+        "CurlJump.checkTree",
+        "CurlJump.fork"
+      ]
+    },
+    {
+      "id": "CurlJump.batch18",
+      "kind": "theorem",
+      "statement": "CurlJump.Absent 9 137",
+      "deps": [
+        "CurlJump.Absent",
+        "CurlJump.cert",
+        "CurlJump.checkTree",
+        "CurlJump.fork"
+      ]
+    },
+    {
+      "id": "CurlJump.batch19",
+      "kind": "theorem",
+      "statement": "CurlJump.Absent 8 69",
+      "deps": [
+        "CurlJump.Absent",
+        "CurlJump.cert",
+        "CurlJump.checkTree",
+        "CurlJump.fork"
+      ]
+    },
+    {
+      "id": "CurlJump.batch2",
+      "kind": "theorem",
+      "statement": "CurlJump.Absent 9 35",
+      "deps": [
+        "CurlJump.Absent",
+        "CurlJump.cert",
+        "CurlJump.checkTree",
+        "CurlJump.fork"
+      ]
+    },
+    {
+      "id": "CurlJump.batch20",
+      "kind": "theorem",
+      "statement": "CurlJump.Absent 7 35",
+      "deps": [
+        "CurlJump.Absent",
+        "CurlJump.cert",
+        "CurlJump.checkTree",
+        "CurlJump.fork"
+      ]
+    },
+    {
+      "id": "CurlJump.batch21",
+      "kind": "theorem",
+      "statement": "CurlJump.Absent 6 18",
+      "deps": [
+        "CurlJump.Absent",
+        "CurlJump.cert",
+        "CurlJump.checkTree",
+        "CurlJump.fork"
+      ]
+    },
+    {
+      "id": "CurlJump.batch22",
+      "kind": "theorem",
+      "statement": "CurlJump.Absent 6 19",
+      "deps": [
+        "CurlJump.Absent",
+        "CurlJump.cert",
+        "CurlJump.checkTree",
+        "CurlJump.fork"
+      ]
+    },
+    {
+      "id": "CurlJump.batch23",
+      "kind": "theorem",
+      "statement": "CurlJump.Absent 5 10",
+      "deps": [
+        "CurlJump.Absent",
+        "CurlJump.cert",
+        "CurlJump.checkTree",
+        "CurlJump.fork"
+      ]
+    },
+    {
+      "id": "CurlJump.batch24",
+      "kind": "theorem",
+      "statement": "CurlJump.Absent 5 11",
+      "deps": [
+        "CurlJump.Absent",
+        "CurlJump.cert",
+        "CurlJump.checkTree",
+        "CurlJump.fork"
+      ]
+    },
+    {
+      "id": "CurlJump.batch25",
+      "kind": "theorem",
+      "statement": "CurlJump.Absent 6 24",
+      "deps": [
+        "CurlJump.Absent",
+        "CurlJump.cert",
+        "CurlJump.checkTree",
+        "CurlJump.fork"
+      ]
+    },
+    {
+      "id": "CurlJump.batch26",
+      "kind": "theorem",
+      "statement": "CurlJump.Absent 6 25",
+      "deps": [
+        "CurlJump.Absent",
+        "CurlJump.cert",
+        "CurlJump.checkTree",
+        "CurlJump.fork"
+      ]
+    },
+    {
+      "id": "CurlJump.batch27",
+      "kind": "theorem",
+      "statement": "CurlJump.Absent 5 13",
+      "deps": [
+        "CurlJump.Absent",
+        "CurlJump.cert",
+        "CurlJump.checkTree",
+        "CurlJump.fork"
+      ]
+    },
+    {
+      "id": "CurlJump.batch28",
+      "kind": "theorem",
+      "statement": "CurlJump.Absent 11 1092",
+      "deps": [
+        "CurlJump.Absent",
+        "CurlJump.cert",
+        "CurlJump.checkTree",
+        "CurlJump.fork"
+      ]
+    },
+    {
+      "id": "CurlJump.batch29",
+      "kind": "theorem",
+      "statement": "CurlJump.Absent 11 1093",
+      "deps": [
+        "CurlJump.Absent",
+        "CurlJump.cert",
+        "CurlJump.checkTree",
+        "CurlJump.fork"
+      ]
+    },
+    {
+      "id": "CurlJump.batch3",
+      "kind": "theorem",
+      "statement": "CurlJump.Absent 7 9",
+      "deps": [
+        "CurlJump.Absent",
+        "CurlJump.cert",
+        "CurlJump.checkTree",
+        "CurlJump.fork"
+      ]
+    },
+    {
+      "id": "CurlJump.batch30",
+      "kind": "theorem",
+      "statement": "CurlJump.Absent 10 547",
+      "deps": [
+        "CurlJump.Absent",
+        "CurlJump.cert",
+        "CurlJump.checkTree",
+        "CurlJump.fork"
+      ]
+    },
+    {
+      "id": "CurlJump.batch31",
+      "kind": "theorem",
+      "statement": "CurlJump.Absent 8 137",
+      "deps": [
+        "CurlJump.Absent",
+        "CurlJump.cert",
+        "CurlJump.checkTree",
+        "CurlJump.fork"
+      ]
+    },
+    {
+      "id": "CurlJump.batch32",
+      "kind": "theorem",
+      "statement": "CurlJump.Absent 7 69",
+      "deps": [
+        "CurlJump.Absent",
+        "CurlJump.cert",
+        "CurlJump.checkTree",
+        "CurlJump.fork"
+      ]
+    },
+    {
+      "id": "CurlJump.batch33",
+      "kind": "theorem",
+      "statement": "CurlJump.Absent 6 35",
+      "deps": [
+        "CurlJump.Absent",
+        "CurlJump.cert",
+        "CurlJump.checkTree",
+        "CurlJump.fork"
+      ]
+    },
+    {
+      "id": "CurlJump.batch34",
+      "kind": "theorem",
+      "statement": "CurlJump.Absent 5 18",
+      "deps": [
+        "CurlJump.Absent",
+        "CurlJump.cert",
+        "CurlJump.checkTree",
+        "CurlJump.fork"
+      ]
+    },
+    {
+      "id": "CurlJump.batch35",
+      "kind": "theorem",
+      "statement": "CurlJump.Absent 5 19",
+      "deps": [
+        "CurlJump.Absent",
+        "CurlJump.cert",
+        "CurlJump.checkTree",
+        "CurlJump.fork"
+      ]
+    },
+    {
+      "id": "CurlJump.batch36",
+      "kind": "theorem",
+      "statement": "CurlJump.Absent 5 20",
+      "deps": [
+        "CurlJump.Absent",
+        "CurlJump.cert",
+        "CurlJump.checkTree",
+        "CurlJump.fork"
+      ]
+    },
+    {
+      "id": "CurlJump.batch37",
+      "kind": "theorem",
+      "statement": "CurlJump.Absent 5 21",
+      "deps": [
+        "CurlJump.Absent",
+        "CurlJump.cert",
+        "CurlJump.checkTree",
+        "CurlJump.fork"
+      ]
+    },
+    {
+      "id": "CurlJump.batch38",
+      "kind": "theorem",
+      "statement": "CurlJump.Absent 4 11",
+      "deps": [
+        "CurlJump.Absent",
+        "CurlJump.cert",
+        "CurlJump.checkTree",
+        "CurlJump.fork"
+      ]
+    },
+    {
+      "id": "CurlJump.batch39",
+      "kind": "theorem",
+      "statement": "CurlJump.Absent 5 24",
+      "deps": [
+        "CurlJump.Absent",
+        "CurlJump.cert",
+        "CurlJump.checkTree",
+        "CurlJump.fork"
+      ]
+    },
+    {
+      "id": "CurlJump.batch4",
+      "kind": "theorem",
+      "statement": "CurlJump.Absent 7 10",
+      "deps": [
+        "CurlJump.Absent",
+        "CurlJump.cert",
+        "CurlJump.checkTree",
+        "CurlJump.fork"
+      ]
+    },
+    {
+      "id": "CurlJump.batch40",
+      "kind": "theorem",
+      "statement": "CurlJump.Absent 5 25",
+      "deps": [
+        "CurlJump.Absent",
+        "CurlJump.cert",
+        "CurlJump.checkTree",
+        "CurlJump.fork"
+      ]
+    },
+    {
+      "id": "CurlJump.batch41",
+      "kind": "theorem",
+      "statement": "CurlJump.Absent 4 13",
+      "deps": [
+        "CurlJump.Absent",
+        "CurlJump.cert",
+        "CurlJump.checkTree",
+        "CurlJump.fork"
+      ]
+    },
+    {
+      "id": "CurlJump.batch42",
+      "kind": "theorem",
+      "statement": "CurlJump.Absent 0 0",
+      "deps": [
+        "CurlJump.Absent",
+        "CurlJump.batch0",
+        "CurlJump.batch1",
+        "CurlJump.batch10",
+        "CurlJump.batch11",
+        "CurlJump.batch12",
+        "CurlJump.batch13",
+        "CurlJump.batch14",
+        "CurlJump.batch15",
+        "CurlJump.batch16",
+        "CurlJump.batch17",
+        "CurlJump.batch18",
+        "CurlJump.batch19",
+        "CurlJump.batch2",
+        "CurlJump.batch20",
+        "CurlJump.batch21",
+        "CurlJump.batch22",
+        "CurlJump.batch23",
+        "CurlJump.batch24",
+        "CurlJump.batch25",
+        "CurlJump.batch26",
+        "CurlJump.batch27",
+        "CurlJump.batch28",
+        "CurlJump.batch29",
+        "CurlJump.batch3",
+        "CurlJump.batch30",
+        "CurlJump.batch31",
+        "CurlJump.batch32",
+        "CurlJump.batch33",
+        "CurlJump.batch34",
+        "CurlJump.batch35",
+        "CurlJump.batch36",
+        "CurlJump.batch37",
+        "CurlJump.batch38",
+        "CurlJump.batch39",
+        "CurlJump.batch4",
+        "CurlJump.batch40",
+        "CurlJump.batch41",
+        "CurlJump.batch5",
+        "CurlJump.batch6",
+        "CurlJump.batch7",
+        "CurlJump.batch8",
+        "CurlJump.batch9",
+        "CurlJump.cert",
+        "CurlJump.checkTree",
+        "CurlJump.fork"
+      ]
+    },
+    {
+      "id": "CurlJump.batch5",
+      "kind": "theorem",
+      "statement": "CurlJump.Absent 7 11",
+      "deps": [
+        "CurlJump.Absent",
+        "CurlJump.cert",
+        "CurlJump.checkTree",
+        "CurlJump.fork"
+      ]
+    },
+    {
+      "id": "CurlJump.batch6",
+      "kind": "theorem",
+      "statement": "CurlJump.Absent 5 3",
+      "deps": [
+        "CurlJump.Absent",
+        "CurlJump.cert",
+        "CurlJump.checkTree",
+        "CurlJump.fork"
+      ]
+    },
+    {
+      "id": "CurlJump.batch7",
+      "kind": "theorem",
+      "statement": "CurlJump.Absent 10 136",
+      "deps": [
+        "CurlJump.Absent",
+        "CurlJump.cert",
+        "CurlJump.checkTree",
+        "CurlJump.fork"
+      ]
+    },
+    {
+      "id": "CurlJump.batch8",
+      "kind": "theorem",
+      "statement": "CurlJump.Absent 10 137",
+      "deps": [
+        "CurlJump.Absent",
+        "CurlJump.cert",
+        "CurlJump.checkTree",
+        "CurlJump.fork"
+      ]
+    },
+    {
+      "id": "CurlJump.batch9",
+      "kind": "theorem",
+      "statement": "CurlJump.Absent 9 69",
+      "deps": [
+        "CurlJump.Absent",
+        "CurlJump.cert",
+        "CurlJump.checkTree",
+        "CurlJump.fork"
+      ]
+    },
+    {
+      "id": "CurlJump.binary_append",
+      "kind": "theorem",
+      "statement": "∀ {s t : List ℕ}, CurlJump.Binary (s ++ t) ↔ CurlJump.Binary s ∧ CurlJump.Binary t",
+      "deps": [
+        "CurlJump.Binary"
+      ]
+    },
+    {
+      "id": "CurlJump.blocked",
+      "kind": "def",
+      "statement": "CurlJump.Bits → ℕ → ℕ → Bool",
+      "deps": [
+        "CurlJump.Bits",
+        "CurlJump.Bits.a",
+        "CurlJump.Bits.b"
+      ]
+    },
+    {
+      "id": "CurlJump.bounded_power",
+      "kind": "theorem",
+      "statement": "∀ {s : List ℕ} {k : ℕ},\n  CurlJump.Binary s → 0 < k → (CurlJump.Power s k ↔ ∃ p, CurlJump.ends s.length (CurlJump.code s) k p = true)",
+      "deps": [
+        "CurlJump.Binary",
+        "CurlJump.Power",
+        "CurlJump.binary_append",
+        "CurlJump.code",
+        "CurlJump.code_copies",
+        "CurlJump.code_injective",
+        "CurlJump.code_mod",
+        "CurlJump.copies",
+        "CurlJump.copies_binary",
+        "CurlJump.copies_length",
+        "CurlJump.copies_succ",
+        "CurlJump.ends",
+        "CurlJump.split_suffix",
+        "CurlJump.tile"
+      ]
+    },
+    {
+      "id": "CurlJump.case_strict",
+      "kind": "theorem",
+      "statement": "∀ {p d k : ℕ} {ls : List CurlJump.Link} {z : CurlJump.Bits} {f : CurlJump.NodeFun},\n  CurlJump.Strict f → CurlJump.oneCase f ls z d k p 0 = 0",
+      "deps": [
+        "CurlJump.Bits",
+        "CurlJump.Link",
+        "CurlJump.Link.mk",
+        "CurlJump.NodeFun",
+        "CurlJump.Strict",
+        "CurlJump.blocked",
+        "CurlJump.close",
+        "CurlJump.collide",
+        "CurlJump.oneCase",
+        "CurlJump.stripe"
+      ]
+    },
+    {
+      "id": "CurlJump.case_zero",
+      "kind": "theorem",
+      "statement": "∀ {x l p d k r : ℕ} {ls : List CurlJump.Link} {z : CurlJump.Bits} {f : CurlJump.NodeFun},\n  CurlJump.Sound x l f →\n    CurlJump.Labels x l z →\n      CurlJump.Links x ls → CurlJump.Linked x p (CurlJump.stripe d p (k - 1)) → CurlJump.oneCase f ls z d k p r = 0",
+      "deps": [
+        "CurlJump.Bits",
+        "CurlJump.Labels",
+        "CurlJump.Labels.clear",
+        "CurlJump.Labels.not_blocked",
+        "CurlJump.Link",
+        "CurlJump.Link.m",
+        "CurlJump.Link.mk",
+        "CurlJump.Link.p",
+        "CurlJump.Linked",
+        "CurlJump.Links",
+        "CurlJump.NodeFun",
+        "CurlJump.Sound",
+        "CurlJump.blocked",
+        "CurlJump.close",
+        "CurlJump.close_labels",
+        "CurlJump.collide",
+        "CurlJump.oneCase",
+        "CurlJump.stripe"
+      ]
+    },
+    {
+      "id": "CurlJump.cert",
+      "kind": "theorem",
+      "statement": "∀ (t a w : ℕ), CurlJump.checkTree (133 - t) t a w = 1 → CurlJump.Absent t a",
+      "deps": [
+        "CurlJump.Absent",
+        "CurlJump.checkTree",
+        "CurlJump.sealedCheck"
+      ]
+    },
+    {
+      "id": "CurlJump.checkLeaf",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ",
+      "deps": [
+        "CurlJump.Bits.mk",
+        "CurlJump.Link",
+        "CurlJump.checkNode"
+      ]
+    },
+    {
+      "id": "CurlJump.checkNode",
+      "kind": "def",
+      "statement": "ℕ → ℕ → List CurlJump.Link → CurlJump.Bits → ℕ → ℕ",
+      "deps": [
+        "CurlJump.Bits",
+        "CurlJump.Link",
+        "CurlJump.ask",
+        "CurlJump.deny",
+        "CurlJump.headPeriod"
+      ]
+    },
+    {
+      "id": "CurlJump.checkTree",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → ℕ",
+      "deps": [
+        "CurlJump.checkLeaf"
+      ]
+    },
+    {
+      "id": "CurlJump.check_sound",
+      "kind": "theorem",
+      "statement": "∀ {x l : ℕ}, CurlJump.Required x l → ∀ (n : ℕ), CurlJump.Sound x l (CurlJump.checkNode l n)",
+      "deps": [
+        "CurlJump.Bits",
+        "CurlJump.Labels",
+        "CurlJump.Link",
+        "CurlJump.Links",
+        "CurlJump.Required",
+        "CurlJump.Sound",
+        "CurlJump.ask",
+        "CurlJump.ask_zero",
+        "CurlJump.checkNode",
+        "CurlJump.check_strict",
+        "CurlJump.deny",
+        "CurlJump.deny_zero",
+        "CurlJump.headPeriod"
+      ]
+    },
+    {
+      "id": "CurlJump.check_strict",
+      "kind": "theorem",
+      "statement": "∀ (l n : ℕ), CurlJump.Strict (CurlJump.checkNode l n)",
+      "deps": [
+        "CurlJump.Bits",
+        "CurlJump.Link",
+        "CurlJump.Strict",
+        "CurlJump.ask",
+        "CurlJump.checkNode",
+        "CurlJump.deny",
+        "CurlJump.headPeriod"
+      ]
+    },
+    {
+      "id": "CurlJump.close",
+      "kind": "def",
+      "statement": "List CurlJump.Link → ℕ → CurlJump.Bits → CurlJump.Bits",
+      "deps": [
+        "CurlJump.Bits",
+        "CurlJump.Bits.a",
+        "CurlJump.Bits.b",
+        "CurlJump.Link",
+        "CurlJump.collide",
+        "CurlJump.pass"
+      ]
+    },
+    {
+      "id": "CurlJump.close_labels",
+      "kind": "theorem",
+      "statement": "∀ {x l : ℕ} {ls : List CurlJump.Link} {z : CurlJump.Bits},\n  CurlJump.Labels x l z → CurlJump.Links x ls → ∀ (n : ℕ), CurlJump.Labels x l (CurlJump.close ls n z)",
+      "deps": [
+        "CurlJump.Bits",
+        "CurlJump.Bits.a",
+        "CurlJump.Bits.b",
+        "CurlJump.Labels",
+        "CurlJump.Link",
+        "CurlJump.Links",
+        "CurlJump.close",
+        "CurlJump.collide",
+        "CurlJump.pass",
+        "CurlJump.pass_labels"
+      ]
+    },
+    {
+      "id": "CurlJump.code",
+      "kind": "def",
+      "statement": "List ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "CurlJump.code_append",
+      "kind": "theorem",
+      "statement": "∀ (s t : List ℕ), CurlJump.code (s ++ t) = 2 ^ t.length * CurlJump.code s + CurlJump.code t",
+      "deps": [
+        "CurlJump.code"
+      ]
+    },
+    {
+      "id": "CurlJump.code_copies",
+      "kind": "theorem",
+      "statement": "∀ (y : List ℕ) (k : ℕ), CurlJump.code (CurlJump.copies k y) = CurlJump.tile y.length (CurlJump.code y) k",
+      "deps": [
+        "CurlJump.code",
+        "CurlJump.code_append",
+        "CurlJump.copies",
+        "CurlJump.copies_succ",
+        "CurlJump.tile"
+      ]
+    },
+    {
+      "id": "CurlJump.code_injective",
+      "kind": "theorem",
+      "statement": "∀ {s t : List ℕ},\n  CurlJump.Binary s → CurlJump.Binary t → s.length = t.length → CurlJump.code s = CurlJump.code t → s = t",
+      "deps": [
+        "CurlJump.Binary",
+        "CurlJump.code",
+        "CurlJump.code_lt"
+      ]
+    },
+    {
+      "id": "CurlJump.code_lt",
+      "kind": "theorem",
+      "statement": "∀ {s : List ℕ}, CurlJump.Binary s → CurlJump.code s < 2 ^ s.length",
+      "deps": [
+        "CurlJump.Binary",
+        "CurlJump.code"
+      ]
+    },
+    {
+      "id": "CurlJump.code_mod",
+      "kind": "theorem",
+      "statement": "∀ (s : List ℕ) {t : List ℕ}, CurlJump.Binary t → CurlJump.code (s ++ t) % 2 ^ t.length = CurlJump.code t",
+      "deps": [
+        "CurlJump.Binary",
+        "CurlJump.code",
+        "CurlJump.code_append",
+        "CurlJump.code_lt"
+      ]
+    },
+    {
+      "id": "CurlJump.code_snoc",
+      "kind": "theorem",
+      "statement": "∀ (s : List ℕ) (a : ℕ), CurlJump.code (s ++ [a]) = 2 * CurlJump.code s + (a - 2)",
+      "deps": [
+        "CurlJump.code",
+        "CurlJump.code_append"
+      ]
+    },
+    {
+      "id": "CurlJump.collect",
+      "kind": "def",
+      "statement": "ℕ → List CurlJump.Link → ℕ",
+      "deps": [
+        "CurlJump.Link",
+        "CurlJump.Link.m",
+        "CurlJump.Link.p"
+      ]
+    },
+    {
+      "id": "CurlJump.collect_links",
+      "kind": "theorem",
+      "statement": "∀ {x p : ℕ} {ls : List CurlJump.Link}, CurlJump.Links x ls → CurlJump.Linked x p (CurlJump.collect p ls)",
+      "deps": [
+        "CurlJump.Link",
+        "CurlJump.Link.m",
+        "CurlJump.Link.p",
+        "CurlJump.Linked",
+        "CurlJump.Links",
+        "CurlJump.collect"
+      ]
+    },
+    {
+      "id": "CurlJump.collide",
+      "kind": "def",
+      "statement": "CurlJump.Bits → Bool",
+      "deps": [
+        "CurlJump.Bits",
+        "CurlJump.Bits.a",
+        "CurlJump.Bits.b"
+      ]
+    },
+    {
+      "id": "CurlJump.contradict_maxima",
+      "kind": "theorem",
+      "statement": "(∀ m ∈ lengths 72, m ≤ 204) →\n  ¬∃ longest,\n      (∀ (n : ℕ), 48 ≤ n → n ≤ 77 → IsGreatest (lengths n) (longest n)) ∧\n        ∀ (n : ℕ), 49 ≤ n → n ≤ 77 → (longest (n - 1) + 1 < longest n ↔ n = 68 ∨ n = 76 ∨ n = 77)",
+      "deps": [
+        "CurlJump.reached"
+      ]
+    },
+    {
+      "id": "CurlJump.copies",
+      "kind": "def",
+      "statement": "ℕ → List ℕ → List ℕ",
+      "deps": []
+    },
+    {
+      "id": "CurlJump.copies_binary",
+      "kind": "theorem",
+      "statement": "∀ {y : List ℕ}, CurlJump.Binary y → ∀ (k : ℕ), CurlJump.Binary (CurlJump.copies k y)",
+      "deps": [
+        "CurlJump.Binary",
+        "CurlJump.binary_append",
+        "CurlJump.copies",
+        "CurlJump.copies_succ"
+      ]
+    },
+    {
+      "id": "CurlJump.copies_length",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (y : List ℕ), (CurlJump.copies k y).length = y.length * k",
+      "deps": [
+        "CurlJump.copies",
+        "CurlJump.copies_succ"
+      ]
+    },
+    {
+      "id": "CurlJump.copies_succ",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (y : List ℕ), CurlJump.copies (k + 1) y = CurlJump.copies k y ++ y",
+      "deps": [
+        "CurlJump.copies"
+      ]
+    },
+    {
+      "id": "CurlJump.curl_power",
+      "kind": "theorem",
+      "statement": "∀ {s : List ℕ}, s ≠ [] → CurlJump.Power s (curlingNumber s)",
+      "deps": [
+        "CurlJump.Power",
+        "CurlJump.power_bdd",
+        "CurlJump.power_one"
+      ]
+    },
+    {
+      "id": "CurlJump.deny",
+      "kind": "def",
+      "statement": "ℕ → List CurlJump.Link → CurlJump.Bits → ℕ → ℕ → ℕ → ℕ",
+      "deps": [
+        "CurlJump.Bits",
+        "CurlJump.Bits.a",
+        "CurlJump.Bits.b",
+        "CurlJump.Link",
+        "CurlJump.collect",
+        "CurlJump.digit",
+        "CurlJump.stripe"
+      ]
+    },
+    {
+      "id": "CurlJump.deny_zero",
+      "kind": "theorem",
+      "statement": "∀ {x l p d r : ℕ} {ls : List CurlJump.Link} {z : CurlJump.Bits},\n  CurlJump.Required x l → CurlJump.Labels x l z → CurlJump.Links x ls → CurlJump.deny l ls z d p r = 0",
+      "deps": [
+        "CurlJump.Bits",
+        "CurlJump.Bits.a",
+        "CurlJump.Bits.b",
+        "CurlJump.Labels",
+        "CurlJump.Link",
+        "CurlJump.Linked",
+        "CurlJump.Links",
+        "CurlJump.Required",
+        "CurlJump.Required.at_digit",
+        "CurlJump.collect",
+        "CurlJump.deny",
+        "CurlJump.digit",
+        "CurlJump.hasPower",
+        "CurlJump.has_shift_iff",
+        "CurlJump.joined_linked",
+        "CurlJump.stripe"
+      ]
+    },
+    {
+      "id": "CurlJump.digit",
+      "kind": "def",
+      "statement": "CurlJump.Bits → ℕ → ℕ",
+      "deps": [
+        "CurlJump.Bits",
+        "CurlJump.Bits.a"
+      ]
+    },
+    {
+      "id": "CurlJump.ends",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → Bool",
+      "deps": [
+        "CurlJump.tile"
+      ]
+    },
+    {
+      "id": "CurlJump.ends_shift_iff",
+      "kind": "theorem",
+      "statement": "∀ {x l d p k : ℕ},\n  0 < k →\n    (CurlJump.ends (l - d) (x >>> d) k p = true ↔\n      (0 < p ∧ p * k ≤ l - d) ∧ CurlJump.Linked x p (CurlJump.stripe d p (k - 1)))",
+      "deps": [
+        "CurlJump.Linked",
+        "CurlJump.ends",
+        "CurlJump.pow_bit_iff",
+        "CurlJump.stripe",
+        "CurlJump.stripe_spec",
+        "CurlJump.tile"
+      ]
+    },
+    {
+      "id": "CurlJump.exact_digit",
+      "kind": "theorem",
+      "statement": "∀ {s : List ℕ}, CurlJump.Binary s → s ≠ [] → CurlJump.ExactDigit s.length (CurlJump.code s) (curlingNumber s)",
+      "deps": [
+        "CurlJump.Binary",
+        "CurlJump.ExactDigit",
+        "CurlJump.Power",
+        "CurlJump.code",
+        "CurlJump.hasPower",
+        "CurlJump.hasPower_spec",
+        "CurlJump.power_iff",
+        "CurlJump.power_le",
+        "CurlJump.power_one"
+      ]
+    },
+    {
+      "id": "CurlJump.extend_last",
+      "kind": "theorem",
+      "statement": "∀ {s : List ℕ} {k i : ℕ},\n  k = 2 ∨ k = 3 →\n    CurlJump.LastSteps i s.length (CurlJump.code s) →\n      CurlJump.ExactDigit s.length (CurlJump.code s) k →\n        CurlJump.LastSteps (i + 1) (s ++ [k]).length (CurlJump.code (s ++ [k]))",
+      "deps": [
+        "CurlJump.ExactDigit",
+        "CurlJump.LastSteps",
+        "CurlJump.code",
+        "CurlJump.code_snoc"
+      ]
+    },
+    {
+      "id": "CurlJump.finish",
+      "kind": "theorem",
+      "statement": "CurlJump.Absent 0 0 → CurlJump.NoTrace",
+      "deps": [
+        "CurlJump.Absent",
+        "CurlJump.LastSteps",
+        "CurlJump.NoTrace",
+        "CurlJump.front",
+        "CurlJump.hasPower",
+        "CurlJump.stem"
+      ]
+    },
+    {
+      "id": "CurlJump.fork",
+      "kind": "theorem",
+      "statement": "∀ {t a : ℕ}, CurlJump.Absent (t + 1) (a * 2) → CurlJump.Absent (t + 1) (a * 2 + 1) → CurlJump.Absent t a",
+      "deps": [
+        "CurlJump.Absent",
+        "CurlJump.LastSteps",
+        "CurlJump.front_succ",
+        "CurlJump.hasPower",
+        "CurlJump.stem"
+      ]
+    },
+    {
+      "id": "CurlJump.fresh_curl",
+      "kind": "theorem",
+      "statement": "∀ {s : List ℕ} {a : ℕ}, a ∉ s → curlingNumber (s ++ [a]) = 1",
+      "deps": [
+        "CurlJump.Power",
+        "CurlJump.copies",
+        "CurlJump.power_iff",
+        "CurlJump.power_le",
+        "CurlJump.power_one"
+      ]
+    },
+    {
+      "id": "CurlJump.front",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "CurlJump.front_req",
+      "kind": "theorem",
+      "statement": "∀ {x t : ℕ},\n  CurlJump.LastSteps 132 204 x →\n    CurlJump.hasPower 204 x 2 = true → t ≤ 132 → CurlJump.Required (CurlJump.front x t) (72 + t)",
+      "deps": [
+        "CurlJump.LastSteps",
+        "CurlJump.Required",
+        "CurlJump.front",
+        "CurlJump.hasPower",
+        "CurlJump.last_drop",
+        "CurlJump.last_require"
+      ]
+    },
+    {
+      "id": "CurlJump.front_succ",
+      "kind": "theorem",
+      "statement": "∀ {x t : ℕ},\n  t < 132 → CurlJump.stem x (t + 1) = CurlJump.stem x t * 2 ∨ CurlJump.stem x (t + 1) = CurlJump.stem x t * 2 + 1",
+      "deps": [
+        "CurlJump.front",
+        "CurlJump.stem"
+      ]
+    },
+    {
+      "id": "CurlJump.hasPower",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → Bool",
+      "deps": [
+        "CurlJump.ends"
+      ]
+    },
+    {
+      "id": "CurlJump.hasPower_spec",
+      "kind": "theorem",
+      "statement": "∀ {s : List ℕ} {k : ℕ},\n  CurlJump.Binary s → 0 < k → (CurlJump.hasPower s.length (CurlJump.code s) k = true ↔ CurlJump.Power s k)",
+      "deps": [
+        "CurlJump.Binary",
+        "CurlJump.Power",
+        "CurlJump.bounded_power",
+        "CurlJump.code",
+        "CurlJump.ends",
+        "CurlJump.hasPower",
+        "CurlJump.tile"
+      ]
+    },
+    {
+      "id": "CurlJump.has_shift_iff",
+      "kind": "theorem",
+      "statement": "∀ {x l d k : ℕ},\n  0 < k →\n    (CurlJump.hasPower (l - d) (x >>> d) k = true ↔\n      ∃ p, (0 < p ∧ p * k ≤ l - d) ∧ CurlJump.Linked x p (CurlJump.stripe d p (k - 1)))",
+      "deps": [
+        "CurlJump.Linked",
+        "CurlJump.ends",
+        "CurlJump.ends_shift_iff",
+        "CurlJump.hasPower",
+        "CurlJump.stripe"
+      ]
+    },
+    {
+      "id": "CurlJump.headPeriod",
+      "kind": "def",
+      "statement": "List CurlJump.Link → ℕ",
+      "deps": [
+        "CurlJump.Link",
+        "CurlJump.Link.p"
+      ]
+    },
+    {
+      "id": "CurlJump.init_labels",
+      "kind": "theorem",
+      "statement": "∀ (t x : ℕ), CurlJump.Labels x (72 + t) { a := x % 2 ^ t, b := 2 ^ t - 1 - x % 2 ^ t }",
+      "deps": [
+        "CurlJump.Bits.a",
+        "CurlJump.Bits.b",
+        "CurlJump.Bits.mk",
+        "CurlJump.Labels",
+        "CurlJump.Labels.mk"
+      ]
+    },
+    {
+      "id": "CurlJump.joined",
+      "kind": "def",
+      "statement": "List CurlJump.Link → CurlJump.Bits → ℕ → ℕ",
+      "deps": [
+        "CurlJump.Bits",
+        "CurlJump.Bits.a",
+        "CurlJump.Bits.b",
+        "CurlJump.Link",
+        "CurlJump.collect"
+      ]
+    },
+    {
+      "id": "CurlJump.joined_linked",
+      "kind": "theorem",
+      "statement": "∀ {x l p m : ℕ} {ls : List CurlJump.Link} {z : CurlJump.Bits},\n  CurlJump.Labels x l z → CurlJump.Links x ls → CurlJump.joined ls z p &&& m = m → CurlJump.Linked x p m",
+      "deps": [
+        "CurlJump.Bits",
+        "CurlJump.Bits.a",
+        "CurlJump.Bits.b",
+        "CurlJump.Labels",
+        "CurlJump.Labels.no",
+        "CurlJump.Labels.yes",
+        "CurlJump.Link",
+        "CurlJump.Linked",
+        "CurlJump.Links",
+        "CurlJump.collect",
+        "CurlJump.collect_links",
+        "CurlJump.joined"
+      ]
+    },
+    {
+      "id": "CurlJump.last_drop",
+      "kind": "theorem",
+      "statement": "∀ {x l d i : ℕ}, CurlJump.LastSteps i l x → d ≤ i → CurlJump.LastSteps (i - d) (l - d) (x >>> d)",
+      "deps": [
+        "CurlJump.ExactDigit",
+        "CurlJump.LastSteps"
+      ]
+    },
+    {
+      "id": "CurlJump.last_require",
+      "kind": "theorem",
+      "statement": "∀ {x t : ℕ},\n  CurlJump.LastSteps t (72 + t) x →\n    (72 + t = 204 → CurlJump.hasPower (72 + t) x 2 = true) → CurlJump.Required x (72 + t)",
+      "deps": [
+        "CurlJump.ExactDigit",
+        "CurlJump.LastSteps",
+        "CurlJump.Required",
+        "CurlJump.Required.mk",
+        "CurlJump.hasPower",
+        "CurlJump.last_drop"
+      ]
+    },
+    {
+      "id": "CurlJump.move",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "CurlJump.move_label",
+      "kind": "theorem",
+      "statement": "∀ {x p m a : ℕ} {b : Bool},\n  CurlJump.Linked x p m →\n    (∀ (i : ℕ), a.testBit i = true → x.testBit i = b) →\n      ∀ (i : ℕ), (CurlJump.move p m a).testBit i = true → x.testBit i = b",
+      "deps": [
+        "CurlJump.Linked",
+        "CurlJump.move",
+        "CurlJump.move_spec"
+      ]
+    },
+    {
+      "id": "CurlJump.move_spec",
+      "kind": "theorem",
+      "statement": "∀ {p m a i : ℕ},\n  (CurlJump.move p m a).testBit i = true ↔\n    (a.testBit i = true ∨ p ≤ i ∧ a.testBit (i - p) = true ∧ m.testBit (i - p) = true) ∨\n      a.testBit (p + i) = true ∧ m.testBit i = true",
+      "deps": [
+        "CurlJump.move"
+      ]
+    },
+    {
+      "id": "CurlJump.oneCase",
+      "kind": "def",
+      "statement": "(List CurlJump.Link → CurlJump.Bits → ℕ → ℕ) → List CurlJump.Link → CurlJump.Bits → ℕ → ℕ → ℕ → ℕ → ℕ",
+      "deps": [
+        "CurlJump.Bits",
+        "CurlJump.Link",
+        "CurlJump.Link.mk",
+        "CurlJump.blocked",
+        "CurlJump.close",
+        "CurlJump.collide",
+        "CurlJump.stripe"
+      ]
+    },
+    {
+      "id": "CurlJump.pass",
+      "kind": "def",
+      "statement": "List CurlJump.Link → CurlJump.Bits → CurlJump.Bits",
+      "deps": [
+        "CurlJump.Bits",
+        "CurlJump.Link",
+        "CurlJump.update"
+      ]
+    },
+    {
+      "id": "CurlJump.pass_labels",
+      "kind": "theorem",
+      "statement": "∀ {x l : ℕ} {ls : List CurlJump.Link} {z : CurlJump.Bits},\n  CurlJump.Labels x l z → CurlJump.Links x ls → CurlJump.Labels x l (CurlJump.pass ls z)",
+      "deps": [
+        "CurlJump.Bits",
+        "CurlJump.Labels",
+        "CurlJump.Link",
+        "CurlJump.Links",
+        "CurlJump.pass",
+        "CurlJump.update",
+        "CurlJump.update_labels"
+      ]
+    },
+    {
+      "id": "CurlJump.path",
+      "kind": "def",
+      "statement": "List (ℕ × ℕ)",
+      "deps": []
+    },
+    {
+      "id": "CurlJump.path_length",
+      "kind": "theorem",
+      "statement": "CurlJump.path.length = 133",
+      "deps": [
+        "CurlJump.path"
+      ]
+    },
+    {
+      "id": "CurlJump.path_ok",
+      "kind": "theorem",
+      "statement": "CurlJump.walk CurlJump.start.length (CurlJump.code CurlJump.start) CurlJump.path = true",
+      "deps": [
+        "CurlJump.code",
+        "CurlJump.path",
+        "CurlJump.start",
+        "CurlJump.start_code",
+        "CurlJump.start_length",
+        "CurlJump.walk"
+      ]
+    },
+    {
+      "id": "CurlJump.periods",
+      "kind": "def",
+      "statement": "(ℕ → ℕ → ℕ) → ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "CurlJump.periods_hit",
+      "kind": "theorem",
+      "statement": "∀ {p j r : ℕ} {g : ℕ → ℕ → ℕ},\n  (∀ (i : ℕ), g i 0 = 0) → 0 < p → p ≤ j → (∀ (a : ℕ), g p a = 0) → CurlJump.periods g j r = 0",
+      "deps": [
+        "CurlJump.periods",
+        "CurlJump.periods_zero"
+      ]
+    },
+    {
+      "id": "CurlJump.periods_zero",
+      "kind": "theorem",
+      "statement": "∀ {g : ℕ → ℕ → ℕ}, (∀ (i : ℕ), g i 0 = 0) → ∀ (n : ℕ), CurlJump.periods g n 0 = 0",
+      "deps": [
+        "CurlJump.periods"
+      ]
+    },
+    {
+      "id": "CurlJump.pow_bit_iff",
+      "kind": "theorem",
+      "statement": "∀ {x p k : ℕ},\n  0 < k → (x % 2 ^ (p * k) = CurlJump.tile p (x % 2 ^ p) k ↔ ∀ i < p * (k - 1), x.testBit (p + i) = x.testBit i)",
+      "deps": [
+        "CurlJump.tile",
+        "CurlJump.tile_bit",
+        "CurlJump.tile_le"
+      ]
+    },
+    {
+      "id": "CurlJump.power_bdd",
+      "kind": "theorem",
+      "statement": "∀ (s : List ℕ), BddAbove {k | CurlJump.Power s k}",
+      "deps": [
+        "CurlJump.Power",
+        "CurlJump.copies",
+        "CurlJump.copies_length"
+      ]
+    },
+    {
+      "id": "CurlJump.power_iff",
+      "kind": "theorem",
+      "statement": "∀ {s : List ℕ} {k : ℕ}, s ≠ [] → (CurlJump.Power s k ↔ k ≤ curlingNumber s)",
+      "deps": [
+        "CurlJump.Power",
+        "CurlJump.curl_power",
+        "CurlJump.power_le",
+        "CurlJump.power_mono"
+      ]
+    },
+    {
+      "id": "CurlJump.power_le",
+      "kind": "theorem",
+      "statement": "∀ {s : List ℕ} {k : ℕ}, CurlJump.Power s k → k ≤ curlingNumber s",
+      "deps": [
+        "CurlJump.Power",
+        "CurlJump.power_bdd"
+      ]
+    },
+    {
+      "id": "CurlJump.power_mono",
+      "kind": "theorem",
+      "statement": "∀ {s : List ℕ} {k j : ℕ}, CurlJump.Power s k → j ≤ k → CurlJump.Power s j",
+      "deps": [
+        "CurlJump.Power",
+        "CurlJump.copies"
+      ]
+    },
+    {
+      "id": "CurlJump.power_one",
+      "kind": "theorem",
+      "statement": "∀ {s : List ℕ}, s ≠ [] → CurlJump.Power s 1",
+      "deps": [
+        "CurlJump.Power",
+        "CurlJump.copies"
+      ]
+    },
+    {
+      "id": "CurlJump.reach_trace",
+      "kind": "theorem",
+      "statement": "∀ (r i t : ℕ) (s : List ℕ),\n  CurlJump.Binary s →\n    s ≠ [] →\n      CurlJump.LastSteps i s.length (CurlJump.code s) →\n        s.length + r < (step^[t] s).length →\n          ∃ x < 2 ^ (s.length + r),\n            CurlJump.LastSteps (i + r) (s.length + r) x ∧ CurlJump.hasPower (s.length + r) x 2 = true",
+      "deps": [
+        "CurlJump.Binary",
+        "CurlJump.LastSteps",
+        "CurlJump.Power",
+        "CurlJump.binary_append",
+        "CurlJump.code",
+        "CurlJump.code_lt",
+        "CurlJump.exact_digit",
+        "CurlJump.extend_last",
+        "CurlJump.fresh_curl",
+        "CurlJump.hasPower",
+        "CurlJump.hasPower_spec",
+        "CurlJump.power_iff",
+        "CurlJump.power_le",
+        "CurlJump.power_one"
+      ]
+    },
+    {
+      "id": "CurlJump.reached",
+      "kind": "theorem",
+      "statement": "206 ∈ lengths 73",
+      "deps": [
+        "CurlJump.path",
+        "CurlJump.path_length",
+        "CurlJump.path_ok",
+        "CurlJump.start",
+        "CurlJump.start_binary",
+        "CurlJump.start_length",
+        "CurlJump.walk_spec"
+      ]
+    },
+    {
+      "id": "CurlJump.refute_of_noTrace",
+      "kind": "theorem",
+      "statement": "CurlJump.NoTrace →\n  ¬∃ longest,\n      (∀ (n : ℕ), 48 ≤ n → n ≤ 77 → IsGreatest (lengths n) (longest n)) ∧\n        ∀ (n : ℕ), 49 ≤ n → n ≤ 77 → (longest (n - 1) + 1 < longest n ↔ n = 68 ∨ n = 76 ∨ n = 77)",
+      "deps": [
+        "CurlJump.NoTrace",
+        "CurlJump.contradict_maxima",
+        "CurlJump.upper_bound"
+      ]
+    },
+    {
+      "id": "CurlJump.sealedCheck",
+      "kind": "theorem",
+      "statement": "∀ {w t n a : ℕ}, CurlJump.checkTree n t a w = 1 → t + n ≤ 133 → CurlJump.Absent t a",
+      "deps": [
+        "CurlJump.Absent",
+        "CurlJump.LastSteps",
+        "CurlJump.checkTree",
+        "CurlJump.hasPower",
+        "CurlJump.stem",
+        "CurlJump.tree_zero"
+      ]
+    },
+    {
+      "id": "CurlJump.split_suffix",
+      "kind": "theorem",
+      "statement": "∀ (s : List ℕ) {i : ℕ}, i ≤ s.length → ∃ x y, s = x ++ y ∧ y.length = i",
+      "deps": []
+    },
+    {
+      "id": "CurlJump.start",
+      "kind": "def",
+      "statement": "List ℕ",
+      "deps": []
+    },
+    {
+      "id": "CurlJump.start_binary",
+      "kind": "theorem",
+      "statement": "CurlJump.Binary CurlJump.start",
+      "deps": [
+        "CurlJump.Binary",
+        "CurlJump.start"
+      ]
+    },
+    {
+      "id": "CurlJump.start_code",
+      "kind": "theorem",
+      "statement": "CurlJump.code CurlJump.start = 666753739133848979721",
+      "deps": [
+        "CurlJump.code",
+        "CurlJump.start"
+      ]
+    },
+    {
+      "id": "CurlJump.start_length",
+      "kind": "theorem",
+      "statement": "CurlJump.start.length = 73",
+      "deps": [
+        "CurlJump.start"
+      ]
+    },
+    {
+      "id": "CurlJump.stem",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": [
+        "CurlJump.front"
+      ]
+    },
+    {
+      "id": "CurlJump.stripe",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "CurlJump.stripe_spec",
+      "kind": "theorem",
+      "statement": "∀ {d p k i : ℕ}, (CurlJump.stripe d p k).testBit i = true ↔ d ≤ i ∧ i - d < p * k",
+      "deps": [
+        "CurlJump.stripe"
+      ]
+    },
+    {
+      "id": "CurlJump.tile",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "CurlJump.tile_bit",
+      "kind": "theorem",
+      "statement": "∀ (p x k : ℕ) {i : ℕ}, i < p * k → (CurlJump.tile p (x % 2 ^ p) k).testBit i = x.testBit (i % p)",
+      "deps": [
+        "CurlJump.tile"
+      ]
+    },
+    {
+      "id": "CurlJump.tile_le",
+      "kind": "theorem",
+      "statement": "∀ (p x k : ℕ), CurlJump.tile p (x % 2 ^ p) k < 2 ^ (p * k)",
+      "deps": [
+        "CurlJump.tile"
+      ]
+    },
+    {
+      "id": "CurlJump.tree_strict",
+      "kind": "theorem",
+      "statement": "∀ (n t x : ℕ), CurlJump.checkTree n t x 0 = 0",
+      "deps": [
+        "CurlJump.checkLeaf",
+        "CurlJump.checkTree"
+      ]
+    },
+    {
+      "id": "CurlJump.tree_zero",
+      "kind": "theorem",
+      "statement": "∀ {x w t n : ℕ},\n  CurlJump.LastSteps 132 204 x →\n    CurlJump.hasPower 204 x 2 = true → t + n ≤ 133 → CurlJump.checkTree n t (CurlJump.stem x t) w = 0",
+      "deps": [
+        "CurlJump.Bits.mk",
+        "CurlJump.LastSteps",
+        "CurlJump.Link",
+        "CurlJump.Link.m",
+        "CurlJump.Link.p",
+        "CurlJump.Linked",
+        "CurlJump.checkLeaf",
+        "CurlJump.checkTree",
+        "CurlJump.check_sound",
+        "CurlJump.front",
+        "CurlJump.front_req",
+        "CurlJump.front_succ",
+        "CurlJump.hasPower",
+        "CurlJump.init_labels",
+        "CurlJump.stem",
+        "CurlJump.tree_strict"
+      ]
+    },
+    {
+      "id": "CurlJump.update",
+      "kind": "def",
+      "statement": "CurlJump.Bits → CurlJump.Link → CurlJump.Bits",
+      "deps": [
+        "CurlJump.Bits",
+        "CurlJump.Bits.a",
+        "CurlJump.Bits.b",
+        "CurlJump.Bits.mk",
+        "CurlJump.Link",
+        "CurlJump.Link.m",
+        "CurlJump.Link.p",
+        "CurlJump.move"
+      ]
+    },
+    {
+      "id": "CurlJump.update_labels",
+      "kind": "theorem",
+      "statement": "∀ {x l : ℕ} {z : CurlJump.Bits} {q : CurlJump.Link},\n  CurlJump.Labels x l z → CurlJump.Linked x q.p q.m → CurlJump.Labels x l (CurlJump.update z q)",
+      "deps": [
+        "CurlJump.Bits",
+        "CurlJump.Bits.a",
+        "CurlJump.Bits.b",
+        "CurlJump.Labels",
+        "CurlJump.Labels.covered",
+        "CurlJump.Labels.mk",
+        "CurlJump.Labels.no",
+        "CurlJump.Labels.yes",
+        "CurlJump.Link",
+        "CurlJump.Link.m",
+        "CurlJump.Link.p",
+        "CurlJump.Linked",
+        "CurlJump.move",
+        "CurlJump.move_label",
+        "CurlJump.move_spec",
+        "CurlJump.update"
+      ]
+    },
+    {
+      "id": "CurlJump.upper_bound",
+      "kind": "theorem",
+      "statement": "CurlJump.NoTrace → ∀ m ∈ lengths 72, m ≤ 204",
+      "deps": [
+        "CurlJump.LastSteps",
+        "CurlJump.NoTrace",
+        "CurlJump.hasPower",
+        "CurlJump.reach_trace"
+      ]
+    },
+    {
+      "id": "CurlJump.verified",
+      "kind": "theorem",
+      "statement": "CurlJump.NoTrace",
+      "deps": [
+        "CurlJump.NoTrace",
+        "CurlJump.batch42",
+        "CurlJump.finish"
+      ]
+    },
+    {
+      "id": "CurlJump.walk",
+      "kind": "def",
+      "statement": "ℕ → ℕ → List (ℕ × ℕ) → Bool",
+      "deps": [
+        "CurlJump.allowed"
+      ]
+    },
+    {
+      "id": "CurlJump.walk_spec",
+      "kind": "theorem",
+      "statement": "∀ {s : List ℕ} {trace : List (ℕ × ℕ)},\n  CurlJump.Binary s →\n    CurlJump.walk s.length (CurlJump.code s) trace = true → (step^[trace.length] s).length = s.length + trace.length",
+      "deps": [
+        "CurlJump.Binary",
+        "CurlJump.allowed",
+        "CurlJump.allowed_spec",
+        "CurlJump.binary_append",
+        "CurlJump.code",
+        "CurlJump.code_snoc",
+        "CurlJump.walk"
+      ]
+    },
+    {
+      "id": "OMA.disproof",
+      "kind": "theorem",
+      "statement": "¬∃ longest,\n    (∀ (n : ℕ), 48 ≤ n → n ≤ 77 → IsGreatest (lengths n) (longest n)) ∧\n      ∀ (n : ℕ), 49 ≤ n → n ≤ 77 → (longest (n - 1) + 1 < longest n ↔ n = 68 ∨ n = 76 ∨ n = 77)",
+      "deps": [
+        "CurlJump.refute_of_noTrace",
+        "CurlJump.verified"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "BEq",
+    "BEq.beq",
+    "BEq.rfl",
+    "BddAbove",
+    "Bool",
+    "Bool.and",
+    "Bool.and_eq_true",
+    "Bool.and_false",
+    "Bool.and_true",
+    "Bool.ctorIdx",
+    "Bool.eq_true_of_not_eq_false",
+    "Bool.eq_true_or_eq_false_self._simp_1",
+    "Bool.false",
+    "Bool.false_and",
+    "Bool.false_eq_true",
+    "Bool.not",
+    "Bool.not_eq_eq_eq_not._simp_1",
+    "Bool.not_eq_false",
+    "Bool.not_eq_true'",
+    "Bool.not_false",
+    "Bool.not_true",
+    "Bool.of_not_eq_true",
+    "Bool.or",
+    "Bool.or_eq_true",
+    "Bool.true",
+    "Bool.true_and",
+    "Classical.byContradiction",
+    "Classical.propDecidable",
+    "CommSemiring.toSemiring",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompleteLinearOrderBot.toConditionallyCompleteLinearOrder",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.casesOn",
+    "Decidable.decide",
+    "Decidable.decide.congr_simp",
+    "Decidable.of_not_not",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "EquivBEq.toReflBEq",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.choose",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Function.iterate_fixed",
+    "Function.iterate_succ_apply",
+    "GE.ge",
+    "GT.gt",
+    "HAdd.hAdd",
+    "HAnd.hAnd",
+    "HAppend.hAppend",
+    "HDiv.hDiv",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HOr.hOr",
+    "HPow.hPow",
+    "HShiftLeft.hShiftLeft",
+    "HShiftRight.hShiftRight",
+    "HSub.hSub",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.decLt",
+    "Int.emod_def",
+    "Int.instAdd",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instMod",
+    "Int.instMul",
+    "Int.instNatPow",
+    "Int.instNegInt",
+    "Int.instSub",
+    "Int.lt_mul_ediv_self_add",
+    "Int.mul_ediv_self_le",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_emod",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.natCast_succ",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "IsEmpty.forall_iff._simp_1",
+    "IsGreatest",
+    "IsLeftCancelAdd.addLeftStrictMono_of_addLeftMono",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsOrderedCancelAddMonoid.toAddLeftReflectLE",
+    "LE",
+    "LE.le",
+    "LE.le.trans",
+    "LT.lt",
+    "LT.lt.trans_le",
+    "LawfulBEq",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.and_or_not_and_not_of_iff",
+    "Lean.Omega.Decidable.or_not_not_of_not_and",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_pow",
+    "Lean.Omega.Int.ofNat_shiftRight_eq_div_pow",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.ofNat_sub_sub",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.and_not_not_of_not_or",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "List",
+    "List.Nodup",
+    "List.any",
+    "List.any_eq_true",
+    "List.append_assoc",
+    "List.append_eq_nil_iff._simp_1",
+    "List.append_nil",
+    "List.below",
+    "List.brecOn",
+    "List.casesOn",
+    "List.cons",
+    "List.cons_append",
+    "List.cons_ne_self._simp_1",
+    "List.count",
+    "List.count_append",
+    "List.count_cons_self",
+    "List.count_eq_one_of_mem",
+    "List.count_eq_zero",
+    "List.decidableBAll",
+    "List.drop",
+    "List.flatten",
+    "List.flatten_append",
+    "List.foldl",
+    "List.getLast?",
+    "List.getLast?_append",
+    "List.getLast?_eq_none_iff._simp_1",
+    "List.getLast?_eq_some_iff",
+    "List.instAppend",
+    "List.instMembership",
+    "List.length",
+    "List.length_append",
+    "List.length_cons",
+    "List.length_drop",
+    "List.length_eq_zero_iff._simp_1",
+    "List.length_nil",
+    "List.length_pos_iff",
+    "List.mem_append._simp_1",
+    "List.mem_cons",
+    "List.mem_cons._simp_1",
+    "List.mem_range",
+    "List.nil",
+    "List.nil_eq._simp_1",
+    "List.nodup_cons._simp_1",
+    "List.nodup_nil._simp_1",
+    "List.not_mem_nil._simp_1",
+    "List.range",
+    "List.rec",
+    "List.replicate",
+    "List.replicate_add",
+    "List.replicate_succ'",
+    "List.take",
+    "List.take_append_drop",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_natSub",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_prod_atom",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Membership.mem",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toZero",
+    "MulZeroClass.zero_mul",
+    "NPow.toPow",
+    "Nat",
+    "Nat.add_comm",
+    "Nat.add_eq_zero_iff._simp_1",
+    "Nat.add_left_cancel",
+    "Nat.add_left_cancel_iff._simp_1",
+    "Nat.add_lt_add_left",
+    "Nat.add_mod_left",
+    "Nat.add_sub_cancel",
+    "Nat.add_sub_of_le",
+    "Nat.below",
+    "Nat.beq",
+    "Nat.brecOn",
+    "Nat.casesAuxOn",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.ctorIdx",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableBallLT",
+    "Nat.eq_of_testBit_eq",
+    "Nat.exists_eq_add_of_le'",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAndOp",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCanonicallyOrderedAdd",
+    "Nat.instCommSemiring",
+    "Nat.instConditionallyCompleteLinearOrderBot",
+    "Nat.instDiv",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instIsOrderedCancelAddMonoid",
+    "Nat.instLawfulBEq",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMulOneClass",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNontrivial",
+    "Nat.instOne",
+    "Nat.instOrOp",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemiring",
+    "Nat.instShiftLeft",
+    "Nat.instShiftRight",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.instSuccAddOrder",
+    "Nat.instTransOrd",
+    "Nat.iterate",
+    "Nat.land",
+    "Nat.le_add_left",
+    "Nat.le_div_iff_mul_le",
+    "Nat.le_mul_of_pos_left",
+    "Nat.le_mul_of_pos_right",
+    "Nat.le_of_not_lt",
+    "Nat.lor",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.lt_succ_of_le",
+    "Nat.mod_eq_of_lt",
+    "Nat.mod_eq_sub_mod",
+    "Nat.mod_lt",
+    "Nat.mod_mul_left_div_self",
+    "Nat.mod_one",
+    "Nat.mul",
+    "Nat.mul_add_mod",
+    "Nat.mul_comm",
+    "Nat.mul_le_mul_left",
+    "Nat.mul_pos",
+    "Nat.mul_succ",
+    "Nat.ne_of_gt",
+    "Nat.ofNat_pos._simp_1",
+    "Nat.pow",
+    "Nat.pow_le_pow_right",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.sSup_mem",
+    "Nat.shiftLeft",
+    "Nat.shiftRight",
+    "Nat.shiftRight_add",
+    "Nat.shiftRight_eq_div_pow",
+    "Nat.shiftRight_one",
+    "Nat.strong_induction_on",
+    "Nat.sub",
+    "Nat.sub_self",
+    "Nat.sub_sub",
+    "Nat.succ",
+    "Nat.succ.injEq",
+    "Nat.succ_sub_one",
+    "Nat.succ_sub_succ_eq_sub",
+    "Nat.testBit",
+    "Nat.testBit_and",
+    "Nat.testBit_eq_decide_div_mod_eq",
+    "Nat.testBit_lt_two_pow",
+    "Nat.testBit_mod_two_pow",
+    "Nat.testBit_or",
+    "Nat.testBit_shiftLeft",
+    "Nat.testBit_shiftRight",
+    "Nat.testBit_two_pow_mul_add",
+    "Nat.testBit_two_pow_sub_one",
+    "Nat.testBit_two_pow_sub_succ",
+    "Nat.two_pow_pos",
+    "Nat.zero_testBit",
+    "Ne",
+    "Neg.neg",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "Not",
+    "OMA.S_oeis_a160766.curlingNumber",
+    "OMA.S_oeis_a160766.lengths",
+    "OMA.S_oeis_a160766.step",
+    "OfNat.ofNat",
+    "One.toOfNat1",
+    "Option",
+    "Option.casesOn",
+    "Option.none",
+    "Option.or",
+    "Option.or_self",
+    "Option.some",
+    "Option.some.injEq",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "Ord.compare",
+    "Order.lt_one_iff._simp_1",
+    "PartialOrder.toPreorder",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.casesOn",
+    "Prod.mk",
+    "Semiring.toMonoid",
+    "Semiring.toNonAssocSemiring",
+    "Set",
+    "Set.instMembership",
+    "Set.ofPred",
+    "StarOrderedRing.toIsOrderedRing",
+    "Std.LawfulBCmp.toLawfulBEqCmp",
+    "Std.LawfulBEqOrd.equivBEq",
+    "True",
+    "True.intro",
+    "Unit",
+    "Unit.unit",
+    "Zero.toOfNat0",
+    "add_lt_iff_neg_left._simp_1",
+    "add_zero",
+    "and_congr_right",
+    "and_false",
+    "and_self",
+    "beq_iff_eq",
+    "beq_iff_eq._simp_1",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "contravariant_lt_of_covariant_le",
+    "decide_eq_true",
+    "decide_eq_true_eq",
+    "decide_false",
+    "decide_true",
+    "dite",
+    "eq_false",
+    "eq_iff_iff._simp_1",
+    "eq_self",
+    "eq_true",
+    "forall_and",
+    "forall_congr",
+    "forall_eq._simp_1",
+    "ge_iff_le",
+    "ge_iff_le._simp_1",
+    "id",
+    "if_neg",
+    "if_pos",
+    "iff_self",
+    "implies_congr",
+    "implies_true",
+    "instAddNat",
+    "instBEqOfDecidableEq",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqNat",
+    "instDecidableFalse",
+    "instDecidableIff",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDecidableTrue",
+    "instDistribOfSemiring",
+    "instHAdd",
+    "instHAndOfAndOp",
+    "instHAppendOfAppend",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHOrOfOrOp",
+    "instHPow",
+    "instHShiftLeftOfShiftLeft",
+    "instHShiftRightOfShiftRight",
+    "instHSub",
+    "instIsEmptyFalse",
+    "instIsLeftCancelAddOfAddLeftReflectLE",
+    "instLENat",
+    "instLTNat",
+    "instLawfulBCmpCompare_mathlib",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instNatCastInt",
+    "instNatPowNat",
+    "instOfNat",
+    "instOfNatNat",
+    "instOrdNat",
+    "instPowNat",
+    "instSubNat",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "ite_self",
+    "le_csSup",
+    "le_of_le_of_eq",
+    "le_trans",
+    "lt_of_lt_of_le",
+    "mul_one",
+    "ne_eq",
+    "noConfusion_of_Nat",
+    "not_false_eq_true",
+    "not_lt_zero._simp_1",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_mul",
+    "one_ne_zero._simp_1",
+    "or_false",
+    "or_imp",
+    "or_true",
+    "pow_add",
+    "pow_one",
+    "pow_succ",
+    "pow_zero",
+    "propext",
+    "rfl",
+    "true_or",
+    "tsub_self",
+    "tsub_zero",
+    "upperBounds",
+    "zero_add",
+    "zero_ne_one._simp_1"
+  ]
+}

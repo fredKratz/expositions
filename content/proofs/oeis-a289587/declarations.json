@@ -1,0 +1,2014 @@
+{
+  "proofId": "oeis-a289587",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "Mesh321.Ft",
+      "kind": "other",
+      "statement": "Type",
+      "deps": [
+        "Mesh321.Ft.nil",
+        "Mesh321.Ft.node"
+      ]
+    },
+    {
+      "id": "Mesh321.Ft.ctorElimType",
+      "kind": "def",
+      "statement": "{motive : Mesh321.Ft → Sort u} → ℕ → Sort (max 1 u)",
+      "deps": [
+        "Mesh321.Ft",
+        "Mesh321.Ft.nil",
+        "Mesh321.Ft.node"
+      ]
+    },
+    {
+      "id": "Mesh321.Ft.nil",
+      "kind": "other",
+      "statement": "Mesh321.Ft",
+      "deps": [
+        "Mesh321.Ft"
+      ]
+    },
+    {
+      "id": "Mesh321.Ft.node",
+      "kind": "other",
+      "statement": "Mesh321.Ft → Mesh321.Ft → Mesh321.Ft",
+      "deps": [
+        "Mesh321.Ft"
+      ]
+    },
+    {
+      "id": "Mesh321.Match",
+      "kind": "other",
+      "statement": "{n : ℕ} → Mesh321.Shape n → Fin n ≃ Fin n → Prop",
+      "deps": [
+        "Mesh321.Match.mk",
+        "Mesh321.Shape"
+      ]
+    },
+    {
+      "id": "Mesh321.Match.bot",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {s : Mesh321.Shape n} {p : Fin n ≃ Fin n},\n  Mesh321.Match s p → ∀ (i j : Fin n), ¬Mesh321.rise s i → ¬Mesh321.rise s j → i < j → p i < p j",
+      "deps": [
+        "Mesh321.Match",
+        "Mesh321.Shape",
+        "Mesh321.rise"
+      ]
+    },
+    {
+      "id": "Mesh321.Match.mk",
+      "kind": "other",
+      "statement": "∀ {n : ℕ} {s : Mesh321.Shape n} {p : Fin n ≃ Fin n},\n  (∀ (i : Fin n), Mesh321.rise s i → p i = s.cap i) →\n    (∀ (i : Fin n), p i ≤ s.cap i) →\n      (∀ (i j : Fin n), ¬Mesh321.rise s i → ¬Mesh321.rise s j → i < j → p i < p j) → Mesh321.Match s p",
+      "deps": [
+        "Mesh321.Match",
+        "Mesh321.Shape",
+        "Mesh321.Shape.cap",
+        "Mesh321.rise"
+      ]
+    },
+    {
+      "id": "Mesh321.Match.top",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {s : Mesh321.Shape n} {p : Fin n ≃ Fin n}, Mesh321.Match s p → ∀ (i : Fin n), Mesh321.rise s i → p i = s.cap i",
+      "deps": [
+        "Mesh321.Match",
+        "Mesh321.Shape",
+        "Mesh321.Shape.cap",
+        "Mesh321.rise"
+      ]
+    },
+    {
+      "id": "Mesh321.Shape",
+      "kind": "other",
+      "statement": "ℕ → Type",
+      "deps": [
+        "Mesh321.Shape.mk"
+      ]
+    },
+    {
+      "id": "Mesh321.Shape.above",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (self : Mesh321.Shape n) (i : Fin n), i ≤ self.cap i",
+      "deps": [
+        "Mesh321.Shape",
+        "Mesh321.Shape.cap"
+      ]
+    },
+    {
+      "id": "Mesh321.Shape.cap",
+      "kind": "def",
+      "statement": "{n : ℕ} → Mesh321.Shape n → Fin n → Fin n",
+      "deps": [
+        "Mesh321.Shape"
+      ]
+    },
+    {
+      "id": "Mesh321.Shape.mk",
+      "kind": "other",
+      "statement": "{n : ℕ} → (cap : Fin n → Fin n) → Monotone cap → (∀ (i : Fin n), i ≤ cap i) → Mesh321.Shape n",
+      "deps": [
+        "Mesh321.Shape"
+      ]
+    },
+    {
+      "id": "Mesh321.Shape.mono",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (self : Mesh321.Shape n), Monotone self.cap",
+      "deps": [
+        "Mesh321.Shape",
+        "Mesh321.Shape.cap"
+      ]
+    },
+    {
+      "id": "Mesh321.atGround",
+      "kind": "def",
+      "statement": "Mesh321.Ft → ℕ → Prop",
+      "deps": [
+        "Mesh321.Ft",
+        "Mesh321.pf",
+        "Mesh321.sz"
+      ]
+    },
+    {
+      "id": "Mesh321.at_rise",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (p : Fin n ≃ Fin n) {i : Fin n}, Mesh321.rise (Mesh321.shapeOf p) i → p i = (Mesh321.shapeOf p).cap i",
+      "deps": [
+        "Mesh321.Shape.cap",
+        "Mesh321.attained",
+        "Mesh321.envelope",
+        "Mesh321.envelops",
+        "Mesh321.record_eq",
+        "Mesh321.rise",
+        "Mesh321.shapeOf"
+      ]
+    },
+    {
+      "id": "Mesh321.attained",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (p : Fin n ≃ Fin n) (i : Fin n), ∃ j ≤ i, Mesh321.envelope p i = p j",
+      "deps": [
+        "Mesh321.envelope"
+      ]
+    },
+    {
+      "id": "Mesh321.av_nonrec",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (p : Fin n ≃ Fin n),\n  OMA.S_oeis_a289587.avoids321 p ↔\n    ∀ (i j : Fin n), ¬Mesh321.rise (Mesh321.shapeOf p) i → ¬Mesh321.rise (Mesh321.shapeOf p) j → i < j → p i < p j",
+      "deps": [
+        "Mesh321.record_eq",
+        "Mesh321.rise",
+        "Mesh321.shapeOf"
+      ]
+    },
+    {
+      "id": "Mesh321.beginning",
+      "kind": "def",
+      "statement": "Mesh321.Ft → Prop",
+      "deps": [
+        "Mesh321.Ft",
+        "Mesh321.good",
+        "Mesh321.sl"
+      ]
+    },
+    {
+      "id": "Mesh321.blockAt",
+      "kind": "def",
+      "statement": "{n : ℕ} → Fin n ≃ Fin n → Fin n → Fin n → Prop",
+      "deps": [
+        "Mesh321.recAt"
+      ]
+    },
+    {
+      "id": "Mesh321.block_spec",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (p : Fin n ≃ Fin n) (i j : Fin n),\n  i < j →\n    p i < p j →\n      ((∀ (z : Fin n),\n          z ≠ i →\n            z ≠ j →\n              Nat.testBit 174 (3 * OMA.S_oeis_a289587.cell i j z + OMA.S_oeis_a289587.cell (p i) (p j) (p z)) = false) ↔\n        Mesh321.blockAt p i j)",
+      "deps": [
+        "Mesh321.blockAt",
+        "Mesh321.cell0",
+        "Mesh321.cell1",
+        "Mesh321.cell_lt",
+        "Mesh321.mask174",
+        "Mesh321.recAt"
+      ]
+    },
+    {
+      "id": "Mesh321.bondP",
+      "kind": "def",
+      "statement": "{n : ℕ} → Fin n ≃ Fin n → Prop",
+      "deps": [
+        "Mesh321.recAt"
+      ]
+    },
+    {
+      "id": "Mesh321.bond_forest",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (t : Mesh321.trees n), Mesh321.shapeBond (Mesh321.forestShape t) ↔ Mesh321.hasBond ↑t",
+      "deps": [
+        "Mesh321.Ft",
+        "Mesh321.Shape.cap",
+        "Mesh321.forestShape",
+        "Mesh321.hasBond",
+        "Mesh321.pf",
+        "Mesh321.rise",
+        "Mesh321.shapeBond",
+        "Mesh321.sz",
+        "Mesh321.trees"
+      ]
+    },
+    {
+      "id": "Mesh321.bond_shape",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (p : Fin n ≃ Fin n), Mesh321.bondP p ↔ Mesh321.shapeBond (Mesh321.shapeOf p)",
+      "deps": [
+        "Mesh321.Shape.cap",
+        "Mesh321.Shape.mono",
+        "Mesh321.at_rise",
+        "Mesh321.bondP",
+        "Mesh321.recAt",
+        "Mesh321.record_eq",
+        "Mesh321.rise",
+        "Mesh321.shapeBond",
+        "Mesh321.shapeOf"
+      ]
+    },
+    {
+      "id": "Mesh321.cell0",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (a b z : Fin n), OMA.S_oeis_a289587.cell a b z = 0 ↔ z < a",
+      "deps": []
+    },
+    {
+      "id": "Mesh321.cell1",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (a b z : Fin n), z ≠ a → (OMA.S_oeis_a289587.cell a b z = 1 ↔ a < z ∧ z < b)",
+      "deps": []
+    },
+    {
+      "id": "Mesh321.cell_lt",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (a b z : Fin n), OMA.S_oeis_a289587.cell a b z < 3",
+      "deps": []
+    },
+    {
+      "id": "Mesh321.centerP",
+      "kind": "theorem",
+      "statement": "∀ (a b : Mesh321.Ft), Mesh321.pf (a.node b) (Mesh321.sz a) = Mesh321.sz a",
+      "deps": [
+        "Mesh321.Ft",
+        "Mesh321.Ft.node",
+        "Mesh321.pf",
+        "Mesh321.sz"
+      ]
+    },
+    {
+      "id": "Mesh321.class_count",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.S_oeis_a289587.a 174 n = Nat.card { t // ¬Mesh321.hasBond ↑t ∧ ¬Mesh321.twoGround ↑t }",
+      "deps": [
+        "Mesh321.Ft",
+        "Mesh321.Shape",
+        "Mesh321.atGround",
+        "Mesh321.bondP",
+        "Mesh321.bond_forest",
+        "Mesh321.bond_shape",
+        "Mesh321.forestEquiv",
+        "Mesh321.forestShape",
+        "Mesh321.hasBond",
+        "Mesh321.mesh_local",
+        "Mesh321.pf",
+        "Mesh321.pivot",
+        "Mesh321.pivot_forest",
+        "Mesh321.pivot_shape",
+        "Mesh321.shapeBond",
+        "Mesh321.shapeEquiv",
+        "Mesh321.shapeOf",
+        "Mesh321.shapePivot",
+        "Mesh321.sz",
+        "Mesh321.trees",
+        "Mesh321.twoGround"
+      ]
+    },
+    {
+      "id": "Mesh321.cp",
+      "kind": "def",
+      "statement": "(Mesh321.Ft → Prop) → (Mesh321.Ft → Prop) → Mesh321.Ft → Prop",
+      "deps": [
+        "Mesh321.Ft",
+        "Mesh321.Ft.nil",
+        "Mesh321.Ft.node"
+      ]
+    },
+    {
+      "id": "Mesh321.envelope",
+      "kind": "def",
+      "statement": "{n : ℕ} → Fin n ≃ Fin n → Fin n → Fin n",
+      "deps": []
+    },
+    {
+      "id": "Mesh321.envelops",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (p : Fin n ≃ Fin n) {i j : Fin n}, i ≤ j → p i ≤ Mesh321.envelope p j",
+      "deps": [
+        "Mesh321.envelope"
+      ]
+    },
+    {
+      "id": "Mesh321.fam",
+      "kind": "def",
+      "statement": "(Mesh321.Ft → Prop) → ℕ → Type",
+      "deps": [
+        "Mesh321.Ft",
+        "Mesh321.sz"
+      ]
+    },
+    {
+      "id": "Mesh321.famFinite",
+      "kind": "theorem",
+      "statement": "∀ (P : Mesh321.Ft → Prop) (n : ℕ), Finite (Mesh321.fam P n)",
+      "deps": [
+        "Mesh321.Ft",
+        "Mesh321.Shape",
+        "Mesh321.fam",
+        "Mesh321.forestEquiv",
+        "Mesh321.shapeEquiv",
+        "Mesh321.sz",
+        "Mesh321.trees"
+      ]
+    },
+    {
+      "id": "Mesh321.finish",
+      "kind": "theorem",
+      "statement": "∃ S,\n  (PowerSeries.coeff 0) S = 1 ∧\n    S ^ 2 = PowerSeries.X ^ 4 - 2 * PowerSeries.X ^ 3 - 5 * PowerSeries.X ^ 2 - 2 * PowerSeries.X + 1 ∧\n      ∀ m ∈ {174, 234},\n        (8 * PowerSeries.X * (1 + PowerSeries.X) ^ 2 * PowerSeries.mk fun n => ↑(OMA.S_oeis_a289587.a m n)) =\n          PowerSeries.X ^ 4 + 4 * PowerSeries.X ^ 3 + 11 * PowerSeries.X ^ 2 + 10 * PowerSeries.X + 3 -\n            (PowerSeries.X ^ 2 + 5 * PowerSeries.X + 3) * S",
+      "deps": [
+        "Mesh321.beginning",
+        "Mesh321.fam",
+        "Mesh321.formal_elim",
+        "Mesh321.good",
+        "Mesh321.nG",
+        "Mesh321.noLeaves",
+        "Mesh321.same_mask",
+        "Mesh321.seq",
+        "Mesh321.seq_equations",
+        "Mesh321.target",
+        "Mesh321.target_seq"
+      ]
+    },
+    {
+      "id": "Mesh321.forestEquiv",
+      "kind": "def",
+      "statement": "(n : ℕ) → Mesh321.trees n ≃ Mesh321.Shape n",
+      "deps": [
+        "Mesh321.Ft",
+        "Mesh321.Shape",
+        "Mesh321.Shape.above",
+        "Mesh321.Shape.cap",
+        "Mesh321.Shape.mono",
+        "Mesh321.forestShape",
+        "Mesh321.pf",
+        "Mesh321.prof_exists",
+        "Mesh321.prof_injective",
+        "Mesh321.shape_ext",
+        "Mesh321.sz",
+        "Mesh321.trees"
+      ]
+    },
+    {
+      "id": "Mesh321.forestShape",
+      "kind": "def",
+      "statement": "{n : ℕ} → Mesh321.trees n → Mesh321.Shape n",
+      "deps": [
+        "Mesh321.Ft",
+        "Mesh321.Shape",
+        "Mesh321.Shape.mk",
+        "Mesh321.pf",
+        "Mesh321.prof_ge",
+        "Mesh321.prof_lt",
+        "Mesh321.prof_mono",
+        "Mesh321.sz",
+        "Mesh321.trees"
+      ]
+    },
+    {
+      "id": "Mesh321.formal_elim",
+      "kind": "theorem",
+      "statement": "∀ (x F V N W A : PowerSeries ℚ),\n  F = (1 + x) * V →\n    V = 1 + x * (N * F) →\n      W = 1 + x * (N * W) →\n        A = 1 + x * (N * A) + x * W →\n          F = N + 1 →\n            have S := 1 + x + x ^ 2 - 2 * x * (1 + x) * F;\n            S ^ 2 = x ^ 4 - 2 * x ^ 3 - 5 * x ^ 2 - 2 * x + 1 ∧\n              8 * x * (1 + x) ^ 2 * A = x ^ 4 + 4 * x ^ 3 + 11 * x ^ 2 + 10 * x + 3 - (x ^ 2 + 5 * x + 3) * S",
+      "deps": []
+    },
+    {
+      "id": "Mesh321.good",
+      "kind": "def",
+      "statement": "Mesh321.Ft → Prop",
+      "deps": [
+        "Mesh321.Ft",
+        "Mesh321.hasBond"
+      ]
+    },
+    {
+      "id": "Mesh321.grammar_A",
+      "kind": "theorem",
+      "statement": "Mesh321.target = fun t =>\n  (Mesh321.oo t ∨ Mesh321.cp Mesh321.nG Mesh321.target t) ∨ Mesh321.cp Mesh321.oo Mesh321.noLeaves t",
+      "deps": [
+        "Mesh321.Ft",
+        "Mesh321.Ft.nil",
+        "Mesh321.Ft.node",
+        "Mesh321.cp",
+        "Mesh321.good",
+        "Mesh321.hasBond",
+        "Mesh321.hasTop",
+        "Mesh321.instDecidableEqFt",
+        "Mesh321.nG",
+        "Mesh321.nil_good",
+        "Mesh321.nil_top",
+        "Mesh321.noLeaves",
+        "Mesh321.node_bond",
+        "Mesh321.node_two",
+        "Mesh321.oo",
+        "Mesh321.sl",
+        "Mesh321.target",
+        "Mesh321.top_of_leaf",
+        "Mesh321.top_of_two",
+        "Mesh321.twoGround"
+      ]
+    },
+    {
+      "id": "Mesh321.grammar_F",
+      "kind": "theorem",
+      "statement": "Mesh321.good = fun t => Mesh321.beginning t ∨ Mesh321.cp Mesh321.oo Mesh321.beginning t",
+      "deps": [
+        "Mesh321.Ft",
+        "Mesh321.Ft.nil",
+        "Mesh321.Ft.node",
+        "Mesh321.beginning",
+        "Mesh321.cp",
+        "Mesh321.good",
+        "Mesh321.hasBond",
+        "Mesh321.instDecidableEqFt",
+        "Mesh321.nil_good",
+        "Mesh321.node_bond",
+        "Mesh321.oo",
+        "Mesh321.sl"
+      ]
+    },
+    {
+      "id": "Mesh321.grammar_V",
+      "kind": "theorem",
+      "statement": "Mesh321.beginning = fun t => Mesh321.oo t ∨ Mesh321.cp Mesh321.nG Mesh321.good t",
+      "deps": [
+        "Mesh321.Ft",
+        "Mesh321.Ft.nil",
+        "Mesh321.Ft.node",
+        "Mesh321.beginning",
+        "Mesh321.cp",
+        "Mesh321.good",
+        "Mesh321.hasBond",
+        "Mesh321.nG",
+        "Mesh321.nil_good",
+        "Mesh321.node_bond",
+        "Mesh321.oo",
+        "Mesh321.sl"
+      ]
+    },
+    {
+      "id": "Mesh321.grammar_W",
+      "kind": "theorem",
+      "statement": "Mesh321.noLeaves = fun t => Mesh321.oo t ∨ Mesh321.cp Mesh321.nG Mesh321.noLeaves t",
+      "deps": [
+        "Mesh321.Ft",
+        "Mesh321.Ft.nil",
+        "Mesh321.Ft.node",
+        "Mesh321.cp",
+        "Mesh321.good",
+        "Mesh321.hasBond",
+        "Mesh321.hasTop",
+        "Mesh321.nG",
+        "Mesh321.nil_good",
+        "Mesh321.nil_top",
+        "Mesh321.noLeaves",
+        "Mesh321.node_bond",
+        "Mesh321.node_top",
+        "Mesh321.oo",
+        "Mesh321.sl"
+      ]
+    },
+    {
+      "id": "Mesh321.hasBond",
+      "kind": "def",
+      "statement": "Mesh321.Ft → Prop",
+      "deps": [
+        "Mesh321.Ft",
+        "Mesh321.pf",
+        "Mesh321.sz"
+      ]
+    },
+    {
+      "id": "Mesh321.hasTop",
+      "kind": "def",
+      "statement": "Mesh321.Ft → Prop",
+      "deps": [
+        "Mesh321.Ft",
+        "Mesh321.atGround"
+      ]
+    },
+    {
+      "id": "Mesh321.initial_bound",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (p : Fin n ≃ Fin n) (i v : Fin n), (∀ j ≤ i, p j ≤ v) → i ≤ v",
+      "deps": []
+    },
+    {
+      "id": "Mesh321.instDecidableEqFt",
+      "kind": "def",
+      "statement": "DecidableEq Mesh321.Ft",
+      "deps": [
+        "Mesh321.Ft",
+        "Mesh321.instDecidableEqFt.decEq"
+      ]
+    },
+    {
+      "id": "Mesh321.instDecidableEqFt.decEq",
+      "kind": "def",
+      "statement": "(x x_1 : Mesh321.Ft) → Decidable (x = x_1)",
+      "deps": [
+        "Mesh321.Ft",
+        "Mesh321.Ft.nil",
+        "Mesh321.Ft.node"
+      ]
+    },
+    {
+      "id": "Mesh321.leafAtZero",
+      "kind": "theorem",
+      "statement": "∀ (t : Mesh321.Ft), Mesh321.sl t ↔ 0 < Mesh321.sz t ∧ Mesh321.pf t 0 = 0",
+      "deps": [
+        "Mesh321.Ft",
+        "Mesh321.Ft.nil",
+        "Mesh321.Ft.node",
+        "Mesh321.leftP",
+        "Mesh321.pf",
+        "Mesh321.sl",
+        "Mesh321.sz"
+      ]
+    },
+    {
+      "id": "Mesh321.leftP",
+      "kind": "theorem",
+      "statement": "∀ (a b : Mesh321.Ft), ∀ i < Mesh321.sz a, Mesh321.pf (a.node b) i = Mesh321.pf a i + 1",
+      "deps": [
+        "Mesh321.Ft",
+        "Mesh321.Ft.node",
+        "Mesh321.pf",
+        "Mesh321.sz"
+      ]
+    },
+    {
+      "id": "Mesh321.mask174",
+      "kind": "theorem",
+      "statement": "∀ {x y : ℕ}, x < 3 → y < 3 → (Nat.testBit 174 (3 * x + y) = false ↔ (x = 0 → y = 0) ∧ (x = 1 ↔ y = 1))",
+      "deps": []
+    },
+    {
+      "id": "Mesh321.mask_mirror",
+      "kind": "theorem",
+      "statement": "∀ (x y : Fin 3), Nat.testBit 234 (3 * (2 - ↑x) + (2 - ↑y)) = Nat.testBit 174 (3 * ↑x + ↑y)",
+      "deps": []
+    },
+    {
+      "id": "Mesh321.match_cap",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {p : Fin n ≃ Fin n} {s : Mesh321.Shape n}, Mesh321.Match s p → Mesh321.shapeOf p = s",
+      "deps": [
+        "Mesh321.Match",
+        "Mesh321.Match.top",
+        "Mesh321.Shape",
+        "Mesh321.Shape.cap",
+        "Mesh321.Shape.mono",
+        "Mesh321.attained",
+        "Mesh321.envelope",
+        "Mesh321.envelops",
+        "Mesh321.preimage_rise",
+        "Mesh321.rise",
+        "Mesh321.shapeOf",
+        "Mesh321.shape_ext"
+      ]
+    },
+    {
+      "id": "Mesh321.match_exists",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (s : Mesh321.Shape n), ∃ p, Mesh321.Match s p",
+      "deps": [
+        "Mesh321.Match",
+        "Mesh321.Match.mk",
+        "Mesh321.Shape",
+        "Mesh321.Shape.above",
+        "Mesh321.Shape.cap",
+        "Mesh321.initial_bound",
+        "Mesh321.preimage_rise",
+        "Mesh321.rise",
+        "Mesh321.rise_inj"
+      ]
+    },
+    {
+      "id": "Mesh321.match_shapeOf",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {p : Fin n ≃ Fin n}, OMA.S_oeis_a289587.avoids321 p → Mesh321.Match (Mesh321.shapeOf p) p",
+      "deps": [
+        "Mesh321.Match",
+        "Mesh321.Match.mk",
+        "Mesh321.at_rise",
+        "Mesh321.av_nonrec",
+        "Mesh321.envelops",
+        "Mesh321.rise",
+        "Mesh321.shapeOf"
+      ]
+    },
+    {
+      "id": "Mesh321.match_unique",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {s : Mesh321.Shape n} {p q : Fin n ≃ Fin n}, Mesh321.Match s p → Mesh321.Match s q → p = q",
+      "deps": [
+        "Mesh321.Match",
+        "Mesh321.Match.bot",
+        "Mesh321.Match.top",
+        "Mesh321.Shape",
+        "Mesh321.Shape.cap",
+        "Mesh321.rise"
+      ]
+    },
+    {
+      "id": "Mesh321.mesh_local",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (p : Fin n ≃ Fin n),\n  OMA.S_oeis_a289587.avoids321 p →\n    (OMA.S_oeis_a289587.occurs 174 p ↔ Mesh321.bondP p ∨ ∃ i j, i < j ∧ Mesh321.pivot p i ∧ Mesh321.pivot p j)",
+      "deps": [
+        "Mesh321.blockAt",
+        "Mesh321.block_spec",
+        "Mesh321.bondP",
+        "Mesh321.pivot",
+        "Mesh321.recAt"
+      ]
+    },
+    {
+      "id": "Mesh321.mirror_cell",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (a b z : Fin n),\n  a < b → z ≠ a → z ≠ b → OMA.S_oeis_a289587.cell b.rev a.rev z.rev = 2 - OMA.S_oeis_a289587.cell a b z",
+      "deps": []
+    },
+    {
+      "id": "Mesh321.nG",
+      "kind": "def",
+      "statement": "Mesh321.Ft → Prop",
+      "deps": [
+        "Mesh321.Ft",
+        "Mesh321.Ft.nil",
+        "Mesh321.good"
+      ]
+    },
+    {
+      "id": "Mesh321.nilDis",
+      "kind": "theorem",
+      "statement": "∀ (P Q : Mesh321.Ft → Prop) (t : Mesh321.Ft), Mesh321.oo t → Mesh321.cp P Q t → False",
+      "deps": [
+        "Mesh321.Ft",
+        "Mesh321.Ft.nil",
+        "Mesh321.cp",
+        "Mesh321.oo"
+      ]
+    },
+    {
+      "id": "Mesh321.nil_good",
+      "kind": "theorem",
+      "statement": "Mesh321.good Mesh321.Ft.nil",
+      "deps": [
+        "Mesh321.Ft.nil",
+        "Mesh321.good",
+        "Mesh321.hasBond",
+        "Mesh321.pf",
+        "Mesh321.sz"
+      ]
+    },
+    {
+      "id": "Mesh321.nil_top",
+      "kind": "theorem",
+      "statement": "¬Mesh321.hasTop Mesh321.Ft.nil",
+      "deps": [
+        "Mesh321.Ft.nil",
+        "Mesh321.atGround",
+        "Mesh321.hasTop",
+        "Mesh321.pf",
+        "Mesh321.sz"
+      ]
+    },
+    {
+      "id": "Mesh321.noLeaves",
+      "kind": "def",
+      "statement": "Mesh321.Ft → Prop",
+      "deps": [
+        "Mesh321.Ft",
+        "Mesh321.good",
+        "Mesh321.hasTop"
+      ]
+    },
+    {
+      "id": "Mesh321.node_bond",
+      "kind": "theorem",
+      "statement": "∀ (a b : Mesh321.Ft),\n  Mesh321.hasBond (a.node b) ↔ Mesh321.hasBond a ∨ Mesh321.hasBond b ∨ a = Mesh321.Ft.nil ∧ Mesh321.sl b",
+      "deps": [
+        "Mesh321.Ft",
+        "Mesh321.Ft.nil",
+        "Mesh321.Ft.node",
+        "Mesh321.centerP",
+        "Mesh321.hasBond",
+        "Mesh321.leafAtZero",
+        "Mesh321.leftP",
+        "Mesh321.pf",
+        "Mesh321.prof_ge",
+        "Mesh321.rightP",
+        "Mesh321.rising",
+        "Mesh321.rising_center",
+        "Mesh321.rising_left",
+        "Mesh321.rising_right",
+        "Mesh321.sl",
+        "Mesh321.sz"
+      ]
+    },
+    {
+      "id": "Mesh321.node_ground",
+      "kind": "theorem",
+      "statement": "∀ (a b : Mesh321.Ft) (i : ℕ),\n  Mesh321.atGround (a.node b) i ↔ a = Mesh321.Ft.nil ∧ i = 0 ∨ ∃ j, i = Mesh321.sz a + 1 + j ∧ Mesh321.atGround b j",
+      "deps": [
+        "Mesh321.Ft",
+        "Mesh321.Ft.nil",
+        "Mesh321.Ft.node",
+        "Mesh321.atGround",
+        "Mesh321.leftP",
+        "Mesh321.pf",
+        "Mesh321.prof_ge",
+        "Mesh321.rightP",
+        "Mesh321.rising",
+        "Mesh321.rising_center",
+        "Mesh321.rising_right",
+        "Mesh321.sz"
+      ]
+    },
+    {
+      "id": "Mesh321.node_top",
+      "kind": "theorem",
+      "statement": "∀ (a b : Mesh321.Ft), Mesh321.hasTop (a.node b) ↔ a = Mesh321.Ft.nil ∨ Mesh321.hasTop b",
+      "deps": [
+        "Mesh321.Ft",
+        "Mesh321.Ft.nil",
+        "Mesh321.Ft.node",
+        "Mesh321.atGround",
+        "Mesh321.hasTop",
+        "Mesh321.node_ground",
+        "Mesh321.sz"
+      ]
+    },
+    {
+      "id": "Mesh321.node_two",
+      "kind": "theorem",
+      "statement": "∀ (a b : Mesh321.Ft), Mesh321.twoGround (a.node b) ↔ Mesh321.twoGround b ∨ a = Mesh321.Ft.nil ∧ Mesh321.hasTop b",
+      "deps": [
+        "Mesh321.Ft",
+        "Mesh321.Ft.nil",
+        "Mesh321.Ft.node",
+        "Mesh321.atGround",
+        "Mesh321.hasTop",
+        "Mesh321.node_ground",
+        "Mesh321.sz",
+        "Mesh321.twoGround"
+      ]
+    },
+    {
+      "id": "Mesh321.oo",
+      "kind": "def",
+      "statement": "Mesh321.Ft → Prop",
+      "deps": [
+        "Mesh321.Ft",
+        "Mesh321.Ft.nil"
+      ]
+    },
+    {
+      "id": "Mesh321.pairEquiv",
+      "kind": "def",
+      "statement": "(P Q : Mesh321.Ft → Prop) →\n  (n : ℕ) → (i : Fin (n + 1)) × Mesh321.fam P ↑i × Mesh321.fam Q (n - ↑i) ≃ Mesh321.fam (Mesh321.cp P Q) (n + 1)",
+      "deps": [
+        "Mesh321.Ft",
+        "Mesh321.Ft.nil",
+        "Mesh321.Ft.node",
+        "Mesh321.cp",
+        "Mesh321.fam",
+        "Mesh321.sz"
+      ]
+    },
+    {
+      "id": "Mesh321.pf",
+      "kind": "def",
+      "statement": "Mesh321.Ft → ℕ → ℕ",
+      "deps": [
+        "Mesh321.Ft",
+        "Mesh321.Ft.nil",
+        "Mesh321.Ft.node",
+        "Mesh321.sz"
+      ]
+    },
+    {
+      "id": "Mesh321.pivot",
+      "kind": "def",
+      "statement": "{n : ℕ} → Fin n ≃ Fin n → Fin n → Prop",
+      "deps": [
+        "Mesh321.recAt"
+      ]
+    },
+    {
+      "id": "Mesh321.pivot_forest",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (t : Mesh321.trees n) (i : Fin n), Mesh321.shapePivot (Mesh321.forestShape t) i ↔ Mesh321.atGround ↑t ↑i",
+      "deps": [
+        "Mesh321.Ft",
+        "Mesh321.Shape.cap",
+        "Mesh321.atGround",
+        "Mesh321.forestShape",
+        "Mesh321.pf",
+        "Mesh321.rise",
+        "Mesh321.shapePivot",
+        "Mesh321.sz",
+        "Mesh321.trees"
+      ]
+    },
+    {
+      "id": "Mesh321.pivot_shape",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (p : Fin n ≃ Fin n) (i : Fin n), Mesh321.pivot p i ↔ Mesh321.shapePivot (Mesh321.shapeOf p) i",
+      "deps": [
+        "Mesh321.Shape.cap",
+        "Mesh321.at_rise",
+        "Mesh321.initial_bound",
+        "Mesh321.pivot",
+        "Mesh321.recAt",
+        "Mesh321.record_eq",
+        "Mesh321.rise",
+        "Mesh321.shapeOf",
+        "Mesh321.shapePivot"
+      ]
+    },
+    {
+      "id": "Mesh321.preimage_rise",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (s : Mesh321.Shape n) (i : Fin n), ∃ j ≤ i, Mesh321.rise s j ∧ s.cap j = s.cap i",
+      "deps": [
+        "Mesh321.Shape",
+        "Mesh321.Shape.cap",
+        "Mesh321.Shape.mono",
+        "Mesh321.rise"
+      ]
+    },
+    {
+      "id": "Mesh321.prof_exists",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (f : ℕ → ℕ),\n  Monotone f → (∀ (i : ℕ), i ≤ f i) → (∀ i < n, f i < n) → ∃ t, Mesh321.sz t = n ∧ ∀ i < n, Mesh321.pf t i = f i",
+      "deps": [
+        "Mesh321.Ft",
+        "Mesh321.Ft.nil",
+        "Mesh321.Ft.node",
+        "Mesh321.pf",
+        "Mesh321.sz"
+      ]
+    },
+    {
+      "id": "Mesh321.prof_ge",
+      "kind": "theorem",
+      "statement": "∀ (t : Mesh321.Ft) (i : ℕ), i ≤ Mesh321.pf t i",
+      "deps": [
+        "Mesh321.Ft",
+        "Mesh321.Ft.nil",
+        "Mesh321.Ft.node",
+        "Mesh321.pf",
+        "Mesh321.sz"
+      ]
+    },
+    {
+      "id": "Mesh321.prof_injective",
+      "kind": "theorem",
+      "statement": "∀ (u v : Mesh321.Ft), Mesh321.sz u = Mesh321.sz v → (∀ i < Mesh321.sz u, Mesh321.pf u i = Mesh321.pf v i) → u = v",
+      "deps": [
+        "Mesh321.Ft",
+        "Mesh321.Ft.nil",
+        "Mesh321.Ft.node",
+        "Mesh321.instDecidableEqFt",
+        "Mesh321.pf",
+        "Mesh321.prof_ge",
+        "Mesh321.sz"
+      ]
+    },
+    {
+      "id": "Mesh321.prof_lt",
+      "kind": "theorem",
+      "statement": "∀ (t : Mesh321.Ft) {i : ℕ}, i < Mesh321.sz t → Mesh321.pf t i < Mesh321.sz t",
+      "deps": [
+        "Mesh321.Ft",
+        "Mesh321.Ft.nil",
+        "Mesh321.Ft.node",
+        "Mesh321.pf",
+        "Mesh321.sz"
+      ]
+    },
+    {
+      "id": "Mesh321.prof_mono",
+      "kind": "theorem",
+      "statement": "∀ (t : Mesh321.Ft), Monotone (Mesh321.pf t)",
+      "deps": [
+        "Mesh321.Ft",
+        "Mesh321.Ft.nil",
+        "Mesh321.Ft.node",
+        "Mesh321.pf",
+        "Mesh321.prof_lt",
+        "Mesh321.sz"
+      ]
+    },
+    {
+      "id": "Mesh321.rc",
+      "kind": "def",
+      "statement": "{n : ℕ} → Fin n ≃ Fin n → Fin n ≃ Fin n",
+      "deps": []
+    },
+    {
+      "id": "Mesh321.rc_apply",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (p : Fin n ≃ Fin n) (i : Fin n), (Mesh321.rc p) i = (p i.rev).rev",
+      "deps": [
+        "Mesh321.rc"
+      ]
+    },
+    {
+      "id": "Mesh321.rc_av",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {p : Fin n ≃ Fin n}, OMA.S_oeis_a289587.avoids321 p → OMA.S_oeis_a289587.avoids321 (Mesh321.rc p)",
+      "deps": [
+        "Mesh321.rc"
+      ]
+    },
+    {
+      "id": "Mesh321.rc_occurs",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (p : Fin n ≃ Fin n), OMA.S_oeis_a289587.occurs 174 p ↔ OMA.S_oeis_a289587.occurs 234 (Mesh321.rc p)",
+      "deps": [
+        "Mesh321.cell_lt",
+        "Mesh321.mask_mirror",
+        "Mesh321.mirror_cell",
+        "Mesh321.rc"
+      ]
+    },
+    {
+      "id": "Mesh321.rc_twice",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (p : Fin n ≃ Fin n), Mesh321.rc (Mesh321.rc p) = p",
+      "deps": [
+        "Mesh321.rc"
+      ]
+    },
+    {
+      "id": "Mesh321.recAt",
+      "kind": "def",
+      "statement": "{n : ℕ} → Fin n ≃ Fin n → Fin n → Prop",
+      "deps": []
+    },
+    {
+      "id": "Mesh321.record_eq",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (p : Fin n ≃ Fin n) {i : Fin n}, Mesh321.rise (Mesh321.shapeOf p) i ↔ ∀ j < i, p j < p i",
+      "deps": [
+        "Mesh321.Shape.cap",
+        "Mesh321.attained",
+        "Mesh321.envelope",
+        "Mesh321.envelops",
+        "Mesh321.rise",
+        "Mesh321.shapeOf"
+      ]
+    },
+    {
+      "id": "Mesh321.rightP",
+      "kind": "theorem",
+      "statement": "∀ (a b : Mesh321.Ft) (i : ℕ), Mesh321.pf (a.node b) (Mesh321.sz a + 1 + i) = Mesh321.sz a + 1 + Mesh321.pf b i",
+      "deps": [
+        "Mesh321.Ft",
+        "Mesh321.Ft.node",
+        "Mesh321.pf",
+        "Mesh321.sz"
+      ]
+    },
+    {
+      "id": "Mesh321.rise",
+      "kind": "def",
+      "statement": "{n : ℕ} → Mesh321.Shape n → Fin n → Prop",
+      "deps": [
+        "Mesh321.Shape",
+        "Mesh321.Shape.cap"
+      ]
+    },
+    {
+      "id": "Mesh321.rise_inj",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (s : Mesh321.Shape n) {i j : Fin n}, Mesh321.rise s i → Mesh321.rise s j → s.cap i = s.cap j → i = j",
+      "deps": [
+        "Mesh321.Shape",
+        "Mesh321.Shape.cap",
+        "Mesh321.rise"
+      ]
+    },
+    {
+      "id": "Mesh321.rising",
+      "kind": "def",
+      "statement": "Mesh321.Ft → ℕ → Prop",
+      "deps": [
+        "Mesh321.Ft",
+        "Mesh321.pf"
+      ]
+    },
+    {
+      "id": "Mesh321.rising_center",
+      "kind": "theorem",
+      "statement": "∀ (a b : Mesh321.Ft), Mesh321.rising (a.node b) (Mesh321.sz a) ↔ a = Mesh321.Ft.nil",
+      "deps": [
+        "Mesh321.Ft",
+        "Mesh321.Ft.nil",
+        "Mesh321.Ft.node",
+        "Mesh321.centerP",
+        "Mesh321.leftP",
+        "Mesh321.pf",
+        "Mesh321.prof_ge",
+        "Mesh321.rising",
+        "Mesh321.sz",
+        "Mesh321.sz0"
+      ]
+    },
+    {
+      "id": "Mesh321.rising_left",
+      "kind": "theorem",
+      "statement": "∀ (a b : Mesh321.Ft), ∀ i < Mesh321.sz a, Mesh321.rising (a.node b) i ↔ Mesh321.rising a i",
+      "deps": [
+        "Mesh321.Ft",
+        "Mesh321.Ft.node",
+        "Mesh321.leftP",
+        "Mesh321.pf",
+        "Mesh321.rising",
+        "Mesh321.sz"
+      ]
+    },
+    {
+      "id": "Mesh321.rising_right",
+      "kind": "theorem",
+      "statement": "∀ (a b : Mesh321.Ft) (i : ℕ), Mesh321.rising (a.node b) (Mesh321.sz a + 1 + i) ↔ Mesh321.rising b i",
+      "deps": [
+        "Mesh321.Ft",
+        "Mesh321.Ft.node",
+        "Mesh321.centerP",
+        "Mesh321.leftP",
+        "Mesh321.pf",
+        "Mesh321.prof_lt",
+        "Mesh321.rightP",
+        "Mesh321.rising",
+        "Mesh321.sz"
+      ]
+    },
+    {
+      "id": "Mesh321.same_mask",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.S_oeis_a289587.a 174 n = OMA.S_oeis_a289587.a 234 n",
+      "deps": [
+        "Mesh321.rc",
+        "Mesh321.rc_av",
+        "Mesh321.rc_occurs",
+        "Mesh321.rc_twice"
+      ]
+    },
+    {
+      "id": "Mesh321.seq",
+      "kind": "def",
+      "statement": "(Mesh321.Ft → Prop) → PowerSeries ℚ",
+      "deps": [
+        "Mesh321.Ft",
+        "Mesh321.fam"
+      ]
+    },
+    {
+      "id": "Mesh321.seq_equations",
+      "kind": "theorem",
+      "statement": "have F := Mesh321.seq Mesh321.good;\nhave V := Mesh321.seq Mesh321.beginning;\nhave N := Mesh321.seq Mesh321.nG;\nhave W := Mesh321.seq Mesh321.noLeaves;\nhave A := Mesh321.seq Mesh321.target;\nF = (1 + PowerSeries.X) * V ∧\n  V = 1 + PowerSeries.X * (N * F) ∧\n    W = 1 + PowerSeries.X * (N * W) ∧ A = 1 + PowerSeries.X * (N * A) + PowerSeries.X * W ∧ F = N + 1",
+      "deps": [
+        "Mesh321.Ft",
+        "Mesh321.Ft.nil",
+        "Mesh321.Ft.node",
+        "Mesh321.beginning",
+        "Mesh321.cp",
+        "Mesh321.good",
+        "Mesh321.grammar_A",
+        "Mesh321.grammar_F",
+        "Mesh321.grammar_V",
+        "Mesh321.grammar_W",
+        "Mesh321.instDecidableEqFt",
+        "Mesh321.nG",
+        "Mesh321.nilDis",
+        "Mesh321.nil_good",
+        "Mesh321.noLeaves",
+        "Mesh321.oo",
+        "Mesh321.seq",
+        "Mesh321.seq_nil",
+        "Mesh321.seq_node",
+        "Mesh321.seq_or",
+        "Mesh321.sl",
+        "Mesh321.target"
+      ]
+    },
+    {
+      "id": "Mesh321.seq_nil",
+      "kind": "theorem",
+      "statement": "Mesh321.seq Mesh321.oo = 1",
+      "deps": [
+        "Mesh321.Ft",
+        "Mesh321.Ft.nil",
+        "Mesh321.fam",
+        "Mesh321.oo",
+        "Mesh321.seq",
+        "Mesh321.sz"
+      ]
+    },
+    {
+      "id": "Mesh321.seq_node",
+      "kind": "theorem",
+      "statement": "∀ (P Q : Mesh321.Ft → Prop), Mesh321.seq (Mesh321.cp P Q) = PowerSeries.X * (Mesh321.seq P * Mesh321.seq Q)",
+      "deps": [
+        "Mesh321.Ft",
+        "Mesh321.Ft.nil",
+        "Mesh321.cp",
+        "Mesh321.fam",
+        "Mesh321.famFinite",
+        "Mesh321.pairEquiv",
+        "Mesh321.seq",
+        "Mesh321.sz",
+        "Mesh321.sz0"
+      ]
+    },
+    {
+      "id": "Mesh321.seq_or",
+      "kind": "theorem",
+      "statement": "∀ (P Q : Mesh321.Ft → Prop),\n  (∀ (t : Mesh321.Ft), P t → Q t → False) → (Mesh321.seq fun t => P t ∨ Q t) = Mesh321.seq P + Mesh321.seq Q",
+      "deps": [
+        "Mesh321.Ft",
+        "Mesh321.fam",
+        "Mesh321.famFinite",
+        "Mesh321.seq",
+        "Mesh321.sz"
+      ]
+    },
+    {
+      "id": "Mesh321.shapeBond",
+      "kind": "def",
+      "statement": "{n : ℕ} → Mesh321.Shape n → Prop",
+      "deps": [
+        "Mesh321.Shape",
+        "Mesh321.Shape.cap",
+        "Mesh321.rise"
+      ]
+    },
+    {
+      "id": "Mesh321.shapeEquiv",
+      "kind": "def",
+      "statement": "(n : ℕ) → { p // OMA.S_oeis_a289587.avoids321 p } ≃ Mesh321.Shape n",
+      "deps": [
+        "Mesh321.Match",
+        "Mesh321.Match.bot",
+        "Mesh321.Shape",
+        "Mesh321.av_nonrec",
+        "Mesh321.match_cap",
+        "Mesh321.match_exists",
+        "Mesh321.match_shapeOf",
+        "Mesh321.match_unique",
+        "Mesh321.rise",
+        "Mesh321.shapeOf"
+      ]
+    },
+    {
+      "id": "Mesh321.shapeOf",
+      "kind": "def",
+      "statement": "{n : ℕ} → Fin n ≃ Fin n → Mesh321.Shape n",
+      "deps": [
+        "Mesh321.Shape",
+        "Mesh321.Shape.mk",
+        "Mesh321.envelope",
+        "Mesh321.envelops",
+        "Mesh321.initial_bound"
+      ]
+    },
+    {
+      "id": "Mesh321.shapePivot",
+      "kind": "def",
+      "statement": "{n : ℕ} → Mesh321.Shape n → Fin n → Prop",
+      "deps": [
+        "Mesh321.Shape",
+        "Mesh321.Shape.cap",
+        "Mesh321.rise"
+      ]
+    },
+    {
+      "id": "Mesh321.shape_ext",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {a b : Mesh321.Shape n}, a.cap = b.cap → a = b",
+      "deps": [
+        "Mesh321.Shape",
+        "Mesh321.Shape.cap",
+        "Mesh321.Shape.mk"
+      ]
+    },
+    {
+      "id": "Mesh321.sl",
+      "kind": "def",
+      "statement": "Mesh321.Ft → Prop",
+      "deps": [
+        "Mesh321.Ft",
+        "Mesh321.Ft.nil",
+        "Mesh321.Ft.node"
+      ]
+    },
+    {
+      "id": "Mesh321.sz",
+      "kind": "def",
+      "statement": "Mesh321.Ft → ℕ",
+      "deps": [
+        "Mesh321.Ft",
+        "Mesh321.Ft.nil",
+        "Mesh321.Ft.node"
+      ]
+    },
+    {
+      "id": "Mesh321.sz0",
+      "kind": "theorem",
+      "statement": "∀ (t : Mesh321.Ft), Mesh321.sz t = 0 ↔ t = Mesh321.Ft.nil",
+      "deps": [
+        "Mesh321.Ft",
+        "Mesh321.Ft.nil",
+        "Mesh321.Ft.node",
+        "Mesh321.sz"
+      ]
+    },
+    {
+      "id": "Mesh321.target",
+      "kind": "def",
+      "statement": "Mesh321.Ft → Prop",
+      "deps": [
+        "Mesh321.Ft",
+        "Mesh321.good",
+        "Mesh321.twoGround"
+      ]
+    },
+    {
+      "id": "Mesh321.target_seq",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.S_oeis_a289587.a 174 n = Nat.card (Mesh321.fam Mesh321.target n)",
+      "deps": [
+        "Mesh321.Ft",
+        "Mesh321.class_count",
+        "Mesh321.fam",
+        "Mesh321.hasBond",
+        "Mesh321.sz",
+        "Mesh321.target",
+        "Mesh321.trees",
+        "Mesh321.twoGround"
+      ]
+    },
+    {
+      "id": "Mesh321.top_of_leaf",
+      "kind": "theorem",
+      "statement": "∀ {t : Mesh321.Ft}, Mesh321.sl t → Mesh321.hasTop t",
+      "deps": [
+        "Mesh321.Ft",
+        "Mesh321.Ft.nil",
+        "Mesh321.Ft.node",
+        "Mesh321.hasTop",
+        "Mesh321.node_top",
+        "Mesh321.sl"
+      ]
+    },
+    {
+      "id": "Mesh321.top_of_two",
+      "kind": "theorem",
+      "statement": "∀ {t : Mesh321.Ft}, Mesh321.twoGround t → Mesh321.hasTop t",
+      "deps": [
+        "Mesh321.Ft",
+        "Mesh321.atGround",
+        "Mesh321.hasTop",
+        "Mesh321.twoGround"
+      ]
+    },
+    {
+      "id": "Mesh321.trees",
+      "kind": "def",
+      "statement": "ℕ → Type",
+      "deps": [
+        "Mesh321.Ft",
+        "Mesh321.sz"
+      ]
+    },
+    {
+      "id": "Mesh321.twoGround",
+      "kind": "def",
+      "statement": "Mesh321.Ft → Prop",
+      "deps": [
+        "Mesh321.Ft",
+        "Mesh321.atGround"
+      ]
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "∃ S,\n  (PowerSeries.coeff 0) S = 1 ∧\n    S ^ 2 = PowerSeries.X ^ 4 - 2 * PowerSeries.X ^ 3 - 5 * PowerSeries.X ^ 2 - 2 * PowerSeries.X + 1 ∧\n      ∀ m ∈ {174, 234},\n        (8 * PowerSeries.X * (1 + PowerSeries.X) ^ 2 * PowerSeries.mk fun n => ↑(OMA.S_oeis_a289587.a m n)) =\n          PowerSeries.X ^ 4 + 4 * PowerSeries.X ^ 3 + 11 * PowerSeries.X ^ 2 + 10 * PowerSeries.X + 3 -\n            (PowerSeries.X ^ 2 + 5 * PowerSeries.X + 3) * S",
+      "deps": [
+        "Mesh321.finish"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCancelMonoid.toAddRightCancelMonoid",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddCommMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.toAddCancelMonoid",
+    "AddGroup.toSubNegMonoid",
+    "AddGroup.toSubtractionMonoid",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoidHomClass.toAddHomClass",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddRightCancelMonoid.toAddRightCancelSemigroup",
+    "AddRightCancelSemigroup.toIsRightCancelAdd",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.false",
+    "Bool.true",
+    "CharP.cast_eq_zero",
+    "CharP.ofCharZero",
+    "Classical.byContradiction",
+    "Classical.not_imp._simp_2",
+    "Classical.propDecidable",
+    "CommMonoid.toMonoid",
+    "CommRing.toCommMonoid",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemiring.toSemiring",
+    "DFunLike.coe",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "Decidable.isFalse",
+    "Decidable.isTrue",
+    "Decidable.not_or_of_imp",
+    "DecidableEq",
+    "Distrib.rightDistribClass",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DivisionRing.toRing",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.le",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.propIntro",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Equiv",
+    "Equiv.Perm",
+    "Equiv.apply_symm_apply",
+    "Equiv.ext",
+    "Equiv.finite_left",
+    "Equiv.injective",
+    "Equiv.instEquivLike",
+    "Equiv.mk",
+    "Equiv.ofBijective",
+    "Equiv.subtypeCongr",
+    "Equiv.subtypeCongr.eq_1",
+    "Equiv.subtypeEquiv",
+    "Equiv.sumCompl",
+    "Equiv.sumCompl_symm_apply_of_neg",
+    "Equiv.sumCompl_symm_apply_of_pos",
+    "Equiv.sumCongr",
+    "Equiv.sumCongr_apply",
+    "Equiv.symm",
+    "Equiv.trans",
+    "EquivLike.toFunLike",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.choose",
+    "Exists.elim",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Fin",
+    "Fin.decLe",
+    "Fin.decLt",
+    "Fin.ext",
+    "Fin.fintype",
+    "Fin.instLinearOrder",
+    "Fin.instLocallyFiniteOrderBot",
+    "Fin.instPartialOrder",
+    "Fin.isLt",
+    "Fin.is_lt._simp_1",
+    "Fin.mk",
+    "Fin.rev",
+    "Fin.revPerm",
+    "Fin.rev_lt_rev",
+    "Fin.rev_lt_rev._simp_1",
+    "Fin.rev_rev",
+    "Fin.sum_univ_eq_sum_range",
+    "Fin.val",
+    "Fin.val_add_one_le_of_lt",
+    "Fin.val_congr",
+    "Fin.val_le_of_le",
+    "Finite",
+    "Finite.instProd",
+    "Finite.of_fintype",
+    "Finite.of_injective",
+    "Finite.surjective_of_injective",
+    "Finset",
+    "Finset.HasAntidiagonal.antidiagonal",
+    "Finset.Iic",
+    "Finset.Iic_subset_Iic",
+    "Finset.Nat.instHasAntidiagonal",
+    "Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk",
+    "Finset.Nonempty",
+    "Finset.decidableNonempty",
+    "Finset.exists_mem_eq_sup",
+    "Finset.filter",
+    "Finset.instEmptyCollection",
+    "Finset.instInsert",
+    "Finset.instPartialOrder",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.le_sup",
+    "Finset.mem_Iic",
+    "Finset.mem_filter",
+    "Finset.mem_filter._simp_1",
+    "Finset.mem_insert",
+    "Finset.mem_singleton",
+    "Finset.mem_univ",
+    "Finset.mem_univ._simp_1",
+    "Finset.min'",
+    "Finset.min'_le",
+    "Finset.min'_mem",
+    "Finset.notMem_empty",
+    "Finset.not_nonempty_iff_eq_empty._simp_1",
+    "Finset.range",
+    "Finset.sum",
+    "Finset.sum_congr",
+    "Finset.sup",
+    "Finset.sup_mono",
+    "Finset.univ",
+    "Fintype.card",
+    "Fintype.card_congr",
+    "Fintype.card_fin",
+    "Fintype.card_le_of_injective",
+    "Fintype.card_subtype_compl",
+    "Fintype.card_unique",
+    "Fintype.decidableEqEquivFintype",
+    "Fintype.orderIsoFinOfCardEq",
+    "Function.Bijective",
+    "Function.Injective",
+    "Function.Injective.ne",
+    "Function.Surjective",
+    "GT.gt",
+    "HAdd.hAdd",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSub.hSub",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.rfl",
+    "Iff.trans",
+    "Inhabited.default",
+    "Inhabited.mk",
+    "Insert.insert",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.instAdd",
+    "Int.instLEInt",
+    "Int.instNegInt",
+    "Int.instSub",
+    "Int.natCast_add",
+    "Int.natCast_nonneg",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "IsEmpty",
+    "IsEmpty.forall_iff._simp_1",
+    "IsEmpty.mk",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsLeftCancelAdd.addLeftStrictMono_of_addLeftMono",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsOrderedCancelAddMonoid.toAddLeftReflectLE",
+    "LE.le",
+    "LE.le.lt_or_eq",
+    "LE.le.trans",
+    "LE.le.trans_lt",
+    "LT.lt",
+    "LT.lt.asymm",
+    "LT.lt.false",
+    "LT.lt.le",
+    "LT.lt.ne",
+    "LT.lt.ne'",
+    "LT.lt.not_ge",
+    "LT.lt.not_gt",
+    "LT.lt.trans",
+    "Lattice.toSemilatticeInf",
+    "Lattice.toSemilatticeSup",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Fin.le_of_not_lt",
+    "Lean.Omega.Fin.lt_of_not_le",
+    "Lean.Omega.Fin.lt_or_gt_of_ne",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "Lean.injEq_helper",
+    "LinearMap",
+    "LinearMap.instFunLike",
+    "LinearMap.semilinearMapClass",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "List.cons",
+    "List.nil",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.instAtLeastTwo",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Tactic.IntervalCases.of_lt_right",
+    "Mathlib.Tactic.LinearCombination.add_eq_eq",
+    "Mathlib.Tactic.LinearCombination.eq_of_eq",
+    "Mathlib.Tactic.LinearCombination.eq_rearrange",
+    "Mathlib.Tactic.LinearCombination.mul_const_eq",
+    "Mathlib.Tactic.Push.not_and_eq",
+    "Mathlib.Tactic.Push.not_exists._simp_1",
+    "Mathlib.Tactic.Push.not_forall_eq",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.coeff_one",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_bit0",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_nat",
+    "Mathlib.Tactic.Ring.Common.pow_one",
+    "Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Membership.mem",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MonoidWithZero.toMulZeroOneClass",
+    "MonoidWithZeroHomClass.toMonoidHomClass",
+    "Monotone",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toZero",
+    "MulZeroClass.zero_mul",
+    "MulZeroOneClass.toMulOneClass",
+    "MulZeroOneClass.toMulZeroClass",
+    "MvPowerSeries.instAddCommGroup",
+    "MvPowerSeries.instAddCommMonoid",
+    "MvPowerSeries.instAddGroup",
+    "MvPowerSeries.instAddMonoidWithOne",
+    "MvPowerSeries.instCommRing",
+    "MvPowerSeries.instCommSemiring",
+    "MvPowerSeries.instModule",
+    "MvPowerSeries.instMul",
+    "MvPowerSeries.instOne",
+    "MvPowerSeries.instSemiring",
+    "MvPowerSeries.instZero",
+    "NPow.toPow",
+    "Nat",
+    "Nat.add_eq_zero_iff._simp_1",
+    "Nat.add_left_cancel_iff._simp_1",
+    "Nat.add_lt_add_iff_left",
+    "Nat.add_lt_add_iff_right",
+    "Nat.add_right_cancel_iff._simp_1",
+    "Nat.add_zero",
+    "Nat.ble",
+    "Nat.card",
+    "Nat.card_congr",
+    "Nat.card_eq_fintype_card",
+    "Nat.card_of_isEmpty",
+    "Nat.card_prod",
+    "Nat.card_sigma",
+    "Nat.card_sum",
+    "Nat.casesAuxOn",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_mul",
+    "Nat.cast_one",
+    "Nat.cast_sum",
+    "Nat.cast_zero",
+    "Nat.ctorIdx",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableExistsFin",
+    "Nat.decidableForallFin",
+    "Nat.find",
+    "Nat.find_min",
+    "Nat.find_min'",
+    "Nat.find_spec",
+    "Nat.ge_of_not_lt",
+    "Nat.instAddCancelCommMonoid",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCanonicallyOrderedAdd",
+    "Nat.instCharZero",
+    "Nat.instCommSemiring",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instIsOrderedCancelAddMonoid",
+    "Nat.instLattice",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNoMaxOrder",
+    "Nat.instOne",
+    "Nat.instOrderBot",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSuccAddOrder",
+    "Nat.le_of_lt_succ",
+    "Nat.le_of_not_lt",
+    "Nat.le_of_succ_le_succ",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.lt_succ_of_le",
+    "Nat.lt_succ_self",
+    "Nat.not_lt_zero",
+    "Nat.rawCast",
+    "Nat.right_eq_add._simp_1",
+    "Nat.strong_induction_on",
+    "Nat.succ",
+    "Nat.succ_le_of_lt",
+    "Nat.succ_le_succ",
+    "Nat.succ_lt_succ",
+    "Nat.testBit",
+    "Nat.zero_le",
+    "Ne",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toMulZeroOneClass",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalCommRing.toNonUnitalCommSemiring",
+    "NonUnitalCommSemiring.toNonUnitalSemiring",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "NonUnitalRingHomClass.toMulHomClass",
+    "NonUnitalSemiring.toSemigroupWithZero",
+    "Not",
+    "OMA.S_oeis_a289587.a",
+    "OMA.S_oeis_a289587.avoids321",
+    "OMA.S_oeis_a289587.cell",
+    "OMA.S_oeis_a289587.occurs",
+    "OfNat.ofNat",
+    "OfNat.ofNat_ne_one._simp_1",
+    "OfNat.ofNat_ne_zero._simp_1",
+    "One.toOfNat1",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "Or.resolve_left",
+    "Order.lt_add_one_iff._simp_1",
+    "Order.lt_one_iff._simp_1",
+    "OrderIso",
+    "OrderIso.strictMono",
+    "OrderIso.symm",
+    "OrderIso.trans",
+    "PProd",
+    "PProd.mk",
+    "PULift",
+    "PUnit",
+    "PUnit.unit",
+    "PartialOrder.toPreorder",
+    "PowerSeries",
+    "PowerSeries.X",
+    "PowerSeries.coeff",
+    "PowerSeries.coeff_mk",
+    "PowerSeries.coeff_mul",
+    "PowerSeries.coeff_one",
+    "PowerSeries.coeff_succ_X_mul",
+    "PowerSeries.coeff_zero_eq_constantCoeff",
+    "PowerSeries.coeff_zero_eq_constantCoeff_apply",
+    "PowerSeries.constantCoeff",
+    "PowerSeries.constantCoeff_X",
+    "PowerSeries.ext",
+    "PowerSeries.mk",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.casesOn",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.snd",
+    "Rat",
+    "Rat.addCommGroup",
+    "Rat.addGroup",
+    "Rat.addMonoid",
+    "Rat.commRing",
+    "Rat.commSemiring",
+    "Rat.instAdd",
+    "Rat.instCharZero",
+    "Rat.instDivisionRing",
+    "Rat.instMul",
+    "Rat.instNatCast",
+    "Rat.instOfNat",
+    "Rat.monoid",
+    "Rat.semiring",
+    "RelIso",
+    "RelIso.instFunLike",
+    "RelIso.toEquiv",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "RingHom",
+    "RingHom.id",
+    "RingHom.instFunLike",
+    "RingHom.instRingHomClass",
+    "RingHomClass.toAddMonoidHomClass",
+    "RingHomClass.toMonoidWithZeroHomClass",
+    "RingHomClass.toNonUnitalRingHomClass",
+    "Semigroup.toMul",
+    "SemigroupWithZero.toSemigroup",
+    "SemilatticeInf.toPartialOrder",
+    "SemilatticeSup.toPartialOrder",
+    "SemilinearMapClass.toAddHomClass",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toModule",
+    "Semiring.toMonoid",
+    "Semiring.toMonoidWithZero",
+    "Semiring.toNonAssocSemiring",
+    "SetLike.instMembership",
+    "Sigma",
+    "Sigma.casesOn",
+    "Sigma.fst",
+    "Sigma.mk",
+    "Sigma.snd",
+    "Singleton.singleton",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Subtype",
+    "Subtype.casesOn",
+    "Subtype.ext",
+    "Subtype.finite",
+    "Subtype.fintype",
+    "Subtype.instLE",
+    "Subtype.instLT",
+    "Subtype.instLinearOrder",
+    "Subtype.mk",
+    "Subtype.preorder",
+    "Subtype.property",
+    "Subtype.val",
+    "Sum",
+    "Sum.casesOn",
+    "Sum.inl",
+    "Sum.inr",
+    "Trans.trans",
+    "True",
+    "Unique",
+    "Unique.fintype",
+    "Unique.mk",
+    "Unit",
+    "Unit.unit",
+    "Zero.toOfNat0",
+    "add_lt_add_iff_left._simp_1",
+    "add_mul",
+    "add_pos_iff._simp_1",
+    "add_tsub_cancel_left",
+    "add_zero",
+    "and_false",
+    "and_self",
+    "and_true",
+    "binderNameHint",
+    "cond",
+    "congr",
+    "congrArg",
+    "congrFun",
+    "congrFun'",
+    "contravariant_lt_of_covariant_le",
+    "dif_neg",
+    "dif_pos",
+    "dite",
+    "dite_cond_eq_false",
+    "dite_cond_eq_true",
+    "eq_false",
+    "eq_false'",
+    "eq_self",
+    "eq_true",
+    "exists_and_left._simp_1",
+    "exists_eq'._simp_1",
+    "exists_false._simp_1",
+    "false_and",
+    "false_iff",
+    "false_or",
+    "forall_congr",
+    "forall_const._simp_1",
+    "forall_prop_decidable",
+    "funext",
+    "id",
+    "if_neg",
+    "if_pos",
+    "iff_self",
+    "implies_congr",
+    "implies_true",
+    "inferInstance",
+    "instAddNat",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqFin",
+    "instDecidableEqNat",
+    "instDecidableIff",
+    "instDecidableNot",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instFunLikeOrderIso",
+    "instHAdd",
+    "instHMul",
+    "instHPow",
+    "instHSub",
+    "instInhabitedTrue",
+    "instIsEmptyFalse",
+    "instIsLeftCancelAddOfAddLeftReflectLE",
+    "instLEFin",
+    "instLENat",
+    "instLTFin",
+    "instLTNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instNonemptyOfInhabited",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instSubNat",
+    "instTransEq",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "le_antisymm",
+    "le_of_le_of_eq",
+    "le_of_not_gt",
+    "le_refl",
+    "le_rfl",
+    "lt_add_iff_pos_right._simp_1",
+    "lt_of_le_of_lt",
+    "lt_of_le_of_ne",
+    "lt_of_lt_of_le",
+    "lt_or_gt_of_ne",
+    "lt_self_iff_false._simp_1",
+    "lt_trans",
+    "lt_trichotomy",
+    "map_add",
+    "map_mul",
+    "map_pow",
+    "map_sub",
+    "mul_assoc",
+    "mul_one",
+    "mul_pow",
+    "noConfusion_of_Nat",
+    "not_and._simp_1",
+    "not_exists._simp_1",
+    "not_false_eq_true",
+    "not_le._simp_1",
+    "not_lt._simp_1",
+    "not_lt_zero._simp_1",
+    "not_or",
+    "not_or._simp_1",
+    "not_true_eq_false",
+    "of_decide_eq_true",
+    "of_eq_false",
+    "of_eq_true",
+    "one_mul",
+    "one_ne_zero._simp_1",
+    "one_pow",
+    "or_false",
+    "or_true",
+    "propext",
+    "rfl",
+    "sub_zero",
+    "true_and",
+    "true_iff",
+    "true_or",
+    "tsub_self",
+    "zero_add",
+    "zero_le._simp_1",
+    "zero_ne_one._simp_1",
+    "zero_pow"
+  ]
+}
