@@ -1,0 +1,4293 @@
+{
+  "proofId": "arxiv-2609.11072",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "CauchySigns.Evaluates",
+      "kind": "def",
+      "statement": "PowerSeries ℂ → ℂ → ℂ → Prop",
+      "deps": []
+    },
+    {
+      "id": "CauchySigns.Evaluates.X",
+      "kind": "theorem",
+      "statement": "∀ (z : ℂ), Evaluates PowerSeries.X z z",
+      "deps": [
+        "CauchySigns.Evaluates",
+        "CauchySigns.Evaluates.monomial"
+      ]
+    },
+    {
+      "id": "CauchySigns.Evaluates.const",
+      "kind": "theorem",
+      "statement": "∀ (c z : ℂ), Evaluates (PowerSeries.C c) z c",
+      "deps": [
+        "CauchySigns.Evaluates",
+        "CauchySigns.Evaluates.monomial"
+      ]
+    },
+    {
+      "id": "CauchySigns.Evaluates.monomial",
+      "kind": "theorem",
+      "statement": "∀ (d : ℕ) (c z : ℂ), Evaluates ((PowerSeries.monomial d) c) z (c * z ^ d)",
+      "deps": [
+        "CauchySigns.Evaluates"
+      ]
+    },
+    {
+      "id": "CauchySigns.Evaluates.mul",
+      "kind": "theorem",
+      "statement": "∀ {S T : PowerSeries ℂ} {z u v : ℂ}, Evaluates S z u → Evaluates T z v → Evaluates (S * T) z (u * v)",
+      "deps": [
+        "CauchySigns.Evaluates"
+      ]
+    },
+    {
+      "id": "CauchySigns.Evaluates.one",
+      "kind": "theorem",
+      "statement": "∀ (z : ℂ), Evaluates 1 z 1",
+      "deps": [
+        "CauchySigns.Evaluates",
+        "CauchySigns.Evaluates.const"
+      ]
+    },
+    {
+      "id": "CauchySigns.Evaluates.pow",
+      "kind": "theorem",
+      "statement": "∀ {S : PowerSeries ℂ} {z u : ℂ}, Evaluates S z u → ∀ (j : ℕ), Evaluates (S ^ j) z (u ^ j)",
+      "deps": [
+        "CauchySigns.Evaluates",
+        "CauchySigns.Evaluates.mul",
+        "CauchySigns.Evaluates.one"
+      ]
+    },
+    {
+      "id": "CauchySigns.Evaluates.shift",
+      "kind": "theorem",
+      "statement": "∀ {S : PowerSeries ℂ} {d : ℕ} {z v : ℂ}, z ≠ 0 → Evaluates (PowerSeries.X ^ d * S) z v → Evaluates S z (v / z ^ d)",
+      "deps": [
+        "CauchySigns.Evaluates"
+      ]
+    },
+    {
+      "id": "CauchySigns.Evaluates.sub",
+      "kind": "theorem",
+      "statement": "∀ {S T : PowerSeries ℂ} {z u v : ℂ}, Evaluates S z u → Evaluates T z v → Evaluates (S - T) z (u - v)",
+      "deps": [
+        "CauchySigns.Evaluates"
+      ]
+    },
+    {
+      "id": "CauchySigns.Evaluates.zero",
+      "kind": "theorem",
+      "statement": "∀ (S : PowerSeries ℂ), Evaluates S 0 (PowerSeries.constantCoeff S)",
+      "deps": [
+        "CauchySigns.Evaluates"
+      ]
+    },
+    {
+      "id": "CauchySigns.StripGrowth",
+      "kind": "def",
+      "statement": "(ℂ → ℂ) → ℕ → Prop",
+      "deps": [
+        "CauchySigns.row"
+      ]
+    },
+    {
+      "id": "CauchySigns.StripGrowth.real_part_positive",
+      "kind": "theorem",
+      "statement": "∀ {f : ℂ → ℂ} {m : ℕ}, StripGrowth f m → ∀ᶠ (t : ℝ) in atTop, ∀ y ∈ Icc 0 Real.pi, 0 < (f (row t y)).re",
+      "deps": [
+        "CauchySigns.StripGrowth",
+        "CauchySigns.row"
+      ]
+    },
+    {
+      "id": "CauchySigns.Taylor",
+      "kind": "def",
+      "statement": "(ℂ → ℂ) → PowerSeries ℂ → Prop",
+      "deps": [
+        "CauchySigns.scalarSeries"
+      ]
+    },
+    {
+      "id": "CauchySigns.Taylor.X",
+      "kind": "theorem",
+      "statement": "Taylor (fun z => z) PowerSeries.X",
+      "deps": [
+        "CauchySigns.Evaluates",
+        "CauchySigns.Evaluates.X",
+        "CauchySigns.Taylor",
+        "CauchySigns.Taylor.of_eventually_evaluates"
+      ]
+    },
+    {
+      "id": "CauchySigns.Taylor.at_zero",
+      "kind": "theorem",
+      "statement": "∀ {f : ℂ → ℂ} {S : PowerSeries ℂ}, Taylor f S → f 0 = PowerSeries.constantCoeff S",
+      "deps": [
+        "CauchySigns.Evaluates",
+        "CauchySigns.Taylor",
+        "CauchySigns.Taylor.eventually_evaluates"
+      ]
+    },
+    {
+      "id": "CauchySigns.Taylor.congr",
+      "kind": "theorem",
+      "statement": "∀ {f g : ℂ → ℂ} {S : PowerSeries ℂ}, Taylor f S → f =ᶠ[𝓝 0] g → Taylor g S",
+      "deps": [
+        "CauchySigns.Taylor",
+        "CauchySigns.scalarSeries"
+      ]
+    },
+    {
+      "id": "CauchySigns.Taylor.const",
+      "kind": "theorem",
+      "statement": "∀ (c : ℂ), Taylor (fun x => c) (PowerSeries.C c)",
+      "deps": [
+        "CauchySigns.Evaluates",
+        "CauchySigns.Evaluates.const",
+        "CauchySigns.Taylor",
+        "CauchySigns.Taylor.of_eventually_evaluates"
+      ]
+    },
+    {
+      "id": "CauchySigns.Taylor.deriv",
+      "kind": "theorem",
+      "statement": "∀ {f : ℂ → ℂ} {S : PowerSeries ℂ}, Taylor f S → Taylor (deriv f) ((PowerSeries.derivative ℂ) S)",
+      "deps": [
+        "CauchySigns.Taylor",
+        "CauchySigns.Taylor.unique",
+        "CauchySigns.canonicalSeries",
+        "CauchySigns.canonical_taylor",
+        "CauchySigns.scalarSeries"
+      ]
+    },
+    {
+      "id": "CauchySigns.Taylor.evaluates_of_disk",
+      "kind": "theorem",
+      "statement": "∀ {f : ℂ → ℂ} {S : PowerSeries ℂ} {z : ℂ}, ‖z‖ < 1 → Taylor f S → DifferentiableOn ℂ f (ball 0 1) → Evaluates S z (f z)",
+      "deps": [
+        "CauchySigns.Evaluates",
+        "CauchySigns.Taylor",
+        "CauchySigns.scalarSeries"
+      ]
+    },
+    {
+      "id": "CauchySigns.Taylor.eventually_evaluates",
+      "kind": "theorem",
+      "statement": "∀ {f : ℂ → ℂ} {S : PowerSeries ℂ}, Taylor f S → ∀ᶠ (z : ℂ) in 𝓝 0, Evaluates S z (f z)",
+      "deps": [
+        "CauchySigns.Evaluates",
+        "CauchySigns.Taylor",
+        "CauchySigns.scalarSeries"
+      ]
+    },
+    {
+      "id": "CauchySigns.Taylor.inv",
+      "kind": "theorem",
+      "statement": "∀ {f : ℂ → ℂ} {S : PowerSeries ℂ}, Taylor f S → PowerSeries.constantCoeff S ≠ 0 → Taylor (fun z => (f z)⁻¹) S⁻¹",
+      "deps": [
+        "CauchySigns.Taylor",
+        "CauchySigns.Taylor.at_zero",
+        "CauchySigns.Taylor.congr",
+        "CauchySigns.Taylor.mul",
+        "CauchySigns.Taylor.one",
+        "CauchySigns.Taylor.unique",
+        "CauchySigns.canonicalSeries",
+        "CauchySigns.canonical_taylor",
+        "CauchySigns.scalarSeries"
+      ]
+    },
+    {
+      "id": "CauchySigns.Taylor.mul",
+      "kind": "theorem",
+      "statement": "∀ {f g : ℂ → ℂ} {S T : PowerSeries ℂ}, Taylor f S → Taylor g T → Taylor (fun z => f z * g z) (S * T)",
+      "deps": [
+        "CauchySigns.Evaluates",
+        "CauchySigns.Evaluates.mul",
+        "CauchySigns.Taylor",
+        "CauchySigns.Taylor.eventually_evaluates",
+        "CauchySigns.Taylor.of_eventually_evaluates"
+      ]
+    },
+    {
+      "id": "CauchySigns.Taylor.of_eventually_evaluates",
+      "kind": "theorem",
+      "statement": "∀ {f : ℂ → ℂ} {S : PowerSeries ℂ}, (∀ᶠ (z : ℂ) in 𝓝 0, Evaluates S z (f z)) → Taylor f S",
+      "deps": [
+        "CauchySigns.Evaluates",
+        "CauchySigns.Taylor",
+        "CauchySigns.scalarSeries"
+      ]
+    },
+    {
+      "id": "CauchySigns.Taylor.one",
+      "kind": "theorem",
+      "statement": "Taylor (fun x => 1) 1",
+      "deps": [
+        "CauchySigns.Evaluates",
+        "CauchySigns.Evaluates.one",
+        "CauchySigns.Taylor",
+        "CauchySigns.Taylor.of_eventually_evaluates"
+      ]
+    },
+    {
+      "id": "CauchySigns.Taylor.pow",
+      "kind": "theorem",
+      "statement": "∀ {f : ℂ → ℂ} {S : PowerSeries ℂ}, Taylor f S → ∀ (n : ℕ), Taylor (fun z => f z ^ n) (S ^ n)",
+      "deps": [
+        "CauchySigns.Taylor",
+        "CauchySigns.Taylor.mul",
+        "CauchySigns.Taylor.one"
+      ]
+    },
+    {
+      "id": "CauchySigns.Taylor.shift",
+      "kind": "theorem",
+      "statement": "∀ {f : ℂ → ℂ} {S : PowerSeries ℂ} {d : ℕ},\n  Taylor f (PowerSeries.X ^ d * S) → Taylor (shiftFun f d (PowerSeries.constantCoeff S)) S",
+      "deps": [
+        "CauchySigns.Evaluates",
+        "CauchySigns.Evaluates.shift",
+        "CauchySigns.Evaluates.zero",
+        "CauchySigns.Taylor",
+        "CauchySigns.Taylor.eventually_evaluates",
+        "CauchySigns.Taylor.of_eventually_evaluates",
+        "CauchySigns.shiftFun"
+      ]
+    },
+    {
+      "id": "CauchySigns.Taylor.sub",
+      "kind": "theorem",
+      "statement": "∀ {f g : ℂ → ℂ} {S T : PowerSeries ℂ}, Taylor f S → Taylor g T → Taylor (fun z => f z - g z) (S - T)",
+      "deps": [
+        "CauchySigns.Evaluates",
+        "CauchySigns.Evaluates.sub",
+        "CauchySigns.Taylor",
+        "CauchySigns.Taylor.eventually_evaluates",
+        "CauchySigns.Taylor.of_eventually_evaluates"
+      ]
+    },
+    {
+      "id": "CauchySigns.Taylor.unique",
+      "kind": "theorem",
+      "statement": "∀ {f : ℂ → ℂ} {S T : PowerSeries ℂ}, Taylor f S → Taylor f T → S = T",
+      "deps": [
+        "CauchySigns.Taylor",
+        "CauchySigns.scalarSeries"
+      ]
+    },
+    {
+      "id": "CauchySigns.adjCoeff",
+      "kind": "def",
+      "statement": "ℕ → List ℕ → ℕ → ℕ → ℕ → ℝ",
+      "deps": [
+        "CauchySigns.adjSeries"
+      ]
+    },
+    {
+      "id": "CauchySigns.adjSeries",
+      "kind": "def",
+      "statement": "ℕ → List ℕ → ℕ → ℕ → PowerSeries ℂ",
+      "deps": [
+        "CauchySigns.baseLimit",
+        "CauchySigns.geom",
+        "CauchySigns.qRecip"
+      ]
+    },
+    {
+      "id": "CauchySigns.adjValue",
+      "kind": "def",
+      "statement": "ℕ → List ℕ → ℕ → ℕ → ℝ → ℝ",
+      "deps": [
+        "CauchySigns.baseLimit",
+        "CauchySigns.radial",
+        "CauchySigns.realBase"
+      ]
+    },
+    {
+      "id": "CauchySigns.adj_coeff_eq",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (ks : List ℕ) (ell j n : ℕ),\n  adjCoeff k ks ell j n =\n    ↑(cauchyCoeff j (trueWeights (k :: ks)) ell n) - baseLimit k ks ell * ((PowerSeries.coeff n) (geom ℂ ^ j)).re",
+      "deps": [
+        "CauchySigns.adjCoeff",
+        "CauchySigns.adjSeries",
+        "CauchySigns.baseLimit",
+        "CauchySigns.geom",
+        "CauchySigns.geom_inv_pow",
+        "CauchySigns.map_geom",
+        "CauchySigns.qRecip",
+        "CauchySigns.trueWeights"
+      ]
+    },
+    {
+      "id": "CauchySigns.adj_eventually_pos",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (ks : List ℕ) {ell : ℕ}, 0 < ell → ∀ (j : ℕ), 0 < j → ∀ᶠ (n : ℕ) in atTop, 0 < adjCoeff k ks ell j n",
+      "deps": [
+        "CauchySigns.adjCoeff",
+        "CauchySigns.adjValue",
+        "CauchySigns.adj_coeff_eq",
+        "CauchySigns.adj_hassum",
+        "CauchySigns.adj_prefix",
+        "CauchySigns.baseLimit",
+        "CauchySigns.cauchy_zero_eq",
+        "CauchySigns.geom",
+        "CauchySigns.partialCoeffSum",
+        "CauchySigns.prefix_pos_of_negative",
+        "CauchySigns.prefix_pos_of_positive",
+        "CauchySigns.qRecip",
+        "CauchySigns.radial",
+        "CauchySigns.radial_lt_one",
+        "CauchySigns.radial_pos",
+        "CauchySigns.realBase",
+        "CauchySigns.realBase_gap",
+        "CauchySigns.realBase_tendsto",
+        "CauchySigns.reciprocal_eventually_negative",
+        "CauchySigns.trueWeights"
+      ]
+    },
+    {
+      "id": "CauchySigns.adj_hassum",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (ks : List ℕ) (ell j : ℕ) {t : ℝ},\n  0 < t → HasSum (fun n => adjCoeff k ks ell j n * radial t ^ n) (adjValue k ks ell j t)",
+      "deps": [
+        "CauchySigns.Evaluates",
+        "CauchySigns.Evaluates.const",
+        "CauchySigns.Evaluates.mul",
+        "CauchySigns.Evaluates.pow",
+        "CauchySigns.Evaluates.sub",
+        "CauchySigns.Taylor.evaluates_of_disk",
+        "CauchySigns.adjCoeff",
+        "CauchySigns.adjValue",
+        "CauchySigns.baseLimit",
+        "CauchySigns.coreRecip",
+        "CauchySigns.coreRecip_disk",
+        "CauchySigns.coreRecip_taylor",
+        "CauchySigns.evaluates_geom",
+        "CauchySigns.geom",
+        "CauchySigns.normCore",
+        "CauchySigns.normCore_radial",
+        "CauchySigns.qRecip",
+        "CauchySigns.radial",
+        "CauchySigns.radial_lt_one",
+        "CauchySigns.radial_pos",
+        "CauchySigns.realBase",
+        "CauchySigns.realNorm"
+      ]
+    },
+    {
+      "id": "CauchySigns.adj_prefix",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (ks : List ℕ) (ell j : ℕ), adjCoeff k ks ell (j + 1) = partialCoeffSum (adjCoeff k ks ell j)",
+      "deps": [
+        "CauchySigns.adjCoeff",
+        "CauchySigns.adjSeries",
+        "CauchySigns.baseLimit",
+        "CauchySigns.geom",
+        "CauchySigns.partialCoeffSum",
+        "CauchySigns.qRecip"
+      ]
+    },
+    {
+      "id": "CauchySigns.analyticAt_coreLi",
+      "kind": "theorem",
+      "statement": "∀ (ks : List ℕ) {z : ℂ}, z ∈ liDomain → AnalyticAt ℂ (coreLi ks) z",
+      "deps": [
+        "CauchySigns.coreLi",
+        "CauchySigns.differentiableAt_coreLi",
+        "CauchySigns.isOpen_liDomain",
+        "CauchySigns.liDomain"
+      ]
+    },
+    {
+      "id": "CauchySigns.ball_mem_liDomain",
+      "kind": "theorem",
+      "statement": "ball 0 1 ⊆ liDomain",
+      "deps": [
+        "CauchySigns.closed_disk_mem_liDomain",
+        "CauchySigns.liDomain"
+      ]
+    },
+    {
+      "id": "CauchySigns.ball_subset_closedDiskCut",
+      "kind": "theorem",
+      "statement": "ball 0 1 ⊆ closedDiskCut",
+      "deps": [
+        "CauchySigns.closedDiskCut"
+      ]
+    },
+    {
+      "id": "CauchySigns.baseLimit",
+      "kind": "def",
+      "statement": "ℕ → List ℕ → ℕ → ℝ",
+      "deps": [
+        "CauchySigns.zeta"
+      ]
+    },
+    {
+      "id": "CauchySigns.baseLimit_nonneg",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (ks : List ℕ) (ell : ℕ), 0 ≤ baseLimit k ks ell",
+      "deps": [
+        "CauchySigns.baseLimit",
+        "CauchySigns.zeta",
+        "CauchySigns.zeta_pos"
+      ]
+    },
+    {
+      "id": "CauchySigns.canonicalSeries",
+      "kind": "def",
+      "statement": "(ℂ → ℂ) → PowerSeries ℂ",
+      "deps": []
+    },
+    {
+      "id": "CauchySigns.canonical_taylor",
+      "kind": "theorem",
+      "statement": "∀ {f : ℂ → ℂ}, AnalyticAt ℂ f 0 → Taylor f (canonicalSeries f)",
+      "deps": [
+        "CauchySigns.Taylor",
+        "CauchySigns.canonicalSeries",
+        "CauchySigns.scalarSeries"
+      ]
+    },
+    {
+      "id": "CauchySigns.cauchy_eventually_greater",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (ks : List ℕ) {ell j : ℕ},\n  0 < ell →\n    0 < j →\n      ∀ᶠ (n : ℕ) in atTop, ↑((n + j - 1).choose n) * baseLimit k ks ell < ↑(cauchyCoeff j (trueWeights (k :: ks)) ell n)",
+      "deps": [
+        "CauchySigns.adjCoeff",
+        "CauchySigns.adj_coeff_eq",
+        "CauchySigns.adj_eventually_pos",
+        "CauchySigns.baseLimit",
+        "CauchySigns.geom",
+        "CauchySigns.geom_pow_coeff",
+        "CauchySigns.trueWeights"
+      ]
+    },
+    {
+      "id": "CauchySigns.cauchy_polar",
+      "kind": "theorem",
+      "statement": "∀ (f : ℂ → ℂ) (n : ℕ) (a : ℝ),\n  ((cauchyPowerSeries f 0 (Real.exp a) n) fun x => 1) =\n    (2 * ↑Real.pi)⁻¹ * ∫ (t : ℝ) in 0..2 * Real.pi, polarSeries f n (↑a + ↑t * I)",
+      "deps": [
+        "CauchySigns.polarSeries"
+      ]
+    },
+    {
+      "id": "CauchySigns.cauchy_zero_eq",
+      "kind": "theorem",
+      "statement": "∀ (w : List ℕ) (ell n : ℕ), cauchyCoeff 0 (trueWeights w) ell n = (PowerSeries.coeff n) (qRecip w ell)",
+      "deps": [
+        "CauchySigns.geom",
+        "CauchySigns.geom_inv_pow",
+        "CauchySigns.qRecip",
+        "CauchySigns.trueWeights"
+      ]
+    },
+    {
+      "id": "CauchySigns.clogOne",
+      "kind": "def",
+      "statement": "ℂ → ℂ",
+      "deps": []
+    },
+    {
+      "id": "CauchySigns.clogOne_mem_strip",
+      "kind": "theorem",
+      "statement": "∀ (z : ℂ), clogOne z ∈ logStrip",
+      "deps": [
+        "CauchySigns.clogOne",
+        "CauchySigns.logStrip"
+      ]
+    },
+    {
+      "id": "CauchySigns.clogOne_ne_zero",
+      "kind": "theorem",
+      "statement": "∀ {z : ℂ}, z ∈ liDomain → z ≠ 0 → clogOne z ≠ 0",
+      "deps": [
+        "CauchySigns.clogOne",
+        "CauchySigns.exp_clogOne",
+        "CauchySigns.liDomain"
+      ]
+    },
+    {
+      "id": "CauchySigns.closedDiskCut",
+      "kind": "def",
+      "statement": "Set ℂ",
+      "deps": []
+    },
+    {
+      "id": "CauchySigns.closedDisk_subset_nzDomain",
+      "kind": "theorem",
+      "statement": "∀ (w : List ℕ), closedDiskCut ⊆ nzDomain w",
+      "deps": [
+        "CauchySigns.closedDiskCut",
+        "CauchySigns.closed_disk_mem_liDomain",
+        "CauchySigns.coreLi",
+        "CauchySigns.liDomain",
+        "CauchySigns.normCore",
+        "CauchySigns.normCore_starlike",
+        "CauchySigns.nzDomain"
+      ]
+    },
+    {
+      "id": "CauchySigns.closed_disk_mem_liDomain",
+      "kind": "theorem",
+      "statement": "closedBall 0 1 \\ {1} ⊆ liDomain",
+      "deps": [
+        "CauchySigns.liDomain"
+      ]
+    },
+    {
+      "id": "CauchySigns.continuousWithinAt_upperLog",
+      "kind": "theorem",
+      "statement": "∀ {z : ℂ}, z ≠ 1 → ContinuousWithinAt upperLog upperHalf z",
+      "deps": [
+        "CauchySigns.upperHalf",
+        "CauchySigns.upperLog"
+      ]
+    },
+    {
+      "id": "CauchySigns.convex_logStrip",
+      "kind": "theorem",
+      "statement": "Convex ℝ logStrip",
+      "deps": [
+        "CauchySigns.logStrip"
+      ]
+    },
+    {
+      "id": "CauchySigns.coreLi",
+      "kind": "def",
+      "statement": "List ℕ → ℂ → ℂ",
+      "deps": [
+        "CauchySigns.clogOne",
+        "CauchySigns.stripLi"
+      ]
+    },
+    {
+      "id": "CauchySigns.coreLi_deriv_more",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (ks : List ℕ) {z : ℂ}, z ∈ liDomain → z ≠ 0 → HasDerivAt (coreLi ((k + 1) :: ks)) (coreLi (k :: ks) z / z) z",
+      "deps": [
+        "CauchySigns.clogOne",
+        "CauchySigns.clogOne_mem_strip",
+        "CauchySigns.clogOne_ne_zero",
+        "CauchySigns.coreLi",
+        "CauchySigns.exp_clogOne",
+        "CauchySigns.hasDerivAt_clogOne",
+        "CauchySigns.liDomain",
+        "CauchySigns.stripLi",
+        "CauchySigns.stripLi_deriv_more"
+      ]
+    },
+    {
+      "id": "CauchySigns.coreLi_deriv_one",
+      "kind": "theorem",
+      "statement": "∀ (ks : List ℕ) {z : ℂ}, z ∈ liDomain → HasDerivAt (coreLi (0 :: ks)) (coreLi ks z / (1 - z)) z",
+      "deps": [
+        "CauchySigns.clogOne",
+        "CauchySigns.clogOne_mem_strip",
+        "CauchySigns.coreLi",
+        "CauchySigns.hasDerivAt_clogOne",
+        "CauchySigns.liDomain",
+        "CauchySigns.stripLi",
+        "CauchySigns.stripLi_deriv_one"
+      ]
+    },
+    {
+      "id": "CauchySigns.coreLi_eq",
+      "kind": "theorem",
+      "statement": "∀ (ks : List ℕ) (z : ℂ), coreLi ks z = z ^ ks.length * normCore ks z",
+      "deps": [
+        "CauchySigns.coreLi",
+        "CauchySigns.coreLi_zero_cons",
+        "CauchySigns.normCore",
+        "CauchySigns.normCore_nil",
+        "CauchySigns.normSeries"
+      ]
+    },
+    {
+      "id": "CauchySigns.coreLi_nil",
+      "kind": "theorem",
+      "statement": "coreLi [] = 1",
+      "deps": [
+        "CauchySigns.coreLi"
+      ]
+    },
+    {
+      "id": "CauchySigns.coreLi_taylor",
+      "kind": "theorem",
+      "statement": "∀ (ks : List ℕ), Taylor (coreLi ks) (rawSeries ks)",
+      "deps": [
+        "CauchySigns.Taylor",
+        "CauchySigns.Taylor.X",
+        "CauchySigns.Taylor.at_zero",
+        "CauchySigns.Taylor.congr",
+        "CauchySigns.Taylor.deriv",
+        "CauchySigns.Taylor.mul",
+        "CauchySigns.Taylor.one",
+        "CauchySigns.Taylor.sub",
+        "CauchySigns.Taylor.unique",
+        "CauchySigns.analyticAt_coreLi",
+        "CauchySigns.canonicalSeries",
+        "CauchySigns.canonical_taylor",
+        "CauchySigns.coreLi",
+        "CauchySigns.coreLi_deriv_more",
+        "CauchySigns.coreLi_deriv_one",
+        "CauchySigns.coreLi_nil",
+        "CauchySigns.coreLi_zero_cons",
+        "CauchySigns.eq_of_derivative_eq",
+        "CauchySigns.isOpen_liDomain",
+        "CauchySigns.liDomain",
+        "CauchySigns.one_sub_X_ne_zero",
+        "CauchySigns.rawSeries",
+        "CauchySigns.rawSeries_const_cons",
+        "CauchySigns.rawSeries_deriv_more",
+        "CauchySigns.rawSeries_deriv_one",
+        "CauchySigns.rawSeries_nil",
+        "CauchySigns.zero_mem_liDomain"
+      ]
+    },
+    {
+      "id": "CauchySigns.coreLi_zero_cons",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (ks : List ℕ), coreLi (k :: ks) 0 = 0",
+      "deps": [
+        "CauchySigns.clogOne",
+        "CauchySigns.coreLi",
+        "CauchySigns.stripLi",
+        "CauchySigns.stripLi_zero_cons"
+      ]
+    },
+    {
+      "id": "CauchySigns.coreRecip",
+      "kind": "def",
+      "statement": "List ℕ → ℕ → ℂ → ℂ",
+      "deps": [
+        "CauchySigns.normCore"
+      ]
+    },
+    {
+      "id": "CauchySigns.coreRecip_conj",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (ks : List ℕ) (ell : ℕ) {z : ℂ},\n  ‖z‖ < 1 → coreRecip (k :: ks) ell ((starRingEnd ℂ) z) = (starRingEnd ℂ) (coreRecip (k :: ks) ell z)",
+      "deps": [
+        "CauchySigns.Taylor",
+        "CauchySigns.Taylor.evaluates_of_disk",
+        "CauchySigns.coreRecip",
+        "CauchySigns.coreRecip_disk",
+        "CauchySigns.coreRecip_taylor",
+        "CauchySigns.qRecip"
+      ]
+    },
+    {
+      "id": "CauchySigns.coreRecip_diff",
+      "kind": "theorem",
+      "statement": "∀ (w : List ℕ) (ell : ℕ) {z : ℂ}, z ∈ nzDomain w → DifferentiableAt ℂ (coreRecip w ell) z",
+      "deps": [
+        "CauchySigns.coreRecip",
+        "CauchySigns.differentiableAt_normCore",
+        "CauchySigns.liDomain",
+        "CauchySigns.normCore",
+        "CauchySigns.nzDomain"
+      ]
+    },
+    {
+      "id": "CauchySigns.coreRecip_disk",
+      "kind": "theorem",
+      "statement": "∀ (w : List ℕ) (ell : ℕ), DifferentiableOn ℂ (coreRecip w ell) (ball 0 1)",
+      "deps": [
+        "CauchySigns.ball_subset_closedDiskCut",
+        "CauchySigns.closedDisk_subset_nzDomain",
+        "CauchySigns.coreRecip",
+        "CauchySigns.coreRecip_diff"
+      ]
+    },
+    {
+      "id": "CauchySigns.coreRecip_taylor",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (ks : List ℕ) (ell : ℕ),\n  Taylor (coreRecip (k :: ks) ell) ((PowerSeries.map (Rat.castHom ℂ)) (qRecip (k :: ks) ell))",
+      "deps": [
+        "CauchySigns.Taylor",
+        "CauchySigns.Taylor.inv",
+        "CauchySigns.Taylor.pow",
+        "CauchySigns.coreRecip",
+        "CauchySigns.map_inv_of_const_ne_zero",
+        "CauchySigns.nonzero_of_re_pos",
+        "CauchySigns.normCore",
+        "CauchySigns.normCore_taylor",
+        "CauchySigns.normSeries",
+        "CauchySigns.normSeries_const_re_pos",
+        "CauchySigns.normalized_constant_pos",
+        "CauchySigns.qRecip",
+        "CauchySigns.trueWeights"
+      ]
+    },
+    {
+      "id": "CauchySigns.core_radial",
+      "kind": "theorem",
+      "statement": "∀ (w : List ℕ) (t : ℝ), coreLi w ↑(radial t) = stripLi w ↑t",
+      "deps": [
+        "CauchySigns.clogOne",
+        "CauchySigns.coreLi",
+        "CauchySigns.radial",
+        "CauchySigns.stripLi"
+      ]
+    },
+    {
+      "id": "CauchySigns.differentiableAt_coreLi",
+      "kind": "theorem",
+      "statement": "∀ (ks : List ℕ) {z : ℂ}, z ∈ liDomain → DifferentiableAt ℂ (coreLi ks) z",
+      "deps": [
+        "CauchySigns.clogOne",
+        "CauchySigns.clogOne_mem_strip",
+        "CauchySigns.coreLi",
+        "CauchySigns.differentiableOn_stripLi",
+        "CauchySigns.hasDerivAt_clogOne",
+        "CauchySigns.isOpen_logStrip",
+        "CauchySigns.liDomain",
+        "CauchySigns.logStrip",
+        "CauchySigns.stripLi"
+      ]
+    },
+    {
+      "id": "CauchySigns.differentiableAt_normCore",
+      "kind": "theorem",
+      "statement": "∀ (ks : List ℕ) {z : ℂ}, z ∈ liDomain → DifferentiableAt ℂ (normCore ks) z",
+      "deps": [
+        "CauchySigns.coreLi",
+        "CauchySigns.differentiableAt_coreLi",
+        "CauchySigns.liDomain",
+        "CauchySigns.normCore",
+        "CauchySigns.normCore_taylor",
+        "CauchySigns.normSeries",
+        "CauchySigns.scalarSeries"
+      ]
+    },
+    {
+      "id": "CauchySigns.differentiableOn_divExp",
+      "kind": "theorem",
+      "statement": "∀ {f : ℂ → ℂ}, DifferentiableOn ℂ f logStrip → f 0 = 0 → DifferentiableOn ℂ (divExp f) logStrip",
+      "deps": [
+        "CauchySigns.divExp",
+        "CauchySigns.divExp_eq",
+        "CauchySigns.exp_sub_one_ne",
+        "CauchySigns.isOpen_logStrip",
+        "CauchySigns.logStrip",
+        "CauchySigns.zero_mem_logStrip"
+      ]
+    },
+    {
+      "id": "CauchySigns.differentiableOn_stripLi",
+      "kind": "theorem",
+      "statement": "∀ (ks : List ℕ), DifferentiableOn ℂ (stripLi ks) logStrip",
+      "deps": [
+        "CauchySigns.differentiableOn_divExp",
+        "CauchySigns.divExp",
+        "CauchySigns.hasDerivAt_prim",
+        "CauchySigns.logStrip",
+        "CauchySigns.prim",
+        "CauchySigns.stripLi",
+        "CauchySigns.stripLi_zero_cons"
+      ]
+    },
+    {
+      "id": "CauchySigns.divExp",
+      "kind": "def",
+      "statement": "(ℂ → ℂ) → ℂ → ℂ",
+      "deps": []
+    },
+    {
+      "id": "CauchySigns.divExp_eq",
+      "kind": "theorem",
+      "statement": "∀ {f : ℂ → ℂ}, f 0 = 0 → ∀ {z : ℂ}, z ≠ 0 → divExp f z = f z / (cexp z - 1)",
+      "deps": [
+        "CauchySigns.divExp"
+      ]
+    },
+    {
+      "id": "CauchySigns.divExp_real",
+      "kind": "theorem",
+      "statement": "∀ {f : ℂ → ℂ}, DifferentiableOn ℂ f logStrip → f 0 = 0 → (∀ (t : ℝ), (f ↑t).im = 0) → ∀ (t : ℝ), (divExp f ↑t).im = 0",
+      "deps": [
+        "CauchySigns.divExp",
+        "CauchySigns.divExp_eq",
+        "CauchySigns.im_hasDeriv",
+        "CauchySigns.isOpen_logStrip",
+        "CauchySigns.logStrip",
+        "CauchySigns.zero_mem_logStrip"
+      ]
+    },
+    {
+      "id": "CauchySigns.div_re_pos_of_real_left",
+      "kind": "theorem",
+      "statement": "∀ {a b : ℂ}, 0 < a.re → a.im = 0 → 0 < b.re → 0 < (a / b).re",
+      "deps": [
+        "CauchySigns.nonzero_of_re_pos"
+      ]
+    },
+    {
+      "id": "CauchySigns.eq_of_derivative_eq",
+      "kind": "theorem",
+      "statement": "∀ {S T : PowerSeries ℂ},\n  (PowerSeries.derivative ℂ) S = (PowerSeries.derivative ℂ) T →\n    PowerSeries.constantCoeff S = PowerSeries.constantCoeff T → S = T",
+      "deps": []
+    },
+    {
+      "id": "CauchySigns.evaluates_geom",
+      "kind": "theorem",
+      "statement": "∀ {z : ℂ}, ‖z‖ < 1 → Evaluates (geom ℂ) z (1 - z)⁻¹",
+      "deps": [
+        "CauchySigns.Evaluates",
+        "CauchySigns.geom"
+      ]
+    },
+    {
+      "id": "CauchySigns.eventually_negative_of_polar",
+      "kind": "theorem",
+      "statement": "∀ {f : ℂ → ℂ} {c : ℕ → ℝ} {a b : ℝ},\n  a < 0 →\n    0 < b →\n      HasFPowerSeriesAt f (FormalMultilinearSeries.ofScalars ℂ fun n => ↑(c n)) 0 →\n        DifferentiableOn ℂ f (closedBall 0 (Real.exp a)) →\n          (∀ (z : ℂ), ‖z‖ = Real.exp a → f ((starRingEnd ℂ) z) = (starRingEnd ℂ) (f z)) →\n            ∀ (F : ℂ → ℂ),\n              ContinuousOn F (polarRect a b) →\n                DifferentiableOn ℂ F (Ioo a b ×ℂ Ioo 0 Real.pi) →\n                  (∀ t ∈ Icc 0 Real.pi, F (↑a + ↑t * I) = f (cexp (↑a + ↑t * I))) →\n                    (∀ x ∈ Icc a b, (F (↑x + ↑Real.pi * I)).im = 0) →\n                      (∀ x ∈ Icc a 0, (F ↑x).im = 0) → (∀ x ∈ Ioc 0 b, (F ↑x).im < 0) → ∀ᶠ (n : ℕ) in atTop, c n < 0",
+      "deps": [
+        "CauchySigns.half_cauchy_real",
+        "CauchySigns.polarRect",
+        "CauchySigns.polarSeries",
+        "CauchySigns.polar_rect_identity"
+      ]
+    },
+    {
+      "id": "CauchySigns.exp_clogOne",
+      "kind": "theorem",
+      "statement": "∀ {z : ℂ}, z ∈ liDomain → cexp (clogOne z) = (1 - z)⁻¹",
+      "deps": [
+        "CauchySigns.clogOne",
+        "CauchySigns.liDomain"
+      ]
+    },
+    {
+      "id": "CauchySigns.exp_mem_upperBand",
+      "kind": "theorem",
+      "statement": "∀ {R : ℝ} {p : ℂ}, Real.exp p.re ≤ R → p.im ∈ Icc 0 Real.pi → cexp p ∈ upperBand R",
+      "deps": [
+        "CauchySigns.upperBand",
+        "CauchySigns.upperHalf"
+      ]
+    },
+    {
+      "id": "CauchySigns.exp_row_pi",
+      "kind": "theorem",
+      "statement": "∀ (t : ℝ), cexp (row t Real.pi) = ↑(-Real.exp t)",
+      "deps": [
+        "CauchySigns.row"
+      ]
+    },
+    {
+      "id": "CauchySigns.exp_sub_one_ne",
+      "kind": "theorem",
+      "statement": "∀ {z : ℂ}, z ∈ logStrip → z ≠ 0 → cexp z - 1 ≠ 0",
+      "deps": [
+        "CauchySigns.logStrip"
+      ]
+    },
+    {
+      "id": "CauchySigns.geom",
+      "kind": "def",
+      "statement": "(K : Type u_1) → [Semiring K] → PowerSeries K",
+      "deps": []
+    },
+    {
+      "id": "CauchySigns.geom_inv_pow",
+      "kind": "theorem",
+      "statement": "∀ (K : Type u_1) [inst : Field K] (j : ℕ), ((1 - PowerSeries.X) ^ j)⁻¹ = geom K ^ j",
+      "deps": [
+        "CauchySigns.geom"
+      ]
+    },
+    {
+      "id": "CauchySigns.geom_pow_coeff",
+      "kind": "theorem",
+      "statement": "∀ (j n : ℕ), 0 < j → (PowerSeries.coeff n) (geom ℂ ^ j) = ↑((n + j - 1).choose n)",
+      "deps": [
+        "CauchySigns.geom"
+      ]
+    },
+    {
+      "id": "CauchySigns.half_cauchy_real",
+      "kind": "theorem",
+      "statement": "∀ {f : ℂ → ℂ} {c : ℕ → ℝ} {a : ℝ},\n  HasFPowerSeriesAt f (FormalMultilinearSeries.ofScalars ℂ fun n => ↑(c n)) 0 →\n    DifferentiableOn ℂ f (closedBall 0 (Real.exp a)) →\n      (∀ (z : ℂ), ‖z‖ = Real.exp a → f ((starRingEnd ℂ) z) = (starRingEnd ℂ) (f z)) →\n        ∀ (n : ℕ), ∫ (t : ℝ) in 0..Real.pi, (polarSeries f n (↑a + ↑t * I)).re = Real.pi * c n",
+      "deps": [
+        "CauchySigns.cauchy_polar",
+        "CauchySigns.polarSeries"
+      ]
+    },
+    {
+      "id": "CauchySigns.hasDerivAt_clogOne",
+      "kind": "theorem",
+      "statement": "∀ {z : ℂ}, z ∈ liDomain → HasDerivAt clogOne (1 - z)⁻¹ z",
+      "deps": [
+        "CauchySigns.clogOne",
+        "CauchySigns.liDomain"
+      ]
+    },
+    {
+      "id": "CauchySigns.hasDerivAt_prim",
+      "kind": "theorem",
+      "statement": "∀ {f : ℂ → ℂ}, DifferentiableOn ℂ f logStrip → ∀ {z : ℂ}, z ∈ logStrip → HasDerivAt (prim f) (f z) z",
+      "deps": [
+        "CauchySigns.logStrip",
+        "CauchySigns.prim",
+        "CauchySigns.zero_primitive_exists"
+      ]
+    },
+    {
+      "id": "CauchySigns.hasDerivAt_row_left",
+      "kind": "theorem",
+      "statement": "∀ (t y : ℝ), HasDerivAt (fun t => row t y) 1 t",
+      "deps": [
+        "CauchySigns.row"
+      ]
+    },
+    {
+      "id": "CauchySigns.hasDerivAt_row_right",
+      "kind": "theorem",
+      "statement": "∀ (t y : ℝ), HasDerivAt (row t) I y",
+      "deps": [
+        "CauchySigns.row"
+      ]
+    },
+    {
+      "id": "CauchySigns.im_hasDeriv",
+      "kind": "theorem",
+      "statement": "∀ {F : ℝ → ℂ} {x : ℝ} {f : ℂ}, HasDerivAt F f x → HasDerivAt (fun t => (F t).im) f.im x",
+      "deps": []
+    },
+    {
+      "id": "CauchySigns.isOpen_liDomain",
+      "kind": "theorem",
+      "statement": "IsOpen liDomain",
+      "deps": [
+        "CauchySigns.liDomain"
+      ]
+    },
+    {
+      "id": "CauchySigns.isOpen_logStrip",
+      "kind": "theorem",
+      "statement": "IsOpen logStrip",
+      "deps": [
+        "CauchySigns.logStrip"
+      ]
+    },
+    {
+      "id": "CauchySigns.isOpen_nzDomain",
+      "kind": "theorem",
+      "statement": "∀ (w : List ℕ), IsOpen (nzDomain w)",
+      "deps": [
+        "CauchySigns.differentiableAt_normCore",
+        "CauchySigns.isOpen_liDomain",
+        "CauchySigns.liDomain",
+        "CauchySigns.normCore",
+        "CauchySigns.nzDomain"
+      ]
+    },
+    {
+      "id": "CauchySigns.leadingOnes",
+      "kind": "def",
+      "statement": "List ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "CauchySigns.liDomain",
+      "kind": "def",
+      "statement": "Set ℂ",
+      "deps": []
+    },
+    {
+      "id": "CauchySigns.logStrip",
+      "kind": "def",
+      "statement": "Set ℂ",
+      "deps": []
+    },
+    {
+      "id": "CauchySigns.map_derivative",
+      "kind": "theorem",
+      "statement": "∀ {S : PowerSeries ℚ} (i : ℚ →+* ℂ),\n  (PowerSeries.map i) ((PowerSeries.derivative ℚ) S) = (PowerSeries.derivative ℂ) ((PowerSeries.map i) S)",
+      "deps": []
+    },
+    {
+      "id": "CauchySigns.map_geom",
+      "kind": "theorem",
+      "statement": "∀ {K : Type u_1} {L : Type u_2} [inst : Semiring K] [inst_1 : Semiring L] (i : K →+* L),\n  (PowerSeries.map i) (geom K) = geom L",
+      "deps": [
+        "CauchySigns.geom"
+      ]
+    },
+    {
+      "id": "CauchySigns.map_inv_of_const_ne_zero",
+      "kind": "theorem",
+      "statement": "∀ {K : Type u_1} {L : Type u_2} [inst : Field K] [inst_1 : Field L] (i : K →+* L) {S : PowerSeries K},\n  PowerSeries.constantCoeff S ≠ 0 → (PowerSeries.map i) S⁻¹ = ((PowerSeries.map i) S)⁻¹",
+      "deps": []
+    },
+    {
+      "id": "CauchySigns.ncoef",
+      "kind": "def",
+      "statement": "List ℕ → ℕ → ℝ",
+      "deps": [
+        "CauchySigns.trueWeights"
+      ]
+    },
+    {
+      "id": "CauchySigns.ncoef_pos",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (ks : List ℕ) (n : ℕ), 0 < ncoef (k :: ks) n",
+      "deps": [
+        "CauchySigns.ncoef",
+        "CauchySigns.polylogCoeff_pos",
+        "CauchySigns.trueWeights"
+      ]
+    },
+    {
+      "id": "CauchySigns.ncoef_summable",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (ks : List ℕ), Summable (ncoef ((k + 1) :: ks))",
+      "deps": [
+        "CauchySigns.StripGrowth",
+        "CauchySigns.ncoef",
+        "CauchySigns.ncoef_pos",
+        "CauchySigns.norm_hassum",
+        "CauchySigns.radial",
+        "CauchySigns.radial_pos",
+        "CauchySigns.radial_tendsto",
+        "CauchySigns.realNorm",
+        "CauchySigns.row",
+        "CauchySigns.row_zero",
+        "CauchySigns.stripLi",
+        "CauchySigns.strip_growth",
+        "CauchySigns.strip_real_norm",
+        "CauchySigns.summable_of_radial_bound"
+      ]
+    },
+    {
+      "id": "CauchySigns.ncoef_tsum",
+      "kind": "theorem",
+      "statement": "∀ {w : List ℕ}, Summable (ncoef w) → ∑' (n : ℕ), ncoef w n = zeta w",
+      "deps": [
+        "CauchySigns.ncoef",
+        "CauchySigns.polylogCoeff_eq_zero_of_lt_length",
+        "CauchySigns.trueWeights",
+        "CauchySigns.trueWeights_length",
+        "CauchySigns.zeta"
+      ]
+    },
+    {
+      "id": "CauchySigns.nestedSum_eq_zero_of_le_length",
+      "kind": "theorem",
+      "statement": "∀ (ks : List ℕ), ∀ n ≤ ks.length, ks ≠ [] → nestedSum ks n = 0",
+      "deps": []
+    },
+    {
+      "id": "CauchySigns.nestedSum_erase_succ",
+      "kind": "theorem",
+      "statement": "∀ (ks : List ℕ) (n : ℕ),\n  n ≠ 0 → ∀ (k : ℕ), nestedSum (k :: ks) (n + 1) = nestedSum (k :: ks) n + polylogCoeff (k :: ks) n",
+      "deps": []
+    },
+    {
+      "id": "CauchySigns.nestedSum_le_pow",
+      "kind": "theorem",
+      "statement": "∀ (ks : List ℕ) (n : ℕ), nestedSum ks n ≤ ↑n ^ ks.length",
+      "deps": [
+        "CauchySigns.nestedSum_nonneg"
+      ]
+    },
+    {
+      "id": "CauchySigns.nestedSum_nonneg",
+      "kind": "theorem",
+      "statement": "∀ (ks : List ℕ) (n : ℕ), 0 ≤ nestedSum ks n",
+      "deps": []
+    },
+    {
+      "id": "CauchySigns.nestedSum_pos_of_length_lt",
+      "kind": "theorem",
+      "statement": "∀ (ks : List ℕ) (n : ℕ), ks.length < n → 0 < nestedSum ks n",
+      "deps": [
+        "CauchySigns.nestedSum_nonneg"
+      ]
+    },
+    {
+      "id": "CauchySigns.no_boundary_contact",
+      "kind": "theorem",
+      "statement": "∀ {U : Set ℂ} {w : ℂ → ℂ} {z a p : ℂ},\n  U ∈ 𝓝 z →\n    (w z).re = 0 → HasDerivAt w a z → 0 < p.re → z * a = 1 - p * w z → (∀ x ∈ U, ‖x‖ ≤ ‖z‖ → 0 ≤ (w x).re) → False",
+      "deps": []
+    },
+    {
+      "id": "CauchySigns.nonzero_of_re_pos",
+      "kind": "theorem",
+      "statement": "∀ {z : ℂ}, 0 < z.re → z ≠ 0",
+      "deps": []
+    },
+    {
+      "id": "CauchySigns.normCore",
+      "kind": "def",
+      "statement": "List ℕ → ℂ → ℂ",
+      "deps": [
+        "CauchySigns.coreLi",
+        "CauchySigns.normSeries",
+        "CauchySigns.shiftFun"
+      ]
+    },
+    {
+      "id": "CauchySigns.normCore_const_im",
+      "kind": "theorem",
+      "statement": "∀ (ks : List ℕ), (normCore ks 0).im = 0",
+      "deps": [
+        "CauchySigns.Taylor.at_zero",
+        "CauchySigns.normCore",
+        "CauchySigns.normCore_taylor",
+        "CauchySigns.normSeries"
+      ]
+    },
+    {
+      "id": "CauchySigns.normCore_const_re_pos",
+      "kind": "theorem",
+      "statement": "∀ (ks : List ℕ), 0 < (normCore ks 0).re",
+      "deps": [
+        "CauchySigns.Taylor.at_zero",
+        "CauchySigns.normCore",
+        "CauchySigns.normCore_taylor",
+        "CauchySigns.normSeries",
+        "CauchySigns.normSeries_const_re_pos"
+      ]
+    },
+    {
+      "id": "CauchySigns.normCore_disk",
+      "kind": "theorem",
+      "statement": "∀ (w : List ℕ), DifferentiableOn ℂ (normCore w) (ball 0 1)",
+      "deps": [
+        "CauchySigns.ball_mem_liDomain",
+        "CauchySigns.differentiableAt_normCore",
+        "CauchySigns.normCore"
+      ]
+    },
+    {
+      "id": "CauchySigns.normCore_nil",
+      "kind": "theorem",
+      "statement": "normCore [] = 1",
+      "deps": [
+        "CauchySigns.coreLi",
+        "CauchySigns.normCore",
+        "CauchySigns.normSeries"
+      ]
+    },
+    {
+      "id": "CauchySigns.normCore_radial",
+      "kind": "theorem",
+      "statement": "∀ (w : List ℕ) {t : ℝ}, 0 < t → normCore w ↑(radial t) = ↑(realNorm w t)",
+      "deps": [
+        "CauchySigns.coreLi",
+        "CauchySigns.coreLi_eq",
+        "CauchySigns.core_radial",
+        "CauchySigns.normCore",
+        "CauchySigns.radial",
+        "CauchySigns.radial_pos",
+        "CauchySigns.realNorm",
+        "CauchySigns.stripLi",
+        "CauchySigns.stripLi_real"
+      ]
+    },
+    {
+      "id": "CauchySigns.normCore_starlike",
+      "kind": "theorem",
+      "statement": "∀ (ks : List ℕ),\n  (∀ z ∈ closedDiskCut, normCore ks z ≠ 0) ∧\n    ∀ z ∈ closedDiskCut, z ≠ 0 → ks ≠ [] → 0 < (z * deriv (coreLi ks) z / coreLi ks z).re",
+      "deps": [
+        "CauchySigns.closedDiskCut",
+        "CauchySigns.closed_disk_mem_liDomain",
+        "CauchySigns.coreLi",
+        "CauchySigns.coreLi_deriv_more",
+        "CauchySigns.coreLi_deriv_one",
+        "CauchySigns.coreLi_eq",
+        "CauchySigns.differentiableAt_coreLi",
+        "CauchySigns.differentiableAt_normCore",
+        "CauchySigns.div_re_pos_of_real_left",
+        "CauchySigns.liDomain",
+        "CauchySigns.normCore",
+        "CauchySigns.normCore_const_im",
+        "CauchySigns.normCore_const_re_pos",
+        "CauchySigns.normCore_nil",
+        "CauchySigns.pos_re_inv_one_sub",
+        "CauchySigns.primitive_quotient"
+      ]
+    },
+    {
+      "id": "CauchySigns.normCore_taylor",
+      "kind": "theorem",
+      "statement": "∀ (ks : List ℕ), Taylor (normCore ks) (normSeries ks)",
+      "deps": [
+        "CauchySigns.Taylor",
+        "CauchySigns.Taylor.shift",
+        "CauchySigns.coreLi",
+        "CauchySigns.coreLi_taylor",
+        "CauchySigns.normCore",
+        "CauchySigns.normSeries",
+        "CauchySigns.rawSeries",
+        "CauchySigns.rawSeries_eq"
+      ]
+    },
+    {
+      "id": "CauchySigns.normSeries",
+      "kind": "def",
+      "statement": "List ℕ → PowerSeries ℂ",
+      "deps": []
+    },
+    {
+      "id": "CauchySigns.normSeries_const_re_pos",
+      "kind": "theorem",
+      "statement": "∀ (ks : List ℕ), 0 < (PowerSeries.constantCoeff (normSeries ks)).re",
+      "deps": [
+        "CauchySigns.normSeries",
+        "CauchySigns.normalized_constant_pos"
+      ]
+    },
+    {
+      "id": "CauchySigns.norm_hassum",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (ks : List ℕ) {t : ℝ}, 0 < t → HasSum (fun n => ncoef (k :: ks) n * radial t ^ n) (realNorm (k :: ks) t)",
+      "deps": [
+        "CauchySigns.Evaluates",
+        "CauchySigns.Taylor.evaluates_of_disk",
+        "CauchySigns.ncoef",
+        "CauchySigns.normCore",
+        "CauchySigns.normCore_disk",
+        "CauchySigns.normCore_radial",
+        "CauchySigns.normCore_taylor",
+        "CauchySigns.normSeries",
+        "CauchySigns.radial",
+        "CauchySigns.radial_lt_one",
+        "CauchySigns.radial_pos",
+        "CauchySigns.realNorm",
+        "CauchySigns.trueWeights"
+      ]
+    },
+    {
+      "id": "CauchySigns.norm_le_real_add_diff",
+      "kind": "theorem",
+      "statement": "∀ (ks : List ℕ) {t y : ℝ}, 0 < t → ‖stripLi ks (row t y)‖ ≤ ‖stripLi ks (row t y) - stripLi ks ↑t‖ + (stripLi ks ↑t).re",
+      "deps": [
+        "CauchySigns.row",
+        "CauchySigns.stripLi",
+        "CauchySigns.strip_real_norm"
+      ]
+    },
+    {
+      "id": "CauchySigns.normalized_constant_pos",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (ks : List ℕ), 0 < PowerSeries.constantCoeff (normalizedPolylog (k :: ks))",
+      "deps": [
+        "CauchySigns.polylogCoeff_pos"
+      ]
+    },
+    {
+      "id": "CauchySigns.nzDomain",
+      "kind": "def",
+      "statement": "List ℕ → Set ℂ",
+      "deps": [
+        "CauchySigns.liDomain",
+        "CauchySigns.normCore"
+      ]
+    },
+    {
+      "id": "CauchySigns.one_sub_X_ne_zero",
+      "kind": "theorem",
+      "statement": "1 - PowerSeries.X ≠ 0",
+      "deps": []
+    },
+    {
+      "id": "CauchySigns.open_thicken_cut",
+      "kind": "theorem",
+      "statement": "∀ {U : Set ℂ}, IsOpen U → closedDiskCut ⊆ U → ∀ {ε : ℝ}, 0 < ε → ∃ R, 1 < R ∧ ∀ (z : ℂ), ‖z‖ ≤ R → ε ≤ ‖1 - z‖ → z ∈ U",
+      "deps": [
+        "CauchySigns.closedDiskCut"
+      ]
+    },
+    {
+      "id": "CauchySigns.partialCoeffSum",
+      "kind": "def",
+      "statement": "(ℕ → ℝ) → ℕ → ℝ",
+      "deps": []
+    },
+    {
+      "id": "CauchySigns.polarRect",
+      "kind": "def",
+      "statement": "ℝ → ℝ → Set ℂ",
+      "deps": []
+    },
+    {
+      "id": "CauchySigns.polarSeries",
+      "kind": "def",
+      "statement": "(ℂ → ℂ) → ℕ → ℂ → ℂ",
+      "deps": []
+    },
+    {
+      "id": "CauchySigns.polarSeries_norm",
+      "kind": "theorem",
+      "statement": "∀ (f : ℂ → ℂ) (n : ℕ) (w : ℂ), ‖polarSeries f n w‖ = ‖f (cexp w)‖ * Real.exp (-w.re) ^ n",
+      "deps": [
+        "CauchySigns.polarSeries"
+      ]
+    },
+    {
+      "id": "CauchySigns.polar_rect_identity",
+      "kind": "theorem",
+      "statement": "∀ {F : ℂ → ℂ} {a b : ℝ},\n  a ≤ b →\n    ContinuousOn F (polarRect a b) →\n      DifferentiableOn ℂ F (Ioo a b ×ℂ Ioo 0 Real.pi) →\n        ∫ (y : ℝ) in 0..Real.pi, (F (↑a + ↑y * I)).re =\n          ((∫ (y : ℝ) in 0..Real.pi, (F (↑b + ↑y * I)).re) + ∫ (x : ℝ) in a..b, (F ↑x).im) -\n            ∫ (x : ℝ) in a..b, (F (↑x + ↑Real.pi * I)).im",
+      "deps": [
+        "CauchySigns.polarRect"
+      ]
+    },
+    {
+      "id": "CauchySigns.polylogCoeff_eq_zero_of_lt_length",
+      "kind": "theorem",
+      "statement": "∀ (ks : List ℕ) {n : ℕ}, n < ks.length → polylogCoeff ks n = 0",
+      "deps": [
+        "CauchySigns.nestedSum_eq_zero_of_le_length"
+      ]
+    },
+    {
+      "id": "CauchySigns.polylogCoeff_le_pow",
+      "kind": "theorem",
+      "statement": "∀ (ks : List ℕ) (n : ℕ), polylogCoeff ks n ≤ ↑n ^ ks.length",
+      "deps": [
+        "CauchySigns.nestedSum_le_pow",
+        "CauchySigns.nestedSum_nonneg"
+      ]
+    },
+    {
+      "id": "CauchySigns.polylogCoeff_lower_head",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (ks : List ℕ) (n : ℕ), ↑n * polylogCoeff ((k + 1) :: ks) n = polylogCoeff (k :: ks) n",
+      "deps": []
+    },
+    {
+      "id": "CauchySigns.polylogCoeff_nonneg",
+      "kind": "theorem",
+      "statement": "∀ (ks : List ℕ) (n : ℕ), 0 ≤ polylogCoeff ks n",
+      "deps": [
+        "CauchySigns.nestedSum_nonneg"
+      ]
+    },
+    {
+      "id": "CauchySigns.polylogCoeff_one_succ",
+      "kind": "theorem",
+      "statement": "∀ (ks : List ℕ) (n : ℕ), ↑(n + 1) * polylogCoeff (1 :: ks) (n + 1) = nestedSum ks (n + 1)",
+      "deps": []
+    },
+    {
+      "id": "CauchySigns.polylogCoeff_pos",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} {ks : List ℕ} {n : ℕ}, ks.length < n → 0 < polylogCoeff (k :: ks) n",
+      "deps": [
+        "CauchySigns.nestedSum_pos_of_length_lt"
+      ]
+    },
+    {
+      "id": "CauchySigns.pos_re_inv_one_sub",
+      "kind": "theorem",
+      "statement": "∀ {z : ℂ}, z ∈ closedDiskCut → 0 < (1 - z)⁻¹.re",
+      "deps": [
+        "CauchySigns.closedDiskCut",
+        "CauchySigns.closed_disk_mem_liDomain"
+      ]
+    },
+    {
+      "id": "CauchySigns.prefix_pos_of_negative",
+      "kind": "theorem",
+      "statement": "∀ {a : ℕ → ℝ} {f : ℝ → ℝ},\n  (∀ᶠ (n : ℕ) in atTop, a n < 0) →\n    (∀ᶠ (t : ℝ) in atTop, HasSum (fun n => a n * radial t ^ n) (f t)) →\n      Tendsto f atTop (𝓝 0) → ∀ᶠ (n : ℕ) in atTop, 0 < partialCoeffSum a n",
+      "deps": [
+        "CauchySigns.partialCoeffSum",
+        "CauchySigns.radial",
+        "CauchySigns.radial_pos",
+        "CauchySigns.weighted_finite_limit"
+      ]
+    },
+    {
+      "id": "CauchySigns.prefix_pos_of_positive",
+      "kind": "theorem",
+      "statement": "∀ {a : ℕ → ℝ} {f : ℝ → ℝ} {δ : ℝ},\n  0 < δ →\n    (∀ᶠ (n : ℕ) in atTop, 0 < a n) →\n      (∀ᶠ (t : ℝ) in atTop, HasSum (fun n => a n * radial t ^ n) (f t)) →\n        (∀ᶠ (t : ℝ) in atTop, δ ≤ f t) → ∀ᶠ (n : ℕ) in atTop, 0 < partialCoeffSum a n",
+      "deps": [
+        "CauchySigns.partialCoeffSum",
+        "CauchySigns.radial",
+        "CauchySigns.radial_tendsto_left"
+      ]
+    },
+    {
+      "id": "CauchySigns.prim",
+      "kind": "def",
+      "statement": "(ℂ → ℂ) → ℂ → ℂ",
+      "deps": [
+        "CauchySigns.logStrip",
+        "CauchySigns.zero_primitive_exists"
+      ]
+    },
+    {
+      "id": "CauchySigns.prim_real",
+      "kind": "theorem",
+      "statement": "∀ {f : ℂ → ℂ}, DifferentiableOn ℂ f logStrip → (∀ (t : ℝ), (f ↑t).im = 0) → ∀ (t : ℝ), (prim f ↑t).im = 0",
+      "deps": [
+        "CauchySigns.hasDerivAt_prim",
+        "CauchySigns.im_hasDeriv",
+        "CauchySigns.logStrip",
+        "CauchySigns.prim",
+        "CauchySigns.prim_zero",
+        "CauchySigns.real_mem_logStrip"
+      ]
+    },
+    {
+      "id": "CauchySigns.prim_zero",
+      "kind": "theorem",
+      "statement": "∀ (f : ℂ → ℂ), prim f 0 = 0",
+      "deps": [
+        "CauchySigns.logStrip",
+        "CauchySigns.prim",
+        "CauchySigns.zero_primitive_exists"
+      ]
+    },
+    {
+      "id": "CauchySigns.primitive_quotient",
+      "kind": "theorem",
+      "statement": "∀ {f g F G : ℂ → ℂ} {d : ℕ},\n  (∀ z ∈ liDomain, DifferentiableAt ℂ F z) →\n    (∀ z ∈ liDomain, DifferentiableAt ℂ G z) →\n      (∀ z ∈ closedDiskCut, G z ≠ 0) →\n        0 < (F 0 / G 0).re →\n          (∀ (z : ℂ), f z = z ^ d * F z) →\n            (∀ (z : ℂ), g z = z ^ d * G z) →\n              (∀ z ∈ closedDiskCut, z ≠ 0 → HasDerivAt f (g z / z) z) →\n                (∀ z ∈ closedDiskCut, z ≠ 0 → 0 < (z * deriv g z / g z).re) →\n                  (∀ z ∈ closedDiskCut, F z ≠ 0) ∧ ∀ z ∈ closedDiskCut, z ≠ 0 → 0 < (z * deriv f z / f z).re",
+      "deps": [
+        "CauchySigns.closedDiskCut",
+        "CauchySigns.closed_disk_mem_liDomain",
+        "CauchySigns.isOpen_liDomain",
+        "CauchySigns.liDomain",
+        "CauchySigns.nonzero_of_re_pos",
+        "CauchySigns.quotient_re_pos"
+      ]
+    },
+    {
+      "id": "CauchySigns.qRecip",
+      "kind": "def",
+      "statement": "List ℕ → ℕ → PowerSeries ℚ",
+      "deps": [
+        "CauchySigns.trueWeights"
+      ]
+    },
+    {
+      "id": "CauchySigns.quotient_re_pos",
+      "kind": "theorem",
+      "statement": "∀ {U : Set ℂ} {w p : ℂ → ℂ},\n  IsOpen U →\n    closedBall 0 1 \\ {1} ⊆ U →\n      ContinuousOn w U →\n        0 < (w 0).re →\n          (∀ z ∈ closedBall 0 1 \\ {1}, z ≠ 0 → 0 < (p z).re ∧ ∃ a, HasDerivAt w a z ∧ z * a = 1 - p z * w z) →\n            ∀ z ∈ closedBall 0 1 \\ {1}, 0 < (w z).re",
+      "deps": [
+        "CauchySigns.no_boundary_contact"
+      ]
+    },
+    {
+      "id": "CauchySigns.radial",
+      "kind": "def",
+      "statement": "ℝ → ℝ",
+      "deps": []
+    },
+    {
+      "id": "CauchySigns.radial_lt_one",
+      "kind": "theorem",
+      "statement": "∀ (t : ℝ), radial t < 1",
+      "deps": [
+        "CauchySigns.radial"
+      ]
+    },
+    {
+      "id": "CauchySigns.radial_pos",
+      "kind": "theorem",
+      "statement": "∀ {t : ℝ}, 0 < t → 0 < radial t",
+      "deps": [
+        "CauchySigns.radial"
+      ]
+    },
+    {
+      "id": "CauchySigns.radial_tendsto",
+      "kind": "theorem",
+      "statement": "Tendsto radial atTop (𝓝 1)",
+      "deps": [
+        "CauchySigns.radial"
+      ]
+    },
+    {
+      "id": "CauchySigns.radial_tendsto_left",
+      "kind": "theorem",
+      "statement": "Tendsto radial atTop (𝓝[<] 1)",
+      "deps": [
+        "CauchySigns.radial",
+        "CauchySigns.radial_lt_one",
+        "CauchySigns.radial_tendsto"
+      ]
+    },
+    {
+      "id": "CauchySigns.rawPolylog",
+      "kind": "def",
+      "statement": "List ℕ → PowerSeries ℚ",
+      "deps": []
+    },
+    {
+      "id": "CauchySigns.rawSeries",
+      "kind": "def",
+      "statement": "List ℕ → PowerSeries ℂ",
+      "deps": [
+        "CauchySigns.rawPolylog"
+      ]
+    },
+    {
+      "id": "CauchySigns.rawSeries_const_cons",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (ks : List ℕ), PowerSeries.constantCoeff (rawSeries (k :: ks)) = 0",
+      "deps": [
+        "CauchySigns.rawPolylog",
+        "CauchySigns.rawSeries"
+      ]
+    },
+    {
+      "id": "CauchySigns.rawSeries_deriv_more",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (ks : List ℕ), PowerSeries.X * (PowerSeries.derivative ℂ) (rawSeries ((k + 1) :: ks)) = rawSeries (k :: ks)",
+      "deps": [
+        "CauchySigns.map_derivative",
+        "CauchySigns.rawPolylog",
+        "CauchySigns.rawSeries",
+        "CauchySigns.raw_deriv_head_succ"
+      ]
+    },
+    {
+      "id": "CauchySigns.rawSeries_deriv_one",
+      "kind": "theorem",
+      "statement": "∀ (ks : List ℕ), (1 - PowerSeries.X) * (PowerSeries.derivative ℂ) (rawSeries (0 :: ks)) = rawSeries ks",
+      "deps": [
+        "CauchySigns.map_derivative",
+        "CauchySigns.rawPolylog",
+        "CauchySigns.rawSeries",
+        "CauchySigns.raw_deriv_head_one"
+      ]
+    },
+    {
+      "id": "CauchySigns.rawSeries_eq",
+      "kind": "theorem",
+      "statement": "∀ (ks : List ℕ), rawSeries ks = PowerSeries.X ^ ks.length * normSeries ks",
+      "deps": [
+        "CauchySigns.normSeries",
+        "CauchySigns.rawPolylog",
+        "CauchySigns.rawSeries",
+        "CauchySigns.rawSeries_nil",
+        "CauchySigns.raw_eq_X_pow_mul"
+      ]
+    },
+    {
+      "id": "CauchySigns.rawSeries_nil",
+      "kind": "theorem",
+      "statement": "rawSeries [] = 1",
+      "deps": [
+        "CauchySigns.rawPolylog",
+        "CauchySigns.rawSeries"
+      ]
+    },
+    {
+      "id": "CauchySigns.raw_deriv_head_one",
+      "kind": "theorem",
+      "statement": "∀ (ks : List ℕ), (1 - PowerSeries.X) * (PowerSeries.derivative ℚ) (rawPolylog (1 :: ks)) = rawPolylog ks",
+      "deps": [
+        "CauchySigns.nestedSum_erase_succ",
+        "CauchySigns.polylogCoeff_one_succ",
+        "CauchySigns.rawPolylog"
+      ]
+    },
+    {
+      "id": "CauchySigns.raw_deriv_head_succ",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (ks : List ℕ), PowerSeries.X * (PowerSeries.derivative ℚ) (rawPolylog ((k + 1) :: ks)) = rawPolylog (k :: ks)",
+      "deps": [
+        "CauchySigns.polylogCoeff_lower_head",
+        "CauchySigns.rawPolylog"
+      ]
+    },
+    {
+      "id": "CauchySigns.raw_eq_X_pow_mul",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (ks : List ℕ), rawPolylog (k :: ks) = PowerSeries.X ^ (ks.length + 1) * normalizedPolylog (k :: ks)",
+      "deps": [
+        "CauchySigns.polylogCoeff_eq_zero_of_lt_length",
+        "CauchySigns.rawPolylog"
+      ]
+    },
+    {
+      "id": "CauchySigns.re_hasDeriv",
+      "kind": "theorem",
+      "statement": "∀ {F : ℝ → ℂ} {x : ℝ} {f : ℂ}, HasDerivAt F f x → HasDerivAt (fun t => (F t).re) f.re x",
+      "deps": []
+    },
+    {
+      "id": "CauchySigns.realBase",
+      "kind": "def",
+      "statement": "List ℕ → ℕ → ℝ → ℝ",
+      "deps": [
+        "CauchySigns.realNorm"
+      ]
+    },
+    {
+      "id": "CauchySigns.realBase_gap",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (ks : List ℕ) {ell : ℕ},\n  0 < ell → ∃ δ, 0 < δ ∧ ∀ᶠ (t : ℝ) in atTop, δ * (1 - radial t) ≤ realBase (k :: ks) ell t - baseLimit k ks ell",
+      "deps": [
+        "CauchySigns.baseLimit",
+        "CauchySigns.radial",
+        "CauchySigns.realBase",
+        "CauchySigns.realBase_gap_more",
+        "CauchySigns.realBase_gap_one",
+        "CauchySigns.zeta"
+      ]
+    },
+    {
+      "id": "CauchySigns.realBase_gap_more",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (ks : List ℕ) {ell : ℕ},\n  0 < ell →\n    ∃ δ, 0 < δ ∧ ∀ (t : ℝ), 0 < t → δ * (1 - radial t) ≤ realBase ((k + 1) :: ks) ell t - baseLimit (k + 1) ks ell",
+      "deps": [
+        "CauchySigns.baseLimit",
+        "CauchySigns.ncoef",
+        "CauchySigns.ncoef_pos",
+        "CauchySigns.radial",
+        "CauchySigns.radial_lt_one",
+        "CauchySigns.realBase",
+        "CauchySigns.realNorm",
+        "CauchySigns.realNorm_gap",
+        "CauchySigns.realNorm_pos",
+        "CauchySigns.zeta",
+        "CauchySigns.zeta_pos"
+      ]
+    },
+    {
+      "id": "CauchySigns.realBase_gap_one",
+      "kind": "theorem",
+      "statement": "∀ (ks : List ℕ) (ell : ℕ), ∀ᶠ (t : ℝ) in atTop, 1 - radial t ≤ realBase (0 :: ks) ell t",
+      "deps": [
+        "CauchySigns.StripGrowth",
+        "CauchySigns.leadingOnes",
+        "CauchySigns.radial",
+        "CauchySigns.radial_tendsto",
+        "CauchySigns.realBase",
+        "CauchySigns.realNorm",
+        "CauchySigns.row",
+        "CauchySigns.row_zero",
+        "CauchySigns.stripLi",
+        "CauchySigns.stripLi_real_pos_mono",
+        "CauchySigns.strip_growth",
+        "CauchySigns.strip_real_norm"
+      ]
+    },
+    {
+      "id": "CauchySigns.realBase_tendsto",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (ks : List ℕ) {ell : ℕ}, 0 < ell → Tendsto (realBase (k :: ks) ell) atTop (𝓝 (baseLimit k ks ell))",
+      "deps": [
+        "CauchySigns.StripGrowth",
+        "CauchySigns.baseLimit",
+        "CauchySigns.leadingOnes",
+        "CauchySigns.radial",
+        "CauchySigns.radial_lt_one",
+        "CauchySigns.radial_pos",
+        "CauchySigns.realBase",
+        "CauchySigns.realNorm",
+        "CauchySigns.realNorm_tendsto_zeta",
+        "CauchySigns.row",
+        "CauchySigns.stripLi",
+        "CauchySigns.stripLi_real_pos_mono",
+        "CauchySigns.strip_growth",
+        "CauchySigns.zeta",
+        "CauchySigns.zeta_pos"
+      ]
+    },
+    {
+      "id": "CauchySigns.realNorm",
+      "kind": "def",
+      "statement": "List ℕ → ℝ → ℝ",
+      "deps": [
+        "CauchySigns.radial",
+        "CauchySigns.stripLi"
+      ]
+    },
+    {
+      "id": "CauchySigns.realNorm_gap",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (ks : List ℕ) {t : ℝ},\n  0 < t → ncoef ((k + 1) :: ks) 1 * (1 - radial t) ≤ zeta ((k + 1) :: ks) - realNorm ((k + 1) :: ks) t",
+      "deps": [
+        "CauchySigns.ncoef",
+        "CauchySigns.ncoef_pos",
+        "CauchySigns.ncoef_summable",
+        "CauchySigns.ncoef_tsum",
+        "CauchySigns.norm_hassum",
+        "CauchySigns.radial",
+        "CauchySigns.radial_lt_one",
+        "CauchySigns.radial_pos",
+        "CauchySigns.realNorm",
+        "CauchySigns.zeta"
+      ]
+    },
+    {
+      "id": "CauchySigns.realNorm_pos",
+      "kind": "theorem",
+      "statement": "∀ (w : List ℕ) {t : ℝ}, 0 < t → 0 < realNorm w t",
+      "deps": [
+        "CauchySigns.radial",
+        "CauchySigns.radial_pos",
+        "CauchySigns.realNorm",
+        "CauchySigns.stripLi",
+        "CauchySigns.stripLi_real_pos_mono"
+      ]
+    },
+    {
+      "id": "CauchySigns.realNorm_tendsto_zeta",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (ks : List ℕ), Tendsto (realNorm ((k + 1) :: ks)) atTop (𝓝 (zeta ((k + 1) :: ks)))",
+      "deps": [
+        "CauchySigns.ncoef",
+        "CauchySigns.ncoef_summable",
+        "CauchySigns.ncoef_tsum",
+        "CauchySigns.norm_hassum",
+        "CauchySigns.radial",
+        "CauchySigns.radial_tendsto_left",
+        "CauchySigns.realNorm",
+        "CauchySigns.zeta"
+      ]
+    },
+    {
+      "id": "CauchySigns.real_mem_logStrip",
+      "kind": "theorem",
+      "statement": "∀ (t : ℝ), ↑t ∈ logStrip",
+      "deps": [
+        "CauchySigns.logStrip",
+        "CauchySigns.row",
+        "CauchySigns.row_mem_logStrip",
+        "CauchySigns.row_zero"
+      ]
+    },
+    {
+      "id": "CauchySigns.real_re_div_exp_sub",
+      "kind": "theorem",
+      "statement": "∀ {f : ℂ → ℂ} (t : ℝ), (f ↑t / (cexp ↑t - 1)).re = (f ↑t).re / (Real.exp t - 1)",
+      "deps": []
+    },
+    {
+      "id": "CauchySigns.reciprocal_eventually_negative",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (ks : List ℕ) {ell : ℕ}, 0 < ell → ∀ᶠ (n : ℕ) in atTop, (PowerSeries.coeff n) (qRecip (k :: ks) ell) < 0",
+      "deps": [
+        "CauchySigns.Taylor",
+        "CauchySigns.ball_mem_liDomain",
+        "CauchySigns.coreRecip",
+        "CauchySigns.coreRecip_conj",
+        "CauchySigns.coreRecip_disk",
+        "CauchySigns.coreRecip_taylor",
+        "CauchySigns.eventually_negative_of_polar",
+        "CauchySigns.exp_mem_upperBand",
+        "CauchySigns.exp_row_pi",
+        "CauchySigns.nzDomain",
+        "CauchySigns.polarRect",
+        "CauchySigns.qRecip",
+        "CauchySigns.row",
+        "CauchySigns.row_re",
+        "CauchySigns.scalarSeries",
+        "CauchySigns.stripLi",
+        "CauchySigns.upperBand",
+        "CauchySigns.upperLog",
+        "CauchySigns.upperRecip",
+        "CauchySigns.upperRecip_cont",
+        "CauchySigns.upperRecip_diff",
+        "CauchySigns.upperRecip_eq_core",
+        "CauchySigns.upperRecip_real",
+        "CauchySigns.upperRecip_region"
+      ]
+    },
+    {
+      "id": "CauchySigns.row",
+      "kind": "def",
+      "statement": "ℝ → ℝ → ℂ",
+      "deps": []
+    },
+    {
+      "id": "CauchySigns.row_eta",
+      "kind": "theorem",
+      "statement": "∀ (z : ℂ), row z.re z.im = z",
+      "deps": [
+        "CauchySigns.row",
+        "CauchySigns.row_im",
+        "CauchySigns.row_re"
+      ]
+    },
+    {
+      "id": "CauchySigns.row_im",
+      "kind": "theorem",
+      "statement": "∀ (t y : ℝ), (row t y).im = y",
+      "deps": [
+        "CauchySigns.row"
+      ]
+    },
+    {
+      "id": "CauchySigns.row_mem_logStrip",
+      "kind": "theorem",
+      "statement": "∀ (t : ℝ) {y : ℝ}, y ∈ Icc 0 Real.pi → row t y ∈ logStrip",
+      "deps": [
+        "CauchySigns.logStrip",
+        "CauchySigns.row",
+        "CauchySigns.row_im"
+      ]
+    },
+    {
+      "id": "CauchySigns.row_pi_ne_zero",
+      "kind": "theorem",
+      "statement": "∀ (t : ℝ), row t Real.pi ≠ 0",
+      "deps": [
+        "CauchySigns.row",
+        "CauchySigns.row_im"
+      ]
+    },
+    {
+      "id": "CauchySigns.row_re",
+      "kind": "theorem",
+      "statement": "∀ (t y : ℝ), (row t y).re = t",
+      "deps": [
+        "CauchySigns.row"
+      ]
+    },
+    {
+      "id": "CauchySigns.row_zero",
+      "kind": "theorem",
+      "statement": "∀ (t : ℝ), row t 0 = ↑t",
+      "deps": [
+        "CauchySigns.row"
+      ]
+    },
+    {
+      "id": "CauchySigns.scalarSeries",
+      "kind": "def",
+      "statement": "PowerSeries ℂ → FormalMultilinearSeries ℂ ℂ ℂ",
+      "deps": []
+    },
+    {
+      "id": "CauchySigns.shiftFun",
+      "kind": "def",
+      "statement": "(ℂ → ℂ) → ℕ → ℂ → ℂ → ℂ",
+      "deps": []
+    },
+    {
+      "id": "CauchySigns.stripGrowth_div_bound",
+      "kind": "theorem",
+      "statement": "∀ {f : ℂ → ℂ} {m : ℕ},\n  StripGrowth f m → ∀ᶠ (t : ℝ) in atTop, ∀ y ∈ Icc 0 Real.pi, ‖f (row t y) / (cexp (row t y) - 1)‖ ≤ 1 / t ^ 2",
+      "deps": [
+        "CauchySigns.StripGrowth",
+        "CauchySigns.row",
+        "CauchySigns.row_re"
+      ]
+    },
+    {
+      "id": "CauchySigns.stripGrowth_more",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (ks : List ℕ) {m : ℕ}, StripGrowth (stripLi (k :: ks)) m → StripGrowth (stripLi ((k + 1) :: ks)) 0",
+      "deps": [
+        "CauchySigns.StripGrowth",
+        "CauchySigns.norm_le_real_add_diff",
+        "CauchySigns.real_mem_logStrip",
+        "CauchySigns.row",
+        "CauchySigns.row_mem_logStrip",
+        "CauchySigns.row_re",
+        "CauchySigns.row_zero",
+        "CauchySigns.stripGrowth_div_bound",
+        "CauchySigns.stripLi",
+        "CauchySigns.stripLi_deriv_more",
+        "CauchySigns.stripLi_real_pos_mono",
+        "CauchySigns.strip_real_diff",
+        "CauchySigns.vertical_difference_le"
+      ]
+    },
+    {
+      "id": "CauchySigns.stripGrowth_one",
+      "kind": "theorem",
+      "statement": "∀ (ks : List ℕ) {m : ℕ}, StripGrowth (stripLi ks) m → StripGrowth (stripLi (0 :: ks)) (m + 1)",
+      "deps": [
+        "CauchySigns.StripGrowth",
+        "CauchySigns.norm_le_real_add_diff",
+        "CauchySigns.real_mem_logStrip",
+        "CauchySigns.row",
+        "CauchySigns.row_mem_logStrip",
+        "CauchySigns.row_zero",
+        "CauchySigns.stripLi",
+        "CauchySigns.stripLi_deriv_one",
+        "CauchySigns.stripLi_real_pos_mono",
+        "CauchySigns.strip_real_diff",
+        "CauchySigns.vertical_difference_le"
+      ]
+    },
+    {
+      "id": "CauchySigns.stripLi",
+      "kind": "def",
+      "statement": "List ℕ → ℂ → ℂ",
+      "deps": [
+        "CauchySigns.divExp",
+        "CauchySigns.prim"
+      ]
+    },
+    {
+      "id": "CauchySigns.stripLi_deriv_more",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (ks : List ℕ) {z : ℂ},\n  z ∈ logStrip → z ≠ 0 → HasDerivAt (stripLi ((k + 1) :: ks)) (stripLi (k :: ks) z / (cexp z - 1)) z",
+      "deps": [
+        "CauchySigns.differentiableOn_divExp",
+        "CauchySigns.differentiableOn_stripLi",
+        "CauchySigns.divExp",
+        "CauchySigns.divExp_eq",
+        "CauchySigns.hasDerivAt_prim",
+        "CauchySigns.logStrip",
+        "CauchySigns.stripLi",
+        "CauchySigns.stripLi_zero_cons"
+      ]
+    },
+    {
+      "id": "CauchySigns.stripLi_deriv_one",
+      "kind": "theorem",
+      "statement": "∀ (ks : List ℕ) {z : ℂ}, z ∈ logStrip → HasDerivAt (stripLi (0 :: ks)) (stripLi ks z) z",
+      "deps": [
+        "CauchySigns.differentiableOn_stripLi",
+        "CauchySigns.hasDerivAt_prim",
+        "CauchySigns.logStrip",
+        "CauchySigns.stripLi"
+      ]
+    },
+    {
+      "id": "CauchySigns.stripLi_nil",
+      "kind": "theorem",
+      "statement": "stripLi [] = 1",
+      "deps": [
+        "CauchySigns.stripLi"
+      ]
+    },
+    {
+      "id": "CauchySigns.stripLi_real",
+      "kind": "theorem",
+      "statement": "∀ (ks : List ℕ) (t : ℝ), (stripLi ks ↑t).im = 0",
+      "deps": [
+        "CauchySigns.differentiableOn_divExp",
+        "CauchySigns.differentiableOn_stripLi",
+        "CauchySigns.divExp",
+        "CauchySigns.divExp_real",
+        "CauchySigns.logStrip",
+        "CauchySigns.prim",
+        "CauchySigns.prim_real",
+        "CauchySigns.stripLi",
+        "CauchySigns.stripLi_zero_cons"
+      ]
+    },
+    {
+      "id": "CauchySigns.stripLi_real_pos_mono",
+      "kind": "theorem",
+      "statement": "∀ (ks : List ℕ), (∀ (t : ℝ), 0 < t → 0 < (stripLi ks ↑t).re) ∧ MonotoneOn (fun t => (stripLi ks ↑t).re) (Ici 0)",
+      "deps": [
+        "CauchySigns.differentiableOn_stripLi",
+        "CauchySigns.logStrip",
+        "CauchySigns.real_mem_logStrip",
+        "CauchySigns.real_re_div_exp_sub",
+        "CauchySigns.stripLi",
+        "CauchySigns.stripLi_deriv_more",
+        "CauchySigns.stripLi_deriv_one",
+        "CauchySigns.stripLi_zero_cons"
+      ]
+    },
+    {
+      "id": "CauchySigns.stripLi_zero_cons",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (ks : List ℕ), stripLi (k :: ks) 0 = 0",
+      "deps": [
+        "CauchySigns.divExp",
+        "CauchySigns.prim",
+        "CauchySigns.prim_zero",
+        "CauchySigns.stripLi"
+      ]
+    },
+    {
+      "id": "CauchySigns.strip_eq_core",
+      "kind": "theorem",
+      "statement": "∀ {w : List ℕ} {z : ℂ}, z ∈ liDomain → stripLi w (upperLog z) = z ^ w.length * normCore w z",
+      "deps": [
+        "CauchySigns.clogOne",
+        "CauchySigns.coreLi",
+        "CauchySigns.coreLi_eq",
+        "CauchySigns.liDomain",
+        "CauchySigns.normCore",
+        "CauchySigns.stripLi",
+        "CauchySigns.upperLog",
+        "CauchySigns.upperLog_eq"
+      ]
+    },
+    {
+      "id": "CauchySigns.strip_growth",
+      "kind": "theorem",
+      "statement": "∀ (ks : List ℕ), StripGrowth (stripLi ks) (leadingOnes ks)",
+      "deps": [
+        "CauchySigns.StripGrowth",
+        "CauchySigns.leadingOnes",
+        "CauchySigns.row",
+        "CauchySigns.stripGrowth_more",
+        "CauchySigns.stripGrowth_one",
+        "CauchySigns.stripLi"
+      ]
+    },
+    {
+      "id": "CauchySigns.strip_hasDerivAt",
+      "kind": "theorem",
+      "statement": "∀ (ks : List ℕ) {z : ℂ}, z ∈ logStrip → HasDerivAt (stripLi ks) (deriv (stripLi ks) z) z",
+      "deps": [
+        "CauchySigns.differentiableOn_stripLi",
+        "CauchySigns.isOpen_logStrip",
+        "CauchySigns.logStrip",
+        "CauchySigns.stripLi"
+      ]
+    },
+    {
+      "id": "CauchySigns.strip_im_pos",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (ks : List ℕ), ∀ᶠ (t : ℝ) in atTop, 0 < (stripLi (k :: ks) (row t Real.pi)).im",
+      "deps": [
+        "CauchySigns.StripGrowth.real_part_positive",
+        "CauchySigns.exp_row_pi",
+        "CauchySigns.hasDerivAt_row_left",
+        "CauchySigns.hasDerivAt_row_right",
+        "CauchySigns.im_hasDeriv",
+        "CauchySigns.leadingOnes",
+        "CauchySigns.row",
+        "CauchySigns.row_mem_logStrip",
+        "CauchySigns.row_pi_ne_zero",
+        "CauchySigns.row_zero",
+        "CauchySigns.stripLi",
+        "CauchySigns.stripLi_deriv_more",
+        "CauchySigns.stripLi_deriv_one",
+        "CauchySigns.stripLi_real",
+        "CauchySigns.strip_growth",
+        "CauchySigns.strip_im_tendsto"
+      ]
+    },
+    {
+      "id": "CauchySigns.strip_im_tendsto",
+      "kind": "theorem",
+      "statement": "∀ {f : ℂ → ℂ}, StripGrowth f 0 → (∀ (t : ℝ), (f ↑t).im = 0) → Tendsto (fun t => (f (row t Real.pi)).im) atTop (𝓝 0)",
+      "deps": [
+        "CauchySigns.StripGrowth",
+        "CauchySigns.row"
+      ]
+    },
+    {
+      "id": "CauchySigns.strip_inv_pow_im_neg",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (ks : List ℕ) {ell : ℕ},\n  0 < ell →\n    ∀ᶠ (t : ℝ) in atTop, 0 < (stripLi (k :: ks) (row t Real.pi)).re ∧ (stripLi (k :: ks) (row t Real.pi) ^ ell)⁻¹.im < 0",
+      "deps": [
+        "CauchySigns.StripGrowth.real_part_positive",
+        "CauchySigns.leadingOnes",
+        "CauchySigns.nonzero_of_re_pos",
+        "CauchySigns.row",
+        "CauchySigns.stripLi",
+        "CauchySigns.stripLi_real",
+        "CauchySigns.stripLi_real_pos_mono",
+        "CauchySigns.strip_growth",
+        "CauchySigns.strip_im_pos",
+        "CauchySigns.strip_ratio_limit"
+      ]
+    },
+    {
+      "id": "CauchySigns.strip_ratio_limit",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} {l : Filter α} {x y : α → ℝ},\n  Tendsto x l atTop →\n    (∀ᶠ (u : α) in l, y u ∈ Icc 0 Real.pi) →\n      ∀ {ks : List ℕ} {m : ℕ},\n        StripGrowth (stripLi ks) m → Tendsto (fun u => stripLi ks (row (x u) (y u)) / stripLi ks ↑(x u)) l (𝓝 1)",
+      "deps": [
+        "CauchySigns.StripGrowth",
+        "CauchySigns.row",
+        "CauchySigns.stripLi",
+        "CauchySigns.stripLi_real_pos_mono",
+        "CauchySigns.strip_real_norm"
+      ]
+    },
+    {
+      "id": "CauchySigns.strip_real_diff",
+      "kind": "theorem",
+      "statement": "∀ (ks : List ℕ), Differentiable ℝ fun t => (stripLi ks ↑t).re",
+      "deps": [
+        "CauchySigns.real_mem_logStrip",
+        "CauchySigns.stripLi",
+        "CauchySigns.strip_hasDerivAt"
+      ]
+    },
+    {
+      "id": "CauchySigns.strip_real_norm",
+      "kind": "theorem",
+      "statement": "∀ (ks : List ℕ) {t : ℝ}, 0 < t → ‖stripLi ks ↑t‖ = (stripLi ks ↑t).re",
+      "deps": [
+        "CauchySigns.stripLi",
+        "CauchySigns.stripLi_real",
+        "CauchySigns.stripLi_real_pos_mono"
+      ]
+    },
+    {
+      "id": "CauchySigns.summable_of_radial_bound",
+      "kind": "theorem",
+      "statement": "∀ {a : ℕ → ℝ} {f : ℝ → ℝ} {B : ℝ},\n  (∀ (n : ℕ), 0 ≤ a n) →\n    (∀ᶠ (t : ℝ) in atTop, HasSum (fun n => a n * radial t ^ n) (f t)) → (∀ᶠ (t : ℝ) in atTop, f t ≤ B) → Summable a",
+      "deps": [
+        "CauchySigns.radial",
+        "CauchySigns.radial_pos",
+        "CauchySigns.radial_tendsto"
+      ]
+    },
+    {
+      "id": "CauchySigns.trueWeights",
+      "kind": "def",
+      "statement": "List ℕ → List ℕ",
+      "deps": []
+    },
+    {
+      "id": "CauchySigns.trueWeights_length",
+      "kind": "theorem",
+      "statement": "∀ (w : List ℕ), (trueWeights w).length = w.length",
+      "deps": [
+        "CauchySigns.trueWeights"
+      ]
+    },
+    {
+      "id": "CauchySigns.trueWeights_lower",
+      "kind": "theorem",
+      "statement": "∀ (ks : List ℕ), (∀ k ∈ ks, 0 < k) → trueWeights (List.map (fun x => x - 1) ks) = ks",
+      "deps": [
+        "CauchySigns.trueWeights"
+      ]
+    },
+    {
+      "id": "CauchySigns.upperBand",
+      "kind": "def",
+      "statement": "ℝ → Set ℂ",
+      "deps": [
+        "CauchySigns.upperHalf"
+      ]
+    },
+    {
+      "id": "CauchySigns.upperHalf",
+      "kind": "def",
+      "statement": "Set ℂ",
+      "deps": []
+    },
+    {
+      "id": "CauchySigns.upperLog",
+      "kind": "def",
+      "statement": "ℂ → ℂ",
+      "deps": []
+    },
+    {
+      "id": "CauchySigns.upperLog_eq",
+      "kind": "theorem",
+      "statement": "∀ {z : ℂ}, z ∈ liDomain → upperLog z = clogOne z",
+      "deps": [
+        "CauchySigns.clogOne",
+        "CauchySigns.liDomain",
+        "CauchySigns.upperLog"
+      ]
+    },
+    {
+      "id": "CauchySigns.upperLog_im",
+      "kind": "theorem",
+      "statement": "∀ (z : ℂ), (upperLog z).im = ((starRingEnd ℂ) (1 - z)).arg",
+      "deps": [
+        "CauchySigns.upperLog"
+      ]
+    },
+    {
+      "id": "CauchySigns.upperLog_im_mem",
+      "kind": "theorem",
+      "statement": "∀ {z : ℂ}, z ∈ upperHalf → (upperLog z).im ∈ Icc 0 Real.pi",
+      "deps": [
+        "CauchySigns.upperHalf",
+        "CauchySigns.upperLog",
+        "CauchySigns.upperLog_im"
+      ]
+    },
+    {
+      "id": "CauchySigns.upperLog_mem",
+      "kind": "theorem",
+      "statement": "∀ {z : ℂ}, z ∈ upperHalf → upperLog z ∈ logStrip",
+      "deps": [
+        "CauchySigns.logStrip",
+        "CauchySigns.row",
+        "CauchySigns.row_eta",
+        "CauchySigns.row_mem_logStrip",
+        "CauchySigns.upperHalf",
+        "CauchySigns.upperLog",
+        "CauchySigns.upperLog_im_mem"
+      ]
+    },
+    {
+      "id": "CauchySigns.upperLog_re",
+      "kind": "theorem",
+      "statement": "∀ (z : ℂ), (upperLog z).re = -Real.log ‖1 - z‖",
+      "deps": [
+        "CauchySigns.upperLog"
+      ]
+    },
+    {
+      "id": "CauchySigns.upperLog_re_at_one",
+      "kind": "theorem",
+      "statement": "∀ (s : Set ℂ), Tendsto (fun z => (upperLog z).re) (𝓝[s \\ {1}] 1) atTop",
+      "deps": [
+        "CauchySigns.upperLog",
+        "CauchySigns.upperLog_re"
+      ]
+    },
+    {
+      "id": "CauchySigns.upperLog_re_gt",
+      "kind": "theorem",
+      "statement": "∀ {z : ℂ}, z ≠ 1 → ∀ {T : ℝ}, ‖1 - z‖ < Real.exp (-T) → T < (upperLog z).re",
+      "deps": [
+        "CauchySigns.upperLog",
+        "CauchySigns.upperLog_re"
+      ]
+    },
+    {
+      "id": "CauchySigns.upperLog_real_gt_one",
+      "kind": "theorem",
+      "statement": "∀ {x : ℝ}, 1 < x → upperLog ↑x = row (-Real.log (x - 1)) Real.pi",
+      "deps": [
+        "CauchySigns.row",
+        "CauchySigns.row_im",
+        "CauchySigns.row_re",
+        "CauchySigns.upperLog",
+        "CauchySigns.upperLog_im",
+        "CauchySigns.upperLog_re"
+      ]
+    },
+    {
+      "id": "CauchySigns.upperRecip",
+      "kind": "def",
+      "statement": "ℕ → List ℕ → ℕ → ℂ → ℂ",
+      "deps": [
+        "CauchySigns.baseLimit",
+        "CauchySigns.stripLi",
+        "CauchySigns.upperLog"
+      ]
+    },
+    {
+      "id": "CauchySigns.upperRecip_cont",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (ks : List ℕ) {ell : ℕ},\n  0 < ell →\n    ∀ {R : ℝ},\n      (∀ z ∈ upperBand R, z ≠ 1 → stripLi (k :: ks) (upperLog z) ≠ 0) → ContinuousOn (upperRecip k ks ell) (upperBand R)",
+      "deps": [
+        "CauchySigns.baseLimit",
+        "CauchySigns.continuousWithinAt_upperLog",
+        "CauchySigns.stripLi",
+        "CauchySigns.strip_hasDerivAt",
+        "CauchySigns.upperBand",
+        "CauchySigns.upperHalf",
+        "CauchySigns.upperLog",
+        "CauchySigns.upperLog_mem",
+        "CauchySigns.upperRecip",
+        "CauchySigns.upperRecip_limit"
+      ]
+    },
+    {
+      "id": "CauchySigns.upperRecip_diff",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} {ks : List ℕ} {ell : ℕ} {z : ℂ}, z ∈ nzDomain (k :: ks) → z ≠ 0 → DifferentiableAt ℂ (upperRecip k ks ell) z",
+      "deps": [
+        "CauchySigns.coreRecip",
+        "CauchySigns.coreRecip_diff",
+        "CauchySigns.isOpen_liDomain",
+        "CauchySigns.liDomain",
+        "CauchySigns.normCore",
+        "CauchySigns.nzDomain",
+        "CauchySigns.upperRecip",
+        "CauchySigns.upperRecip_eq_core"
+      ]
+    },
+    {
+      "id": "CauchySigns.upperRecip_eq_core",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} {ks : List ℕ} {ell : ℕ} {z : ℂ}, z ∈ liDomain → z ≠ 0 → upperRecip k ks ell z = coreRecip (k :: ks) ell z",
+      "deps": [
+        "CauchySigns.baseLimit",
+        "CauchySigns.coreRecip",
+        "CauchySigns.liDomain",
+        "CauchySigns.normCore",
+        "CauchySigns.stripLi",
+        "CauchySigns.strip_eq_core",
+        "CauchySigns.upperLog",
+        "CauchySigns.upperRecip"
+      ]
+    },
+    {
+      "id": "CauchySigns.upperRecip_limit",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (ks : List ℕ) {ell : ℕ},\n  0 < ell → ∀ (R : ℝ), Tendsto (upperRecip k ks ell) (𝓝[upperBand R \\ {1}] 1) (𝓝 ↑(baseLimit k ks ell))",
+      "deps": [
+        "CauchySigns.baseLimit",
+        "CauchySigns.leadingOnes",
+        "CauchySigns.radial",
+        "CauchySigns.radial_pos",
+        "CauchySigns.radial_tendsto",
+        "CauchySigns.realBase",
+        "CauchySigns.realBase_tendsto",
+        "CauchySigns.row",
+        "CauchySigns.row_eta",
+        "CauchySigns.stripLi",
+        "CauchySigns.stripLi_real",
+        "CauchySigns.stripLi_real_pos_mono",
+        "CauchySigns.strip_growth",
+        "CauchySigns.strip_ratio_limit",
+        "CauchySigns.upperBand",
+        "CauchySigns.upperHalf",
+        "CauchySigns.upperLog",
+        "CauchySigns.upperLog_im_mem",
+        "CauchySigns.upperLog_re_at_one",
+        "CauchySigns.upperRecip"
+      ]
+    },
+    {
+      "id": "CauchySigns.upperRecip_real",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (ks : List ℕ) (ell : ℕ) {x : ℝ}, x ≤ 1 → (upperRecip k ks ell ↑x).im = 0",
+      "deps": [
+        "CauchySigns.baseLimit",
+        "CauchySigns.clogOne",
+        "CauchySigns.liDomain",
+        "CauchySigns.stripLi",
+        "CauchySigns.stripLi_real",
+        "CauchySigns.upperLog",
+        "CauchySigns.upperLog_eq",
+        "CauchySigns.upperRecip"
+      ]
+    },
+    {
+      "id": "CauchySigns.upperRecip_region",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (ks : List ℕ) {ell : ℕ},\n  0 < ell →\n    ∃ R,\n      1 < R ∧\n        (∀ z ∈ upperBand R, z ≠ 1 → stripLi (k :: ks) (upperLog z) ≠ 0) ∧\n          (∀ z ∈ upperBand R, 0 < z.im → z ∈ nzDomain (k :: ks)) ∧ ∀ x ∈ Ioc 1 R, (upperRecip k ks ell ↑x).im < 0",
+      "deps": [
+        "CauchySigns.StripGrowth.real_part_positive",
+        "CauchySigns.baseLimit",
+        "CauchySigns.closedDisk_subset_nzDomain",
+        "CauchySigns.isOpen_nzDomain",
+        "CauchySigns.leadingOnes",
+        "CauchySigns.liDomain",
+        "CauchySigns.nonzero_of_re_pos",
+        "CauchySigns.normCore",
+        "CauchySigns.nzDomain",
+        "CauchySigns.open_thicken_cut",
+        "CauchySigns.row",
+        "CauchySigns.row_eta",
+        "CauchySigns.row_re",
+        "CauchySigns.stripLi",
+        "CauchySigns.strip_eq_core",
+        "CauchySigns.strip_growth",
+        "CauchySigns.strip_inv_pow_im_neg",
+        "CauchySigns.upperBand",
+        "CauchySigns.upperHalf",
+        "CauchySigns.upperLog",
+        "CauchySigns.upperLog_im_mem",
+        "CauchySigns.upperLog_re_gt",
+        "CauchySigns.upperLog_real_gt_one",
+        "CauchySigns.upperRecip"
+      ]
+    },
+    {
+      "id": "CauchySigns.vertical_difference_le",
+      "kind": "theorem",
+      "statement": "∀ {f d : ℂ → ℂ} (t : ℝ) {C : ℝ},\n  0 ≤ C →\n    (∀ y ∈ Icc 0 Real.pi, HasDerivAt f (d (row t y)) (row t y)) →\n      (∀ y ∈ Icc 0 Real.pi, ‖d (row t y)‖ ≤ C) → ∀ {y : ℝ}, y ∈ Icc 0 Real.pi → ‖f (row t y) - f ↑t‖ ≤ C * Real.pi",
+      "deps": [
+        "CauchySigns.hasDerivAt_row_right",
+        "CauchySigns.row",
+        "CauchySigns.row_zero"
+      ]
+    },
+    {
+      "id": "CauchySigns.weighted_finite_limit",
+      "kind": "theorem",
+      "statement": "∀ (a : ℕ → ℝ) (n : ℕ), Tendsto (fun t => ∑ i ∈ Finset.range n, a i * radial t ^ i) atTop (𝓝 (∑ i ∈ Finset.range n, a i))",
+      "deps": [
+        "CauchySigns.radial",
+        "CauchySigns.radial_tendsto"
+      ]
+    },
+    {
+      "id": "CauchySigns.zero_mem_liDomain",
+      "kind": "theorem",
+      "statement": "0 ∈ liDomain",
+      "deps": [
+        "CauchySigns.liDomain"
+      ]
+    },
+    {
+      "id": "CauchySigns.zero_mem_logStrip",
+      "kind": "theorem",
+      "statement": "0 ∈ logStrip",
+      "deps": [
+        "CauchySigns.logStrip"
+      ]
+    },
+    {
+      "id": "CauchySigns.zero_primitive_exists",
+      "kind": "theorem",
+      "statement": "∀ {f : ℂ → ℂ}, DifferentiableOn ℂ f logStrip → ∃ F, F 0 = 0 ∧ ∀ z ∈ logStrip, HasDerivAt F (f z) z",
+      "deps": [
+        "CauchySigns.convex_logStrip",
+        "CauchySigns.isOpen_logStrip",
+        "CauchySigns.logStrip"
+      ]
+    },
+    {
+      "id": "CauchySigns.zeta",
+      "kind": "def",
+      "statement": "List ℕ → ℝ",
+      "deps": [
+        "CauchySigns.trueWeights"
+      ]
+    },
+    {
+      "id": "CauchySigns.zeta_pos",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (ks : List ℕ), 0 < zeta ((k + 1) :: ks)",
+      "deps": [
+        "CauchySigns.ncoef",
+        "CauchySigns.ncoef_pos",
+        "CauchySigns.ncoef_summable",
+        "CauchySigns.ncoef_tsum",
+        "CauchySigns.zeta"
+      ]
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (ks : List ℕ) (j ell : ℕ),\n  0 < k →\n    (∀ e ∈ ks, 0 < e) →\n      0 < j →\n        0 < ell →\n          (∃ N, ∀ n ≥ N, cauchyCoeff 0 (k :: ks) ell n < 0 ∧ 0 < cauchyCoeff j (k :: ks) ell n) ∧\n            (1 < k →\n              ∃ N, ∀ n ≥ N, ↑((n + j - 1).choose n) / multipleZeta (k :: ks) ^ ell < ↑(cauchyCoeff j (k :: ks) ell n))",
+      "deps": [
+        "CauchySigns.baseLimit",
+        "CauchySigns.baseLimit_nonneg",
+        "CauchySigns.cauchy_eventually_greater",
+        "CauchySigns.cauchy_zero_eq",
+        "CauchySigns.qRecip",
+        "CauchySigns.reciprocal_eventually_negative",
+        "CauchySigns.trueWeights",
+        "CauchySigns.trueWeights_lower",
+        "CauchySigns.zeta"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCommGroup",
+    "AddCommGroup.toAddCommMonoid",
+    "AddCommGroup.toAddGroup",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid.toAddCommSemigroup",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup",
+    "AddGroup.addLeftReflectLE_of_addLeftMono",
+    "AddGroup.instAddTorsor",
+    "AddGroup.toOrderedSub",
+    "AddGroup.toSubNegMonoid",
+    "AddGroup.toSubtractionMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddGroupWithOne.toIntCast",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddLeftMono",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoid.toNSMul",
+    "AddMonoidHom",
+    "AddMonoidHom.instAddMonoidHomClass",
+    "AddMonoidHom.instFunLike",
+    "AddMonoidWithOne",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddRightMono",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "Algebra.IsFiniteSplit.inst",
+    "Algebra.IsFiniteSplit.instEtale",
+    "Algebra.WeaklyEtale.flat",
+    "Algebra.WeaklyEtale.instOfEtale",
+    "Algebra.id",
+    "Algebra.toModule",
+    "Algebra.toSMul",
+    "Algebra.to_smulCommClass",
+    "AnalyticAt",
+    "AnalyticAt.continuousAt",
+    "AnalyticAt.deriv",
+    "AnalyticAt.differentiableAt",
+    "AnalyticAt.div",
+    "AnalyticAt.hasFPowerSeriesAt",
+    "AnalyticAt.inv",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "AntitoneOn",
+    "Bool",
+    "Bool.false",
+    "Bool.true",
+    "BorelSpace.opensMeasurable",
+    "CStarAlgebra.toNormedAlgebra",
+    "CStarAlgebra.toNormedRing",
+    "CharP.cast_eq_zero",
+    "CharP.ofCharZero",
+    "CharZero",
+    "CircleIntegrable._proof_1",
+    "Classical.byContradiction",
+    "Classical.not_not._simp_2",
+    "Classical.propDecidable",
+    "CommCStarAlgebra.toCStarAlgebra",
+    "CommCStarAlgebra.toNonUnitalCommCStarAlgebra",
+    "CommCStarAlgebra.toNormedCommRing",
+    "CommGroupWithZero",
+    "CommGroupWithZero.toDivisionCommMonoid",
+    "CommGroupWithZero.toGroupWithZero",
+    "CommMagma.toMul",
+    "CommMonoid",
+    "CommMonoid.toMonoid",
+    "CommRing.toCommMonoid",
+    "CommRing.toCommSemiring",
+    "CommRing.toNonAssocCommRing",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemigroup.toCommMagma",
+    "CommSemiring.toSemiring",
+    "CompactIccSpace.isCompact_Icc",
+    "Compl.compl",
+    "CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra",
+    "CompleteBooleanAlgebra.toCompleteLattice",
+    "CompleteLattice.toCompletePartialOrder",
+    "CompletePartialOrder.toPartialOrder",
+    "Complex",
+    "Complex.I",
+    "Complex.I_ne_zero",
+    "Complex.abs_im_le_norm",
+    "Complex.abs_re_le_norm",
+    "Complex.addCommGroup",
+    "Complex.addGroupWithOne",
+    "Complex.add_re",
+    "Complex.arg",
+    "Complex.arg_eq_pi_iff",
+    "Complex.arg_le_pi",
+    "Complex.arg_nonneg_iff",
+    "Complex.commRing",
+    "Complex.conj_I",
+    "Complex.conj_conj",
+    "Complex.conj_ofReal",
+    "Complex.conj_re",
+    "Complex.continuousWithinAt_log_of_re_neg_of_im_zero",
+    "Complex.continuous_conj",
+    "Complex.continuous_exp",
+    "Complex.continuous_im",
+    "Complex.continuous_ofReal",
+    "Complex.continuous_re",
+    "Complex.differentiable_exp",
+    "Complex.exp",
+    "Complex.exp_add",
+    "Complex.exp_conj",
+    "Complex.exp_eq_one_iff",
+    "Complex.exp_im",
+    "Complex.exp_log",
+    "Complex.exp_nat_mul",
+    "Complex.exp_ne_zero",
+    "Complex.exp_ne_zero._simp_1",
+    "Complex.exp_neg",
+    "Complex.exp_periodic",
+    "Complex.exp_pi_mul_I",
+    "Complex.exp_two_pi_mul_I",
+    "Complex.exp_zero",
+    "Complex.ext",
+    "Complex.hasDerivAt_exp",
+    "Complex.hasDerivAt_log",
+    "Complex.im",
+    "Complex.imCLM",
+    "Complex.instAdd",
+    "Complex.instAddCommMonoid",
+    "Complex.instCharZero",
+    "Complex.instCommSemiring",
+    "Complex.instCompleteSpace",
+    "Complex.instDecidableEq",
+    "Complex.instDenselyNormedField",
+    "Complex.instDivInvMonoid",
+    "Complex.instField",
+    "Complex.instIntCast",
+    "Complex.instInv",
+    "Complex.instMul",
+    "Complex.instNatCast",
+    "Complex.instNeg",
+    "Complex.instNonUnitalCommRing",
+    "Complex.instNontrivial",
+    "Complex.instNorm",
+    "Complex.instNormedAddCommGroup",
+    "Complex.instNormedField",
+    "Complex.instOne",
+    "Complex.instProperSpace",
+    "Complex.instRCLike",
+    "Complex.instRatCast",
+    "Complex.instRing",
+    "Complex.instSemiring",
+    "Complex.instStarRing",
+    "Complex.instSub",
+    "Complex.instT2Space",
+    "Complex.instZero",
+    "Complex.integral_boundary_rect_eq_zero_of_continuousOn_of_differentiableOn",
+    "Complex.inv_im",
+    "Complex.inv_re",
+    "Complex.isOpen_slitPlane",
+    "Complex.log",
+    "Complex.log_conj",
+    "Complex.log_im",
+    "Complex.log_im_le_pi",
+    "Complex.log_one",
+    "Complex.log_re",
+    "Complex.mem_slitPlane_iff",
+    "Complex.mk",
+    "Complex.mul_im",
+    "Complex.mul_re",
+    "Complex.natCast_re",
+    "Complex.neg_im",
+    "Complex.neg_pi_lt_log_im",
+    "Complex.neg_re",
+    "Complex.normSq",
+    "Complex.normSq_apply",
+    "Complex.normSq_eq_norm_sq",
+    "Complex.normSq_pos",
+    "Complex.norm_I",
+    "Complex.norm_conj",
+    "Complex.norm_div",
+    "Complex.norm_exp",
+    "Complex.norm_mul",
+    "Complex.norm_real",
+    "Complex.ofReal",
+    "Complex.ofRealCLM",
+    "Complex.ofReal_div",
+    "Complex.ofReal_exp",
+    "Complex.ofReal_im",
+    "Complex.ofReal_inj._simp_1",
+    "Complex.ofReal_inv",
+    "Complex.ofReal_log",
+    "Complex.ofReal_mul",
+    "Complex.ofReal_mul._simp_1",
+    "Complex.ofReal_neg",
+    "Complex.ofReal_one",
+    "Complex.ofReal_pow",
+    "Complex.ofReal_re",
+    "Complex.ofReal_sub",
+    "Complex.ofReal_zero",
+    "Complex.one_im",
+    "Complex.one_re",
+    "Complex.ratCast_re",
+    "Complex.re",
+    "Complex.reAddGroupHom",
+    "Complex.reCLM",
+    "Complex.reProdIm",
+    "Complex.re_add_im",
+    "Complex.re_le_norm",
+    "Complex.slitPlane",
+    "Complex.slitPlane_arg_ne_pi",
+    "Complex.slitPlane_ne_zero",
+    "Complex.sub_im",
+    "Complex.sub_re",
+    "Complex.zero_im",
+    "Complex.zero_re",
+    "ConditionallyCompleteLinearOrder.toCompactIccSpace",
+    "ConnectedSpace.toPreconnectedSpace",
+    "Continuous",
+    "Continuous.abs",
+    "Continuous.add_const",
+    "Continuous.cexp",
+    "Continuous.comp",
+    "Continuous.comp'",
+    "Continuous.comp_continuousOn",
+    "Continuous.comp_continuousOn'",
+    "Continuous.const_add",
+    "Continuous.const_mul",
+    "Continuous.continuousAt",
+    "Continuous.continuousOn",
+    "Continuous.continuousWithinAt",
+    "Continuous.fun_pow",
+    "Continuous.fun_sub",
+    "Continuous.intervalIntegrable",
+    "Continuous.mul",
+    "Continuous.norm",
+    "Continuous.pow",
+    "Continuous.tendsto",
+    "ContinuousAt",
+    "ContinuousAt.comp",
+    "ContinuousAt.comp_continuousWithinAt",
+    "ContinuousAt.continuousWithinAt",
+    "ContinuousAt.eventually_ne",
+    "ContinuousAt.fun_neg",
+    "ContinuousAt.tendsto",
+    "ContinuousLinearMap",
+    "ContinuousLinearMap.funLike",
+    "ContinuousLinearMap.hasDerivAt",
+    "ContinuousLinearMap.hasFDerivAt",
+    "ContinuousLinearMap.hasSum",
+    "ContinuousLinearMap.intervalIntegral_comp_comm",
+    "ContinuousLinearMap.toLinearMap",
+    "ContinuousLinearMap.toSpanSingleton",
+    "ContinuousMultilinearMap",
+    "ContinuousMultilinearMap.funLike",
+    "ContinuousMultilinearMap.hasOpNorm'",
+    "ContinuousOn",
+    "ContinuousOn.add",
+    "ContinuousOn.cexp",
+    "ContinuousOn.comp",
+    "ContinuousOn.comp_continuous",
+    "ContinuousOn.const_add",
+    "ContinuousOn.const_mul",
+    "ContinuousOn.fun_neg",
+    "ContinuousOn.intervalIntegrable",
+    "ContinuousOn.intervalIntegrable_of_Icc",
+    "ContinuousOn.inv₀",
+    "ContinuousOn.lowerSemicontinuousOn",
+    "ContinuousOn.mono",
+    "ContinuousOn.mul",
+    "ContinuousOn.mul_const",
+    "ContinuousOn.neg",
+    "ContinuousOn.rexp",
+    "ContinuousSMul",
+    "ContinuousWithinAt",
+    "ContinuousWithinAt.comp",
+    "ContinuousWithinAt.congr_of_eventuallyEq",
+    "ContinuousWithinAt.continuousAt",
+    "ContinuousWithinAt.div",
+    "ContinuousWithinAt.mem_closure",
+    "ContinuousWithinAt.mono",
+    "ContinuousWithinAt.pow",
+    "ContinuousWithinAt.tendsto",
+    "Convex",
+    "Convex.exists_forall_hasDerivWithinAt",
+    "Convex.image_sub_le_mul_sub_of_deriv_le",
+    "Convex.linear_preimage",
+    "Convex.mul_sub_le_image_sub_of_le_deriv",
+    "Convex.norm_image_sub_le_of_norm_hasDerivWithin_le",
+    "DFunLike.coe",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.casesOn",
+    "Decidable.decide",
+    "DenselyNormedField.toNontriviallyNormedField",
+    "DenselyNormedField.toNormedField",
+    "Derivation",
+    "Derivation.instFunLike",
+    "Differentiable",
+    "Differentiable.analyticAt",
+    "Differentiable.cexp",
+    "Differentiable.comp_differentiableOn",
+    "Differentiable.continuous",
+    "Differentiable.differentiableAt",
+    "Differentiable.differentiableOn",
+    "DifferentiableAt",
+    "DifferentiableAt.add",
+    "DifferentiableAt.comp",
+    "DifferentiableAt.congr_of_eventuallyEq",
+    "DifferentiableAt.const_sub",
+    "DifferentiableAt.continuousAt",
+    "DifferentiableAt.differentiableWithinAt",
+    "DifferentiableAt.div",
+    "DifferentiableAt.hasDerivAt",
+    "DifferentiableAt.inv",
+    "DifferentiableAt.mul",
+    "DifferentiableAt.pow",
+    "DifferentiableAt.sub_const",
+    "DifferentiableOn",
+    "DifferentiableOn.analyticAt",
+    "DifferentiableOn.const_mul",
+    "DifferentiableOn.continuousOn",
+    "DifferentiableOn.differentiableAt",
+    "DifferentiableOn.hasFPowerSeriesOnBall",
+    "DifferentiableOn.mono",
+    "DifferentiableOn.mul",
+    "DifferentiableWithinAt",
+    "Dist.dist",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DistribMulAction.toDistribSMul",
+    "DistribMulActionSemiHomClass.toAddMonoidHomClass",
+    "DistribSMul.toSMulZeroClass",
+    "DivInvMonoid.toDiv",
+    "DivInvMonoid.toInv",
+    "DivInvMonoid.toMonoid",
+    "DivInvOneMonoid.toDivInvMonoid",
+    "DivInvOneMonoid.toInvOneClass",
+    "DivisionCommMonoid.toDivisionMonoid",
+    "DivisionMonoid.toDivInvMonoid",
+    "DivisionMonoid.toDivInvOneMonoid",
+    "DivisionRing.isSimpleRing",
+    "DivisionRing.toDivInvMonoid",
+    "DivisionRing.toDivisionSemiring",
+    "DivisionRing.toRatCast",
+    "DivisionRing.toRing",
+    "DivisionSemiring.toGroupWithZero",
+    "DivisionSemiring.toNNRatAlgebra",
+    "DivisionSemiring.toSemiring",
+    "EDist.edist",
+    "EMetricSpace.metrizableSpace",
+    "EMetricSpace.toPseudoEMetricSpace",
+    "EMetricSpace.toWeakEMetricSpace",
+    "ENNReal",
+    "ENNReal.coe_lt_coe",
+    "ENNReal.coe_pos",
+    "ENNReal.instPartialOrder",
+    "ENNReal.instZero",
+    "ENNReal.ofNNReal",
+    "ENorm.enorm",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.casesOn",
+    "Eq.ge",
+    "Eq.le",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Eq.trans_lt",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.choose",
+    "Exists.choose_spec",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Field",
+    "Field.henselian",
+    "Field.toCommRing",
+    "Field.toDivisionRing",
+    "Field.toSemifield",
+    "Filter",
+    "Filter.Eventually",
+    "Filter.Eventually.and",
+    "Filter.Eventually.mono",
+    "Filter.Eventually.of_forall",
+    "Filter.Eventually.self_of_nhds",
+    "Filter.EventuallyEq",
+    "Filter.Ici_mem_atTop",
+    "Filter.Ioi_mem_atTop",
+    "Filter.Tendsto",
+    "Filter.Tendsto.comp",
+    "Filter.Tendsto.congr'",
+    "Filter.Tendsto.const_mul_atTop",
+    "Filter.Tendsto.div",
+    "Filter.Tendsto.eventually",
+    "Filter.Tendsto.eventually_const_lt",
+    "Filter.Tendsto.eventually_lt_const",
+    "Filter.Tendsto.inv₀",
+    "Filter.Tendsto.mul",
+    "Filter.Tendsto.pow",
+    "Filter.Tendsto.sub",
+    "Filter.Tendsto.sub_const",
+    "Filter.atBot",
+    "Filter.atTop",
+    "Filter.atTop_neBot",
+    "Filter.eventually_atTop",
+    "Filter.eventually_atTop._simp_2",
+    "Filter.instMembership",
+    "Filter.inter_mem",
+    "Filter.mp_mem",
+    "Filter.tendsto_atTop_mono'",
+    "Filter.tendsto_id",
+    "Filter.tendsto_neg_atTop_iff",
+    "Filter.tendsto_neg_atTop_iff._simp_1",
+    "Filter.univ_mem'",
+    "Fin",
+    "Fin.fintype",
+    "Finset",
+    "Finset.HasAntidiagonal.antidiagonal",
+    "Finset.HasAntidiagonal.mem_antidiagonal",
+    "Finset.Nat.instHasAntidiagonal",
+    "Finset.Nat.sum_antidiagonal_eq_sum_range_succ",
+    "Finset.card",
+    "Finset.card_erase_le",
+    "Finset.card_range",
+    "Finset.erase",
+    "Finset.erase_insert_of_ne",
+    "Finset.erase_singleton",
+    "Finset.eventually_all",
+    "Finset.instEmptyCollection",
+    "Finset.instInsert",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.mem_erase",
+    "Finset.mem_erase._simp_1",
+    "Finset.mem_range",
+    "Finset.mem_range._simp_1",
+    "Finset.prod",
+    "Finset.prod_const_one",
+    "Finset.range",
+    "Finset.range_add_one",
+    "Finset.range_mono",
+    "Finset.sum",
+    "Finset.sum_congr",
+    "Finset.sum_const",
+    "Finset.sum_eq_zero",
+    "Finset.sum_insert",
+    "Finset.sum_le_sum",
+    "Finset.sum_le_sum_of_subset_of_nonneg",
+    "Finset.sum_mul",
+    "Finset.sum_nonneg",
+    "Finset.sum_pos'",
+    "Finset.sum_range_add",
+    "Finset.sum_range_succ",
+    "Finset.univ",
+    "FloorRing.toFloorSemiring",
+    "FloorSemiring.instCharZero",
+    "FormalMultilinearSeries",
+    "FormalMultilinearSeries.apply_eq_prod_smul_coeff",
+    "FormalMultilinearSeries.coeff",
+    "FormalMultilinearSeries.coeff_ofScalars",
+    "FormalMultilinearSeries.fslope",
+    "FormalMultilinearSeries.le_radius_of_summable_norm",
+    "FormalMultilinearSeries.norm_apply_eq_norm_coef",
+    "FormalMultilinearSeries.ofScalars",
+    "FormalMultilinearSeries.ofScalars_apply_eq",
+    "FormalMultilinearSeries.radius",
+    "FormalMultilinearSeries.summable_norm_apply",
+    "FunLike",
+    "Function.comp",
+    "GE.ge",
+    "GT.gt",
+    "GroupWithZero",
+    "GroupWithZero.toDivInvMonoid",
+    "GroupWithZero.toDivisionMonoid",
+    "GroupWithZero.toMonoidWithZero",
+    "GroupWithZero.toNontrivial",
+    "HAdd.hAdd",
+    "HDiv.hDiv",
+    "HEq",
+    "HEq.refl",
+    "HMul.hMul",
+    "HPow",
+    "HPow.hPow",
+    "HSMul.hSMul",
+    "HSub.hSub",
+    "HasDerivAt",
+    "HasDerivAt.add",
+    "HasDerivAt.add_const",
+    "HasDerivAt.comp",
+    "HasDerivAt.comp_ofReal",
+    "HasDerivAt.congr_of_eventuallyEq",
+    "HasDerivAt.congr_simp",
+    "HasDerivAt.const_add",
+    "HasDerivAt.const_sub",
+    "HasDerivAt.continuousAt",
+    "HasDerivAt.deriv",
+    "HasDerivAt.differentiableAt",
+    "HasDerivAt.div",
+    "HasDerivAt.hasDerivWithinAt",
+    "HasDerivAt.hasFDerivAt",
+    "HasDerivAt.inv",
+    "HasDerivAt.mul",
+    "HasDerivAt.mul_const",
+    "HasDerivAt.neg",
+    "HasDerivAt.real_of_complex",
+    "HasDerivAt.sub_const",
+    "HasDerivAt.unique",
+    "HasDerivWithinAt",
+    "HasDerivWithinAt.hasDerivAt",
+    "HasDistribNeg.toInvolutiveNeg",
+    "HasFDerivAt.comp_hasDerivAt",
+    "HasFDerivAt.hasFDerivWithinAt",
+    "HasFPowerSeriesAt",
+    "HasFPowerSeriesAt._proof_1",
+    "HasFPowerSeriesAt._proof_2",
+    "HasFPowerSeriesAt.analyticAt",
+    "HasFPowerSeriesAt.congr",
+    "HasFPowerSeriesAt.differentiableAt",
+    "HasFPowerSeriesAt.eq_formalMultilinearSeries",
+    "HasFPowerSeriesAt.has_fpower_series_dslope_fslope",
+    "HasFPowerSeriesOnBall",
+    "HasFPowerSeriesOnBall.hasFPowerSeriesAt",
+    "HasFPowerSeriesOnBall.hasSum",
+    "HasFPowerSeriesOnBall.mk",
+    "HasFPowerSeriesOnBall.r_le",
+    "HasFPowerSeriesOnBall.r_pos",
+    "HasSolidNorm.orderClosedTopology",
+    "HasSum",
+    "HasSum.congr_fun",
+    "HasSum.map",
+    "HasSum.mul_right",
+    "HasSum.sub",
+    "HasSum.summable",
+    "HasSum.tendsto_sum_nat",
+    "HasSum.tsum_eq",
+    "HasSum.unique",
+    "HenselianLocalRing.toIsLocalRing",
+    "Ico_mem_nhdsGE",
+    "Iff",
+    "Iff.mp",
+    "Iff.mpr",
+    "InnerProductSpace.toNormedSpace",
+    "Insert.insert",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.cast",
+    "Int.cast_lt._simp_1",
+    "Int.cast_negSucc._simp_1",
+    "Int.cast_one",
+    "Int.cast_zero",
+    "Int.instAdd",
+    "Int.instDecidableEq",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSub",
+    "Int.lt_or_gt_of_ne",
+    "Int.natCast_add",
+    "Int.natCast_nonneg",
+    "Int.natCast_succ",
+    "Int.negOfNat",
+    "Int.negSucc",
+    "Int.ofNat",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "Inter.inter",
+    "Inv.inv",
+    "InvOneClass.toInv",
+    "InvOneClass.toOne",
+    "InvolutiveNeg.toNeg",
+    "IsBoundedSMul.continuousSMul",
+    "IsBoundedSMul.toUniformContinuousConstSMul",
+    "IsCancelMulZero.toIsLeftCancelMulZero",
+    "IsCancelMulZero.toIsRightCancelMulZero",
+    "IsClosed.closure_eq",
+    "IsCompact",
+    "IsCompact.diff",
+    "IsCompact.exists_bound_of_continuousOn",
+    "IsCompact.exists_isMinOn",
+    "IsCompact.inter_right",
+    "IsDomain.of_isSimpleRing",
+    "IsDomain.toIsCancelMulZero",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsLeftCancelAdd.addLeftStrictMono_of_addLeftMono",
+    "IsLocalMin",
+    "IsLocalMin.hasDerivAt_eq_zero",
+    "IsLocalMinOn",
+    "IsLocalMinOn.hasFDerivWithinAt_nonneg",
+    "IsLocalRing.toNontrivial",
+    "IsMinOn",
+    "IsModuleTopology.toContinuousSMul",
+    "IsOpen",
+    "IsOpen.eqOn_of_deriv_eq",
+    "IsOpen.mem_nhds",
+    "IsOpen.preimage",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsOrderedCancelAddMonoid.toAddLeftReflectLE",
+    "IsOrderedCancelAddMonoid.toIsCancelAdd",
+    "IsOrderedModule.toPosSMulMono",
+    "IsOrderedRing.toMulPosMono",
+    "IsOrderedRing.toPosMulMono",
+    "IsOrderedRing.toZeroLEOneClass",
+    "IsPrincipalIdealRing.of_isSimpleRing",
+    "IsRegularLocalRing.instOfIsLocalRingOfIsDomainOfIsPrincipalIdealRing",
+    "IsRegularLocalRing.toIsLocalRing",
+    "IsRightCancelAdd.addRightReflectLE_of_addRightReflectLT",
+    "IsRightCancelAdd.addRightStrictMono_of_addRightMono",
+    "IsScalarTower.right",
+    "IsSemitopologicalRing.toContinuousNeg",
+    "IsSemitopologicalRing.toIsSemitopologicalSemiring",
+    "IsSemitopologicalSemiring.toContinuousAdd",
+    "IsSemitopologicalSemiring.toSeparatelyContinuousMul",
+    "IsStrictOrderedRing.toIsOrderedCancelAddMonoid",
+    "IsStrictOrderedRing.toMulPosStrictMono",
+    "IsStrictOrderedRing.toPosMulStrictMono",
+    "IsStrictOrderedRing.toZeroLEOneClass",
+    "IsTopologicalAddGroup.toContinuousAdd",
+    "IsTopologicalAddGroup.to_continuousSub",
+    "IsTopologicalDivisionRing.toContinuousInv₀",
+    "IsTopologicalDivisionRing.toIsTopologicalRing",
+    "IsTopologicalRing",
+    "IsTopologicalRing.toIsSemitopologicalRing",
+    "IsTopologicalRing.toIsTopologicalSemiring",
+    "IsTopologicalSemiring.toContinuousMul",
+    "IsTopologicalSemiring.toIsModuleTopology",
+    "LE",
+    "LE.le",
+    "LE.le.trans",
+    "LE.le.trans_eq",
+    "LE.le.trans_lt",
+    "LT.lt",
+    "LT.lt.le",
+    "LT.lt.ne",
+    "LT.lt.ne'",
+    "LT.lt.not_ge",
+    "LT.lt.trans",
+    "LT.lt.trans_le",
+    "Lattice.toSemilatticeInf",
+    "Lattice.toSemilatticeSup",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "Left.nonneg_neg_iff._simp_1",
+    "LinearMap",
+    "LinearMap.instFunLike",
+    "LinearMap.semilinearMapClass",
+    "LinearOrder",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "LinearOrderedSemiField.toDenselyOrdered",
+    "List",
+    "List.below",
+    "List.brecOn",
+    "List.casesOn",
+    "List.cons",
+    "List.ctorIdx",
+    "List.instDecidableEqNil",
+    "List.instMembership",
+    "List.length",
+    "List.length_cons",
+    "List.length_eq_zero_iff._simp_1",
+    "List.length_map",
+    "List.map",
+    "List.map_cons",
+    "List.map_nil",
+    "List.mem_cons._simp_1",
+    "List.nil",
+    "List.rec",
+    "LowerSemicontinuousOn.isCompact_inter_preimage_Iic",
+    "Mathlib.Meta.NormNum.IsInt.neg_to_eq",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_isRat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNNRat.den_nz",
+    "Mathlib.Meta.NormNum.IsNNRat.of_raw",
+    "Mathlib.Meta.NormNum.IsNNRat.to_isNat",
+    "Mathlib.Meta.NormNum.IsNNRat.to_isRat",
+    "Mathlib.Meta.NormNum.IsNNRat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_isNNRat",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsRat.den_nz",
+    "Mathlib.Meta.NormNum.IsRat.of_raw",
+    "Mathlib.Meta.NormNum.IsRat.to_isInt",
+    "Mathlib.Meta.NormNum.IsRat.to_isNNRat",
+    "Mathlib.Meta.NormNum.IsRat.to_raw_eq",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne'",
+    "Mathlib.Meta.NormNum.instAtLeastTwo",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_lt_true",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isNNRat_div",
+    "Mathlib.Meta.NormNum.isNNRat_inv_pos",
+    "Mathlib.Meta.NormNum.isNNRat_lt_true",
+    "Mathlib.Meta.NormNum.isNNRat_mul",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_le_false",
+    "Mathlib.Meta.NormNum.isNat_le_true",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.NormNum.isRat_add",
+    "Mathlib.Meta.NormNum.isRat_le_true",
+    "Mathlib.Meta.NormNum.isRat_neg",
+    "Mathlib.Meta.Positivity.pos_of_isNat",
+    "Mathlib.Tactic.CancelDenoms.add_subst",
+    "Mathlib.Tactic.CancelDenoms.div_subst",
+    "Mathlib.Tactic.CancelDenoms.mul_subst",
+    "Mathlib.Tactic.CancelDenoms.neg_subst",
+    "Mathlib.Tactic.CancelDenoms.sub_subst",
+    "Mathlib.Tactic.FieldSimp.NF.atom_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.cons",
+    "Mathlib.Tactic.FieldSimp.NF.cons_eq_div_of_eq_div",
+    "Mathlib.Tactic.FieldSimp.NF.cons_eq_div_of_eq_div'",
+    "Mathlib.Tactic.FieldSimp.NF.cons_ne_zero",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval₁",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval₂",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval₃",
+    "Mathlib.Tactic.FieldSimp.NF.eval",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_eq_eval_of_eq_of_eq",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_mul_eval",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_mul_eval_cons_neg",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_of_pow_eq_zero",
+    "Mathlib.Tactic.FieldSimp.NF.eval_mul_eval_cons",
+    "Mathlib.Tactic.FieldSimp.NF.eval_mul_eval_cons_zero",
+    "Mathlib.Tactic.FieldSimp.NF.inv_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₁",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₂",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₃",
+    "Mathlib.Tactic.FieldSimp.NF.one_div_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.one_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.pow_eq_eval",
+    "Mathlib.Tactic.FieldSimp.eq_div_of_eq_one_of_subst",
+    "Mathlib.Tactic.FieldSimp.eq_div_of_subst",
+    "Mathlib.Tactic.FieldSimp.eq_eq_cancel_eq",
+    "Mathlib.Tactic.FieldSimp.eq_mul_of_eq_eq_eq_mul",
+    "Mathlib.Tactic.FieldSimp.subst_add",
+    "Mathlib.Tactic.FieldSimp.subst_sub",
+    "Mathlib.Tactic.FieldSimp.zpow'",
+    "Mathlib.Tactic.FieldSimp.zpow'_ofNat",
+    "Mathlib.Tactic.FieldSimp.zpow'_one",
+    "Mathlib.Tactic.Linarith.add_lt_of_le_of_neg",
+    "Mathlib.Tactic.Linarith.add_lt_of_neg_of_le",
+    "Mathlib.Tactic.Linarith.add_neg",
+    "Mathlib.Tactic.Linarith.add_nonpos",
+    "Mathlib.Tactic.Linarith.eq_of_not_lt_of_not_gt",
+    "Mathlib.Tactic.Linarith.le_of_le_of_eq",
+    "Mathlib.Tactic.Linarith.lt_irrefl",
+    "Mathlib.Tactic.Linarith.lt_of_eq_of_lt",
+    "Mathlib.Tactic.Linarith.lt_of_lt_of_eq",
+    "Mathlib.Tactic.Linarith.mul_neg",
+    "Mathlib.Tactic.Linarith.mul_nonpos",
+    "Mathlib.Tactic.Linarith.sub_neg_of_lt",
+    "Mathlib.Tactic.Linarith.sub_nonpos_of_le",
+    "Mathlib.Tactic.Linarith.without_one_mul",
+    "Mathlib.Tactic.Linarith.zero_lt_one",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.atom_pf'",
+    "Mathlib.Tactic.Ring.Common.div_congr",
+    "Mathlib.Tactic.Ring.Common.div_pf",
+    "Mathlib.Tactic.Ring.Common.inv_congr",
+    "Mathlib.Tactic.Ring.Common.inv_mul",
+    "Mathlib.Tactic.Ring.Common.inv_single",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_prod_atom",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Mathlib.Tactic.RingNF.add_assoc_rev",
+    "Mathlib.Tactic.RingNF.mul_assoc_rev",
+    "Mathlib.Tactic.RingNF.nat_rawCast_1",
+    "Mathlib.Tactic.RingNF.nnrat_rawCast",
+    "Max.max",
+    "MeasureTheory.Measure",
+    "MeasureTheory.Measure.instFunLike",
+    "MeasureTheory.Measure.instOuterMeasureClass",
+    "MeasureTheory.Measure.restrict",
+    "MeasureTheory.MeasureSpace.toMeasurableSpace",
+    "MeasureTheory.MeasureSpace.volume",
+    "MeasureTheory.ae",
+    "MeasureTheory.ae_restrict_mem",
+    "Membership.mem",
+    "Metric.ball",
+    "Metric.ball_subset_closedBall",
+    "Metric.closedBall",
+    "Metric.closedBall_subset_ball",
+    "Metric.eball",
+    "Metric.eball_coe",
+    "Metric.eball_mem_nhds",
+    "Metric.eball_subset_eball",
+    "Metric.eventually_nhds_iff_ball",
+    "Metric.mem_ball._simp_1",
+    "Metric.mem_closedBall._simp_1",
+    "Metric.mem_eball",
+    "Metric.mem_eball._simp_1",
+    "MetricSpace.toEMetricSpace",
+    "MetricSpace.toPseudoMetricSpace",
+    "Min.min",
+    "Module",
+    "Module.Flat.isTorsionFree",
+    "Module.toDistribMulAction",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MonoidHomClass.toOneHomClass",
+    "MonoidWithZero",
+    "MonoidWithZero.toMonoid",
+    "MonoidWithZero.toMulZeroOneClass",
+    "MonoidWithZeroHom",
+    "MonoidWithZeroHom.funLike",
+    "MonoidWithZeroHom.monoidWithZeroHomClass",
+    "MonoidWithZeroHomClass",
+    "MonoidWithZeroHomClass.toMonoidHomClass",
+    "MonoidWithZeroHomClass.toZeroHomClass",
+    "MonotoneOn",
+    "Mul",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulPosReflectLE.toMulPosReflectLT",
+    "MulPosStrictMono.toMulPosReflectLE",
+    "MulZeroClass",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toMul",
+    "MulZeroClass.toZero",
+    "MulZeroClass.zero_mul",
+    "MulZeroOneClass",
+    "MulZeroOneClass.toMulOneClass",
+    "MulZeroOneClass.toMulZeroClass",
+    "MvPowerSeries.instAddCommGroup",
+    "MvPowerSeries.instAddCommMonoid",
+    "MvPowerSeries.instAddGroup",
+    "MvPowerSeries.instAlgebra",
+    "MvPowerSeries.instCommRing",
+    "MvPowerSeries.instCommSemiring",
+    "MvPowerSeries.instInv",
+    "MvPowerSeries.instModule",
+    "MvPowerSeries.instMul",
+    "MvPowerSeries.instOne",
+    "MvPowerSeries.instSemiring",
+    "MvPowerSeries.instZero",
+    "NNNorm.nnnorm",
+    "NNNorm.toENorm",
+    "NNRat",
+    "NNRat.instSemifield",
+    "NNRat.rawCast",
+    "NNReal",
+    "NNReal.abs_eq",
+    "NNReal.instPartialOrder",
+    "NNReal.instZero",
+    "NNReal.toReal",
+    "NPow.toPow",
+    "NSMul.toSMul",
+    "Nat",
+    "Nat.AtLeastTwo",
+    "Nat.abs_ofNat",
+    "Nat.add_eq_zero_iff._simp_1",
+    "Nat.add_sub_of_le",
+    "Nat.ble",
+    "Nat.casesAuxOn",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.cast_add._simp_1",
+    "Nat.cast_add_one",
+    "Nat.cast_add_one_ne_zero",
+    "Nat.cast_inj._simp_1",
+    "Nat.cast_le._simp_1",
+    "Nat.cast_mul",
+    "Nat.cast_nonneg",
+    "Nat.cast_nonneg'",
+    "Nat.cast_one",
+    "Nat.cast_pos'",
+    "Nat.cast_succ",
+    "Nat.cast_zero",
+    "Nat.choose",
+    "Nat.choose_symm_add",
+    "Nat.ctorIdx",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.exists_eq_succ_of_ne_zero",
+    "Nat.factorial",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCanonicallyOrderedAdd",
+    "Nat.instCommSemiring",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instIsOrderedCancelAddMonoid",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMonoid",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNoMaxOrder",
+    "Nat.instNontrivial",
+    "Nat.instOne",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.instSuccAddOrder",
+    "Nat.le_of_not_lt",
+    "Nat.lt_irrefl",
+    "Nat.lt_of_not_ge",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.mono_cast",
+    "Nat.mul",
+    "Nat.not_le_of_lt",
+    "Nat.ofNat_pos._simp_1",
+    "Nat.one_le_iff_ne_zero",
+    "Nat.rawCast",
+    "Nat.rec",
+    "Nat.recAux",
+    "Nat.sub_add_cancel",
+    "Nat.succ",
+    "Nat.succ_ne_zero",
+    "Ne",
+    "Ne.symm",
+    "NeZero.one",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NoZeroDivisors",
+    "NonAssocCommRing.toNonAssocRing",
+    "NonAssocRing.toAddCommGroupWithOne",
+    "NonAssocRing.toNonUnitalNonAssocRing",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toMulZeroOneClass",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalCStarAlgebra.toNormedSpace",
+    "NonUnitalCommCStarAlgebra.toNonUnitalCStarAlgebra",
+    "NonUnitalCommRing.toNonUnitalCommSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalCommSemiring.toCommSemigroup",
+    "NonUnitalCommSemiring.toNonUnitalSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocCommSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocCommSemiring.toCommMagma",
+    "NonUnitalNonAssocRing.toAddCommGroup",
+    "NonUnitalNonAssocRing.toHasDistribNeg",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toAddCommMonoid",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "NonUnitalNonAssocSemiring.toMulZeroClass",
+    "NonUnitalNormedCommRing.toNonUnitalNormedRing",
+    "NonUnitalNormedRing.toNonUnitalSeminormedRing",
+    "NonUnitalNormedRing.toNormedAddCommGroup",
+    "NonUnitalRingHomClass.toMulHomClass",
+    "NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing",
+    "NonUnitalSeminormedRing.toSeminormedAddCommGroup",
+    "NonUnitalSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalSemiring.toSemigroupWithZero",
+    "Nontrivial",
+    "NontriviallyNormedField",
+    "NontriviallyNormedField.toNormedField",
+    "Norm.norm",
+    "NormMulClass.toNoZeroDivisors",
+    "NormOneClass.norm_one",
+    "NormedAddCommGroup",
+    "NormedAddCommGroup.toAddCommGroup",
+    "NormedAddCommGroup.toMetricSpace",
+    "NormedAddCommGroup.toNorm",
+    "NormedAddCommGroup.toNormedAddGroup",
+    "NormedAddCommGroup.toSeminormedAddCommGroup",
+    "NormedAddGroup.toAddGroup",
+    "NormedAddGroup.toNorm",
+    "NormedAddGroup.toSeminormedAddGroup",
+    "NormedAlgebra.toAlgebra",
+    "NormedAlgebra.toNormedSpace",
+    "NormedCommRing.toNonUnitalNormedCommRing",
+    "NormedCommRing.toNormedRing",
+    "NormedCommRing.toSeminormedCommRing",
+    "NormedDivisionRing.toDivisionRing",
+    "NormedDivisionRing.toNorm",
+    "NormedDivisionRing.toNormMulClass",
+    "NormedDivisionRing.toNormedRing",
+    "NormedDivisionRing.to_isTopologicalDivisionRing",
+    "NormedDivisionRing.to_normOneClass",
+    "NormedField.toField",
+    "NormedField.toMetricSpace",
+    "NormedField.toNorm",
+    "NormedField.toNormedCommRing",
+    "NormedField.toNormedDivisionRing",
+    "NormedField.toNormedSpace",
+    "NormedRing.toNonUnitalNormedRing",
+    "NormedRing.toRing",
+    "NormedRing.toSeminormedRing",
+    "NormedSpace",
+    "NormedSpace.complexToReal",
+    "NormedSpace.toIsBoundedSMul",
+    "NormedSpace.toModule",
+    "Not",
+    "Not.intro",
+    "OMA.S_arxiv_2609_11072.cauchyCoeff",
+    "OMA.S_arxiv_2609_11072.multipleZeta",
+    "OMA.S_arxiv_2609_11072.nestedSum",
+    "OMA.S_arxiv_2609_11072.normalizedPolylog",
+    "OMA.S_arxiv_2609_11072.polylogCoeff",
+    "OfNat.ofNat",
+    "One.toOfNat1",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "Order.lt_add_one_iff._simp_1",
+    "Order.lt_one_iff._simp_1",
+    "PartialOrder",
+    "PartialOrder.toPreorder",
+    "PathConnectedSpace.connectedSpace",
+    "Pi.instAdd",
+    "Pi.instDiv",
+    "Pi.instInv",
+    "Pi.instMul",
+    "Pi.instNeg",
+    "Pi.instOne",
+    "Pi.instPow",
+    "Pi.instZero",
+    "PosMulReflectLE.toPosMulReflectLT",
+    "PosMulStrictMono.toPosMulReflectLE",
+    "PowerSeries",
+    "PowerSeries.C",
+    "PowerSeries.X",
+    "PowerSeries.X_ne_zero",
+    "PowerSeries.coeff",
+    "PowerSeries.coeff_C_mul",
+    "PowerSeries.coeff_X_pow_mul",
+    "PowerSeries.coeff_X_pow_mul'",
+    "PowerSeries.coeff_derivative",
+    "PowerSeries.coeff_map",
+    "PowerSeries.coeff_mk",
+    "PowerSeries.coeff_monomial",
+    "PowerSeries.coeff_mul",
+    "PowerSeries.coeff_one",
+    "PowerSeries.coeff_succ_X_mul",
+    "PowerSeries.coeff_zero_X_mul",
+    "PowerSeries.coeff_zero_eq_constantCoeff",
+    "PowerSeries.constantCoeff",
+    "PowerSeries.constantCoeff_X",
+    "PowerSeries.constantCoeff_mk",
+    "PowerSeries.derivative",
+    "PowerSeries.ext",
+    "PowerSeries.instIsDomain",
+    "PowerSeries.inv_mul_cancel",
+    "PowerSeries.map",
+    "PowerSeries.map_X",
+    "PowerSeries.mk",
+    "PowerSeries.mk_one_mul_one_sub_eq_one",
+    "PowerSeries.mk_one_pow_eq_mk_choose_add",
+    "PowerSeries.monomial",
+    "PowerSeries.monomial_zero_eq_C",
+    "PowerSeries.mul_inv_cancel",
+    "PreconnectedSpace.isPreconnected_univ",
+    "Preorder",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.snd",
+    "ProperSpace.isCompact_closedBall",
+    "PseudoEMetricSpace.toEDist",
+    "PseudoEMetricSpace.toUniformSpace",
+    "PseudoEMetricSpace.toWeakPseudoEMetricSpace",
+    "PseudoMetricSpace.toDist",
+    "PseudoMetricSpace.toPseudoEMetricSpace",
+    "PseudoMetricSpace.toUniformSpace",
+    "RCLike.innerProductSpace",
+    "RCLike.instStarModuleReal",
+    "RCLike.norm_conj",
+    "RCLike.toDenselyNormedField",
+    "RCLike.toInnerProductSpaceReal",
+    "RCLike.toNormedAlgebra",
+    "Rat",
+    "Rat.addCommGroup",
+    "Rat.addCommMonoid",
+    "Rat.addGroup",
+    "Rat.cast",
+    "Rat.castHom",
+    "Rat.cast_add",
+    "Rat.cast_lt_natCast._simp_1",
+    "Rat.cast_mul",
+    "Rat.cast_natCast",
+    "Rat.cast_one",
+    "Rat.cast_pos",
+    "Rat.cast_pos._simp_1",
+    "Rat.cast_zero",
+    "Rat.commGroupWithZero",
+    "Rat.commRing",
+    "Rat.commSemiring",
+    "Rat.instAdd",
+    "Rat.instAddLeftMono",
+    "Rat.instCharZero",
+    "Rat.instDiv",
+    "Rat.instDivisionRing",
+    "Rat.instField",
+    "Rat.instIsStrictOrderedRing",
+    "Rat.instLE",
+    "Rat.instLT",
+    "Rat.instMul",
+    "Rat.instNatCast",
+    "Rat.instOfNat",
+    "Rat.instPartialOrder",
+    "Rat.instPosMulMono",
+    "Rat.instPowNat",
+    "Rat.instPreorder",
+    "Rat.instStarOrderedRing",
+    "Rat.instStarRing",
+    "Rat.instZeroLEOneClass",
+    "Rat.linearOrder",
+    "Rat.monoid",
+    "Rat.nontrivial",
+    "Rat.rawCast",
+    "Rat.semiring",
+    "Real",
+    "Real.add_one_le_exp",
+    "Real.borelSpace",
+    "Real.commRing",
+    "Real.decidableEq",
+    "Real.decidableLE",
+    "Real.decidableLT",
+    "Real.denselyNormedField",
+    "Real.exp",
+    "Real.exp_le_exp",
+    "Real.exp_le_one_iff",
+    "Real.exp_log",
+    "Real.exp_lt_one_iff",
+    "Real.exp_lt_one_iff._simp_1",
+    "Real.exp_neg",
+    "Real.exp_nonneg",
+    "Real.exp_pos",
+    "Real.exp_sub",
+    "Real.exp_zero",
+    "Real.instAdd",
+    "Real.instAddCommGroup",
+    "Real.instAddCommMonoid",
+    "Real.instAddCommSemigroup",
+    "Real.instAddGroup",
+    "Real.instAddLeftCancelSemigroup",
+    "Real.instAddMonoid",
+    "Real.instArchimedean",
+    "Real.instCommMonoid",
+    "Real.instCommSemiring",
+    "Real.instCompleteSpace",
+    "Real.instConditionallyCompleteLinearOrder",
+    "Real.instDivInvMonoid",
+    "Real.instDivisionRing",
+    "Real.instField",
+    "Real.instFloorRing",
+    "Real.instInhabited",
+    "Real.instIntCast",
+    "Real.instInv",
+    "Real.instIsDomain",
+    "Real.instIsOrderedAddMonoid",
+    "Real.instIsOrderedCancelAddMonoid",
+    "Real.instIsOrderedRing",
+    "Real.instIsStrictOrderedRing",
+    "Real.instLE",
+    "Real.instLT",
+    "Real.instMax",
+    "Real.instMin",
+    "Real.instMonoid",
+    "Real.instMonoidWithZero",
+    "Real.instMul",
+    "Real.instNatCast",
+    "Real.instNeg",
+    "Real.instNontrivial",
+    "Real.instOne",
+    "Real.instPathConnectedSpace",
+    "Real.instPreorder",
+    "Real.instRCLike",
+    "Real.instRatCast",
+    "Real.instRing",
+    "Real.instSemilatticeInf",
+    "Real.instSemilatticeSup",
+    "Real.instStarOrderedRing",
+    "Real.instSub",
+    "Real.instZero",
+    "Real.instZeroLEOneClass",
+    "Real.lattice",
+    "Real.le",
+    "Real.linearOrder",
+    "Real.locallyFinite_volume",
+    "Real.log",
+    "Real.log_exp",
+    "Real.log_lt_log",
+    "Real.log_pos",
+    "Real.measurableSpace",
+    "Real.measureSpace",
+    "Real.metricSpace",
+    "Real.norm",
+    "Real.norm_eq_abs",
+    "Real.norm_of_nonneg",
+    "Real.normedAddCommGroup",
+    "Real.normedCommRing",
+    "Real.normedField",
+    "Real.one_lt_exp_iff",
+    "Real.partialOrder",
+    "Real.pi",
+    "Real.pi_ne_zero._simp_1",
+    "Real.pi_nonneg",
+    "Real.pi_pos",
+    "Real.pseudoMetricSpace",
+    "Real.semiring",
+    "Real.sin",
+    "Real.sin_nonneg_of_nonneg_of_le_pi",
+    "Real.sin_pos_of_pos_of_lt_pi",
+    "Real.tendsto_exp_neg_atTop_nhds_zero",
+    "Real.tendsto_log_nhdsGT_zero",
+    "Real.tendsto_pow_mul_exp_neg_atTop_nhds_zero",
+    "Real.tendsto_tsum_powerSeries_nhdsWithin_lt",
+    "Right.add_pos_of_nonneg_of_pos",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toNonAssocRing",
+    "Ring.toSemiring",
+    "RingHom",
+    "RingHom.id",
+    "RingHom.instFunLike",
+    "RingHom.instRingHomClass",
+    "RingHomClass.toAddMonoidHomClass",
+    "RingHomClass.toLinearMapClassNNRat",
+    "RingHomClass.toMonoidWithZeroHomClass",
+    "RingHomClass.toNonUnitalRingHomClass",
+    "SDiff.sdiff",
+    "SMulCommClass.continuousConstSMul",
+    "SMulZeroClass.toSMul",
+    "Semifield.toCommGroupWithZero",
+    "Semifield.toCommSemiring",
+    "Semifield.toDivisionSemiring",
+    "Semigroup.toMul",
+    "SemigroupWithZero.toSemigroup",
+    "SemilatticeInf.toPartialOrder",
+    "SemilatticeSup.toPartialOrder",
+    "SemilinearMapClass.distribMulActionSemiHomClass",
+    "SemilinearMapClass.toAddHomClass",
+    "SeminormedAddCommGroup.toAddCommGroup",
+    "SeminormedAddCommGroup.toIsTopologicalAddGroup",
+    "SeminormedAddCommGroup.toNorm",
+    "SeminormedAddCommGroup.toPseudoMetricSpace",
+    "SeminormedAddCommGroup.toSeminormedAddGroup",
+    "SeminormedAddGroup.toAddGroup",
+    "SeminormedAddGroup.toNNNorm",
+    "SeminormedAddGroup.toNorm",
+    "SeminormedAddGroup.toPseudoMetricSpace",
+    "SeminormedCommRing.toNonUnitalSeminormedCommRing",
+    "SeminormedCommRing.toSeminormedRing",
+    "SeminormedRing.toNorm",
+    "SeminormedRing.toPseudoMetricSpace",
+    "SeminormedRing.toRing",
+    "Semiring",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toModule",
+    "Semiring.toMonoid",
+    "Semiring.toMonoidWithZero",
+    "Semiring.toNonAssocSemiring",
+    "SeparatelyContinuousMul.to_continuousSMul",
+    "Set",
+    "Set.EqOn",
+    "Set.Icc",
+    "Set.Icc_subset_Icc",
+    "Set.Icc_subset_Ici_self",
+    "Set.Ici",
+    "Set.Ico",
+    "Set.Iic",
+    "Set.Iio",
+    "Set.Ioc",
+    "Set.Ioc_subset_Icc_self",
+    "Set.Ioi",
+    "Set.Ioo",
+    "Set.MapsTo",
+    "Set.Nonempty",
+    "Set.ext",
+    "Set.instCompl",
+    "Set.instCompleteAtomicBooleanAlgebra",
+    "Set.instInter",
+    "Set.instLE",
+    "Set.instMembership",
+    "Set.instSDiff",
+    "Set.instSingletonSet",
+    "Set.mem_Icc._simp_1",
+    "Set.mem_Ici",
+    "Set.mem_Ici._simp_1",
+    "Set.mem_Ioc._simp_1",
+    "Set.mem_Ioi._simp_1",
+    "Set.mem_ofPred",
+    "Set.mem_preimage._simp_1",
+    "Set.mem_univ",
+    "Set.nonempty_Iio._simp_2",
+    "Set.ofPred",
+    "Set.preimage",
+    "Set.uIcc",
+    "Set.uIcc_of_le",
+    "Set.uIoc",
+    "Set.uIoc_of_le",
+    "Set.univ",
+    "SetLike.instMembership",
+    "Singleton.singleton",
+    "StarOrderedRing.toExistsAddOfLE",
+    "StarOrderedRing.toIsOrderedRing",
+    "Std.le_refl._simp_1",
+    "StrictAntiOn",
+    "StrictAntiOn.antitoneOn",
+    "StrictMonoOn",
+    "StrictMonoOn.monotoneOn",
+    "StrongDual",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toNeg",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubNegZeroMonoid.toSubNegMonoid",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Subtype.mk",
+    "Summable",
+    "Summable.add",
+    "Summable.congr",
+    "Summable.hasSum",
+    "Summable.le_tsum",
+    "Summable.mul_right",
+    "Summable.of_nonneg_of_le",
+    "Summable.of_norm",
+    "Summable.sum_add_tsum_nat_add",
+    "Summable.sum_le_tsum",
+    "SummationFilter",
+    "SummationFilter.instLeAtTopUnconditional",
+    "SummationFilter.instNeBotUnconditional",
+    "SummationFilter.unconditional",
+    "T5Space.toT1Space",
+    "T6Space.toT5Space",
+    "TopologicalSpace",
+    "TopologicalSpace.t2Space_of_metrizableSpace",
+    "Trans.trans",
+    "True",
+    "UniformContinuousConstSMul.instContinuousConstSMul",
+    "UniformSpace.toTopologicalSpace",
+    "Unit",
+    "Unit.unit",
+    "WeakEMetricSpace.toWeakPseudoEMetricSpace",
+    "WeakPseudoEMetricSpace.toEDist",
+    "Zero",
+    "Zero.toOfNat0",
+    "abs",
+    "abs_le",
+    "abs_lt",
+    "abs_mul",
+    "abs_neg",
+    "abs_of_neg",
+    "abs_of_nonneg",
+    "abs_of_pos",
+    "abs_zero",
+    "absurd",
+    "addRightReflectLE_of_addLeftReflectLE",
+    "add_comm",
+    "add_neg_le_iff_le_add._simp_1",
+    "add_pos",
+    "add_pos'",
+    "add_pos_of_pos_of_nonneg",
+    "add_sub_cancel_left",
+    "add_zero",
+    "and_false",
+    "and_self",
+    "antitoneOn_of_deriv_nonpos",
+    "apply_ite",
+    "cast",
+    "cauchyPowerSeries",
+    "cauchyPowerSeries_apply",
+    "circleIntegral",
+    "circleIntegral.eq_1",
+    "circleMap",
+    "closure",
+    "closure_ball",
+    "congr",
+    "congrArg",
+    "congrFun",
+    "congrFun'",
+    "congr_arg",
+    "congr_arg₂",
+    "continuousAt_clog",
+    "continuousOn_const",
+    "continuousOn_id",
+    "continuousOn_id'",
+    "continuousWithinAt_sdiff_self",
+    "continuous_const",
+    "continuous_id",
+    "continuous_id'",
+    "continuous_mul_const",
+    "continuous_norm",
+    "contravariant_lt_of_covariant_le",
+    "contravariant_swap_add_of_contravariant_add",
+    "convex_Icc",
+    "convex_Ici",
+    "convex_Ioo",
+    "covariant_swap_add_of_covariant_add",
+    "deriv",
+    "deriv_circleMap",
+    "deriv_const",
+    "deriv_one",
+    "dif_neg",
+    "dif_pos",
+    "differentiableAt_id",
+    "differentiableOn_const",
+    "differentiableOn_id",
+    "differentiable_id",
+    "dist_zero_right",
+    "dite",
+    "div_div_div_cancel_right₀",
+    "div_eq_iff",
+    "div_eq_mul_inv",
+    "div_le_div_iff₀",
+    "div_le_div_of_nonneg_left",
+    "div_le_div_of_nonneg_right",
+    "div_le_self",
+    "div_lt_iff₀",
+    "div_mul_cancel₀",
+    "div_mul_eq_mul_div",
+    "div_ne_zero",
+    "div_neg_of_neg_of_pos",
+    "div_neg_of_pos_of_neg",
+    "div_nonneg",
+    "div_one",
+    "div_pos",
+    "div_pow",
+    "div_self",
+    "dslope",
+    "dslope_of_ne",
+    "dslope_same",
+    "edist_eq_enorm_sub",
+    "edist_zero_right",
+    "enorm_eq_nnnorm",
+    "eq_comm",
+    "eq_false",
+    "eq_false'",
+    "eq_inv_mul_iff_mul_eq₀",
+    "eq_of_heq",
+    "eq_ratCast",
+    "eq_self",
+    "eq_true",
+    "false_or",
+    "forall_congr",
+    "funext",
+    "ge_iff_le._simp_1",
+    "gt_iff_lt._simp_1",
+    "half_lt_self",
+    "half_pos",
+    "hasDerivAt_add_const_iff._simp_1",
+    "hasDerivAt_const",
+    "hasDerivAt_id",
+    "hasSum_geometric_of_norm_lt_one",
+    "hasSum_ite_eq",
+    "hasSum_nat_add_iff'",
+    "id",
+    "if_neg",
+    "if_pos",
+    "imp_self._simp_1",
+    "implies_congr",
+    "implies_true",
+    "inf_of_le_left",
+    "inferInstance",
+    "instAddNat",
+    "instArchimedeanNat",
+    "instClosedIciTopology",
+    "instClosedIicTopology",
+    "instCommCStarAlgebraComplex",
+    "instCommSemiringNNRat",
+    "instDecidableEqBool",
+    "instDecidableEqNat",
+    "instDecidableEqRat",
+    "instDecidableNot",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instHAdd",
+    "instHDiv",
+    "instHMul",
+    "instHPow",
+    "instHSMul",
+    "instHSub",
+    "instHasSolidNormReal",
+    "instInhabitedNat",
+    "instInnerProductSpaceRealComplex",
+    "instIsBotZeroClass",
+    "instIsCancelMulZero",
+    "instIsDirectedOrder",
+    "instIsLeftCancelAddOfAddLeftReflectLE",
+    "instIsOrderedModule",
+    "instIsRightCancelAddOfAddRightReflectLE",
+    "instIsTopologicalAddGroupReal",
+    "instIsTopologicalDivisionRingReal",
+    "instIsTopologicalRingReal",
+    "instLENat",
+    "instLTNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instNeZeroNatHAdd_1",
+    "instNoMaxOrderOfNontrivial",
+    "instNoMinOrderOfNontrivial",
+    "instNoTopOrderOfNoMaxOrder",
+    "instNonemptyOfInhabited",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instOrderTopologyReal",
+    "instPosSMulStrictMono",
+    "instReflLe",
+    "instSeparatelyContinuousAddOfContinuousAdd",
+    "instStarRingReal",
+    "instSubNat",
+    "instT6SpaceOfMetrizableSpace",
+    "instTransEq",
+    "instTransEq_1",
+    "instTransLE",
+    "interior",
+    "interior_Ici'",
+    "interior_subset",
+    "intervalIntegral",
+    "intervalIntegral.integral_add_adjacent_intervals",
+    "intervalIntegral.integral_comp_sub_left",
+    "intervalIntegral.integral_congr",
+    "intervalIntegral.integral_const_mul",
+    "intervalIntegral.integral_mono_interval",
+    "intervalIntegral.integral_mono_on",
+    "intervalIntegral.integral_mul_const",
+    "intervalIntegral.integral_neg",
+    "intervalIntegral.integral_pos",
+    "intervalIntegral.integral_zero",
+    "intervalIntegral.norm_integral_le_of_norm_le_const",
+    "inv_anti₀",
+    "inv_div",
+    "inv_eq_one",
+    "inv_mul_cancel₀",
+    "inv_neg",
+    "inv_nonneg",
+    "inv_nonneg._simp_1",
+    "inv_one",
+    "inv_pos_of_pos",
+    "inv_pow",
+    "isClosed_Ici",
+    "isClosed_le",
+    "isOpen_compl_singleton",
+    "isOpen_iff_mem_nhds",
+    "isOpen_lt",
+    "isOpen_univ",
+    "isReduced_of_noZeroDivisors",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "iteratedDeriv",
+    "iteratedDeriv_succ'",
+    "le_abs_self",
+    "le_antisymm",
+    "le_div_iff₀",
+    "le_div_self",
+    "le_mul_of_one_le_left",
+    "le_mul_of_one_le_right",
+    "le_of_le_of_eq",
+    "le_of_lt",
+    "le_of_not_gt",
+    "le_of_tendsto",
+    "le_of_tendsto_of_tendsto",
+    "le_refl",
+    "le_rfl",
+    "le_trans",
+    "lt_add_iff_pos_right._simp_1",
+    "lt_min",
+    "lt_of_le_of_ne",
+    "lt_of_le_of_ne'",
+    "lt_of_lt_of_le",
+    "lt_of_mul_lt_mul_left",
+    "lt_of_mul_lt_mul_right",
+    "lt_of_not_ge",
+    "lt_or_eq_of_le",
+    "lt_self_iff_false._simp_1",
+    "map_add",
+    "map_mul",
+    "map_natCast",
+    "map_ne_zero",
+    "map_neg",
+    "map_one",
+    "map_pow",
+    "map_ratCast",
+    "map_sub",
+    "map_sum",
+    "map_zero",
+    "max_eq_right",
+    "measurableSet_Ioc",
+    "mem_ball_zero_iff",
+    "mem_closedBall_zero_iff",
+    "mem_posTangentConeAt_of_segment_subset",
+    "min_eq_left",
+    "min_le_left",
+    "min_le_right",
+    "mul_assoc",
+    "mul_comm",
+    "mul_div_assoc",
+    "mul_div_cancel₀",
+    "mul_div_mul_left",
+    "mul_eq_zero",
+    "mul_inv_cancel₀",
+    "mul_inv_rev",
+    "mul_le_mul_of_nonneg_left",
+    "mul_le_mul_of_nonneg_right",
+    "mul_le_of_le_one_left",
+    "mul_le_of_le_one_right",
+    "mul_left_cancel₀",
+    "mul_left_comm",
+    "mul_lt_mul_of_pos_right",
+    "mul_ne_zero",
+    "mul_neg",
+    "mul_neg_of_pos_of_neg",
+    "mul_nonneg",
+    "mul_nonneg_of_nonpos_of_nonpos",
+    "mul_nonpos_of_nonpos_of_nonneg",
+    "mul_one",
+    "mul_pos",
+    "mul_pos_iff_of_pos_left._simp_1",
+    "mul_pos_of_neg_of_neg",
+    "mul_pow",
+    "mul_right_cancel₀",
+    "mul_sub",
+    "ne_of_gt",
+    "neg_add",
+    "neg_add_rev",
+    "neg_eq_zero",
+    "neg_eq_zero._simp_1",
+    "neg_le_neg_iff",
+    "neg_mul",
+    "neg_ne_zero",
+    "neg_neg",
+    "neg_neg_of_pos",
+    "neg_nonneg",
+    "neg_pos",
+    "neg_zero",
+    "nhds",
+    "nhdsWithin",
+    "nhdsWithin_le_nhds",
+    "noConfusion_of_Nat",
+    "nonpos_iff_eq_zero._simp_1",
+    "norm_add_le",
+    "norm_div",
+    "norm_mul",
+    "norm_nonneg",
+    "norm_norm",
+    "norm_pos_iff",
+    "norm_pow",
+    "norm_sub_le",
+    "norm_sub_norm_le",
+    "norm_zero",
+    "not_false_eq_true",
+    "not_le._simp_1",
+    "not_lt",
+    "not_lt._simp_1",
+    "not_or._simp_2",
+    "not_true_eq_false",
+    "nsmul_eq_mul",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_div",
+    "one_le_pow₀",
+    "one_mul",
+    "one_ne_zero",
+    "one_ne_zero._simp_1",
+    "one_pos",
+    "one_pow",
+    "optParam",
+    "or_false",
+    "or_true",
+    "posTangentConeAt",
+    "pow_add",
+    "pow_le_one₀",
+    "pow_le_pow_left₀",
+    "pow_mul",
+    "pow_ne_zero",
+    "pow_nonneg",
+    "pow_one",
+    "pow_pos",
+    "pow_succ",
+    "pow_succ'",
+    "pow_two",
+    "pow_zero",
+    "propext",
+    "rfl",
+    "segment",
+    "segment_subset_Icc",
+    "self_mem_nhdsWithin",
+    "slope",
+    "slope_def_field",
+    "sq_nonneg",
+    "squeeze_zero'",
+    "squeeze_zero_norm'",
+    "starRingEnd",
+    "strictAntiOn_of_deriv_neg",
+    "strictMonoOn_of_deriv_pos",
+    "sub_add_cancel",
+    "sub_div",
+    "sub_eq_self",
+    "sub_eq_zero",
+    "sub_eq_zero_of_eq",
+    "sub_lt_self",
+    "sub_mul",
+    "sub_ne_zero",
+    "sub_neg",
+    "sub_neg._simp_1",
+    "sub_neg_eq_add",
+    "sub_nonneg",
+    "sub_nonpos",
+    "sub_pos",
+    "sub_self",
+    "sub_sub_cancel",
+    "sub_zero",
+    "summable_geometric_iff_norm_lt_one._simp_1",
+    "summable_geometric_of_lt_one",
+    "summable_nat_add_iff",
+    "summable_norm_sum_mul_antidiagonal_of_summable_norm",
+    "summable_of_sum_range_le",
+    "sup_of_le_right",
+    "tendsto_const_nhds",
+    "tendsto_finsetSum",
+    "tendsto_iff_norm_sub_tendsto_zero",
+    "tendsto_inv_atTop_zero",
+    "tendsto_nhdsWithin_iff",
+    "tendsto_norm_nhdsNE_zero",
+    "tendsto_pow_atTop_nhds_zero_of_lt_one",
+    "true_or",
+    "tsub_le_iff_right._simp_1",
+    "tsum",
+    "tsum_mul_tsum_eq_tsum_sum_antidiagonal_of_summable_norm",
+    "tsum_nonpos",
+    "zero_add",
+    "zero_div",
+    "zero_le",
+    "zero_le_one",
+    "zero_le_one._simp_1",
+    "zero_lt_one",
+    "zero_lt_one._simp_1",
+    "zero_pow",
+    "zero_sub"
+  ]
+}

@@ -1,0 +1,858 @@
+{
+  "proofId": "arxiv-2609.26201",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.Proof_arxiv_2609_26201.IsPeriodicOrbit",
+      "kind": "def",
+      "statement": "{α : Type u_1} → (α → α) → α → Prop",
+      "deps": []
+    },
+    {
+      "id": "OMA.Proof_arxiv_2609_26201.aperColor",
+      "kind": "def",
+      "statement": "{α : Type u_1} → (h : α → α) → (r x : α) → OMA.Proof_arxiv_2609_26201.orbRel h x r → ZMod 3",
+      "deps": [
+        "OMA.Proof_arxiv_2609_26201.orbRel"
+      ]
+    },
+    {
+      "id": "OMA.Proof_arxiv_2609_26201.aperColor_step",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} (h : α → α) (r x : α),\n  ¬OMA.Proof_arxiv_2609_26201.IsPeriodicOrbit h r →\n    ∀ (hrel : OMA.Proof_arxiv_2609_26201.orbRel h x r) (hrel_hx : OMA.Proof_arxiv_2609_26201.orbRel h (h x) r),\n      OMA.Proof_arxiv_2609_26201.aperColor h r (h x) hrel_hx ≠ OMA.Proof_arxiv_2609_26201.aperColor h r x hrel",
+      "deps": [
+        "OMA.Proof_arxiv_2609_26201.IsPeriodicOrbit",
+        "OMA.Proof_arxiv_2609_26201.aperColor",
+        "OMA.Proof_arxiv_2609_26201.orbRel"
+      ]
+    },
+    {
+      "id": "OMA.Proof_arxiv_2609_26201.compBase",
+      "kind": "def",
+      "statement": "{α : Type u_1} → (h : α → α) → Quotient (OMA.Proof_arxiv_2609_26201.orbSetoid h) → α",
+      "deps": [
+        "OMA.Proof_arxiv_2609_26201.orbSetoid"
+      ]
+    },
+    {
+      "id": "OMA.Proof_arxiv_2609_26201.compBase_apply_eq",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} (h : α → α) (x : α),\n  OMA.Proof_arxiv_2609_26201.compBase h ⟦h x⟧ = OMA.Proof_arxiv_2609_26201.compBase h ⟦x⟧",
+      "deps": [
+        "OMA.Proof_arxiv_2609_26201.compBase",
+        "OMA.Proof_arxiv_2609_26201.orbRel_apply",
+        "OMA.Proof_arxiv_2609_26201.orbSetoid"
+      ]
+    },
+    {
+      "id": "OMA.Proof_arxiv_2609_26201.compBase_mk_rel",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} (h : α → α) (x : α), OMA.Proof_arxiv_2609_26201.orbRel h x (OMA.Proof_arxiv_2609_26201.compBase h ⟦x⟧)",
+      "deps": [
+        "OMA.Proof_arxiv_2609_26201.compBase",
+        "OMA.Proof_arxiv_2609_26201.orbRel",
+        "OMA.Proof_arxiv_2609_26201.orbSetoid"
+      ]
+    },
+    {
+      "id": "OMA.Proof_arxiv_2609_26201.containment_criterion",
+      "kind": "theorem",
+      "statement": "∀ {X : Type} {u : Ultrafilter X} {P Q : Setoid X},\n  (∀ (x : X), {z | P x z} ∉ ↑u) →\n    OMA.S_arxiv_2609_26201.partitionFiber P u ⊆ OMA.S_arxiv_2609_26201.partitionFiber Q u →\n      ∀ {B : Set (Quotient Q)},\n        Quotient.mk Q ⁻¹' B ∈ ↑u → ∃ A, Quotient.mk P ⁻¹' A ∈ ↑u ∧ Quotient.mk P ⁻¹' A ⊆ Quotient.mk Q ⁻¹' B",
+      "deps": [
+        "OMA.Proof_arxiv_2609_26201.isSaturated_class",
+        "OMA.Proof_arxiv_2609_26201.isSaturated_compl",
+        "OMA.Proof_arxiv_2609_26201.isSaturated_preimage_mk"
+      ]
+    },
+    {
+      "id": "OMA.Proof_arxiv_2609_26201.cycColNat",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ZMod 3",
+      "deps": []
+    },
+    {
+      "id": "OMA.Proof_arxiv_2609_26201.cycColNat_step",
+      "kind": "theorem",
+      "statement": "∀ {L j : ℕ},\n  2 ≤ L → j < L → OMA.Proof_arxiv_2609_26201.cycColNat L ((j + 1) % L) ≠ OMA.Proof_arxiv_2609_26201.cycColNat L j",
+      "deps": [
+        "OMA.Proof_arxiv_2609_26201.cycColNat"
+      ]
+    },
+    {
+      "id": "OMA.Proof_arxiv_2609_26201.finite_biUnion_not_mem",
+      "kind": "theorem",
+      "statement": "∀ {X : Type u_1} {ι : Type u_2} (u : Ultrafilter X) (s : Finset ι) (f : ι → Set X),\n  (∀ i ∈ s, f i ∉ ↑u) → ⋃ i ∈ s, f i ∉ ↑u",
+      "deps": []
+    },
+    {
+      "id": "OMA.Proof_arxiv_2609_26201.isSaturated_class",
+      "kind": "theorem",
+      "statement": "∀ {X : Type} (P : Setoid X) (x : X), OMA.S_arxiv_2609_26201.IsSaturated P {z | P x z}",
+      "deps": []
+    },
+    {
+      "id": "OMA.Proof_arxiv_2609_26201.isSaturated_compl",
+      "kind": "theorem",
+      "statement": "∀ {X : Type} {P : Setoid X} {A : Set X},\n  OMA.S_arxiv_2609_26201.IsSaturated P A → OMA.S_arxiv_2609_26201.IsSaturated P Aᶜ",
+      "deps": []
+    },
+    {
+      "id": "OMA.Proof_arxiv_2609_26201.isSaturated_preimage_mk",
+      "kind": "theorem",
+      "statement": "∀ {X : Type} (P : Setoid X) (A : Set (Quotient P)), OMA.S_arxiv_2609_26201.IsSaturated P (Quotient.mk P ⁻¹' A)",
+      "deps": []
+    },
+    {
+      "id": "OMA.Proof_arxiv_2609_26201.iterate_mod_period",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} (h : α → α) (c0 : α) {L : ℕ}, h^[L] c0 = c0 → ∀ (n : ℕ), h^[n] c0 = h^[n % L] c0",
+      "deps": [
+        "OMA.Proof_arxiv_2609_26201.iterate_period_mul"
+      ]
+    },
+    {
+      "id": "OMA.Proof_arxiv_2609_26201.iterate_period_mul",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} (h : α → α) (c0 : α) {L : ℕ}, h^[L] c0 = c0 → ∀ (q : ℕ), h^[q * L] c0 = c0",
+      "deps": []
+    },
+    {
+      "id": "OMA.Proof_arxiv_2609_26201.katetovColor",
+      "kind": "def",
+      "statement": "{α : Type u_1} → (α → α) → α → ZMod 3",
+      "deps": [
+        "OMA.Proof_arxiv_2609_26201.compBase",
+        "OMA.Proof_arxiv_2609_26201.compBase_mk_rel",
+        "OMA.Proof_arxiv_2609_26201.katetovColorAux",
+        "OMA.Proof_arxiv_2609_26201.orbSetoid"
+      ]
+    },
+    {
+      "id": "OMA.Proof_arxiv_2609_26201.katetovColorAux",
+      "kind": "def",
+      "statement": "{α : Type u_1} → (h : α → α) → (r x : α) → OMA.Proof_arxiv_2609_26201.orbRel h x r → ZMod 3",
+      "deps": [
+        "OMA.Proof_arxiv_2609_26201.IsPeriodicOrbit",
+        "OMA.Proof_arxiv_2609_26201.aperColor",
+        "OMA.Proof_arxiv_2609_26201.orbRel",
+        "OMA.Proof_arxiv_2609_26201.perColor"
+      ]
+    },
+    {
+      "id": "OMA.Proof_arxiv_2609_26201.katetovColorAux_congr",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} (h : α → α) {r1 r2 x : α},\n  r1 = r2 →\n    ∀ (h1 : OMA.Proof_arxiv_2609_26201.orbRel h x r1) (h2 : OMA.Proof_arxiv_2609_26201.orbRel h x r2),\n      OMA.Proof_arxiv_2609_26201.katetovColorAux h r1 x h1 = OMA.Proof_arxiv_2609_26201.katetovColorAux h r2 x h2",
+      "deps": [
+        "OMA.Proof_arxiv_2609_26201.katetovColorAux",
+        "OMA.Proof_arxiv_2609_26201.orbRel"
+      ]
+    },
+    {
+      "id": "OMA.Proof_arxiv_2609_26201.katetovColorAux_step",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} (h : α → α) (r x : α) (hrel : OMA.Proof_arxiv_2609_26201.orbRel h x r)\n  (hrel_hx : OMA.Proof_arxiv_2609_26201.orbRel h (h x) r),\n  h x ≠ x →\n    OMA.Proof_arxiv_2609_26201.katetovColorAux h r (h x) hrel_hx ≠ OMA.Proof_arxiv_2609_26201.katetovColorAux h r x hrel",
+      "deps": [
+        "OMA.Proof_arxiv_2609_26201.IsPeriodicOrbit",
+        "OMA.Proof_arxiv_2609_26201.aperColor",
+        "OMA.Proof_arxiv_2609_26201.aperColor_step",
+        "OMA.Proof_arxiv_2609_26201.katetovColorAux",
+        "OMA.Proof_arxiv_2609_26201.orbRel",
+        "OMA.Proof_arxiv_2609_26201.perColor",
+        "OMA.Proof_arxiv_2609_26201.perColor_step"
+      ]
+    },
+    {
+      "id": "OMA.Proof_arxiv_2609_26201.katetovColor_ne_of_ne",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} (h : α → α) {x : α},\n  h x ≠ x → OMA.Proof_arxiv_2609_26201.katetovColor h (h x) ≠ OMA.Proof_arxiv_2609_26201.katetovColor h x",
+      "deps": [
+        "OMA.Proof_arxiv_2609_26201.compBase",
+        "OMA.Proof_arxiv_2609_26201.compBase_apply_eq",
+        "OMA.Proof_arxiv_2609_26201.compBase_mk_rel",
+        "OMA.Proof_arxiv_2609_26201.katetovColor",
+        "OMA.Proof_arxiv_2609_26201.katetovColorAux",
+        "OMA.Proof_arxiv_2609_26201.katetovColorAux_congr",
+        "OMA.Proof_arxiv_2609_26201.katetovColorAux_step",
+        "OMA.Proof_arxiv_2609_26201.orbRel",
+        "OMA.Proof_arxiv_2609_26201.orbSetoid"
+      ]
+    },
+    {
+      "id": "OMA.Proof_arxiv_2609_26201.main_proof",
+      "kind": "theorem",
+      "statement": "∀ (X : Type) [Infinite X] (F : Set (Setoid X)) (u : Ultrafilter X),\n  OMA.S_arxiv_2609_26201.IsTypeTwo F →\n    OMA.S_arxiv_2609_26201.HasHeart F u →\n      ∀ (P Q : Setoid X),\n        P ∈ F → OMA.S_arxiv_2609_26201.partitionFiber P u = OMA.S_arxiv_2609_26201.partitionFiber Q u → Q ∈ F",
+      "deps": [
+        "OMA.Proof_arxiv_2609_26201.containment_criterion",
+        "OMA.Proof_arxiv_2609_26201.mem_filter_of_class_mem",
+        "OMA.Proof_arxiv_2609_26201.mem_filter_of_refine_on_mem",
+        "OMA.Proof_arxiv_2609_26201.no_principal_vs_nonprincipal",
+        "OMA.Proof_arxiv_2609_26201.ultrafilter_fixed_mem"
+      ]
+    },
+    {
+      "id": "OMA.Proof_arxiv_2609_26201.mem_filter_of_class_mem",
+      "kind": "theorem",
+      "statement": "∀ {X : Type} {F : Set (Setoid X)} {u : Ultrafilter X},\n  OMA.S_arxiv_2609_26201.IsParfilter F →\n    OMA.S_arxiv_2609_26201.HasHeart F u → ∀ {Q : Setoid X} {y0 : X}, {z | Q y0 z} ∈ ↑u → Q ∈ F",
+      "deps": [
+        "OMA.Proof_arxiv_2609_26201.oneBlock_rel_iff"
+      ]
+    },
+    {
+      "id": "OMA.Proof_arxiv_2609_26201.mem_filter_of_refine_on_mem",
+      "kind": "theorem",
+      "statement": "∀ {X : Type} {F : Set (Setoid X)} {u : Ultrafilter X},\n  OMA.S_arxiv_2609_26201.IsParfilter F →\n    OMA.S_arxiv_2609_26201.HasHeart F u →\n      ∀ {P Q : Setoid X}, P ∈ F → ∀ {U : Set X}, U ∈ ↑u → (∀ x ∈ U, ∀ y ∈ U, P x y → Q x y) → Q ∈ F",
+      "deps": [
+        "OMA.Proof_arxiv_2609_26201.oneBlock_rel_iff"
+      ]
+    },
+    {
+      "id": "OMA.Proof_arxiv_2609_26201.no_principal_vs_nonprincipal",
+      "kind": "theorem",
+      "statement": "∀ {X : Type} {u : Ultrafilter X} {P Q : Setoid X},\n  OMA.S_arxiv_2609_26201.partitionFiber P u = OMA.S_arxiv_2609_26201.partitionFiber Q u →\n    ∀ {x0 : X}, {z | P x0 z} ∈ ↑u → (∀ (y : X), {z | Q y z} ∉ ↑u) → False",
+      "deps": [
+        "OMA.Proof_arxiv_2609_26201.finite_biUnion_not_mem"
+      ]
+    },
+    {
+      "id": "OMA.Proof_arxiv_2609_26201.oneBlock_rel_iff",
+      "kind": "theorem",
+      "statement": "∀ {X : Type} (A : Set X) (x y : X), (OMA.S_arxiv_2609_26201.oneBlock A) x y ↔ x = y ∨ x ∈ A ∧ y ∈ A",
+      "deps": []
+    },
+    {
+      "id": "OMA.Proof_arxiv_2609_26201.orbRel",
+      "kind": "def",
+      "statement": "{α : Type u_1} → (α → α) → α → α → Prop",
+      "deps": []
+    },
+    {
+      "id": "OMA.Proof_arxiv_2609_26201.orbRel_apply",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} (h : α → α) (x : α), OMA.Proof_arxiv_2609_26201.orbRel h (h x) x",
+      "deps": [
+        "OMA.Proof_arxiv_2609_26201.orbRel"
+      ]
+    },
+    {
+      "id": "OMA.Proof_arxiv_2609_26201.orbRel_refl",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} (h : α → α) (x : α), OMA.Proof_arxiv_2609_26201.orbRel h x x",
+      "deps": [
+        "OMA.Proof_arxiv_2609_26201.orbRel"
+      ]
+    },
+    {
+      "id": "OMA.Proof_arxiv_2609_26201.orbRel_symm",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} {h : α → α} {x y : α},\n  OMA.Proof_arxiv_2609_26201.orbRel h x y → OMA.Proof_arxiv_2609_26201.orbRel h y x",
+      "deps": [
+        "OMA.Proof_arxiv_2609_26201.orbRel"
+      ]
+    },
+    {
+      "id": "OMA.Proof_arxiv_2609_26201.orbRel_trans",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} {h : α → α} {x y z : α},\n  OMA.Proof_arxiv_2609_26201.orbRel h x y →\n    OMA.Proof_arxiv_2609_26201.orbRel h y z → OMA.Proof_arxiv_2609_26201.orbRel h x z",
+      "deps": [
+        "OMA.Proof_arxiv_2609_26201.orbRel"
+      ]
+    },
+    {
+      "id": "OMA.Proof_arxiv_2609_26201.orbSetoid",
+      "kind": "def",
+      "statement": "{α : Type u_1} → (α → α) → Setoid α",
+      "deps": [
+        "OMA.Proof_arxiv_2609_26201.orbRel",
+        "OMA.Proof_arxiv_2609_26201.orbRel_refl",
+        "OMA.Proof_arxiv_2609_26201.orbRel_symm",
+        "OMA.Proof_arxiv_2609_26201.orbRel_trans"
+      ]
+    },
+    {
+      "id": "OMA.Proof_arxiv_2609_26201.perC0",
+      "kind": "def",
+      "statement": "{α : Type u_1} → (h : α → α) → (r : α) → OMA.Proof_arxiv_2609_26201.IsPeriodicOrbit h r → α",
+      "deps": [
+        "OMA.Proof_arxiv_2609_26201.IsPeriodicOrbit"
+      ]
+    },
+    {
+      "id": "OMA.Proof_arxiv_2609_26201.perC0.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} (h h_1 : α → α) (e_h : h = h_1) (r r_1 : α) (e_r : r = r_1)\n  (hper : OMA.Proof_arxiv_2609_26201.IsPeriodicOrbit h r),\n  OMA.Proof_arxiv_2609_26201.perC0 h r hper = OMA.Proof_arxiv_2609_26201.perC0 h_1 r_1 ⋯",
+      "deps": [
+        "OMA.Proof_arxiv_2609_26201.IsPeriodicOrbit",
+        "OMA.Proof_arxiv_2609_26201.perC0"
+      ]
+    },
+    {
+      "id": "OMA.Proof_arxiv_2609_26201.perC0_exists_period",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} (h : α → α) (r : α) (hper : OMA.Proof_arxiv_2609_26201.IsPeriodicOrbit h r),\n  ∃ k, 0 < k ∧ h^[k] (OMA.Proof_arxiv_2609_26201.perC0 h r hper) = OMA.Proof_arxiv_2609_26201.perC0 h r hper",
+      "deps": [
+        "OMA.Proof_arxiv_2609_26201.IsPeriodicOrbit",
+        "OMA.Proof_arxiv_2609_26201.perC0"
+      ]
+    },
+    {
+      "id": "OMA.Proof_arxiv_2609_26201.perColor",
+      "kind": "def",
+      "statement": "{α : Type u_1} →\n  (h : α → α) →\n    (r x : α) → OMA.Proof_arxiv_2609_26201.IsPeriodicOrbit h r → OMA.Proof_arxiv_2609_26201.orbRel h x r → ZMod 3",
+      "deps": [
+        "OMA.Proof_arxiv_2609_26201.IsPeriodicOrbit",
+        "OMA.Proof_arxiv_2609_26201.cycColNat",
+        "OMA.Proof_arxiv_2609_26201.orbRel",
+        "OMA.Proof_arxiv_2609_26201.perC0",
+        "OMA.Proof_arxiv_2609_26201.perCyc",
+        "OMA.Proof_arxiv_2609_26201.perLen",
+        "OMA.Proof_arxiv_2609_26201.per_exists_enter"
+      ]
+    },
+    {
+      "id": "OMA.Proof_arxiv_2609_26201.perColor_step",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} (h : α → α) (r x : α) (hper : OMA.Proof_arxiv_2609_26201.IsPeriodicOrbit h r)\n  (hrel : OMA.Proof_arxiv_2609_26201.orbRel h x r) (hrel_hx : OMA.Proof_arxiv_2609_26201.orbRel h (h x) r),\n  h x ≠ x →\n    OMA.Proof_arxiv_2609_26201.perColor h r (h x) hper hrel_hx ≠ OMA.Proof_arxiv_2609_26201.perColor h r x hper hrel",
+      "deps": [
+        "OMA.Proof_arxiv_2609_26201.IsPeriodicOrbit",
+        "OMA.Proof_arxiv_2609_26201.cycColNat",
+        "OMA.Proof_arxiv_2609_26201.cycColNat_step",
+        "OMA.Proof_arxiv_2609_26201.iterate_mod_period",
+        "OMA.Proof_arxiv_2609_26201.orbRel",
+        "OMA.Proof_arxiv_2609_26201.perC0",
+        "OMA.Proof_arxiv_2609_26201.perColor",
+        "OMA.Proof_arxiv_2609_26201.perCyc",
+        "OMA.Proof_arxiv_2609_26201.perCyc_inj",
+        "OMA.Proof_arxiv_2609_26201.perLen",
+        "OMA.Proof_arxiv_2609_26201.perLen_spec",
+        "OMA.Proof_arxiv_2609_26201.per_exists_enter"
+      ]
+    },
+    {
+      "id": "OMA.Proof_arxiv_2609_26201.perCyc",
+      "kind": "def",
+      "statement": "{α : Type u_1} → (h : α → α) → (r : α) → OMA.Proof_arxiv_2609_26201.IsPeriodicOrbit h r → Set α",
+      "deps": [
+        "OMA.Proof_arxiv_2609_26201.IsPeriodicOrbit",
+        "OMA.Proof_arxiv_2609_26201.perC0",
+        "OMA.Proof_arxiv_2609_26201.perLen"
+      ]
+    },
+    {
+      "id": "OMA.Proof_arxiv_2609_26201.perCyc.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} (h h_1 : α → α) (e_h : h = h_1) (r r_1 : α) (e_r : r = r_1)\n  (hper : OMA.Proof_arxiv_2609_26201.IsPeriodicOrbit h r) (a a_1 : α),\n  a = a_1 → OMA.Proof_arxiv_2609_26201.perCyc h r hper a = OMA.Proof_arxiv_2609_26201.perCyc h_1 r_1 ⋯ a_1",
+      "deps": [
+        "OMA.Proof_arxiv_2609_26201.IsPeriodicOrbit",
+        "OMA.Proof_arxiv_2609_26201.perCyc"
+      ]
+    },
+    {
+      "id": "OMA.Proof_arxiv_2609_26201.perCyc_inj",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} (h : α → α) (r : α) (hper : OMA.Proof_arxiv_2609_26201.IsPeriodicOrbit h r) {i j : ℕ},\n  i < OMA.Proof_arxiv_2609_26201.perLen h r hper →\n    j < OMA.Proof_arxiv_2609_26201.perLen h r hper →\n      h^[i] (OMA.Proof_arxiv_2609_26201.perC0 h r hper) = h^[j] (OMA.Proof_arxiv_2609_26201.perC0 h r hper) → i = j",
+      "deps": [
+        "OMA.Proof_arxiv_2609_26201.IsPeriodicOrbit",
+        "OMA.Proof_arxiv_2609_26201.perC0",
+        "OMA.Proof_arxiv_2609_26201.perLen",
+        "OMA.Proof_arxiv_2609_26201.perLen_min",
+        "OMA.Proof_arxiv_2609_26201.perLen_spec"
+      ]
+    },
+    {
+      "id": "OMA.Proof_arxiv_2609_26201.perLen",
+      "kind": "def",
+      "statement": "{α : Type u_1} → (h : α → α) → (r : α) → OMA.Proof_arxiv_2609_26201.IsPeriodicOrbit h r → ℕ",
+      "deps": [
+        "OMA.Proof_arxiv_2609_26201.IsPeriodicOrbit",
+        "OMA.Proof_arxiv_2609_26201.perC0",
+        "OMA.Proof_arxiv_2609_26201.perC0_exists_period"
+      ]
+    },
+    {
+      "id": "OMA.Proof_arxiv_2609_26201.perLen.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} (h h_1 : α → α) (e_h : h = h_1) (r r_1 : α) (e_r : r = r_1)\n  (hper : OMA.Proof_arxiv_2609_26201.IsPeriodicOrbit h r),\n  OMA.Proof_arxiv_2609_26201.perLen h r hper = OMA.Proof_arxiv_2609_26201.perLen h_1 r_1 ⋯",
+      "deps": [
+        "OMA.Proof_arxiv_2609_26201.IsPeriodicOrbit",
+        "OMA.Proof_arxiv_2609_26201.perLen"
+      ]
+    },
+    {
+      "id": "OMA.Proof_arxiv_2609_26201.perLen_min",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} (h : α → α) (r : α) (hper : OMA.Proof_arxiv_2609_26201.IsPeriodicOrbit h r) {k : ℕ},\n  k < OMA.Proof_arxiv_2609_26201.perLen h r hper →\n    ¬(0 < k ∧ h^[k] (OMA.Proof_arxiv_2609_26201.perC0 h r hper) = OMA.Proof_arxiv_2609_26201.perC0 h r hper)",
+      "deps": [
+        "OMA.Proof_arxiv_2609_26201.IsPeriodicOrbit",
+        "OMA.Proof_arxiv_2609_26201.perC0",
+        "OMA.Proof_arxiv_2609_26201.perC0_exists_period",
+        "OMA.Proof_arxiv_2609_26201.perLen"
+      ]
+    },
+    {
+      "id": "OMA.Proof_arxiv_2609_26201.perLen_spec",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} (h : α → α) (r : α) (hper : OMA.Proof_arxiv_2609_26201.IsPeriodicOrbit h r),\n  0 < OMA.Proof_arxiv_2609_26201.perLen h r hper ∧\n    h^[OMA.Proof_arxiv_2609_26201.perLen h r hper] (OMA.Proof_arxiv_2609_26201.perC0 h r hper) =\n      OMA.Proof_arxiv_2609_26201.perC0 h r hper",
+      "deps": [
+        "OMA.Proof_arxiv_2609_26201.IsPeriodicOrbit",
+        "OMA.Proof_arxiv_2609_26201.perC0",
+        "OMA.Proof_arxiv_2609_26201.perC0_exists_period",
+        "OMA.Proof_arxiv_2609_26201.perLen"
+      ]
+    },
+    {
+      "id": "OMA.Proof_arxiv_2609_26201.per_exists_enter",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} (h : α → α) (r x : α) (hper : OMA.Proof_arxiv_2609_26201.IsPeriodicOrbit h r),\n  OMA.Proof_arxiv_2609_26201.orbRel h x r → ∃ t, h^[t] x ∈ OMA.Proof_arxiv_2609_26201.perCyc h r hper",
+      "deps": [
+        "OMA.Proof_arxiv_2609_26201.IsPeriodicOrbit",
+        "OMA.Proof_arxiv_2609_26201.iterate_mod_period",
+        "OMA.Proof_arxiv_2609_26201.orbRel",
+        "OMA.Proof_arxiv_2609_26201.perC0",
+        "OMA.Proof_arxiv_2609_26201.perCyc",
+        "OMA.Proof_arxiv_2609_26201.perLen",
+        "OMA.Proof_arxiv_2609_26201.perLen_spec"
+      ]
+    },
+    {
+      "id": "OMA.Proof_arxiv_2609_26201.ultrafilter_fixed_mem",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} (q : Ultrafilter α) (h : α → α), (∀ B ∈ q, h ⁻¹' B ∈ q) → {x | h x = x} ∈ q",
+      "deps": [
+        "OMA.Proof_arxiv_2609_26201.katetovColor",
+        "OMA.Proof_arxiv_2609_26201.katetovColor_ne_of_ne",
+        "OMA.Proof_arxiv_2609_26201.zmod3_cases"
+      ]
+    },
+    {
+      "id": "OMA.Proof_arxiv_2609_26201.zmod3_cases",
+      "kind": "theorem",
+      "statement": "∀ (z : ZMod 3), z = 0 ∨ z = 1 ∨ z = 2",
+      "deps": []
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "∀ (X : Type) [Infinite X] (F : Set (Setoid X)) (u : Ultrafilter X),\n  OMA.S_arxiv_2609_26201.IsTypeTwo F →\n    OMA.S_arxiv_2609_26201.HasHeart F u →\n      ∀ (P Q : Setoid X),\n        P ∈ F → OMA.S_arxiv_2609_26201.partitionFiber P u = OMA.S_arxiv_2609_26201.partitionFiber Q u → Q ∈ F",
+      "deps": [
+        "OMA.Proof_arxiv_2609_26201.main_proof"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCommGroup.toAddCancelCommMonoid",
+    "AddCommGroup.toAddGroup",
+    "AddGroup.toSubNegMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.true",
+    "BooleanAlgebra.toCompl",
+    "Bot.bot",
+    "BoundedOrder.toOrderBot",
+    "BoundedOrder.toOrderTop",
+    "ChainCompletePartialOrder.instOfCompleteLattice",
+    "ChainCompletePartialOrder.toPartialOrder",
+    "Classical.choose",
+    "Classical.choose.congr_simp",
+    "Classical.choose_spec",
+    "Classical.propDecidable",
+    "CommRing.toCommSemiring",
+    "CommRing.toRing",
+    "CommSemiring.toSemiring",
+    "Compl.compl",
+    "CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra",
+    "CompleteBooleanAlgebra.toCompleteLattice",
+    "CompleteLattice.toBoundedOrder",
+    "CompleteLattice.toLattice",
+    "DFunLike.coe",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "DecidableEq",
+    "Distrib.toAdd",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.mpr_prop",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.subset",
+    "Eq.symm",
+    "Eq.trans",
+    "Equivalence",
+    "Equivalence.mk",
+    "Equivalence.refl",
+    "Equivalence.symm",
+    "Equivalence.trans",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.choose",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Filter",
+    "Filter.NeBot",
+    "Filter.biInter_mem",
+    "Filter.cofinite",
+    "Filter.cofinite_neBot",
+    "Filter.empty_notMem",
+    "Filter.empty_notMem._simp_1",
+    "Filter.generate",
+    "Filter.generate_neBot_iff",
+    "Filter.instMembership",
+    "Filter.instPartialOrder",
+    "Filter.inter_mem",
+    "Filter.mem_cofinite",
+    "Filter.mem_generate_of_mem",
+    "Filter.mem_of_superset",
+    "Filter.nonempty_of_mem",
+    "Filter.univ_mem",
+    "Finite",
+    "Finset",
+    "Finset.induction_on",
+    "Finset.instEmptyCollection",
+    "Finset.instInsert",
+    "Finset.instSetLike",
+    "Finset.mem_insert",
+    "Finset.mem_insert_of_mem",
+    "Finset.mem_insert_self",
+    "Finset.notMem_empty._simp_1",
+    "Fintype.decidableForallFintype",
+    "Function.Embedding",
+    "Function.Embedding.injective",
+    "Function.Injective",
+    "Function.Injective.injOn",
+    "Function.instFunLikeEmbedding",
+    "Function.iterate_add_apply",
+    "Function.iterate_one",
+    "Function.iterate_succ_apply",
+    "Function.iterate_succ_apply'",
+    "GT.gt",
+    "HAdd.hAdd",
+    "HDiv.hDiv",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HSub.hSub",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.of_eq",
+    "Infinite",
+    "Infinite.natEmbedding",
+    "Insert.insert",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.decLt",
+    "Int.emod_def",
+    "Int.instAdd",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instMod",
+    "Int.instMul",
+    "Int.instNegInt",
+    "Int.instSub",
+    "Int.lt_mul_ediv_self_add",
+    "Int.mul_ediv_self_le",
+    "Int.natCast_add",
+    "Int.natCast_emod",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.natCast_succ",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "Inter.inter",
+    "LE.le",
+    "LT.lt",
+    "Lattice.toSemilatticeSup",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "LinearOrder.toPartialOrder",
+    "List.cons",
+    "List.decidableBAll",
+    "List.nil",
+    "Membership.mem",
+    "Min.min",
+    "MulZeroClass.toZero",
+    "MulZeroClass.zero_mul",
+    "Nat",
+    "Nat.AtLeastTwo",
+    "Nat.add_comm",
+    "Nat.below",
+    "Nat.brecOn",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_one",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.div_add_mod",
+    "Nat.eq_zero_of_le_zero",
+    "Nat.exists_eq_succ_of_ne_zero",
+    "Nat.find",
+    "Nat.find_min",
+    "Nat.find_min'",
+    "Nat.find_spec",
+    "Nat.instAddSemigroup",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instDiv",
+    "Nat.instLinearOrder",
+    "Nat.instMod",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instPartialOrder",
+    "Nat.iterate",
+    "Nat.le_of_not_lt",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.mod_eq_of_lt",
+    "Nat.mod_lt",
+    "Nat.mod_self",
+    "Nat.mul_comm",
+    "Nat.succ",
+    "Nat.succ_eq_add_one",
+    "Nat.succ_mul",
+    "Ne",
+    "Neg.neg",
+    "Not",
+    "OMA.S_arxiv_2609_26201.HasHeart",
+    "OMA.S_arxiv_2609_26201.IsFree",
+    "OMA.S_arxiv_2609_26201.IsParfilter",
+    "OMA.S_arxiv_2609_26201.IsSaturated",
+    "OMA.S_arxiv_2609_26201.IsTypeTwo",
+    "OMA.S_arxiv_2609_26201.oneBlock",
+    "OMA.S_arxiv_2609_26201.partitionFiber",
+    "OfNat.ofNat",
+    "One.toOfNat1",
+    "Option",
+    "Option.ctorIdx",
+    "Option.none",
+    "Option.some",
+    "Option.some.injEq",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "OrderBot.toBot",
+    "OrderTop.toTop",
+    "PartialOrder.toPreorder",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Quotient",
+    "Quotient.eq",
+    "Quotient.exact",
+    "Quotient.exists_rep",
+    "Quotient.mk",
+    "Quotient.sound",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "SemilatticeSup.toPartialOrder",
+    "Set",
+    "Set.Elem",
+    "Set.Finite",
+    "Set.Finite.inter_of_left",
+    "Set.Finite.mem_toFinset",
+    "Set.Finite.preimage",
+    "Set.Finite.toFinset",
+    "Set.Infinite",
+    "Set.Infinite.to_subtype",
+    "Set.Nonempty",
+    "Set.decidableSetOf",
+    "Set.eq_univ_of_forall",
+    "Set.ext",
+    "Set.finite_singleton",
+    "Set.iInter",
+    "Set.iUnion",
+    "Set.iUnion_congr_Prop",
+    "Set.iUnion_empty",
+    "Set.iUnion_iUnion_eq_or_left",
+    "Set.iUnion_of_empty",
+    "Set.image",
+    "Set.instBooleanAlgebra",
+    "Set.instCompl",
+    "Set.instCompleteAtomicBooleanAlgebra",
+    "Set.instEmptyCollection",
+    "Set.instInsert",
+    "Set.instInter",
+    "Set.instLE",
+    "Set.instMembership",
+    "Set.instSingletonSet",
+    "Set.instUnion",
+    "Set.instUsesSetNotationForOrder",
+    "Set.inter_compl_self",
+    "Set.mem_biUnion",
+    "Set.mem_empty_iff_false",
+    "Set.mem_image",
+    "Set.mem_preimage",
+    "Set.mem_preimage._simp_1",
+    "Set.mem_sInter",
+    "Set.mem_singleton_iff",
+    "Set.not_subset",
+    "Set.ofPred",
+    "Set.preimage",
+    "Set.sInter",
+    "Set.sInter_eq_biInter",
+    "Set.univ",
+    "SetLike.coe",
+    "SetLike.instMembership",
+    "Setoid",
+    "Setoid.completeLattice",
+    "Setoid.instLE_mathlib",
+    "Setoid.instMin_mathlib",
+    "Setoid.iseqv",
+    "Setoid.ker",
+    "Setoid.mk",
+    "Setoid.r",
+    "Singleton.singleton",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toSub",
+    "Subtype.ext",
+    "Subtype.property",
+    "Subtype.val",
+    "Top.top",
+    "Trans.trans",
+    "True",
+    "Ultrafilter",
+    "Ultrafilter.compl_mem_iff_notMem",
+    "Ultrafilter.instMembershipSet",
+    "Ultrafilter.map",
+    "Ultrafilter.neBot",
+    "Ultrafilter.of",
+    "Ultrafilter.of_le",
+    "Ultrafilter.toFilter",
+    "Ultrafilter.union_mem_iff",
+    "Union.union",
+    "Unit",
+    "Unit.unit",
+    "ZMod",
+    "ZMod.commRing",
+    "ZMod.decidableEq",
+    "ZMod.fintype",
+    "Zero.toOfNat0",
+    "absurd",
+    "add_assoc",
+    "add_left_cancel",
+    "add_sub_cancel_left",
+    "add_zero",
+    "and_self",
+    "compl_compl",
+    "congr",
+    "congrArg",
+    "congrFun",
+    "congrFun'",
+    "dif_neg",
+    "dif_pos",
+    "dite",
+    "dite_cond_eq_false",
+    "dite_cond_eq_true",
+    "dite_congr",
+    "eq_false",
+    "eq_false'",
+    "eq_self",
+    "eq_true",
+    "exists_and_left._simp_1",
+    "forall_congr'",
+    "funext",
+    "id",
+    "if_neg",
+    "if_pos",
+    "iff_false",
+    "iff_self",
+    "imp_congr_right",
+    "instAddNat",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqNat",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDistribOfSemiring",
+    "instHAdd",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHSub",
+    "instInfiniteNat",
+    "instIsEmptyFalse",
+    "instLENat",
+    "instLTNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instNatCastInt",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instSubNat",
+    "instTransEq",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "le_antisymm",
+    "le_of_le_of_eq",
+    "lt_or_gt_of_ne",
+    "noConfusion_of_Nat",
+    "not_congr",
+    "not_false_eq_true",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "or_false",
+    "or_true",
+    "propext",
+    "rfl",
+    "sub_eq_sub_iff_add_eq_add",
+    "sub_self"
+  ]
+}
