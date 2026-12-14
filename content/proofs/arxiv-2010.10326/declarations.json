@@ -1,0 +1,1634 @@
+{
+  "proofId": "arxiv-2010.10326",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (G : SimpleGraph (Fin n)) [inst : DecidableRel G.Adj],\n  G.Connected →\n    n ≠ 2 →\n      |↑(OMA.S_arxiv_2010_10326.metricDim G) - ↑(OMA.S_arxiv_2010_10326.edgeMetricDim G)| ≤ ↑G.edgeFinset.card - ↑n + 1",
+      "deps": [
+        "X1Metric.Separated",
+        "X1Metric.edgeValue",
+        "X1Metric.edge_metric_le_card",
+        "X1Metric.edge_to_vertex",
+        "X1Metric.metric_le_card",
+        "X1Metric.minimum_attained",
+        "X1Metric.separated_edges_iff",
+        "X1Metric.some_vertex_separates",
+        "X1Metric.vertex_to_edge"
+      ]
+    },
+    {
+      "id": "X1Metric.Arc",
+      "kind": "def",
+      "statement": "{V : Type u_1} → SimpleGraph V → V → Set V → V → V → Prop",
+      "deps": [
+        "X1Metric.NetVertex"
+      ]
+    },
+    {
+      "id": "X1Metric.Arc.onPath",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {r a b : V} {T : Set V}, X1Metric.Arc G r T a b → X1Metric.OnGeodesic G r a b",
+      "deps": [
+        "X1Metric.Arc",
+        "X1Metric.NetVertex",
+        "X1Metric.OnGeodesic",
+        "X1Metric.on_of_step"
+      ]
+    },
+    {
+      "id": "X1Metric.Hull",
+      "kind": "other",
+      "statement": "{V : Type u_1} → SimpleGraph V → Type u_1",
+      "deps": [
+        "X1Metric.Hull.mk"
+      ]
+    },
+    {
+      "id": "X1Metric.Hull.adj",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} (self : X1Metric.Hull G) {a b : V}, s(a, b) ∈ self.edges → G.Adj a b",
+      "deps": [
+        "X1Metric.Hull",
+        "X1Metric.Hull.edges"
+      ]
+    },
+    {
+      "id": "X1Metric.Hull.det_e",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} (self : X1Metric.Hull G), X1Metric.IdentifiesEdges G ↑self.edges ↑self.marks",
+      "deps": [
+        "X1Metric.Hull",
+        "X1Metric.Hull.edges",
+        "X1Metric.Hull.marks",
+        "X1Metric.IdentifiesEdges"
+      ]
+    },
+    {
+      "id": "X1Metric.Hull.det_v",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} (self : X1Metric.Hull G), X1Metric.IdentifiesVertices G ↑self.verts ↑self.marks",
+      "deps": [
+        "X1Metric.Hull",
+        "X1Metric.Hull.marks",
+        "X1Metric.Hull.verts",
+        "X1Metric.IdentifiesVertices"
+      ]
+    },
+    {
+      "id": "X1Metric.Hull.edges",
+      "kind": "def",
+      "statement": "{V : Type u_1} → {G : SimpleGraph V} → X1Metric.Hull G → Finset (Sym2 V)",
+      "deps": [
+        "X1Metric.Hull"
+      ]
+    },
+    {
+      "id": "X1Metric.Hull.endpoints",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} (self : X1Metric.Hull G) {a b : V},\n  s(a, b) ∈ self.edges → a ∈ self.verts ∧ b ∈ self.verts",
+      "deps": [
+        "X1Metric.Hull",
+        "X1Metric.Hull.edges",
+        "X1Metric.Hull.verts"
+      ]
+    },
+    {
+      "id": "X1Metric.Hull.inside",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} (self : X1Metric.Hull G), self.marks ⊆ self.verts",
+      "deps": [
+        "X1Metric.Hull",
+        "X1Metric.Hull.marks",
+        "X1Metric.Hull.verts"
+      ]
+    },
+    {
+      "id": "X1Metric.Hull.marks",
+      "kind": "def",
+      "statement": "{V : Type u_1} → {G : SimpleGraph V} → X1Metric.Hull G → Finset V",
+      "deps": [
+        "X1Metric.Hull"
+      ]
+    },
+    {
+      "id": "X1Metric.Hull.mk",
+      "kind": "other",
+      "statement": "{V : Type u_1} →\n  {G : SimpleGraph V} →\n    (verts : Finset V) →\n      (edges : Finset (Sym2 V)) →\n        (marks : Finset V) →\n          marks ⊆ verts →\n            (∀ {a b : V}, s(a, b) ∈ edges → a ∈ verts ∧ b ∈ verts) →\n              (∀ {a b : V}, s(a, b) ∈ edges → G.Adj a b) →\n                X1Metric.IdentifiesVertices G ↑verts ↑marks → X1Metric.IdentifiesEdges G ↑edges ↑marks → X1Metric.Hull G",
+      "deps": [
+        "X1Metric.Hull",
+        "X1Metric.IdentifiesEdges",
+        "X1Metric.IdentifiesVertices"
+      ]
+    },
+    {
+      "id": "X1Metric.Hull.mk.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} (verts verts_1 : Finset V) (e_verts : verts = verts_1)\n  (edges edges_1 : Finset (Sym2 V)) (e_edges : edges = edges_1) (marks marks_1 : Finset V) (e_marks : marks = marks_1)\n  (inside : marks ⊆ verts) (endpoints : ∀ {a b : V}, s(a, b) ∈ edges → a ∈ verts ∧ b ∈ verts)\n  (adj : ∀ {a b : V}, s(a, b) ∈ edges → G.Adj a b) (det_v : X1Metric.IdentifiesVertices G ↑verts ↑marks)\n  (det_e : X1Metric.IdentifiesEdges G ↑edges ↑marks),\n  { verts := verts, edges := edges, marks := marks, inside := inside, endpoints := endpoints, adj := adj,\n      det_v := det_v, det_e := det_e } =\n    { verts := verts_1, edges := edges_1, marks := marks_1, inside := ⋯, endpoints := ⋯, adj := ⋯, det_v := ⋯,\n      det_e := ⋯ }",
+      "deps": [
+        "X1Metric.Hull",
+        "X1Metric.Hull.mk",
+        "X1Metric.IdentifiesEdges",
+        "X1Metric.IdentifiesVertices"
+      ]
+    },
+    {
+      "id": "X1Metric.Hull.verts",
+      "kind": "def",
+      "statement": "{V : Type u_1} → {G : SimpleGraph V} → X1Metric.Hull G → Finset V",
+      "deps": [
+        "X1Metric.Hull"
+      ]
+    },
+    {
+      "id": "X1Metric.IdentifiesEdges",
+      "kind": "def",
+      "statement": "{V : Type u_1} → SimpleGraph V → Set (Sym2 V) → Set V → Prop",
+      "deps": [
+        "X1Metric.pairDist"
+      ]
+    },
+    {
+      "id": "X1Metric.IdentifiesEdges.arbitrary",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {T : Set V} {E : Set (Sym2 V)},\n  X1Metric.IdentifiesEdges G E T →\n    ∀ {e f : Sym2 V}, e ∈ E → f ∈ G.edgeSet → (∀ s ∈ T, X1Metric.edgeValue G s e = X1Metric.edgeValue G s f) → e = f",
+      "deps": [
+        "X1Metric.IdentifiesEdges",
+        "X1Metric.edgeValue",
+        "X1Metric.edgeValue_pair",
+        "X1Metric.pairDist"
+      ]
+    },
+    {
+      "id": "X1Metric.IdentifiesVertices",
+      "kind": "def",
+      "statement": "{V : Type u_1} → SimpleGraph V → Set V → Set V → Prop",
+      "deps": []
+    },
+    {
+      "id": "X1Metric.NetVertex",
+      "kind": "def",
+      "statement": "{V : Type u_1} → SimpleGraph V → V → Set V → V → Prop",
+      "deps": [
+        "X1Metric.OnGeodesic"
+      ]
+    },
+    {
+      "id": "X1Metric.OnGeodesic",
+      "kind": "def",
+      "statement": "{V : Type u_1} → SimpleGraph V → V → V → V → Prop",
+      "deps": []
+    },
+    {
+      "id": "X1Metric.OutgoingRules",
+      "kind": "other",
+      "statement": "{V : Type u_1} → SimpleGraph V → V → Set V → Set (Sym2 V) → Set V → Set V → Type u_1",
+      "deps": [
+        "X1Metric.OutgoingRules.mk"
+      ]
+    },
+    {
+      "id": "X1Metric.OutgoingRules.depart",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {r : V} {U : Set V} {E : Set (Sym2 V)} {T A : Set V}\n  (P : X1Metric.OutgoingRules G r U E T A),\n  G.Connected →\n    ∀ {p u : V},\n      p ∈ U →\n        u ∉ U →\n          X1Metric.OnGeodesic G r p u →\n            X1Metric.NetVertex G r T u →\n              ∃ a b,\n                a ∈ U ∧\n                  b ∉ U ∧ X1Metric.Arc G r T a b ∧ a ∈ A ∧ X1Metric.OnGeodesic G r p a ∧ X1Metric.OnGeodesic G r b u",
+      "deps": [
+        "X1Metric.Arc",
+        "X1Metric.NetVertex",
+        "X1Metric.OnGeodesic",
+        "X1Metric.OutgoingRules",
+        "X1Metric.OutgoingRules.old_ends",
+        "X1Metric.OutgoingRules.old_mark",
+        "X1Metric.entering_arc",
+        "X1Metric.net_of_on"
+      ]
+    },
+    {
+      "id": "X1Metric.OutgoingRules.edge_injective",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {r : V} {U : Set V} {E : Set (Sym2 V)} {T A : Set V}\n  (P : X1Metric.OutgoingRules G r U E T A),\n  G.Connected →\n    ∀ {a b c d : V},\n      X1Metric.Arc G r T a b →\n        X1Metric.Arc G r T c d →\n          s(a, b) ∉ E →\n            s(c, d) ∉ E →\n              G.dist r a = G.dist r c →\n                (∀ p ∈ A, X1Metric.pairDist G p a b = X1Metric.pairDist G p c d) → s(a, b) = s(c, d)",
+      "deps": [
+        "X1Metric.Arc",
+        "X1Metric.Arc.onPath",
+        "X1Metric.NetVertex",
+        "X1Metric.OnGeodesic",
+        "X1Metric.OutgoingRules",
+        "X1Metric.OutgoingRules.exclusive",
+        "X1Metric.OutgoingRules.exterior",
+        "X1Metric.OutgoingRules.follow",
+        "X1Metric.OutgoingRules.free",
+        "X1Metric.OutgoingRules.head",
+        "X1Metric.OutgoingRules.init",
+        "X1Metric.OutgoingRules.init_ne",
+        "X1Metric.OutgoingRules.old_heads",
+        "X1Metric.OutgoingRules.old_mark",
+        "X1Metric.OutgoingRules.original",
+        "X1Metric.OutgoingRules.paired_routes",
+        "X1Metric.OutgoingRules.reach",
+        "X1Metric.OutgoingRules.starts",
+        "X1Metric.OutgoingRules.tag",
+        "X1Metric.OutgoingRules.terminal",
+        "X1Metric.OutgoingRules.terminal_mem",
+        "X1Metric.OutgoingRules.two_tails",
+        "X1Metric.OutgoingRules.unique",
+        "X1Metric.eq_of_on_level",
+        "X1Metric.head_mark_eq",
+        "X1Metric.net_of_on",
+        "X1Metric.on_self_right",
+        "X1Metric.on_trans",
+        "X1Metric.pairDist",
+        "X1Metric.prefix_transfer",
+        "X1Metric.upper_transfer"
+      ]
+    },
+    {
+      "id": "X1Metric.OutgoingRules.exclusive",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {r : V} {U : Set V} {E : Set (Sym2 V)} {T A : Set V}\n  (self : X1Metric.OutgoingRules G r U E T A) {b c : V},\n  b ∈ self.starts → c ∈ self.starts → b ≠ c → ¬X1Metric.OnGeodesic G r c (self.terminal b)",
+      "deps": [
+        "X1Metric.OnGeodesic",
+        "X1Metric.OutgoingRules",
+        "X1Metric.OutgoingRules.starts",
+        "X1Metric.OutgoingRules.terminal"
+      ]
+    },
+    {
+      "id": "X1Metric.OutgoingRules.exterior",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {r : V} {U : Set V} {E : Set (Sym2 V)} {T A : Set V}\n  (self : X1Metric.OutgoingRules G r U E T A) {a b : V}, a ∉ U → X1Metric.Arc G r T a b → self.tag a b ∨ self.free a b",
+      "deps": [
+        "X1Metric.Arc",
+        "X1Metric.OutgoingRules",
+        "X1Metric.OutgoingRules.free",
+        "X1Metric.OutgoingRules.tag"
+      ]
+    },
+    {
+      "id": "X1Metric.OutgoingRules.follow",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {r : V} {U : Set V} {E : Set (Sym2 V)} {T A : Set V}\n  (self : X1Metric.OutgoingRules G r U E T A) {i a b : V},\n  i ∈ self.starts →\n    a ≠ r →\n      X1Metric.OnGeodesic G r i a →\n        X1Metric.OnGeodesic G r a (self.terminal i) → self.free a b → X1Metric.OnGeodesic G r b (self.terminal i)",
+      "deps": [
+        "X1Metric.OnGeodesic",
+        "X1Metric.OutgoingRules",
+        "X1Metric.OutgoingRules.free",
+        "X1Metric.OutgoingRules.starts",
+        "X1Metric.OutgoingRules.terminal"
+      ]
+    },
+    {
+      "id": "X1Metric.OutgoingRules.free",
+      "kind": "def",
+      "statement": "{V : Type u_1} →\n  {G : SimpleGraph V} →\n    {r : V} → {U : Set V} → {E : Set (Sym2 V)} → {T A : Set V} → X1Metric.OutgoingRules G r U E T A → V → V → Prop",
+      "deps": [
+        "X1Metric.OutgoingRules"
+      ]
+    },
+    {
+      "id": "X1Metric.OutgoingRules.head",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {r : V} {U : Set V} {E : Set (Sym2 V)} {T A : Set V}\n  (self : X1Metric.OutgoingRules G r U E T A) {a b : V}, self.tag a b → b ∈ A",
+      "deps": [
+        "X1Metric.OutgoingRules",
+        "X1Metric.OutgoingRules.tag"
+      ]
+    },
+    {
+      "id": "X1Metric.OutgoingRules.init",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {r : V} {U : Set V} {E : Set (Sym2 V)} {T A : Set V}\n  (self : X1Metric.OutgoingRules G r U E T A) {b : V}, self.free r b → b ∈ self.starts",
+      "deps": [
+        "X1Metric.OutgoingRules",
+        "X1Metric.OutgoingRules.free",
+        "X1Metric.OutgoingRules.starts"
+      ]
+    },
+    {
+      "id": "X1Metric.OutgoingRules.init_ne",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {r : V} {U : Set V} {E : Set (Sym2 V)} {T A : Set V}\n  (self : X1Metric.OutgoingRules G r U E T A) {b : V}, b ∈ self.starts → b ≠ r",
+      "deps": [
+        "X1Metric.OutgoingRules",
+        "X1Metric.OutgoingRules.starts"
+      ]
+    },
+    {
+      "id": "X1Metric.OutgoingRules.mk",
+      "kind": "other",
+      "statement": "{V : Type u_1} →\n  {G : SimpleGraph V} →\n    {r : V} →\n      {U : Set V} →\n        {E : Set (Sym2 V)} →\n          {T A : Set V} →\n            r ∉ U →\n              (∀ {a b : V}, s(a, b) ∈ E → a ∈ U ∧ b ∈ U) →\n                T ⊆ A →\n                  (tag free : V → V → Prop) →\n                    (starts : Set V) →\n                      (terminal : V → V) →\n                        (∀ {a b : V}, tag a b → b ∈ A) →\n                          (∀ {a c b : V}, tag a b → tag c b → a ≠ c → a ∈ A ∨ c ∈ A) →\n                            (∀ {a b : V}, a ∉ U → X1Metric.Arc G r T a b → tag a b ∨ free a b) →\n                              (∀ {a b c : V}, a ≠ r → free a b → free a c → b = c) →\n                                (∀ {a b : V}, a ∈ U → X1Metric.Arc G r T a b → s(a, b) ∉ E → a ∈ A) →\n                                  (∀ {a b c : V},\n                                      a ∈ U →\n                                        X1Metric.Arc G r T a b →\n                                          X1Metric.Arc G r T a c → s(a, b) ∉ E → s(a, c) ∉ E → b ≠ c → b ∈ A ∨ c ∈ A) →\n                                    (∀ {b : V}, free r b → b ∈ starts) →\n                                      (∀ {b : V}, b ∈ starts → b ≠ r) →\n                                        (∀ {b : V}, b ∈ starts → terminal b ∈ T) →\n                                          (∀ {b : V}, b ∈ starts → X1Metric.OnGeodesic G r b (terminal b)) →\n                                            (∀ {b c : V},\n                                                b ∈ starts →\n                                                  c ∈ starts → b ≠ c → ¬X1Metric.OnGeodesic G r c (terminal b)) →\n                                              (∀ {i a b : V},\n                                                  i ∈ starts →\n                                                    a ≠ r →\n                                                      X1Metric.OnGeodesic G r i a →\n                                                        X1Metric.OnGeodesic G r a (terminal i) →\n                                                          free a b → X1Metric.OnGeodesic G r b (terminal i)) →\n                                                X1Metric.OutgoingRules G r U E T A",
+      "deps": [
+        "X1Metric.Arc",
+        "X1Metric.OnGeodesic",
+        "X1Metric.OutgoingRules"
+      ]
+    },
+    {
+      "id": "X1Metric.OutgoingRules.old_ends",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {r : V} {U : Set V} {E : Set (Sym2 V)} {T A : Set V}\n  (self : X1Metric.OutgoingRules G r U E T A) {a b : V}, s(a, b) ∈ E → a ∈ U ∧ b ∈ U",
+      "deps": [
+        "X1Metric.OutgoingRules"
+      ]
+    },
+    {
+      "id": "X1Metric.OutgoingRules.old_heads",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {r : V} {U : Set V} {E : Set (Sym2 V)} {T A : Set V}\n  (self : X1Metric.OutgoingRules G r U E T A) {a b c : V},\n  a ∈ U → X1Metric.Arc G r T a b → X1Metric.Arc G r T a c → s(a, b) ∉ E → s(a, c) ∉ E → b ≠ c → b ∈ A ∨ c ∈ A",
+      "deps": [
+        "X1Metric.Arc",
+        "X1Metric.OutgoingRules"
+      ]
+    },
+    {
+      "id": "X1Metric.OutgoingRules.old_mark",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {r : V} {U : Set V} {E : Set (Sym2 V)} {T A : Set V}\n  (self : X1Metric.OutgoingRules G r U E T A) {a b : V}, a ∈ U → X1Metric.Arc G r T a b → s(a, b) ∉ E → a ∈ A",
+      "deps": [
+        "X1Metric.Arc",
+        "X1Metric.OutgoingRules"
+      ]
+    },
+    {
+      "id": "X1Metric.OutgoingRules.original",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {r : V} {U : Set V} {E : Set (Sym2 V)} {T A : Set V}\n  (self : X1Metric.OutgoingRules G r U E T A), T ⊆ A",
+      "deps": [
+        "X1Metric.OutgoingRules"
+      ]
+    },
+    {
+      "id": "X1Metric.OutgoingRules.paired_routes",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {r : V} {U : Set V} {E : Set (Sym2 V)} {T A : Set V}\n  (P : X1Metric.OutgoingRules G r U E T A),\n  G.Connected →\n    ∀ {u v : V},\n      u ≠ v →\n        u ∉ U →\n          v ∉ U →\n            X1Metric.NetVertex G r T u →\n              X1Metric.NetVertex G r T v →\n                G.dist r u = G.dist r v →\n                  (∀ p ∈ A, X1Metric.OnGeodesic G r p u ↔ X1Metric.OnGeodesic G r p v) →\n                    ∃ i ∈ P.starts,\n                      ∃ j ∈ P.starts,\n                        i ≠ j ∧\n                          X1Metric.OnGeodesic G r i u ∧\n                            X1Metric.OnGeodesic G r u (P.terminal i) ∧\n                              X1Metric.OnGeodesic G r j v ∧ X1Metric.OnGeodesic G r v (P.terminal j)",
+      "deps": [
+        "X1Metric.NetVertex",
+        "X1Metric.OnGeodesic",
+        "X1Metric.OutgoingRules",
+        "X1Metric.OutgoingRules.init_ne",
+        "X1Metric.OutgoingRules.single_root_ancestor",
+        "X1Metric.OutgoingRules.starts",
+        "X1Metric.OutgoingRules.terminal",
+        "X1Metric.OutgoingRules.unmarked_route"
+      ]
+    },
+    {
+      "id": "X1Metric.OutgoingRules.protect_edges",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {r : V} {U : Set V} {E : Set (Sym2 V)} {T A : Set V}\n  (P : X1Metric.OutgoingRules G r U E T A),\n  G.Connected →\n    r ∈ A →\n      X1Metric.IdentifiesEdges G E T →\n        X1Metric.IdentifiesEdges G (E ∪ {e | ∃ a b, e = s(a, b) ∧ X1Metric.Arc G r T a b}) A",
+      "deps": [
+        "X1Metric.Arc",
+        "X1Metric.Arc.onPath",
+        "X1Metric.IdentifiesEdges",
+        "X1Metric.NetVertex",
+        "X1Metric.OnGeodesic",
+        "X1Metric.OutgoingRules",
+        "X1Metric.OutgoingRules.edge_injective",
+        "X1Metric.OutgoingRules.original",
+        "X1Metric.length_congr",
+        "X1Metric.orient_interval",
+        "X1Metric.pairDist",
+        "X1Metric.pairDist_congr",
+        "X1Metric.pair_at_root",
+        "X1Metric.segment_interval"
+      ]
+    },
+    {
+      "id": "X1Metric.OutgoingRules.protect_vertices",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {r : V} {U : Set V} {E : Set (Sym2 V)} {T A : Set V}\n  (P : X1Metric.OutgoingRules G r U E T A),\n  G.Connected →\n    r ∈ A → X1Metric.IdentifiesVertices G U T → X1Metric.IdentifiesVertices G (U ∪ {w | X1Metric.NetVertex G r T w}) A",
+      "deps": [
+        "X1Metric.IdentifiesVertices",
+        "X1Metric.NetVertex",
+        "X1Metric.OnGeodesic",
+        "X1Metric.OutgoingRules",
+        "X1Metric.OutgoingRules.original",
+        "X1Metric.OutgoingRules.vertex_injective",
+        "X1Metric.on_congr"
+      ]
+    },
+    {
+      "id": "X1Metric.OutgoingRules.reach",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {r : V} {U : Set V} {E : Set (Sym2 V)} {T A : Set V}\n  (self : X1Metric.OutgoingRules G r U E T A) {b : V}, b ∈ self.starts → X1Metric.OnGeodesic G r b (self.terminal b)",
+      "deps": [
+        "X1Metric.OnGeodesic",
+        "X1Metric.OutgoingRules",
+        "X1Metric.OutgoingRules.starts",
+        "X1Metric.OutgoingRules.terminal"
+      ]
+    },
+    {
+      "id": "X1Metric.OutgoingRules.root_out",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {r : V} {U : Set V} {E : Set (Sym2 V)} {T A : Set V}\n  (self : X1Metric.OutgoingRules G r U E T A), r ∉ U",
+      "deps": [
+        "X1Metric.OutgoingRules"
+      ]
+    },
+    {
+      "id": "X1Metric.OutgoingRules.single_root_ancestor",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {r : V} {U : Set V} {E : Set (Sym2 V)} {T A : Set V}\n  (P : X1Metric.OutgoingRules G r U E T A),\n  G.Connected →\n    ∀ {u v : V},\n      u ≠ v →\n        u ∉ U →\n          v ∉ U →\n            X1Metric.NetVertex G r T u →\n              X1Metric.NetVertex G r T v →\n                G.dist r u = G.dist r v →\n                  (∀ a ∈ A, X1Metric.OnGeodesic G r a u ↔ X1Metric.OnGeodesic G r a v) →\n                    ∀ (p : V), X1Metric.OnGeodesic G r p u → X1Metric.OnGeodesic G r p v → p = r",
+      "deps": [
+        "X1Metric.Arc",
+        "X1Metric.Arc.onPath",
+        "X1Metric.NetVertex",
+        "X1Metric.OnGeodesic",
+        "X1Metric.OutgoingRules",
+        "X1Metric.OutgoingRules.depart",
+        "X1Metric.OutgoingRules.exterior",
+        "X1Metric.OutgoingRules.free",
+        "X1Metric.OutgoingRules.head",
+        "X1Metric.OutgoingRules.old_ends",
+        "X1Metric.OutgoingRules.old_heads",
+        "X1Metric.OutgoingRules.tag",
+        "X1Metric.OutgoingRules.unique",
+        "X1Metric.eq_of_on_level",
+        "X1Metric.geodesic_successor",
+        "X1Metric.net_of_on",
+        "X1Metric.on_level_le",
+        "X1Metric.on_self_left",
+        "X1Metric.on_trans"
+      ]
+    },
+    {
+      "id": "X1Metric.OutgoingRules.starts",
+      "kind": "def",
+      "statement": "{V : Type u_1} →\n  {G : SimpleGraph V} →\n    {r : V} → {U : Set V} → {E : Set (Sym2 V)} → {T A : Set V} → X1Metric.OutgoingRules G r U E T A → Set V",
+      "deps": [
+        "X1Metric.OutgoingRules"
+      ]
+    },
+    {
+      "id": "X1Metric.OutgoingRules.tag",
+      "kind": "def",
+      "statement": "{V : Type u_1} →\n  {G : SimpleGraph V} →\n    {r : V} → {U : Set V} → {E : Set (Sym2 V)} → {T A : Set V} → X1Metric.OutgoingRules G r U E T A → V → V → Prop",
+      "deps": [
+        "X1Metric.OutgoingRules"
+      ]
+    },
+    {
+      "id": "X1Metric.OutgoingRules.terminal",
+      "kind": "def",
+      "statement": "{V : Type u_1} →\n  {G : SimpleGraph V} →\n    {r : V} → {U : Set V} → {E : Set (Sym2 V)} → {T A : Set V} → X1Metric.OutgoingRules G r U E T A → V → V",
+      "deps": [
+        "X1Metric.OutgoingRules"
+      ]
+    },
+    {
+      "id": "X1Metric.OutgoingRules.terminal_mem",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {r : V} {U : Set V} {E : Set (Sym2 V)} {T A : Set V}\n  (self : X1Metric.OutgoingRules G r U E T A) {b : V}, b ∈ self.starts → self.terminal b ∈ T",
+      "deps": [
+        "X1Metric.OutgoingRules",
+        "X1Metric.OutgoingRules.starts",
+        "X1Metric.OutgoingRules.terminal"
+      ]
+    },
+    {
+      "id": "X1Metric.OutgoingRules.two_tails",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {r : V} {U : Set V} {E : Set (Sym2 V)} {T A : Set V}\n  (self : X1Metric.OutgoingRules G r U E T A) {a c b : V}, self.tag a b → self.tag c b → a ≠ c → a ∈ A ∨ c ∈ A",
+      "deps": [
+        "X1Metric.OutgoingRules",
+        "X1Metric.OutgoingRules.tag"
+      ]
+    },
+    {
+      "id": "X1Metric.OutgoingRules.unique",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {r : V} {U : Set V} {E : Set (Sym2 V)} {T A : Set V}\n  (self : X1Metric.OutgoingRules G r U E T A) {a b c : V}, a ≠ r → self.free a b → self.free a c → b = c",
+      "deps": [
+        "X1Metric.OutgoingRules",
+        "X1Metric.OutgoingRules.free"
+      ]
+    },
+    {
+      "id": "X1Metric.OutgoingRules.unmarked_route",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {r : V} {U : Set V} {E : Set (Sym2 V)} {T A : Set V}\n  (P : X1Metric.OutgoingRules G r U E T A),\n  G.Connected →\n    ∀ {u : V},\n      u ∉ U →\n        u ≠ r →\n          X1Metric.NetVertex G r T u →\n            (∀ p ∈ A, X1Metric.OnGeodesic G r p u → p = r) →\n              ∃ i ∈ P.starts, X1Metric.OnGeodesic G r i u ∧ X1Metric.OnGeodesic G r u (P.terminal i)",
+      "deps": [
+        "X1Metric.Arc",
+        "X1Metric.Arc.onPath",
+        "X1Metric.NetVertex",
+        "X1Metric.OnGeodesic",
+        "X1Metric.OutgoingRules",
+        "X1Metric.OutgoingRules.exterior",
+        "X1Metric.OutgoingRules.follow",
+        "X1Metric.OutgoingRules.free",
+        "X1Metric.OutgoingRules.head",
+        "X1Metric.OutgoingRules.init",
+        "X1Metric.OutgoingRules.old_ends",
+        "X1Metric.OutgoingRules.old_mark",
+        "X1Metric.OutgoingRules.reach",
+        "X1Metric.OutgoingRules.root_out",
+        "X1Metric.OutgoingRules.starts",
+        "X1Metric.OutgoingRules.tag",
+        "X1Metric.OutgoingRules.terminal",
+        "X1Metric.exists_predecessor",
+        "X1Metric.net_of_on",
+        "X1Metric.on_self_right",
+        "X1Metric.on_trans"
+      ]
+    },
+    {
+      "id": "X1Metric.OutgoingRules.vertex_injective",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {r : V} {U : Set V} {E : Set (Sym2 V)} {T A : Set V}\n  (P : X1Metric.OutgoingRules G r U E T A),\n  G.Connected →\n    ∀ {u v : V},\n      u ∉ U →\n        v ∉ U →\n          X1Metric.NetVertex G r T u →\n            X1Metric.NetVertex G r T v → G.dist r u = G.dist r v → (∀ a ∈ A, G.dist a u = G.dist a v) → u = v",
+      "deps": [
+        "X1Metric.NetVertex",
+        "X1Metric.OnGeodesic",
+        "X1Metric.OutgoingRules",
+        "X1Metric.OutgoingRules.exclusive",
+        "X1Metric.OutgoingRules.original",
+        "X1Metric.OutgoingRules.paired_routes",
+        "X1Metric.OutgoingRules.starts",
+        "X1Metric.OutgoingRules.terminal",
+        "X1Metric.OutgoingRules.terminal_mem",
+        "X1Metric.on_congr",
+        "X1Metric.on_trans"
+      ]
+    },
+    {
+      "id": "X1Metric.Separated",
+      "kind": "def",
+      "statement": "{X : Type u_2} → {W : Type u_3} → (W → X → ℕ) → Finset X → Finset W → Prop",
+      "deps": []
+    },
+    {
+      "id": "X1Metric.Starts",
+      "kind": "other",
+      "statement": "{V : Type u_1} → SimpleGraph V → V → Finset V → Type u_1",
+      "deps": [
+        "X1Metric.Starts.mk"
+      ]
+    },
+    {
+      "id": "X1Metric.Starts.arc",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {r : V} {T : Finset V} (self : X1Metric.Starts G r T) {i : V},\n  i ∈ self.pts → X1Metric.Arc G r (↑T) r i",
+      "deps": [
+        "X1Metric.Arc",
+        "X1Metric.Starts",
+        "X1Metric.Starts.pts"
+      ]
+    },
+    {
+      "id": "X1Metric.Starts.dest",
+      "kind": "def",
+      "statement": "{V : Type u_1} → {G : SimpleGraph V} → {r : V} → {T : Finset V} → X1Metric.Starts G r T → V → V",
+      "deps": [
+        "X1Metric.Starts"
+      ]
+    },
+    {
+      "id": "X1Metric.Starts.excl",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {r : V} {T : Finset V} (self : X1Metric.Starts G r T) {i j : V},\n  i ∈ self.pts → j ∈ self.pts → i ≠ j → ¬X1Metric.OnGeodesic G r j (self.dest i)",
+      "deps": [
+        "X1Metric.OnGeodesic",
+        "X1Metric.Starts",
+        "X1Metric.Starts.dest",
+        "X1Metric.Starts.pts"
+      ]
+    },
+    {
+      "id": "X1Metric.Starts.mem",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {r : V} {T : Finset V} (self : X1Metric.Starts G r T) {i : V},\n  i ∈ self.pts → self.dest i ∈ T",
+      "deps": [
+        "X1Metric.Starts",
+        "X1Metric.Starts.dest",
+        "X1Metric.Starts.pts"
+      ]
+    },
+    {
+      "id": "X1Metric.Starts.mk",
+      "kind": "other",
+      "statement": "{V : Type u_1} →\n  {G : SimpleGraph V} →\n    {r : V} →\n      {T : Finset V} →\n        (pts : Finset V) →\n          (dest : V → V) →\n            (∀ {i : V}, i ∈ pts → X1Metric.Arc G r (↑T) r i) →\n              (∀ {i : V}, i ∈ pts → dest i ∈ T) →\n                (∀ {i : V}, i ∈ pts → X1Metric.OnGeodesic G r i (dest i)) →\n                  (∀ {i j : V}, i ∈ pts → j ∈ pts → i ≠ j → ¬X1Metric.OnGeodesic G r j (dest i)) → X1Metric.Starts G r T",
+      "deps": [
+        "X1Metric.Arc",
+        "X1Metric.OnGeodesic",
+        "X1Metric.Starts"
+      ]
+    },
+    {
+      "id": "X1Metric.Starts.next",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V},\n  G.Connected →\n    ∀ (K : X1Metric.Hull G) {r : V} (B : X1Metric.Starts G r K.marks) {a : V},\n      a ∉ K.verts →\n        X1Metric.NetVertex G r (↑K.marks) a →\n          ∃ b,\n            X1Metric.Arc G r (↑K.marks) a b ∧\n              ∀ i ∈ B.pts,\n                X1Metric.OnGeodesic G r i a →\n                  X1Metric.OnGeodesic G r a (B.dest i) → X1Metric.OnGeodesic G r b (B.dest i)",
+      "deps": [
+        "X1Metric.Arc",
+        "X1Metric.Hull",
+        "X1Metric.Hull.inside",
+        "X1Metric.Hull.marks",
+        "X1Metric.Hull.verts",
+        "X1Metric.NetVertex",
+        "X1Metric.OnGeodesic",
+        "X1Metric.Starts",
+        "X1Metric.Starts.dest",
+        "X1Metric.Starts.excl",
+        "X1Metric.Starts.mem",
+        "X1Metric.Starts.pts",
+        "X1Metric.geodesic_successor",
+        "X1Metric.on_trans"
+      ]
+    },
+    {
+      "id": "X1Metric.Starts.pts",
+      "kind": "def",
+      "statement": "{V : Type u_1} → {G : SimpleGraph V} → {r : V} → {T : Finset V} → X1Metric.Starts G r T → Finset V",
+      "deps": [
+        "X1Metric.Starts"
+      ]
+    },
+    {
+      "id": "X1Metric.Starts.reach",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {r : V} {T : Finset V} (self : X1Metric.Starts G r T) {i : V},\n  i ∈ self.pts → X1Metric.OnGeodesic G r i (self.dest i)",
+      "deps": [
+        "X1Metric.OnGeodesic",
+        "X1Metric.Starts",
+        "X1Metric.Starts.dest",
+        "X1Metric.Starts.pts"
+      ]
+    },
+    {
+      "id": "X1Metric.UniversalParent",
+      "kind": "def",
+      "statement": "{V : Type u_1} → SimpleGraph V → Finset V → V → V → Prop",
+      "deps": []
+    },
+    {
+      "id": "X1Metric.arc_image_injective",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} [inst : Fintype V] {r : V} {T : Finset V},\n  Set.InjOn X1Metric.unorderedArc ↑(X1Metric.netArcs G r T)",
+      "deps": [
+        "X1Metric.Arc",
+        "X1Metric.NetVertex",
+        "X1Metric.mem_netArcs",
+        "X1Metric.netArcs",
+        "X1Metric.unorderedArc"
+      ]
+    },
+    {
+      "id": "X1Metric.completed_hull",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} [Fintype V],\n  G.Connected →\n    ∀ (S : Finset V),\n      S.Nonempty →\n        ∃ K,\n          S ⊆ K.marks ∧\n            K.marks.card + K.verts.card ≤ S.card + K.edges.card + 1 ∧\n              ∀ v ∉ K.verts, ∃ p, X1Metric.UniversalParent G K.marks v p",
+      "deps": [
+        "X1Metric.Hull",
+        "X1Metric.Hull.edges",
+        "X1Metric.Hull.inside",
+        "X1Metric.Hull.marks",
+        "X1Metric.Hull.verts",
+        "X1Metric.Starts",
+        "X1Metric.Starts.pts",
+        "X1Metric.UniversalParent",
+        "X1Metric.grow_with_starts",
+        "X1Metric.seed_hull",
+        "X1Metric.two_starts"
+      ]
+    },
+    {
+      "id": "X1Metric.edgeValue",
+      "kind": "def",
+      "statement": "{V : Type u_1} → SimpleGraph V → V → Sym2 V → ℕ",
+      "deps": []
+    },
+    {
+      "id": "X1Metric.edgeValue_pair",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} (p a b : V), X1Metric.edgeValue G p s(a, b) = X1Metric.pairDist G p a b",
+      "deps": [
+        "X1Metric.edgeValue",
+        "X1Metric.pairDist"
+      ]
+    },
+    {
+      "id": "X1Metric.edge_metric_le_card",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {G : SimpleGraph (Fin n)} {A : Finset (Fin n)},\n  OMA.S_arxiv_2010_10326.ResolvesEdges G A → OMA.S_arxiv_2010_10326.edgeMetricDim G ≤ A.card",
+      "deps": []
+    },
+    {
+      "id": "X1Metric.edge_to_vertex",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} [inst : Fintype V] [inst_1 : Fintype ↑G.edgeSet],\n  G.Connected →\n    ∀ (S : Finset V),\n      S.Nonempty →\n        X1Metric.Separated (X1Metric.edgeValue G) G.edgeFinset S →\n          ∃ A,\n            (∀ (a b : V), (∀ s ∈ A, G.dist s a = G.dist s b) → a = b) ∧\n              A.card + Fintype.card V ≤ S.card + G.edgeFinset.card + 1",
+      "deps": [
+        "X1Metric.Hull",
+        "X1Metric.Hull.det_v",
+        "X1Metric.Hull.edges",
+        "X1Metric.Hull.marks",
+        "X1Metric.Hull.verts",
+        "X1Metric.Separated",
+        "X1Metric.UniversalParent",
+        "X1Metric.completed_hull",
+        "X1Metric.edgeValue",
+        "X1Metric.parent_value",
+        "X1Metric.parents_and_count"
+      ]
+    },
+    {
+      "id": "X1Metric.entering_arc",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V},\n  G.Connected →\n    ∀ {r u w : V} (K : Set V),\n      u ∉ K →\n        w ∈ K →\n          X1Metric.OnGeodesic G r u w →\n            ∃ p b,\n              p ∉ K ∧\n                b ∈ K ∧\n                  G.Adj p b ∧ G.dist r p + 1 = G.dist r b ∧ X1Metric.OnGeodesic G r u p ∧ X1Metric.OnGeodesic G r b w",
+      "deps": [
+        "X1Metric.OnGeodesic",
+        "X1Metric.geodesic_predecessor",
+        "X1Metric.on_of_step",
+        "X1Metric.on_self_right",
+        "X1Metric.on_trans"
+      ]
+    },
+    {
+      "id": "X1Metric.eq_of_on_level",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V},\n  G.Connected → ∀ {r a b : V}, X1Metric.OnGeodesic G r a b → G.dist r b ≤ G.dist r a → a = b",
+      "deps": [
+        "X1Metric.OnGeodesic"
+      ]
+    },
+    {
+      "id": "X1Metric.exists_predecessor",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V},\n  G.Connected → ∀ (a u : V), 0 < G.dist a u → ∃ w, G.Adj u w ∧ G.dist a w + 1 = G.dist a u",
+      "deps": []
+    },
+    {
+      "id": "X1Metric.first_child",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V},\n  G.Connected → ∀ {r t : V} {T : Finset V}, t ∈ T → r ≠ t → ∃ w, X1Metric.Arc G r (↑T) r w ∧ X1Metric.OnGeodesic G r w t",
+      "deps": [
+        "X1Metric.Arc",
+        "X1Metric.NetVertex",
+        "X1Metric.OnGeodesic",
+        "X1Metric.geodesic_successor",
+        "X1Metric.on_self_left"
+      ]
+    },
+    {
+      "id": "X1Metric.forward_if_interval",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V},\n  G.Connected →\n    ∀ {r t a b : V},\n      G.dist r a ≤ G.dist r b →\n        G.dist r t = X1Metric.pairDist G r a b + G.dist a b + X1Metric.pairDist G t a b →\n          X1Metric.OnGeodesic G r a b ∧ X1Metric.OnGeodesic G r b t",
+      "deps": [
+        "X1Metric.OnGeodesic",
+        "X1Metric.on_self_right",
+        "X1Metric.pairDist"
+      ]
+    },
+    {
+      "id": "X1Metric.geodesic_predecessor",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V},\n  G.Connected →\n    ∀ {r x z : V},\n      X1Metric.OnGeodesic G r x z → x ≠ z → ∃ p, G.Adj z p ∧ G.dist r p + 1 = G.dist r z ∧ X1Metric.OnGeodesic G r x p",
+      "deps": [
+        "X1Metric.OnGeodesic",
+        "X1Metric.exists_predecessor"
+      ]
+    },
+    {
+      "id": "X1Metric.geodesic_successor",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V},\n  G.Connected →\n    ∀ {r a z : V},\n      X1Metric.OnGeodesic G r a z → a ≠ z → ∃ b, G.Adj a b ∧ G.dist r a + 1 = G.dist r b ∧ X1Metric.OnGeodesic G r b z",
+      "deps": [
+        "X1Metric.OnGeodesic",
+        "X1Metric.exists_predecessor"
+      ]
+    },
+    {
+      "id": "X1Metric.grow_with_starts",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} [Fintype V],\n  G.Connected →\n    ∀ (K : X1Metric.Hull G),\n      ∀ r ∉ K.verts,\n        K.marks.Nonempty →\n          ∀ (B : X1Metric.Starts G r K.marks),\n            ∃ K',\n              K.marks ⊆ K'.marks ∧\n                r ∈ K'.marks ∧\n                  K.verts ⊆ K'.verts ∧\n                    K'.marks.card + K'.verts.card + K.edges.card + B.pts.card ≤\n                      K.marks.card + K.verts.card + K'.edges.card + 2",
+      "deps": [
+        "X1Metric.Arc",
+        "X1Metric.Arc.onPath",
+        "X1Metric.Hull",
+        "X1Metric.Hull.adj",
+        "X1Metric.Hull.det_e",
+        "X1Metric.Hull.det_v",
+        "X1Metric.Hull.edges",
+        "X1Metric.Hull.endpoints",
+        "X1Metric.Hull.inside",
+        "X1Metric.Hull.marks",
+        "X1Metric.Hull.mk",
+        "X1Metric.Hull.verts",
+        "X1Metric.IdentifiesEdges",
+        "X1Metric.IdentifiesVertices",
+        "X1Metric.NetVertex",
+        "X1Metric.OnGeodesic",
+        "X1Metric.OutgoingRules",
+        "X1Metric.OutgoingRules.mk",
+        "X1Metric.OutgoingRules.protect_edges",
+        "X1Metric.OutgoingRules.protect_vertices",
+        "X1Metric.Starts",
+        "X1Metric.Starts.arc",
+        "X1Metric.Starts.dest",
+        "X1Metric.Starts.excl",
+        "X1Metric.Starts.mem",
+        "X1Metric.Starts.next",
+        "X1Metric.Starts.pts",
+        "X1Metric.Starts.reach",
+        "X1Metric.arc_image_injective",
+        "X1Metric.mem_netArcs",
+        "X1Metric.mem_netVertices",
+        "X1Metric.netArcs",
+        "X1Metric.netVertices",
+        "X1Metric.net_of_on",
+        "X1Metric.on_self_left",
+        "X1Metric.unorderedArc"
+      ]
+    },
+    {
+      "id": "X1Metric.head_mark_eq",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V},\n  G.Connected →\n    ∀ {r a b c d : V},\n      X1Metric.OnGeodesic G r a b →\n        G.dist r a = G.dist r c → 0 < G.dist a b → X1Metric.pairDist G b a b = X1Metric.pairDist G b c d → b = d",
+      "deps": [
+        "X1Metric.OnGeodesic",
+        "X1Metric.pairDist"
+      ]
+    },
+    {
+      "id": "X1Metric.length_congr",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {a b c d : V}, s(a, b) = s(c, d) → G.dist a b = G.dist c d",
+      "deps": []
+    },
+    {
+      "id": "X1Metric.mem_netArcs",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} [inst : Fintype V] {r a b : V} {T : Finset V},\n  (a, b) ∈ X1Metric.netArcs G r T ↔ X1Metric.Arc G r (↑T) a b",
+      "deps": [
+        "X1Metric.Arc",
+        "X1Metric.netArcs"
+      ]
+    },
+    {
+      "id": "X1Metric.mem_netVertices",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} [inst : Fintype V] {r a : V} {T : Finset V},\n  a ∈ X1Metric.netVertices G r T ↔ X1Metric.NetVertex G r (↑T) a",
+      "deps": [
+        "X1Metric.NetVertex",
+        "X1Metric.netVertices"
+      ]
+    },
+    {
+      "id": "X1Metric.metric_le_card",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {G : SimpleGraph (Fin n)} {A : Finset (Fin n)},\n  OMA.S_arxiv_2010_10326.ResolvesVertices G A → OMA.S_arxiv_2010_10326.metricDim G ≤ A.card",
+      "deps": []
+    },
+    {
+      "id": "X1Metric.minimum_attained",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} (P : Finset V → Prop) {U : Finset V}, P U → ∃ S, S.card = sInf {k | ∃ A, A.card = k ∧ P A} ∧ P S",
+      "deps": []
+    },
+    {
+      "id": "X1Metric.netArcs",
+      "kind": "def",
+      "statement": "{V : Type u_1} → [Fintype V] → SimpleGraph V → V → Finset V → Finset (V × V)",
+      "deps": [
+        "X1Metric.Arc"
+      ]
+    },
+    {
+      "id": "X1Metric.netVertices",
+      "kind": "def",
+      "statement": "{V : Type u_1} → [Fintype V] → SimpleGraph V → V → Finset V → Finset V",
+      "deps": [
+        "X1Metric.NetVertex"
+      ]
+    },
+    {
+      "id": "X1Metric.net_of_on",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V},\n  G.Connected →\n    ∀ {r a b : V} {T : Set V}, X1Metric.OnGeodesic G r a b → X1Metric.NetVertex G r T b → X1Metric.NetVertex G r T a",
+      "deps": [
+        "X1Metric.NetVertex",
+        "X1Metric.OnGeodesic",
+        "X1Metric.on_trans"
+      ]
+    },
+    {
+      "id": "X1Metric.on_congr",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {r u v a : V},\n  G.dist r u = G.dist r v → G.dist a u = G.dist a v → (X1Metric.OnGeodesic G r u a ↔ X1Metric.OnGeodesic G r v a)",
+      "deps": [
+        "X1Metric.OnGeodesic"
+      ]
+    },
+    {
+      "id": "X1Metric.on_level_le",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {r a b : V}, X1Metric.OnGeodesic G r a b → G.dist r a ≤ G.dist r b",
+      "deps": [
+        "X1Metric.OnGeodesic"
+      ]
+    },
+    {
+      "id": "X1Metric.on_of_step",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {r p b : V}, G.Adj p b → G.dist r p + 1 = G.dist r b → X1Metric.OnGeodesic G r p b",
+      "deps": [
+        "X1Metric.OnGeodesic"
+      ]
+    },
+    {
+      "id": "X1Metric.on_self_left",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} (r z : V), X1Metric.OnGeodesic G r r z",
+      "deps": [
+        "X1Metric.OnGeodesic"
+      ]
+    },
+    {
+      "id": "X1Metric.on_self_right",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} (r z : V), X1Metric.OnGeodesic G r z z",
+      "deps": [
+        "X1Metric.OnGeodesic"
+      ]
+    },
+    {
+      "id": "X1Metric.on_trans",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V},\n  G.Connected → ∀ {r a b c : V}, X1Metric.OnGeodesic G r a b → X1Metric.OnGeodesic G r b c → X1Metric.OnGeodesic G r a c",
+      "deps": [
+        "X1Metric.OnGeodesic"
+      ]
+    },
+    {
+      "id": "X1Metric.one_start",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V},\n  G.Connected → ∀ (K : X1Metric.Hull G) {r : V}, r ∉ K.verts → K.marks.Nonempty → ∃ B, B.pts.card = 1",
+      "deps": [
+        "X1Metric.Arc",
+        "X1Metric.Hull",
+        "X1Metric.Hull.inside",
+        "X1Metric.Hull.marks",
+        "X1Metric.Hull.verts",
+        "X1Metric.OnGeodesic",
+        "X1Metric.Starts",
+        "X1Metric.Starts.mk",
+        "X1Metric.Starts.pts",
+        "X1Metric.first_child"
+      ]
+    },
+    {
+      "id": "X1Metric.orient_interval",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V},\n  G.Connected →\n    ∀ {r t a b : V},\n      G.dist r t = X1Metric.pairDist G r a b + G.dist a b + X1Metric.pairDist G t a b →\n        ∃ c d, s(a, b) = s(c, d) ∧ X1Metric.OnGeodesic G r c d ∧ X1Metric.OnGeodesic G r d t",
+      "deps": [
+        "X1Metric.OnGeodesic",
+        "X1Metric.forward_if_interval",
+        "X1Metric.pairDist",
+        "X1Metric.pairDist_swap"
+      ]
+    },
+    {
+      "id": "X1Metric.pairDist",
+      "kind": "def",
+      "statement": "{V : Type u_1} → SimpleGraph V → V → V → V → ℕ",
+      "deps": []
+    },
+    {
+      "id": "X1Metric.pairDist_congr",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {a b c d : V},\n  s(a, b) = s(c, d) → ∀ (p : V), X1Metric.pairDist G p a b = X1Metric.pairDist G p c d",
+      "deps": [
+        "X1Metric.pairDist"
+      ]
+    },
+    {
+      "id": "X1Metric.pairDist_swap",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} (p a b : V), X1Metric.pairDist G p b a = X1Metric.pairDist G p a b",
+      "deps": [
+        "X1Metric.pairDist"
+      ]
+    },
+    {
+      "id": "X1Metric.pair_at_root",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {r a b : V}, X1Metric.OnGeodesic G r a b → X1Metric.pairDist G r a b = G.dist r a",
+      "deps": [
+        "X1Metric.OnGeodesic",
+        "X1Metric.on_level_le",
+        "X1Metric.pairDist"
+      ]
+    },
+    {
+      "id": "X1Metric.parent_value",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {T : Finset V} {u p s : V},\n  X1Metric.UniversalParent G T u p → s ∈ T → X1Metric.edgeValue G s s(u, p) + 1 = G.dist s u",
+      "deps": [
+        "X1Metric.UniversalParent",
+        "X1Metric.edgeValue",
+        "X1Metric.edgeValue_pair",
+        "X1Metric.pairDist"
+      ]
+    },
+    {
+      "id": "X1Metric.parents_and_count",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} [inst : Fintype V] [inst_1 : Fintype ↑G.edgeSet] (H : X1Metric.Hull G),\n  H.marks.Nonempty →\n    (∀ v ∉ H.verts, ∃ p, X1Metric.UniversalParent G H.marks v p) →\n      ∃ parent F,\n        (∀ v ∉ H.verts, X1Metric.UniversalParent G H.marks v (parent v)) ∧\n          (∀ (e : Sym2 V), e ∈ F ↔ e ∈ H.edges ∨ ∃ v ∉ H.verts, s(v, parent v) = e) ∧\n            F ⊆ G.edgeFinset ∧ F.card + H.verts.card = H.edges.card + Fintype.card V",
+      "deps": [
+        "X1Metric.Hull",
+        "X1Metric.Hull.adj",
+        "X1Metric.Hull.edges",
+        "X1Metric.Hull.endpoints",
+        "X1Metric.Hull.marks",
+        "X1Metric.Hull.verts",
+        "X1Metric.UniversalParent"
+      ]
+    },
+    {
+      "id": "X1Metric.prefix_transfer",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V},\n  G.Connected →\n    ∀ {r a b c d p : V},\n      X1Metric.OnGeodesic G r a b →\n        X1Metric.OnGeodesic G r c d →\n          G.dist r a = G.dist r c →\n            G.dist a b = G.dist c d →\n              X1Metric.pairDist G p a b = X1Metric.pairDist G p c d →\n                X1Metric.OnGeodesic G r p a → X1Metric.OnGeodesic G r p c",
+      "deps": [
+        "X1Metric.OnGeodesic",
+        "X1Metric.pairDist"
+      ]
+    },
+    {
+      "id": "X1Metric.seed_hull",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} [Fintype V],\n  G.Connected →\n    ∀ (S : Finset V), S.Nonempty → ∃ K, S ⊆ K.marks ∧ K.marks.card + K.verts.card ≤ S.card + K.edges.card + 1",
+      "deps": [
+        "X1Metric.Hull",
+        "X1Metric.Hull.adj",
+        "X1Metric.Hull.det_e",
+        "X1Metric.Hull.det_v",
+        "X1Metric.Hull.edges",
+        "X1Metric.Hull.endpoints",
+        "X1Metric.Hull.inside",
+        "X1Metric.Hull.marks",
+        "X1Metric.Hull.mk",
+        "X1Metric.Hull.verts",
+        "X1Metric.Starts",
+        "X1Metric.Starts.pts",
+        "X1Metric.grow_with_starts",
+        "X1Metric.one_start",
+        "X1Metric.pairDist",
+        "X1Metric.singletonHull"
+      ]
+    },
+    {
+      "id": "X1Metric.segment_interval",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V},\n  G.Connected →\n    ∀ {r t a b : V},\n      X1Metric.OnGeodesic G r a b →\n        X1Metric.OnGeodesic G r b t → G.dist r t = X1Metric.pairDist G r a b + G.dist a b + X1Metric.pairDist G t a b",
+      "deps": [
+        "X1Metric.OnGeodesic",
+        "X1Metric.on_trans",
+        "X1Metric.pairDist",
+        "X1Metric.pair_at_root"
+      ]
+    },
+    {
+      "id": "X1Metric.separated_edges_iff",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (G : SimpleGraph (Fin n)) [inst : DecidableRel G.Adj] (S : Finset (Fin n)),\n  X1Metric.Separated (X1Metric.edgeValue G) G.edgeFinset S ↔ OMA.S_arxiv_2010_10326.ResolvesEdges G S",
+      "deps": [
+        "X1Metric.Separated",
+        "X1Metric.edgeValue"
+      ]
+    },
+    {
+      "id": "X1Metric.separated_insert",
+      "kind": "theorem",
+      "statement": "∀ {X : Type u_2} {W : Type u_3} [inst : DecidableEq X] (d : W → X → ℕ) (B : Finset X) (T : Finset W) (e : X),\n  X1Metric.Separated d B T →\n    (∀ f ∈ B, e ≠ f → ∃ s, d s e ≠ d s f) → ∃ A, A.card ≤ T.card + 1 ∧ X1Metric.Separated d (insert e B) A",
+      "deps": [
+        "X1Metric.Separated"
+      ]
+    },
+    {
+      "id": "X1Metric.separated_superset",
+      "kind": "theorem",
+      "statement": "∀ {X : Type u_2} {W : Type u_3} (d : W → X → ℕ) (B M : Finset X) (T : Finset W),\n  B ⊆ M →\n    X1Metric.Separated d B T →\n      (∀ e ∈ M, ∀ f ∈ M, e ≠ f → ∃ s, d s e ≠ d s f) → ∃ A, X1Metric.Separated d M A ∧ A.card + B.card ≤ T.card + M.card",
+      "deps": [
+        "X1Metric.Separated",
+        "X1Metric.separated_insert"
+      ]
+    },
+    {
+      "id": "X1Metric.singletonHull",
+      "kind": "def",
+      "statement": "{V : Type u_1} → {G : SimpleGraph V} → G.Connected → V → X1Metric.Hull G",
+      "deps": [
+        "X1Metric.Hull",
+        "X1Metric.Hull.mk",
+        "X1Metric.pairDist"
+      ]
+    },
+    {
+      "id": "X1Metric.some_vertex_separates",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V},\n  G.Connected → ∀ {e f : Sym2 V}, e ∈ G.edgeSet → e ≠ f → ∃ s, X1Metric.edgeValue G s e ≠ X1Metric.edgeValue G s f",
+      "deps": [
+        "X1Metric.edgeValue",
+        "X1Metric.edgeValue_pair"
+      ]
+    },
+    {
+      "id": "X1Metric.two_starts",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} [Fintype V],\n  G.Connected →\n    ∀ (K : X1Metric.Hull G) {r : V},\n      r ∉ K.verts → K.marks.Nonempty → (¬∃ w, X1Metric.UniversalParent G K.marks r w) → ∃ B, B.pts.card = 2",
+      "deps": [
+        "X1Metric.Arc",
+        "X1Metric.Hull",
+        "X1Metric.Hull.inside",
+        "X1Metric.Hull.marks",
+        "X1Metric.Hull.verts",
+        "X1Metric.NetVertex",
+        "X1Metric.OnGeodesic",
+        "X1Metric.Starts",
+        "X1Metric.Starts.mk",
+        "X1Metric.Starts.pts",
+        "X1Metric.UniversalParent",
+        "X1Metric.first_child"
+      ]
+    },
+    {
+      "id": "X1Metric.unorderedArc",
+      "kind": "def",
+      "statement": "{V : Type u_1} → V × V → Sym2 V",
+      "deps": []
+    },
+    {
+      "id": "X1Metric.upper_transfer",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V},\n  G.Connected →\n    ∀ {r p a b c d : V},\n      X1Metric.OnGeodesic G r a b →\n        X1Metric.OnGeodesic G r c d →\n          G.dist r a = G.dist r c →\n            G.dist a b = G.dist c d →\n              X1Metric.pairDist G p a b = X1Metric.pairDist G p c d →\n                X1Metric.OnGeodesic G r b p → X1Metric.OnGeodesic G r d p",
+      "deps": [
+        "X1Metric.OnGeodesic",
+        "X1Metric.forward_if_interval",
+        "X1Metric.on_level_le",
+        "X1Metric.pairDist",
+        "X1Metric.pair_at_root",
+        "X1Metric.segment_interval"
+      ]
+    },
+    {
+      "id": "X1Metric.vertex_to_edge",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} [inst : Fintype V] [inst_1 : Fintype ↑G.edgeSet],\n  G.Connected →\n    ∀ (S : Finset V),\n      S.Nonempty →\n        (∀ (a b : V), (∀ s ∈ S, G.dist s a = G.dist s b) → a = b) →\n          ∃ A,\n            X1Metric.Separated (X1Metric.edgeValue G) G.edgeFinset A ∧\n              A.card + Fintype.card V ≤ S.card + G.edgeFinset.card + 1",
+      "deps": [
+        "X1Metric.Hull",
+        "X1Metric.Hull.det_e",
+        "X1Metric.Hull.edges",
+        "X1Metric.Hull.marks",
+        "X1Metric.Hull.verts",
+        "X1Metric.IdentifiesEdges.arbitrary",
+        "X1Metric.Separated",
+        "X1Metric.UniversalParent",
+        "X1Metric.completed_hull",
+        "X1Metric.edgeValue",
+        "X1Metric.parent_value",
+        "X1Metric.parents_and_count",
+        "X1Metric.separated_superset",
+        "X1Metric.some_vertex_separates"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCommGroup.toAddGroup",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddGroup.toSubtractionMonoid",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.true",
+    "Classical.byContradiction",
+    "Classical.choose",
+    "Classical.choose_spec",
+    "Classical.not_imp._simp_2",
+    "Classical.not_not._simp_2",
+    "Classical.or_iff_not_imp_left",
+    "Classical.propDecidable",
+    "Compl.compl",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompleteLinearOrderBot.toConditionallyCompleteLinearOrder",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderInf",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.casesOn",
+    "Decidable.decide",
+    "Decidable.not_and_iff_not_or_not'",
+    "DecidableEq",
+    "DecidableRel",
+    "Disjoint",
+    "DistribLattice.toLattice",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.choose",
+    "Exists.choose_spec",
+    "Exists.elim",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Fin",
+    "Fin.ext",
+    "Fin.fintype",
+    "Fin.isLt",
+    "Fin.mk",
+    "Fin.val",
+    "Finset",
+    "Finset.Nonempty",
+    "Finset.Nonempty.mono",
+    "Finset.card",
+    "Finset.card_erase_add_one",
+    "Finset.card_image_le",
+    "Finset.card_image_of_injOn",
+    "Finset.card_insert_le",
+    "Finset.card_insert_of_notMem",
+    "Finset.card_le_card",
+    "Finset.card_le_one",
+    "Finset.card_le_univ",
+    "Finset.card_lt_card",
+    "Finset.card_sdiff_add_card_eq_card",
+    "Finset.card_singleton",
+    "Finset.card_union_le",
+    "Finset.card_union_of_disjoint",
+    "Finset.coe_image",
+    "Finset.coe_union",
+    "Finset.decidableDforallFinset",
+    "Finset.decidableExistsAndFinsetCoe",
+    "Finset.decidableMem",
+    "Finset.decidableNonempty",
+    "Finset.disjoint_left",
+    "Finset.empty_union",
+    "Finset.eq_of_subset_of_card_le",
+    "Finset.erase",
+    "Finset.exists_max_image",
+    "Finset.ext",
+    "Finset.filter",
+    "Finset.filter_congr",
+    "Finset.filter_subset",
+    "Finset.image",
+    "Finset.induction_on",
+    "Finset.insert_subset",
+    "Finset.insert_union",
+    "Finset.instEmptyCollection",
+    "Finset.instInsert",
+    "Finset.instLawfulSingleton",
+    "Finset.instOrderBot",
+    "Finset.instPartialOrder",
+    "Finset.instSDiff",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.instUnion",
+    "Finset.mem_erase",
+    "Finset.mem_erase._simp_1",
+    "Finset.mem_filter",
+    "Finset.mem_filter._simp_1",
+    "Finset.mem_image",
+    "Finset.mem_image._simp_1",
+    "Finset.mem_image_of_mem",
+    "Finset.mem_insert",
+    "Finset.mem_insert_of_mem",
+    "Finset.mem_insert_self",
+    "Finset.mem_sdiff",
+    "Finset.mem_sdiff._simp_1",
+    "Finset.mem_singleton",
+    "Finset.mem_singleton._simp_1",
+    "Finset.mem_singleton_self",
+    "Finset.mem_union",
+    "Finset.mem_union._simp_1",
+    "Finset.mem_union_left",
+    "Finset.mem_union_right",
+    "Finset.mem_univ",
+    "Finset.mem_univ._simp_1",
+    "Finset.notMem_empty",
+    "Finset.notMem_empty._simp_1",
+    "Finset.not_nonempty_empty",
+    "Finset.not_nonempty_iff_eq_empty",
+    "Finset.sdiff_subset",
+    "Finset.subset_insert",
+    "Finset.subset_union_left",
+    "Finset.subset_univ",
+    "Finset.union_sdiff_self_eq_union",
+    "Finset.univ",
+    "Fintype",
+    "Fintype.card",
+    "Fintype.card_fin",
+    "Fintype.decidableExistsFintype",
+    "Fintype.decidableForallFintype",
+    "GT.gt",
+    "HAdd.hAdd",
+    "HEq",
+    "HEq.refl",
+    "HSub.hSub",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.of_eq",
+    "Iff.trans",
+    "InfSet.sInf",
+    "Insert.insert",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.decLe",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddGroup",
+    "Int.instAddLeftMono",
+    "Int.instIsOrderedAddMonoid",
+    "Int.instLEInt",
+    "Int.instLinearOrder",
+    "Int.instMin",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSub",
+    "Int.min_def",
+    "Int.natCast_add",
+    "Int.natCast_nonneg",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "IsEmpty.forall_iff._simp_1",
+    "IsLeast",
+    "IsLeast.csInf_eq",
+    "LE.le",
+    "LE.le.trans",
+    "LT.lt",
+    "Lattice.toSemilatticeInf",
+    "LawfulSingleton.insert_empty_eq",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.and_not_or_not_and_of_not_iff",
+    "Lean.Omega.Decidable.or_not_not_of_not_and",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.lt_of_not_le",
+    "Lean.Omega.Int.neg_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_min",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instNeg",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.neg_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.ite_disjunction",
+    "Lean.Omega.tidy_sat",
+    "LinearOrder.toMin",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "List.cons",
+    "List.nil",
+    "Mathlib.Tactic.Push.not_and_eq",
+    "Mathlib.Tactic.Push.not_exists._simp_1",
+    "Mathlib.Tactic.Push.not_forall_eq",
+    "Membership.mem",
+    "Min.min",
+    "MulZeroClass.toZero",
+    "Nat",
+    "Nat.card",
+    "Nat.card_eq_fintype_card",
+    "Nat.cast",
+    "Nat.cast_zero",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.find",
+    "Nat.find_min'",
+    "Nat.find_spec",
+    "Nat.instAddMonoid",
+    "Nat.instConditionallyCompleteLinearOrderBot",
+    "Nat.instInfSet",
+    "Nat.instLattice",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMulZeroClass",
+    "Nat.instPreorder",
+    "Nat.le_of_not_lt",
+    "Nat.le_zero",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.min_zero",
+    "Nat.pos_of_ne_zero",
+    "Nat.sInf_le",
+    "Nat.sInf_mem",
+    "Nat.strong_induction_on",
+    "Nat.zero_ne_one",
+    "Ne",
+    "Ne.symm",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "Not",
+    "OMA.S_arxiv_2010_10326.ResolvesEdges",
+    "OMA.S_arxiv_2010_10326.ResolvesVertices",
+    "OMA.S_arxiv_2010_10326.edgeDist",
+    "OMA.S_arxiv_2010_10326.edgeMetricDim",
+    "OMA.S_arxiv_2010_10326.metricDim",
+    "OfNat.ofNat",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "Or.resolve_left",
+    "Or.resolve_right",
+    "PartialOrder.toPreorder",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.casesOn",
+    "Prod.exists._simp_1",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.mk.injEq",
+    "Prod.snd",
+    "Ring.toAddGroupWithOne",
+    "SDiff.sdiff",
+    "SemilatticeInf.toPartialOrder",
+    "Set",
+    "Set.Elem",
+    "Set.InjOn",
+    "Set.Nonempty",
+    "Set.ext",
+    "Set.image",
+    "Set.instCompl",
+    "Set.instLE",
+    "Set.instMembership",
+    "Set.instUnion",
+    "Set.mem_image._simp_1",
+    "Set.mem_union._simp_1",
+    "Set.ofPred",
+    "SetLike.coe",
+    "SetLike.instMembership",
+    "SetLike.mem_coe._simp_1",
+    "SimpleGraph",
+    "SimpleGraph.Adj",
+    "SimpleGraph.Adj.ne",
+    "SimpleGraph.Adj.symm",
+    "SimpleGraph.Connected",
+    "SimpleGraph.Connected.card_vert_le_card_edgeSet_add_one",
+    "SimpleGraph.Connected.dist_eq_zero_iff",
+    "SimpleGraph.Connected.dist_triangle",
+    "SimpleGraph.Connected.exists_walk_length_eq_dist",
+    "SimpleGraph.Walk",
+    "SimpleGraph.Walk.casesOn",
+    "SimpleGraph.Walk.cons",
+    "SimpleGraph.Walk.length",
+    "SimpleGraph.Walk.nil",
+    "SimpleGraph.dist",
+    "SimpleGraph.dist_comm",
+    "SimpleGraph.dist_eq_one_iff_adj",
+    "SimpleGraph.dist_le",
+    "SimpleGraph.dist_self",
+    "SimpleGraph.edgeFinset",
+    "SimpleGraph.edgeFinset_card",
+    "SimpleGraph.edgeSet",
+    "SimpleGraph.fintypeEdgeSet",
+    "SimpleGraph.mem_edgeFinset",
+    "SimpleGraph.mem_edgeSet",
+    "Singleton.singleton",
+    "Std.le_refl._simp_1",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Sym2",
+    "Sym2.eq_iff",
+    "Sym2.inductionOn",
+    "Sym2.instDecidableEq",
+    "Sym2.instFintype",
+    "Sym2.instSetLike",
+    "Sym2.mem_iff",
+    "Sym2.mem_mk_left",
+    "Sym2.mem_mk_right",
+    "Sym2.mk",
+    "True",
+    "Union.union",
+    "Zero.toOfNat0",
+    "abs",
+    "abs_le",
+    "abs_zero",
+    "add_zero",
+    "and_assoc",
+    "and_comm",
+    "and_congr_left'",
+    "and_false",
+    "and_self",
+    "and_true",
+    "binderNameHint",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "dite",
+    "eq_comm",
+    "eq_false",
+    "eq_of_heq",
+    "eq_self",
+    "eq_true",
+    "exists_eq_right_right'._simp_1",
+    "false_and",
+    "false_or",
+    "forall_congr",
+    "forall_prop_decidable",
+    "funext",
+    "id",
+    "if_neg",
+    "if_pos",
+    "iff_self",
+    "implies_congr",
+    "implies_true",
+    "inf_of_le_left",
+    "inf_of_le_right",
+    "instAddNat",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqFin",
+    "instDecidableEqNat",
+    "instDecidableEqProd",
+    "instDecidableIff",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDistribLatticeOfLinearOrder",
+    "instFintypeProd",
+    "instHAdd",
+    "instHSub",
+    "instIsEmptyFalse",
+    "instLENat",
+    "instLTNat",
+    "instLatticeInt",
+    "instMinNat",
+    "instNatCastInt",
+    "instOfNat",
+    "instOfNatNat",
+    "instReflLe",
+    "instSubNat",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "le_of_le_of_eq",
+    "le_total",
+    "lowerBounds",
+    "lt_of_le_of_ne",
+    "lt_self_iff_false._simp_1",
+    "min_comm",
+    "min_eq_left",
+    "min_eq_right",
+    "min_le_left",
+    "min_le_right",
+    "min_self",
+    "not_exists._simp_1",
+    "not_false_eq_true",
+    "not_true_eq_false",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "or_false",
+    "or_self",
+    "or_true",
+    "propext",
+    "rfl",
+    "sub_zero",
+    "true_and",
+    "true_or",
+    "zero_add",
+    "zero_le._simp_1"
+  ]
+}
