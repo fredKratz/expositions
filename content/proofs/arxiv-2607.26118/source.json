@@ -1,0 +1,29 @@
+{
+  "id": "arxiv-2607.26118",
+  "upstream": {
+    "repo": "lefttosolve2/open-math-agents",
+    "commit": "e07a26f03004842bfd2ae5576ab3244055998bb6"
+  },
+  "proofPath": "proofs/arxiv-2607.26118.lean",
+  "statementPath": "statements/arxiv-2607.26118.lean",
+  "verdict": {
+    "status": "confirmed",
+    "pr": 129933,
+    "reviewed": "2026-12-13",
+    "evidence": [
+      "https://arxiv.org/abs/2607.26118",
+      "https://arxiv.org/pdf/2607.26118",
+      "https://github.com/lefttosolve2/open-math-agents/blob/main/statements/arxiv-2607.26118.lean",
+      "https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/arxiv-2607.26118.lean"
+    ],
+    "note": "The source is Question 5.1 of Boix and Lima-Pereira, arXiv:2607.26118 (v1, 28 Jul 2026). Let (R, m) be regular local of dimension n, I contain a regular sequence of length k <= n, and J contain a regular sequence of length n with I + J m-primary. Is length Tor_i(R/I, R/J) >= C(k,i) length R/(I+J) for 0 <= i <= k? The Lean statement is exactly this: IsRegularLocalRing, ringKrullDim R = n, k <= n, regular sequences inside I and J via RingTheory.Sequence.IsRegular, I + J primary with radical m, and C(k,i) times Module.length R/(I+J) at most the length of Tor_i in ModuleCat. The disproof takes R = Q[x0..x3] localized at the origin, n = k = i = 4, I = (x0^2, x0x1, x1^2, x2x3, x0x3, x1x2, x0x2 - x3^2, x1x3 - x2^2), which contains the regular sequence x0^2, x1^2, x2^3, x3^3, and J = (x2, x3, x0^2, x1^2). Then R/(I+J) has length 3, while Tor_4(R/I, R/J) is (0 :_{R/I} J), computed through a Koszul resolution of R/J built in the proof, and has length at most 2. I checked this independently with a Groebner-basis computation of my own: R/I has Hilbert function (1, 4, 2), and the annihilator of (x2, x3) is exactly the degree-2 part, of length 2. So the inequality fails at i = k = 4 (3 > 2), with R/I non-Gorenstein. All hypotheses of Question 5.1 hold, with k = n allowed by the question, so this is a genuine negative answer. The proof (about 1330 lines) has no sorry, axioms or native_decide. Novelty: web searches found only the source paper, whose own examples (5.2, 5.3) support the question. No earlier proof found as of this review; corrections welcome."
+  },
+  "license": "Apache-2.0",
+  "fields": [
+    "Commutative Algebra"
+  ],
+  "attention": {
+    "fame": 32,
+    "source": "arXiv abstracts (not formalized)"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "arxiv-2605.29186",
+  "upstream": {
+    "repo": "lefttosolve2/open-math-agents",
+    "commit": "e07a26f03004842bfd2ae5576ab3244055998bb6"
+  },
+  "proofPath": "proofs/arxiv-2605.29186.lean",
+  "statementPath": "statements/arxiv-2605.29186.lean",
+  "verdict": {
+    "status": "confirmed",
+    "pr": 177953,
+    "reviewed": "2026-12-13",
+    "evidence": [
+      "https://arxiv.org/abs/2605.29186",
+      "https://arxiv.org/pdf/2605.29186",
+      "https://github.com/lefttosolve2/open-math-agents/pull/177953",
+      "https://github.com/lefttosolve2/open-math-agents/blob/main/statements/arxiv-2605.29186.lean",
+      "https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/arxiv-2605.29186.lean"
+    ],
+    "note": "The source is the fixed-mesh uniqueness question stated after Proposition 5.7 of arXiv:2605.29186 (v1): Proposition 5.7 gives existence of a solution of the fully coupled regularized ADSC system (K_h + S_h^ADSC(chi(U_h))) U_h = f_h, but uniqueness 'is not established' and is listed as open in the abstract. The Lean statement encodes the scheme as in the paper: centered 5-point diffusion and centered convection on the unit square with zero Dirichlet data, the regularized detector (5.2) with the paper's backward and forward directional differences, activation chi = s(Theta) for a monotone Lipschitz s with s(0) = 0 and values in [0,1], the baseline law (5.4) with kappa >= 1, the averaged edge transfer (5.7) and edge weights (5.8); it asserts uniqueness for every admissible choice, and the merged PR disproves it. The disproof is a finite counterexample: m = 3 (a 2x2 interior grid), epsilon = 1/18, beta = (1,0), delta = 1/100, gamma_min = gamma_max = 1/30, kappa = 30, s(t) = min(1, 100t), with U = 1 and V = 349/484, 329/484 (by column) both solving the system for the same f = (13/5, -2/5). I re-implemented (5.2)-(5.9) from the paper in my own exact-rational Python and got the same right-hand side for both grid functions, so the non-uniqueness is genuine for parameters within the paper's stated assumptions (though not its tuned values 0.08, 0.25, 2). The proof has no sorry, axioms or native_decide. Novelty: a web search for uniqueness or non-uniqueness of fully coupled ADSC solutions found only the paper. No earlier proof found as of this review; corrections welcome."
+  },
+  "license": "Apache-2.0",
+  "fields": [
+    "Approximation"
+  ],
+  "attention": {
+    "fame": 32,
+    "source": "arXiv abstracts (not formalized)"
+  }
+}
