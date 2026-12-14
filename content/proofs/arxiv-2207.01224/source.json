@@ -1,0 +1,31 @@
+{
+  "id": "arxiv-2207.01224",
+  "upstream": {
+    "repo": "lefttosolve2/open-math-agents",
+    "commit": "6700515170296852cd12d780c2e82eec40926f6a"
+  },
+  "proofPath": "proofs/arxiv-2207.01224.lean",
+  "statementPath": "statements/arxiv-2207.01224.lean",
+  "verdict": {
+    "status": "confirmed",
+    "pr": 58847,
+    "reviewed": "2026-12-13",
+    "evidence": [
+      "https://arxiv.org/abs/2207.01224",
+      "https://projecteuclid.org/journals/annals-of-probability/volume-51/issue-5/Global-information-from-local-observations-of-the-noisy-voter-model/10.1214/23-AOP1637.full",
+      "I read the paper text, including Section 1 (model and definition of distinguishability) and Section 7 (the conjecture), and the merged disproof file proofs/arxiv-2207.01224.lean.",
+      "https://arxiv.org/pdf/2207.01224",
+      "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/main/statements/arxiv-2207.01224.lean",
+      "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/main/proofs/arxiv-2207.01224.lean"
+    ],
+    "note": "Stated: the negation of the Benjamini-Helman Tov-Zhukovskii conjecture (arXiv:2207.01224, Introduction and Section 7, Ann. Probab. 51 (2023)) that any two non-isomorphic connected finite rooted graphs, other than stars, are distinguishable by the discrete-time noisy voter model observed at the root. Why it matches: the Lean model is the paper model exactly: independent fair initial bits, synchronous update where each vertex takes a fair bit with probability eps and otherwise copies a uniform neighbour. The binary test with acceptance tending to 1 on G and 0 on H is equivalent to the paper definition with disjoint sets S1(t), S2(t). The universal quantifier over eps also covers the weaker almost-all-eps version. The proof: G is the cone over two disjoint triangles and H is the cone over a 6-cycle (K33 minus a perfect matching), both rooted at the apex. Neither is a star, they are non-isomorphic (G has a K4, H does not), and both are connected. The involution swapping corresponding triangle vertices maps neighbourhoods in G onto neighbourhoods in H. Relabeling at alternate time steps therefore shows that the law of the apex observation sequence is identical on both graphs for every eps. That makes the acceptance probabilities equal and contradicts the limits 1 and 0. I checked independently with my own Python, computing the exact law of length-6 apex observation words for eps = 0.3, 0.5, 0.77: the two laws agree to 1e-17, while a perturbed graph differs by 1e-3. Searched: arXiv API (noisy voter plus distinguish or single vertex) and web searches for follow-ups or counterexamples. Nothing beyond the original paper, which says stars are the only non-distinguishable example the authors know. No earlier proof found as of this review; corrections welcome."
+  },
+  "license": "Apache-2.0",
+  "fields": [
+    "Combinatorics"
+  ],
+  "attention": {
+    "fame": 28,
+    "source": "arXiv abstracts (not formalized)"
+  }
+}
