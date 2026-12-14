@@ -1,0 +1,2270 @@
+{
+  "proofId": "arxiv-2609.05358",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.ManabeFull.EvenAngleHole",
+      "kind": "def",
+      "statement": "Prop",
+      "deps": [
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.seam"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.LongConclusion",
+      "kind": "def",
+      "statement": "Prop",
+      "deps": [
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.seam"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.OddAngleHole",
+      "kind": "def",
+      "statement": "Prop",
+      "deps": [
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.seam"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.RowRecurrence",
+      "kind": "def",
+      "statement": "(ℕ → Bool) → ℕ → ℕ → ℕ → Prop",
+      "deps": []
+    },
+    {
+      "id": "OMA.ManabeFull.angleA",
+      "kind": "theorem",
+      "statement": "∀ {a b c : ℕ},\n  0 < a →\n    a < b →\n      (∀ (n : ℕ), OMA.S_arxiv_2609_05358.grundy {a, b} n = 0 ↔ OMA.ManabeFull.base a b n = true) →\n        c % (a + b) = a → OMA.S_arxiv_2609_05358.T0 a b c",
+      "deps": [
+        "OMA.ManabeFull.angle_no_A",
+        "OMA.ManabeFull.angle_rho_cast",
+        "OMA.ManabeFull.base"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.angleB",
+      "kind": "theorem",
+      "statement": "∀ {a b c : ℕ},\n  0 < a →\n    (∀ (n : ℕ), OMA.S_arxiv_2609_05358.grundy {a, b} n = 0 ↔ OMA.ManabeFull.base a b n = true) →\n      c % (a + b) = b → OMA.S_arxiv_2609_05358.T0 a b c",
+      "deps": [
+        "OMA.ManabeFull.angle_no_A",
+        "OMA.ManabeFull.angle_rho_cast",
+        "OMA.ManabeFull.base"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.angleBSubTwoA",
+      "kind": "theorem",
+      "statement": "∀ {a b c : ℕ},\n  0 < a →\n    2 * a ≤ b →\n      (∀ (n : ℕ), OMA.S_arxiv_2609_05358.grundy {a, b} n = 0 ↔ OMA.ManabeFull.base a b n = true) →\n        c % (a + b) = b - 2 * a → OMA.S_arxiv_2609_05358.T1 a b c",
+      "deps": [
+        "OMA.ManabeFull.angle_no_A",
+        "OMA.ManabeFull.angle_rho_cast",
+        "OMA.ManabeFull.base"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.angleEven",
+      "kind": "theorem",
+      "statement": "∀ {a b c t e : ℕ},\n  (∀ (n : ℕ), OMA.S_arxiv_2609_05358.grundy {a, b} n = 0 ↔ OMA.ManabeFull.base a b n = true) →\n    b = 2 * a * t + e →\n      1 ≤ t →\n        e < a →\n          a ≤ c % (a + b) % (2 * a) →\n            c % (a + b) % (2 * a) ≤ a + e → c % (a + b) ≤ b + e → OMA.S_arxiv_2609_05358.T2 a b c",
+      "deps": [
+        "OMA.ManabeFull.angle_even_first",
+        "OMA.ManabeFull.angle_even_second",
+        "OMA.ManabeFull.angle_to_T2",
+        "OMA.ManabeFull.base"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.angleEvenInterval",
+      "kind": "theorem",
+      "statement": "∀ {a b c t e j : ℕ},\n  (∀ (n : ℕ), OMA.S_arxiv_2609_05358.grundy {a, b} n = 0 ↔ OMA.ManabeFull.base a b n = true) →\n    b = 2 * a * t + e →\n      1 ≤ t →\n        e < a →\n          2 * a * j + a ≤ c % (a + b) →\n            c % (a + b) ≤ 2 * a * j + a + e → c % (a + b) ≤ b + e → OMA.S_arxiv_2609_05358.T2 a b c",
+      "deps": [
+        "OMA.ManabeFull.angleEven",
+        "OMA.ManabeFull.angle_mod_near_block",
+        "OMA.ManabeFull.base"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.angleEvenOutside",
+      "kind": "theorem",
+      "statement": "∀ {a b c t e : ℕ},\n  0 < a →\n    (∀ (n : ℕ), OMA.S_arxiv_2609_05358.grundy {a, b} n = 0 ↔ OMA.ManabeFull.base a b n = true) →\n      b = 2 * a * t + e →\n        1 ≤ t →\n          e < a →\n            ¬(OMA.S_arxiv_2609_05358.T0 a b c ∨ OMA.S_arxiv_2609_05358.T1 a b c ∨ OMA.S_arxiv_2609_05358.T2 a b c) →\n              (∀ j < t, ¬(2 * a * j + a ≤ c % (a + b) ∧ c % (a + b) ≤ 2 * a * j + a + e)) ∧\n                ¬(2 * a * t + a ≤ c % (a + b) ∧ c % (a + b) ≤ 2 * a * t + 2 * e) ∧\n                  c % (a + b) ≠ 2 * a * (t - 1) + e ∧ c % (a + b) ≠ 2 * a * t + e",
+      "deps": [
+        "OMA.ManabeFull.angleB",
+        "OMA.ManabeFull.angleBSubTwoA",
+        "OMA.ManabeFull.angleEvenInterval",
+        "OMA.ManabeFull.base"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.angleHarmonicOdd",
+      "kind": "theorem",
+      "statement": "∀ {a b c t : ℕ},\n  0 < a →\n    (∀ (n : ℕ), OMA.S_arxiv_2609_05358.grundy {a, b} n = 0 ↔ OMA.ManabeFull.base a b n = true) →\n      b = 2 * a * t + a → OMA.S_arxiv_2609_05358.T2 a b c",
+      "deps": [
+        "OMA.ManabeFull.angle_mem_Lam",
+        "OMA.ManabeFull.angle_odd_lam",
+        "OMA.ManabeFull.base"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.angleOdd",
+      "kind": "theorem",
+      "statement": "∀ {a b c t e : ℕ},\n  (∀ (n : ℕ), OMA.S_arxiv_2609_05358.grundy {a, b} n = 0 ↔ OMA.ManabeFull.base a b n = true) →\n    b = 2 * a * t + a + e →\n      e < a → e ≤ c % (a + b) % (2 * a) → c % (a + b) % (2 * a) ≤ a → OMA.S_arxiv_2609_05358.T2 a b c",
+      "deps": [
+        "OMA.ManabeFull.angle_odd_first",
+        "OMA.ManabeFull.angle_odd_second",
+        "OMA.ManabeFull.angle_to_T2",
+        "OMA.ManabeFull.base"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.angleOddInterval",
+      "kind": "theorem",
+      "statement": "∀ {a b c t e j : ℕ},\n  (∀ (n : ℕ), OMA.S_arxiv_2609_05358.grundy {a, b} n = 0 ↔ OMA.ManabeFull.base a b n = true) →\n    b = 2 * a * t + a + e →\n      e < a → 2 * a * j + e ≤ c % (a + b) → c % (a + b) ≤ 2 * a * j + a → OMA.S_arxiv_2609_05358.T2 a b c",
+      "deps": [
+        "OMA.ManabeFull.angleOdd",
+        "OMA.ManabeFull.angle_mod_near_block",
+        "OMA.ManabeFull.base"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.angleOddOutside",
+      "kind": "theorem",
+      "statement": "∀ {a b c t e : ℕ},\n  0 < a →\n    (∀ (n : ℕ), OMA.S_arxiv_2609_05358.grundy {a, b} n = 0 ↔ OMA.ManabeFull.base a b n = true) →\n      b = 2 * a * t + a + e →\n        1 ≤ t →\n          e < a →\n            ¬(OMA.S_arxiv_2609_05358.T0 a b c ∨ OMA.S_arxiv_2609_05358.T1 a b c ∨ OMA.S_arxiv_2609_05358.T2 a b c) →\n              (∀ j ≤ t, ¬(2 * a * j + e ≤ c % (a + b) ∧ c % (a + b) ≤ 2 * a * j + a)) ∧\n                c % (a + b) ≠ 2 * a * t - a + e ∧ c % (a + b) ≠ 2 * a * t + a + e",
+      "deps": [
+        "OMA.ManabeFull.angleB",
+        "OMA.ManabeFull.angleBSubTwoA",
+        "OMA.ManabeFull.angleOddInterval",
+        "OMA.ManabeFull.base"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.anglePrimitiveMod",
+      "kind": "theorem",
+      "statement": "∀ {a b c : ℕ}, 2 ≤ a → a ∣ b → (a.gcd b).gcd c = 1 → c % (a + b) % a ≠ 0",
+      "deps": []
+    },
+    {
+      "id": "OMA.ManabeFull.angleSmallBelowA",
+      "kind": "theorem",
+      "statement": "∀ {a b c : ℕ},\n  0 < a →\n    b ≤ 2 * a →\n      (∀ (n : ℕ), OMA.S_arxiv_2609_05358.grundy {a, b} n = 0 ↔ OMA.ManabeFull.base a b n = true) →\n        b - a ≤ c % (a + b) → c % (a + b) < a → OMA.S_arxiv_2609_05358.T2 a b c",
+      "deps": [
+        "OMA.ManabeFull.angle_to_T2",
+        "OMA.ManabeFull.base"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.angleSmallInadmissible",
+      "kind": "theorem",
+      "statement": "∀ {a b c : ℕ},\n  0 < a →\n    a < b →\n      b ≤ 2 * a →\n        (∀ (n : ℕ), OMA.S_arxiv_2609_05358.grundy {a, b} n = 0 ↔ OMA.ManabeFull.base a b n = true) →\n          ¬(OMA.S_arxiv_2609_05358.T0 a b c ∨ OMA.S_arxiv_2609_05358.T1 a b c ∨ OMA.S_arxiv_2609_05358.T2 a b c) →\n            0 < c % (a + b) ∧ c % (a + b) < b - a",
+      "deps": [
+        "OMA.ManabeFull.angleSmallBelowA",
+        "OMA.ManabeFull.angleSmallMiddle",
+        "OMA.ManabeFull.angleSmallOutside",
+        "OMA.ManabeFull.base"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.angleSmallMiddle",
+      "kind": "theorem",
+      "statement": "∀ {a b c : ℕ},\n  0 < a →\n    b ≤ 2 * a →\n      (∀ (n : ℕ), OMA.S_arxiv_2609_05358.grundy {a, b} n = 0 ↔ OMA.ManabeFull.base a b n = true) →\n        a ≤ c % (a + b) → c % (a + b) ≤ b → OMA.S_arxiv_2609_05358.T0 a b c",
+      "deps": [
+        "OMA.ManabeFull.angle_add_val",
+        "OMA.ManabeFull.angle_mem_Z",
+        "OMA.ManabeFull.base"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.angleSmallOutside",
+      "kind": "theorem",
+      "statement": "∀ {a b c : ℕ},\n  0 < a →\n    a < b →\n      b ≤ 2 * a →\n        (∀ (n : ℕ), OMA.S_arxiv_2609_05358.grundy {a, b} n = 0 ↔ OMA.ManabeFull.base a b n = true) →\n          c % (a + b) = 0 ∨ b ≤ c % (a + b) → OMA.S_arxiv_2609_05358.T1 a b c",
+      "deps": [
+        "OMA.ManabeFull.angle_add_val",
+        "OMA.ManabeFull.angle_mem_Z",
+        "OMA.ManabeFull.angle_rho_cast",
+        "OMA.ManabeFull.base"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.angle_add_cases",
+      "kind": "theorem",
+      "statement": "∀ {n r u z : ℕ}, r < n → u < n → z < n → (r + u) % n = z → r + u = z ∨ r + u = z + n",
+      "deps": []
+    },
+    {
+      "id": "OMA.ManabeFull.angle_add_val",
+      "kind": "theorem",
+      "statement": "∀ {a b c : ℕ} [NeZero (a + b)] (x : ZMod (a + b)), (x + ↑c).val = (c % (a + b) + x.val) % (a + b)",
+      "deps": []
+    },
+    {
+      "id": "OMA.ManabeFull.angle_even_D_lt",
+      "kind": "theorem",
+      "statement": "∀ {a b t e x : ℕ}, b = 2 * a * t + e → e < a → x < b → a ≤ x % (2 * a) → x < b - e",
+      "deps": [
+        "OMA.ManabeFull.angle_mod_near_block"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.angle_even_first",
+      "kind": "theorem",
+      "statement": "∀ {a b t e r u z : ℕ},\n  b = 2 * a * t + e →\n    1 ≤ t →\n      e < a →\n        a ≤ r % (2 * a) →\n          r % (2 * a) ≤ a + e →\n            r < a + b → b - a ≤ u → u < b → a ≤ u % (2 * a) → z < b → z % (2 * a) < a → (r + u) % (a + b) = z → False",
+      "deps": [
+        "OMA.ManabeFull.angle_add_cases",
+        "OMA.ManabeFull.angle_even_lam",
+        "OMA.ManabeFull.angle_mod_at_block"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.angle_even_lam",
+      "kind": "theorem",
+      "statement": "∀ {a b t e x : ℕ},\n  b = 2 * a * t + e → 1 ≤ t → e < a → b - a ≤ x → x < b → a ≤ x % (2 * a) → x < b - e ∧ a + e ≤ x % (2 * a)",
+      "deps": [
+        "OMA.ManabeFull.angle_mod_near_block"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.angle_even_second",
+      "kind": "theorem",
+      "statement": "∀ {a b t e r u z : ℕ},\n  b = 2 * a * t + e →\n    1 ≤ t →\n      e < a →\n        a ≤ r % (2 * a) →\n          r % (2 * a) ≤ a + e →\n            r < a + b →\n              r ≤ b + e → u < b → a ≤ u % (2 * a) → b - a ≤ z → z < b → a ≤ z % (2 * a) → (r + u) % (a + b) = z → False",
+      "deps": [
+        "OMA.ManabeFull.angle_add_cases",
+        "OMA.ManabeFull.angle_even_D_lt",
+        "OMA.ManabeFull.angle_even_lam"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.angle_mem_D",
+      "kind": "theorem",
+      "statement": "∀ {a b : ℕ},\n  (∀ (n : ℕ), OMA.S_arxiv_2609_05358.grundy {a, b} n = 0 ↔ OMA.ManabeFull.base a b n = true) →\n    ∀ {z : ZMod (a + b)}, z ∈ OMA.S_arxiv_2609_05358.Dset a b → a ≤ z.val ∧ z.val < b ∧ a ≤ z.val % (2 * a)",
+      "deps": [
+        "OMA.ManabeFull.base"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.angle_mem_Lam",
+      "kind": "theorem",
+      "statement": "∀ {a b : ℕ},\n  (∀ (n : ℕ), OMA.S_arxiv_2609_05358.grundy {a, b} n = 0 ↔ OMA.ManabeFull.base a b n = true) →\n    ∀ {z : ZMod (a + b)}, z ∈ OMA.S_arxiv_2609_05358.Lam a b → b - a ≤ z.val ∧ z.val < b ∧ a ≤ z.val % (2 * a)",
+      "deps": [
+        "OMA.ManabeFull.base"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.angle_mem_Z",
+      "kind": "theorem",
+      "statement": "∀ {a b : ℕ},\n  (∀ (n : ℕ), OMA.S_arxiv_2609_05358.grundy {a, b} n = 0 ↔ OMA.ManabeFull.base a b n = true) →\n    ∀ {z : ZMod (a + b)}, z ∈ OMA.S_arxiv_2609_05358.Zset a b → z.val < b ∧ z.val % (2 * a) < a",
+      "deps": [
+        "OMA.ManabeFull.base"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.angle_mod_a",
+      "kind": "theorem",
+      "statement": "∀ {a u : ℕ}, 0 < a → u % (2 * a) < a → a ≤ (u + a) % (2 * a)",
+      "deps": []
+    },
+    {
+      "id": "OMA.ManabeFull.angle_mod_at_block",
+      "kind": "theorem",
+      "statement": "∀ {a t r : ℕ}, r < 2 * a → (2 * a * t + r) % (2 * a) = r",
+      "deps": []
+    },
+    {
+      "id": "OMA.ManabeFull.angle_mod_near_block",
+      "kind": "theorem",
+      "statement": "∀ {a t x : ℕ}, 2 * a * t ≤ x → x < 2 * a * t + 2 * a → x % (2 * a) = x - 2 * a * t",
+      "deps": [
+        "OMA.ManabeFull.angle_mod_at_block"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.angle_no_A",
+      "kind": "theorem",
+      "statement": "∀ {a b : ℕ},\n  0 < a →\n    (∀ (n : ℕ), OMA.S_arxiv_2609_05358.grundy {a, b} n = 0 ↔ OMA.ManabeFull.base a b n = true) →\n      ∀ [NeZero (a + b)] {u : ZMod (a + b)},\n        u ∈ OMA.S_arxiv_2609_05358.Zset a b → u + ↑a ∉ OMA.S_arxiv_2609_05358.Zset a b",
+      "deps": [
+        "OMA.ManabeFull.angle_add_val",
+        "OMA.ManabeFull.angle_mem_Z",
+        "OMA.ManabeFull.angle_mod_a",
+        "OMA.ManabeFull.base"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.angle_odd_first",
+      "kind": "theorem",
+      "statement": "∀ {a b t e r u z : ℕ},\n  b = 2 * a * t + a + e →\n    e < a →\n      e ≤ r % (2 * a) →\n        r % (2 * a) ≤ a →\n          r < a + b → b - a ≤ u → u < b → a ≤ u % (2 * a) → z < b → z % (2 * a) < a → (r + u) % (a + b) = z → False",
+      "deps": [
+        "OMA.ManabeFull.angle_add_cases",
+        "OMA.ManabeFull.angle_mod_at_block",
+        "OMA.ManabeFull.angle_odd_lam"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.angle_odd_lam",
+      "kind": "theorem",
+      "statement": "∀ {a b t e x : ℕ},\n  b = 2 * a * t + a + e → e < a → b - a ≤ x → x < b → a ≤ x % (2 * a) → b - e ≤ x ∧ x % (2 * a) = a + (x - (b - e))",
+      "deps": [
+        "OMA.ManabeFull.angle_mod_near_block"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.angle_odd_second",
+      "kind": "theorem",
+      "statement": "∀ {a b t e r u z : ℕ},\n  b = 2 * a * t + a + e →\n    e < a →\n      e ≤ r % (2 * a) →\n        r % (2 * a) ≤ a →\n          r < a + b → u < b → a ≤ u % (2 * a) → b - a ≤ z → z < b → a ≤ z % (2 * a) → (r + u) % (a + b) = z → False",
+      "deps": [
+        "OMA.ManabeFull.angle_add_cases",
+        "OMA.ManabeFull.angle_mod_near_block",
+        "OMA.ManabeFull.angle_odd_lam"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.angle_rho_cast",
+      "kind": "theorem",
+      "statement": "∀ {a b c r : ℕ}, r < a + b → c % (a + b) = r → ↑c = ↑r",
+      "deps": []
+    },
+    {
+      "id": "OMA.ManabeFull.angle_to_T2",
+      "kind": "theorem",
+      "statement": "∀ {a b c : ℕ},\n  0 < a →\n    (∀ (n : ℕ), OMA.S_arxiv_2609_05358.grundy {a, b} n = 0 ↔ OMA.ManabeFull.base a b n = true) →\n      (∀ (u z : ℕ),\n          b - a ≤ u → u < b → a ≤ u % (2 * a) → z < b → z % (2 * a) < a → (c % (a + b) + u) % (a + b) = z → False) →\n        (∀ (u z : ℕ),\n            a ≤ u →\n              u < b → a ≤ u % (2 * a) → b - a ≤ z → z < b → a ≤ z % (2 * a) → (c % (a + b) + u) % (a + b) = z → False) →\n          OMA.S_arxiv_2609_05358.T2 a b c",
+      "deps": [
+        "OMA.ManabeFull.angle_add_val",
+        "OMA.ManabeFull.angle_mem_D",
+        "OMA.ManabeFull.angle_mem_Lam",
+        "OMA.ManabeFull.angle_mem_Z",
+        "OMA.ManabeFull.base"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.base",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → Bool",
+      "deps": []
+    },
+    {
+      "id": "OMA.ManabeFull.base_recurrence",
+      "kind": "theorem",
+      "statement": "∀ {a b : ℕ},\n  0 < a →\n    a < b →\n      ∀ (x : ℕ),\n        OMA.ManabeFull.base a b x =\n          !(decide (a ≤ x) && OMA.ManabeFull.base a b (x - a) || decide (b ≤ x) && OMA.ManabeFull.base a b (x - b))",
+      "deps": [
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.row_base_a",
+        "OMA.ManabeFull.row_base_b",
+        "OMA.ManabeFull.row_base_true",
+        "OMA.ManabeFull.row_not_true"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.child_a_forces_win",
+      "kind": "theorem",
+      "statement": "∀ {F : ℕ → Bool} {a b c x : ℕ},\n  c ≤ x → a ≤ c → (∀ (n : ℕ), c ≤ n → F n = !(F (n - a) || F (n - b) || F (n - c))) → F (x - a) = true → F x = false",
+      "deps": []
+    },
+    {
+      "id": "OMA.ManabeFull.child_b_forces_win",
+      "kind": "theorem",
+      "statement": "∀ {F : ℕ → Bool} {a b c x : ℕ},\n  c ≤ x → (∀ (n : ℕ), c ≤ n → F n = !(F (n - a) || F (n - b) || F (n - c))) → F (x - b) = true → F x = false",
+      "deps": []
+    },
+    {
+      "id": "OMA.ManabeFull.conclude_short",
+      "kind": "theorem",
+      "statement": "∀ {F : ℕ → Bool} {a b c : ℕ},\n  0 < a →\n    2 * a < b →\n      b < c →\n        c < a + b →\n          (∀ (x : ℕ), OMA.S_arxiv_2609_05358.grundy {a, b} x = 0 ↔ OMA.ManabeFull.base a b x = true) →\n            (∀ x < c, F x = OMA.ManabeFull.base a b x) →\n              (∀ y < c, F (c + y) = OMA.ManabeFull.seam a b c y) →\n                (∀ (n : ℕ), c ≤ n → F n = !(F (n - a) || F (n - b) || F (n - c))) →\n                  (∀ (x : ℕ), F x = !(F (x + a) || F (x + b) || F (x + c))) →\n                    OMA.S_arxiv_2609_05358.T0 a b c ∨ OMA.S_arxiv_2609_05358.T1 a b c ∨ OMA.S_arxiv_2609_05358.T2 a b c",
+      "deps": [
+        "OMA.ManabeFull.angleEven",
+        "OMA.ManabeFull.angleHarmonicOdd",
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.seam",
+        "OMA.ManabeFull.short_even_high_hole",
+        "OMA.ManabeFull.short_even_low_hole",
+        "OMA.ManabeFull.short_odd_hole"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.conclude_small",
+      "kind": "theorem",
+      "statement": "∀ {F : ℕ → Bool} {a b c : ℕ},\n  0 < a →\n    a < b →\n      b < c →\n        b ≤ 2 * a →\n          (∀ (x : ℕ), OMA.S_arxiv_2609_05358.grundy {a, b} x = 0 ↔ OMA.ManabeFull.base a b x = true) →\n            (∀ x < c, F x = OMA.ManabeFull.base a b x) →\n              (∀ y < c, F (c + y) = OMA.ManabeFull.seam a b c y) →\n                (∀ (x : ℕ), F x = !(F (x + a) || F (x + b) || F (x + c))) →\n                  OMA.S_arxiv_2609_05358.T0 a b c ∨ OMA.S_arxiv_2609_05358.T1 a b c ∨ OMA.S_arxiv_2609_05358.T2 a b c",
+      "deps": [
+        "OMA.ManabeFull.angleSmallBelowA",
+        "OMA.ManabeFull.angleSmallMiddle",
+        "OMA.ManabeFull.angleSmallOutside",
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.seam",
+        "OMA.ManabeFull.small_middle_angle_hole"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.earlier_base_mod_add",
+      "kind": "theorem",
+      "statement": "∀ (a b x y : ℕ), OMA.ManabeFull.base a b (x + y) = OMA.ManabeFull.base a b (x % (a + b) + y)",
+      "deps": [
+        "OMA.ManabeFull.base"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.earlier_even",
+      "kind": "theorem",
+      "statement": "∀ {a b c e t s : ℕ} {F : ℕ → Bool},\n  0 < a →\n    a < b →\n      b < c →\n        (∀ x < c, F x = OMA.ManabeFull.base a b x) →\n          (∀ y < c, F (c + y) = OMA.ManabeFull.seam a b c y) →\n            (∀ (x : ℕ), F x = !(F (x + a) || F (x + b) || F (x + c))) →\n              a + b ≤ c →\n                0 < t →\n                  b = 2 * a * t + e → 0 < e → e < a → 0 < s → s < a - e → c % (a + b) = 2 * a * (t - 1) + e + s → False",
+      "deps": [
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.lam",
+        "OMA.ManabeFull.long_base_is_odd",
+        "OMA.ManabeFull.long_base_is_past",
+        "OMA.ManabeFull.long_base_is_z",
+        "OMA.ManabeFull.long_earlier_hole",
+        "OMA.ManabeFull.long_first_block",
+        "OMA.ManabeFull.long_lam_true",
+        "OMA.ManabeFull.long_mod_add_div",
+        "OMA.ManabeFull.long_one_period",
+        "OMA.ManabeFull.long_residue",
+        "OMA.ManabeFull.seam"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.earlier_even_harmonic",
+      "kind": "theorem",
+      "statement": "∀ {a b c t s : ℕ} {F : ℕ → Bool},\n  0 < a →\n    a < b →\n      b < c →\n        (∀ x < c, F x = OMA.ManabeFull.base a b x) →\n          (∀ y < c, F (c + y) = OMA.ManabeFull.seam a b c y) →\n            (∀ (x : ℕ), F x = !(F (x + a) || F (x + b) || F (x + c))) →\n              a + b ≤ c → b = 2 * a * t + 2 * a → 0 < s → s < a → c % (a + b) = 2 * a * t + s → False",
+      "deps": [
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.lam",
+        "OMA.ManabeFull.long_base_is_odd",
+        "OMA.ManabeFull.long_base_is_past",
+        "OMA.ManabeFull.long_base_is_z",
+        "OMA.ManabeFull.long_earlier_hole",
+        "OMA.ManabeFull.long_first_block",
+        "OMA.ManabeFull.long_lam_true",
+        "OMA.ManabeFull.long_mod_add_div",
+        "OMA.ManabeFull.long_one_period",
+        "OMA.ManabeFull.long_residue",
+        "OMA.ManabeFull.seam"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.earlier_odd",
+      "kind": "theorem",
+      "statement": "∀ {a b c e t s : ℕ} {F : ℕ → Bool},\n  0 < a →\n    a < b →\n      b < c →\n        (∀ x < c, F x = OMA.ManabeFull.base a b x) →\n          (∀ y < c, F (c + y) = OMA.ManabeFull.seam a b c y) →\n            (∀ (x : ℕ), F x = !(F (x + a) || F (x + b) || F (x + c))) →\n              a + b ≤ c →\n                0 < t → b = 2 * a * t + a + e → e ≤ a → 0 < s → s < e → c % (a + b) = 2 * a * t - a + s → False",
+      "deps": [
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.lam",
+        "OMA.ManabeFull.long_base_is_odd",
+        "OMA.ManabeFull.long_base_is_past",
+        "OMA.ManabeFull.long_base_is_z",
+        "OMA.ManabeFull.long_earlier_hole",
+        "OMA.ManabeFull.long_first_block",
+        "OMA.ManabeFull.long_lam_true",
+        "OMA.ManabeFull.long_mod_add_div",
+        "OMA.ManabeFull.long_one_period",
+        "OMA.ManabeFull.long_residue",
+        "OMA.ManabeFull.seam"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.evenInterior",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → Prop",
+      "deps": []
+    },
+    {
+      "id": "OMA.ManabeFull.even_interior_inputs",
+      "kind": "theorem",
+      "statement": "∀ {a b c t e : ℕ},\n  0 < a →\n    0 < t →\n      0 < e →\n        e < a →\n          b = 2 * a * t + e →\n            a + b ≤ c →\n              c ≠ a + b →\n                (∃ y < a - e, OMA.ManabeFull.evenInterior a t e ((c % (a + b) + y) % (a + b))) →\n                  ∃ y < a,\n                    OMA.ManabeFull.lam a b (b - a + y) = true ∧\n                      OMA.ManabeFull.base a b (c + y) = true ∧\n                        OMA.ManabeFull.base a b (c + y + 2 * a) = true ∧\n                          (b ≤ c + y - b ∨\n                            OMA.ManabeFull.base a b (c + y - 2 * a) = true ∨\n                              OMA.ManabeFull.base a b (2 * c + y - 2 * b) = false)",
+      "deps": [
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.evenInterior",
+        "OMA.ManabeFull.lam",
+        "OMA.ManabeFull.long_base_is_odd",
+        "OMA.ManabeFull.long_base_is_past",
+        "OMA.ManabeFull.long_base_is_z",
+        "OMA.ManabeFull.long_base_true",
+        "OMA.ManabeFull.long_lam_true",
+        "OMA.ManabeFull.long_mod_add_div",
+        "OMA.ManabeFull.long_one_period",
+        "OMA.ManabeFull.long_residue"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.even_upper_hole",
+      "kind": "theorem",
+      "statement": "∀ {a b c e t s : ℕ} {F : ℕ → Bool},\n  0 < a →\n    a < b →\n      b < c →\n        (∀ x < c, F x = OMA.ManabeFull.base a b x) →\n          (∀ y < c, F (c + y) = OMA.ManabeFull.seam a b c y) →\n            (∀ (x : ℕ), F x = !(F (x + a) || F (x + b) || F (x + c))) →\n              0 < t → b = 2 * a * t + e → e < a → 0 < s → s ≤ e → s < a - e → c % (a + b) = b + s → False",
+      "deps": [
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.lam",
+        "OMA.ManabeFull.long_base_is_odd",
+        "OMA.ManabeFull.long_base_is_past",
+        "OMA.ManabeFull.long_base_is_z",
+        "OMA.ManabeFull.long_first_block",
+        "OMA.ManabeFull.long_lam_true",
+        "OMA.ManabeFull.long_mod_add_div",
+        "OMA.ManabeFull.long_one_period",
+        "OMA.ManabeFull.long_residue",
+        "OMA.ManabeFull.long_s_upper",
+        "OMA.ManabeFull.long_s_zero",
+        "OMA.ManabeFull.seam"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.ground_zero_iff",
+      "kind": "theorem",
+      "statement": "∀ (S : Finset ℕ) (x : ℕ),\n  OMA.S_arxiv_2609_05358.grundy S x = 0 ↔ ∀ s ∈ S, 0 < s → s ≤ x → OMA.S_arxiv_2609_05358.grundy S (x - s) ≠ 0",
+      "deps": []
+    },
+    {
+      "id": "OMA.ManabeFull.grundy_base_iff",
+      "kind": "theorem",
+      "statement": "∀ {a b : ℕ}, 0 < a → a < b → ∀ (x : ℕ), OMA.S_arxiv_2609_05358.grundy {a, b} x = 0 ↔ OMA.ManabeFull.base a b x = true",
+      "deps": [
+        "OMA.ManabeFull.RowRecurrence",
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.base_recurrence",
+        "OMA.ManabeFull.grundy_rowRecurrence"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.grundy_binary_periodic",
+      "kind": "theorem",
+      "statement": "∀ {S : Finset ℕ} {p : ℕ},\n  (∀ (x : ℕ), OMA.S_arxiv_2609_05358.grundy S (x + p) = OMA.S_arxiv_2609_05358.grundy S x) →\n    ∀ (x : ℕ), decide (OMA.S_arxiv_2609_05358.grundy S (x + p) = 0) = decide (OMA.S_arxiv_2609_05358.grundy S x = 0)",
+      "deps": []
+    },
+    {
+      "id": "OMA.ManabeFull.grundy_rowRecurrence",
+      "kind": "theorem",
+      "statement": "∀ {a b c : ℕ},\n  0 < a →\n    0 < b → 0 < c → OMA.ManabeFull.RowRecurrence (fun x => decide (OMA.S_arxiv_2609_05358.grundy {a, b, c} x = 0)) a b c",
+      "deps": [
+        "OMA.ManabeFull.RowRecurrence",
+        "OMA.ManabeFull.ground_zero_iff"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.lam",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → Bool",
+      "deps": [
+        "OMA.ManabeFull.base"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.long_after_from_base",
+      "kind": "theorem",
+      "statement": "∀ {a b c : ℕ} {F : ℕ → Bool},\n  0 < a →\n    a < b →\n      b < c →\n        (∀ y < c, F (c + y) = OMA.ManabeFull.seam a b c y) →\n          (∀ (x : ℕ), c ≤ x → F x = !(F (x - a) || F (x - b) || F (x - c))) →\n            (∀ (x : ℕ), F x = !(F (x + a) || F (x + b) || F (x + c))) →\n              a + b ≤ c →\n                2 * a < b →\n                  ∀ {y : ℕ},\n                    y < a →\n                      OMA.ManabeFull.lam a b (b - a + y) = true →\n                        OMA.ManabeFull.base a b (c + y) = true →\n                          OMA.ManabeFull.base a b (c + y + 2 * a) = true →\n                            b ≤ c + y - b ∨\n                                OMA.ManabeFull.base a b (c + y - 2 * a) = true ∨\n                                  OMA.ManabeFull.base a b (2 * c + y - 2 * b) = false →\n                              False",
+      "deps": [
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.lam",
+        "OMA.ManabeFull.long_after_seam_hole",
+        "OMA.ManabeFull.long_base_a_independent",
+        "OMA.ManabeFull.long_base_before_a_of_losing",
+        "OMA.ManabeFull.long_base_shift",
+        "OMA.ManabeFull.long_s_first",
+        "OMA.ManabeFull.long_s_isolated",
+        "OMA.ManabeFull.seam"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.long_after_seam_hole",
+      "kind": "theorem",
+      "statement": "∀ {a b c : ℕ} {F : ℕ → Bool},\n  0 < a →\n    a < b →\n      b < c →\n        (∀ y < c, F (c + y) = OMA.ManabeFull.seam a b c y) →\n          (∀ (x : ℕ), c ≤ x → F x = !(F (x - a) || F (x - b) || F (x - c))) →\n            (∀ (x : ℕ), F x = !(F (x + a) || F (x + b) || F (x + c))) →\n              a + b ≤ c →\n                2 * a < b →\n                  ∀ {y : ℕ},\n                    y < a →\n                      OMA.ManabeFull.lam a b (b - a + y) = true →\n                        OMA.ManabeFull.base a b (c + y + a - b) = true →\n                          OMA.ManabeFull.base a b (c + y - a) = false →\n                            OMA.ManabeFull.seam a b c (c + y - a) = true ∨\n                                OMA.ManabeFull.seam a b c (c + y - b) = true →\n                              False",
+      "deps": [
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.lam",
+        "OMA.ManabeFull.long_base_false",
+        "OMA.ManabeFull.long_base_true",
+        "OMA.ManabeFull.long_s_first",
+        "OMA.ManabeFull.long_s_upper",
+        "OMA.ManabeFull.long_s_zero",
+        "OMA.ManabeFull.seam"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.long_base_a_independent",
+      "kind": "theorem",
+      "statement": "∀ {a b x : ℕ}, OMA.ManabeFull.base a b x = true → OMA.ManabeFull.base a b (x + a) = false",
+      "deps": [
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.long_base_add_residue",
+        "OMA.ManabeFull.long_base_false",
+        "OMA.ManabeFull.long_base_true"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.long_base_add_residue",
+      "kind": "theorem",
+      "statement": "∀ (a b x t : ℕ), OMA.ManabeFull.base a b (x + t) = OMA.ManabeFull.base a b (x % (a + b) + t)",
+      "deps": [
+        "OMA.ManabeFull.base"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.long_base_before_a_of_losing",
+      "kind": "theorem",
+      "statement": "∀ {a b x : ℕ}, a ≤ x → OMA.ManabeFull.base a b x = true → OMA.ManabeFull.base a b (x - a) = false",
+      "deps": [
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.long_base_a_independent"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.long_base_eq_mod",
+      "kind": "theorem",
+      "statement": "∀ (a b x : ℕ), OMA.ManabeFull.base a b (x % (a + b)) = OMA.ManabeFull.base a b x",
+      "deps": [
+        "OMA.ManabeFull.base"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.long_base_false",
+      "kind": "theorem",
+      "statement": "∀ {a b x : ℕ}, OMA.ManabeFull.base a b x = false ↔ ¬(x % (a + b) < b ∧ x % (a + b) % (2 * a) < a)",
+      "deps": [
+        "OMA.ManabeFull.base"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.long_base_is_odd",
+      "kind": "theorem",
+      "statement": "∀ {a b x q r : ℕ}, x % (a + b) = 2 * a * q + a + r → r < a → OMA.ManabeFull.base a b x = false",
+      "deps": [
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.long_base_false",
+        "OMA.ManabeFull.long_residue"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.long_base_is_past",
+      "kind": "theorem",
+      "statement": "∀ {a b x : ℕ}, b ≤ x % (a + b) → OMA.ManabeFull.base a b x = false",
+      "deps": [
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.long_base_false"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.long_base_is_z",
+      "kind": "theorem",
+      "statement": "∀ {a b x q r : ℕ}, x % (a + b) = 2 * a * q + r → r < a → 2 * a * q + r < b → OMA.ManabeFull.base a b x = true",
+      "deps": [
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.long_base_true",
+        "OMA.ManabeFull.long_residue"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.long_base_shift",
+      "kind": "theorem",
+      "statement": "∀ (a b x : ℕ), OMA.ManabeFull.base a b (x + (a + b)) = OMA.ManabeFull.base a b x",
+      "deps": [
+        "OMA.ManabeFull.base"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.long_base_true",
+      "kind": "theorem",
+      "statement": "∀ {a b x : ℕ}, OMA.ManabeFull.base a b x = true ↔ x % (a + b) < b ∧ x % (a + b) % (2 * a) < a",
+      "deps": [
+        "OMA.ManabeFull.base"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.long_earlier_hole",
+      "kind": "theorem",
+      "statement": "∀ {a b c : ℕ} {F : ℕ → Bool},\n  a < b →\n    b < c →\n      (∀ x < c, F x = OMA.ManabeFull.base a b x) →\n        (∀ y < c, F (c + y) = OMA.ManabeFull.seam a b c y) →\n          (∀ (x : ℕ), F x = !(F (x + a) || F (x + b) || F (x + c))) →\n            ∀ {y r : ℕ},\n              y < b - a →\n                (c - b + y) % (a + b) = r →\n                  OMA.ManabeFull.lam a b r = true →\n                    OMA.ManabeFull.base a b y = true →\n                      OMA.ManabeFull.base a b (r + a) = false → OMA.ManabeFull.base a b (c + r - b) = true → False",
+      "deps": [
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.lam",
+        "OMA.ManabeFull.long_base_add_residue",
+        "OMA.ManabeFull.long_base_eq_mod",
+        "OMA.ManabeFull.long_lam_true",
+        "OMA.ManabeFull.long_s_lam",
+        "OMA.ManabeFull.long_s_zero",
+        "OMA.ManabeFull.seam"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.long_equal_base",
+      "kind": "theorem",
+      "statement": "∀ {a b x z : ℕ}, x % (a + b) = z % (a + b) → OMA.ManabeFull.base a b x = OMA.ManabeFull.base a b z",
+      "deps": [
+        "OMA.ManabeFull.base"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.long_even",
+      "kind": "theorem",
+      "statement": "∀ {a b c t e : ℕ} {F : ℕ → Bool},\n  0 < a →\n    a < b →\n      b < c →\n        (∀ x < c, F x = OMA.ManabeFull.base a b x) →\n          (∀ y < c, F (c + y) = OMA.ManabeFull.seam a b c y) →\n            (∀ (x : ℕ), c ≤ x → F x = !(F (x - a) || F (x - b) || F (x - c))) →\n              (∀ (x : ℕ), F x = !(F (x + a) || F (x + b) || F (x + c))) →\n                a + b ≤ c →\n                  c ≠ a + b →\n                    0 < t →\n                      0 < e →\n                        e < a →\n                          b = 2 * a * t + e →\n                            (∀ j < t, ¬(2 * a * j + a ≤ c % (a + b) ∧ c % (a + b) ≤ 2 * a * j + a + e)) →\n                              ¬(2 * a * t + a ≤ c % (a + b) ∧ c % (a + b) ≤ 2 * a * t + 2 * e) →\n                                c % (a + b) ≠ 2 * a * (t - 1) + e → c % (a + b) ≠ 2 * a * t + e → False",
+      "deps": [
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.earlier_even",
+        "OMA.ManabeFull.evenInterior",
+        "OMA.ManabeFull.even_interior_inputs",
+        "OMA.ManabeFull.even_upper_hole",
+        "OMA.ManabeFull.lam",
+        "OMA.ManabeFull.long_after_from_base",
+        "OMA.ManabeFull.outside_even",
+        "OMA.ManabeFull.seam"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.long_first_block",
+      "kind": "theorem",
+      "statement": "∀ {a b y : ℕ}, a < b → y < a → OMA.ManabeFull.base a b y = true",
+      "deps": [
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.long_base_is_z"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.long_from_bands",
+      "kind": "theorem",
+      "statement": "OMA.ManabeFull.OddAngleHole → OMA.ManabeFull.EvenAngleHole → OMA.ManabeFull.LongConclusion",
+      "deps": [
+        "OMA.ManabeFull.EvenAngleHole",
+        "OMA.ManabeFull.LongConclusion",
+        "OMA.ManabeFull.OddAngleHole",
+        "OMA.ManabeFull.angleB",
+        "OMA.ManabeFull.angleEvenOutside",
+        "OMA.ManabeFull.angleHarmonicOdd",
+        "OMA.ManabeFull.angleOddOutside",
+        "OMA.ManabeFull.anglePrimitiveMod",
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.seam"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.long_lam_true",
+      "kind": "theorem",
+      "statement": "∀ {a b r : ℕ}, OMA.ManabeFull.lam a b r = true ↔ b - a ≤ r ∧ r < b ∧ OMA.ManabeFull.base a b r = false",
+      "deps": [
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.lam"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.long_mod_add_div",
+      "kind": "theorem",
+      "statement": "∀ {n x : ℕ}, x = n * (x / n) + x % n",
+      "deps": []
+    },
+    {
+      "id": "OMA.ManabeFull.long_odd",
+      "kind": "theorem",
+      "statement": "∀ {a b c t e : ℕ} {F : ℕ → Bool},\n  0 < a →\n    a < b →\n      b < c →\n        (∀ x < c, F x = OMA.ManabeFull.base a b x) →\n          (∀ y < c, F (c + y) = OMA.ManabeFull.seam a b c y) →\n            (∀ (x : ℕ), c ≤ x → F x = !(F (x - a) || F (x - b) || F (x - c))) →\n              (∀ (x : ℕ), F x = !(F (x + a) || F (x + b) || F (x + c))) →\n                a + b ≤ c →\n                  c ≠ a + b →\n                    0 < t →\n                      0 < e →\n                        e ≤ a →\n                          b = 2 * a * t + a + e →\n                            (∀ j ≤ t, ¬(2 * a * j + e ≤ c % (a + b) ∧ c % (a + b) ≤ 2 * a * j + a)) →\n                              c % (a + b) ≠ 2 * a * t - a + e →\n                                c % (a + b) ≠ 2 * a * t + a + e → (e = a → ¬a ∣ c % (a + b)) → False",
+      "deps": [
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.earlier_even_harmonic",
+        "OMA.ManabeFull.earlier_odd",
+        "OMA.ManabeFull.lam",
+        "OMA.ManabeFull.long_after_from_base",
+        "OMA.ManabeFull.long_odd_interior_witness",
+        "OMA.ManabeFull.long_odd_terminal_hole",
+        "OMA.ManabeFull.oddInterior",
+        "OMA.ManabeFull.outside_odd",
+        "OMA.ManabeFull.seam"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.long_odd_interior_witness",
+      "kind": "theorem",
+      "statement": "∀ {a b c t e : ℕ},\n  0 < a →\n    1 ≤ t →\n      0 < e →\n        e ≤ a →\n          b = 2 * a * t + a + e →\n            a + b ≤ c →\n              c ≠ a + b →\n                (∃ y,\n                    a - e ≤ y ∧\n                      y < a ∧\n                        ((∃ j < t, ∃ u < a, (c % (a + b) + y) % (a + b) = 2 * a * j + u) ∨\n                          ∃ u, e ≤ u ∧ u < a ∧ (c % (a + b) + y) % (a + b) = 2 * a * t + u)) →\n                  ∃ y < a,\n                    OMA.ManabeFull.lam a b (b - a + y) = true ∧\n                      OMA.ManabeFull.base a b (c + y) = true ∧\n                        OMA.ManabeFull.base a b (c + y + 2 * a) = true ∧\n                          (b ≤ c + y - b ∨\n                            OMA.ManabeFull.base a b (c + y - 2 * a) = true ∨\n                              OMA.ManabeFull.base a b (2 * c + y - 2 * b) = false)",
+      "deps": [
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.lam",
+        "OMA.ManabeFull.oddInteriorRegion",
+        "OMA.ManabeFull.oddInterior_base_prev",
+        "OMA.ManabeFull.oddInterior_core",
+        "OMA.ManabeFull.oddInterior_is_odd"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.long_odd_terminal_hole",
+      "kind": "theorem",
+      "statement": "∀ {F : ℕ → Bool} {a b c t e s : ℕ},\n  0 < a →\n    1 ≤ t →\n      e ≤ a →\n        0 < s →\n          s < e →\n            b = 2 * a * t + a + e →\n              a + b ≤ c →\n                c % (a + b) = 2 * a * t + a + s →\n                  (∀ y < c, F (c + y) = OMA.ManabeFull.seam a b c y) →\n                    (∀ (x : ℕ), c ≤ x → F x = !(F (x - a) || F (x - b) || F (x - c))) →\n                      (∀ (x : ℕ), F x = !(F (x + a) || F (x + b) || F (x + c))) → False",
+      "deps": [
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.lam",
+        "OMA.ManabeFull.seam",
+        "OMA.ManabeFull.terminal_base_even",
+        "OMA.ManabeFull.terminal_base_initial",
+        "OMA.ManabeFull.terminal_base_mod",
+        "OMA.ManabeFull.terminal_base_odd",
+        "OMA.ManabeFull.terminal_residue",
+        "OMA.ManabeFull.terminal_residue_wrap",
+        "OMA.ManabeFull.terminal_seam_first",
+        "OMA.ManabeFull.terminal_seam_upper",
+        "OMA.ManabeFull.terminal_seam_zero"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.long_one_period",
+      "kind": "theorem",
+      "statement": "∀ {n q : ℕ}, 0 < q → n * (q - 1) + n = n * q",
+      "deps": []
+    },
+    {
+      "id": "OMA.ManabeFull.long_residue",
+      "kind": "theorem",
+      "statement": "∀ {x n q r : ℕ}, x = n * q + r → r < n → x % n = r",
+      "deps": []
+    },
+    {
+      "id": "OMA.ManabeFull.long_s_first",
+      "kind": "theorem",
+      "statement": "∀ {a b c y : ℕ},\n  a ≤ y → y < b → OMA.ManabeFull.base a b y = false → OMA.ManabeFull.seam a b c y = !OMA.ManabeFull.base a b (c + y - b)",
+      "deps": [
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.lam",
+        "OMA.ManabeFull.seam"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.long_s_isolated",
+      "kind": "theorem",
+      "statement": "∀ {a b c z : ℕ},\n  0 < a →\n    a < b →\n      b ≤ z →\n        OMA.ManabeFull.base a b (z - a) = true →\n          OMA.ManabeFull.base a b (z + a) = true → OMA.ManabeFull.seam a b c z = true",
+      "deps": [
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.lam",
+        "OMA.ManabeFull.long_base_a_independent",
+        "OMA.ManabeFull.long_base_add_residue",
+        "OMA.ManabeFull.long_base_eq_mod",
+        "OMA.ManabeFull.long_base_false",
+        "OMA.ManabeFull.long_lam_true",
+        "OMA.ManabeFull.seam"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.long_s_lam",
+      "kind": "theorem",
+      "statement": "∀ {a b c y : ℕ},\n  OMA.ManabeFull.lam a b (y % (a + b)) = true →\n    OMA.ManabeFull.seam a b c y = !OMA.ManabeFull.base a b (c + y % (a + b) - b)",
+      "deps": [
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.lam",
+        "OMA.ManabeFull.long_lam_true",
+        "OMA.ManabeFull.seam"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.long_s_upper",
+      "kind": "theorem",
+      "statement": "∀ {a b c y : ℕ},\n  b ≤ y % (a + b) →\n    OMA.ManabeFull.lam a b (y % (a + b) - a) = true →\n      OMA.ManabeFull.seam a b c y = OMA.ManabeFull.base a b (c + y % (a + b) - (a + b))",
+      "deps": [
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.lam",
+        "OMA.ManabeFull.long_base_false",
+        "OMA.ManabeFull.long_lam_true",
+        "OMA.ManabeFull.seam"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.long_s_zero",
+      "kind": "theorem",
+      "statement": "∀ {a b c y : ℕ}, OMA.ManabeFull.base a b y = true → OMA.ManabeFull.seam a b c y = false",
+      "deps": [
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.lam",
+        "OMA.ManabeFull.long_base_eq_mod",
+        "OMA.ManabeFull.seam"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.main_from_long",
+      "kind": "theorem",
+      "statement": "OMA.ManabeFull.LongConclusion →\n  ∀ (a b c : ℕ),\n    2 ≤ a →\n      a < b →\n        b < c →\n          (a.gcd b).gcd c = 1 →\n            c ≠ a + b →\n              (∃ p ≥ 1,\n                  ∀ (x : ℕ),\n                    OMA.S_arxiv_2609_05358.grundy {a, b, c} (x + p) = OMA.S_arxiv_2609_05358.grundy {a, b, c} x) →\n                OMA.S_arxiv_2609_05358.T0 a b c ∨ OMA.S_arxiv_2609_05358.T1 a b c ∨ OMA.S_arxiv_2609_05358.T2 a b c",
+      "deps": [
+        "OMA.ManabeFull.LongConclusion",
+        "OMA.ManabeFull.RowRecurrence",
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.conclude_short",
+        "OMA.ManabeFull.conclude_small",
+        "OMA.ManabeFull.grundy_base_iff",
+        "OMA.ManabeFull.grundy_binary_periodic",
+        "OMA.ManabeFull.grundy_rowRecurrence",
+        "OMA.ManabeFull.prefix_eq",
+        "OMA.ManabeFull.row_disjoint",
+        "OMA.ManabeFull.row_full_step",
+        "OMA.ManabeFull.seam",
+        "OMA.ManabeFull.seam_eq",
+        "SubtractionReverse.periodic_reverse_nor"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.no_four_wins",
+      "kind": "theorem",
+      "statement": "∀ {F : ℕ → Bool} {a b c x : ℕ},\n  (∀ (n : ℕ), F n = !(F (n + a) || F (n + b) || F (n + c))) →\n    F x = false → F (x + a) = false → F (x + b) = false → F (x + c) = false → False",
+      "deps": []
+    },
+    {
+      "id": "OMA.ManabeFull.oddInterior",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → Prop",
+      "deps": []
+    },
+    {
+      "id": "OMA.ManabeFull.oddInteriorRegion",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → Prop",
+      "deps": []
+    },
+    {
+      "id": "OMA.ManabeFull.oddInterior_base_prev",
+      "kind": "theorem",
+      "statement": "∀ {a b x j u : ℕ}, 0 < a → 0 < j → u < a → x % (a + b) = 2 * a * j + u → OMA.ManabeFull.base a b (x - 2 * a) = true",
+      "deps": [
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.oddInterior_is_even"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.oddInterior_core",
+      "kind": "theorem",
+      "statement": "∀ {a b c t e y : ℕ},\n  0 < a →\n    1 ≤ t →\n      e ≤ a →\n        b = 2 * a * t + a + e →\n          a - e ≤ y →\n            y < a →\n              OMA.ManabeFull.oddInteriorRegion a t e ((c + y) % (a + b)) →\n                OMA.ManabeFull.lam a b (b - a + y) = true ∧\n                  OMA.ManabeFull.base a b (c + y) = true ∧ OMA.ManabeFull.base a b (c + y + 2 * a) = true",
+      "deps": [
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.lam",
+        "OMA.ManabeFull.oddInteriorRegion",
+        "OMA.ManabeFull.oddInterior_is_even",
+        "OMA.ManabeFull.oddInterior_is_odd"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.oddInterior_is_even",
+      "kind": "theorem",
+      "statement": "∀ {a b x j u : ℕ}, x % (a + b) = 2 * a * j + u → u < a → 2 * a * j + u < b → OMA.ManabeFull.base a b x = true",
+      "deps": [
+        "OMA.ManabeFull.base"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.oddInterior_is_odd",
+      "kind": "theorem",
+      "statement": "∀ {a b x j u : ℕ}, x % (a + b) = 2 * a * j + a + u → u < a → OMA.ManabeFull.base a b x = false",
+      "deps": [
+        "OMA.ManabeFull.base"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.oddbands_mod_add_div",
+      "kind": "theorem",
+      "statement": "∀ {n x : ℕ}, x = n * (x / n) + x % n",
+      "deps": []
+    },
+    {
+      "id": "OMA.ManabeFull.outside_even",
+      "kind": "theorem",
+      "statement": "∀ {a t e ρ : ℕ},\n  0 < a →\n    0 < t →\n      0 < e →\n        e < a →\n          ρ < 2 * a * t + a + e →\n            (∀ j < t, ¬(2 * a * j + a ≤ ρ ∧ ρ ≤ 2 * a * j + a + e)) →\n              ¬(2 * a * t + a ≤ ρ ∧ ρ ≤ 2 * a * t + 2 * e) →\n                ρ ≠ 2 * a * (t - 1) + e →\n                  ρ ≠ 2 * a * t + e →\n                    (∃ y < a - e, OMA.ManabeFull.evenInterior a t e ((ρ + y) % (2 * a * t + a + e))) ∨\n                      (∃ s, 0 < s ∧ s < a - e ∧ ρ = 2 * a * (t - 1) + e + s) ∨\n                        ∃ s, 0 < s ∧ s < a - e ∧ s ≤ e ∧ ρ = 2 * a * t + e + s",
+      "deps": [
+        "OMA.ManabeFull.evenInterior",
+        "OMA.ManabeFull.long_mod_add_div"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.outside_odd",
+      "kind": "theorem",
+      "statement": "∀ {a t e ρ : ℕ},\n  0 < a →\n    0 < t →\n      0 < e →\n        e ≤ a →\n          ρ < 2 * a * t + 2 * a + e →\n            (∀ j ≤ t, ¬(2 * a * j + e ≤ ρ ∧ ρ ≤ 2 * a * j + a)) →\n              ρ ≠ 2 * a * t - a + e →\n                ρ ≠ 2 * a * t + a + e →\n                  (e = a → ¬a ∣ ρ) →\n                    (∃ y, a - e ≤ y ∧ y < a ∧ OMA.ManabeFull.oddInterior a t e ((ρ + y) % (2 * a * t + 2 * a + e))) ∨\n                      (∃ s, 0 < s ∧ s < e ∧ ρ = 2 * a * t - a + s) ∨\n                        (∃ s, e = a ∧ 0 < s ∧ s < a ∧ ρ = 2 * a * t + s) ∨ ∃ s, 0 < s ∧ s < e ∧ ρ = 2 * a * t + a + s",
+      "deps": [
+        "OMA.ManabeFull.oddInterior",
+        "OMA.ManabeFull.oddbands_mod_add_div"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.prefix_eq",
+      "kind": "theorem",
+      "statement": "∀ {a b c : ℕ},\n  0 < a →\n    a < b →\n      ∀ {face : ℕ → Bool},\n        OMA.ManabeFull.RowRecurrence face a b c → ∀ {x : ℕ}, x < c → face x = OMA.ManabeFull.base a b x",
+      "deps": [
+        "OMA.ManabeFull.RowRecurrence",
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.base_recurrence"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.row_alt_add",
+      "kind": "theorem",
+      "statement": "∀ {a r : ℕ}, 0 < a → ((r + a) % (2 * a) < a ↔ ¬r % (2 * a) < a)",
+      "deps": [
+        "OMA.ManabeFull.row_mod_add_small"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.row_alt_sub",
+      "kind": "theorem",
+      "statement": "∀ {a r : ℕ}, 0 < a → a ≤ r → ((r - a) % (2 * a) < a ↔ ¬r % (2 * a) < a)",
+      "deps": [
+        "OMA.ManabeFull.row_alt_add"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.row_base_a",
+      "kind": "theorem",
+      "statement": "∀ {a b x : ℕ},\n  0 < a →\n    a < b →\n      a ≤ x →\n        (OMA.ManabeFull.base a b (x - a) = true ↔ a ≤ x % (a + b) ∧ x % (a + b) - a < b ∧ ¬x % (a + b) % (2 * a) < a)",
+      "deps": [
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.row_alt_sub",
+        "OMA.ManabeFull.row_base_true",
+        "OMA.ManabeFull.row_mod_sub"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.row_base_b",
+      "kind": "theorem",
+      "statement": "∀ {a b x : ℕ},\n  0 < a →\n    a < b →\n      b ≤ x →\n        (OMA.ManabeFull.base a b (x - b) = true ↔ b ≤ x % (a + b) ∨ x % (a + b) + a < b ∧ ¬x % (a + b) % (2 * a) < a)",
+      "deps": [
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.row_alt_add",
+        "OMA.ManabeFull.row_base_true",
+        "OMA.ManabeFull.row_mod_sub"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.row_base_false",
+      "kind": "theorem",
+      "statement": "∀ {a b x : ℕ}, OMA.ManabeFull.base a b x = false ↔ ¬(x % (a + b) < b ∧ x % (a + b) % (2 * a) < a)",
+      "deps": [
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.row_base_true"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.row_base_mod",
+      "kind": "theorem",
+      "statement": "∀ (a b x : ℕ), OMA.ManabeFull.base a b (x % (a + b)) = OMA.ManabeFull.base a b x",
+      "deps": [
+        "OMA.ManabeFull.base"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.row_base_true",
+      "kind": "theorem",
+      "statement": "∀ {a b x : ℕ}, OMA.ManabeFull.base a b x = true ↔ x % (a + b) < b ∧ x % (a + b) % (2 * a) < a",
+      "deps": [
+        "OMA.ManabeFull.base"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.row_blocked",
+      "kind": "theorem",
+      "statement": "∀ {a b c : ℕ},\n  0 < a →\n    a < b →\n      b < c →\n        ∀ {face : ℕ → Bool},\n          OMA.ManabeFull.RowRecurrence face a b c →\n            ∀ {y : ℕ}, y < c → OMA.ManabeFull.base a b y = true → face (c + y) = false",
+      "deps": [
+        "OMA.ManabeFull.RowRecurrence",
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.prefix_eq",
+        "OMA.ManabeFull.row_shift_formula"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.row_disjoint",
+      "kind": "theorem",
+      "statement": "∀ {F : ℕ → Bool} {a b c d : ℕ},\n  OMA.ManabeFull.RowRecurrence F a b c → d = a ∨ d = b ∨ d = c → ∀ (x : ℕ), (F x && F (x + d)) = false",
+      "deps": [
+        "OMA.ManabeFull.RowRecurrence"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.row_full_step",
+      "kind": "theorem",
+      "statement": "∀ {F : ℕ → Bool} {a b c : ℕ},\n  a < b → b < c → OMA.ManabeFull.RowRecurrence F a b c → ∀ {x : ℕ}, c ≤ x → F x = !(F (x - a) || F (x - b) || F (x - c))",
+      "deps": [
+        "OMA.ManabeFull.RowRecurrence"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.row_lam_of_false",
+      "kind": "theorem",
+      "statement": "∀ {a b r : ℕ}, b - a ≤ r → r < b → OMA.ManabeFull.base a b r = false → OMA.ManabeFull.lam a b r = true",
+      "deps": [
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.lam"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.row_mod_add_small",
+      "kind": "theorem",
+      "statement": "∀ {x d n : ℕ}, 0 < n → d < n → (x + d) % n = if x % n + d < n then x % n + d else x % n + d - n",
+      "deps": []
+    },
+    {
+      "id": "OMA.ManabeFull.row_mod_sub",
+      "kind": "theorem",
+      "statement": "∀ {x d n : ℕ}, 0 < n → d < n → d ≤ x → (x - d) % n = if d ≤ x % n then x % n - d else x % n + (n - d)",
+      "deps": [
+        "OMA.ManabeFull.row_mod_add_small"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.row_not_true",
+      "kind": "theorem",
+      "statement": "∀ (v : Bool), (!v) = true ↔ v = false",
+      "deps": []
+    },
+    {
+      "id": "OMA.ManabeFull.row_seam_high",
+      "kind": "theorem",
+      "statement": "∀ {a b c y : ℕ},\n  0 < a →\n    b ≤ y % (a + b) →\n      OMA.ManabeFull.seam a b c y =\n        if OMA.ManabeFull.lam a b (y % (a + b) - a) = true then OMA.ManabeFull.base a b (c + y % (a + b) - (a + b))\n        else true",
+      "deps": [
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.lam",
+        "OMA.ManabeFull.row_base_false",
+        "OMA.ManabeFull.row_base_mod",
+        "OMA.ManabeFull.seam"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.row_seam_low",
+      "kind": "theorem",
+      "statement": "∀ {a b c y : ℕ},\n  OMA.ManabeFull.base a b (y % (a + b)) = false →\n    y % (a + b) < b →\n      (OMA.ManabeFull.lam a b (y % (a + b)) || decide (y < a + b ∧ a ≤ y % (a + b) ∧ y % (a + b) < b)) = true →\n        OMA.ManabeFull.seam a b c y = !OMA.ManabeFull.base a b (c + y % (a + b) - b)",
+      "deps": [
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.lam",
+        "OMA.ManabeFull.seam"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.row_seam_off",
+      "kind": "theorem",
+      "statement": "∀ {a b c y : ℕ}, OMA.ManabeFull.base a b (y % (a + b)) = true → OMA.ManabeFull.seam a b c y = false",
+      "deps": [
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.lam",
+        "OMA.ManabeFull.seam"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.row_shift_formula",
+      "kind": "theorem",
+      "statement": "∀ {a b c : ℕ},\n  a < b →\n    b < c →\n      ∀ {face : ℕ → Bool},\n        OMA.ManabeFull.RowRecurrence face a b c →\n          ∀ (y : ℕ), face (c + y) = !(face (c + y - a) || face (c + y - b) || face y)",
+      "deps": [
+        "OMA.ManabeFull.RowRecurrence"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.seam",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → Bool",
+      "deps": [
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.lam"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.seam_eq",
+      "kind": "theorem",
+      "statement": "∀ {a b c : ℕ},\n  0 < a →\n    a < b →\n      b < c →\n        ∀ {face : ℕ → Bool},\n          OMA.ManabeFull.RowRecurrence face a b c → ∀ {y : ℕ}, y < c → face (c + y) = OMA.ManabeFull.seam a b c y",
+      "deps": [
+        "OMA.ManabeFull.RowRecurrence",
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.lam",
+        "OMA.ManabeFull.prefix_eq",
+        "OMA.ManabeFull.row_base_a",
+        "OMA.ManabeFull.row_base_b",
+        "OMA.ManabeFull.row_base_false",
+        "OMA.ManabeFull.row_base_mod",
+        "OMA.ManabeFull.row_blocked",
+        "OMA.ManabeFull.row_lam_of_false",
+        "OMA.ManabeFull.row_mod_sub",
+        "OMA.ManabeFull.row_seam_high",
+        "OMA.ManabeFull.row_seam_low",
+        "OMA.ManabeFull.row_seam_off",
+        "OMA.ManabeFull.row_shift_formula",
+        "OMA.ManabeFull.seam"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.short_base_band",
+      "kind": "theorem",
+      "statement": "∀ {a b j r : ℕ}, r < a → j * a + r < a + b → OMA.ManabeFull.base a b (j * a + r) = decide (j * a + r < b ∧ j % 2 = 0)",
+      "deps": [
+        "OMA.ManabeFull.base"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.short_base_high",
+      "kind": "theorem",
+      "statement": "∀ {a b x : ℕ}, b ≤ x → x < a + b → OMA.ManabeFull.base a b x = false",
+      "deps": [
+        "OMA.ManabeFull.base"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.short_base_mid",
+      "kind": "theorem",
+      "statement": "∀ {a b x : ℕ}, a ≤ x → x < 2 * a → x < a + b → OMA.ManabeFull.base a b x = false",
+      "deps": [
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.short_base_band"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.short_base_mod",
+      "kind": "theorem",
+      "statement": "∀ (a b x : ℕ), OMA.ManabeFull.base a b (x % (a + b)) = OMA.ManabeFull.base a b x",
+      "deps": [
+        "OMA.ManabeFull.base"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.short_base_period",
+      "kind": "theorem",
+      "statement": "∀ (a b x : ℕ), OMA.ManabeFull.base a b (x + (a + b)) = OMA.ManabeFull.base a b x",
+      "deps": [
+        "OMA.ManabeFull.base"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.short_base_second",
+      "kind": "theorem",
+      "statement": "∀ {a b x : ℕ}, 2 * a ≤ x → x < 3 * a → x < b → OMA.ManabeFull.base a b x = true",
+      "deps": [
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.short_base_band"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.short_base_small",
+      "kind": "theorem",
+      "statement": "∀ {a b x : ℕ}, a < b → x < a → OMA.ManabeFull.base a b x = true",
+      "deps": [
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.short_base_band"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.short_even_high_hole",
+      "kind": "theorem",
+      "statement": "∀ {F : ℕ → Bool} {a b c : ℕ},\n  b < c →\n    (∀ y < c, F (c + y) = OMA.ManabeFull.seam a b c y) →\n      (∀ (n : ℕ), c ≤ n → F n = !(F (n - a) || F (n - b) || F (n - c))) →\n        (∀ (x : ℕ), F x = !(F (x + a) || F (x + b) || F (x + c))) →\n          ∀ {k e h : ℕ}, 2 ≤ k → k % 2 = 0 → 2 * a < b → e < h ∧ 0 < h ∧ h < a → b = k * a + e → c = b + h → False",
+      "deps": [
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.lam",
+        "OMA.ManabeFull.seam",
+        "OMA.ManabeFull.short_base_band",
+        "OMA.ManabeFull.short_base_mid",
+        "OMA.ManabeFull.short_base_second",
+        "OMA.ManabeFull.short_post_hole",
+        "OMA.ManabeFull.short_seam_below_b"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.short_even_low_hole",
+      "kind": "theorem",
+      "statement": "∀ {F : ℕ → Bool} {a b c : ℕ},\n  (∀ x < c, F x = OMA.ManabeFull.base a b x) →\n    (∀ y < c, F (c + y) = OMA.ManabeFull.seam a b c y) →\n      (∀ (x : ℕ), F x = !(F (x + a) || F (x + b) || F (x + c))) →\n        ∀ {k e h : ℕ}, 2 ≤ k → k % 2 = 0 → 2 * a < b → 0 < h ∧ h ≤ e ∧ h + e < a → b = k * a + e → c = b + h → False",
+      "deps": [
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.lam",
+        "OMA.ManabeFull.no_four_wins",
+        "OMA.ManabeFull.seam",
+        "OMA.ManabeFull.short_base_band",
+        "OMA.ManabeFull.short_base_high",
+        "OMA.ManabeFull.short_base_small",
+        "OMA.ManabeFull.short_seam_p",
+        "OMA.ManabeFull.short_seam_upper"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.short_odd_hole",
+      "kind": "theorem",
+      "statement": "∀ {F : ℕ → Bool} {a b c : ℕ},\n  b < c →\n    (∀ y < c, F (c + y) = OMA.ManabeFull.seam a b c y) →\n      (∀ (n : ℕ), c ≤ n → F n = !(F (n - a) || F (n - b) || F (n - c))) →\n        (∀ (x : ℕ), F x = !(F (x + a) || F (x + b) || F (x + c))) →\n          ∀ {k e h : ℕ}, 3 ≤ k → k % 2 = 1 → 0 < e → e ≤ a → 0 < h ∧ h < a → b = k * a + e → c = b + h → False",
+      "deps": [
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.lam",
+        "OMA.ManabeFull.seam",
+        "OMA.ManabeFull.short_base_band",
+        "OMA.ManabeFull.short_base_mid",
+        "OMA.ManabeFull.short_base_second",
+        "OMA.ManabeFull.short_post_hole",
+        "OMA.ManabeFull.short_seam_below_b",
+        "OMA.ManabeFull.short_seam_upper_isolated"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.short_post_hole",
+      "kind": "theorem",
+      "statement": "∀ {F : ℕ → Bool} {a b c y : ℕ},\n  2 * a < b →\n    b < c →\n      c < a + b →\n        y < a →\n          a + b ≤ c + y →\n            (∀ y < c, F (c + y) = OMA.ManabeFull.seam a b c y) →\n              (∀ (n : ℕ), c ≤ n → F n = !(F (n - a) || F (n - b) || F (n - c))) →\n                (∀ (x : ℕ), F x = !(F (x + a) || F (x + b) || F (x + c))) →\n                  OMA.ManabeFull.lam a b (b - a + y) = true →\n                    OMA.ManabeFull.base a b (c + y + a - b) = true →\n                      OMA.ManabeFull.seam a b c (c + y - a) = true ∨ OMA.ManabeFull.seam a b c (c + y - b) = true →\n                        False",
+      "deps": [
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.child_a_forces_win",
+        "OMA.ManabeFull.child_b_forces_win",
+        "OMA.ManabeFull.lam",
+        "OMA.ManabeFull.no_four_wins",
+        "OMA.ManabeFull.seam",
+        "OMA.ManabeFull.short_base_high",
+        "OMA.ManabeFull.short_base_mid",
+        "OMA.ManabeFull.short_base_small",
+        "OMA.ManabeFull.short_seam_below_b",
+        "OMA.ManabeFull.short_seam_lambda",
+        "OMA.ManabeFull.short_seam_p",
+        "OMA.ManabeFull.short_seam_upper"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.short_residue_decomposition",
+      "kind": "theorem",
+      "statement": "∀ {a b c : ℕ}, 0 < a → a + b ≤ c → c = (c / (a + b) - 1) * (a + b) + (a + b) + c % (a + b)",
+      "deps": []
+    },
+    {
+      "id": "OMA.ManabeFull.short_seam_below_b",
+      "kind": "theorem",
+      "statement": "∀ {a b c y : ℕ},\n  a < b → y < b → OMA.ManabeFull.base a b y = false → OMA.ManabeFull.seam a b c y = !OMA.ManabeFull.base a b (c + y - b)",
+      "deps": [
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.lam",
+        "OMA.ManabeFull.seam",
+        "OMA.ManabeFull.short_base_small"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.short_seam_lambda",
+      "kind": "theorem",
+      "statement": "∀ {a b c y r : ℕ},\n  y % (a + b) = r →\n    OMA.ManabeFull.lam a b r = true →\n      OMA.ManabeFull.base a b r = false → OMA.ManabeFull.seam a b c y = !OMA.ManabeFull.base a b (c + r - b)",
+      "deps": [
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.lam",
+        "OMA.ManabeFull.seam"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.short_seam_p",
+      "kind": "theorem",
+      "statement": "∀ {a b c y : ℕ}, OMA.ManabeFull.base a b y = true → OMA.ManabeFull.seam a b c y = false",
+      "deps": [
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.lam",
+        "OMA.ManabeFull.seam",
+        "OMA.ManabeFull.short_base_mod"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.short_seam_upper",
+      "kind": "theorem",
+      "statement": "∀ {a b c y : ℕ},\n  b ≤ y →\n    y < a + b →\n      OMA.ManabeFull.lam a b (y - a) = true → OMA.ManabeFull.seam a b c y = OMA.ManabeFull.base a b (c + y - (a + b))",
+      "deps": [
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.lam",
+        "OMA.ManabeFull.seam",
+        "OMA.ManabeFull.short_base_high"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.short_seam_upper_isolated",
+      "kind": "theorem",
+      "statement": "∀ {a b c y : ℕ}, b ≤ y → y < a + b → OMA.ManabeFull.lam a b (y - a) = false → OMA.ManabeFull.seam a b c y = true",
+      "deps": [
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.lam",
+        "OMA.ManabeFull.seam",
+        "OMA.ManabeFull.short_base_high"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.small_middle_angle_hole",
+      "kind": "theorem",
+      "statement": "∀ {F : ℕ → Bool} {a b c : ℕ},\n  0 < a →\n    b < c →\n      (∀ x < c, F x = OMA.ManabeFull.base a b x) →\n        (∀ y < c, F (c + y) = OMA.ManabeFull.seam a b c y) →\n          (∀ (x : ℕ), F x = !(F (x + a) || F (x + b) || F (x + c))) →\n            a < b → b ≤ 2 * a → 0 < c % (a + b) ∧ c % (a + b) < b - a → False",
+      "deps": [
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.earlier_base_mod_add",
+        "OMA.ManabeFull.lam",
+        "OMA.ManabeFull.no_four_wins",
+        "OMA.ManabeFull.seam",
+        "OMA.ManabeFull.short_base_high",
+        "OMA.ManabeFull.short_base_mid",
+        "OMA.ManabeFull.short_base_mod",
+        "OMA.ManabeFull.short_base_small",
+        "OMA.ManabeFull.short_residue_decomposition",
+        "OMA.ManabeFull.short_seam_lambda",
+        "OMA.ManabeFull.short_seam_p"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.terminal_base_even",
+      "kind": "theorem",
+      "statement": "∀ {a b j u : ℕ}, u < a → 2 * a * j + u < b → OMA.ManabeFull.base a b (2 * a * j + u) = true",
+      "deps": [
+        "OMA.ManabeFull.base"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.terminal_base_initial",
+      "kind": "theorem",
+      "statement": "∀ {a b x : ℕ}, a < b → x < a → OMA.ManabeFull.base a b x = true",
+      "deps": [
+        "OMA.ManabeFull.base"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.terminal_base_mod",
+      "kind": "theorem",
+      "statement": "∀ (a b x : ℕ), OMA.ManabeFull.base a b (x % (a + b)) = OMA.ManabeFull.base a b x",
+      "deps": [
+        "OMA.ManabeFull.base"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.terminal_base_odd",
+      "kind": "theorem",
+      "statement": "∀ {a b j u : ℕ}, u < a → 2 * a * j + a + u < a + b → OMA.ManabeFull.base a b (2 * a * j + a + u) = false",
+      "deps": [
+        "OMA.ManabeFull.base"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.terminal_residue",
+      "kind": "theorem",
+      "statement": "∀ {c y d n q : ℕ}, c % n = q → d ≤ q + y → q + y - d < n → (c + y - d) % n = q + y - d",
+      "deps": []
+    },
+    {
+      "id": "OMA.ManabeFull.terminal_residue_wrap",
+      "kind": "theorem",
+      "statement": "∀ {c y d n q : ℕ}, n ≤ c → c % n = q → d ≤ n + q + y → n + q + y - d < n → (c + y - d) % n = n + q + y - d",
+      "deps": []
+    },
+    {
+      "id": "OMA.ManabeFull.terminal_seam_first",
+      "kind": "theorem",
+      "statement": "∀ {a b c z : ℕ},\n  a ≤ z → z < b → OMA.ManabeFull.base a b z = false → OMA.ManabeFull.seam a b c z = !OMA.ManabeFull.base a b (c + z - b)",
+      "deps": [
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.lam",
+        "OMA.ManabeFull.seam"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.terminal_seam_upper",
+      "kind": "theorem",
+      "statement": "∀ {a b c z r : ℕ},\n  z % (a + b) = r →\n    r < a + b →\n      b ≤ r →\n        OMA.ManabeFull.lam a b (r - a) = true → OMA.ManabeFull.seam a b c z = OMA.ManabeFull.base a b (c + r - (a + b))",
+      "deps": [
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.lam",
+        "OMA.ManabeFull.seam"
+      ]
+    },
+    {
+      "id": "OMA.ManabeFull.terminal_seam_zero",
+      "kind": "theorem",
+      "statement": "∀ {a b c z : ℕ}, OMA.ManabeFull.base a b z = true → OMA.ManabeFull.seam a b c z = false",
+      "deps": [
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.lam",
+        "OMA.ManabeFull.seam",
+        "OMA.ManabeFull.terminal_base_mod"
+      ]
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "∀ (a b c : ℕ),\n  2 ≤ a →\n    a < b →\n      b < c →\n        (a.gcd b).gcd c = 1 →\n          c ≠ a + b →\n            (∃ p ≥ 1,\n                ∀ (x : ℕ),\n                  OMA.S_arxiv_2609_05358.grundy {a, b, c} (x + p) = OMA.S_arxiv_2609_05358.grundy {a, b, c} x) →\n              OMA.S_arxiv_2609_05358.T0 a b c ∨ OMA.S_arxiv_2609_05358.T1 a b c ∨ OMA.S_arxiv_2609_05358.T2 a b c",
+      "deps": [
+        "OMA.ManabeFull.base",
+        "OMA.ManabeFull.long_even",
+        "OMA.ManabeFull.long_from_bands",
+        "OMA.ManabeFull.long_odd",
+        "OMA.ManabeFull.main_from_long",
+        "OMA.ManabeFull.seam"
+      ]
+    },
+    {
+      "id": "SubtractionReverse.Tile",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "SubtractionReverse.certificate",
+      "kind": "theorem",
+      "statement": "∀ (v : SubtractionReverse.Tile),\n  SubtractionReverse.legal v = true → SubtractionReverse.holes v ≤ SubtractionReverse.divergence v",
+      "deps": [
+        "SubtractionReverse.Tile",
+        "SubtractionReverse.divergence",
+        "SubtractionReverse.holes",
+        "SubtractionReverse.legal"
+      ]
+    },
+    {
+      "id": "SubtractionReverse.div_translate",
+      "kind": "theorem",
+      "statement": "∀ (f : ℕ → Bool) (a b c x : ℕ),\n  SubtractionReverse.divergence (SubtractionReverse.tile f a b c x) =\n    SubtractionReverse.potentialA (SubtractionReverse.tile f a b c (x + a)) -\n          SubtractionReverse.potentialA (SubtractionReverse.tile f a b c x) +\n        (SubtractionReverse.potentialB (SubtractionReverse.tile f a b c (x + b)) -\n          SubtractionReverse.potentialB (SubtractionReverse.tile f a b c x)) +\n      (SubtractionReverse.potentialC (SubtractionReverse.tile f a b c (x + c)) -\n        SubtractionReverse.potentialC (SubtractionReverse.tile f a b c x))",
+      "deps": [
+        "SubtractionReverse.divergence",
+        "SubtractionReverse.one",
+        "SubtractionReverse.potentialA",
+        "SubtractionReverse.potentialB",
+        "SubtractionReverse.potentialC",
+        "SubtractionReverse.tile"
+      ]
+    },
+    {
+      "id": "SubtractionReverse.divergence",
+      "kind": "def",
+      "statement": "SubtractionReverse.Tile → ℤ",
+      "deps": [
+        "SubtractionReverse.Tile",
+        "SubtractionReverse.potentialA",
+        "SubtractionReverse.potentialB",
+        "SubtractionReverse.potentialC"
+      ]
+    },
+    {
+      "id": "SubtractionReverse.edgeIndependence",
+      "kind": "theorem",
+      "statement": "∀ {f : ℕ → Bool} {a b c : ℕ},\n  (∀ (n : ℕ), max (max a b) c ≤ n → f n = !(f (n - a) || f (n - b) || f (n - c))) →\n    (∀ (n s : ℕ), s ∈ {a, b, c} → (!decide ((f n && f (n + s)) = true)) = true) →\n      ∀ (x : ℕ), SubtractionReverse.legal (SubtractionReverse.tile f a b c x) = true",
+      "deps": [
+        "SubtractionReverse.edges",
+        "SubtractionReverse.legal",
+        "SubtractionReverse.offset",
+        "SubtractionReverse.tile"
+      ]
+    },
+    {
+      "id": "SubtractionReverse.edges",
+      "kind": "def",
+      "statement": "List (Fin 12 × Fin 12)",
+      "deps": []
+    },
+    {
+      "id": "SubtractionReverse.energy",
+      "kind": "def",
+      "statement": "(ℕ → Bool) → ℕ → ℕ → ℕ → ℕ → ℤ",
+      "deps": [
+        "SubtractionReverse.potentialA",
+        "SubtractionReverse.potentialB",
+        "SubtractionReverse.potentialC",
+        "SubtractionReverse.tile",
+        "SubtractionReverse.window"
+      ]
+    },
+    {
+      "id": "SubtractionReverse.energy_change",
+      "kind": "theorem",
+      "statement": "∀ (f : ℕ → Bool) (a b c x : ℕ),\n  SubtractionReverse.energy f a b c (x + 1) - SubtractionReverse.energy f a b c x =\n    SubtractionReverse.divergence (SubtractionReverse.tile f a b c x)",
+      "deps": [
+        "SubtractionReverse.div_translate",
+        "SubtractionReverse.divergence",
+        "SubtractionReverse.energy",
+        "SubtractionReverse.potentialA",
+        "SubtractionReverse.potentialB",
+        "SubtractionReverse.potentialC",
+        "SubtractionReverse.tile",
+        "SubtractionReverse.window",
+        "SubtractionReverse.window_change"
+      ]
+    },
+    {
+      "id": "SubtractionReverse.holes",
+      "kind": "def",
+      "statement": "SubtractionReverse.Tile → ℤ",
+      "deps": [
+        "SubtractionReverse.Tile",
+        "SubtractionReverse.one"
+      ]
+    },
+    {
+      "id": "SubtractionReverse.legal",
+      "kind": "def",
+      "statement": "SubtractionReverse.Tile → Bool",
+      "deps": [
+        "SubtractionReverse.Tile",
+        "SubtractionReverse.edges"
+      ]
+    },
+    {
+      "id": "SubtractionReverse.offset",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → Fin 12 → ℕ",
+      "deps": []
+    },
+    {
+      "id": "SubtractionReverse.one",
+      "kind": "def",
+      "statement": "Bool → ℤ",
+      "deps": []
+    },
+    {
+      "id": "SubtractionReverse.periodic_reverse_nor",
+      "kind": "theorem",
+      "statement": "∀ {f : ℕ → Bool} {a b c p : ℕ},\n  0 < p →\n    (∀ (n : ℕ), max (max a b) c ≤ n → f n = !(f (n - a) || f (n - b) || f (n - c))) →\n      (∀ (n s : ℕ), s ∈ {a, b, c} → (!decide ((f n && f (n + s)) = true)) = true) →\n        (∀ (n : ℕ), f (n + p) = f n) → ∀ (x : ℕ), f x = !(f (x + a) || f (x + b) || f (x + c))",
+      "deps": [
+        "SubtractionReverse.certificate",
+        "SubtractionReverse.divergence",
+        "SubtractionReverse.edgeIndependence",
+        "SubtractionReverse.holes",
+        "SubtractionReverse.pure_divergence_zero",
+        "SubtractionReverse.tile"
+      ]
+    },
+    {
+      "id": "SubtractionReverse.potentialA",
+      "kind": "def",
+      "statement": "SubtractionReverse.Tile → ℤ",
+      "deps": [
+        "SubtractionReverse.Tile",
+        "SubtractionReverse.one"
+      ]
+    },
+    {
+      "id": "SubtractionReverse.potentialB",
+      "kind": "def",
+      "statement": "SubtractionReverse.Tile → ℤ",
+      "deps": [
+        "SubtractionReverse.Tile",
+        "SubtractionReverse.one"
+      ]
+    },
+    {
+      "id": "SubtractionReverse.potentialC",
+      "kind": "def",
+      "statement": "SubtractionReverse.Tile → ℤ",
+      "deps": [
+        "SubtractionReverse.Tile",
+        "SubtractionReverse.one"
+      ]
+    },
+    {
+      "id": "SubtractionReverse.pure_divergence_zero",
+      "kind": "theorem",
+      "statement": "∀ {f : ℕ → Bool} {a b c p : ℕ},\n  0 < p →\n    (∀ (n : ℕ), max (max a b) c ≤ n → f n = !(f (n - a) || f (n - b) || f (n - c))) →\n      (∀ (n s : ℕ), s ∈ {a, b, c} → (!decide ((f n && f (n + s)) = true)) = true) →\n        (∀ (n : ℕ), f (n + p) = f n) → ∀ (x : ℕ), SubtractionReverse.divergence (SubtractionReverse.tile f a b c x) = 0",
+      "deps": [
+        "SubtractionReverse.Tile",
+        "SubtractionReverse.certificate",
+        "SubtractionReverse.divergence",
+        "SubtractionReverse.edgeIndependence",
+        "SubtractionReverse.energy",
+        "SubtractionReverse.energy_change",
+        "SubtractionReverse.holes",
+        "SubtractionReverse.one",
+        "SubtractionReverse.potentialA",
+        "SubtractionReverse.potentialB",
+        "SubtractionReverse.potentialC",
+        "SubtractionReverse.tile",
+        "SubtractionReverse.tile_period",
+        "SubtractionReverse.window"
+      ]
+    },
+    {
+      "id": "SubtractionReverse.tile",
+      "kind": "def",
+      "statement": "(ℕ → Bool) → ℕ → ℕ → ℕ → ℕ → SubtractionReverse.Tile",
+      "deps": [
+        "SubtractionReverse.Tile",
+        "SubtractionReverse.offset"
+      ]
+    },
+    {
+      "id": "SubtractionReverse.tile_period",
+      "kind": "theorem",
+      "statement": "∀ {f : ℕ → Bool} {p : ℕ},\n  (∀ (n : ℕ), f (n + p) = f n) →\n    ∀ (a b c x : ℕ), SubtractionReverse.tile f a b c (x + p) = SubtractionReverse.tile f a b c x",
+      "deps": [
+        "SubtractionReverse.Tile",
+        "SubtractionReverse.offset",
+        "SubtractionReverse.tile"
+      ]
+    },
+    {
+      "id": "SubtractionReverse.window",
+      "kind": "def",
+      "statement": "(ℕ → ℤ) → ℕ → ℕ → ℤ",
+      "deps": []
+    },
+    {
+      "id": "SubtractionReverse.window_change",
+      "kind": "theorem",
+      "statement": "∀ (f : ℕ → ℤ) (x w : ℕ), SubtractionReverse.window f (x + 1) w - SubtractionReverse.window f x w = f (x + w) - f x",
+      "deps": [
+        "SubtractionReverse.window"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCancelMonoid.toAddRightCancelMonoid",
+    "AddCommGroup.toAddGroup",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.toAddCancelMonoid",
+    "AddGroup.toSubNegMonoid",
+    "AddGroup.toSubtractionMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddRightCancelMonoid.toAddRightCancelSemigroup",
+    "AddRightCancelSemigroup.toIsRightCancelAdd",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "BEq",
+    "BEq.beq",
+    "Bool",
+    "Bool.and",
+    "Bool.and_eq_false_iff",
+    "Bool.and_eq_false_imp._simp_1",
+    "Bool.and_eq_true",
+    "Bool.and_false",
+    "Bool.and_self",
+    "Bool.and_true",
+    "Bool.casesOn",
+    "Bool.ctorIdx",
+    "Bool.decide_and",
+    "Bool.decide_eq_false",
+    "Bool.decide_eq_true",
+    "Bool.eq_false_iff",
+    "Bool.eq_iff_iff",
+    "Bool.false",
+    "Bool.false_and",
+    "Bool.false_eq_true",
+    "Bool.false_or",
+    "Bool.fintype",
+    "Bool.if_true_right",
+    "Bool.noConfusion",
+    "Bool.not",
+    "Bool.not_and",
+    "Bool.not_eq_eq_eq_not._simp_1",
+    "Bool.not_eq_true",
+    "Bool.not_false",
+    "Bool.not_not",
+    "Bool.not_or",
+    "Bool.not_true",
+    "Bool.or",
+    "Bool.or_eq_false_iff",
+    "Bool.or_eq_true",
+    "Bool.or_false",
+    "Bool.or_self",
+    "Bool.or_true",
+    "Bool.true",
+    "Bool.true_and",
+    "Bool.true_eq_false",
+    "Bool.true_or",
+    "Classical.byContradiction",
+    "Classical.propDecidable",
+    "CommRing.toCommSemiring",
+    "CommRing.toRing",
+    "CommSemiring.toSemiring",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.casesOn",
+    "Decidable.decide",
+    "Decidable.decide.congr_simp",
+    "Decidable.iff_iff_and_or_not_and_not",
+    "Decidable.not_or_of_imp",
+    "Decidable.of_not_not",
+    "Disjoint",
+    "Distrib.leftDistribClass",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "Dvd.dvd",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.choose",
+    "Exists.choose_spec",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Fin",
+    "Fin.addCommGroup",
+    "Fin.fintype",
+    "Fin.instAdd",
+    "Fin.instOfNat",
+    "Fin.val",
+    "Finset",
+    "Finset.Ico",
+    "Finset.attach",
+    "Finset.decidableMem",
+    "Finset.disjoint_empty_left._simp_1",
+    "Finset.disjoint_empty_right._simp_1",
+    "Finset.disjoint_left",
+    "Finset.eq_empty_iff_forall_notMem",
+    "Finset.ext",
+    "Finset.filter",
+    "Finset.image",
+    "Finset.image_add_right",
+    "Finset.insert_eq_of_mem",
+    "Finset.instEmptyCollection",
+    "Finset.instInsert",
+    "Finset.instOrderBot",
+    "Finset.instPartialOrder",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.mem_Ico",
+    "Finset.mem_attach",
+    "Finset.mem_filter",
+    "Finset.mem_image",
+    "Finset.mem_insert._simp_1",
+    "Finset.mem_range",
+    "Finset.mem_singleton._simp_1",
+    "Finset.preimage",
+    "Finset.range",
+    "Finset.sum",
+    "Finset.sum_congr",
+    "Finset.sum_range_succ",
+    "Finset.sum_range_succ'",
+    "Fintype.decidableForallFintype",
+    "Function.Injective.injOn",
+    "Function.comp",
+    "GE.ge",
+    "GT.gt",
+    "HAdd.hAdd",
+    "HDiv.hDiv",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSub.hSub",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.rfl",
+    "Infinite.exists_notMem_finset",
+    "Insert.insert",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.decLe",
+    "Int.decLt",
+    "Int.emod_def",
+    "Int.instAdd",
+    "Int.instAddCommMonoid",
+    "Int.instAssociativeHAdd",
+    "Int.instCommutativeHAdd",
+    "Int.instConditionallyCompleteLinearOrder",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instMax",
+    "Int.instMin",
+    "Int.instMod",
+    "Int.instMul",
+    "Int.instNegInt",
+    "Int.instSemiring",
+    "Int.instSub",
+    "Int.lt_mul_ediv_self_add",
+    "Int.lt_or_gt_of_ne",
+    "Int.max_def",
+    "Int.min_def",
+    "Int.mul_ediv_self_le",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_emod",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.natCast_succ",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "IsEmpty.forall_iff._simp_1",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsLeftCancelAdd.addLeftStrictMono_of_addLeftMono",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsOrderedCancelAddMonoid.toAddLeftReflectLE",
+    "IsRightCancelAdd.addRightReflectLE_of_addRightReflectLT",
+    "LE.le",
+    "LT.lt",
+    "LawfulBEq",
+    "Lean.Data.AC.Context.eq_of_norm",
+    "Lean.Data.AC.Context.mk",
+    "Lean.Data.AC.Expr.op",
+    "Lean.Data.AC.Expr.var",
+    "Lean.Data.AC.Variable",
+    "Lean.Data.AC.Variable.mk",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.and_not_or_not_and_of_not_iff",
+    "Lean.Omega.Decidable.or_not_not_of_not_and",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.emod_ofNat_nonneg",
+    "Lean.Omega.Int.lt_of_not_le",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_max",
+    "Lean.Omega.Int.ofNat_min",
+    "Lean.Omega.Int.ofNat_mul_nonneg",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.ofNat_sub_sub",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.and_not_not_of_not_or",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.ite_disjunction",
+    "Lean.Omega.tidy_sat",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "List",
+    "List.all",
+    "List.cons",
+    "List.decidableBAll",
+    "List.nil",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_natDiv",
+    "Mathlib.Meta.NormNum.isNat_natMod",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Tactic.Push.not_and_eq",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Max.max",
+    "Membership.mem",
+    "Min.min",
+    "Monoid.toNPow",
+    "Monoid.toSemigroup",
+    "Monotone",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toZero",
+    "MulZeroClass.zero_mul",
+    "NPow.toPow",
+    "Nat",
+    "Nat.add_assoc",
+    "Nat.add_comm",
+    "Nat.add_left_cancel_iff._simp_1",
+    "Nat.add_left_comm",
+    "Nat.add_mod",
+    "Nat.add_mod_right",
+    "Nat.add_mul",
+    "Nat.add_mul_mod_self_left",
+    "Nat.add_mul_mod_self_right",
+    "Nat.add_right_comm",
+    "Nat.add_sub_cancel",
+    "Nat.add_zero",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_zero",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.div_lt_iff_lt_mul",
+    "Nat.div_pos",
+    "Nat.div_self",
+    "Nat.dvd_gcd",
+    "Nat.dvd_of_mod_eq_zero",
+    "Nat.dvd_one",
+    "Nat.find",
+    "Nat.find_eq_zero",
+    "Nat.gcd",
+    "Nat.instAddCancelCommMonoid",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAssociativeHAdd",
+    "Nat.instCanonicallyOrderedAdd",
+    "Nat.instCharZero",
+    "Nat.instCommSemiring",
+    "Nat.instCommutativeHAdd",
+    "Nat.instDistrib",
+    "Nat.instDiv",
+    "Nat.instDvd",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instIsOrderedCancelAddMonoid",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instLocallyFiniteOrder",
+    "Nat.instMax",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMulOneClass",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNonAssocSemiring",
+    "Nat.instOne",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemigroup",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.le_div_iff_mul_le",
+    "Nat.le_mul_of_pos_right",
+    "Nat.le_of_not_lt",
+    "Nat.lt_of_not_ge",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.mod_add_div",
+    "Nat.mod_add_mod",
+    "Nat.mod_eq_of_lt",
+    "Nat.mod_eq_sub_mod",
+    "Nat.mod_eq_zero_of_dvd",
+    "Nat.mod_le",
+    "Nat.mod_lt",
+    "Nat.mod_mod",
+    "Nat.mod_mod_of_dvd",
+    "Nat.mod_self",
+    "Nat.mod_succ",
+    "Nat.mul_add",
+    "Nat.mul_add_mod",
+    "Nat.mul_add_mod_self_left",
+    "Nat.mul_comm",
+    "Nat.mul_le_mul_left",
+    "Nat.mul_le_mul_right",
+    "Nat.mul_mod",
+    "Nat.mul_mod_mul_right",
+    "Nat.mul_mod_right",
+    "Nat.mul_one",
+    "Nat.mul_sub",
+    "Nat.mul_zero",
+    "Nat.not_lt",
+    "Nat.one_mod",
+    "Nat.one_mul",
+    "Nat.pos_of_ne_zero",
+    "Nat.rawCast",
+    "Nat.strong_induction_on",
+    "Nat.sub_add_cancel",
+    "Nat.succ",
+    "Nat.succ_mul",
+    "Nat.zero_add",
+    "Nat.zero_div",
+    "Ne",
+    "NeZero",
+    "NeZero.mk",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "Not",
+    "OMA.S_arxiv_2609_05358.Dset",
+    "OMA.S_arxiv_2609_05358.Lam",
+    "OMA.S_arxiv_2609_05358.T0",
+    "OMA.S_arxiv_2609_05358.T1",
+    "OMA.S_arxiv_2609_05358.T2",
+    "OMA.S_arxiv_2609_05358.Zset",
+    "OMA.S_arxiv_2609_05358.grundy",
+    "OMA.S_arxiv_2609_05358.grundy.eq_def",
+    "OMA.S_arxiv_2609_05358.mex",
+    "OfNat.ofNat",
+    "One.toOfNat1",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "PLift",
+    "PLift.up",
+    "PartialOrder.toPreorder",
+    "Pi.instFintype",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.casesOn",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.snd",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Semiring.toMonoid",
+    "Semiring.toNonAssocSemiring",
+    "Set.preimage",
+    "SetLike.coe",
+    "SetLike.instMembership",
+    "Singleton.singleton",
+    "StarOrderedRing.toIsOrderedRing",
+    "Std.Commutative",
+    "Std.IdempotentOp",
+    "Std.LawfulIdentity",
+    "Std.le_refl._simp_1",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Subtype",
+    "Subtype.casesOn",
+    "Subtype.mk",
+    "Subtype.val",
+    "Trans.trans",
+    "True",
+    "True.intro",
+    "ZMod",
+    "ZMod.commRing",
+    "ZMod.decidableEq",
+    "ZMod.natCast_eq_natCast_iff'",
+    "ZMod.val",
+    "ZMod.val_add",
+    "ZMod.val_natCast",
+    "Zero.ofOfNat0",
+    "Zero.toOfNat0",
+    "addRightReflectLE_of_addLeftReflectLE",
+    "add_assoc",
+    "add_left_injective",
+    "add_lt_iff_neg_left._simp_1",
+    "add_sub_cancel_right",
+    "add_tsub_cancel_left",
+    "add_tsub_cancel_right",
+    "add_zero",
+    "and_assoc",
+    "and_false",
+    "and_self",
+    "and_true",
+    "beq_iff_eq",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "contravariant_lt_of_covariant_le",
+    "contravariant_swap_add_of_contravariant_add",
+    "covariant_swap_add_of_covariant_add",
+    "decide_eq_false_iff_not",
+    "decide_eq_false_iff_not._simp_1",
+    "decide_eq_true_eq",
+    "decide_false",
+    "decide_true",
+    "dite",
+    "dvd_add",
+    "dvd_mul_of_dvd_left",
+    "dvd_refl",
+    "dvd_refl._simp_1",
+    "eq_false",
+    "eq_self",
+    "eq_true",
+    "false_and",
+    "forall_const._simp_1",
+    "forall_prop_decidable",
+    "funext",
+    "ge_iff_le._simp_1",
+    "id",
+    "if_false",
+    "if_neg",
+    "if_pos",
+    "iff_self",
+    "implies_congr",
+    "instAddNat",
+    "instBEqOfDecidableEq",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqFin",
+    "instDecidableEqNat",
+    "instDecidableFalse",
+    "instDecidableIff",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDecidableTrue",
+    "instDistribOfSemiring",
+    "instHAdd",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSub",
+    "instInfiniteNat",
+    "instInhabitedTrue",
+    "instIsEmptyFalse",
+    "instIsLeftCancelAddOfAddLeftReflectLE",
+    "instIsRightCancelAddOfAddRightReflectLE",
+    "instLENat",
+    "instLTNat",
+    "instLawfulBEqBool",
+    "instMinNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instNatCastInt",
+    "instNonemptyOfInhabited",
+    "instOfNat",
+    "instOfNatNat",
+    "instReflLe",
+    "instSubNat",
+    "instTransEq",
+    "ite",
+    "ite.congr_simp",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "le_add_iff_nonneg_left._simp_1",
+    "le_add_iff_nonneg_right._simp_1",
+    "le_of_le_of_eq",
+    "le_refl",
+    "le_rfl",
+    "le_trans",
+    "monotone_nat_of_le_succ",
+    "mul_one",
+    "noConfusion_of_Nat",
+    "not_and._simp_1",
+    "not_le",
+    "not_le._simp_1",
+    "not_lt",
+    "not_lt._simp_1",
+    "not_lt_zero._simp_1",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_mul",
+    "one_ne_zero._simp_1",
+    "or_true",
+    "propext",
+    "rfl",
+    "semigroupDvd",
+    "sub_eq_iff_eq_add",
+    "sub_zero",
+    "true_and",
+    "true_or",
+    "tsub_le_iff_right._simp_1",
+    "tsub_self",
+    "two_mul",
+    "zero_add",
+    "zero_le._simp_1"
+  ]
+}
