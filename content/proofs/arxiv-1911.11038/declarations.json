@@ -1,0 +1,2465 @@
+{
+  "proofId": "arxiv-1911.11038",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "∀ (N v : ℕ),\n  0 < N →\n    0 < v →\n      N.choose 2 ≤ v →\n        v ≤ (N + 1).choose 2 →\n          ∃ large,\n            OMA.S_arxiv_1911_11038.partitionOf✝ N v large ∧\n              OMA.S_arxiv_1911_11038.isExtremalShape✝ N large ∧\n                ∀ (μ : Finset ℕ),\n                  OMA.S_arxiv_1911_11038.partitionOf✝ N v μ →\n                    OMA.S_arxiv_1911_11038.subpartitionCount✝ N large ≤ OMA.S_arxiv_1911_11038.subpartitionCount✝ N μ",
+      "deps": [
+        "StrictSubpartitions.canonical_from_score_bound",
+        "StrictSubpartitions.fails",
+        "StrictSubpartitions.packed",
+        "StrictSubpartitions.score_bound_large_deficits",
+        "StrictSubpartitions.score_bound_small_deficits"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.Below",
+      "kind": "def",
+      "statement": "Finset ℕ → Finset ℕ → Prop",
+      "deps": [
+        "StrictSubpartitions.tail"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.ExtremalShape",
+      "kind": "def",
+      "statement": "ℕ → Finset ℕ → Prop",
+      "deps": []
+    },
+    {
+      "id": "StrictSubpartitions.aboveCount",
+      "kind": "def",
+      "statement": "Finset ℕ → Finset ℕ → ℕ",
+      "deps": [
+        "StrictSubpartitions.Below"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.aboveCount_add_fails",
+      "kind": "theorem",
+      "statement": "∀ (base D : Finset ℕ), StrictSubpartitions.aboveCount base D + StrictSubpartitions.fails base D = 2 ^ #base",
+      "deps": [
+        "StrictSubpartitions.Below",
+        "StrictSubpartitions.aboveCount",
+        "StrictSubpartitions.fails"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.aboveCount_le_pow",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ) (D : Finset ℕ), (∀ a ∈ D, 0 < a) → StrictSubpartitions.aboveCount (Icc 1 N) D ≤ (N + 1) ^ (N - #D)",
+      "deps": [
+        "StrictSubpartitions.Below",
+        "StrictSubpartitions.aboveCount",
+        "StrictSubpartitions.below_iff_all_tails",
+        "StrictSubpartitions.tail"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.belowCount",
+      "kind": "def",
+      "statement": "Finset ℕ → Finset ℕ → ℕ",
+      "deps": [
+        "StrictSubpartitions.Below"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.belowCount_eq_aboveCount",
+      "kind": "theorem",
+      "statement": "∀ {base b : Finset ℕ}, b ⊆ base → StrictSubpartitions.belowCount base b = StrictSubpartitions.aboveCount base (base \\ b)",
+      "deps": [
+        "StrictSubpartitions.Below",
+        "StrictSubpartitions.aboveCount",
+        "StrictSubpartitions.belowCount",
+        "StrictSubpartitions.below_iff_complement"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.below_iff_all_tails",
+      "kind": "theorem",
+      "statement": "∀ {a b : Finset ℕ},\n  StrictSubpartitions.Below a b ↔ ∀ (x : ℕ), StrictSubpartitions.tail a x ≤ StrictSubpartitions.tail b x",
+      "deps": [
+        "StrictSubpartitions.Below",
+        "StrictSubpartitions.tail"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.below_iff_complement",
+      "kind": "theorem",
+      "statement": "∀ {base a b : Finset ℕ},\n  a ⊆ base → b ⊆ base → (StrictSubpartitions.Below a b ↔ StrictSubpartitions.Below (base \\ b) (base \\ a))",
+      "deps": [
+        "StrictSubpartitions.Below",
+        "StrictSubpartitions.below_iff_all_tails",
+        "StrictSubpartitions.tail",
+        "StrictSubpartitions.tail_complement"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.below_trans",
+      "kind": "theorem",
+      "statement": "∀ {D E F : Finset ℕ}, StrictSubpartitions.Below D E → StrictSubpartitions.Below E F → StrictSubpartitions.Below D F",
+      "deps": [
+        "StrictSubpartitions.Below",
+        "StrictSubpartitions.below_iff_all_tails",
+        "StrictSubpartitions.tail"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.binomial_le_fails",
+      "kind": "theorem",
+      "statement": "∀ (base n : ℕ) {D : Finset ℕ},\n  D.Nonempty → D ⊆ Icc 1 (base + 1) → n.choose (#D - 1) ≤ StrictSubpartitions.fails (Icc 1 (base + n)) D",
+      "deps": [
+        "StrictSubpartitions.fails",
+        "StrictSubpartitions.fails_interval_succ",
+        "StrictSubpartitions.one_le_fails",
+        "StrictSubpartitions.trim",
+        "StrictSubpartitions.trim_card",
+        "StrictSubpartitions.trim_subset"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.binomial_tail_power_bound",
+      "kind": "theorem",
+      "statement": "∀ {N s : ℕ} {L : ℝ},\n  2 * s ≤ N → 1 ≤ s → ↑((N - s).choose (s - 1)) ≤ L → (↑N - 2 * ↑s) ^ (s - 1) ≤ L * ↑(s - 1).factorial",
+      "deps": []
+    },
+    {
+      "id": "StrictSubpartitions.board_power_le",
+      "kind": "theorem",
+      "statement": "∀ {s N j : ℕ}, 0 < s → 6 * s ^ 2 ≤ N → j ≤ s → ↑N ^ j ≤ 3 / 2 * (↑N - 2 * ↑s) ^ j",
+      "deps": [
+        "StrictSubpartitions.power_after_subtraction"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.bounds_of_verification",
+      "kind": "theorem",
+      "statement": "∀ {d K : ℕ} {D P : Finset ℕ},\n  (∀ a ∈ P, 0 < a) →\n    ∀ {bound : ℕ → ℕ → ℕ},\n      (∀ (N j : ℕ), StrictSubpartitions.fails (Icc 1 N) (StrictSubpartitions.trim^[j] D) ≤ bound N j) →\n        StrictSubpartitions.verifiesBounds d K (#D) P bound = true →\n          (d < K → StrictSubpartitions.fails (Icc 1 (K - 1)) D ≤ 2 ^ (d - 1)) ∧\n            ∀ j < #D,\n              StrictSubpartitions.fails (Icc 1 K) (StrictSubpartitions.trim^[j] D) ≤\n                StrictSubpartitions.fails (Icc 1 K) (StrictSubpartitions.trim^[j] P)",
+      "deps": [
+        "StrictSubpartitions.compactScore",
+        "StrictSubpartitions.compactScore_eq_fails",
+        "StrictSubpartitions.fails",
+        "StrictSubpartitions.trim",
+        "StrictSubpartitions.trim_iterate_subset",
+        "StrictSubpartitions.verifiesBounds"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.canonical_from_score_bound",
+      "kind": "theorem",
+      "statement": "(∀ (N d s k : ℕ),\n    0 < N →\n      0 < d →\n        d ≤ N →\n          d < (N + 1).choose 2 →\n            0 < k →\n              k ≤ s + 1 →\n                d + k = (s + 2).choose 2 →\n                  ∀ D ⊆ Icc 1 N,\n                    ∑ a ∈ D, a = d →\n                      StrictSubpartitions.fails (Icc 1 N) D ≤\n                        max (StrictSubpartitions.fails (Icc 1 N) {d})\n                          (StrictSubpartitions.fails (Icc 1 N) (StrictSubpartitions.packed s k))) →\n  ∀ (N v : ℕ),\n    0 < N →\n      0 < v →\n        N.choose 2 ≤ v →\n          v ≤ (N + 1).choose 2 →\n            ∃ large,\n              OMA.S_arxiv_1911_11038.partitionOf✝ N v large ∧\n                OMA.S_arxiv_1911_11038.isExtremalShape✝ N large ∧\n                  ∀ (μ : Finset ℕ),\n                    OMA.S_arxiv_1911_11038.partitionOf✝ N v μ →\n                      OMA.S_arxiv_1911_11038.subpartitionCount✝ N large ≤ OMA.S_arxiv_1911_11038.subpartitionCount✝ N μ",
+      "deps": [
+        "StrictSubpartitions.ExtremalShape",
+        "StrictSubpartitions.aboveCount",
+        "StrictSubpartitions.aboveCount_add_fails",
+        "StrictSubpartitions.belowCount",
+        "StrictSubpartitions.belowCount_eq_aboveCount",
+        "StrictSubpartitions.exists_packed_parameters",
+        "StrictSubpartitions.fails",
+        "StrictSubpartitions.packed",
+        "StrictSubpartitions.packed_candidate",
+        "StrictSubpartitions.packed_sum",
+        "StrictSubpartitions.singleton_candidate",
+        "StrictSubpartitions.sum_interval_eq_choose",
+        "StrictSubpartitions.sum_of_missing_parts"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.certificateCutoff",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "StrictSubpartitions.choose_sub_succ_le",
+      "kind": "theorem",
+      "statement": "∀ (B N r : ℕ), (N + 1 - B).choose (r + 1) ≤ (N - B).choose (r + 1) + (N - B).choose r",
+      "deps": []
+    },
+    {
+      "id": "StrictSubpartitions.choose_two_add",
+      "kind": "theorem",
+      "statement": "∀ (a b : ℕ), (a + b).choose 2 = a.choose 2 + b.choose 2 + a * b",
+      "deps": []
+    },
+    {
+      "id": "StrictSubpartitions.choose_two_next",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ), (s + 2).choose 2 = (s + 1).choose 2 + (s + 1)",
+      "deps": []
+    },
+    {
+      "id": "StrictSubpartitions.compactRow",
+      "kind": "def",
+      "statement": "List ℕ → ℕ → List ℕ",
+      "deps": [
+        "StrictSubpartitions.compactRowStep"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.compactRowStep",
+      "kind": "def",
+      "statement": "ℕ → List ℕ → List ℕ → List ℕ",
+      "deps": []
+    },
+    {
+      "id": "StrictSubpartitions.compactRowStep_get",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ) (ms xs : List ℕ),\n  ms.length = xs.length →\n    ∀ (i : ℕ) (hi : i < ms.length),\n      (StrictSubpartitions.compactRowStep N ms xs)[i]?.getD 0 =\n        if N < ms[i] then 2 ^ N else xs[i]?.getD 0 + xs[i + 1]?.getD 0",
+      "deps": [
+        "StrictSubpartitions.compactRowStep"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.compactRowStep_length",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ) (ms xs : List ℕ), ms.length = xs.length → (StrictSubpartitions.compactRowStep N ms xs).length = ms.length",
+      "deps": [
+        "StrictSubpartitions.compactRowStep"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.compactRow_eq",
+      "kind": "theorem",
+      "statement": "∀ (D : Finset ℕ),\n  (∀ a ∈ D, 0 < a) →\n    ∀ (N j : ℕ),\n      (StrictSubpartitions.compactRow (StrictSubpartitions.descendingParts D) N)[j]?.getD 0 =\n        StrictSubpartitions.fails (Icc 1 N) (StrictSubpartitions.trim^[j] D)",
+      "deps": [
+        "StrictSubpartitions.compactRow",
+        "StrictSubpartitions.compactRowStep",
+        "StrictSubpartitions.compactRowStep_get",
+        "StrictSubpartitions.compactRow_length",
+        "StrictSubpartitions.descendingParts",
+        "StrictSubpartitions.descendingParts_get",
+        "StrictSubpartitions.descendingParts_length",
+        "StrictSubpartitions.fails",
+        "StrictSubpartitions.fails_empty_right",
+        "StrictSubpartitions.fails_interval_succ",
+        "StrictSubpartitions.fails_of_max_gt",
+        "StrictSubpartitions.trim",
+        "StrictSubpartitions.trim_iterate_card",
+        "StrictSubpartitions.trim_iterate_subset"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.compactRow_length",
+      "kind": "theorem",
+      "statement": "∀ (ms : List ℕ) (N : ℕ), (StrictSubpartitions.compactRow ms N).length = ms.length",
+      "deps": [
+        "StrictSubpartitions.compactRow",
+        "StrictSubpartitions.compactRowStep",
+        "StrictSubpartitions.compactRowStep_length"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.compactScore",
+      "kind": "def",
+      "statement": "ℕ → Finset ℕ → ℕ",
+      "deps": [
+        "StrictSubpartitions.compactRow",
+        "StrictSubpartitions.descendingParts"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.compactScore_eq_fails",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ) (D : Finset ℕ),\n  (∀ a ∈ D, 0 < a) → StrictSubpartitions.compactScore N D = StrictSubpartitions.fails (Icc 1 N) D",
+      "deps": [
+        "StrictSubpartitions.compactRow",
+        "StrictSubpartitions.compactRow_eq",
+        "StrictSubpartitions.compactScore",
+        "StrictSubpartitions.descendingParts",
+        "StrictSubpartitions.fails",
+        "StrictSubpartitions.fails_empty_right",
+        "StrictSubpartitions.fails_of_max_gt",
+        "StrictSubpartitions.iterate_score_expansion",
+        "StrictSubpartitions.trim"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.compare_insert_largest",
+      "kind": "theorem",
+      "statement": "∀ {D F : Finset ℕ} (hD : D.Nonempty) {v : ℕ},\n  v ∉ F → D.max' hD ≤ v → (StrictSubpartitions.Below D (insert v F) ↔ StrictSubpartitions.Below (D.erase (D.max' hD)) F)",
+      "deps": [
+        "StrictSubpartitions.Below",
+        "StrictSubpartitions.tail",
+        "StrictSubpartitions.tail_insert_of_le"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.compare_with_baseline_errors",
+      "kind": "theorem",
+      "statement": "∀ (f g : ℕ → ℕ → ℕ) (baseline : ℕ → ℕ) (q B M : ℕ),\n  (∀ i ≤ q, baseline i ≤ B) →\n    (∀ i < q, baseline (i + 1) ≤ baseline i) →\n      (∀ N ≥ baseline q, g q N + 1 ≤ f q N) →\n        (∀ i < q, g i (baseline i) ≤ f i (baseline i) + M ^ (q - i)) →\n          (∀ i < q, ∀ N ≥ baseline i, f i (N + 1) = f i N + f (i + 1) N ∧ g i (N + 1) = g i N + g (i + 1) N) →\n            ∀ (N i : ℕ),\n              i ≤ q →\n                baseline i ≤ N →\n                  (N - B).choose (q - i) + g i N ≤ f i N + StrictSubpartitions.errorPolynomial M (q - i) N",
+      "deps": [
+        "StrictSubpartitions.choose_sub_succ_le",
+        "StrictSubpartitions.errorPolynomial",
+        "StrictSubpartitions.errorPolynomial_leading",
+        "StrictSubpartitions.errorPolynomial_succ"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.descendingParts",
+      "kind": "def",
+      "statement": "Finset ℕ → List ℕ",
+      "deps": [
+        "StrictSubpartitions.trim"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.descendingParts_get",
+      "kind": "theorem",
+      "statement": "∀ (D : Finset ℕ) (i : ℕ) (hi : i < (StrictSubpartitions.descendingParts D).length)\n  (h : (StrictSubpartitions.trim^[i] D).Nonempty),\n  (StrictSubpartitions.descendingParts D)[i] = (StrictSubpartitions.trim^[i] D).max' h",
+      "deps": [
+        "StrictSubpartitions.descendingParts",
+        "StrictSubpartitions.trim"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.descendingParts_length",
+      "kind": "theorem",
+      "statement": "∀ (D : Finset ℕ), (StrictSubpartitions.descendingParts D).length = #D",
+      "deps": [
+        "StrictSubpartitions.descendingParts",
+        "StrictSubpartitions.trim"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.errorPolynomial",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "StrictSubpartitions.errorPolynomial_leading",
+      "kind": "theorem",
+      "statement": "∀ (M r N : ℕ), 0 < r → M ^ r ≤ StrictSubpartitions.errorPolynomial M r N",
+      "deps": [
+        "StrictSubpartitions.errorPolynomial"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.errorPolynomial_lt_choose",
+      "kind": "theorem",
+      "statement": "∀ {N s q : ℕ}, 0 < s → q ≤ s → 6 * s ^ 2 ≤ N → StrictSubpartitions.errorPolynomial (2 * s) q N < (N - 2 * s).choose q",
+      "deps": [
+        "StrictSubpartitions.errorPolynomial",
+        "StrictSubpartitions.factorial_mul_choose_le",
+        "StrictSubpartitions.power_after_subtraction",
+        "StrictSubpartitions.reverse_third_sum_lt_half"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.errorPolynomial_succ",
+      "kind": "theorem",
+      "statement": "∀ (M r N : ℕ),\n  StrictSubpartitions.errorPolynomial M (r + 1) (N + 1) =\n    StrictSubpartitions.errorPolynomial M (r + 1) N + StrictSubpartitions.errorPolynomial M r N",
+      "deps": [
+        "StrictSubpartitions.errorPolynomial"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.exists_packed_parameters",
+      "kind": "theorem",
+      "statement": "∀ (d : ℕ), ∃ s k, 0 < k ∧ k ≤ s + 1 ∧ d + k = (s + 2).choose 2",
+      "deps": [
+        "StrictSubpartitions.sum_interval_eq_choose"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.factorial_mul_choose_le",
+      "kind": "theorem",
+      "statement": "∀ (N M q i : ℕ), i ≤ q → q.factorial * (M ^ (q - i) * N.choose i) ≤ N ^ i * (M * q) ^ (q - i)",
+      "deps": []
+    },
+    {
+      "id": "StrictSubpartitions.factorial_rpow_ratio",
+      "kind": "theorem",
+      "statement": "∀ {m j : ℕ}, 0 < m → j ≤ m → ↑m.factorial ^ (↑j / ↑m) ≤ ↑j.factorial * 3 ^ (m - j)",
+      "deps": [
+        "StrictSubpartitions.pow_rpow_div_nat",
+        "StrictSubpartitions.power_le_triple_factorial"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.fails",
+      "kind": "def",
+      "statement": "Finset ℕ → Finset ℕ → ℕ",
+      "deps": [
+        "StrictSubpartitions.Below"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.fails_empty_right",
+      "kind": "theorem",
+      "statement": "∀ (base : Finset ℕ), StrictSubpartitions.fails base ∅ = 0",
+      "deps": [
+        "StrictSubpartitions.Below",
+        "StrictSubpartitions.fails",
+        "StrictSubpartitions.tail"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.fails_insert_largest",
+      "kind": "theorem",
+      "statement": "∀ {base D : Finset ℕ} (hD : D.Nonempty) {v : ℕ},\n  v ∉ base →\n    D.max' hD ≤ v →\n      StrictSubpartitions.fails (insert v base) D =\n        StrictSubpartitions.fails base D + StrictSubpartitions.fails base (D.erase (D.max' hD))",
+      "deps": [
+        "StrictSubpartitions.Below",
+        "StrictSubpartitions.compare_insert_largest",
+        "StrictSubpartitions.fails"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.fails_interval_mono",
+      "kind": "theorem",
+      "statement": "∀ {M N : ℕ}, M ≤ N → ∀ (D : Finset ℕ), StrictSubpartitions.fails (Icc 1 M) D ≤ StrictSubpartitions.fails (Icc 1 N) D",
+      "deps": [
+        "StrictSubpartitions.Below",
+        "StrictSubpartitions.fails"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.fails_interval_succ",
+      "kind": "theorem",
+      "statement": "∀ {N : ℕ} {D : Finset ℕ},\n  D ⊆ Icc 1 (N + 1) →\n    StrictSubpartitions.fails (Icc 1 (N + 1)) D =\n      StrictSubpartitions.fails (Icc 1 N) D + StrictSubpartitions.fails (Icc 1 N) (StrictSubpartitions.trim D)",
+      "deps": [
+        "StrictSubpartitions.fails",
+        "StrictSubpartitions.fails_empty_right",
+        "StrictSubpartitions.fails_insert_largest",
+        "StrictSubpartitions.trim"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.fails_le_add_power",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ) (D P : Finset ℕ),\n  (∀ a ∈ P, 0 < a) → StrictSubpartitions.fails (Icc 1 N) D ≤ StrictSubpartitions.fails (Icc 1 N) P + (N + 1) ^ (N - #P)",
+      "deps": [
+        "StrictSubpartitions.aboveCount",
+        "StrictSubpartitions.aboveCount_add_fails",
+        "StrictSubpartitions.aboveCount_le_pow",
+        "StrictSubpartitions.fails"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.fails_le_upperPolynomial",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ) (D : Finset ℕ),\n  (∀ a ∈ D, 0 < a) → StrictSubpartitions.fails (Icc 1 N) D ≤ StrictSubpartitions.upperPolynomial N D",
+      "deps": [
+        "StrictSubpartitions.aboveCount",
+        "StrictSubpartitions.aboveCount_add_fails",
+        "StrictSubpartitions.fails",
+        "StrictSubpartitions.fails_empty_right",
+        "StrictSubpartitions.fails_interval_succ",
+        "StrictSubpartitions.firstWeight",
+        "StrictSubpartitions.trim",
+        "StrictSubpartitions.trim_subset",
+        "StrictSubpartitions.upperPolynomial",
+        "StrictSubpartitions.upperPolynomial_decompose",
+        "StrictSubpartitions.upperPolynomial_succ"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.fails_of_max_gt",
+      "kind": "theorem",
+      "statement": "∀ {N : ℕ} {D : Finset ℕ} (hD : D.Nonempty), N < D.max' hD → StrictSubpartitions.fails (Icc 1 N) D = 2 ^ N",
+      "deps": [
+        "StrictSubpartitions.Below",
+        "StrictSubpartitions.fails",
+        "StrictSubpartitions.tail"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.fails_singleton",
+      "kind": "theorem",
+      "statement": "∀ {d N : ℕ}, 0 < d → d ≤ N + 1 → StrictSubpartitions.fails (Icc 1 N) {d} = 2 ^ (d - 1)",
+      "deps": [
+        "StrictSubpartitions.fails",
+        "StrictSubpartitions.fails_empty_right",
+        "StrictSubpartitions.fails_interval_succ",
+        "StrictSubpartitions.fails_of_max_gt",
+        "StrictSubpartitions.trim"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.fails_strict_of_below",
+      "kind": "theorem",
+      "statement": "∀ {base D E : Finset ℕ},\n  D ⊆ base →\n    StrictSubpartitions.Below D E →\n      ¬StrictSubpartitions.Below E D → StrictSubpartitions.fails base D < StrictSubpartitions.fails base E",
+      "deps": [
+        "StrictSubpartitions.Below",
+        "StrictSubpartitions.below_trans",
+        "StrictSubpartitions.fails",
+        "StrictSubpartitions.tail"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.fails_trim_le_rankCap",
+      "kind": "theorem",
+      "statement": "∀ (D : Finset ℕ),\n  (∀ a ∈ D, 0 < a) →\n    ∀ (N deleted : ℕ),\n      StrictSubpartitions.fails (Icc 1 N) (StrictSubpartitions.trim^[deleted] D) ≤\n        StrictSubpartitions.rankCap (∑ a ∈ D, a) (#D) deleted N",
+      "deps": [
+        "StrictSubpartitions.fails",
+        "StrictSubpartitions.fails_le_upperPolynomial",
+        "StrictSubpartitions.firstWeight",
+        "StrictSubpartitions.rankCap",
+        "StrictSubpartitions.trim",
+        "StrictSubpartitions.trim_iterate_card",
+        "StrictSubpartitions.trim_iterate_subset",
+        "StrictSubpartitions.trimmed_max_le_rank_cap",
+        "StrictSubpartitions.upperPolynomial"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.firstWeight",
+      "kind": "def",
+      "statement": "Finset ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "StrictSubpartitions.first_weight_le_half",
+      "kind": "theorem",
+      "statement": "∀ {D : Finset ℕ} {d : ℕ},\n  2 ≤ #D → (∀ a ∈ D, 0 < a) → ∑ a ∈ D, a = d → ↑(StrictSubpartitions.firstWeight D) ≤ 2 ^ (d - 1) * (1 / 2)",
+      "deps": [
+        "StrictSubpartitions.firstWeight"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.fixed_deficit_certificate",
+      "kind": "theorem",
+      "statement": "∀ {d K : ℕ} {D P : Finset ℕ},\n  0 < d →\n    d ≤ K →\n      D ⊆ Icc 1 d →\n        P ⊆ Icc 1 d →\n          (d < K → StrictSubpartitions.fails (Icc 1 (K - 1)) D ≤ 2 ^ (d - 1)) →\n            (∀ j < #D,\n                StrictSubpartitions.fails (Icc 1 K) (StrictSubpartitions.trim^[j] D) ≤\n                  StrictSubpartitions.fails (Icc 1 K) (StrictSubpartitions.trim^[j] P)) →\n              ∀ N ≥ d,\n                StrictSubpartitions.fails (Icc 1 N) D ≤\n                  max (StrictSubpartitions.fails (Icc 1 N) {d}) (StrictSubpartitions.fails (Icc 1 N) P)",
+      "deps": [
+        "StrictSubpartitions.fails",
+        "StrictSubpartitions.fails_empty_right",
+        "StrictSubpartitions.fails_interval_mono",
+        "StrictSubpartitions.fails_singleton",
+        "StrictSubpartitions.tail_comparison_propagates",
+        "StrictSubpartitions.trim",
+        "StrictSubpartitions.trim_iterate_card"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.half_geometric",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), ∑ i ∈ range n, (1 / 2) ^ i = 2 * (1 - (1 / 2) ^ n)",
+      "deps": []
+    },
+    {
+      "id": "StrictSubpartitions.initial_interval_minimal",
+      "kind": "theorem",
+      "statement": "∀ (D : Finset ℕ), (∀ a ∈ D, 0 < a) → (#D + 1).choose 2 ≤ ∑ a ∈ D, a",
+      "deps": [
+        "StrictSubpartitions.sum_interval_eq_choose",
+        "StrictSubpartitions.sum_strict_of_cutoff"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.iterate_score_expansion",
+      "kind": "theorem",
+      "statement": "∀ (base n : ℕ),\n  ∀ D ⊆ Icc 1 (base + 1),\n    StrictSubpartitions.fails (Icc 1 (base + n)) D =\n      ∑ i ∈ range #D, n.choose i * StrictSubpartitions.fails (Icc 1 base) (StrictSubpartitions.trim^[i] D)",
+      "deps": [
+        "StrictSubpartitions.fails",
+        "StrictSubpartitions.fails_empty_right",
+        "StrictSubpartitions.fails_interval_succ",
+        "StrictSubpartitions.trim",
+        "StrictSubpartitions.trim_card",
+        "StrictSubpartitions.trim_subset"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.large_board_lower_rank_term",
+      "kind": "theorem",
+      "statement": "∀ {N s d a j : ℕ} {L : ℝ},\n  14 ≤ s →\n    6 * s ^ 2 ≤ N →\n      1 ≤ j →\n        j + 2 ≤ s →\n          (s + 1).choose 2 ≤ d →\n            2 ^ d ≤ L →\n              ↑((N - s).choose (s - 1)) ≤ L →\n                (j + 1) * a + (j + 1).choose 2 ≤ d → 2 ^ a * ↑(N.choose j) ≤ L * (9 / 128) * (3 / 8) ^ (s - 2 - j)",
+      "deps": [
+        "StrictSubpartitions.binomial_tail_power_bound",
+        "StrictSubpartitions.board_power_le",
+        "StrictSubpartitions.factorial_rpow_ratio",
+        "StrictSubpartitions.large_rank_remainder_exponent",
+        "StrictSubpartitions.part_rpow_bound",
+        "StrictSubpartitions.pow_rpow_div_nat"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.large_rank_remainder_exponent",
+      "kind": "theorem",
+      "statement": "∀ {s j : ℕ},\n  14 ≤ s →\n    1 ≤ j →\n      j + 2 ≤ s →\n        have m := s - 1;\n        have u := s - 2 - j;\n        have e := 1 - 1 / (↑j + 1) - ↑j / ↑m;\n        0 ≤ e ∧ 6 + 3 * ↑u ≤ ↑j / 2 + e * ↑((s + 1).choose 2)",
+      "deps": [
+        "StrictSubpartitions.triangle_cast"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.mem_shapesOfRank",
+      "kind": "theorem",
+      "statement": "∀ {D : Finset ℕ},\n  (∀ a ∈ D, 0 < a) →\n    ∀ {ceiling : ℕ}, (∀ a ∈ D, a ≤ ceiling) → D ∈ StrictSubpartitions.shapesOfRank (∑ a ∈ D, a) ceiling #D",
+      "deps": [
+        "StrictSubpartitions.initial_interval_minimal",
+        "StrictSubpartitions.shapesOfRank",
+        "StrictSubpartitions.trim",
+        "StrictSubpartitions.trim_card",
+        "StrictSubpartitions.trim_mem_lt_removed",
+        "StrictSubpartitions.trim_subset"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.one_add_inv_pow_le_three",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), 0 < n → (1 + (↑n)⁻¹) ^ n ≤ 3",
+      "deps": [
+        "StrictSubpartitions.half_geometric",
+        "StrictSubpartitions.two_pow_le_factorial_succ"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.one_le_fails",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ) {D : Finset ℕ}, D.Nonempty → 1 ≤ StrictSubpartitions.fails (Icc 1 m) D",
+      "deps": [
+        "StrictSubpartitions.Below",
+        "StrictSubpartitions.fails",
+        "StrictSubpartitions.fails_empty_right",
+        "StrictSubpartitions.fails_strict_of_below",
+        "StrictSubpartitions.tail"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.packed",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Finset ℕ",
+      "deps": []
+    },
+    {
+      "id": "StrictSubpartitions.packed_candidate",
+      "kind": "theorem",
+      "statement": "∀ {N s k d : ℕ},\n  0 < N →\n    0 < d →\n      d ≤ N →\n        d < (N + 1).choose 2 →\n          0 < k →\n            k ≤ s + 1 →\n              d + k = (s + 2).choose 2 →\n                StrictSubpartitions.packed s k ⊆ Icc 1 N ∧\n                  StrictSubpartitions.ExtremalShape N (Icc 1 N \\ StrictSubpartitions.packed s k)",
+      "deps": [
+        "StrictSubpartitions.ExtremalShape",
+        "StrictSubpartitions.packed",
+        "StrictSubpartitions.packed_complement",
+        "StrictSubpartitions.sum_interval_eq_choose"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.packed_card",
+      "kind": "theorem",
+      "statement": "∀ {s k : ℕ}, 0 < k → k ≤ s + 1 → #(StrictSubpartitions.packed s k) = s",
+      "deps": [
+        "StrictSubpartitions.packed"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.packed_complement",
+      "kind": "theorem",
+      "statement": "∀ {N s k : ℕ}, 0 < k → k ≤ s + 1 → s + 2 ≤ N → Icc 1 N \\ StrictSubpartitions.packed s k = Icc (s + 2) N ∪ {k}",
+      "deps": [
+        "StrictSubpartitions.packed"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.packed_minimal",
+      "kind": "theorem",
+      "statement": "∀ {s m : ℕ} {D : Finset ℕ},\n  0 < m →\n    m ≤ s + 1 →\n      (∀ a ∈ D, 0 < a) →\n        #D = s → m ∉ D → D ≠ StrictSubpartitions.packed s m → ∑ a ∈ StrictSubpartitions.packed s m, a < ∑ a ∈ D, a",
+      "deps": [
+        "StrictSubpartitions.packed",
+        "StrictSubpartitions.packed_card",
+        "StrictSubpartitions.sum_strict_of_cutoff"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.packed_sum",
+      "kind": "theorem",
+      "statement": "∀ {s k : ℕ}, 0 < k → k ≤ s + 1 → ∑ a ∈ StrictSubpartitions.packed s k, a + k = (s + 2).choose 2",
+      "deps": [
+        "StrictSubpartitions.packed",
+        "StrictSubpartitions.sum_interval_eq_choose"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.part_rpow_bound",
+      "kind": "theorem",
+      "statement": "∀ {L : ℝ} {d a j : ℕ}, 2 ^ d ≤ L → (j + 1) * a + (j + 1).choose 2 ≤ d → 2 ^ a ≤ L ^ (1 / (↑j + 1)) * 2 ^ (-(↑j / 2))",
+      "deps": [
+        "StrictSubpartitions.triangle_cast"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.pow_rpow_div_nat",
+      "kind": "theorem",
+      "statement": "∀ {x : ℝ}, 0 ≤ x → ∀ {m : ℕ}, 0 < m → ∀ (a : ℝ), (x ^ m) ^ (a / ↑m) = x ^ a",
+      "deps": []
+    },
+    {
+      "id": "StrictSubpartitions.power_after_subtraction",
+      "kind": "theorem",
+      "statement": "∀ {N t j : ℕ}, 0 < N → t ≤ N → ↑N ^ j * (1 - ↑j * ↑t / ↑N) ≤ (↑N - ↑t) ^ j",
+      "deps": []
+    },
+    {
+      "id": "StrictSubpartitions.power_le_triple_factorial",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), ↑n ^ n ≤ 3 ^ n * ↑n.factorial",
+      "deps": [
+        "StrictSubpartitions.one_add_inv_pow_le_three"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.prefix_is_below_shifted",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ},\n  0 < k →\n    StrictSubpartitions.Below (Icc 1 k) (StrictSubpartitions.packed k k) ∧\n      ¬StrictSubpartitions.Below (StrictSubpartitions.packed k k) (Icc 1 k)",
+      "deps": [
+        "StrictSubpartitions.Below",
+        "StrictSubpartitions.packed",
+        "StrictSubpartitions.tail",
+        "StrictSubpartitions.tail_insert_of_le"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.rankCap",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "StrictSubpartitions.reverse_third_sum_lt_half",
+      "kind": "theorem",
+      "statement": "∀ (q : ℕ), ∑ i ∈ range q, (1 / 3) ^ (q - i) < 1 / 2",
+      "deps": []
+    },
+    {
+      "id": "StrictSubpartitions.reverse_three_eighths_sum",
+      "kind": "theorem",
+      "statement": "∀ (r : ℕ), ∑ i ∈ range r, (3 / 8) ^ (r - 1 - i) ≤ 8 / 5",
+      "deps": []
+    },
+    {
+      "id": "StrictSubpartitions.same_card_other_contains_prefix",
+      "kind": "theorem",
+      "statement": "∀ {s k : ℕ} {D : Finset ℕ},\n  k ≤ s + 1 →\n    (∀ a ∈ D, 0 < a) → #D = s → ∑ a ∈ D, a + k = (s + 2).choose 2 → D ≠ StrictSubpartitions.packed s k → Icc 1 k ⊆ D",
+      "deps": [
+        "StrictSubpartitions.packed",
+        "StrictSubpartitions.packed_minimal",
+        "StrictSubpartitions.packed_sum"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.same_rank_score_comparison",
+      "kind": "theorem",
+      "statement": "∀ {N s k : ℕ} {D : Finset ℕ},\n  0 < k →\n    k ≤ s + 1 →\n      2 * s ≤ N →\n        #D = s →\n          (∀ a ∈ D, 0 < a) →\n            D ≠ StrictSubpartitions.packed s k →\n              ∑ a ∈ D, a + k = (s + 2).choose 2 →\n                (N - 2 * s).choose (s - k) + StrictSubpartitions.fails (Icc 1 N) D ≤\n                  StrictSubpartitions.fails (Icc 1 N) (StrictSubpartitions.packed s k) +\n                    StrictSubpartitions.errorPolynomial (2 * s) (s - k) N",
+      "deps": [
+        "StrictSubpartitions.compare_with_baseline_errors",
+        "StrictSubpartitions.errorPolynomial",
+        "StrictSubpartitions.fails",
+        "StrictSubpartitions.fails_interval_succ",
+        "StrictSubpartitions.fails_le_add_power",
+        "StrictSubpartitions.packed",
+        "StrictSubpartitions.packed_card",
+        "StrictSubpartitions.same_card_other_contains_prefix",
+        "StrictSubpartitions.shifted_prefix_one_extra_failure",
+        "StrictSubpartitions.trim",
+        "StrictSubpartitions.trim_iterate_card",
+        "StrictSubpartitions.trim_iterate_subset",
+        "StrictSubpartitions.trim_retains_initial",
+        "StrictSubpartitions.trim_subset",
+        "StrictSubpartitions.trimmed_max_add_index_le",
+        "StrictSubpartitions.trimmed_max_le_slack"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.score_bound_from_finite_check",
+      "kind": "theorem",
+      "statement": "∀ {d N s k : ℕ} {D : Finset ℕ},\n  0 < d →\n    d ≤ N →\n      s < 14 →\n        0 < k →\n          k ≤ s + 1 →\n            d + k = (s + 2).choose 2 →\n              (∀ a ∈ D, 0 < a) →\n                ∑ a ∈ D, a = d →\n                  StrictSubpartitions.verifiesDeficit d = true →\n                    StrictSubpartitions.fails (Icc 1 N) D ≤\n                      max (StrictSubpartitions.fails (Icc 1 N) {d})\n                        (StrictSubpartitions.fails (Icc 1 N) (StrictSubpartitions.packed s k))",
+      "deps": [
+        "StrictSubpartitions.bounds_of_verification",
+        "StrictSubpartitions.certificateCutoff",
+        "StrictSubpartitions.compactScore",
+        "StrictSubpartitions.compactScore_eq_fails",
+        "StrictSubpartitions.fails",
+        "StrictSubpartitions.fails_trim_le_rankCap",
+        "StrictSubpartitions.fixed_deficit_certificate",
+        "StrictSubpartitions.initial_interval_minimal",
+        "StrictSubpartitions.mem_shapesOfRank",
+        "StrictSubpartitions.packed",
+        "StrictSubpartitions.packed_sum",
+        "StrictSubpartitions.rankCap",
+        "StrictSubpartitions.shapesOfRank",
+        "StrictSubpartitions.trim",
+        "StrictSubpartitions.trim_iterate_subset",
+        "StrictSubpartitions.verifiesBounds",
+        "StrictSubpartitions.verifiesDeficit",
+        "StrictSubpartitions.verifiesRank"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.score_bound_large_board_lower_rank",
+      "kind": "theorem",
+      "statement": "∀ {N d s k : ℕ} {D : Finset ℕ},\n  14 ≤ s →\n    6 * s ^ 2 ≤ N →\n      0 < k →\n        k ≤ s + 1 →\n          (∀ a ∈ D, 0 < a) →\n            ∑ a ∈ D, a = d →\n              (s + 1).choose 2 ≤ d →\n                2 ≤ #D →\n                  #D < s →\n                    StrictSubpartitions.fails (Icc 1 N) D ≤\n                      max (2 ^ (d - 1)) (StrictSubpartitions.fails (Icc 1 N) (StrictSubpartitions.packed s k))",
+      "deps": [
+        "StrictSubpartitions.binomial_le_fails",
+        "StrictSubpartitions.fails",
+        "StrictSubpartitions.fails_le_upperPolynomial",
+        "StrictSubpartitions.firstWeight",
+        "StrictSubpartitions.first_weight_le_half",
+        "StrictSubpartitions.large_board_lower_rank_term",
+        "StrictSubpartitions.packed",
+        "StrictSubpartitions.packed_card",
+        "StrictSubpartitions.reverse_three_eighths_sum",
+        "StrictSubpartitions.trim",
+        "StrictSubpartitions.trim_card",
+        "StrictSubpartitions.trim_iterate_card",
+        "StrictSubpartitions.trim_iterate_subset",
+        "StrictSubpartitions.trimmed_max_pair_bound",
+        "StrictSubpartitions.upperPolynomial",
+        "StrictSubpartitions.upperPolynomial_decompose"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.score_bound_large_board_same_rank",
+      "kind": "theorem",
+      "statement": "∀ {N s k : ℕ} {D : Finset ℕ},\n  0 < k →\n    k ≤ s + 1 →\n      6 * s ^ 2 ≤ N →\n        #D = s →\n          (∀ a ∈ D, 0 < a) →\n            ∑ a ∈ D, a + k = (s + 2).choose 2 →\n              StrictSubpartitions.fails (Icc 1 N) D ≤\n                StrictSubpartitions.fails (Icc 1 N) (StrictSubpartitions.packed s k)",
+      "deps": [
+        "StrictSubpartitions.errorPolynomial",
+        "StrictSubpartitions.errorPolynomial_lt_choose",
+        "StrictSubpartitions.fails",
+        "StrictSubpartitions.packed",
+        "StrictSubpartitions.same_card_other_contains_prefix",
+        "StrictSubpartitions.same_rank_score_comparison"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.score_bound_large_deficits",
+      "kind": "theorem",
+      "statement": "∀ {N d s k : ℕ} {D : Finset ℕ},\n  104 < d →\n    d ≤ N →\n      0 < k →\n        k ≤ s + 1 →\n          d + k = (s + 2).choose 2 →\n            (∀ a ∈ D, 0 < a) →\n              ∑ a ∈ D, a = d →\n                StrictSubpartitions.fails (Icc 1 N) D ≤\n                  max (StrictSubpartitions.fails (Icc 1 N) {d})\n                    (StrictSubpartitions.fails (Icc 1 N) (StrictSubpartitions.packed s k))",
+      "deps": [
+        "StrictSubpartitions.choose_two_next",
+        "StrictSubpartitions.fails",
+        "StrictSubpartitions.fails_singleton",
+        "StrictSubpartitions.initial_interval_minimal",
+        "StrictSubpartitions.packed",
+        "StrictSubpartitions.score_bound_large_board_lower_rank",
+        "StrictSubpartitions.score_bound_large_board_same_rank",
+        "StrictSubpartitions.score_bound_small_board"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.score_bound_small_board",
+      "kind": "theorem",
+      "statement": "∀ {N d s : ℕ} {D : Finset ℕ},\n  14 ≤ s →\n    (s + 1).choose 2 ≤ d →\n      N ≤ 6 * s ^ 2 →\n        (∀ a ∈ D, 0 < a) → ∑ a ∈ D, a = d → 2 ≤ #D → #D ≤ s → StrictSubpartitions.fails (Icc 1 N) D ≤ 2 ^ (d - 1)",
+      "deps": [
+        "StrictSubpartitions.fails",
+        "StrictSubpartitions.fails_le_upperPolynomial",
+        "StrictSubpartitions.firstWeight",
+        "StrictSubpartitions.first_weight_le_half",
+        "StrictSubpartitions.smallBoardExponent",
+        "StrictSubpartitions.smallBoardTerm",
+        "StrictSubpartitions.small_board_individual_term",
+        "StrictSubpartitions.small_board_sum_le_half",
+        "StrictSubpartitions.trim",
+        "StrictSubpartitions.trim_card",
+        "StrictSubpartitions.upperPolynomial",
+        "StrictSubpartitions.upperPolynomial_decompose"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.score_bound_small_deficits",
+      "kind": "theorem",
+      "statement": "∀ {d N s k : ℕ} {D : Finset ℕ},\n  0 < d →\n    d ≤ 104 →\n      d ≤ N →\n        0 < k →\n          k ≤ s + 1 →\n            d + k = (s + 2).choose 2 →\n              (∀ a ∈ D, 0 < a) →\n                ∑ a ∈ D, a = d →\n                  StrictSubpartitions.fails (Icc 1 N) D ≤\n                    max (StrictSubpartitions.fails (Icc 1 N) {d})\n                      (StrictSubpartitions.fails (Icc 1 N) (StrictSubpartitions.packed s k))",
+      "deps": [
+        "StrictSubpartitions.fails",
+        "StrictSubpartitions.packed",
+        "StrictSubpartitions.score_bound_from_finite_check",
+        "StrictSubpartitions.verifiesDeficit_through_104"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.shapesOfRank",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → List (Finset ℕ)",
+      "deps": []
+    },
+    {
+      "id": "StrictSubpartitions.shifted_prefix_one_extra_failure",
+      "kind": "theorem",
+      "statement": "∀ {N k : ℕ},\n  0 < k →\n    k ≤ N →\n      StrictSubpartitions.fails (Icc 1 N) (StrictSubpartitions.packed k k) =\n        StrictSubpartitions.fails (Icc 1 N) (Icc 1 k) + 1",
+      "deps": [
+        "StrictSubpartitions.Below",
+        "StrictSubpartitions.below_trans",
+        "StrictSubpartitions.fails",
+        "StrictSubpartitions.packed",
+        "StrictSubpartitions.prefix_is_below_shifted",
+        "StrictSubpartitions.tail",
+        "StrictSubpartitions.tail_insert_of_le"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.singleton_candidate",
+      "kind": "theorem",
+      "statement": "∀ {N d : ℕ}, 0 < d → d ≤ N → {d} ⊆ Icc 1 N ∧ StrictSubpartitions.ExtremalShape N (Icc 1 N \\ {d})",
+      "deps": [
+        "StrictSubpartitions.ExtremalShape"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.smallBoardExponent",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "StrictSubpartitions.smallBoardSum",
+      "kind": "def",
+      "statement": "ℕ → ℝ",
+      "deps": [
+        "StrictSubpartitions.smallBoardTerm"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.smallBoardTerm",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℝ",
+      "deps": [
+        "StrictSubpartitions.smallBoardExponent"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.small_board_diagonal_factor",
+      "kind": "theorem",
+      "statement": "∀ {s : ℕ}, 14 ≤ s → 54 * (s + 1) ^ 2 ≤ 2 ^ s",
+      "deps": []
+    },
+    {
+      "id": "StrictSubpartitions.small_board_exponent_diagonal",
+      "kind": "theorem",
+      "statement": "∀ {s : ℕ}, 2 ≤ s → StrictSubpartitions.smallBoardExponent s (s - 1) = (s + 1).choose 2 - 1",
+      "deps": [
+        "StrictSubpartitions.choose_two_next",
+        "StrictSubpartitions.smallBoardExponent"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.small_board_exponent_grows",
+      "kind": "theorem",
+      "statement": "∀ {s j : ℕ},\n  14 ≤ s → 1 ≤ j → StrictSubpartitions.smallBoardExponent s j + 7 ≤ StrictSubpartitions.smallBoardExponent (s + 1) j",
+      "deps": [
+        "StrictSubpartitions.choose_two_next",
+        "StrictSubpartitions.smallBoardExponent"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.small_board_individual_term",
+      "kind": "theorem",
+      "statement": "∀ {D : Finset ℕ} {N d s j : ℕ},\n  (∀ a ∈ D, 0 < a) →\n    ∑ a ∈ D, a = d →\n      (s + 1).choose 2 ≤ d →\n        N ≤ 6 * s ^ 2 →\n          j < #D →\n            ↑(StrictSubpartitions.firstWeight (StrictSubpartitions.trim^[j] D)) * ↑(N.choose j) ≤\n              2 ^ (d - 1) * StrictSubpartitions.smallBoardTerm s j",
+      "deps": [
+        "StrictSubpartitions.firstWeight",
+        "StrictSubpartitions.smallBoardExponent",
+        "StrictSubpartitions.smallBoardTerm",
+        "StrictSubpartitions.trim",
+        "StrictSubpartitions.trim_iterate_card",
+        "StrictSubpartitions.trim_iterate_subset",
+        "StrictSubpartitions.trimmed_max_pair_bound"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.small_board_numerator_grows",
+      "kind": "theorem",
+      "statement": "∀ {s j : ℕ}, 0 < s → j ≤ s → (6 * (↑s + 1) ^ 2) ^ j ≤ 9 * (6 * ↑s ^ 2) ^ j",
+      "deps": [
+        "StrictSubpartitions.one_add_inv_pow_le_three"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.small_board_sum_le_half",
+      "kind": "theorem",
+      "statement": "∀ {s : ℕ}, 14 ≤ s → StrictSubpartitions.smallBoardSum s ≤ 1 / 2",
+      "deps": [
+        "StrictSubpartitions.smallBoardExponent",
+        "StrictSubpartitions.smallBoardSum",
+        "StrictSubpartitions.smallBoardTerm",
+        "StrictSubpartitions.small_board_term_diagonal",
+        "StrictSubpartitions.small_board_term_step"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.small_board_term_diagonal",
+      "kind": "theorem",
+      "statement": "∀ {s : ℕ}, 14 ≤ s → StrictSubpartitions.smallBoardTerm (s + 1) s ≤ 1 / 2 * StrictSubpartitions.smallBoardTerm s (s - 1)",
+      "deps": [
+        "StrictSubpartitions.choose_two_next",
+        "StrictSubpartitions.smallBoardExponent",
+        "StrictSubpartitions.smallBoardTerm",
+        "StrictSubpartitions.small_board_diagonal_factor",
+        "StrictSubpartitions.small_board_exponent_diagonal",
+        "StrictSubpartitions.small_board_numerator_grows"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.small_board_term_step",
+      "kind": "theorem",
+      "statement": "∀ {s j : ℕ},\n  14 ≤ s → 1 ≤ j → j ≤ s → StrictSubpartitions.smallBoardTerm (s + 1) j ≤ 1 / 2 * StrictSubpartitions.smallBoardTerm s j",
+      "deps": [
+        "StrictSubpartitions.smallBoardExponent",
+        "StrictSubpartitions.smallBoardTerm",
+        "StrictSubpartitions.small_board_exponent_grows",
+        "StrictSubpartitions.small_board_numerator_grows"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.sum_exchanges",
+      "kind": "theorem",
+      "statement": "∀ {D E : Finset ℕ}, ∑ a ∈ D \\ E, a + ∑ a ∈ D ∩ E, a = ∑ a ∈ D, a",
+      "deps": []
+    },
+    {
+      "id": "StrictSubpartitions.sum_interval_eq_choose",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ), ∑ i ∈ Icc 1 N, i = (N + 1).choose 2",
+      "deps": []
+    },
+    {
+      "id": "StrictSubpartitions.sum_lower_bound_with_floor",
+      "kind": "theorem",
+      "statement": "∀ (A : Finset ℕ) {m : ℕ}, 0 < m → (∀ a ∈ A, m ≤ a) → #A * m + (#A).choose 2 ≤ ∑ a ∈ A, a",
+      "deps": [
+        "StrictSubpartitions.initial_interval_minimal"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.sum_of_missing_parts",
+      "kind": "theorem",
+      "statement": "∀ {N v : ℕ} {s : Finset ℕ},\n  s ⊆ Icc 1 N → ∑ x ∈ s, x = v → v ≤ (N + 1).choose 2 → ∑ x ∈ Icc 1 N \\ s, x = (N + 1).choose 2 - v",
+      "deps": [
+        "StrictSubpartitions.sum_interval_eq_choose"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.sum_strict_of_cutoff",
+      "kind": "theorem",
+      "statement": "∀ {D E : Finset ℕ}, #D = #E → D ≠ E → ∀ (B : ℕ), (∀ a ∈ E \\ D, a ≤ B) → (∀ a ∈ D \\ E, B < a) → ∑ a ∈ E, a < ∑ a ∈ D, a",
+      "deps": [
+        "StrictSubpartitions.sum_exchanges"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.tail",
+      "kind": "def",
+      "statement": "Finset ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "StrictSubpartitions.tail_comparison_propagates",
+      "kind": "theorem",
+      "statement": "∀ {K : ℕ} {D E : Finset ℕ},\n  D ⊆ Icc 1 K →\n    E ⊆ Icc 1 K →\n      (∀ (i : ℕ),\n          StrictSubpartitions.fails (Icc 1 K) (StrictSubpartitions.trim^[i] D) ≤\n            StrictSubpartitions.fails (Icc 1 K) (StrictSubpartitions.trim^[i] E)) →\n        ∀ N ≥ K, StrictSubpartitions.fails (Icc 1 N) D ≤ StrictSubpartitions.fails (Icc 1 N) E",
+      "deps": [
+        "StrictSubpartitions.fails",
+        "StrictSubpartitions.fails_interval_succ",
+        "StrictSubpartitions.trim",
+        "StrictSubpartitions.trim_iterate_subset"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.tail_complement",
+      "kind": "theorem",
+      "statement": "∀ {base s : Finset ℕ},\n  s ⊆ base →\n    ∀ (x : ℕ), StrictSubpartitions.tail (base \\ s) x + StrictSubpartitions.tail s x = StrictSubpartitions.tail base x",
+      "deps": [
+        "StrictSubpartitions.tail"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.tail_insert_of_le",
+      "kind": "theorem",
+      "statement": "∀ {s : Finset ℕ} {v x : ℕ}, v ∉ s → x ≤ v → StrictSubpartitions.tail (insert v s) x = StrictSubpartitions.tail s x + 1",
+      "deps": [
+        "StrictSubpartitions.tail"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.triangle_cast",
+      "kind": "theorem",
+      "statement": "∀ (j : ℕ), ↑((j + 1).choose 2) = ↑j * (↑j + 1) / 2",
+      "deps": []
+    },
+    {
+      "id": "StrictSubpartitions.trim",
+      "kind": "def",
+      "statement": "Finset ℕ → Finset ℕ",
+      "deps": []
+    },
+    {
+      "id": "StrictSubpartitions.trim_card",
+      "kind": "theorem",
+      "statement": "∀ (D : Finset ℕ), #(StrictSubpartitions.trim D) = #D - 1",
+      "deps": [
+        "StrictSubpartitions.trim"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.trim_iterate_card",
+      "kind": "theorem",
+      "statement": "∀ (D : Finset ℕ) (i : ℕ), #(StrictSubpartitions.trim^[i] D) = #D - i",
+      "deps": [
+        "StrictSubpartitions.trim",
+        "StrictSubpartitions.trim_card"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.trim_iterate_mem_lt_removed",
+      "kind": "theorem",
+      "statement": "∀ (D : Finset ℕ) (i : ℕ) {a b : ℕ},\n  a ∈ StrictSubpartitions.trim^[i] D → b ∈ D → b ∉ StrictSubpartitions.trim^[i] D → a < b",
+      "deps": [
+        "StrictSubpartitions.trim",
+        "StrictSubpartitions.trim_mem_lt_removed",
+        "StrictSubpartitions.trim_subset"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.trim_iterate_subset",
+      "kind": "theorem",
+      "statement": "∀ (D : Finset ℕ) (i : ℕ), StrictSubpartitions.trim^[i] D ⊆ D",
+      "deps": [
+        "StrictSubpartitions.trim",
+        "StrictSubpartitions.trim_subset"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.trim_mem_lt_removed",
+      "kind": "theorem",
+      "statement": "∀ {E : Finset ℕ} {a b : ℕ}, a ∈ StrictSubpartitions.trim E → b ∈ E → b ∉ StrictSubpartitions.trim E → a < b",
+      "deps": [
+        "StrictSubpartitions.trim"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.trim_retains_initial",
+      "kind": "theorem",
+      "statement": "∀ {D I : Finset ℕ}, I ⊆ D → (∀ a ∈ I, ∀ b ∈ D \\ I, a < b) → ∀ {j : ℕ}, #D = #I + j → StrictSubpartitions.trim^[j] D = I",
+      "deps": [
+        "StrictSubpartitions.trim",
+        "StrictSubpartitions.trim_card",
+        "StrictSubpartitions.trim_subset"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.trim_subset",
+      "kind": "theorem",
+      "statement": "∀ (D : Finset ℕ), StrictSubpartitions.trim D ⊆ D",
+      "deps": [
+        "StrictSubpartitions.trim"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.trimmed_max_add_index_le",
+      "kind": "theorem",
+      "statement": "∀ {D : Finset ℕ} {ceiling : ℕ},\n  (∀ a ∈ D, a ≤ ceiling) →\n    ∀ (i : ℕ) (he : (StrictSubpartitions.trim^[i] D).Nonempty), (StrictSubpartitions.trim^[i] D).max' he + i ≤ ceiling",
+      "deps": [
+        "StrictSubpartitions.trim",
+        "StrictSubpartitions.trim_iterate_card",
+        "StrictSubpartitions.trim_iterate_mem_lt_removed",
+        "StrictSubpartitions.trim_iterate_subset"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.trimmed_max_le_rank_cap",
+      "kind": "theorem",
+      "statement": "∀ {D : Finset ℕ},\n  (∀ a ∈ D, 0 < a) →\n    ∀ i < #D,\n      ∀ (hE : (StrictSubpartitions.trim^[i] D).Nonempty),\n        (StrictSubpartitions.trim^[i] D).max' hE ≤ (∑ a ∈ D, a - (i + 1).choose 2 - (#D - i).choose 2) / (i + 1)",
+      "deps": [
+        "StrictSubpartitions.initial_interval_minimal",
+        "StrictSubpartitions.sum_lower_bound_with_floor",
+        "StrictSubpartitions.trim",
+        "StrictSubpartitions.trim_iterate_card",
+        "StrictSubpartitions.trim_iterate_mem_lt_removed",
+        "StrictSubpartitions.trim_iterate_subset",
+        "StrictSubpartitions.trim_subset"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.trimmed_max_le_slack",
+      "kind": "theorem",
+      "statement": "∀ {D : Finset ℕ},\n  (∀ a ∈ D, 0 < a) →\n    ∀ {i h : ℕ} (he : (StrictSubpartitions.trim^[i] D).Nonempty),\n      ∑ a ∈ D, a = (#D + 1).choose 2 + h → (StrictSubpartitions.trim^[i] D).max' he ≤ #D - i + h / (i + 1)",
+      "deps": [
+        "StrictSubpartitions.choose_two_add",
+        "StrictSubpartitions.trim",
+        "StrictSubpartitions.trim_iterate_card",
+        "StrictSubpartitions.trimmed_max_le_rank_cap"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.trimmed_max_pair_bound",
+      "kind": "theorem",
+      "statement": "∀ {D : Finset ℕ},\n  (∀ a ∈ D, 0 < a) →\n    ∀ {j : ℕ},\n      j < #D →\n        ∀ (hE : (StrictSubpartitions.trim^[j] D).Nonempty),\n          (j + 1) * (StrictSubpartitions.trim^[j] D).max' hE + (j + 1).choose 2 ≤ ∑ a ∈ D, a",
+      "deps": [
+        "StrictSubpartitions.trim",
+        "StrictSubpartitions.trim_iterate_subset",
+        "StrictSubpartitions.trimmed_max_le_rank_cap"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.two_pow_le_factorial_succ",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), 2 ^ n ≤ (n + 1).factorial",
+      "deps": []
+    },
+    {
+      "id": "StrictSubpartitions.upperPolynomial",
+      "kind": "def",
+      "statement": "ℕ → Finset ℕ → ℕ",
+      "deps": [
+        "StrictSubpartitions.firstWeight",
+        "StrictSubpartitions.trim"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.upperPolynomial_decompose",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ) {D : Finset ℕ},\n  D.Nonempty →\n    StrictSubpartitions.upperPolynomial N D =\n      StrictSubpartitions.firstWeight D +\n        ∑ i ∈ range #(StrictSubpartitions.trim D),\n          StrictSubpartitions.firstWeight (StrictSubpartitions.trim^[i] (StrictSubpartitions.trim D)) * N.choose (i + 1)",
+      "deps": [
+        "StrictSubpartitions.firstWeight",
+        "StrictSubpartitions.trim",
+        "StrictSubpartitions.trim_card",
+        "StrictSubpartitions.upperPolynomial"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.upperPolynomial_succ",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ) {D : Finset ℕ},\n  D.Nonempty →\n    StrictSubpartitions.upperPolynomial (N + 1) D =\n      StrictSubpartitions.upperPolynomial N D + StrictSubpartitions.upperPolynomial N (StrictSubpartitions.trim D)",
+      "deps": [
+        "StrictSubpartitions.firstWeight",
+        "StrictSubpartitions.trim",
+        "StrictSubpartitions.upperPolynomial",
+        "StrictSubpartitions.upperPolynomial_decompose"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.verifiesBounds",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → Finset ℕ → (ℕ → ℕ → ℕ) → Bool",
+      "deps": [
+        "StrictSubpartitions.compactScore",
+        "StrictSubpartitions.trim"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.verifiesDeficit",
+      "kind": "def",
+      "statement": "ℕ → Bool",
+      "deps": [
+        "StrictSubpartitions.certificateCutoff",
+        "StrictSubpartitions.packed",
+        "StrictSubpartitions.verifiesRank"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.verifiesDeficit_through_104",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ}, 0 < d → d ≤ 104 → StrictSubpartitions.verifiesDeficit d = true",
+      "deps": [
+        "StrictSubpartitions.verifiesDeficit",
+        "StrictSubpartitions.verifyDeficit1",
+        "StrictSubpartitions.verifyDeficit100",
+        "StrictSubpartitions.verifyDeficit21",
+        "StrictSubpartitions.verifyDeficit41",
+        "StrictSubpartitions.verifyDeficit61",
+        "StrictSubpartitions.verifyDeficit76",
+        "StrictSubpartitions.verifyDeficit86",
+        "StrictSubpartitions.verifyDeficit93"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.verifiesRank",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → Finset ℕ → Bool",
+      "deps": [
+        "StrictSubpartitions.compactScore",
+        "StrictSubpartitions.rankCap",
+        "StrictSubpartitions.shapesOfRank",
+        "StrictSubpartitions.trim",
+        "StrictSubpartitions.verifiesBounds"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.verifyDeficit1",
+      "kind": "theorem",
+      "statement": "∀ (d : ℕ), 1 ≤ d → d ≤ 20 → StrictSubpartitions.verifiesDeficit d = true",
+      "deps": [
+        "StrictSubpartitions.verifiesDeficit"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.verifyDeficit100",
+      "kind": "theorem",
+      "statement": "∀ (d : ℕ), 100 ≤ d → d ≤ 104 → StrictSubpartitions.verifiesDeficit d = true",
+      "deps": [
+        "StrictSubpartitions.verifiesDeficit"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.verifyDeficit21",
+      "kind": "theorem",
+      "statement": "∀ (d : ℕ), 21 ≤ d → d ≤ 40 → StrictSubpartitions.verifiesDeficit d = true",
+      "deps": [
+        "StrictSubpartitions.verifiesDeficit"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.verifyDeficit41",
+      "kind": "theorem",
+      "statement": "∀ (d : ℕ), 41 ≤ d → d ≤ 60 → StrictSubpartitions.verifiesDeficit d = true",
+      "deps": [
+        "StrictSubpartitions.verifiesDeficit"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.verifyDeficit61",
+      "kind": "theorem",
+      "statement": "∀ (d : ℕ), 61 ≤ d → d ≤ 75 → StrictSubpartitions.verifiesDeficit d = true",
+      "deps": [
+        "StrictSubpartitions.verifiesDeficit"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.verifyDeficit76",
+      "kind": "theorem",
+      "statement": "∀ (d : ℕ), 76 ≤ d → d ≤ 85 → StrictSubpartitions.verifiesDeficit d = true",
+      "deps": [
+        "StrictSubpartitions.verifiesDeficit"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.verifyDeficit86",
+      "kind": "theorem",
+      "statement": "∀ (d : ℕ), 86 ≤ d → d ≤ 92 → StrictSubpartitions.verifiesDeficit d = true",
+      "deps": [
+        "StrictSubpartitions.verifiesDeficit"
+      ]
+    },
+    {
+      "id": "StrictSubpartitions.verifyDeficit93",
+      "kind": "theorem",
+      "statement": "∀ (d : ℕ), 93 ≤ d → d ≤ 99 → StrictSubpartitions.verifiesDeficit d = true",
+      "deps": [
+        "StrictSubpartitions.verifiesDeficit"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCancelMonoid.toAddRightCancelMonoid",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid.toAddCommSemigroup",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddCommMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.existsAddOfLE",
+    "AddGroup.toAddCancelMonoid",
+    "AddGroup.toSubNegMonoid",
+    "AddGroupWithOne",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoid.toNSMul",
+    "AddMonoidWithOne",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddRightCancelMonoid.toAddRightCancelSemigroup",
+    "AddRightCancelSemigroup.toIsRightCancelAdd",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.and",
+    "Bool.and_eq_true_iff",
+    "Bool.false",
+    "Bool.or",
+    "Bool.or_eq_true",
+    "Bool.true",
+    "Classical.byContradiction",
+    "Classical.propDecidable",
+    "CommGroupWithZero",
+    "CommGroupWithZero.toDivisionCommMonoid",
+    "CommGroupWithZero.toGroupWithZero",
+    "CommMagma.toMul",
+    "CommMonoid.toMonoid",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemiring.toNonUnitalCommSemiring",
+    "CommSemiring.toSemiring",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.casesOn",
+    "Decidable.decide",
+    "Decidable.not_and_iff_not_or_not'",
+    "Decidable.of_not_not",
+    "DecidableEq",
+    "DecidablePred",
+    "Disjoint",
+    "Disjoint.symm",
+    "Distrib.leftDistribClass",
+    "Distrib.rightDistribClass",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DivInvMonoid.toDiv",
+    "DivInvMonoid.toInv",
+    "DivInvMonoid.toMonoid",
+    "DivInvOneMonoid.toInvOneClass",
+    "DivisionCommMonoid.toDivisionMonoid",
+    "DivisionMonoid.toDivInvMonoid",
+    "DivisionMonoid.toDivInvOneMonoid",
+    "DivisionRing.toDivInvMonoid",
+    "DivisionRing.toDivisionSemiring",
+    "DivisionRing.toRing",
+    "DivisionSemiring.toGroupWithZero",
+    "DivisionSemiring.toSemiring",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.ge",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Equiv.mk",
+    "Even.pow_nonneg",
+    "Even.two_dvd",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.choose",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Field.toCommRing",
+    "Field.toDivisionRing",
+    "Field.toSemifield",
+    "Fin",
+    "Fin.cast",
+    "Fin.fintype",
+    "Fin.mk",
+    "Fin.val",
+    "Finset",
+    "Finset.Icc",
+    "Finset.Icc_eq_empty_of_lt",
+    "Finset.Nonempty",
+    "Finset.Subset.refl",
+    "Finset.biUnion",
+    "Finset.card",
+    "Finset.card_biUnion_le",
+    "Finset.card_empty",
+    "Finset.card_eq_one",
+    "Finset.card_eq_zero",
+    "Finset.card_erase_of_mem",
+    "Finset.card_filter_add_card_filter_not",
+    "Finset.card_image_of_injOn",
+    "Finset.card_insert_of_notMem",
+    "Finset.card_le_card",
+    "Finset.card_le_card_of_injOn",
+    "Finset.card_lt_card",
+    "Finset.card_pos",
+    "Finset.card_powerset",
+    "Finset.card_powersetCard",
+    "Finset.card_sdiff_add_card_eq_card",
+    "Finset.card_sdiff_of_subset",
+    "Finset.card_singleton",
+    "Finset.card_union_of_disjoint",
+    "Finset.coe_filter",
+    "Finset.cons",
+    "Finset.decidableEq",
+    "Finset.decidableMem",
+    "Finset.decidableNonempty",
+    "Finset.disjoint_left",
+    "Finset.empty",
+    "Finset.empty_subset",
+    "Finset.eq_empty_iff_forall_notMem",
+    "Finset.eq_of_subset_of_card_le",
+    "Finset.erase",
+    "Finset.erase_eq_of_notMem",
+    "Finset.erase_insert",
+    "Finset.erase_singleton",
+    "Finset.erase_subset",
+    "Finset.ext",
+    "Finset.filter",
+    "Finset.filter_congr",
+    "Finset.filter_empty",
+    "Finset.filter_false",
+    "Finset.filter_insert",
+    "Finset.filter_subset_filter",
+    "Finset.filter_true_of_mem",
+    "Finset.filter_union",
+    "Finset.image",
+    "Finset.insert_erase",
+    "Finset.instEmptyCollection",
+    "Finset.instInsert",
+    "Finset.instInter",
+    "Finset.instOrderBot",
+    "Finset.instPartialOrder",
+    "Finset.instSDiff",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.instUnion",
+    "Finset.inter_comm",
+    "Finset.inter_subset_left",
+    "Finset.inter_subset_right",
+    "Finset.le_max'",
+    "Finset.le_sup",
+    "Finset.max'",
+    "Finset.max'_eq_sup'",
+    "Finset.max'_mem",
+    "Finset.max'_singleton",
+    "Finset.mem_Icc",
+    "Finset.mem_Icc._simp_1",
+    "Finset.mem_biUnion",
+    "Finset.mem_erase",
+    "Finset.mem_erase._simp_1",
+    "Finset.mem_filter",
+    "Finset.mem_image",
+    "Finset.mem_insert",
+    "Finset.mem_insert._simp_1",
+    "Finset.mem_insert_self",
+    "Finset.mem_inter",
+    "Finset.mem_of_mem_erase",
+    "Finset.mem_of_mem_filter",
+    "Finset.mem_powerset",
+    "Finset.mem_powerset._simp_1",
+    "Finset.mem_powersetCard",
+    "Finset.mem_range",
+    "Finset.mem_sdiff",
+    "Finset.mem_singleton",
+    "Finset.mem_singleton._simp_1",
+    "Finset.mem_union",
+    "Finset.min'",
+    "Finset.min'_le",
+    "Finset.min'_mem",
+    "Finset.mul_sum",
+    "Finset.notMem_empty",
+    "Finset.notMem_empty._simp_1",
+    "Finset.notMem_erase",
+    "Finset.notMem_range_self",
+    "Finset.not_nonempty_empty._simp_1",
+    "Finset.not_nonempty_iff_eq_empty",
+    "Finset.not_subset",
+    "Finset.powerset",
+    "Finset.powersetCard",
+    "Finset.powerset_insert",
+    "Finset.powerset_mono",
+    "Finset.range",
+    "Finset.range_mono",
+    "Finset.sdiff_empty",
+    "Finset.sdiff_eq_empty_iff_subset",
+    "Finset.sdiff_sdiff_eq_self",
+    "Finset.sdiff_singleton_eq_erase",
+    "Finset.sdiff_subset",
+    "Finset.single_le_sum",
+    "Finset.singleton_nonempty",
+    "Finset.singleton_subset_iff",
+    "Finset.ssubset_iff_subset_ne",
+    "Finset.sum",
+    "Finset.sum_Icc_succ_top",
+    "Finset.sum_add_distrib",
+    "Finset.sum_congr",
+    "Finset.sum_cons",
+    "Finset.sum_const",
+    "Finset.sum_const_zero",
+    "Finset.sum_empty",
+    "Finset.sum_erase_add",
+    "Finset.sum_image",
+    "Finset.sum_insert",
+    "Finset.sum_le_sum",
+    "Finset.sum_le_sum_of_subset",
+    "Finset.sum_le_sum_of_subset_of_nonneg",
+    "Finset.sum_mul",
+    "Finset.sum_range",
+    "Finset.sum_range_reflect",
+    "Finset.sum_range_succ",
+    "Finset.sum_range_succ'",
+    "Finset.sum_sdiff",
+    "Finset.sum_singleton",
+    "Finset.sup",
+    "Finset.sup'",
+    "Finset.sup'_eq_sup",
+    "Finset.sup_mono",
+    "Finset.union_singleton",
+    "Finset.univ",
+    "FloorRing.toFloorSemiring",
+    "FloorSemiring.instCharZero",
+    "Function.iterate_add_apply",
+    "Function.iterate_succ_apply",
+    "Function.iterate_succ_apply'",
+    "GE.ge",
+    "GT.gt",
+    "GetElem.getElem",
+    "GetElem?.getElem?",
+    "GroupWithZero",
+    "GroupWithZero.toDivInvMonoid",
+    "GroupWithZero.toDivisionMonoid",
+    "GroupWithZero.toMonoidWithZero",
+    "GroupWithZero.toNontrivial",
+    "HAdd.hAdd",
+    "HDiv.hDiv",
+    "HMul.hMul",
+    "HPow",
+    "HPow.hPow",
+    "HSMul.hSMul",
+    "HSub.hSub",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.of_eq",
+    "Insert.insert",
+    "Int",
+    "Int.add_one_le_iff",
+    "Int.add_one_le_of_lt",
+    "Int.decLe",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddCommSemigroup",
+    "Int.instAddGroup",
+    "Int.instAddLeftMono",
+    "Int.instAddMonoid",
+    "Int.instCharZero",
+    "Int.instCommRing",
+    "Int.instCommSemiring",
+    "Int.instConditionallyCompleteLinearOrder",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instIsOrderedAddMonoid",
+    "Int.instIsStrictOrderedRing",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instLinearOrder",
+    "Int.instMax",
+    "Int.instMin",
+    "Int.instMul",
+    "Int.instNatPow",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSemiring",
+    "Int.instStarOrderedRing",
+    "Int.instStarRing",
+    "Int.instSub",
+    "Int.max_def",
+    "Int.min_def",
+    "Int.mul",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.natCast_succ",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.ofNat_le._simp_2",
+    "Int.ofNat_lt._simp_2",
+    "Int.pow_succ",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "Inter.inter",
+    "Inv.inv",
+    "InvOneClass.toInv",
+    "InvOneClass.toOne",
+    "IsCancelMulZero.toIsLeftCancelMulZero",
+    "IsEmpty.forall_iff._simp_1",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsOrderedCancelAddMonoid.toAddLeftReflectLE",
+    "IsOrderedRing.toMulPosMono",
+    "IsOrderedRing.toPosMulMono",
+    "IsOrderedRing.toZeroLEOneClass",
+    "IsRightCancelAdd.addRightReflectLE_of_addRightReflectLT",
+    "IsStrictOrderedRing.toIsOrderedRing",
+    "IsStrictOrderedRing.toMulPosStrictMono",
+    "IsStrictOrderedRing.toPosMulStrictMono",
+    "IsStrictOrderedRing.toZeroLEOneClass",
+    "LE.le",
+    "LE.le.antisymm",
+    "LE.le.eq_or_lt",
+    "LE.le.trans",
+    "LE.le.trans_eq",
+    "LE.le.trans_lt",
+    "LT.lt",
+    "LT.lt.le",
+    "LT.lt.ne'",
+    "LT.lt.trans_le",
+    "Lattice.toSemilatticeInf",
+    "Lattice.toSemilatticeSup",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.and_not_or_not_and_of_not_iff",
+    "Lean.Omega.Decidable.or_not_not_of_not_and",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.lt_of_not_le",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_max",
+    "Lean.Omega.Int.ofNat_min",
+    "Lean.Omega.Int.ofNat_mul_nonneg",
+    "Lean.Omega.Int.ofNat_pow",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.ofNat_sub_sub",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.and_not_not_of_not_or",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.ite_disjunction",
+    "Lean.Omega.tidy_sat",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "List",
+    "List.all",
+    "List.all_eq_true",
+    "List.below",
+    "List.brecOn",
+    "List.casesOn",
+    "List.cons",
+    "List.ctorIdx",
+    "List.decidableBAll",
+    "List.finRange",
+    "List.flatMap",
+    "List.getElem?_eq_getElem",
+    "List.getElem?_eq_none",
+    "List.getElem?_map",
+    "List.getElem_finRange",
+    "List.getElem_map",
+    "List.head?",
+    "List.headD",
+    "List.headD_eq_head?_getD",
+    "List.instGetElem?NatLtLength",
+    "List.instGetElemNatLtLength",
+    "List.instMembership",
+    "List.length",
+    "List.length_eq_zero_iff._simp_1",
+    "List.length_finRange",
+    "List.length_map",
+    "List.length_replicate",
+    "List.map",
+    "List.map_const'",
+    "List.mem_cons._simp_1",
+    "List.mem_flatMap",
+    "List.mem_map",
+    "List.mem_range",
+    "List.mem_range'",
+    "List.nil",
+    "List.not_mem_nil._simp_1",
+    "List.range",
+    "List.range'",
+    "List.rec",
+    "List.replicate",
+    "List.sum",
+    "LocallyFiniteOrder",
+    "Mathlib.Meta.Finset.range_succ'",
+    "Mathlib.Meta.Finset.range_zero'",
+    "Mathlib.Meta.NormNum.Finset.sum_empty",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_isRat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNNRat",
+    "Mathlib.Meta.NormNum.IsNNRat.den_nz",
+    "Mathlib.Meta.NormNum.IsNNRat.of_raw",
+    "Mathlib.Meta.NormNum.IsNNRat.to_eq",
+    "Mathlib.Meta.NormNum.IsNNRat.to_isNat",
+    "Mathlib.Meta.NormNum.IsNNRat.to_isRat",
+    "Mathlib.Meta.NormNum.IsNNRat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.raw_refl",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_isNNRat",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit0",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit1",
+    "Mathlib.Meta.NormNum.IsNatPowT.run",
+    "Mathlib.Meta.NormNum.IsNatPowT.trans",
+    "Mathlib.Meta.NormNum.IsRat.den_nz",
+    "Mathlib.Meta.NormNum.IsRat.neg_to_eq",
+    "Mathlib.Meta.NormNum.IsRat.of_raw",
+    "Mathlib.Meta.NormNum.IsRat.to_isInt",
+    "Mathlib.Meta.NormNum.IsRat.to_raw_eq",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne'",
+    "Mathlib.Meta.NormNum.instAtLeastTwo",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isNNRat_add",
+    "Mathlib.Meta.NormNum.isNNRat_div",
+    "Mathlib.Meta.NormNum.isNNRat_inv_pos",
+    "Mathlib.Meta.NormNum.isNNRat_mul",
+    "Mathlib.Meta.NormNum.isNNRat_pow",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_eq_false",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_factorial",
+    "Mathlib.Meta.NormNum.isNat_le_true",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_natCast",
+    "Mathlib.Meta.NormNum.isNat_natDiv",
+    "Mathlib.Meta.NormNum.isNat_natSub",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.NormNum.isNat_pow",
+    "Mathlib.Meta.NormNum.isRat_add",
+    "Mathlib.Meta.NormNum.isRat_le_true",
+    "Mathlib.Meta.NormNum.isRat_mul",
+    "Mathlib.Meta.NormNum.isRat_neg",
+    "Mathlib.Meta.NormNum.isRat_sub",
+    "Mathlib.Meta.NormNum.natPow_one",
+    "Mathlib.Meta.NormNum.natPow_zero",
+    "Mathlib.Meta.NormNum.one_natPow",
+    "Mathlib.Meta.Positivity.div_nonneg_of_nonneg_of_pos",
+    "Mathlib.Meta.Positivity.pos_of_isNat",
+    "Mathlib.Tactic.CancelDenoms.add_subst",
+    "Mathlib.Tactic.CancelDenoms.derive_trans",
+    "Mathlib.Tactic.CancelDenoms.div_subst",
+    "Mathlib.Tactic.CancelDenoms.mul_subst",
+    "Mathlib.Tactic.CancelDenoms.neg_subst",
+    "Mathlib.Tactic.CancelDenoms.sub_subst",
+    "Mathlib.Tactic.FieldSimp.NF.atom_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.cons",
+    "Mathlib.Tactic.FieldSimp.NF.cons_eq_div_of_eq_div",
+    "Mathlib.Tactic.FieldSimp.NF.cons_ne_zero",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval₁",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval₃",
+    "Mathlib.Tactic.FieldSimp.NF.eval",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_mul_eval",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_mul_eval_cons_neg",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_of_pow_eq_zero",
+    "Mathlib.Tactic.FieldSimp.NF.eval_mul_eval_cons",
+    "Mathlib.Tactic.FieldSimp.NF.eval_mul_eval_cons_zero",
+    "Mathlib.Tactic.FieldSimp.NF.inv_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₂",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₃",
+    "Mathlib.Tactic.FieldSimp.NF.one_div_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.one_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.pow_eq_eval",
+    "Mathlib.Tactic.FieldSimp.eq_div_of_eq_one_of_subst",
+    "Mathlib.Tactic.FieldSimp.eq_eq_cancel_eq",
+    "Mathlib.Tactic.FieldSimp.eq_mul_of_eq_eq_eq_mul",
+    "Mathlib.Tactic.FieldSimp.subst_add",
+    "Mathlib.Tactic.FieldSimp.subst_sub",
+    "Mathlib.Tactic.FieldSimp.zpow'",
+    "Mathlib.Tactic.FieldSimp.zpow'_one",
+    "Mathlib.Tactic.IntervalCases.of_le_left",
+    "Mathlib.Tactic.IntervalCases.of_le_right",
+    "Mathlib.Tactic.IntervalCases.of_lt_left",
+    "Mathlib.Tactic.Linarith.add_lt_of_le_of_neg",
+    "Mathlib.Tactic.Linarith.add_lt_of_neg_of_le",
+    "Mathlib.Tactic.Linarith.add_neg",
+    "Mathlib.Tactic.Linarith.add_nonpos",
+    "Mathlib.Tactic.Linarith.eq_of_not_lt_of_not_gt",
+    "Mathlib.Tactic.Linarith.le_of_eq_of_le",
+    "Mathlib.Tactic.Linarith.lt_irrefl",
+    "Mathlib.Tactic.Linarith.lt_of_eq_of_lt",
+    "Mathlib.Tactic.Linarith.lt_of_lt_of_eq",
+    "Mathlib.Tactic.Linarith.mul_eq",
+    "Mathlib.Tactic.Linarith.mul_neg",
+    "Mathlib.Tactic.Linarith.mul_nonpos",
+    "Mathlib.Tactic.Linarith.natCast_nonneg",
+    "Mathlib.Tactic.Linarith.sub_neg_of_lt",
+    "Mathlib.Tactic.Linarith.sub_nonpos_of_le",
+    "Mathlib.Tactic.Linarith.without_one_mul",
+    "Mathlib.Tactic.Linarith.zero_lt_one",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.atom_pf'",
+    "Mathlib.Tactic.Ring.Common.coeff_one",
+    "Mathlib.Tactic.Ring.Common.div_congr",
+    "Mathlib.Tactic.Ring.Common.div_pf",
+    "Mathlib.Tactic.Ring.Common.inv_congr",
+    "Mathlib.Tactic.Ring.Common.inv_mul",
+    "Mathlib.Tactic.Ring.Common.inv_single",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_atom",
+    "Mathlib.Tactic.Ring.Common.pow_bit0",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_nat",
+    "Mathlib.Tactic.Ring.Common.pow_one",
+    "Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat",
+    "Mathlib.Tactic.Ring.Common.pow_prod_atom",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Max.max",
+    "Membership.mem",
+    "Min.min",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MonoidWithZero.toMonoid",
+    "MonoidWithZero.toMulZeroOneClass",
+    "Mul",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulPosReflectLE.toMulPosReflectLT",
+    "MulPosStrictMono.toMulPosReflectLE",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toMul",
+    "MulZeroClass.toZero",
+    "MulZeroClass.zero_mul",
+    "MulZeroOneClass.toMulOneClass",
+    "MulZeroOneClass.toMulZeroClass",
+    "NNRat.rawCast",
+    "NPow.toPow",
+    "NSMul.toSMul",
+    "Nat",
+    "Nat.AtLeastTwo",
+    "Nat.add_comm",
+    "Nat.add_eq_left._simp_1",
+    "Nat.add_eq_zero_iff._simp_1",
+    "Nat.add_le_add_left",
+    "Nat.add_le_add_right",
+    "Nat.add_left_cancel_iff._simp_1",
+    "Nat.add_mul",
+    "Nat.add_mul_div_left",
+    "Nat.add_one_mul",
+    "Nat.add_right_cancel_iff._simp_1",
+    "Nat.add_sub_of_le",
+    "Nat.add_succ",
+    "Nat.add_zero",
+    "Nat.below",
+    "Nat.ble",
+    "Nat.brecOn",
+    "Nat.card_Icc",
+    "Nat.casesAuxOn",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_add._simp_1",
+    "Nat.cast_inj._simp_1",
+    "Nat.cast_le._simp_1",
+    "Nat.cast_lt._simp_1",
+    "Nat.cast_mul",
+    "Nat.cast_mul._simp_1",
+    "Nat.cast_nonneg'",
+    "Nat.cast_ofNat",
+    "Nat.cast_one",
+    "Nat.cast_pos'",
+    "Nat.cast_pow",
+    "Nat.cast_pow._simp_1",
+    "Nat.cast_sub",
+    "Nat.cast_sub._simp_1",
+    "Nat.cast_sum",
+    "Nat.cast_sum._simp_1",
+    "Nat.cast_zero",
+    "Nat.choose",
+    "Nat.choose_eq_descFactorial_div_factorial",
+    "Nat.choose_eq_zero_of_lt",
+    "Nat.choose_le_choose",
+    "Nat.choose_le_pow",
+    "Nat.choose_le_pow_div",
+    "Nat.choose_one_right",
+    "Nat.choose_pos",
+    "Nat.choose_self",
+    "Nat.choose_succ_self",
+    "Nat.choose_succ_succ'",
+    "Nat.choose_two_right",
+    "Nat.choose_zero_right",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.descFactorial",
+    "Nat.descFactorial_eq_factorial_mul_choose",
+    "Nat.descFactorial_le_pow",
+    "Nat.div_le_of_le_mul",
+    "Nat.div_le_self",
+    "Nat.div_mul_cancel",
+    "Nat.div_mul_le_self",
+    "Nat.even_mul_pred_self",
+    "Nat.factorial",
+    "Nat.factorial_le",
+    "Nat.factorial_mul_descFactorial",
+    "Nat.factorial_pos",
+    "Nat.factorial_succ",
+    "Nat.fast_choose",
+    "Nat.find",
+    "Nat.find_min",
+    "Nat.find_spec",
+    "Nat.ge_of_not_lt",
+    "Nat.gt_of_not_le",
+    "Nat.hasNotBit",
+    "Nat.instAddCancelCommMonoid",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCanonicallyOrderedAdd",
+    "Nat.instCharZero",
+    "Nat.instCommMonoid",
+    "Nat.instCommSemiring",
+    "Nat.instDistrib",
+    "Nat.instDiv",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instIsOrderedCancelAddMonoid",
+    "Nat.instIsStrictOrderedRing",
+    "Nat.instLattice",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instLocallyFiniteOrder",
+    "Nat.instMax",
+    "Nat.instMonoid",
+    "Nat.instMulOneClass",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNoMaxOrder",
+    "Nat.instNonUnitalSemiring",
+    "Nat.instNontrivial",
+    "Nat.instOne",
+    "Nat.instOrderBot",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.instSuccAddOrder",
+    "Nat.instTransLe",
+    "Nat.iterate",
+    "Nat.land",
+    "Nat.le_div_iff_mul_le",
+    "Nat.le_induction",
+    "Nat.le_mul_of_pos_right",
+    "Nat.le_of_not_lt",
+    "Nat.lt_of_not_ge",
+    "Nat.lt_of_not_le",
+    "Nat.lt_of_succ_lt_succ",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.lt_succ_self",
+    "Nat.mul",
+    "Nat.mul_add",
+    "Nat.mul_comm",
+    "Nat.mul_div_cancel",
+    "Nat.mul_le_mul",
+    "Nat.mul_le_mul_left",
+    "Nat.mul_le_mul_right",
+    "Nat.mul_lt_mul_of_pos_right",
+    "Nat.mul_one",
+    "Nat.mul_pos",
+    "Nat.ne_of_beq_eq_false",
+    "Nat.one_mul",
+    "Nat.pos_of_ne_zero",
+    "Nat.pow",
+    "Nat.pow_le_pow_left",
+    "Nat.pow_le_pow_right",
+    "Nat.pow_sub_le_descFactorial",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.shiftRight",
+    "Nat.sub_add_cancel",
+    "Nat.sub_le",
+    "Nat.sub_le_sub_left",
+    "Nat.sub_le_sub_right",
+    "Nat.succ",
+    "Nat.succ_add",
+    "Nat.succ_le_of_lt",
+    "Nat.succ_le_succ",
+    "Nat.zero_le",
+    "Ne",
+    "NeZero.charZero_one",
+    "NeZero.one",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalCommRing.toNonUnitalCommSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalCommSemiring.toNonUnitalNonAssocCommSemiring",
+    "NonUnitalCommSemiring.toNonUnitalSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocCommSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocCommSemiring.toCommMagma",
+    "NonUnitalNonAssocRing.toHasDistribNeg",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toAddCommMonoid",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "Not",
+    "Not.intro",
+    "OMA.S_arxiv_1911_11038.isExtremalShape",
+    "OMA.S_arxiv_1911_11038.partitionOf",
+    "OMA.S_arxiv_1911_11038.subpartitionCount",
+    "OfNat.ofNat",
+    "OfNat.one_ne_ofNat._simp_1",
+    "One.toOfNat1",
+    "Option",
+    "Option.getD",
+    "Option.map",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "Order.add_one_le_iff._simp_1",
+    "Order.lt_add_one_iff._simp_1",
+    "Order.lt_one_iff._simp_1",
+    "PartialOrder",
+    "PartialOrder.toPreorder",
+    "PosMulReflectLE.toPosMulReflectLT",
+    "PosMulStrictMono.toPosMulReflectLE",
+    "Preorder",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.snd",
+    "Rat.rawCast",
+    "Real",
+    "Real.commRing",
+    "Real.instAdd",
+    "Real.instAddCommGroup",
+    "Real.instAddCommMonoid",
+    "Real.instAddCommSemigroup",
+    "Real.instAddGroup",
+    "Real.instAddMonoid",
+    "Real.instCommMonoid",
+    "Real.instCommSemiring",
+    "Real.instDivInvMonoid",
+    "Real.instDivisionRing",
+    "Real.instField",
+    "Real.instFloorRing",
+    "Real.instInv",
+    "Real.instIsOrderedAddMonoid",
+    "Real.instIsOrderedRing",
+    "Real.instIsStrictOrderedRing",
+    "Real.instLE",
+    "Real.instLT",
+    "Real.instMonoid",
+    "Real.instMonoidWithZero",
+    "Real.instMul",
+    "Real.instNatCast",
+    "Real.instNeg",
+    "Real.instNontrivial",
+    "Real.instOne",
+    "Real.instPow",
+    "Real.instPreorder",
+    "Real.instRing",
+    "Real.instSemigroup",
+    "Real.instSub",
+    "Real.instZero",
+    "Real.instZeroLEOneClass",
+    "Real.linearOrder",
+    "Real.mul_rpow",
+    "Real.partialOrder",
+    "Real.rpow_add",
+    "Real.rpow_le_rpow",
+    "Real.rpow_le_rpow_of_exponent_le",
+    "Real.rpow_le_rpow_of_nonpos",
+    "Real.rpow_natCast",
+    "Real.rpow_natCast_mul",
+    "Real.rpow_neg",
+    "Real.rpow_one",
+    "Real.rpow_pos_of_pos",
+    "Real.semiring",
+    "Right.add_pos_of_nonneg_of_pos",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "SDiff.sdiff",
+    "Semifield.toCommGroupWithZero",
+    "Semifield.toDivisionSemiring",
+    "Semigroup.toMul",
+    "SemilatticeInf.toPartialOrder",
+    "SemilatticeSup.toPartialOrder",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toMonoid",
+    "Semiring.toMonoidWithZero",
+    "Semiring.toNonAssocSemiring",
+    "Set",
+    "Set.Elem",
+    "Set.InjOn",
+    "Set.MapsTo",
+    "Set.ext",
+    "Set.instMembership",
+    "Set.ncard",
+    "Set.ncard_coe_finset",
+    "Set.ncard_congr'",
+    "Set.ofPred",
+    "SetLike.coe",
+    "SetLike.instMembership",
+    "Singleton.singleton",
+    "StarOrderedRing.toExistsAddOfLE",
+    "StarOrderedRing.toIsOrderedRing",
+    "Std.le_refl._simp_1",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Subtype.ext",
+    "Subtype.mk",
+    "Subtype.property",
+    "Subtype.val",
+    "Trans.trans",
+    "True",
+    "True.intro",
+    "Union.union",
+    "Unit",
+    "Unit.unit",
+    "Zero",
+    "Zero.toOfNat0",
+    "addRightReflectLE_of_addLeftReflectLE",
+    "add_comm",
+    "add_div",
+    "add_le_add",
+    "add_le_add_right",
+    "add_le_iff_nonpos_right._simp_1",
+    "add_mul",
+    "add_pos'",
+    "add_pow",
+    "add_tsub_cancel_of_le",
+    "add_tsub_cancel_right",
+    "add_zero",
+    "and_false",
+    "and_self",
+    "and_true",
+    "cast",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "congr_arg",
+    "congr_arg₂",
+    "congr_fun",
+    "contravariant_lt_of_covariant_le",
+    "contravariant_swap_add_of_contravariant_add",
+    "covariant_swap_add_of_covariant_add",
+    "decide_eq_true_eq",
+    "dif_neg",
+    "dif_pos",
+    "dite",
+    "dite_cond_eq_false",
+    "dite_cond_eq_true",
+    "div_eq_mul_inv",
+    "div_le_div_iff₀",
+    "div_le_div_of_nonneg_right",
+    "div_le_iff₀",
+    "div_one",
+    "div_pos",
+    "div_pow",
+    "div_self",
+    "eq_false",
+    "eq_self",
+    "eq_true",
+    "even_two_mul",
+    "false_and",
+    "forall_congr",
+    "funext",
+    "ge_iff_le._simp_1",
+    "geom_sum_mul",
+    "gt_iff_lt._simp_1",
+    "id",
+    "if_neg",
+    "if_pos",
+    "iff_false",
+    "iff_self",
+    "implies_congr",
+    "implies_true",
+    "inferInstance",
+    "instAddNat",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqNat",
+    "instDecidableFalse",
+    "instDecidableIff",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instHAdd",
+    "instHDiv",
+    "instHMul",
+    "instHPow",
+    "instHSMul",
+    "instHSub",
+    "instIsBotZeroClass",
+    "instIsCancelMulZero",
+    "instIsEmptyFalse",
+    "instIsLeftCancelAddOfAddLeftReflectLE",
+    "instIsRightCancelAddOfAddRightReflectLE",
+    "instLENat",
+    "instLTNat",
+    "instMinNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instNatPowNat",
+    "instNeZeroNatHAdd_1",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instPowNat",
+    "instReflLe",
+    "instSubNat",
+    "instTransEq",
+    "instTransEq_1",
+    "instTransLE",
+    "inv_anti₀",
+    "inv_mul_cancel₀",
+    "inv_pos_of_pos",
+    "inv_pow",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "le_add_iff_nonneg_left._simp_1",
+    "le_add_iff_nonneg_right._simp_1",
+    "le_add_of_nonneg_right",
+    "le_antisymm",
+    "le_div_iff₀",
+    "le_max_left",
+    "le_max_right",
+    "le_min",
+    "le_of_eq",
+    "le_of_le_of_eq",
+    "le_of_lt",
+    "le_of_mul_le_mul_right",
+    "le_of_not_ge",
+    "le_of_not_gt",
+    "le_refl",
+    "le_rfl",
+    "lt_max_of_lt_left",
+    "lt_of_le_of_lt",
+    "lt_of_le_of_ne",
+    "lt_of_le_of_ne'",
+    "lt_of_lt_of_le",
+    "lt_of_mul_lt_mul_left",
+    "lt_of_not_ge",
+    "max_eq_left",
+    "max_eq_right",
+    "mul_add",
+    "mul_assoc",
+    "mul_comm",
+    "mul_div_assoc",
+    "mul_inv_rev",
+    "mul_le_mul",
+    "mul_le_mul_of_nonneg_left",
+    "mul_le_mul_of_nonneg_right",
+    "mul_lt_mul_of_pos_left",
+    "mul_neg",
+    "mul_nonneg",
+    "mul_nonneg_of_nonpos_of_nonpos",
+    "mul_one",
+    "mul_pos",
+    "mul_pow",
+    "ne_of_gt",
+    "ne_of_lt",
+    "neg_eq_zero",
+    "neg_neg_of_pos",
+    "nonpos_iff_eq_zero._simp_1",
+    "not_and",
+    "not_and._simp_1",
+    "not_false",
+    "not_false_eq_true",
+    "not_le._simp_1",
+    "not_lt._simp_1",
+    "not_lt_of_ge",
+    "not_lt_zero._simp_1",
+    "not_true_eq_false",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_add_mul_le_pow",
+    "one_div",
+    "one_mul",
+    "one_ne_zero",
+    "one_ne_zero._simp_1",
+    "one_pow",
+    "or_false",
+    "or_self",
+    "pow_add",
+    "pow_le_pow_left₀",
+    "pow_le_pow_right₀",
+    "pow_mul",
+    "pow_nonneg",
+    "pow_pos",
+    "pow_right_comm",
+    "pow_succ",
+    "pow_succ'",
+    "pow_zero",
+    "propext",
+    "rfl",
+    "sq_nonneg",
+    "sub_eq_zero_of_eq",
+    "true_and",
+    "tsub_le_iff_right._simp_1",
+    "tsub_lt_self_iff._simp_1",
+    "tsub_self",
+    "tsub_zero",
+    "zero_add",
+    "zero_le",
+    "zero_le._simp_1",
+    "zero_tsub"
+  ]
+}
