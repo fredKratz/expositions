@@ -1,0 +1,30 @@
+{
+  "id": "arxiv-2604.27341",
+  "upstream": {
+    "repo": "lefttosolve2/open-math-agents",
+    "commit": "6700515170296852cd12d780c2e82eec40926f6a"
+  },
+  "proofPath": "proofs/arxiv-2604.27341.lean",
+  "statementPath": "statements/arxiv-2604.27341.lean",
+  "verdict": {
+    "status": "confirmed",
+    "pr": 167000,
+    "reviewed": "2026-12-13",
+    "evidence": [
+      "https://arxiv.org/abs/2604.27341",
+      "https://arxiv.org/pdf/2604.27341",
+      "https://github.com/lefttosolve2/open-math-agents/pull/167000",
+      "https://github.com/lefttosolve2/open-math-agents/blob/main/statements/arxiv-2604.27341.lean",
+      "https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/arxiv-2604.27341.lean"
+    ],
+    "note": "The source is Conjecture 4.2 of Derksen and Pevzner, arXiv:2604.27341 (v1, 30 Apr 2026, the only version): for any field k and any integer p >= 3, with f_0 monic of degree q and f_1,...,f_{p-1} generic of degree q-1, the elimination ideal <f_0,...,f_{p-1}> intersected with the coefficient ring equals the ideal J of maximal (2q-1)-minors of the block Sylvester matrix A = [A_0 A_1 ... A_{p-1}], where A_0 has q-1 columns (shifts of f_0) and each other A_i has q columns (shifts of f_i). The paper proves it only for q = 2 (and reports computer checks for p = 3, q <= 6). The Lean statement matches: it takes pq independent coefficient variables a_(i,j), f_0 = X^q + sum_{j<q} a_(0,j) X^j and f_i = sum_{j<q} a_(i,j) X^j, the comap along C of the span of the f_i (the elimination ideal), and the span of all maximal minors of the (2q-1) x ((q-1)+(p-1)q) matrix whose column (i,s) is the coefficient vector of X^s f_i; this is the paper's A up to renaming variables and reversing the row order, which only changes minors by sign. It quantifies over every field K, every p >= 3 and every q >= 1, exactly the paper's range (q = 0 is degenerate). The proof (about 2080 lines) works with Fitting-type ideals of determinant forms on the free module R[X]/(f_0), a potential/band identity for alternating forms, an interpolation (unisolvence) lemma and a lifting argument, and ends in OMA.solution with no sorry, axioms or native_decide. Novelty: web searches for a proof of the Derksen-Pevzner determinantal conjecture for the transfer ideal found only the paper and a poster by Pevzner (CAAG 2026) restating it as a conjecture; the repo's settled_elsewhere data does not list it. No earlier proof found as of this review; corrections welcome."
+  },
+  "license": "Apache-2.0",
+  "fields": [
+    "Commutative Algebra"
+  ],
+  "attention": {
+    "fame": 32,
+    "source": "arXiv abstracts (not formalized)"
+  }
+}

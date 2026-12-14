@@ -1,0 +1,30 @@
+{
+  "id": "arxiv-2605.11539",
+  "upstream": {
+    "repo": "lefttosolve2/open-math-agents",
+    "commit": "6700515170296852cd12d780c2e82eec40926f6a"
+  },
+  "proofPath": "proofs/arxiv-2605.11539.lean",
+  "statementPath": "statements/arxiv-2605.11539.lean",
+  "verdict": {
+    "status": "confirmed",
+    "pr": 18317,
+    "reviewed": "2026-12-13",
+    "evidence": [
+      "https://arxiv.org/abs/2605.11539",
+      "https://arxiv.org/pdf/2605.11539",
+      "https://github.com/lefttosolve2/open-math-agents/pull/18317",
+      "https://github.com/lefttosolve2/open-math-agents/blob/main/statements/arxiv-2605.11539.lean",
+      "https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/arxiv-2605.11539.lean"
+    ],
+    "note": "The source is Problem 6.1 of Angel, Ray and Spinka, arXiv:2605.11539 (v1, 12 May 2026, the only version): show that the value V_n of the n-round noisy min-max game on the binary tree (i.i.d. uniform +-1 cookies on edges, V_n defined by recursion (1.1), max at even heights, min at odd, zero at height 2n) converges in distribution; the paper proves only tightness for d = 2 and convergence for d >= 3. The Lean statement matches: CTree (2n) is the set of cookie configurations of the depth-2n binary tree with the uniform counting measure, val is exactly recursion (1.1) (the root is a max vertex and the last move is the minimizer's), and main asks for a proper integer distribution function F (monotone, limits 0 and 1) with P(V_n <= k) -> F(k) for every integer k, which for integer-valued variables is convergence in distribution without centring, as in the paper. The proof (about 440 lines) uses the exact CDF recursion c_(r+1)(k) = ((c_r(k-1)+c_r(k+1))/2)^2 at max steps and its dual at min steps, shows via a polynomial identity that the defect D_n(i) = ((E_n(i)+E_n(i+2))/2)^2 - E_n(i) of E_n = c_(2n) is nonnegative and contracts by a factor 4/5 per round, so |E_(n+1)-E_n| <= (1/2)(4/5)^n uniformly, giving a Cauchy limit with the required end behaviour; it ends in OMA.solution with no sorry, axioms or native_decide. Novelty: web searches for convergence in distribution of the d = 2 noisy min-max game found only the paper and summaries stating the question as open. No earlier proof found as of this review; corrections welcome."
+  },
+  "license": "Apache-2.0",
+  "fields": [
+    "Probability"
+  ],
+  "attention": {
+    "fame": 32,
+    "source": "arXiv abstracts (not formalized)"
+  }
+}
