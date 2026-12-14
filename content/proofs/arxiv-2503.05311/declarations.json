@@ -1,0 +1,3073 @@
+{
+  "proofId": "arxiv-2503.05311",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.disproof",
+  "nodes": [
+    {
+      "id": "OMA.disproof",
+      "kind": "theorem",
+      "statement": "¬∀ (v : ℕ) (H : SimpleGraph (Fin v)) [inst : DecidableRel H.Adj],\n    OMA.S_arxiv_2503_05311.StrictlyBalanced H →\n      0 < H.maxDegree →\n        1 < OMA.S_arxiv_2503_05311.fractionalIndependence H →\n          ∀ (ε δ : ℝ),\n            ε ∈ Set.Ioo 0 1 →\n              0 < δ →\n                ∀ (p : ℕ → ℝ),\n                  (∀ (n : ℕ), p n ∈ Set.Ioo 0 1) →\n                    Filter.Tendsto (fun n => p n / ↑n ^ (-1 / ↑H.maxDegree)) Filter.atTop (nhds 0) →\n                      Filter.Tendsto\n                          (fun n =>\n                            Real.log ↑n ^\n                                (OMA.S_arxiv_2503_05311.fractionalIndependence H /\n                                  (OMA.S_arxiv_2503_05311.fractionalIndependence H - 1)) /\n                              (↑n ^ v * p n ^ H.edgeSet.ncard))\n                          Filter.atTop (nhds 0) →\n                        ∀ᶠ (n : ℕ) in Filter.atTop,\n                          (1 - ε) * OMA.S_arxiv_2503_05311.variationalCost H n (p n) (δ * (1 - ε)) ≤\n                              -Real.log (OMA.S_arxiv_2503_05311.upperTail H n (p n) δ) ∧\n                            -Real.log (OMA.S_arxiv_2503_05311.upperTail H n (p n) δ) ≤\n                              (1 + ε) * OMA.S_arxiv_2503_05311.variationalCost H n (p n) (δ * (1 + ε))",
+      "deps": [
+        "UpperTailResearch.root_false"
+      ]
+    },
+    {
+      "id": "SimpleGraph.Copy.mk.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_4} {β : Type u_5} {A : SimpleGraph α} {B : SimpleGraph β} (toHom toHom_1 : A →g B)\n  (e_toHom : toHom = toHom_1) (injective' : Function.Injective ⇑toHom),\n  { toHom := toHom, injective' := injective' } = { toHom := toHom_1, injective' := ⋯ }",
+      "deps": []
+    },
+    {
+      "id": "UpperTailResearch.BlockSystem",
+      "kind": "other",
+      "statement": "Type u_1 → ℕ → ℕ → Type u_1",
+      "deps": [
+        "UpperTailResearch.BlockSystem.mk"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.BlockSystem.commonEvent",
+      "kind": "def",
+      "statement": "{V : Type u_1} → {T B : ℕ} → UpperTailResearch.BlockSystem V T B → Set (SimpleGraph V)",
+      "deps": [
+        "UpperTailResearch.BlockSystem",
+        "UpperTailResearch.BlockSystem.hubs"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.BlockSystem.commonEvent_lower",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [Fintype V] [DecidableEq V] {T B : ℕ} (s : UpperTailResearch.BlockSystem V T B) (p : ↑unitInterval),\n  (↑B * ↑p ^ 2 * (1 - ↑p) ^ (2 * B - 2)) ^ T ≤ (SimpleGraph.binomialRandom V p).real s.commonEvent",
+      "deps": [
+        "UpperTailResearch.BlockSystem",
+        "UpperTailResearch.BlockSystem.commonEvent",
+        "UpperTailResearch.BlockSystem.pattern",
+        "UpperTailResearch.BlockSystem.pattern_union_real",
+        "UpperTailResearch.BlockSystem.pattern_union_subset"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.BlockSystem.disjoint",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {T B : ℕ} (self : UpperTailResearch.BlockSystem V T B) (k : Fin 2) (x : Fin T × Fin B),\n  self.hubs k ≠ self.leaves x",
+      "deps": [
+        "UpperTailResearch.BlockSystem",
+        "UpperTailResearch.BlockSystem.hubs",
+        "UpperTailResearch.BlockSystem.leaves"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.BlockSystem.edgeEmbedding",
+      "kind": "def",
+      "statement": "{V : Type u_1} → {T B : ℕ} → UpperTailResearch.BlockSystem V T B → Fin 2 × Fin T × Fin B ↪ Sym2 V",
+      "deps": [
+        "UpperTailResearch.BlockSystem",
+        "UpperTailResearch.BlockSystem.disjoint",
+        "UpperTailResearch.BlockSystem.hubs",
+        "UpperTailResearch.BlockSystem.leaves"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.BlockSystem.hubs",
+      "kind": "def",
+      "statement": "{V : Type u_1} → {T B : ℕ} → UpperTailResearch.BlockSystem V T B → Fin 2 ↪ V",
+      "deps": [
+        "UpperTailResearch.BlockSystem"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.BlockSystem.leaves",
+      "kind": "def",
+      "statement": "{V : Type u_1} → {T B : ℕ} → UpperTailResearch.BlockSystem V T B → Fin T × Fin B ↪ V",
+      "deps": [
+        "UpperTailResearch.BlockSystem"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.BlockSystem.mk",
+      "kind": "other",
+      "statement": "{V : Type u_1} →\n  {T B : ℕ} →\n    (hubs : Fin 2 ↪ V) →\n      (leaves : Fin T × Fin B ↪ V) →\n        (∀ (k : Fin 2) (x : Fin T × Fin B), hubs k ≠ leaves x) → UpperTailResearch.BlockSystem V T B",
+      "deps": [
+        "UpperTailResearch.BlockSystem"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.BlockSystem.of_card_le",
+      "kind": "def",
+      "statement": "{n T B : ℕ} → 2 + T * B ≤ n → UpperTailResearch.BlockSystem (Fin n) T B",
+      "deps": [
+        "UpperTailResearch.BlockSystem",
+        "UpperTailResearch.BlockSystem.mk"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.BlockSystem.pattern",
+      "kind": "def",
+      "statement": "{V : Type u_1} → {T B : ℕ} → UpperTailResearch.BlockSystem V T B → (Fin T → Fin B) → Set (SimpleGraph V)",
+      "deps": [
+        "UpperTailResearch.BlockSystem",
+        "UpperTailResearch.BlockSystem.selectedEdges",
+        "UpperTailResearch.BlockSystem.usedEdges"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.BlockSystem.pattern_measure",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [Fintype V] [DecidableEq V] {T B : ℕ} (s : UpperTailResearch.BlockSystem V T B) (p : ↑unitInterval)\n  (f : Fin T → Fin B),\n  (SimpleGraph.binomialRandom V p) (s.pattern f) =\n    ↑(unitInterval.toNNReal p) ^ (2 * T) * ↑(unitInterval.toNNReal (unitInterval.symm p)) ^ (2 * T * B - 2 * T)",
+      "deps": [
+        "UpperTailResearch.BlockSystem",
+        "UpperTailResearch.BlockSystem.pattern",
+        "UpperTailResearch.BlockSystem.selectedEdges",
+        "UpperTailResearch.BlockSystem.selected_card",
+        "UpperTailResearch.BlockSystem.selected_subset",
+        "UpperTailResearch.BlockSystem.usedEdges",
+        "UpperTailResearch.BlockSystem.used_card",
+        "UpperTailResearch.BlockSystem.used_nondiag",
+        "UpperTailResearch.binomial_pattern"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.BlockSystem.pattern_real",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [Fintype V] [DecidableEq V] {T B : ℕ} (s : UpperTailResearch.BlockSystem V T B) (p : ↑unitInterval)\n  (f : Fin T → Fin B),\n  (SimpleGraph.binomialRandom V p).real (s.pattern f) = ↑p ^ (2 * T) * (1 - ↑p) ^ (2 * T * B - 2 * T)",
+      "deps": [
+        "UpperTailResearch.BlockSystem",
+        "UpperTailResearch.BlockSystem.pattern",
+        "UpperTailResearch.BlockSystem.pattern_measure"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.BlockSystem.pattern_union_real",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [Fintype V] [DecidableEq V] {T B : ℕ} (s : UpperTailResearch.BlockSystem V T B) (p : ↑unitInterval),\n  (SimpleGraph.binomialRandom V p).real (⋃ f, s.pattern f) = (↑B * ↑p ^ 2 * (1 - ↑p) ^ (2 * B - 2)) ^ T",
+      "deps": [
+        "UpperTailResearch.BlockSystem",
+        "UpperTailResearch.BlockSystem.pattern",
+        "UpperTailResearch.BlockSystem.pattern_real",
+        "UpperTailResearch.BlockSystem.patterns_disjoint",
+        "UpperTailResearch.graph_set_measurable"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.BlockSystem.pattern_union_subset",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [Fintype V] [DecidableEq V] {T B : ℕ} (s : UpperTailResearch.BlockSystem V T B),\n  ⋃ f, s.pattern f ⊆ s.commonEvent",
+      "deps": [
+        "UpperTailResearch.BlockSystem",
+        "UpperTailResearch.BlockSystem.commonEvent",
+        "UpperTailResearch.BlockSystem.edgeEmbedding",
+        "UpperTailResearch.BlockSystem.hubs",
+        "UpperTailResearch.BlockSystem.leaves",
+        "UpperTailResearch.BlockSystem.pattern",
+        "UpperTailResearch.BlockSystem.selectedEdges",
+        "UpperTailResearch.BlockSystem.selected_mem",
+        "UpperTailResearch.BlockSystem.usedEdges"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.BlockSystem.patterns_disjoint",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [Fintype V] [DecidableEq V] {T B : ℕ} (s : UpperTailResearch.BlockSystem V T B),\n  Pairwise fun f g => Disjoint (s.pattern f) (s.pattern g)",
+      "deps": [
+        "UpperTailResearch.BlockSystem",
+        "UpperTailResearch.BlockSystem.edgeEmbedding",
+        "UpperTailResearch.BlockSystem.pattern",
+        "UpperTailResearch.BlockSystem.selectedEdges",
+        "UpperTailResearch.BlockSystem.selected_mem",
+        "UpperTailResearch.BlockSystem.usedEdges"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.BlockSystem.selectedEdges",
+      "kind": "def",
+      "statement": "{V : Type u_1} → {T B : ℕ} → UpperTailResearch.BlockSystem V T B → (Fin T → Fin B) → Finset (Sym2 V)",
+      "deps": [
+        "UpperTailResearch.BlockSystem",
+        "UpperTailResearch.BlockSystem.selectedEmbedding"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.BlockSystem.selectedEmbedding",
+      "kind": "def",
+      "statement": "{V : Type u_1} → {T B : ℕ} → UpperTailResearch.BlockSystem V T B → (Fin T → Fin B) → Fin 2 × Fin T ↪ Sym2 V",
+      "deps": [
+        "UpperTailResearch.BlockSystem",
+        "UpperTailResearch.BlockSystem.edgeEmbedding"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.BlockSystem.selected_card",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [Fintype V] [DecidableEq V] {T B : ℕ} (s : UpperTailResearch.BlockSystem V T B) (f : Fin T → Fin B),\n  (s.selectedEdges f).card = 2 * T",
+      "deps": [
+        "UpperTailResearch.BlockSystem",
+        "UpperTailResearch.BlockSystem.selectedEdges",
+        "UpperTailResearch.BlockSystem.selectedEmbedding"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.BlockSystem.selected_mem",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [Fintype V] [DecidableEq V] {T B : ℕ} (s : UpperTailResearch.BlockSystem V T B) (f : Fin T → Fin B)\n  (k : Fin 2) (i : Fin T) (j : Fin B), s.edgeEmbedding (k, i, j) ∈ s.selectedEdges f ↔ j = f i",
+      "deps": [
+        "UpperTailResearch.BlockSystem",
+        "UpperTailResearch.BlockSystem.edgeEmbedding",
+        "UpperTailResearch.BlockSystem.selectedEdges",
+        "UpperTailResearch.BlockSystem.selectedEmbedding"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.BlockSystem.selected_subset",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [Fintype V] [DecidableEq V] {T B : ℕ} (s : UpperTailResearch.BlockSystem V T B) (f : Fin T → Fin B),\n  s.selectedEdges f ⊆ s.usedEdges",
+      "deps": [
+        "UpperTailResearch.BlockSystem",
+        "UpperTailResearch.BlockSystem.edgeEmbedding",
+        "UpperTailResearch.BlockSystem.selectedEdges",
+        "UpperTailResearch.BlockSystem.selectedEmbedding",
+        "UpperTailResearch.BlockSystem.usedEdges"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.BlockSystem.usedEdges",
+      "kind": "def",
+      "statement": "{V : Type u_1} → {T B : ℕ} → UpperTailResearch.BlockSystem V T B → Finset (Sym2 V)",
+      "deps": [
+        "UpperTailResearch.BlockSystem",
+        "UpperTailResearch.BlockSystem.edgeEmbedding"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.BlockSystem.used_card",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [Fintype V] [DecidableEq V] {T B : ℕ} (s : UpperTailResearch.BlockSystem V T B),\n  s.usedEdges.card = 2 * T * B",
+      "deps": [
+        "UpperTailResearch.BlockSystem",
+        "UpperTailResearch.BlockSystem.edgeEmbedding",
+        "UpperTailResearch.BlockSystem.usedEdges"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.BlockSystem.used_nondiag",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [Fintype V] [DecidableEq V] {T B : ℕ} (s : UpperTailResearch.BlockSystem V T B),\n  ∀ e ∈ s.usedEdges, ¬e.IsDiag",
+      "deps": [
+        "UpperTailResearch.BlockSystem",
+        "UpperTailResearch.BlockSystem.disjoint",
+        "UpperTailResearch.BlockSystem.edgeEmbedding",
+        "UpperTailResearch.BlockSystem.hubs",
+        "UpperTailResearch.BlockSystem.leaves",
+        "UpperTailResearch.BlockSystem.usedEdges"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.K23",
+      "kind": "def",
+      "statement": "SimpleGraph (Fin 5)",
+      "deps": []
+    },
+    {
+      "id": "UpperTailResearch.K23_edgeFinset",
+      "kind": "theorem",
+      "statement": "∀ [inst : Fintype ↑UpperTailResearch.K23.edgeSet], UpperTailResearch.K23.edgeFinset = UpperTailResearch.sixEdges",
+      "deps": [
+        "UpperTailResearch.K23",
+        "UpperTailResearch.K23_edges",
+        "UpperTailResearch.sixEdges"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.K23_edge_count",
+      "kind": "theorem",
+      "statement": "UpperTailResearch.K23.edgeSet.ncard = 6",
+      "deps": [
+        "UpperTailResearch.K23",
+        "UpperTailResearch.K23_edges",
+        "UpperTailResearch.sixEdges"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.K23_edges",
+      "kind": "theorem",
+      "statement": "UpperTailResearch.K23.edgeSet = ↑UpperTailResearch.sixEdges",
+      "deps": [
+        "UpperTailResearch.K23",
+        "UpperTailResearch.instDecidableRelFinOfNatNatAdjK23",
+        "UpperTailResearch.sixEdges"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.K23_fraction_ge",
+      "kind": "theorem",
+      "statement": "3 ≤ UpperTailResearch.Model.fractionalIndependence UpperTailResearch.K23",
+      "deps": [
+        "UpperTailResearch.K23",
+        "UpperTailResearch.Model.fractionalIndependence"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.K23_max_degree",
+      "kind": "theorem",
+      "statement": "UpperTailResearch.K23.maxDegree = 3",
+      "deps": [
+        "UpperTailResearch.K23",
+        "UpperTailResearch.instDecidableRelFinOfNatNatAdjK23"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.K23_strict_balance",
+      "kind": "theorem",
+      "statement": "∀ J < ⊤, J.verts.Nonempty → J.edgeSet.ncard * 5 < UpperTailResearch.K23.edgeSet.ncard * J.verts.ncard",
+      "deps": [
+        "UpperTailResearch.K23",
+        "UpperTailResearch.K23_edge_count",
+        "UpperTailResearch.K23_edges",
+        "UpperTailResearch.finite_balance",
+        "UpperTailResearch.sixEdges"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.Model.Claim",
+      "kind": "def",
+      "statement": "Prop",
+      "deps": [
+        "UpperTailResearch.Model.StrictlyBalanced",
+        "UpperTailResearch.Model.fractionalIndependence",
+        "UpperTailResearch.Model.upperTail",
+        "UpperTailResearch.Model.variationalCost"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.Model.StrictlyBalanced",
+      "kind": "def",
+      "statement": "{v : ℕ} → SimpleGraph (Fin v) → Prop",
+      "deps": []
+    },
+    {
+      "id": "UpperTailResearch.Model.entropyCost",
+      "kind": "def",
+      "statement": "ℝ → ℝ → ℝ",
+      "deps": []
+    },
+    {
+      "id": "UpperTailResearch.Model.fractionalIndependence",
+      "kind": "def",
+      "statement": "{v : ℕ} → SimpleGraph (Fin v) → ℝ",
+      "deps": []
+    },
+    {
+      "id": "UpperTailResearch.Model.upperTail",
+      "kind": "def",
+      "statement": "{v : ℕ} → SimpleGraph (Fin v) → ℕ → ℝ → ℝ → ℝ",
+      "deps": []
+    },
+    {
+      "id": "UpperTailResearch.Model.variationalCost",
+      "kind": "def",
+      "statement": "{v : ℕ} → SimpleGraph (Fin v) → ℕ → ℝ → ℝ → ℝ",
+      "deps": [
+        "UpperTailResearch.Model.entropyCost",
+        "UpperTailResearch.Model.weightedCopies"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.Model.weightedCopies",
+      "kind": "def",
+      "statement": "{v n : ℕ} → SimpleGraph (Fin v) → (Sym2 (Fin n) → ℝ) → ℝ",
+      "deps": []
+    },
+    {
+      "id": "UpperTailResearch.background",
+      "kind": "def",
+      "statement": "{ι : Type u_1} → [Fintype ι] → (ι → ι → ℝ) → ℝ → ι → ι → ℝ",
+      "deps": [
+        "UpperTailResearch.degree"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.backgroundError",
+      "kind": "def",
+      "statement": "ℝ → ℝ → ℝ → ℝ → ℝ",
+      "deps": []
+    },
+    {
+      "id": "UpperTailResearch.background_cubic_bound",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (q : ι → ι → ℝ),\n  (∀ (i j : ι), 0 ≤ q i j) →\n    (∀ (i j : ι), q i j = q j i) →\n      ∀ (p F D : ℝ),\n        0 ≤ p →\n          0 ≤ F →\n            0 ≤ D →\n              UpperTailResearch.energy q ≤ F ^ 2 →\n                (∀ (i : ι), UpperTailResearch.degree q i ≤ D) →\n                  (∑ i,\n                      ∑ j,\n                        if i = j then 0\n                        else (1 + UpperTailResearch.background q p i j + UpperTailResearch.codegree q q i j) ^ 3) ≤\n                    ↑(Fintype.card ι) ^ 2 + UpperTailResearch.backgroundError (↑(Fintype.card ι)) p F D +\n                      ∑ i, ∑ j, if i = j then 0 else UpperTailResearch.codegree q q i j ^ 3",
+      "deps": [
+        "UpperTailResearch.background",
+        "UpperTailResearch.backgroundError",
+        "UpperTailResearch.background_le",
+        "UpperTailResearch.background_nonneg",
+        "UpperTailResearch.codegree",
+        "UpperTailResearch.codegree_nonneg",
+        "UpperTailResearch.codegree_square_sum",
+        "UpperTailResearch.degree",
+        "UpperTailResearch.degree_square_sum",
+        "UpperTailResearch.energy",
+        "UpperTailResearch.energy_nonneg",
+        "UpperTailResearch.sum_background",
+        "UpperTailResearch.sum_background_square",
+        "UpperTailResearch.sum_background_square_codegree",
+        "UpperTailResearch.sum_codegree",
+        "UpperTailResearch.sum_cube_bound",
+        "UpperTailResearch.sum_degree_bound",
+        "UpperTailResearch.sum_product_bound"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.background_error_budget",
+      "kind": "theorem",
+      "statement": "∀ (s : ℝ),\n  1 ≤ s → UpperTailResearch.backgroundError (s ^ 96) (1 / s ^ 48) (4 * s ^ 32) (128 * s ^ 64) ≤ 1000000 * s ^ 176",
+      "deps": [
+        "UpperTailResearch.backgroundError"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.background_le",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] (q : ι → ι → ℝ) (p D : ℝ),\n  0 ≤ p → (∀ (i : ι), UpperTailResearch.degree q i ≤ D) → ∀ (i j : ι), UpperTailResearch.background q p i j ≤ 2 * p * D",
+      "deps": [
+        "UpperTailResearch.background",
+        "UpperTailResearch.degree"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.background_nonneg",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] (q : ι → ι → ℝ),\n  (∀ (i j : ι), 0 ≤ q i j) → ∀ (p : ℝ), 0 ≤ p → ∀ (i j : ι), 0 ≤ UpperTailResearch.background q p i j",
+      "deps": [
+        "UpperTailResearch.background",
+        "UpperTailResearch.degree",
+        "UpperTailResearch.degree_nonneg"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.background_square_point",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] (q : ι → ι → ℝ) (p : ℝ) (i j : ι),\n  UpperTailResearch.background q p i j ^ 2 ≤\n    2 * p ^ 2 * (UpperTailResearch.degree q i ^ 2 + UpperTailResearch.degree q j ^ 2)",
+      "deps": [
+        "UpperTailResearch.background",
+        "UpperTailResearch.degree"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.balanceCheck",
+      "kind": "def",
+      "statement": "Bool",
+      "deps": [
+        "UpperTailResearch.edgeList",
+        "UpperTailResearch.sixEdges"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.balanceCheck_true",
+      "kind": "theorem",
+      "statement": "UpperTailResearch.balanceCheck = true",
+      "deps": [
+        "UpperTailResearch.balanceCheck"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.bernoulli_lower",
+      "kind": "theorem",
+      "statement": "∀ p ∈ Set.Icc 0 1, ∀ (m : ℕ), 1 - ↑m * p ≤ (1 - p) ^ m",
+      "deps": []
+    },
+    {
+      "id": "UpperTailResearch.bilinear_bound",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] (q : ι → ι → ℝ) (x : ι → ℝ),\n  (∀ (i j : ι), 0 ≤ q i j) →\n    (∀ (i : ι), 0 ≤ x i) →\n      ∀ (F : ℝ), 0 ≤ F → UpperTailResearch.energy q ≤ F ^ 2 → ∑ i, ∑ j, q i j * x i * x j ≤ F * ∑ i, x i ^ 2",
+      "deps": [
+        "UpperTailResearch.energy"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.binomial_pattern",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [Fintype V] [DecidableEq V] (p : ↑unitInterval) (s : Finset (Sym2 V)) (b : Sym2 V → Prop)\n  [inst : DecidablePred b],\n  (∀ e ∈ s, ¬e.IsDiag) →\n    (SimpleGraph.binomialRandom V p) {G | ∀ e ∈ s, e ∈ G.edgeSet ↔ b e} =\n      ∏ e ∈ s, if b e then ↑(unitInterval.toNNReal p) else ↑(unitInterval.toNNReal (unitInterval.symm p))",
+      "deps": []
+    },
+    {
+      "id": "UpperTailResearch.binomial_real_finset",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] (p : ↑unitInterval) (S : Finset (SimpleGraph V)),\n  (SimpleGraph.binomialRandom V p).real ↑S =\n    ∑ G ∈ S, ↑p ^ G.edgeSet.ncard * (1 - ↑p) ^ ((Fintype.card V).choose 2 - G.edgeSet.ncard)",
+      "deps": [
+        "UpperTailResearch.graph_singleton_measurable"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.block_base_lower",
+      "kind": "theorem",
+      "statement": "∀ (s : ℝ),\n  2 ≤ s → ∀ (B : ℕ), ↑B = s ^ 32 / 16 → 1 / (32 * s ^ 64) ≤ ↑B * (1 / s ^ 48) ^ 2 * (1 - 1 / s ^ 48) ^ (2 * B - 2)",
+      "deps": [
+        "UpperTailResearch.bernoulli_lower",
+        "UpperTailResearch.scalar_parameter_prob"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.block_card_budget",
+      "kind": "theorem",
+      "statement": "∀ (u : ℕ), 1 ≤ u → 2 + (4 * (2 * u) ^ 64 + 2) * (2 ^ 28 * u ^ 32) ≤ (2 * u) ^ 96",
+      "deps": []
+    },
+    {
+      "id": "UpperTailResearch.block_log_upper",
+      "kind": "theorem",
+      "statement": "∀ (s : ℝ),\n  1000000 ≤ s →\n    ∀ (T : ℕ), ↑T = 4 * s ^ 64 + 2 → ∀ (z : ℝ), (1 / (32 * s ^ 64)) ^ T ≤ z → -Real.log z ≤ 280 * s ^ 64 * Real.log s",
+      "deps": [
+        "UpperTailResearch.scalar_log_bounds"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.card_explicit_nat",
+      "kind": "theorem",
+      "statement": "∀ (A : Type u_2) (I : Fintype A), Fintype.card A = Nat.card A",
+      "deps": []
+    },
+    {
+      "id": "UpperTailResearch.cast_falling_five",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), 4 ≤ n → ↑(n.descFactorial 5) = ↑n * (↑n - 1) * (↑n - 2) * (↑n - 3) * (↑n - 4)",
+      "deps": []
+    },
+    {
+      "id": "UpperTailResearch.cast_falling_three",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), 2 ≤ n → ↑(n.descFactorial 3) = ↑n * (↑n - 1) * (↑n - 2)",
+      "deps": []
+    },
+    {
+      "id": "UpperTailResearch.codegree",
+      "kind": "def",
+      "statement": "{ι : Type u_1} → [Fintype ι] → (ι → ι → ℝ) → (ι → ι → ℝ) → ι → ι → ℝ",
+      "deps": []
+    },
+    {
+      "id": "UpperTailResearch.codegree_add",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] (a b : ι → ι → ℝ) (i j : ι),\n  UpperTailResearch.codegree (fun i j => a i j + b i j) (fun i j => a i j + b i j) i j =\n    UpperTailResearch.codegree a a i j + UpperTailResearch.codegree a b i j + UpperTailResearch.codegree b a i j +\n      UpperTailResearch.codegree b b i j",
+      "deps": [
+        "UpperTailResearch.codegree"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.codegree_background",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] (q r : ι → ι → ℝ) (p : ℝ),\n  (∀ (i j : ι), 0 ≤ q i j) →\n    (∀ (i j : ι), 0 ≤ r i j) →\n      0 ≤ p →\n        (∀ (i j : ι), q i j ≤ p + r i j) →\n          ∀ (i j : ι),\n            UpperTailResearch.codegree q q i j ≤\n              ↑(Fintype.card ι) * p ^ 2 + UpperTailResearch.background r p i j + UpperTailResearch.codegree r r i j",
+      "deps": [
+        "UpperTailResearch.background",
+        "UpperTailResearch.codegree"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.codegree_cubic_split",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (q : ι → ι → ℝ),\n  (∀ (i j : ι), q i j ∈ Set.Icc 0 1) →\n    ∀ (t : ℝ),\n      0 ≤ t →\n        (∑ i, ∑ j, if i = j then 0 else UpperTailResearch.codegree q q i j ^ 3) ≤\n          (∑ i, if t < UpperTailResearch.degree q i then UpperTailResearch.degree q i else 0) ^ 3 / 4 +\n            t * UpperTailResearch.energy q ^ 2",
+      "deps": [
+        "UpperTailResearch.codegree",
+        "UpperTailResearch.codegree_le_degree",
+        "UpperTailResearch.codegree_nonneg",
+        "UpperTailResearch.codegree_square_sum",
+        "UpperTailResearch.degree",
+        "UpperTailResearch.degree_nonneg",
+        "UpperTailResearch.energy",
+        "UpperTailResearch.offdiag_min_cube"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.codegree_le_degree",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] (q : ι → ι → ℝ),\n  (∀ (i j : ι), q i j ∈ Set.Icc 0 1) →\n    ∀ (i j : ι), UpperTailResearch.codegree q q i j ≤ min (UpperTailResearch.degree q i) (UpperTailResearch.degree q j)",
+      "deps": [
+        "UpperTailResearch.codegree",
+        "UpperTailResearch.degree"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.codegree_nonneg",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] (a b : ι → ι → ℝ),\n  (∀ (i j : ι), 0 ≤ a i j) → (∀ (i j : ι), 0 ≤ b i j) → ∀ (i j : ι), 0 ≤ UpperTailResearch.codegree a b i j",
+      "deps": [
+        "UpperTailResearch.codegree"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.codegree_perturbation_cube",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (a b : ι → ι → ℝ),\n  (∀ (i j : ι), 0 ≤ a i j) →\n    (∀ (i j : ι), 0 ≤ b i j) →\n      ∀ (K : ℝ),\n        0 ≤ K →\n          6 * UpperTailResearch.energy a * UpperTailResearch.energy b + 3 * UpperTailResearch.energy b ^ 2 ≤ K ^ 2 →\n            (∑ i,\n                ∑ j,\n                  if i = j then 0\n                  else UpperTailResearch.codegree (fun i j => a i j + b i j) (fun i j => a i j + b i j) i j ^ 3) ≤\n              (17 / 16 * ∑ i, ∑ j, if i = j then 0 else UpperTailResearch.codegree a a i j ^ 3) + 275000 * K ^ 3",
+      "deps": [
+        "UpperTailResearch.codegree",
+        "UpperTailResearch.codegree_add",
+        "UpperTailResearch.codegree_nonneg",
+        "UpperTailResearch.cross_energy",
+        "UpperTailResearch.energy",
+        "UpperTailResearch.third_moment_energy",
+        "UpperTailResearch.young_cube"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.codegree_square_sum",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] (a b : ι → ι → ℝ),\n  ∑ i, ∑ j, UpperTailResearch.codegree a b i j ^ 2 ≤ UpperTailResearch.energy a * UpperTailResearch.energy b",
+      "deps": [
+        "UpperTailResearch.codegree",
+        "UpperTailResearch.energy"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.codegree_symm",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] (q : ι → ι → ℝ) (i j : ι),\n  UpperTailResearch.codegree q q i j = UpperTailResearch.codegree q q j i",
+      "deps": [
+        "UpperTailResearch.codegree"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.commonCopy",
+      "kind": "def",
+      "statement": "{V : Type u_1} →\n  [Fintype V] →\n    [DecidableEq V] →\n      {T : ℕ} →\n        (G : SimpleGraph V) →\n          (h : Fin 2 ↪ V) →\n            (l : Fin T ↪ V) →\n              (∀ (k : Fin 2) (i : Fin T), G.Adj (h k) (l i)) →\n                Equiv.Perm (Fin 2) → (Fin 3 ↪ Fin T) → UpperTailResearch.K23.Copy G",
+      "deps": [
+        "UpperTailResearch.K23",
+        "UpperTailResearch.commonMap",
+        "UpperTailResearch.commonMap_injective"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.commonCopy_injective",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {T : ℕ} (G : SimpleGraph V) (h : Fin 2 ↪ V) (l : Fin T ↪ V)\n  (ha : ∀ (k : Fin 2) (i : Fin T), G.Adj (h k) (l i)),\n  Function.Injective fun x => UpperTailResearch.commonCopy G h l ha x.1 x.2",
+      "deps": [
+        "UpperTailResearch.K23",
+        "UpperTailResearch.commonCopy"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.commonEvent_in_tail",
+      "kind": "theorem",
+      "statement": "∀ {n T B : ℕ} (sys : UpperTailResearch.BlockSystem (Fin n) T B) (p δ : ℝ),\n  (1 + δ) * ↑n ^ 5 * p ^ UpperTailResearch.K23.edgeSet.ncard ≤ ↑(2 * T.descFactorial 3) →\n    sys.commonEvent ⊆\n      {G | (1 + δ) * ↑n ^ 5 * p ^ UpperTailResearch.K23.edgeSet.ncard ≤ ↑(G.labelledCopyCount UpperTailResearch.K23)}",
+      "deps": [
+        "UpperTailResearch.BlockSystem",
+        "UpperTailResearch.BlockSystem.commonEvent",
+        "UpperTailResearch.BlockSystem.hubs",
+        "UpperTailResearch.K23",
+        "UpperTailResearch.common_copy_lower"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.commonMap",
+      "kind": "def",
+      "statement": "{V : Type u_1} → {T : ℕ} → (Fin 2 ↪ V) → (Fin T ↪ V) → Equiv.Perm (Fin 2) → (Fin 3 ↪ Fin T) → Fin 5 → V",
+      "deps": []
+    },
+    {
+      "id": "UpperTailResearch.commonMap_injective",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [Fintype V] [DecidableEq V] {T : ℕ} (h : Fin 2 ↪ V) (l : Fin T ↪ V),\n  (∀ (k : Fin 2) (i : Fin T), h k ≠ l i) →\n    ∀ (o : Equiv.Perm (Fin 2)) (r : Fin 3 ↪ Fin T), Function.Injective (UpperTailResearch.commonMap h l o r)",
+      "deps": [
+        "UpperTailResearch.commonMap"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.common_copy_lower",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] {T : ℕ} (G : SimpleGraph V) (h : Fin 2 ↪ V) (l : Fin T ↪ V),\n  (∀ (k : Fin 2) (i : Fin T), G.Adj (h k) (l i)) → 2 * T.descFactorial 3 ≤ G.labelledCopyCount UpperTailResearch.K23",
+      "deps": [
+        "UpperTailResearch.K23",
+        "UpperTailResearch.card_explicit_nat",
+        "UpperTailResearch.commonCopy",
+        "UpperTailResearch.commonCopy_injective",
+        "UpperTailResearch.instDecidableRelFinOfNatNatAdjK23"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.common_threshold_lower",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ), 128 * ↑s ^ 192 ≤ 2 * ↑((4 * s ^ 64 + 2).descFactorial 3)",
+      "deps": [
+        "UpperTailResearch.cast_falling_three"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.cross_energy",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] (a b : ι → ι → ℝ),\n  (UpperTailResearch.energy fun i j =>\n      UpperTailResearch.codegree a b i j + UpperTailResearch.codegree b a i j + UpperTailResearch.codegree b b i j) ≤\n    6 * UpperTailResearch.energy a * UpperTailResearch.energy b + 3 * UpperTailResearch.energy b ^ 2",
+      "deps": [
+        "UpperTailResearch.codegree",
+        "UpperTailResearch.codegree_square_sum",
+        "UpperTailResearch.energy",
+        "UpperTailResearch.energy_add_three"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.cut",
+      "kind": "def",
+      "statement": "{ι : Type u_1} → (ι → ι → ℝ) → ℝ → ι → ι → ℝ",
+      "deps": []
+    },
+    {
+      "id": "UpperTailResearch.cut_energy_mass",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] (q : ι → ι → ℝ) (t : ℝ),\n  (∀ (i j : ι), q i j ∈ Set.Icc 0 1) →\n    UpperTailResearch.energy (UpperTailResearch.cut q t) ≤ 2 * UpperTailResearch.mass (UpperTailResearch.cut q t)",
+      "deps": [
+        "UpperTailResearch.cut",
+        "UpperTailResearch.energy",
+        "UpperTailResearch.mass"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.cut_low_disjoint",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [Fintype ι] [DecidableEq ι] (q : ι → ι → ℝ) (p t : ℝ) (i j : ι),\n  UpperTailResearch.cut q t i j * UpperTailResearch.low q p t i j = 0",
+      "deps": [
+        "UpperTailResearch.cut",
+        "UpperTailResearch.low"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.cut_low_le",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [Fintype ι] [DecidableEq ι] (q : ι → ι → ℝ),\n  (∀ (i j : ι), 0 ≤ q i j) →\n    ∀ (p t : ℝ), 0 ≤ p → ∀ (i j : ι), UpperTailResearch.cut q t i j + UpperTailResearch.low q p t i j ≤ q i j",
+      "deps": [
+        "UpperTailResearch.cut",
+        "UpperTailResearch.low"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.cut_nonneg",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [Fintype ι] [DecidableEq ι] (q : ι → ι → ℝ),\n  (∀ (i j : ι), 0 ≤ q i j) → ∀ (t : ℝ) (i j : ι), 0 ≤ UpperTailResearch.cut q t i j",
+      "deps": [
+        "UpperTailResearch.cut"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.cutoff_mass_cost",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (p t : ℝ) (q : ι → ι → ℝ),\n  p ∈ Set.Ioo 0 1 →\n    0 < t →\n      (∀ (i j : ι), q i j ∈ Set.Icc 0 1) →\n        (∀ (i : ι), q i i = 0) →\n          (Real.log (t / p) - 1) * UpperTailResearch.mass (UpperTailResearch.cut q t) ≤ UpperTailResearch.matrixCost p q",
+      "deps": [
+        "UpperTailResearch.cut",
+        "UpperTailResearch.entropy",
+        "UpperTailResearch.entropy_lower_linear",
+        "UpperTailResearch.entropy_nonneg",
+        "UpperTailResearch.mass",
+        "UpperTailResearch.matrixCost"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.degree",
+      "kind": "def",
+      "statement": "{ι : Type u_1} → [Fintype ι] → (ι → ι → ℝ) → ι → ℝ",
+      "deps": []
+    },
+    {
+      "id": "UpperTailResearch.degree_nonneg",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] (q : ι → ι → ℝ),\n  (∀ (i j : ι), 0 ≤ q i j) → ∀ (i : ι), 0 ≤ UpperTailResearch.degree q i",
+      "deps": [
+        "UpperTailResearch.degree"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.degree_square_sum",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] (q : ι → ι → ℝ),\n  ∑ i, UpperTailResearch.degree q i ^ 2 ≤ ↑(Fintype.card ι) * UpperTailResearch.energy q",
+      "deps": [
+        "UpperTailResearch.degree",
+        "UpperTailResearch.energy"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.dominated_by_background",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [Fintype ι] [DecidableEq ι] (q : ι → ι → ℝ) (p t : ℝ),\n  0 ≤ p → ∀ (i j : ι), q i j ≤ p + (UpperTailResearch.cut q t i j + UpperTailResearch.low q p t i j)",
+      "deps": [
+        "UpperTailResearch.cut",
+        "UpperTailResearch.low"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.edgeList",
+      "kind": "def",
+      "statement": "List (Sym2 (Fin 5))",
+      "deps": []
+    },
+    {
+      "id": "UpperTailResearch.energy",
+      "kind": "def",
+      "statement": "{ι : Type u_1} → [Fintype ι] → (ι → ι → ℝ) → ℝ",
+      "deps": []
+    },
+    {
+      "id": "UpperTailResearch.energy_add_three",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] (a b c : ι → ι → ℝ),\n  (UpperTailResearch.energy fun i j => a i j + b i j + c i j) ≤\n    3 * (UpperTailResearch.energy a + UpperTailResearch.energy b + UpperTailResearch.energy c)",
+      "deps": [
+        "UpperTailResearch.energy"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.energy_cut_add_low",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] (q : ι → ι → ℝ) (p t : ℝ),\n  (UpperTailResearch.energy fun i j => UpperTailResearch.cut q t i j + UpperTailResearch.low q p t i j) =\n    UpperTailResearch.energy (UpperTailResearch.cut q t) + UpperTailResearch.energy (UpperTailResearch.low q p t)",
+      "deps": [
+        "UpperTailResearch.cut",
+        "UpperTailResearch.cut_low_disjoint",
+        "UpperTailResearch.energy",
+        "UpperTailResearch.low"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.energy_nonneg",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] (q : ι → ι → ℝ), 0 ≤ UpperTailResearch.energy q",
+      "deps": [
+        "UpperTailResearch.energy"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.entropy",
+      "kind": "def",
+      "statement": "ℝ → ℝ → ℝ",
+      "deps": []
+    },
+    {
+      "id": "UpperTailResearch.entropy_lower_linear",
+      "kind": "theorem",
+      "statement": "∀ (p q : ℝ), p ∈ Set.Ioo 0 1 → q ∈ Set.Icc 0 1 → q * Real.log (q / p) - q ≤ UpperTailResearch.entropy p q",
+      "deps": [
+        "UpperTailResearch.entropy",
+        "UpperTailResearch.mul_log_ratio_lower"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.entropy_lower_quadratic",
+      "kind": "theorem",
+      "statement": "∀ (p q : ℝ), p ∈ Set.Ioo 0 1 → q ∈ Set.Icc p 1 → (q - p) ^ 2 / (2 * q) ≤ UpperTailResearch.entropy p q",
+      "deps": [
+        "UpperTailResearch.entropy",
+        "UpperTailResearch.log_taylor_lower",
+        "UpperTailResearch.mul_log_ratio_lower"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.entropy_max",
+      "kind": "theorem",
+      "statement": "∀ (p q : ℝ), p ∈ Set.Ioo 0 1 → q ∈ Set.Icc 0 1 → UpperTailResearch.entropy p (max p q) ≤ UpperTailResearch.entropy p q",
+      "deps": [
+        "UpperTailResearch.entropy",
+        "UpperTailResearch.entropy_nonneg",
+        "UpperTailResearch.entropy_self"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.entropy_nonneg",
+      "kind": "theorem",
+      "statement": "∀ (p q : ℝ), p ∈ Set.Ioo 0 1 → q ∈ Set.Icc 0 1 → 0 ≤ UpperTailResearch.entropy p q",
+      "deps": [
+        "UpperTailResearch.entropy",
+        "UpperTailResearch.mul_log_ratio_lower"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.entropy_self",
+      "kind": "theorem",
+      "statement": "∀ (p : ℝ), UpperTailResearch.entropy p p = 0",
+      "deps": [
+        "UpperTailResearch.entropy"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.entry_square_le_energy",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] (q : ι → ι → ℝ) (i j : ι), q i j ^ 2 ≤ UpperTailResearch.energy q",
+      "deps": [
+        "UpperTailResearch.energy"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.falling_five_lower",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), 4000 ≤ n → (999 / 1000 * ↑n) ^ 5 ≤ ↑(n.descFactorial 5)",
+      "deps": [
+        "UpperTailResearch.cast_falling_five"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.falling_threshold_lower",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ), 1000000 ≤ s → 477 / 4 * ↑s ^ 192 ≤ 1921 / 16 * ↑((s ^ 96).descFactorial 5) * (1 / ↑s ^ 48) ^ 6",
+      "deps": [
+        "UpperTailResearch.falling_five_lower"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.finite_balance",
+      "kind": "theorem",
+      "statement": "∀ U ∈ Finset.univ.powerset,\n  ∀ E ∈ UpperTailResearch.sixEdges.powerset,\n    U.Nonempty → U ≠ Finset.univ ∨ E ≠ UpperTailResearch.sixEdges → (∀ e ∈ E, ∀ v ∈ e, v ∈ U) → 5 * E.card < 6 * U.card",
+      "deps": [
+        "UpperTailResearch.balanceCheck_true",
+        "UpperTailResearch.edgeList",
+        "UpperTailResearch.sixEdges"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.graph_set_measurable",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [Fintype V] (S : Set (SimpleGraph V)), MeasurableSet S",
+      "deps": [
+        "UpperTailResearch.graph_singleton_measurable"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.graph_singleton_measurable",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [Fintype V] (G : SimpleGraph V), MeasurableSet {G}",
+      "deps": []
+    },
+    {
+      "id": "UpperTailResearch.hiPart",
+      "kind": "def",
+      "statement": "{ι : Type u_1} → ℝ → (ι → ι → ℝ) → ι → ι → ℝ",
+      "deps": [
+        "UpperTailResearch.cut"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.hiPart_bounds",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [Fintype ι] [DecidableEq ι] (s : ℝ) (q : ι → ι → ℝ),\n  (∀ (i j : ι), q i j ∈ Set.Icc 0 1) → ∀ (i j : ι), UpperTailResearch.hiPart s q i j ∈ Set.Icc 0 1",
+      "deps": [
+        "UpperTailResearch.hiPart"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.hiPart_symm",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [Fintype ι] [DecidableEq ι] (s : ℝ) (q : ι → ι → ℝ),\n  (∀ (i j : ι), q i j = q j i) → ∀ (i j : ι), UpperTailResearch.hiPart s q i j = UpperTailResearch.hiPart s q j i",
+      "deps": [
+        "UpperTailResearch.hiPart"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.high_core_budget",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (s : ℝ),\n  1000000 ≤ s →\n    1 ≤ Real.log s →\n      ∀ (q : ι → ι → ℝ),\n        1 / s ^ 48 ∈ Set.Ioo 0 1 →\n          (∀ (i j : ι), q i j ∈ Set.Icc 0 1) →\n            (∀ (i : ι), q i i = 0) →\n              (∀ (i j : ι), q i j = q j i) →\n                UpperTailResearch.matrixCost (1 / s ^ 48) q ≤ 320 * s ^ 64 * Real.log s →\n                  (∑ i,\n                      ∑ j,\n                        if i = j then 0\n                        else\n                          UpperTailResearch.codegree (UpperTailResearch.hiPart s q) (UpperTailResearch.hiPart s q) i j ^\n                            3) ≤\n                    109 * s ^ 192 + 225 * s ^ 176",
+      "deps": [
+        "UpperTailResearch.codegree",
+        "UpperTailResearch.codegree_cubic_split",
+        "UpperTailResearch.cut",
+        "UpperTailResearch.cut_energy_mass",
+        "UpperTailResearch.degree",
+        "UpperTailResearch.degree_nonneg",
+        "UpperTailResearch.energy",
+        "UpperTailResearch.energy_nonneg",
+        "UpperTailResearch.hiPart",
+        "UpperTailResearch.hiPart_bounds",
+        "UpperTailResearch.hiPart_symm",
+        "UpperTailResearch.high_degree_card",
+        "UpperTailResearch.high_mass_budget",
+        "UpperTailResearch.hub_degree_budget",
+        "UpperTailResearch.mass",
+        "UpperTailResearch.matrixCost"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.high_degree_card",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] (q : ι → ι → ℝ) (t : ℝ),\n  (∀ (i j : ι), 0 ≤ q i j) → ↑{i | t < UpperTailResearch.degree q i}.card * t ≤ ∑ i, UpperTailResearch.degree q i",
+      "deps": [
+        "UpperTailResearch.degree",
+        "UpperTailResearch.degree_nonneg"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.high_mass_budget",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (s : ℝ),\n  0 < s →\n    1 ≤ Real.log s →\n      ∀ (q : ι → ι → ℝ),\n        1 / s ^ 48 ∈ Set.Ioo 0 1 →\n          (∀ (i j : ι), q i j ∈ Set.Icc 0 1) →\n            (∀ (i : ι), q i i = 0) →\n              UpperTailResearch.matrixCost (1 / s ^ 48) q ≤ 320 * s ^ 64 * Real.log s →\n                UpperTailResearch.mass (UpperTailResearch.hiPart s q) ≤ 15 / 2 * s ^ 64",
+      "deps": [
+        "UpperTailResearch.cut",
+        "UpperTailResearch.cut_nonneg",
+        "UpperTailResearch.cutoff_mass_cost",
+        "UpperTailResearch.hiPart",
+        "UpperTailResearch.log_cut_ratio",
+        "UpperTailResearch.mass",
+        "UpperTailResearch.mass_nonneg",
+        "UpperTailResearch.matrixCost",
+        "UpperTailResearch.matrixCost.congr_simp"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.hub_degree_budget",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] (q : ι → ι → ℝ) (h : Finset ι),\n  (∀ (i j : ι), q i j ∈ Set.Icc 0 1) →\n    (∀ (i j : ι), q i j = q j i) →\n      ∑ i ∈ h, UpperTailResearch.degree q i ≤ (∑ i, UpperTailResearch.degree q i) / 2 + ↑h.card ^ 2 / 2",
+      "deps": [
+        "UpperTailResearch.degree"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.injectionCopies",
+      "kind": "def",
+      "statement": "{ι : Type u_1} → [Fintype ι] → (ι → ι → ℝ) → ℝ",
+      "deps": [
+        "UpperTailResearch.sixWeight"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.injectionCopies_const",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] (p : ℝ),\n  (UpperTailResearch.injectionCopies fun x x_1 => p) = ↑((Fintype.card ι).descFactorial 5) * p ^ 6",
+      "deps": [
+        "UpperTailResearch.injectionCopies"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.injection_le_codegree",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (q : ι → ι → ℝ),\n  (∀ (i j : ι), 0 ≤ q i j) →\n    UpperTailResearch.injectionCopies q ≤ ∑ u, ∑ v, if u = v then 0 else UpperTailResearch.codegree q q u v ^ 3",
+      "deps": [
+        "UpperTailResearch.codegree",
+        "UpperTailResearch.injectionCopies",
+        "UpperTailResearch.injection_le_relaxed",
+        "UpperTailResearch.relaxedCopies",
+        "UpperTailResearch.relaxed_eq_codegree"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.injection_le_relaxed",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (q : ι → ι → ℝ),\n  (∀ (i j : ι), 0 ≤ q i j) → UpperTailResearch.injectionCopies q ≤ UpperTailResearch.relaxedCopies q",
+      "deps": [
+        "UpperTailResearch.injectionCopies",
+        "UpperTailResearch.relaxedCopies",
+        "UpperTailResearch.sixWeight"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.instDecidableRelFinOfNatNatAdjK23",
+      "kind": "def",
+      "statement": "DecidableRel UpperTailResearch.K23.Adj",
+      "deps": [
+        "UpperTailResearch.K23"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.loPart",
+      "kind": "def",
+      "statement": "{ι : Type u_1} → ℝ → (ι → ι → ℝ) → ι → ι → ℝ",
+      "deps": [
+        "UpperTailResearch.low"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.log_cut_ratio",
+      "kind": "theorem",
+      "statement": "∀ (s : ℝ), 0 < s → ∀ (a b : ℕ), Real.log (1 / s ^ a / (1 / s ^ b)) = (↑b - ↑a) * Real.log s",
+      "deps": []
+    },
+    {
+      "id": "UpperTailResearch.log_taylor_lower",
+      "kind": "theorem",
+      "statement": "∀ (x : ℝ), 0 < x → x ≤ 1 → (1 - x) ^ 2 / 2 ≤ -Real.log x + x - 1",
+      "deps": []
+    },
+    {
+      "id": "UpperTailResearch.low",
+      "kind": "def",
+      "statement": "{ι : Type u_1} → (ι → ι → ℝ) → ℝ → ℝ → ι → ι → ℝ",
+      "deps": []
+    },
+    {
+      "id": "UpperTailResearch.low_energy_budget",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (s : ℝ),\n  1280 ≤ s →\n    Real.log s ≤ s →\n      ∀ (q : ι → ι → ℝ),\n        1 / s ^ 48 ∈ Set.Ioo 0 1 →\n          (∀ (i j : ι), q i j ∈ Set.Icc 0 1) →\n            (∀ (i : ι), q i i = 0) →\n              UpperTailResearch.matrixCost (1 / s ^ 48) q ≤ 320 * s ^ 64 * Real.log s →\n                UpperTailResearch.energy (UpperTailResearch.loPart s q) ≤ s ^ 62",
+      "deps": [
+        "UpperTailResearch.energy",
+        "UpperTailResearch.loPart",
+        "UpperTailResearch.low",
+        "UpperTailResearch.low_energy_cost",
+        "UpperTailResearch.matrixCost"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.low_energy_cost",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (p t : ℝ) (q : ι → ι → ℝ),\n  p ∈ Set.Ioo 0 1 →\n    0 ≤ t →\n      (∀ (i j : ι), q i j ∈ Set.Icc 0 1) →\n        (∀ (i : ι), q i i = 0) →\n          UpperTailResearch.energy (UpperTailResearch.low q p t) ≤ 4 * t * UpperTailResearch.matrixCost p q",
+      "deps": [
+        "UpperTailResearch.energy",
+        "UpperTailResearch.entropy",
+        "UpperTailResearch.entropy_lower_quadratic",
+        "UpperTailResearch.entropy_nonneg",
+        "UpperTailResearch.low",
+        "UpperTailResearch.matrixCost"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.low_nonneg",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [Fintype ι] [DecidableEq ι] (q : ι → ι → ℝ) (p t : ℝ) (i j : ι), 0 ≤ UpperTailResearch.low q p t i j",
+      "deps": [
+        "UpperTailResearch.low"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.mass",
+      "kind": "def",
+      "statement": "{ι : Type u_1} → [Fintype ι] → (ι → ι → ℝ) → ℝ",
+      "deps": [
+        "UpperTailResearch.degree"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.mass_nonneg",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] (q : ι → ι → ℝ),\n  (∀ (i j : ι), 0 ≤ q i j) → 0 ≤ UpperTailResearch.mass q",
+      "deps": [
+        "UpperTailResearch.degree",
+        "UpperTailResearch.degree_nonneg",
+        "UpperTailResearch.mass"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.matrixCost",
+      "kind": "def",
+      "statement": "{ι : Type u_1} → [Fintype ι] → [DecidableEq ι] → ℝ → (ι → ι → ℝ) → ℝ",
+      "deps": [
+        "UpperTailResearch.entropy"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.matrixCost.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] {inst_1 : DecidableEq ι} [inst_2 : DecidableEq ι] (p p_1 : ℝ),\n  p = p_1 → ∀ (q q_1 : ι → ι → ℝ), q = q_1 → UpperTailResearch.matrixCost p q = UpperTailResearch.matrixCost p_1 q_1",
+      "deps": [
+        "UpperTailResearch.matrixCost"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.matrixCost_eq_canonical",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (q : Sym2 (Fin n) → ℝ) (p : ℝ),\n  UpperTailResearch.matrixCost p (UpperTailResearch.qMatrix q) =\n    ∑ e ∈ ⊤.edgeFinset, UpperTailResearch.Model.entropyCost p (q e)",
+      "deps": [
+        "UpperTailResearch.Model.entropyCost",
+        "UpperTailResearch.entropy",
+        "UpperTailResearch.matrixCost",
+        "UpperTailResearch.qMatrix",
+        "UpperTailResearch.unordered_ordered_sum"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.matrixCost_nonneg",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (p : ℝ) (q : ι → ι → ℝ),\n  p ∈ Set.Ioo 0 1 → (∀ (i j : ι), q i j ∈ Set.Icc 0 1) → 0 ≤ UpperTailResearch.matrixCost p q",
+      "deps": [
+        "UpperTailResearch.entropy",
+        "UpperTailResearch.entropy_nonneg",
+        "UpperTailResearch.matrixCost"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.medium_mass_budget",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (s : ℝ),\n  0 < s →\n    1 ≤ Real.log s →\n      ∀ (q : ι → ι → ℝ),\n        1 / s ^ 48 ∈ Set.Ioo 0 1 →\n          (∀ (i j : ι), q i j ∈ Set.Icc 0 1) →\n            (∀ (i : ι), q i i = 0) →\n              UpperTailResearch.matrixCost (1 / s ^ 48) q ≤ 320 * s ^ 64 * Real.log s →\n                UpperTailResearch.mass (UpperTailResearch.cut q (1 / s ^ 40)) ≤ 46 * s ^ 64",
+      "deps": [
+        "UpperTailResearch.cut",
+        "UpperTailResearch.cut_nonneg",
+        "UpperTailResearch.cutoff_mass_cost",
+        "UpperTailResearch.log_cut_ratio",
+        "UpperTailResearch.mass",
+        "UpperTailResearch.mass_nonneg",
+        "UpperTailResearch.matrixCost",
+        "UpperTailResearch.matrixCost.congr_simp"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.min_cube_bound",
+      "kind": "theorem",
+      "statement": "∀ (x y : ℝ), 0 ≤ x → 0 ≤ y → 2 * min x y ^ 3 ≤ x ^ 2 * y + x * y ^ 2",
+      "deps": []
+    },
+    {
+      "id": "UpperTailResearch.mixed_degree_codegree",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] (q : ι → ι → ℝ),\n  (∀ (i j : ι), 0 ≤ q i j) →\n    (∀ (i j : ι), q i j = q j i) →\n      ∀ (F D : ℝ),\n        0 ≤ F →\n          0 ≤ D →\n            UpperTailResearch.energy q ≤ F ^ 2 →\n              (∀ (i : ι), UpperTailResearch.degree q i ≤ D) →\n                ∑ i, ∑ j, UpperTailResearch.degree q i ^ 2 * UpperTailResearch.codegree q q i j ≤\n                  D * F * ∑ i, UpperTailResearch.degree q i ^ 2",
+      "deps": [
+        "UpperTailResearch.bilinear_bound",
+        "UpperTailResearch.codegree",
+        "UpperTailResearch.codegree_nonneg",
+        "UpperTailResearch.degree",
+        "UpperTailResearch.degree_nonneg",
+        "UpperTailResearch.energy",
+        "UpperTailResearch.sum_codegree_row"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.mul_log_ratio_lower",
+      "kind": "theorem",
+      "statement": "∀ (x y : ℝ), 0 ≤ x → 0 < y → x - y ≤ x * Real.log (x / y)",
+      "deps": []
+    },
+    {
+      "id": "UpperTailResearch.offdiag_min_cube",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (d : ι → ℝ),\n  (∀ (i : ι), 0 ≤ d i) → (∑ i, ∑ j, if i = j then 0 else min (d i) (d j) ^ 3) ≤ (∑ i, d i) ^ 3 / 4",
+      "deps": [
+        "UpperTailResearch.min_cube_bound"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.pfun",
+      "kind": "def",
+      "statement": "ℕ → ℝ",
+      "deps": []
+    },
+    {
+      "id": "UpperTailResearch.pfun_at_power",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ), 2 ≤ s → UpperTailResearch.pfun (s ^ 96) = 1 / ↑s ^ 48",
+      "deps": [
+        "UpperTailResearch.pfun"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.pfun_bounds",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), UpperTailResearch.pfun n ∈ Set.Ioo 0 1",
+      "deps": [
+        "UpperTailResearch.pfun"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.pfun_first_limit",
+      "kind": "theorem",
+      "statement": "Filter.Tendsto (fun n => UpperTailResearch.pfun n / ↑n ^ (-1 / 3)) Filter.atTop (nhds 0)",
+      "deps": [
+        "UpperTailResearch.pfun"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.pfun_mean",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), 2 ≤ n → ↑n ^ 5 * UpperTailResearch.pfun n ^ 6 = ↑n ^ 2",
+      "deps": [
+        "UpperTailResearch.pfun"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.pfun_second_limit",
+      "kind": "theorem",
+      "statement": "∀ (r : ℝ), Filter.Tendsto (fun n => Real.log ↑n ^ r / (↑n ^ 5 * UpperTailResearch.pfun n ^ 6)) Filter.atTop (nhds 0)",
+      "deps": [
+        "UpperTailResearch.pfun",
+        "UpperTailResearch.pfun_mean"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.qMatrix",
+      "kind": "def",
+      "statement": "{n : ℕ} → (Sym2 (Fin n) → ℝ) → Fin n → Fin n → ℝ",
+      "deps": []
+    },
+    {
+      "id": "UpperTailResearch.qMatrix_bounds",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (q : Sym2 (Fin n) → ℝ),\n  (∀ (e : Sym2 (Fin n)), q e ∈ Set.Icc 0 1) → ∀ (i j : Fin n), UpperTailResearch.qMatrix q i j ∈ Set.Icc 0 1",
+      "deps": [
+        "UpperTailResearch.qMatrix"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.qMatrix_diag",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (q : Sym2 (Fin n) → ℝ) (i : Fin n), UpperTailResearch.qMatrix q i i = 0",
+      "deps": [
+        "UpperTailResearch.qMatrix"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.qMatrix_symm",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (q : Sym2 (Fin n) → ℝ) (i j : Fin n), UpperTailResearch.qMatrix q i j = UpperTailResearch.qMatrix q j i",
+      "deps": [
+        "UpperTailResearch.qMatrix"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.relaxedCopies",
+      "kind": "def",
+      "statement": "{ι : Type u_1} → [Fintype ι] → [DecidableEq ι] → (ι → ι → ℝ) → ℝ",
+      "deps": [
+        "UpperTailResearch.sixWeight"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.relaxed_eq_codegree",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (q : ι → ι → ℝ),\n  UpperTailResearch.relaxedCopies q = ∑ u, ∑ v, if u = v then 0 else UpperTailResearch.codegree q q u v ^ 3",
+      "deps": [
+        "UpperTailResearch.codegree",
+        "UpperTailResearch.relaxedCopies",
+        "UpperTailResearch.sixWeight",
+        "UpperTailResearch.sum_fin_function_succ"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.residual",
+      "kind": "def",
+      "statement": "{ι : Type u_1} → ℝ → (ι → ι → ℝ) → ι → ι → ℝ",
+      "deps": [
+        "UpperTailResearch.hiPart",
+        "UpperTailResearch.loPart"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.residual_background",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [Fintype ι] [DecidableEq ι] (s : ℝ) (q : ι → ι → ℝ),\n  (∀ (i j : ι), 0 ≤ q i j) → ∀ (i j : ι), q i j ≤ 1 / s ^ 48 + UpperTailResearch.residual s q i j",
+      "deps": [
+        "UpperTailResearch.dominated_by_background",
+        "UpperTailResearch.residual"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.residual_core_budget",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (s : ℝ),\n  1000000 ≤ s →\n    1 ≤ Real.log s →\n      Real.log s ≤ s →\n        ∀ (q : ι → ι → ℝ),\n          1 / s ^ 48 ∈ Set.Ioo 0 1 →\n            (∀ (i j : ι), q i j ∈ Set.Icc 0 1) →\n              (∀ (i : ι), q i i = 0) →\n                (∀ (i j : ι), q i j = q j i) →\n                  UpperTailResearch.matrixCost (1 / s ^ 48) q ≤ 320 * s ^ 64 * Real.log s →\n                    (∑ i,\n                        ∑ j,\n                          if i = j then 0\n                          else\n                            UpperTailResearch.codegree (UpperTailResearch.residual s q) (UpperTailResearch.residual s q)\n                                i j ^\n                              3) ≤\n                      116 * s ^ 192 + 240 * s ^ 176 + 275000000 * s ^ 189",
+      "deps": [
+        "UpperTailResearch.codegree",
+        "UpperTailResearch.codegree_perturbation_cube",
+        "UpperTailResearch.cut",
+        "UpperTailResearch.cut_energy_mass",
+        "UpperTailResearch.energy",
+        "UpperTailResearch.energy_nonneg",
+        "UpperTailResearch.hiPart",
+        "UpperTailResearch.hiPart_bounds",
+        "UpperTailResearch.high_core_budget",
+        "UpperTailResearch.high_mass_budget",
+        "UpperTailResearch.loPart",
+        "UpperTailResearch.low_energy_budget",
+        "UpperTailResearch.low_nonneg",
+        "UpperTailResearch.mass",
+        "UpperTailResearch.matrixCost",
+        "UpperTailResearch.residual"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.residual_degree_budget",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (s : ℝ),\n  1280 ≤ s →\n    1 ≤ Real.log s →\n      ∀ (q : ι → ι → ℝ),\n        1 / s ^ 48 ∈ Set.Ioo 0 1 →\n          (∀ (i j : ι), q i j ∈ Set.Icc 0 1) →\n            (∀ (i : ι), q i i = 0) →\n              ↑(Fintype.card ι) = s ^ 96 →\n                UpperTailResearch.matrixCost (1 / s ^ 48) q ≤ 320 * s ^ 64 * Real.log s →\n                  ∀ (i : ι), UpperTailResearch.degree (UpperTailResearch.residual s q) i ≤ 128 * s ^ 64",
+      "deps": [
+        "UpperTailResearch.cut",
+        "UpperTailResearch.cut_low_le",
+        "UpperTailResearch.degree",
+        "UpperTailResearch.mass",
+        "UpperTailResearch.matrixCost",
+        "UpperTailResearch.medium_mass_budget",
+        "UpperTailResearch.residual",
+        "UpperTailResearch.row_cut_budget"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.residual_energy_budget",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (s : ℝ),\n  1280 ≤ s →\n    1 ≤ Real.log s →\n      Real.log s ≤ s →\n        ∀ (q : ι → ι → ℝ),\n          1 / s ^ 48 ∈ Set.Ioo 0 1 →\n            (∀ (i j : ι), q i j ∈ Set.Icc 0 1) →\n              (∀ (i : ι), q i i = 0) →\n                UpperTailResearch.matrixCost (1 / s ^ 48) q ≤ 320 * s ^ 64 * Real.log s →\n                  UpperTailResearch.energy (UpperTailResearch.residual s q) ≤ (4 * s ^ 32) ^ 2",
+      "deps": [
+        "UpperTailResearch.cut",
+        "UpperTailResearch.cut_energy_mass",
+        "UpperTailResearch.energy",
+        "UpperTailResearch.energy_cut_add_low",
+        "UpperTailResearch.hiPart",
+        "UpperTailResearch.high_mass_budget",
+        "UpperTailResearch.loPart",
+        "UpperTailResearch.low_energy_budget",
+        "UpperTailResearch.mass",
+        "UpperTailResearch.matrixCost",
+        "UpperTailResearch.residual"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.residual_nonneg",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [Fintype ι] [DecidableEq ι] (s : ℝ) (q : ι → ι → ℝ),\n  (∀ (i j : ι), 0 ≤ q i j) → ∀ (i j : ι), 0 ≤ UpperTailResearch.residual s q i j",
+      "deps": [
+        "UpperTailResearch.cut_nonneg",
+        "UpperTailResearch.hiPart",
+        "UpperTailResearch.loPart",
+        "UpperTailResearch.low_nonneg",
+        "UpperTailResearch.residual"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.residual_symm",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [Fintype ι] [DecidableEq ι] (s : ℝ) (q : ι → ι → ℝ),\n  (∀ (i j : ι), q i j = q j i) → ∀ (i j : ι), UpperTailResearch.residual s q i j = UpperTailResearch.residual s q j i",
+      "deps": [
+        "UpperTailResearch.residual"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.root_false",
+      "kind": "theorem",
+      "statement": "¬UpperTailResearch.Model.Claim",
+      "deps": [
+        "UpperTailResearch.K23",
+        "UpperTailResearch.K23_edge_count",
+        "UpperTailResearch.K23_fraction_ge",
+        "UpperTailResearch.K23_max_degree",
+        "UpperTailResearch.K23_strict_balance",
+        "UpperTailResearch.Model.Claim",
+        "UpperTailResearch.Model.StrictlyBalanced",
+        "UpperTailResearch.Model.fractionalIndependence",
+        "UpperTailResearch.Model.upperTail",
+        "UpperTailResearch.Model.variationalCost",
+        "UpperTailResearch.instDecidableRelFinOfNatNatAdjK23",
+        "UpperTailResearch.pfun",
+        "UpperTailResearch.pfun_at_power",
+        "UpperTailResearch.pfun_bounds",
+        "UpperTailResearch.pfun_first_limit",
+        "UpperTailResearch.pfun_second_limit",
+        "UpperTailResearch.scalar_log_bounds",
+        "UpperTailResearch.tail_log_bound",
+        "UpperTailResearch.variational_lower"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.row_cut_budget",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] (q : ι → ι → ℝ) (t : ℝ),\n  0 ≤ t →\n    (∀ (i j : ι), 0 ≤ q i j) →\n      ∀ (i : ι),\n        UpperTailResearch.degree q i ≤ 2 * UpperTailResearch.mass (UpperTailResearch.cut q t) + ↑(Fintype.card ι) * t",
+      "deps": [
+        "UpperTailResearch.cut",
+        "UpperTailResearch.cut_nonneg",
+        "UpperTailResearch.degree",
+        "UpperTailResearch.degree_nonneg",
+        "UpperTailResearch.mass"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.scalar_log_bounds",
+      "kind": "theorem",
+      "statement": "∀ (s : ℝ), 1000000 ≤ s → 1 ≤ Real.log s ∧ Real.log s ≤ s",
+      "deps": []
+    },
+    {
+      "id": "UpperTailResearch.scalar_parameter_prob",
+      "kind": "theorem",
+      "statement": "∀ (s : ℝ), 2 ≤ s → 1 / s ^ 48 ∈ Set.Ioo 0 1",
+      "deps": []
+    },
+    {
+      "id": "UpperTailResearch.scalar_small_p",
+      "kind": "theorem",
+      "statement": "∀ (s : ℝ), 2 ≤ s → 128 * (1 / s ^ 48) ^ 6 ≤ 1",
+      "deps": []
+    },
+    {
+      "id": "UpperTailResearch.sixEdges",
+      "kind": "def",
+      "statement": "Finset (Sym2 (Fin 5))",
+      "deps": []
+    },
+    {
+      "id": "UpperTailResearch.sixEdges_card",
+      "kind": "theorem",
+      "statement": "UpperTailResearch.sixEdges.card = 6",
+      "deps": [
+        "UpperTailResearch.sixEdges"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.sixWeight",
+      "kind": "def",
+      "statement": "{ι : Type u_1} → (ι → ι → ℝ) → (Fin 5 → ι) → ℝ",
+      "deps": []
+    },
+    {
+      "id": "UpperTailResearch.sum_background",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] (q : ι → ι → ℝ) (p : ℝ),\n  ∑ i, ∑ j, UpperTailResearch.background q p i j = 2 * p * ↑(Fintype.card ι) * ∑ i, UpperTailResearch.degree q i",
+      "deps": [
+        "UpperTailResearch.background",
+        "UpperTailResearch.degree"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.sum_background_square",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] (q : ι → ι → ℝ) (p : ℝ),\n  ∑ i, ∑ j, UpperTailResearch.background q p i j ^ 2 ≤\n    4 * p ^ 2 * ↑(Fintype.card ι) * ∑ i, UpperTailResearch.degree q i ^ 2",
+      "deps": [
+        "UpperTailResearch.background",
+        "UpperTailResearch.background_square_point",
+        "UpperTailResearch.degree"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.sum_background_square_codegree",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] (q : ι → ι → ℝ),\n  (∀ (i j : ι), 0 ≤ q i j) →\n    (∀ (i j : ι), q i j = q j i) →\n      ∀ (p F D : ℝ),\n        0 ≤ F →\n          0 ≤ D →\n            UpperTailResearch.energy q ≤ F ^ 2 →\n              (∀ (i : ι), UpperTailResearch.degree q i ≤ D) →\n                ∑ i, ∑ j, UpperTailResearch.background q p i j ^ 2 * UpperTailResearch.codegree q q i j ≤\n                  4 * p ^ 2 * D * F * ∑ i, UpperTailResearch.degree q i ^ 2",
+      "deps": [
+        "UpperTailResearch.background",
+        "UpperTailResearch.background_square_point",
+        "UpperTailResearch.codegree",
+        "UpperTailResearch.codegree_nonneg",
+        "UpperTailResearch.degree",
+        "UpperTailResearch.energy",
+        "UpperTailResearch.mixed_degree_codegree",
+        "UpperTailResearch.sum_second_codegree"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.sum_codegree",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] (q : ι → ι → ℝ),\n  (∀ (i j : ι), q i j = q j i) → ∑ i, ∑ j, UpperTailResearch.codegree q q i j = ∑ i, UpperTailResearch.degree q i ^ 2",
+      "deps": [
+        "UpperTailResearch.codegree",
+        "UpperTailResearch.degree",
+        "UpperTailResearch.sum_codegree_row"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.sum_codegree_row",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] (q : ι → ι → ℝ),\n  (∀ (i j : ι), q i j = q j i) →\n    ∀ (i : ι), ∑ j, UpperTailResearch.codegree q q i j = ∑ k, q i k * UpperTailResearch.degree q k",
+      "deps": [
+        "UpperTailResearch.codegree",
+        "UpperTailResearch.degree"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.sum_cube_bound",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] (a : ι → ι → ℝ) (M : ℝ),\n  (∀ (i j : ι), a i j ≤ M) → ∑ i, ∑ j, a i j ^ 3 ≤ M * ∑ i, ∑ j, a i j ^ 2",
+      "deps": [
+        "UpperTailResearch.sum_product_bound"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.sum_degree_bound",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] (q : ι → ι → ℝ),\n  (∀ (i j : ι), 0 ≤ q i j) →\n    ∀ (F : ℝ), 0 ≤ F → UpperTailResearch.energy q ≤ F ^ 2 → ∑ i, UpperTailResearch.degree q i ≤ ↑(Fintype.card ι) * F",
+      "deps": [
+        "UpperTailResearch.degree",
+        "UpperTailResearch.degree_square_sum",
+        "UpperTailResearch.energy"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.sum_fin_function_succ",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] (k : ℕ) (F : (Fin (k + 1) → ι) → ℝ),\n  ∑ f, F f = ∑ x, ∑ g, F (Fin.cons x g)",
+      "deps": []
+    },
+    {
+      "id": "UpperTailResearch.sum_product_bound",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] (a b : ι → ι → ℝ) (M : ℝ),\n  (∀ (i j : ι), a i j ≤ M) → (∀ (i j : ι), 0 ≤ b i j) → ∑ i, ∑ j, a i j * b i j ≤ M * ∑ i, ∑ j, b i j",
+      "deps": []
+    },
+    {
+      "id": "UpperTailResearch.sum_second_codegree",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] (q : ι → ι → ℝ) (a : ι → ℝ),\n  ∑ i, ∑ j, a j * UpperTailResearch.codegree q q i j = ∑ i, ∑ j, a i * UpperTailResearch.codegree q q i j",
+      "deps": [
+        "UpperTailResearch.codegree",
+        "UpperTailResearch.codegree_symm"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.tail_block_lower",
+      "kind": "theorem",
+      "statement": "∀ (u : ℕ),\n  1000000 ≤ u →\n    (1 / (32 * (2 * ↑u) ^ 64)) ^ (4 * (2 * u) ^ 64 + 2) ≤\n      UpperTailResearch.Model.upperTail UpperTailResearch.K23 ((2 * u) ^ 96) (1 / (2 * ↑u) ^ 48) 127",
+      "deps": [
+        "UpperTailResearch.BlockSystem",
+        "UpperTailResearch.BlockSystem.commonEvent",
+        "UpperTailResearch.BlockSystem.commonEvent_lower",
+        "UpperTailResearch.BlockSystem.of_card_le",
+        "UpperTailResearch.K23",
+        "UpperTailResearch.K23_edge_count",
+        "UpperTailResearch.Model.upperTail",
+        "UpperTailResearch.block_base_lower",
+        "UpperTailResearch.block_card_budget",
+        "UpperTailResearch.commonEvent_in_tail",
+        "UpperTailResearch.common_threshold_lower",
+        "UpperTailResearch.scalar_parameter_prob",
+        "UpperTailResearch.upperTail_eq_measure"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.tail_log_bound",
+      "kind": "theorem",
+      "statement": "∀ (u : ℕ),\n  1000000 ≤ u →\n    -Real.log (UpperTailResearch.Model.upperTail UpperTailResearch.K23 ((2 * u) ^ 96) (1 / (2 * ↑u) ^ 48) 127) ≤\n      280 * (2 * ↑u) ^ 64 * Real.log (2 * ↑u)",
+      "deps": [
+        "UpperTailResearch.K23",
+        "UpperTailResearch.Model.upperTail",
+        "UpperTailResearch.block_log_upper",
+        "UpperTailResearch.tail_block_lower"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.third_moment_energy",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] (q : ι → ι → ℝ),\n  (∀ (i j : ι), 0 ≤ q i j) → ∀ (K : ℝ), 0 ≤ K → UpperTailResearch.energy q ≤ K ^ 2 → ∑ i, ∑ j, q i j ^ 3 ≤ K ^ 3",
+      "deps": [
+        "UpperTailResearch.energy",
+        "UpperTailResearch.entry_square_le_energy"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.uniform_injection_bound",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (s : ℝ),\n  1000000 ≤ s →\n    1 ≤ Real.log s →\n      Real.log s ≤ s →\n        ∀ (q : ι → ι → ℝ),\n          1 / s ^ 48 ∈ Set.Ioo 0 1 →\n            (∀ (i j : ι), q i j ∈ Set.Icc 0 1) →\n              (∀ (i : ι), q i i = 0) →\n                (∀ (i j : ι), q i j = q j i) →\n                  ↑(Fintype.card ι) = s ^ 96 →\n                    UpperTailResearch.matrixCost (1 / s ^ 48) q ≤ 320 * s ^ 64 * Real.log s →\n                      UpperTailResearch.injectionCopies q ≤ 119 * s ^ 192",
+      "deps": [
+        "UpperTailResearch.background",
+        "UpperTailResearch.backgroundError",
+        "UpperTailResearch.background_cubic_bound",
+        "UpperTailResearch.background_error_budget",
+        "UpperTailResearch.codegree",
+        "UpperTailResearch.codegree_background",
+        "UpperTailResearch.codegree_nonneg",
+        "UpperTailResearch.degree",
+        "UpperTailResearch.energy",
+        "UpperTailResearch.injectionCopies",
+        "UpperTailResearch.injection_le_codegree",
+        "UpperTailResearch.matrixCost",
+        "UpperTailResearch.residual",
+        "UpperTailResearch.residual_background",
+        "UpperTailResearch.residual_core_budget",
+        "UpperTailResearch.residual_degree_budget",
+        "UpperTailResearch.residual_energy_budget",
+        "UpperTailResearch.residual_nonneg",
+        "UpperTailResearch.residual_symm"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.unordered_ordered_sum",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : LinearOrder ι] (f : Sym2 ι → ℝ),\n  2 * ∑ e ∈ ⊤.edgeFinset, f e = ∑ i, ∑ j, if i = j then 0 else f s(i, j)",
+      "deps": []
+    },
+    {
+      "id": "UpperTailResearch.upperTail_eq_measure",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (p : ↑unitInterval) (δ : ℝ),\n  UpperTailResearch.Model.upperTail UpperTailResearch.K23 n (↑p) δ =\n    (SimpleGraph.binomialRandom (Fin n) p).real\n      {G | (1 + δ) * ↑n ^ 5 * ↑p ^ UpperTailResearch.K23.edgeSet.ncard ≤ ↑(G.labelledCopyCount UpperTailResearch.K23)}",
+      "deps": [
+        "UpperTailResearch.K23",
+        "UpperTailResearch.Model.upperTail",
+        "UpperTailResearch.binomial_real_finset"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.variational_lower",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ),\n  1000000 ≤ s →\n    320 * ↑s ^ 64 * Real.log ↑s ≤\n      UpperTailResearch.Model.variationalCost UpperTailResearch.K23 (s ^ 96) (1 / ↑s ^ 48) (1905 / 16)",
+      "deps": [
+        "UpperTailResearch.K23",
+        "UpperTailResearch.Model.entropyCost",
+        "UpperTailResearch.Model.variationalCost",
+        "UpperTailResearch.Model.weightedCopies",
+        "UpperTailResearch.falling_threshold_lower",
+        "UpperTailResearch.injectionCopies",
+        "UpperTailResearch.matrixCost",
+        "UpperTailResearch.matrixCost_eq_canonical",
+        "UpperTailResearch.qMatrix",
+        "UpperTailResearch.qMatrix_bounds",
+        "UpperTailResearch.qMatrix_diag",
+        "UpperTailResearch.qMatrix_symm",
+        "UpperTailResearch.scalar_log_bounds",
+        "UpperTailResearch.scalar_parameter_prob",
+        "UpperTailResearch.scalar_small_p",
+        "UpperTailResearch.uniform_injection_bound",
+        "UpperTailResearch.weightedCopies_constant",
+        "UpperTailResearch.weightedCopies_matrix"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.weightedCopies_constant",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (p : ℝ),\n  (UpperTailResearch.Model.weightedCopies UpperTailResearch.K23 fun x => p) = ↑(n.descFactorial 5) * p ^ 6",
+      "deps": [
+        "UpperTailResearch.K23",
+        "UpperTailResearch.Model.weightedCopies",
+        "UpperTailResearch.sixEdges",
+        "UpperTailResearch.sixEdges_card",
+        "UpperTailResearch.weightedCopies_sixEdges"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.weightedCopies_matrix",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (q : Sym2 (Fin n) → ℝ),\n  UpperTailResearch.Model.weightedCopies UpperTailResearch.K23 q =\n    UpperTailResearch.injectionCopies (UpperTailResearch.qMatrix q)",
+      "deps": [
+        "UpperTailResearch.K23",
+        "UpperTailResearch.Model.weightedCopies",
+        "UpperTailResearch.injectionCopies",
+        "UpperTailResearch.qMatrix",
+        "UpperTailResearch.sixEdges",
+        "UpperTailResearch.sixWeight",
+        "UpperTailResearch.weightedCopies_sixEdges"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.weightedCopies_sixEdges",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (q : Sym2 (Fin n) → ℝ),\n  UpperTailResearch.Model.weightedCopies UpperTailResearch.K23 q =\n    ∑ f, ∏ e ∈ UpperTailResearch.sixEdges, q (Sym2.map (⇑f) e)",
+      "deps": [
+        "UpperTailResearch.K23",
+        "UpperTailResearch.K23_edges",
+        "UpperTailResearch.Model.weightedCopies",
+        "UpperTailResearch.sixEdges"
+      ]
+    },
+    {
+      "id": "UpperTailResearch.young_cube",
+      "kind": "theorem",
+      "statement": "∀ (a b : ℝ), 0 ≤ a → 0 ≤ b → (a + b) ^ 3 ≤ 17 / 16 * a ^ 3 + 275000 * b ^ 3",
+      "deps": []
+    }
+  ],
+  "premises": [
+    "AddCommGroup",
+    "AddCommGroup.toAddCommMonoid",
+    "AddCommGroup.toAddGroup",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid",
+    "AddCommMonoid.toAddCommSemigroup",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.addLeftReflectLE_of_addLeftMono",
+    "AddGroup.existsAddOfLE",
+    "AddGroup.toOrderedSub",
+    "AddGroup.toSubNegMonoid",
+    "AddGroup.toSubtractionMonoid",
+    "AddGroupWithOne",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoid.toNSMul",
+    "AddMonoidWithOne",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "Algebra.id",
+    "Algebra.to_smulCommClass",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "AntitoneOn",
+    "Asymptotics.IsLittleO.tendsto_div_nhds_zero",
+    "BddAbove",
+    "Bool",
+    "Bool.false",
+    "Bool.true",
+    "BooleanAlgebra.toCompl",
+    "BooleanAlgebra.toTop",
+    "BoundedOrder.toOrderBot",
+    "BoundedOrder.toOrderTop",
+    "CategoryTheory.CountableCategory.countableObj",
+    "CategoryTheory.instCountableCategoryOfFinCategory",
+    "CategoryTheory.instFinCategoryOfFintypeOfIsThin",
+    "CharP.cast_eq_zero",
+    "CharP.ofCharZero",
+    "Classical.choice",
+    "Classical.not_not._simp_2",
+    "Classical.or_iff_not_imp_left",
+    "Classical.propDecidable",
+    "CommGroupWithZero",
+    "CommGroupWithZero.toDivisionCommMonoid",
+    "CommGroupWithZero.toGroupWithZero",
+    "CommMagma.toMul",
+    "CommMonoid.toMonoid",
+    "CommRing.toCommSemiring",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemiring.toCommMonoid",
+    "CommSemiring.toSemiring",
+    "Compl.compl",
+    "CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra",
+    "CompleteBooleanAlgebra.toBooleanAlgebra",
+    "CompleteBooleanAlgebra.toCompleteLattice",
+    "CompleteLattice.toBoundedOrder",
+    "CompleteLattice.toCompletePartialOrder",
+    "CompleteLattice.toLattice",
+    "CompletePartialOrder.toOrderBot",
+    "CompletePartialOrder.toPartialOrder",
+    "ConditionallyCompleteLattice.toLattice",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ContinuousAt.continuousWithinAt",
+    "ContinuousOn",
+    "ContinuousSMul",
+    "DFunLike.coe",
+    "DFunLike.coe_injective",
+    "DFunLike.ext",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "Decidable.not_and_iff_not_or_not'",
+    "DecidableEq",
+    "DecidablePred",
+    "DecidableRel",
+    "DenselyNormedField.toNontriviallyNormedField",
+    "DifferentiableAt.differentiableWithinAt",
+    "Disjoint",
+    "Distrib.leftDistribClass",
+    "Distrib.rightDistribClass",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DistribMulAction.toDistribSMul",
+    "DistribSMul.toSMulZeroClass",
+    "DivInvMonoid.toDiv",
+    "DivInvMonoid.toInv",
+    "DivInvMonoid.toMonoid",
+    "DivInvMonoid.toZPow",
+    "DivInvOneMonoid.toInvOneClass",
+    "DivisionCommMonoid.toDivisionMonoid",
+    "DivisionMonoid.toDivInvMonoid",
+    "DivisionMonoid.toDivInvOneMonoid",
+    "DivisionRing.toDivInvMonoid",
+    "DivisionRing.toDivisionSemiring",
+    "DivisionRing.toRing",
+    "DivisionSemiring.toGroupWithZero",
+    "DivisionSemiring.toSemiring",
+    "ENNReal",
+    "ENNReal.instAdd",
+    "ENNReal.instAddCommMonoid",
+    "ENNReal.instAddCommMonoidWithOne",
+    "ENNReal.instCommSemiring",
+    "ENNReal.instDistribMulActionNNReal",
+    "ENNReal.instOne",
+    "ENNReal.instSMulNNRealOfMulAction",
+    "ENNReal.instZero",
+    "ENNReal.ofNNReal",
+    "ENNReal.smul_one",
+    "ENNReal.toReal",
+    "ENNReal.toReal_mul",
+    "ENNReal.toReal_pow",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.casesOn",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Equiv",
+    "Equiv.Perm",
+    "Equiv.ext",
+    "Equiv.injective",
+    "Equiv.instEquivLike",
+    "Equiv.instFintype",
+    "Equiv.sum_comp",
+    "Equiv.symm",
+    "EquivLike.toFunLike",
+    "Even.pow_nonneg",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Field.toCommRing",
+    "Field.toDivisionRing",
+    "Field.toSemifield",
+    "Filter",
+    "Filter.Eventually",
+    "Filter.EventuallyEq",
+    "Filter.Tendsto",
+    "Filter.Tendsto.comp",
+    "Filter.Tendsto.congr'",
+    "Filter.atTop",
+    "Filter.eventually_atTop",
+    "Filter.eventually_ge_atTop",
+    "Filter.mp_mem",
+    "Filter.univ_mem'",
+    "Fin",
+    "Fin.cons",
+    "Fin.consEquiv",
+    "Fin.cons_one",
+    "Fin.cons_zero",
+    "Fin.fintype",
+    "Fin.instLinearOrder",
+    "Fin.instOfNat",
+    "Fin.instUnique",
+    "Fin.instUnique._proof_1",
+    "Fin.mk",
+    "Fin.prod_univ_succ",
+    "Fin.succ",
+    "Fin.sum_univ_succ",
+    "Fin.val",
+    "Finite",
+    "Finite.of_fintype",
+    "Finite.to_countable",
+    "Finset",
+    "Finset.Nonempty",
+    "Finset.booleanAlgebra",
+    "Finset.card",
+    "Finset.card_map",
+    "Finset.card_sdiff_of_subset",
+    "Finset.card_singleton",
+    "Finset.coe_filter",
+    "Finset.coe_injective",
+    "Finset.coe_univ",
+    "Finset.cons",
+    "Finset.decidableEq",
+    "Finset.decidableMem",
+    "Finset.decidableMem'",
+    "Finset.decidableNonempty",
+    "Finset.empty",
+    "Finset.ext",
+    "Finset.filter",
+    "Finset.filter.congr_simp",
+    "Finset.filter_congr",
+    "Finset.filter_mem_eq_of_subset",
+    "Finset.instEmptyCollection",
+    "Finset.instInsert",
+    "Finset.instInter",
+    "Finset.instLawfulSingleton",
+    "Finset.instPartialOrder",
+    "Finset.instSDiff",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.map",
+    "Finset.mem_coe",
+    "Finset.mem_compl._simp_1",
+    "Finset.mem_filter",
+    "Finset.mem_filter._simp_1",
+    "Finset.mem_insert._simp_1",
+    "Finset.mem_map",
+    "Finset.mem_offDiag",
+    "Finset.mem_powerset",
+    "Finset.mem_sdiff._simp_1",
+    "Finset.mem_singleton._simp_1",
+    "Finset.mem_univ",
+    "Finset.mem_univ._simp_1",
+    "Finset.mk",
+    "Finset.mk_cons",
+    "Finset.mk_zero",
+    "Finset.mul_sum",
+    "Finset.offDiag",
+    "Finset.powerset",
+    "Finset.prod",
+    "Finset.prod_congr",
+    "Finset.prod_const",
+    "Finset.prod_insert",
+    "Finset.prod_ite",
+    "Finset.prod_singleton",
+    "Finset.single_le_sum",
+    "Finset.subset_univ",
+    "Finset.subset_univ._simp_1",
+    "Finset.sum",
+    "Finset.sum_add_distrib",
+    "Finset.sum_comm",
+    "Finset.sum_congr",
+    "Finset.sum_cons",
+    "Finset.sum_const",
+    "Finset.sum_const_zero",
+    "Finset.sum_filter",
+    "Finset.sum_ite_eq",
+    "Finset.sum_ite_mem",
+    "Finset.sum_le_sum",
+    "Finset.sum_le_sum_of_subset_of_nonneg",
+    "Finset.sum_map",
+    "Finset.sum_mul",
+    "Finset.sum_mul_sq_le_sq_mul_sq",
+    "Finset.sum_mul_sum",
+    "Finset.sum_nonneg",
+    "Finset.sum_sym2_filter_not_isDiag",
+    "Finset.sym2",
+    "Finset.sym2_univ",
+    "Finset.univ",
+    "Finset.univ_inter",
+    "Finset.univ_unique",
+    "Fintype",
+    "Fintype.card",
+    "Fintype.card_embedding_eq",
+    "Fintype.card_fin",
+    "Fintype.card_fun",
+    "Fintype.card_perm",
+    "Fintype.card_prod",
+    "Fintype.card_sum",
+    "Fintype.complete",
+    "Fintype.decidableForallFintype",
+    "Fintype.decidableInjectiveFintype",
+    "Fintype.elems",
+    "Fintype.sum_pow",
+    "Fintype.sum_prod_type",
+    "FloorRing.toFloorSemiring",
+    "FloorSemiring.instCharZero",
+    "Function.Embedding",
+    "Function.Embedding.fintype",
+    "Function.Embedding.injective",
+    "Function.Embedding.mk",
+    "Function.Embedding.nonempty_of_card_le",
+    "Function.Injective",
+    "Function.Injective.comp",
+    "Function.Injective.ne",
+    "Function.Injective.sumElim",
+    "Function.comp",
+    "Function.hasSMul",
+    "Function.instFunLikeEmbedding",
+    "GroupWithZero",
+    "GroupWithZero.toDivInvMonoid",
+    "GroupWithZero.toDivisionMonoid",
+    "GroupWithZero.toMonoidWithZero",
+    "GroupWithZero.toNontrivial",
+    "HAdd.hAdd",
+    "HDiv.hDiv",
+    "HEq",
+    "HEq.casesOn",
+    "HEq.refl",
+    "HMod.hMod",
+    "HMul",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSMul.hSMul",
+    "HSub",
+    "HSub.hSub",
+    "HasDerivAt",
+    "HasDerivAt.add",
+    "HasDerivAt.continuousAt",
+    "HasDerivAt.deriv",
+    "HasDerivAt.differentiableAt",
+    "HasDerivAt.div_const",
+    "HasDerivAt.neg",
+    "HasDerivAt.pow",
+    "HasDerivAt.sub",
+    "HasDerivAt.sub_const",
+    "HasDistribNeg.toInvolutiveNeg",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.of_eq",
+    "InfSet.sInf",
+    "InnerProductSpace.toNormedSpace",
+    "Insert.insert",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.decLe",
+    "Int.instAdd",
+    "Int.instDecidableEq",
+    "Int.instLEInt",
+    "Int.instMax",
+    "Int.instMul",
+    "Int.instNegInt",
+    "Int.instSub",
+    "Int.max_def",
+    "Int.mul",
+    "Int.natCast_add",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "Inter.inter",
+    "Inv.inv",
+    "InvOneClass.toInv",
+    "InvOneClass.toOne",
+    "IsBoundedSMul.continuousSMul",
+    "IsCancelMulZero.toIsLeftCancelMulZero",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsModuleTopology.toContinuousSMul",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsOrderedModule.toPosSMulMono",
+    "IsOrderedRing.toMulPosMono",
+    "IsOrderedRing.toPosMulMono",
+    "IsOrderedRing.toZeroLEOneClass",
+    "IsRightCancelAdd.addRightReflectLE_of_addRightReflectLT",
+    "IsRightCancelAdd.addRightStrictMono_of_addRightMono",
+    "IsScalarTower.right",
+    "IsStrictOrderedRing.toIsOrderedRing",
+    "IsStrictOrderedRing.toMulPosStrictMono",
+    "IsStrictOrderedRing.toPosMulStrictMono",
+    "IsStrictOrderedRing.toZeroLEOneClass",
+    "IsTopologicalRing.toIsTopologicalSemiring",
+    "IsTopologicalSemiring.toIsModuleTopology",
+    "LE.le",
+    "LE.le.trans",
+    "LT.lt",
+    "LT.lt.le",
+    "LT.lt.ne",
+    "Lattice.toSemilatticeInf",
+    "Lattice.toSemilatticeSup",
+    "LawfulSingleton.insert_empty_eq",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_max",
+    "Lean.Omega.Int.ofNat_mul_nonneg",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "Left.neg_nonpos_iff._simp_1",
+    "LinearOrder",
+    "LinearOrder.toDecidableEq",
+    "LinearOrder.toDecidableLT",
+    "LinearOrder.toMax",
+    "LinearOrder.toMin",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "LinearOrderedCommMonoidWithZero.toPosMulStrictMono",
+    "List",
+    "List.Mem",
+    "List.Mem.casesOn",
+    "List.Mem.head",
+    "List.Mem.tail",
+    "List.Sublist",
+    "List.all",
+    "List.all_eq_true",
+    "List.cons",
+    "List.cons.noConfusion",
+    "List.ctorIdx",
+    "List.decidableBAll",
+    "List.filter",
+    "List.filter_sublist",
+    "List.finRange",
+    "List.finRange_succ",
+    "List.finRange_zero",
+    "List.instMembership",
+    "List.map",
+    "List.map_cons",
+    "List.map_nil",
+    "List.mem_finRange",
+    "List.mem_sublists",
+    "List.nil",
+    "List.nodup_finRange",
+    "List.sublists",
+    "List.toFinset",
+    "List.toFinset_cons",
+    "List.toFinset_filter",
+    "List.toFinset_finRange",
+    "Mathlib.Meta.Finset.univ_eq_elems",
+    "Mathlib.Meta.NormNum.Finset.prod_empty",
+    "Mathlib.Meta.NormNum.Finset.sum_empty",
+    "Mathlib.Meta.NormNum.IsInt.neg_to_eq",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_isRat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNNRat.den_nz",
+    "Mathlib.Meta.NormNum.IsNNRat.of_raw",
+    "Mathlib.Meta.NormNum.IsNNRat.to_eq",
+    "Mathlib.Meta.NormNum.IsNNRat.to_isNat",
+    "Mathlib.Meta.NormNum.IsNNRat.to_isRat",
+    "Mathlib.Meta.NormNum.IsNNRat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.raw_refl",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_isNNRat",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit0",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit1",
+    "Mathlib.Meta.NormNum.IsNatPowT.run",
+    "Mathlib.Meta.NormNum.IsNatPowT.trans",
+    "Mathlib.Meta.NormNum.IsRat.den_nz",
+    "Mathlib.Meta.NormNum.IsRat.neg_to_eq",
+    "Mathlib.Meta.NormNum.IsRat.of_raw",
+    "Mathlib.Meta.NormNum.IsRat.to_isInt",
+    "Mathlib.Meta.NormNum.IsRat.to_isNNRat",
+    "Mathlib.Meta.NormNum.IsRat.to_raw_eq",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne'",
+    "Mathlib.Meta.NormNum.instAtLeastTwo",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isInt_sub",
+    "Mathlib.Meta.NormNum.isNNRat_add",
+    "Mathlib.Meta.NormNum.isNNRat_div",
+    "Mathlib.Meta.NormNum.isNNRat_divNat",
+    "Mathlib.Meta.NormNum.isNNRat_inv_pos",
+    "Mathlib.Meta.NormNum.isNNRat_lt_true",
+    "Mathlib.Meta.NormNum.isNNRat_mul",
+    "Mathlib.Meta.NormNum.isNNRat_nnratCast",
+    "Mathlib.Meta.NormNum.isNNRat_ofScientific_of_true",
+    "Mathlib.Meta.NormNum.isNNRat_pow",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_eq_false",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_le_false",
+    "Mathlib.Meta.NormNum.isNat_le_true",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_natCast",
+    "Mathlib.Meta.NormNum.isNat_natMod",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.NormNum.isNat_pow",
+    "Mathlib.Meta.NormNum.isRat_add",
+    "Mathlib.Meta.NormNum.isRat_div",
+    "Mathlib.Meta.NormNum.isRat_le_true",
+    "Mathlib.Meta.NormNum.isRat_lt_true",
+    "Mathlib.Meta.NormNum.isRat_mul",
+    "Mathlib.Meta.NormNum.isRat_neg",
+    "Mathlib.Meta.NormNum.isRat_sub",
+    "Mathlib.Meta.NormNum.one_natPow",
+    "Mathlib.Meta.NormNum.zero_natPow",
+    "Mathlib.Meta.Positivity.div_nonneg_of_pos_of_nonneg",
+    "Mathlib.Meta.Positivity.nonneg_of_isNat",
+    "Mathlib.Meta.Positivity.pos_of_isNat",
+    "Mathlib.Tactic.CancelDenoms.add_subst",
+    "Mathlib.Tactic.CancelDenoms.derive_trans",
+    "Mathlib.Tactic.CancelDenoms.div_subst",
+    "Mathlib.Tactic.CancelDenoms.mul_subst",
+    "Mathlib.Tactic.CancelDenoms.neg_subst",
+    "Mathlib.Tactic.CancelDenoms.pow_subst",
+    "Mathlib.Tactic.CancelDenoms.sub_subst",
+    "Mathlib.Tactic.FieldSimp.NF.atom_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.cons",
+    "Mathlib.Tactic.FieldSimp.NF.cons_eq_div_of_eq_div",
+    "Mathlib.Tactic.FieldSimp.NF.cons_ne_zero",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval₁",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval₃",
+    "Mathlib.Tactic.FieldSimp.NF.eval",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_mul_eval",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_mul_eval_cons_neg",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_of_pow_eq_zero",
+    "Mathlib.Tactic.FieldSimp.NF.eval_mul_eval_cons",
+    "Mathlib.Tactic.FieldSimp.NF.eval_mul_eval_cons_zero",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₁",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₂",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₃",
+    "Mathlib.Tactic.FieldSimp.NF.one_div_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.one_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.pow_eq_eval",
+    "Mathlib.Tactic.FieldSimp.eq_div_of_eq_one_of_subst",
+    "Mathlib.Tactic.FieldSimp.eq_eq_cancel_eq",
+    "Mathlib.Tactic.FieldSimp.eq_mul_of_eq_eq_eq_mul",
+    "Mathlib.Tactic.FieldSimp.subst_add",
+    "Mathlib.Tactic.FieldSimp.subst_sub",
+    "Mathlib.Tactic.FieldSimp.zpow'",
+    "Mathlib.Tactic.FieldSimp.zpow'_ofNat",
+    "Mathlib.Tactic.FieldSimp.zpow'_one",
+    "Mathlib.Tactic.Linarith.add_lt_of_le_of_neg",
+    "Mathlib.Tactic.Linarith.add_lt_of_neg_of_le",
+    "Mathlib.Tactic.Linarith.add_neg",
+    "Mathlib.Tactic.Linarith.add_nonpos",
+    "Mathlib.Tactic.Linarith.eq_of_not_lt_of_not_gt",
+    "Mathlib.Tactic.Linarith.lt_irrefl",
+    "Mathlib.Tactic.Linarith.lt_of_eq_of_lt",
+    "Mathlib.Tactic.Linarith.lt_of_lt_of_eq",
+    "Mathlib.Tactic.Linarith.mul_eq",
+    "Mathlib.Tactic.Linarith.mul_neg",
+    "Mathlib.Tactic.Linarith.mul_nonpos",
+    "Mathlib.Tactic.Linarith.sub_neg_of_lt",
+    "Mathlib.Tactic.Linarith.sub_nonpos_of_le",
+    "Mathlib.Tactic.Linarith.without_one_mul",
+    "Mathlib.Tactic.Linarith.zero_lt_one",
+    "Mathlib.Tactic.Push.not_exists._simp_1",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.atom_pf'",
+    "Mathlib.Tactic.Ring.Common.coeff_one",
+    "Mathlib.Tactic.Ring.Common.const_pos",
+    "Mathlib.Tactic.Ring.Common.div_congr",
+    "Mathlib.Tactic.Ring.Common.div_pf",
+    "Mathlib.Tactic.Ring.Common.inv_congr",
+    "Mathlib.Tactic.Ring.Common.inv_mul",
+    "Mathlib.Tactic.Ring.Common.inv_single",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_atom",
+    "Mathlib.Tactic.Ring.Common.pow_bit0",
+    "Mathlib.Tactic.Ring.Common.pow_bit1",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_nat",
+    "Mathlib.Tactic.Ring.Common.pow_one",
+    "Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.Common.zero_pow",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Mathlib.Tactic.RingNF.add_assoc_rev",
+    "Mathlib.Tactic.RingNF.mul_assoc_rev",
+    "Mathlib.Tactic.RingNF.nat_rawCast_1",
+    "Matrix.cons_val_fin_one",
+    "Matrix.cons_val_succ",
+    "Matrix.cons_val_succ'",
+    "Matrix.vecCons",
+    "Matrix.vecEmpty",
+    "Max.max",
+    "Measurable",
+    "Measurable.forall",
+    "Measurable.fun_comp",
+    "Measurable.iff",
+    "MeasurableSet",
+    "MeasurableSingletonClass.mk",
+    "MeasurableSpace",
+    "MeasurableSpace.instCompleteLattice",
+    "MeasurableSpace.measurableSet_top._simp_1",
+    "MeasurableSpace.pi",
+    "MeasureTheory.IsZeroOrProbabilityMeasure.toIsFiniteMeasure",
+    "MeasureTheory.Measure",
+    "MeasureTheory.Measure.dirac",
+    "MeasureTheory.Measure.dirac.isProbabilityMeasure",
+    "MeasureTheory.Measure.dirac_apply'",
+    "MeasureTheory.Measure.infinitePi",
+    "MeasureTheory.Measure.infinitePi_eq_pi",
+    "MeasureTheory.Measure.instAdd",
+    "MeasureTheory.Measure.instFunLike",
+    "MeasureTheory.Measure.instMulAction",
+    "MeasureTheory.Measure.map",
+    "MeasureTheory.Measure.map_apply",
+    "MeasureTheory.Measure.pi",
+    "MeasureTheory.Measure.pi_pi_finset",
+    "MeasureTheory.Measure.real",
+    "MeasureTheory.instIsProbabilityMeasureHAddMeasureHSMulNNRealToNNRealSymm",
+    "MeasureTheory.instIsZeroOrProbabilityMeasureOfIsProbabilityMeasure",
+    "MeasureTheory.measureReal_iUnion_fintype",
+    "MeasureTheory.measureReal_mono",
+    "MeasureTheory.measure_ne_top",
+    "MeasureTheory.sum_measureReal_preimage_singleton",
+    "Membership.mem",
+    "Min.min",
+    "Module",
+    "Module.toDistribMulAction",
+    "Monoid.toMulAction",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MonoidWithZero.toMonoid",
+    "MonoidWithZero.toMulZeroOneClass",
+    "Mul",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulPosReflectLE.toMulPosReflectLT",
+    "MulPosStrictMono.toMulPosReflectLE",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toMul",
+    "MulZeroClass.toZero",
+    "MulZeroClass.zero_mul",
+    "MulZeroOneClass.toMulOneClass",
+    "MulZeroOneClass.toMulZeroClass",
+    "Multiset",
+    "Multiset.Nodup",
+    "Multiset.coe_nil",
+    "Multiset.cons",
+    "Multiset.cons_coe",
+    "Multiset.instMembership",
+    "Multiset.instZero",
+    "Multiset.nodup_cons",
+    "Multiset.nodup_zero",
+    "Multiset.ofList",
+    "NNRat",
+    "NNRat.divNat",
+    "NNRat.instCharZero",
+    "NNRat.instSemifield",
+    "NNRat.rawCast",
+    "NNRatCast.toOfScientific",
+    "NNReal",
+    "NNReal.instSemiring",
+    "NPow.toPow",
+    "NSMul.toSMul",
+    "Nat",
+    "Nat.AtLeastTwo",
+    "Nat.ble",
+    "Nat.card",
+    "Nat.card_eq_fintype_card",
+    "Nat.card_le_card_of_injective",
+    "Nat.card_prod",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_le._simp_1",
+    "Nat.cast_lt._simp_1",
+    "Nat.cast_mul",
+    "Nat.cast_mul._simp_1",
+    "Nat.cast_nonneg",
+    "Nat.cast_nonneg'",
+    "Nat.cast_one",
+    "Nat.cast_pos'",
+    "Nat.cast_pow",
+    "Nat.cast_sub",
+    "Nat.cast_zero",
+    "Nat.choose",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableExistsFin",
+    "Nat.decidableForallFin",
+    "Nat.descFactorial",
+    "Nat.factorial",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCharZero",
+    "Nat.instCommSemiring",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMax",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMonoidWithZero",
+    "Nat.instMulOneClass",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNoMaxOrder",
+    "Nat.instNontrivial",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemigroup",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.instSuccAddOrder",
+    "Nat.instZeroLEOneClass",
+    "Nat.le_of_lt",
+    "Nat.le_of_not_lt",
+    "Nat.le_refl",
+    "Nat.lt_of_not_le",
+    "Nat.lt_of_succ_lt_succ",
+    "Nat.mul",
+    "Nat.not_ofNat_le_one._simp_1",
+    "Nat.pow",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.sub_le",
+    "Nat.sub_mul",
+    "Nat.succ",
+    "Ne",
+    "Ne.symm",
+    "NeZero",
+    "NeZero.charZero_one",
+    "NeZero.one",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalCommRing.toNonUnitalCommSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalCommSemiring.toNonUnitalSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocCommSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocCommSemiring.toCommMagma",
+    "NonUnitalNonAssocRing.toHasDistribNeg",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toAddCommMonoid",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "NonUnitalNonAssocSemiring.toMulZeroClass",
+    "NonUnitalSemiring.toNonUnitalNonAssocSemiring",
+    "Nonempty",
+    "NontriviallyNormedField",
+    "NontriviallyNormedField.toNormedField",
+    "NormedAddCommGroup.toAddCommGroup",
+    "NormedAddCommGroup.toSeminormedAddCommGroup",
+    "NormedCommRing.toCommRing",
+    "NormedCommRing.toSeminormedCommRing",
+    "NormedDivisionRing.toDivisionRing",
+    "NormedDivisionRing.toNormedRing",
+    "NormedField.toField",
+    "NormedField.toNormedCommRing",
+    "NormedField.toNormedDivisionRing",
+    "NormedRing.toSeminormedRing",
+    "NormedSpace.toIsBoundedSMul",
+    "NormedSpace.toModule",
+    "Not",
+    "Not.intro",
+    "OMA.S_arxiv_2503_05311.StrictlyBalanced",
+    "OMA.S_arxiv_2503_05311.fractionalIndependence",
+    "OMA.S_arxiv_2503_05311.upperTail",
+    "OMA.S_arxiv_2503_05311.variationalCost",
+    "OfNat.ofNat",
+    "OfNat.ofNat_ne_zero._simp_1",
+    "OfScientific.ofScientific",
+    "One.toOfNat1",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Order.lt_two_iff._simp_1",
+    "OrderTop.toTop",
+    "Pairwise",
+    "PartialOrder",
+    "PartialOrder.toPreorder",
+    "Pi.instAdd",
+    "Pi.instFintype",
+    "Pi.instNeg",
+    "Pi.instOne",
+    "Pi.instPow",
+    "Pi.instSub",
+    "Pi.instSubsingleton",
+    "PosMulReflectLE.toPosMulReflectLT",
+    "PosMulStrictMono.toPosMulReflectLE",
+    "Preorder",
+    "Preorder.smallCategory",
+    "Preorder.subsingleton_hom",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "ProbabilityTheory.setBernoulli",
+    "ProbabilityTheory.setBernoulli_apply'",
+    "Prod",
+    "Prod.casesOn",
+    "Prod.ext",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.snd",
+    "Prop.countable",
+    "Prop.instMeasurableSpace",
+    "PseudoMetricSpace.toUniformSpace",
+    "RCLike.instStarModuleReal",
+    "RCLike.toInnerProductSpaceReal",
+    "RCLike.toNormedAlgebra",
+    "Rat.rawCast",
+    "Real",
+    "Real.commRing",
+    "Real.decidableEq",
+    "Real.decidableLE",
+    "Real.decidableLT",
+    "Real.denselyNormedField",
+    "Real.exp",
+    "Real.exp_one_lt_d9",
+    "Real.hasDerivAt_log",
+    "Real.instAdd",
+    "Real.instAddCommGroup",
+    "Real.instAddCommMonoid",
+    "Real.instAddCommSemigroup",
+    "Real.instAddGroup",
+    "Real.instAddLeftCancelSemigroup",
+    "Real.instAddMonoid",
+    "Real.instAddSemigroup",
+    "Real.instArchimedean",
+    "Real.instCommMonoid",
+    "Real.instCommSemiring",
+    "Real.instConditionallyCompleteLinearOrder",
+    "Real.instDivInvMonoid",
+    "Real.instDivisionRing",
+    "Real.instField",
+    "Real.instFloorRing",
+    "Real.instInfSet",
+    "Real.instInv",
+    "Real.instIsOrderedAddMonoid",
+    "Real.instIsOrderedRing",
+    "Real.instIsStrictOrderedRing",
+    "Real.instLE",
+    "Real.instLT",
+    "Real.instMax",
+    "Real.instMin",
+    "Real.instMonoid",
+    "Real.instMonoidWithZero",
+    "Real.instMul",
+    "Real.instNNRatCast",
+    "Real.instNatCast",
+    "Real.instNeg",
+    "Real.instNontrivial",
+    "Real.instOne",
+    "Real.instPow",
+    "Real.instPreorder",
+    "Real.instRCLike",
+    "Real.instRing",
+    "Real.instSemigroup",
+    "Real.instSemilatticeInf",
+    "Real.instSemilatticeSup",
+    "Real.instStarOrderedRing",
+    "Real.instSub",
+    "Real.instSupSet",
+    "Real.instZero",
+    "Real.instZeroLEOneClass",
+    "Real.le_log_iff_exp_le",
+    "Real.linearOrder",
+    "Real.log",
+    "Real.log_div",
+    "Real.log_inv",
+    "Real.log_le_log",
+    "Real.log_le_sub_one_of_pos",
+    "Real.log_mul",
+    "Real.log_one",
+    "Real.log_pow",
+    "Real.log_zero",
+    "Real.normedAddCommGroup",
+    "Real.normedCommRing",
+    "Real.normedField",
+    "Real.partialOrder",
+    "Real.pseudoMetricSpace",
+    "Real.rpow_add",
+    "Real.rpow_lt_one_of_one_lt_of_neg",
+    "Real.rpow_mul",
+    "Real.rpow_natCast",
+    "Real.rpow_neg_ofNat",
+    "Real.rpow_ofNat",
+    "Real.rpow_pos_of_pos",
+    "Real.rpow_sub",
+    "Real.semiring",
+    "RelHom.instFintype",
+    "RelHom.instFunLike",
+    "RelHom.mk",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "SDiff.sdiff",
+    "SMulZeroClass.toSMul",
+    "Semifield.toCommGroupWithZero",
+    "Semifield.toDivisionSemiring",
+    "Semigroup.toMul",
+    "SemilatticeInf.toPartialOrder",
+    "SemilatticeSup.toMax",
+    "SemilatticeSup.toPartialOrder",
+    "SeminormedAddCommGroup.toPseudoMetricSpace",
+    "SeminormedCommRing.toSeminormedRing",
+    "SeminormedRing.toPseudoMetricSpace",
+    "Semiring",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toModule",
+    "Semiring.toMonoid",
+    "Semiring.toMonoidWithZero",
+    "Semiring.toNonAssocSemiring",
+    "Set",
+    "Set.Elem",
+    "Set.Finite.measurableSet",
+    "Set.Icc",
+    "Set.Ioo",
+    "Set.Nonempty",
+    "Set.coe_toFinset",
+    "Set.decidableCompl",
+    "Set.disjoint_left",
+    "Set.ext",
+    "Set.iUnion",
+    "Set.indicator",
+    "Set.indicator_of_mem",
+    "Set.indicator_of_notMem",
+    "Set.instBoundedOrder",
+    "Set.instCompl",
+    "Set.instCompleteAtomicBooleanAlgebra",
+    "Set.instDistribLattice",
+    "Set.instLE",
+    "Set.instMeasurableSpace",
+    "Set.instMembership",
+    "Set.instSDiff",
+    "Set.instSingletonSet",
+    "Set.mem_Icc",
+    "Set.mem_Icc._simp_1",
+    "Set.mem_Ioo",
+    "Set.mem_Ioo._simp_1",
+    "Set.mem_compl_iff._simp_1",
+    "Set.mem_iUnion",
+    "Set.mem_pi",
+    "Set.mem_preimage",
+    "Set.mem_sdiff._simp_1",
+    "Set.mem_setOf_eq",
+    "Set.mem_singleton_iff",
+    "Set.mem_toFinset",
+    "Set.mem_toFinset._simp_1",
+    "Set.ncard",
+    "Set.ncard_coe_finset",
+    "Set.ncard_eq_toFinset_card'",
+    "Set.ofPred",
+    "Set.pi",
+    "Set.preimage",
+    "Set.toFinite",
+    "Set.toFinset",
+    "Set.toFinset_compl",
+    "Set.toFinset_nonempty",
+    "Set.univ",
+    "SetLike.coe",
+    "SetLike.instMembership",
+    "SimpleGraph",
+    "SimpleGraph.Adj",
+    "SimpleGraph.Copy",
+    "SimpleGraph.Copy.instFintypeOfSubtypeHomInjectiveCoe",
+    "SimpleGraph.Copy.instFunLike",
+    "SimpleGraph.Copy.mk",
+    "SimpleGraph.Hom",
+    "SimpleGraph.Subgraph",
+    "SimpleGraph.Subgraph.Adj",
+    "SimpleGraph.Subgraph.edgeSet",
+    "SimpleGraph.Subgraph.edgeSet_subset",
+    "SimpleGraph.Subgraph.ext",
+    "SimpleGraph.Subgraph.instPartialOrder",
+    "SimpleGraph.Subgraph.instTop",
+    "SimpleGraph.Subgraph.mem_verts_of_mem_edge",
+    "SimpleGraph.Subgraph.verts",
+    "SimpleGraph.Top.adjDecidable",
+    "SimpleGraph.adj_symm",
+    "SimpleGraph.binomialRandom",
+    "SimpleGraph.binomialRandom_eq_map",
+    "SimpleGraph.binomialRandom_singleton",
+    "SimpleGraph.coe_edgeFinset",
+    "SimpleGraph.completeAtomicBooleanAlgebra",
+    "SimpleGraph.decidableMemEdgeSet",
+    "SimpleGraph.edgeFinset",
+    "SimpleGraph.edgeFinset_top",
+    "SimpleGraph.edgeSet",
+    "SimpleGraph.edgeSet_fromEdgeSet",
+    "SimpleGraph.ext",
+    "SimpleGraph.fintypeEdgeSet",
+    "SimpleGraph.fromEdgeSet",
+    "SimpleGraph.instFinite",
+    "SimpleGraph.instIsProbabilityMeasureBinomialRandom",
+    "SimpleGraph.instMeasurableSpace",
+    "SimpleGraph.irrefl._simp_1",
+    "SimpleGraph.labelledCopyCount",
+    "SimpleGraph.maxDegree",
+    "SimpleGraph.measurable_adj",
+    "SimpleGraph.measurable_edgeSet",
+    "SimpleGraph.measurable_fromEdgeSet",
+    "SimpleGraph.mk",
+    "SimpleGraph.mk.congr_simp",
+    "SimpleGraph.ne_of_adj",
+    "Singleton.singleton",
+    "StarOrderedRing.toExistsAddOfLE",
+    "StarOrderedRing.toIsOrderedRing",
+    "Std.Irrefl",
+    "Std.Irrefl.mk",
+    "Std.Symm",
+    "Std.Symm.mk",
+    "Std.le_refl._simp_1",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toNeg",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "Subsingleton.elim",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Subtype.finite",
+    "Subtype.fintype",
+    "Subtype.mk",
+    "Subtype.val",
+    "Sum",
+    "Sum.ctorIdx",
+    "Sum.elim",
+    "Sum.inl",
+    "Sum.inl.inj",
+    "Sum.inr",
+    "Sum.inr.inj",
+    "SupSet.sSup",
+    "Sym2",
+    "Sym2.IsDiag",
+    "Sym2.IsDiag.decidablePred",
+    "Sym2.Mem.decidable",
+    "Sym2.decidablePred_mem_diagSet",
+    "Sym2.diagSet",
+    "Sym2.eq_iff",
+    "Sym2.eq_swap",
+    "Sym2.ind",
+    "Sym2.instDecidableEq",
+    "Sym2.instFintype",
+    "Sym2.instPartialOrder",
+    "Sym2.instSetLike",
+    "Sym2.map",
+    "Sym2.mem_diagSet._simp_1",
+    "Sym2.mk",
+    "Sym2.mk_isDiag_iff",
+    "Top.top",
+    "TopologicalSpace",
+    "Trans.trans",
+    "True",
+    "True.intro",
+    "UniformSpace.toTopologicalSpace",
+    "ZPow.toPow",
+    "Zero",
+    "Zero.ofOfNat0",
+    "Zero.toOfNat0",
+    "addRightReflectLE_of_addLeftReflectLE",
+    "add_assoc",
+    "add_le_add",
+    "add_mul",
+    "add_nonneg",
+    "add_pos'",
+    "add_pos_of_pos_of_nonneg",
+    "add_zero",
+    "and_false",
+    "and_iff_right_iff_imp._simp_1",
+    "and_iff_right_of_imp",
+    "and_self",
+    "and_true",
+    "antitoneOn_of_deriv_nonpos",
+    "binderNameHint",
+    "cast",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "congr_arg",
+    "congr_arg₂",
+    "congr_fun",
+    "contravariant_lt_of_covariant_le",
+    "contravariant_swap_add_of_contravariant_add",
+    "convex_Icc",
+    "covariant_swap_add_of_covariant_add",
+    "decide_eq_true_eq",
+    "deriv",
+    "dite",
+    "div_le_div_of_nonneg_right",
+    "div_le_iff₀",
+    "div_le_one",
+    "div_lt_one",
+    "div_nonneg",
+    "div_nonpos_of_nonpos_of_nonneg",
+    "div_one",
+    "div_pos",
+    "div_self",
+    "div_zero",
+    "eq_comm",
+    "eq_false",
+    "eq_of_heq",
+    "eq_self",
+    "eq_true",
+    "even_two_mul",
+    "false_and",
+    "finSumFinEquiv",
+    "forall_congr",
+    "forall_congr'",
+    "forall_prop_decidable",
+    "funext",
+    "ge_iff_le._simp_1",
+    "hasDerivAt_const",
+    "hasDerivAt_id",
+    "heq_of_eq",
+    "id",
+    "if_neg",
+    "if_pos",
+    "iff_false",
+    "iff_self",
+    "iff_true",
+    "imp_self._simp_1",
+    "implies_congr",
+    "implies_true",
+    "inf_of_le_left",
+    "inf_of_le_right",
+    "inferInstance",
+    "instAddNat",
+    "instArchimedeanNat",
+    "instCountableFin",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqFin",
+    "instDecidableEqNat",
+    "instDecidableFalse",
+    "instDecidableIff",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instFintypeProd",
+    "instFintypeSimpleGraphOfDecidableEq",
+    "instFintypeSum",
+    "instHAdd",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSMul",
+    "instHSub",
+    "instInhabitedNat",
+    "instIsCancelMulZero",
+    "instIsDirectedOrder",
+    "instIsLeftCancelAddOfAddLeftReflectLE",
+    "instIsOrderedModule",
+    "instIsRightCancelAddOfAddRightReflectLE",
+    "instIsTopologicalRingReal",
+    "instLENat",
+    "instLTNat",
+    "instMulActionNatOfAddMonoid",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instNeZeroNatHAdd_1",
+    "instNonemptyOfInhabited",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instReflLe",
+    "instStarRingReal",
+    "instSubNat",
+    "instSubsingletonDecidable",
+    "instTransEq",
+    "instTransEq_1",
+    "instTransLE",
+    "interior",
+    "interior_subset",
+    "isLittleO_log_rpow_rpow_atTop",
+    "ite",
+    "ite.congr_simp",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "ite_self",
+    "le_add_iff_nonneg_right._simp_1",
+    "le_add_of_nonneg_right",
+    "le_csInf",
+    "le_csSup",
+    "le_max_left",
+    "le_max_of_le_right",
+    "le_max_right",
+    "le_min",
+    "le_of_eq",
+    "le_of_le_of_eq",
+    "le_of_lt",
+    "le_of_mul_le_mul_right",
+    "le_of_not_ge",
+    "le_of_not_gt",
+    "le_refl",
+    "le_self_pow₀",
+    "le_total",
+    "le_trans",
+    "lt_of_le_of_ne",
+    "lt_of_lt_of_le",
+    "lt_of_not_ge",
+    "lt_self_iff_false._simp_1",
+    "lt_trans",
+    "lt_trichotomy",
+    "max_eq_left",
+    "max_eq_right",
+    "max_le",
+    "measurableSet_setOfPred",
+    "measurable_const",
+    "measurable_pi_apply",
+    "measurable_set_mem",
+    "min_eq_left",
+    "min_eq_right",
+    "min_le_left",
+    "min_le_right",
+    "mul_add",
+    "mul_assoc",
+    "mul_comm",
+    "mul_le_iff_le_one_right._simp_1",
+    "mul_le_mul",
+    "mul_le_mul_of_nonneg_left",
+    "mul_le_mul_of_nonneg_right",
+    "mul_le_of_le_one_left",
+    "mul_le_of_le_one_right",
+    "mul_neg",
+    "mul_nonneg",
+    "mul_nonneg_of_nonpos_of_nonpos",
+    "mul_one",
+    "mul_one_div",
+    "mul_pos",
+    "mul_pos_of_neg_of_neg",
+    "mul_pow",
+    "ne_of_gt",
+    "ne_of_lt",
+    "neg_div",
+    "neg_eq_zero",
+    "neg_neg",
+    "neg_neg_of_pos",
+    "neg_nonpos",
+    "nhds",
+    "noConfusion_of_Nat",
+    "nonpos_iff_eq_zero._simp_1",
+    "not_and._simp_1",
+    "not_false",
+    "not_false_eq_true",
+    "not_le",
+    "not_le._simp_1",
+    "not_lt_of_ge",
+    "not_or._simp_2",
+    "not_true_eq_false",
+    "nsmul_eq_mul",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_div",
+    "one_le_pow₀",
+    "one_mul",
+    "one_ne_zero",
+    "one_ne_zero._simp_1",
+    "one_pow",
+    "one_smul",
+    "or_self",
+    "pow_le_pow_left₀",
+    "pow_le_pow_right₀",
+    "pow_mul",
+    "pow_nonneg",
+    "pow_one",
+    "pow_pos",
+    "pow_succ",
+    "pow_two",
+    "pow_zero",
+    "propext",
+    "rfl",
+    "smul_zero",
+    "sq_nonneg",
+    "sub_eq_zero_of_eq",
+    "sub_ne_zero",
+    "sub_nonneg",
+    "sub_self",
+    "sub_zero",
+    "sup_le_iff._simp_3",
+    "tendsto_natCast_atTop_atTop",
+    "tendsto_rpow_neg_atTop",
+    "true_and",
+    "tsub_le_iff_right._simp_1",
+    "tsub_zero",
+    "unitInterval",
+    "unitInterval.symm",
+    "unitInterval.toNNReal",
+    "upperBounds",
+    "zero_add",
+    "zero_div",
+    "zero_le._simp_1",
+    "zero_pow",
+    "zero_sub",
+    "zpow_neg",
+    "zpow_ofNat"
+  ]
+}
