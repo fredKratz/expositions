@@ -1,0 +1,2376 @@
+{
+  "proofId": "mo-102971",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.CompatibleResolution.Coeff",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → Type",
+      "deps": []
+    },
+    {
+      "id": "OMA.CompatibleResolution.CoefficientSplit",
+      "kind": "other",
+      "statement": "{G : Type} →\n  [inst : Group G] → {n m : ℕ} → OMA.S_mo_102971.Representation G n → OMA.S_mo_102971.Representation G m → ℕ → Type",
+      "deps": [
+        "OMA.CompatibleResolution.CoefficientSplit.mk"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.CoefficientSplit.dim",
+      "kind": "def",
+      "statement": "{G : Type} →\n  [inst : Group G] →\n    {n m : ℕ} →\n      {ρ : OMA.S_mo_102971.Representation G n} →\n        {τ : OMA.S_mo_102971.Representation G m} → {d : ℕ} → OMA.CompatibleResolution.CoefficientSplit ρ τ d → ℕ",
+      "deps": [
+        "OMA.CompatibleResolution.CoefficientSplit"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.CoefficientSplit.extra",
+      "kind": "def",
+      "statement": "{G : Type} →\n  [inst : Group G] →\n    {n m : ℕ} →\n      {ρ : OMA.S_mo_102971.Representation G n} →\n        {τ : OMA.S_mo_102971.Representation G m} →\n          {d : ℕ} →\n            (self : OMA.CompatibleResolution.CoefficientSplit ρ τ d) →\n              (Fin self.dim → ℂ) →ₗ[ℂ] ↥(OMA.CompatibleResolution.equivariant ρ τ (d + 1))",
+      "deps": [
+        "OMA.CompatibleResolution.Coeff",
+        "OMA.CompatibleResolution.CoefficientSplit",
+        "OMA.CompatibleResolution.CoefficientSplit.dim",
+        "OMA.CompatibleResolution.equivariant"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.CoefficientSplit.low",
+      "kind": "def",
+      "statement": "{G : Type} →\n  [inst : Group G] →\n    {n m : ℕ} →\n      {ρ : OMA.S_mo_102971.Representation G n} →\n        {τ : OMA.S_mo_102971.Representation G m} →\n          {d : ℕ} →\n            OMA.CompatibleResolution.CoefficientSplit ρ τ d →\n              OMA.CompatibleResolution.Coeff n m (d + 1) →ₗ[ℂ] ↥(OMA.CompatibleResolution.equivariant ρ τ d)",
+      "deps": [
+        "OMA.CompatibleResolution.Coeff",
+        "OMA.CompatibleResolution.CoefficientSplit",
+        "OMA.CompatibleResolution.equivariant"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.CoefficientSplit.low_extend",
+      "kind": "theorem",
+      "statement": "∀ {G : Type} [inst : Group G] {n m : ℕ} {ρ : OMA.S_mo_102971.Representation G n}\n  {τ : OMA.S_mo_102971.Representation G m} {d : ℕ} (self : OMA.CompatibleResolution.CoefficientSplit ρ τ d)\n  (c : ↥(OMA.CompatibleResolution.equivariant ρ τ d)), self.low (OMA.CompatibleResolution.extendCoeff ↑c) = c",
+      "deps": [
+        "OMA.CompatibleResolution.Coeff",
+        "OMA.CompatibleResolution.CoefficientSplit",
+        "OMA.CompatibleResolution.CoefficientSplit.low",
+        "OMA.CompatibleResolution.equivariant",
+        "OMA.CompatibleResolution.extendCoeff"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.CoefficientSplit.low_extra",
+      "kind": "theorem",
+      "statement": "∀ {G : Type} [inst : Group G] {n m : ℕ} {ρ : OMA.S_mo_102971.Representation G n}\n  {τ : OMA.S_mo_102971.Representation G m} {d : ℕ} (self : OMA.CompatibleResolution.CoefficientSplit ρ τ d)\n  (x : Fin self.dim → ℂ), self.low ↑(self.extra x) = 0",
+      "deps": [
+        "OMA.CompatibleResolution.Coeff",
+        "OMA.CompatibleResolution.CoefficientSplit",
+        "OMA.CompatibleResolution.CoefficientSplit.dim",
+        "OMA.CompatibleResolution.CoefficientSplit.extra",
+        "OMA.CompatibleResolution.CoefficientSplit.low",
+        "OMA.CompatibleResolution.equivariant"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.CoefficientSplit.mk",
+      "kind": "other",
+      "statement": "{G : Type} →\n  [inst : Group G] →\n    {n m : ℕ} →\n      {ρ : OMA.S_mo_102971.Representation G n} →\n        {τ : OMA.S_mo_102971.Representation G m} →\n          {d : ℕ} →\n            (dim : ℕ) →\n              (low : OMA.CompatibleResolution.Coeff n m (d + 1) →ₗ[ℂ] ↥(OMA.CompatibleResolution.equivariant ρ τ d)) →\n                (param : OMA.CompatibleResolution.Coeff n m (d + 1) →ₗ[ℂ] Fin dim → ℂ) →\n                  (extra : (Fin dim → ℂ) →ₗ[ℂ] ↥(OMA.CompatibleResolution.equivariant ρ τ (d + 1))) →\n                    (∀ (c : ↥(OMA.CompatibleResolution.equivariant ρ τ d)),\n                        low (OMA.CompatibleResolution.extendCoeff ↑c) = c) →\n                      (∀ (c : ↥(OMA.CompatibleResolution.equivariant ρ τ d)),\n                          param (OMA.CompatibleResolution.extendCoeff ↑c) = 0) →\n                        (∀ (x : Fin dim → ℂ), low ↑(extra x) = 0) →\n                          (∀ (x : Fin dim → ℂ), param ↑(extra x) = x) →\n                            (∀ c ∈ OMA.CompatibleResolution.equivariant ρ τ (d + 1),\n                                OMA.CompatibleResolution.extendCoeff ↑(low c) + ↑(extra (param c)) = c) →\n                              OMA.CompatibleResolution.CoefficientSplit ρ τ d",
+      "deps": [
+        "OMA.CompatibleResolution.Coeff",
+        "OMA.CompatibleResolution.CoefficientSplit",
+        "OMA.CompatibleResolution.equivariant",
+        "OMA.CompatibleResolution.extendCoeff"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.CoefficientSplit.param",
+      "kind": "def",
+      "statement": "{G : Type} →\n  [inst : Group G] →\n    {n m : ℕ} →\n      {ρ : OMA.S_mo_102971.Representation G n} →\n        {τ : OMA.S_mo_102971.Representation G m} →\n          {d : ℕ} →\n            (self : OMA.CompatibleResolution.CoefficientSplit ρ τ d) →\n              OMA.CompatibleResolution.Coeff n m (d + 1) →ₗ[ℂ] Fin self.dim → ℂ",
+      "deps": [
+        "OMA.CompatibleResolution.Coeff",
+        "OMA.CompatibleResolution.CoefficientSplit",
+        "OMA.CompatibleResolution.CoefficientSplit.dim"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.CoefficientSplit.param_extend",
+      "kind": "theorem",
+      "statement": "∀ {G : Type} [inst : Group G] {n m : ℕ} {ρ : OMA.S_mo_102971.Representation G n}\n  {τ : OMA.S_mo_102971.Representation G m} {d : ℕ} (self : OMA.CompatibleResolution.CoefficientSplit ρ τ d)\n  (c : ↥(OMA.CompatibleResolution.equivariant ρ τ d)), self.param (OMA.CompatibleResolution.extendCoeff ↑c) = 0",
+      "deps": [
+        "OMA.CompatibleResolution.Coeff",
+        "OMA.CompatibleResolution.CoefficientSplit",
+        "OMA.CompatibleResolution.CoefficientSplit.dim",
+        "OMA.CompatibleResolution.CoefficientSplit.param",
+        "OMA.CompatibleResolution.equivariant",
+        "OMA.CompatibleResolution.extendCoeff"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.CoefficientSplit.param_extra",
+      "kind": "theorem",
+      "statement": "∀ {G : Type} [inst : Group G] {n m : ℕ} {ρ : OMA.S_mo_102971.Representation G n}\n  {τ : OMA.S_mo_102971.Representation G m} {d : ℕ} (self : OMA.CompatibleResolution.CoefficientSplit ρ τ d)\n  (x : Fin self.dim → ℂ), self.param ↑(self.extra x) = x",
+      "deps": [
+        "OMA.CompatibleResolution.Coeff",
+        "OMA.CompatibleResolution.CoefficientSplit",
+        "OMA.CompatibleResolution.CoefficientSplit.dim",
+        "OMA.CompatibleResolution.CoefficientSplit.extra",
+        "OMA.CompatibleResolution.CoefficientSplit.param",
+        "OMA.CompatibleResolution.equivariant"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.CoefficientSplit.reconstruct",
+      "kind": "theorem",
+      "statement": "∀ {G : Type} [inst : Group G] {n m : ℕ} {ρ : OMA.S_mo_102971.Representation G n}\n  {τ : OMA.S_mo_102971.Representation G m} {d : ℕ} (self : OMA.CompatibleResolution.CoefficientSplit ρ τ d),\n  ∀ c ∈ OMA.CompatibleResolution.equivariant ρ τ (d + 1),\n    OMA.CompatibleResolution.extendCoeff ↑(self.low c) + ↑(self.extra (self.param c)) = c",
+      "deps": [
+        "OMA.CompatibleResolution.Coeff",
+        "OMA.CompatibleResolution.CoefficientSplit",
+        "OMA.CompatibleResolution.CoefficientSplit.dim",
+        "OMA.CompatibleResolution.CoefficientSplit.extra",
+        "OMA.CompatibleResolution.CoefficientSplit.low",
+        "OMA.CompatibleResolution.CoefficientSplit.param",
+        "OMA.CompatibleResolution.equivariant",
+        "OMA.CompatibleResolution.extendCoeff"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.EvalScheme",
+      "kind": "def",
+      "statement": "{G : Type} →\n  [inst : Group G] → {n m : ℕ} → OMA.S_mo_102971.Representation G n → OMA.S_mo_102971.Representation G m → ℕ → Scheme",
+      "deps": []
+    },
+    {
+      "id": "OMA.CompatibleResolution.PointRing",
+      "kind": "def",
+      "statement": "{σ : Type} → Set (σ → ℂ) → Type",
+      "deps": [
+        "OMA.CompatibleResolution.pointIdeal"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.Poly",
+      "kind": "def",
+      "statement": "ℕ → Type",
+      "deps": []
+    },
+    {
+      "id": "OMA.CompatibleResolution.StepData",
+      "kind": "other",
+      "statement": "{G : Type} →\n  [inst : Group G] → {n m : ℕ} → OMA.S_mo_102971.Representation G n → OMA.S_mo_102971.Representation G m → ℕ → Type",
+      "deps": [
+        "OMA.CompatibleResolution.StepData.mk"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.StepData.More",
+      "kind": "def",
+      "statement": "{G : Type} →\n  [inst : Group G] →\n    {n m d : ℕ} →\n      {ρ : OMA.S_mo_102971.Representation G n} →\n        {τ : OMA.S_mo_102971.Representation G m} → OMA.CompatibleResolution.StepData ρ τ d → Type",
+      "deps": [
+        "OMA.CompatibleResolution.CoefficientSplit.dim",
+        "OMA.CompatibleResolution.StepData",
+        "OMA.CompatibleResolution.StepData.split"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.StepData.advance",
+      "kind": "def",
+      "statement": "{G : Type} →\n  [inst : Group G] →\n    {n m d : ℕ} →\n      {ρ : OMA.S_mo_102971.Representation G n} →\n        {τ : OMA.S_mo_102971.Representation G m} →\n          OMA.CompatibleResolution.StepData ρ τ d →\n            Resolution (intoAmbient ρ τ d ≫ ambientStructure n m d) →\n              Resolution (intoAmbient ρ τ (d + 1) ≫ ambientStructure n m (d + 1))",
+      "deps": [
+        "OMA.CompatibleResolution.StepData",
+        "OMA.CompatibleResolution.StepData.openProjection",
+        "OMA.CompatibleResolution.StepData.openProjectionSmooth",
+        "OMA.CompatibleResolution.StepData.openProjectionUniversallyOpen",
+        "OMA.CompatibleResolution.StepData.openProjection_structure",
+        "OMA.CompatibleResolution.pullResolution"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.StepData.advance_embedding",
+      "kind": "theorem",
+      "statement": "∀ {G : Type} [inst : Group G] {n m d : ℕ} {ρ : OMA.S_mo_102971.Representation G n}\n  {τ : OMA.S_mo_102971.Representation G m} (B : OMA.CompatibleResolution.StepData ρ τ d)\n  (R : Resolution (intoAmbient ρ τ d ≫ ambientStructure n m d)),\n  ∃ i,\n    IsImmersion i ∧ i ≫ (B.advance R).map ≫ intoAmbient ρ τ (d + 1) = R.map ≫ intoAmbient ρ τ d ≫ degreeInclusion n m d",
+      "deps": [
+        "OMA.CompatibleResolution.StepData",
+        "OMA.CompatibleResolution.StepData.advance",
+        "OMA.CompatibleResolution.StepData.openProjection",
+        "OMA.CompatibleResolution.StepData.openSection",
+        "OMA.CompatibleResolution.StepData.openSection_ambient",
+        "OMA.CompatibleResolution.StepData.openSection_projection"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.StepData.affineProjectionUniversallyOpen",
+      "kind": "theorem",
+      "statement": "∀ (k : Type) (X : Scheme), UniversallyOpen (𝔸(k; X) ↘ X)",
+      "deps": []
+    },
+    {
+      "id": "OMA.CompatibleResolution.StepData.chart",
+      "kind": "def",
+      "statement": "{G : Type} →\n  [inst : Group G] →\n    {n m d : ℕ} →\n      {ρ : OMA.S_mo_102971.Representation G n} →\n        {τ : OMA.S_mo_102971.Representation G m} →\n          (B : OMA.CompatibleResolution.StepData ρ τ d) →\n            OMA.CompatibleResolution.EvalScheme ρ τ (d + 1) ≅ 𝔸(B.More; OMA.CompatibleResolution.EvalScheme ρ τ d)",
+      "deps": [
+        "OMA.CompatibleResolution.EvalScheme",
+        "OMA.CompatibleResolution.StepData",
+        "OMA.CompatibleResolution.StepData.More",
+        "OMA.CompatibleResolution.StepData.ringIso"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.StepData.chart_projection",
+      "kind": "theorem",
+      "statement": "∀ {G : Type} [inst : Group G] {n m d : ℕ} {ρ : OMA.S_mo_102971.Representation G n}\n  {τ : OMA.S_mo_102971.Representation G m} (B : OMA.CompatibleResolution.StepData ρ τ d),\n  B.chart.hom ≫ 𝔸(B.More; OMA.CompatibleResolution.EvalScheme ρ τ d) ↘ OMA.CompatibleResolution.EvalScheme ρ τ d =\n    B.projection",
+      "deps": [
+        "OMA.CompatibleResolution.EvalScheme",
+        "OMA.CompatibleResolution.StepData",
+        "OMA.CompatibleResolution.StepData.More",
+        "OMA.CompatibleResolution.StepData.chart",
+        "OMA.CompatibleResolution.StepData.projection",
+        "OMA.CompatibleResolution.StepData.ringIso"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.StepData.correction",
+      "kind": "def",
+      "statement": "{G : Type} →\n  [inst : Group G] →\n    {n m d : ℕ} →\n      {ρ : OMA.S_mo_102971.Representation G n} →\n        {τ : OMA.S_mo_102971.Representation G m} →\n          (B : OMA.CompatibleResolution.StepData ρ τ d) →\n            (Fin n → ℂ) → (B.More → ℂ) → ↥(OMA.CompatibleResolution.equivariant ρ τ d)",
+      "deps": [
+        "OMA.CompatibleResolution.Coeff",
+        "OMA.CompatibleResolution.CoefficientSplit.dim",
+        "OMA.CompatibleResolution.StepData",
+        "OMA.CompatibleResolution.StepData.More",
+        "OMA.CompatibleResolution.StepData.repr",
+        "OMA.CompatibleResolution.StepData.split",
+        "OMA.CompatibleResolution.correctionAt",
+        "OMA.CompatibleResolution.equivariant"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.StepData.correctionForm",
+      "kind": "def",
+      "statement": "{G : Type} →\n  [inst : Group G] →\n    {n m d : ℕ} →\n      {ρ : OMA.S_mo_102971.Representation G n} →\n        {τ : OMA.S_mo_102971.Representation G m} →\n          (B : OMA.CompatibleResolution.StepData ρ τ d) →\n            {σ : Type} →\n              (Fin n → MvPolynomial σ ℂ) → (B.More → MvPolynomial σ ℂ) → Fin m × Exponent n d → MvPolynomial σ ℂ",
+      "deps": [
+        "OMA.CompatibleResolution.Coeff",
+        "OMA.CompatibleResolution.CoefficientSplit.dim",
+        "OMA.CompatibleResolution.Poly",
+        "OMA.CompatibleResolution.StepData",
+        "OMA.CompatibleResolution.StepData.More",
+        "OMA.CompatibleResolution.StepData.repr",
+        "OMA.CompatibleResolution.StepData.split",
+        "OMA.CompatibleResolution.equivariant"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.StepData.correction_eval",
+      "kind": "theorem",
+      "statement": "∀ {G : Type} [inst : Group G] {n m d : ℕ} {ρ : OMA.S_mo_102971.Representation G n}\n  {τ : OMA.S_mo_102971.Representation G m} (B : OMA.CompatibleResolution.StepData ρ τ d) (u : Fin n → ℂ)\n  (a : B.More → ℂ),\n  (OMA.CompatibleResolution.atPoint u) ↑(B.correction u a) = (OMA.CompatibleResolution.atPoint u) ↑(B.split.extra a)",
+      "deps": [
+        "OMA.CompatibleResolution.Coeff",
+        "OMA.CompatibleResolution.CoefficientSplit.dim",
+        "OMA.CompatibleResolution.CoefficientSplit.extra",
+        "OMA.CompatibleResolution.StepData",
+        "OMA.CompatibleResolution.StepData.More",
+        "OMA.CompatibleResolution.StepData.correction",
+        "OMA.CompatibleResolution.StepData.repr",
+        "OMA.CompatibleResolution.StepData.repr_spec",
+        "OMA.CompatibleResolution.StepData.split",
+        "OMA.CompatibleResolution.atPoint",
+        "OMA.CompatibleResolution.correctionAt",
+        "OMA.CompatibleResolution.equivariant",
+        "OMA.CompatibleResolution.eval_correctionAt"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.StepData.correction_zero",
+      "kind": "theorem",
+      "statement": "∀ {G : Type} [inst : Group G] {n m d : ℕ} {ρ : OMA.S_mo_102971.Representation G n}\n  {τ : OMA.S_mo_102971.Representation G m} (B : OMA.CompatibleResolution.StepData ρ τ d) (u : Fin n → ℂ),\n  B.correction u 0 = 0",
+      "deps": [
+        "OMA.CompatibleResolution.Coeff",
+        "OMA.CompatibleResolution.CoefficientSplit.dim",
+        "OMA.CompatibleResolution.StepData",
+        "OMA.CompatibleResolution.StepData.More",
+        "OMA.CompatibleResolution.StepData.correction",
+        "OMA.CompatibleResolution.StepData.repr",
+        "OMA.CompatibleResolution.StepData.split",
+        "OMA.CompatibleResolution.correctionAt",
+        "OMA.CompatibleResolution.equivariant"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.StepData.degreeInclusion_spec",
+      "kind": "theorem",
+      "statement": "∀ (n m d : ℕ),\n  degreeInclusion n m d =\n    Spec.map (CommRingCat.ofHom (MvPolynomial.aeval (OMA.CompatibleResolution.degreeCoords n m d)).toRingHom)",
+      "deps": [
+        "OMA.CompatibleResolution.degreeCoords"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.StepData.eval_correctionForm",
+      "kind": "theorem",
+      "statement": "∀ {G : Type} [inst : Group G] {n m d : ℕ} {ρ : OMA.S_mo_102971.Representation G n}\n  {τ : OMA.S_mo_102971.Representation G m} (B : OMA.CompatibleResolution.StepData ρ τ d) {σ : Type}\n  (u : Fin n → MvPolynomial σ ℂ) (a : B.More → MvPolynomial σ ℂ) (y : σ → ℂ) (j : Fin m × Exponent n d),\n  (MvPolynomial.eval y) (B.correctionForm u a j) =\n    ↑(B.correction (OMA.CompatibleResolution.evalCoords u y) (OMA.CompatibleResolution.evalCoords a y)) j",
+      "deps": [
+        "OMA.CompatibleResolution.Coeff",
+        "OMA.CompatibleResolution.CoefficientSplit.dim",
+        "OMA.CompatibleResolution.Poly",
+        "OMA.CompatibleResolution.StepData",
+        "OMA.CompatibleResolution.StepData.More",
+        "OMA.CompatibleResolution.StepData.correction",
+        "OMA.CompatibleResolution.StepData.correctionForm",
+        "OMA.CompatibleResolution.StepData.repr",
+        "OMA.CompatibleResolution.StepData.split",
+        "OMA.CompatibleResolution.correctionAt",
+        "OMA.CompatibleResolution.equivariant",
+        "OMA.CompatibleResolution.evalCoords",
+        "OMA.CompatibleResolution.eval_subst"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.StepData.eval_fromProduct",
+      "kind": "theorem",
+      "statement": "∀ {G : Type} [inst : Group G] {n m d : ℕ} {ρ : OMA.S_mo_102971.Representation G n}\n  {τ : OMA.S_mo_102971.Representation G m} (B : OMA.CompatibleResolution.StepData ρ τ d) (a : B.More → ℂ)\n  (c : OMA.CompatibleResolution.Coeff n m d) (u : Fin n → ℂ),\n  OMA.CompatibleResolution.evalCoords B.fromProduct (Sum.elim a (OMA.CompatibleResolution.pack c u)) =\n    OMA.CompatibleResolution.pack (OMA.CompatibleResolution.extendCoeff (c - ↑(B.correction u a)) + ↑(B.split.extra a))\n      u",
+      "deps": [
+        "OMA.CompatibleResolution.Coeff",
+        "OMA.CompatibleResolution.CoefficientSplit.dim",
+        "OMA.CompatibleResolution.CoefficientSplit.extra",
+        "OMA.CompatibleResolution.StepData",
+        "OMA.CompatibleResolution.StepData.More",
+        "OMA.CompatibleResolution.StepData.correction",
+        "OMA.CompatibleResolution.StepData.correctionForm",
+        "OMA.CompatibleResolution.StepData.eval_correctionForm",
+        "OMA.CompatibleResolution.StepData.fromProduct",
+        "OMA.CompatibleResolution.StepData.split",
+        "OMA.CompatibleResolution.equivariant",
+        "OMA.CompatibleResolution.evalCoords",
+        "OMA.CompatibleResolution.eval_linearForm",
+        "OMA.CompatibleResolution.extendCoeff",
+        "OMA.CompatibleResolution.linearForm",
+        "OMA.CompatibleResolution.pack"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.StepData.eval_toProduct",
+      "kind": "theorem",
+      "statement": "∀ {G : Type} [inst : Group G] {n m d : ℕ} {ρ : OMA.S_mo_102971.Representation G n}\n  {τ : OMA.S_mo_102971.Representation G m} (B : OMA.CompatibleResolution.StepData ρ τ d)\n  (c : OMA.CompatibleResolution.Coeff n m (d + 1)) (u : Fin n → ℂ),\n  OMA.CompatibleResolution.evalCoords B.toProduct (OMA.CompatibleResolution.pack c u) =\n    Sum.elim (B.split.param c)\n      (OMA.CompatibleResolution.pack (↑(B.split.low c) + ↑(B.correction u (B.split.param c))) u)",
+      "deps": [
+        "OMA.CompatibleResolution.Coeff",
+        "OMA.CompatibleResolution.CoefficientSplit.dim",
+        "OMA.CompatibleResolution.CoefficientSplit.low",
+        "OMA.CompatibleResolution.CoefficientSplit.param",
+        "OMA.CompatibleResolution.StepData",
+        "OMA.CompatibleResolution.StepData.More",
+        "OMA.CompatibleResolution.StepData.correction",
+        "OMA.CompatibleResolution.StepData.correctionForm",
+        "OMA.CompatibleResolution.StepData.eval_correctionForm",
+        "OMA.CompatibleResolution.StepData.paramForm",
+        "OMA.CompatibleResolution.StepData.split",
+        "OMA.CompatibleResolution.StepData.toProduct",
+        "OMA.CompatibleResolution.equivariant",
+        "OMA.CompatibleResolution.evalCoords",
+        "OMA.CompatibleResolution.eval_linearForm",
+        "OMA.CompatibleResolution.linearForm",
+        "OMA.CompatibleResolution.pack"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.StepData.fixedEquations_image",
+      "kind": "theorem",
+      "statement": "∀ {G : Type} [inst : Group G] {n m d : ℕ} {ρ : OMA.S_mo_102971.Representation G n}\n  {τ : OMA.S_mo_102971.Representation G m} (B : OMA.CompatibleResolution.StepData ρ τ d) (g : G),\n  ⇑B.projectionRing '' fixedEquations ρ τ d g = fixedEquations ρ τ (d + 1) g",
+      "deps": [
+        "OMA.CompatibleResolution.StepData",
+        "OMA.CompatibleResolution.StepData.projectionRing",
+        "OMA.CompatibleResolution.StepData.projectionRing_C",
+        "OMA.CompatibleResolution.StepData.projectionRing_X"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.StepData.fromProduct",
+      "kind": "def",
+      "statement": "{G : Type} →\n  [inst : Group G] →\n    {n m d : ℕ} →\n      {ρ : OMA.S_mo_102971.Representation G n} →\n        {τ : OMA.S_mo_102971.Representation G m} →\n          (B : OMA.CompatibleResolution.StepData ρ τ d) →\n            Coordinate n m (d + 1) → MvPolynomial (B.More ⊕ Coordinate n m d) ℂ",
+      "deps": [
+        "OMA.CompatibleResolution.Coeff",
+        "OMA.CompatibleResolution.CoefficientSplit.dim",
+        "OMA.CompatibleResolution.CoefficientSplit.extra",
+        "OMA.CompatibleResolution.StepData",
+        "OMA.CompatibleResolution.StepData.More",
+        "OMA.CompatibleResolution.StepData.correctionForm",
+        "OMA.CompatibleResolution.StepData.split",
+        "OMA.CompatibleResolution.equivariant",
+        "OMA.CompatibleResolution.extendCoeff",
+        "OMA.CompatibleResolution.linearForm"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.StepData.fromProduct_mem",
+      "kind": "theorem",
+      "statement": "∀ {G : Type} [inst : Group G] {n m d : ℕ} {ρ : OMA.S_mo_102971.Representation G n}\n  {τ : OMA.S_mo_102971.Representation G m} (B : OMA.CompatibleResolution.StepData ρ τ d),\n  ∀ x ∈ OMA.CompatibleResolution.productPoints (OMA.CompatibleResolution.evaluationPoints ρ τ d),\n    OMA.CompatibleResolution.evalCoords B.fromProduct x ∈ OMA.CompatibleResolution.evaluationPoints ρ τ (d + 1)",
+      "deps": [
+        "OMA.CompatibleResolution.Coeff",
+        "OMA.CompatibleResolution.CoefficientSplit.dim",
+        "OMA.CompatibleResolution.CoefficientSplit.extra",
+        "OMA.CompatibleResolution.StepData",
+        "OMA.CompatibleResolution.StepData.More",
+        "OMA.CompatibleResolution.StepData.correction",
+        "OMA.CompatibleResolution.StepData.correction_eval",
+        "OMA.CompatibleResolution.StepData.eval_fromProduct",
+        "OMA.CompatibleResolution.StepData.fromProduct",
+        "OMA.CompatibleResolution.StepData.split",
+        "OMA.CompatibleResolution.atPoint",
+        "OMA.CompatibleResolution.atPoint_extend",
+        "OMA.CompatibleResolution.equivariant",
+        "OMA.CompatibleResolution.equivariantExtend",
+        "OMA.CompatibleResolution.evalCoords",
+        "OMA.CompatibleResolution.evaluationPoints",
+        "OMA.CompatibleResolution.extendCoeff",
+        "OMA.CompatibleResolution.pack",
+        "OMA.CompatibleResolution.pack_evaluationPoints",
+        "OMA.CompatibleResolution.productPoints"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.StepData.from_toProduct",
+      "kind": "theorem",
+      "statement": "∀ {G : Type} [inst : Group G] {n m d : ℕ} {ρ : OMA.S_mo_102971.Representation G n}\n  {τ : OMA.S_mo_102971.Representation G m} (B : OMA.CompatibleResolution.StepData ρ τ d),\n  ∀ x ∈ OMA.CompatibleResolution.evaluationPoints ρ τ (d + 1),\n    OMA.CompatibleResolution.evalCoords B.fromProduct (OMA.CompatibleResolution.evalCoords B.toProduct x) = x",
+      "deps": [
+        "OMA.CompatibleResolution.Coeff",
+        "OMA.CompatibleResolution.CoefficientSplit.dim",
+        "OMA.CompatibleResolution.CoefficientSplit.extra",
+        "OMA.CompatibleResolution.CoefficientSplit.low",
+        "OMA.CompatibleResolution.CoefficientSplit.param",
+        "OMA.CompatibleResolution.CoefficientSplit.reconstruct",
+        "OMA.CompatibleResolution.StepData",
+        "OMA.CompatibleResolution.StepData.More",
+        "OMA.CompatibleResolution.StepData.correction",
+        "OMA.CompatibleResolution.StepData.eval_fromProduct",
+        "OMA.CompatibleResolution.StepData.eval_toProduct",
+        "OMA.CompatibleResolution.StepData.fromProduct",
+        "OMA.CompatibleResolution.StepData.split",
+        "OMA.CompatibleResolution.StepData.toProduct",
+        "OMA.CompatibleResolution.atPoint",
+        "OMA.CompatibleResolution.equivariant",
+        "OMA.CompatibleResolution.evalCoords",
+        "OMA.CompatibleResolution.evaluationPoints",
+        "OMA.CompatibleResolution.extendCoeff",
+        "OMA.CompatibleResolution.pack",
+        "OMA.CompatibleResolution.pack_evaluationPoints"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.StepData.ineffective_iff",
+      "kind": "theorem",
+      "statement": "∀ {G : Type} [inst : Group G] {n m d : ℕ} {ρ : OMA.S_mo_102971.Representation G n}\n  {τ : OMA.S_mo_102971.Representation G m} (B : OMA.CompatibleResolution.StepData ρ τ d)\n  (x : ↥(OMA.CompatibleResolution.EvalScheme ρ τ (d + 1))),\n  (∃ C ∈ irreducibleComponents ↥(OMA.CompatibleResolution.EvalScheme ρ τ (d + 1)),\n      (∃ g, g ≠ 1 ∧ C ⊆ PrimeSpectrum.zeroLocus (fixedEquations ρ τ (d + 1) g)) ∧ x ∈ C) ↔\n    ∃ C ∈ irreducibleComponents ↥(OMA.CompatibleResolution.EvalScheme ρ τ d),\n      (∃ g, g ≠ 1 ∧ C ⊆ PrimeSpectrum.zeroLocus (fixedEquations ρ τ d g)) ∧ B.projection x ∈ C",
+      "deps": [
+        "OMA.CompatibleResolution.EvalScheme",
+        "OMA.CompatibleResolution.StepData",
+        "OMA.CompatibleResolution.StepData.instGeometricallyIrreducibleProjection",
+        "OMA.CompatibleResolution.StepData.preimage_fixed",
+        "OMA.CompatibleResolution.StepData.projection",
+        "OMA.CompatibleResolution.StepData.projection_isOpenMap"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.StepData.instGeometricallyIrreducibleProjection",
+      "kind": "theorem",
+      "statement": "∀ {G : Type} [inst : Group G] {n m d : ℕ} {ρ : OMA.S_mo_102971.Representation G n}\n  {τ : OMA.S_mo_102971.Representation G m} (B : OMA.CompatibleResolution.StepData ρ τ d),\n  GeometricallyIrreducible B.projection",
+      "deps": [
+        "OMA.CompatibleResolution.EvalScheme",
+        "OMA.CompatibleResolution.StepData",
+        "OMA.CompatibleResolution.StepData.More",
+        "OMA.CompatibleResolution.StepData.chart",
+        "OMA.CompatibleResolution.StepData.chart_projection",
+        "OMA.CompatibleResolution.StepData.projection"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.StepData.instIsClosedImmersionZeroSection",
+      "kind": "theorem",
+      "statement": "∀ {G : Type} [inst : Group G] {n m d : ℕ} {ρ : OMA.S_mo_102971.Representation G n}\n  {τ : OMA.S_mo_102971.Representation G m} (B : OMA.CompatibleResolution.StepData ρ τ d),\n  IsClosedImmersion B.zeroSection",
+      "deps": [
+        "OMA.CompatibleResolution.EvalScheme",
+        "OMA.CompatibleResolution.StepData",
+        "OMA.CompatibleResolution.StepData.More",
+        "OMA.CompatibleResolution.StepData.projectionRing",
+        "OMA.CompatibleResolution.StepData.ringIso",
+        "OMA.CompatibleResolution.StepData.sectionRing",
+        "OMA.CompatibleResolution.StepData.zeroSection"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.StepData.mk",
+      "kind": "other",
+      "statement": "{G : Type} →\n  [inst : Group G] →\n    {n m : ℕ} →\n      {ρ : OMA.S_mo_102971.Representation G n} →\n        {τ : OMA.S_mo_102971.Representation G m} →\n          {d : ℕ} →\n            (split : OMA.CompatibleResolution.CoefficientSplit ρ τ d) →\n              (repr :\n                  Fin split.dim → ↥(OMA.CompatibleResolution.equivariant ρ τ d) →₀ OMA.CompatibleResolution.Poly n) →\n                (∀ (k : Fin split.dim),\n                    (Finsupp.linearCombination (OMA.CompatibleResolution.Poly n) fun c =>\n                          OMA.CompatibleResolution.symbolic ↑c)\n                        (repr k) =\n                      OMA.CompatibleResolution.symbolic ↑(split.extra (Pi.single k 1))) →\n                  OMA.CompatibleResolution.StepData ρ τ d",
+      "deps": [
+        "OMA.CompatibleResolution.Coeff",
+        "OMA.CompatibleResolution.CoefficientSplit",
+        "OMA.CompatibleResolution.CoefficientSplit.dim",
+        "OMA.CompatibleResolution.CoefficientSplit.extra",
+        "OMA.CompatibleResolution.Poly",
+        "OMA.CompatibleResolution.StepData",
+        "OMA.CompatibleResolution.equivariant",
+        "OMA.CompatibleResolution.symbolic"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.StepData.openProjection",
+      "kind": "def",
+      "statement": "{G : Type} →\n  [inst : Group G] →\n    {n m d : ℕ} →\n      {ρ : OMA.S_mo_102971.Representation G n} →\n        {τ : OMA.S_mo_102971.Representation G m} →\n          OMA.CompatibleResolution.StepData ρ τ d → (↑(effectiveOpen ρ τ (d + 1)) ⟶ ↑(effectiveOpen ρ τ d))",
+      "deps": [
+        "OMA.CompatibleResolution.EvalScheme",
+        "OMA.CompatibleResolution.StepData",
+        "OMA.CompatibleResolution.StepData.preimage_effective",
+        "OMA.CompatibleResolution.StepData.projection"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.StepData.openProjectionSmooth",
+      "kind": "theorem",
+      "statement": "∀ {G : Type} [inst : Group G] {n m d : ℕ} {ρ : OMA.S_mo_102971.Representation G n}\n  {τ : OMA.S_mo_102971.Representation G m} (B : OMA.CompatibleResolution.StepData ρ τ d), Smooth B.openProjection",
+      "deps": [
+        "OMA.CompatibleResolution.EvalScheme",
+        "OMA.CompatibleResolution.StepData",
+        "OMA.CompatibleResolution.StepData.openProjection",
+        "OMA.CompatibleResolution.StepData.preimage_effective",
+        "OMA.CompatibleResolution.StepData.projection",
+        "OMA.CompatibleResolution.StepData.projectionSmooth"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.StepData.openProjectionUniversallyOpen",
+      "kind": "theorem",
+      "statement": "∀ {G : Type} [inst : Group G] {n m d : ℕ} {ρ : OMA.S_mo_102971.Representation G n}\n  {τ : OMA.S_mo_102971.Representation G m} (B : OMA.CompatibleResolution.StepData ρ τ d),\n  UniversallyOpen B.openProjection",
+      "deps": [
+        "OMA.CompatibleResolution.EvalScheme",
+        "OMA.CompatibleResolution.StepData",
+        "OMA.CompatibleResolution.StepData.openProjection",
+        "OMA.CompatibleResolution.StepData.preimage_effective",
+        "OMA.CompatibleResolution.StepData.projection",
+        "OMA.CompatibleResolution.StepData.projectionUniversallyOpen"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.StepData.openProjection_structure",
+      "kind": "theorem",
+      "statement": "∀ {G : Type} [inst : Group G] {n m d : ℕ} {ρ : OMA.S_mo_102971.Representation G n}\n  {τ : OMA.S_mo_102971.Representation G m} (B : OMA.CompatibleResolution.StepData ρ τ d),\n  B.openProjection ≫ intoAmbient ρ τ d ≫ ambientStructure n m d = intoAmbient ρ τ (d + 1) ≫ ambientStructure n m (d + 1)",
+      "deps": [
+        "OMA.CompatibleResolution.EvalScheme",
+        "OMA.CompatibleResolution.StepData",
+        "OMA.CompatibleResolution.StepData.openProjection",
+        "OMA.CompatibleResolution.StepData.openProjection_ι",
+        "OMA.CompatibleResolution.StepData.projection",
+        "OMA.CompatibleResolution.StepData.projection_structure",
+        "OMA.CompatibleResolution.evalInto"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.StepData.openProjection_ι",
+      "kind": "theorem",
+      "statement": "∀ {G : Type} [inst : Group G] {n m d : ℕ} {ρ : OMA.S_mo_102971.Representation G n}\n  {τ : OMA.S_mo_102971.Representation G m} (B : OMA.CompatibleResolution.StepData ρ τ d),\n  B.openProjection ≫ (effectiveOpen ρ τ d).ι = (effectiveOpen ρ τ (d + 1)).ι ≫ B.projection",
+      "deps": [
+        "OMA.CompatibleResolution.EvalScheme",
+        "OMA.CompatibleResolution.StepData",
+        "OMA.CompatibleResolution.StepData.openProjection",
+        "OMA.CompatibleResolution.StepData.preimage_effective",
+        "OMA.CompatibleResolution.StepData.projection"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.StepData.openSection",
+      "kind": "def",
+      "statement": "{G : Type} →\n  [inst : Group G] →\n    {n m d : ℕ} →\n      {ρ : OMA.S_mo_102971.Representation G n} →\n        {τ : OMA.S_mo_102971.Representation G m} →\n          OMA.CompatibleResolution.StepData ρ τ d → (↑(effectiveOpen ρ τ d) ⟶ ↑(effectiveOpen ρ τ (d + 1)))",
+      "deps": [
+        "OMA.CompatibleResolution.StepData",
+        "OMA.CompatibleResolution.StepData.section_range",
+        "OMA.CompatibleResolution.StepData.zeroSection"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.StepData.openSection_ambient",
+      "kind": "theorem",
+      "statement": "∀ {G : Type} [inst : Group G] {n m d : ℕ} {ρ : OMA.S_mo_102971.Representation G n}\n  {τ : OMA.S_mo_102971.Representation G m} (B : OMA.CompatibleResolution.StepData ρ τ d),\n  B.openSection ≫ intoAmbient ρ τ (d + 1) = intoAmbient ρ τ d ≫ degreeInclusion n m d",
+      "deps": [
+        "OMA.CompatibleResolution.EvalScheme",
+        "OMA.CompatibleResolution.StepData",
+        "OMA.CompatibleResolution.StepData.openSection",
+        "OMA.CompatibleResolution.StepData.openSection_ι",
+        "OMA.CompatibleResolution.StepData.zeroSection",
+        "OMA.CompatibleResolution.StepData.zeroSection_ambient",
+        "OMA.CompatibleResolution.evalInto"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.StepData.openSection_projection",
+      "kind": "theorem",
+      "statement": "∀ {G : Type} [inst : Group G] {n m d : ℕ} {ρ : OMA.S_mo_102971.Representation G n}\n  {τ : OMA.S_mo_102971.Representation G m} (B : OMA.CompatibleResolution.StepData ρ τ d),\n  B.openSection ≫ B.openProjection = 𝟙 ↑(effectiveOpen ρ τ d)",
+      "deps": [
+        "OMA.CompatibleResolution.EvalScheme",
+        "OMA.CompatibleResolution.StepData",
+        "OMA.CompatibleResolution.StepData.openProjection",
+        "OMA.CompatibleResolution.StepData.openProjection_ι",
+        "OMA.CompatibleResolution.StepData.openSection",
+        "OMA.CompatibleResolution.StepData.openSection_ι",
+        "OMA.CompatibleResolution.StepData.projection",
+        "OMA.CompatibleResolution.StepData.zeroSection",
+        "OMA.CompatibleResolution.StepData.zeroSection_projection"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.StepData.openSection_ι",
+      "kind": "theorem",
+      "statement": "∀ {G : Type} [inst : Group G] {n m d : ℕ} {ρ : OMA.S_mo_102971.Representation G n}\n  {τ : OMA.S_mo_102971.Representation G m} (B : OMA.CompatibleResolution.StepData ρ τ d),\n  B.openSection ≫ (effectiveOpen ρ τ (d + 1)).ι = (effectiveOpen ρ τ d).ι ≫ B.zeroSection",
+      "deps": [
+        "OMA.CompatibleResolution.EvalScheme",
+        "OMA.CompatibleResolution.StepData",
+        "OMA.CompatibleResolution.StepData.openSection",
+        "OMA.CompatibleResolution.StepData.section_range",
+        "OMA.CompatibleResolution.StepData.zeroSection"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.StepData.paramForm",
+      "kind": "def",
+      "statement": "{G : Type} →\n  [inst : Group G] →\n    {n m d : ℕ} →\n      {ρ : OMA.S_mo_102971.Representation G n} →\n        {τ : OMA.S_mo_102971.Representation G m} →\n          (B : OMA.CompatibleResolution.StepData ρ τ d) → B.More → AmbientRing n m (d + 1)",
+      "deps": [
+        "OMA.CompatibleResolution.Coeff",
+        "OMA.CompatibleResolution.CoefficientSplit.dim",
+        "OMA.CompatibleResolution.CoefficientSplit.param",
+        "OMA.CompatibleResolution.StepData",
+        "OMA.CompatibleResolution.StepData.More",
+        "OMA.CompatibleResolution.StepData.split",
+        "OMA.CompatibleResolution.linearForm"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.StepData.preimage_effective",
+      "kind": "theorem",
+      "statement": "∀ {G : Type} [inst : Group G] {n m d : ℕ} {ρ : OMA.S_mo_102971.Representation G n}\n  {τ : OMA.S_mo_102971.Representation G m} (B : OMA.CompatibleResolution.StepData ρ τ d),\n  B.projection ⁻¹ᵁ effectiveOpen ρ τ d = effectiveOpen ρ τ (d + 1)",
+      "deps": [
+        "OMA.CompatibleResolution.EvalScheme",
+        "OMA.CompatibleResolution.StepData",
+        "OMA.CompatibleResolution.StepData.ineffective_iff",
+        "OMA.CompatibleResolution.StepData.projection"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.StepData.preimage_fixed",
+      "kind": "theorem",
+      "statement": "∀ {G : Type} [inst : Group G] {n m d : ℕ} {ρ : OMA.S_mo_102971.Representation G n}\n  {τ : OMA.S_mo_102971.Representation G m} (B : OMA.CompatibleResolution.StepData ρ τ d) (g : G),\n  ⇑B.projection ⁻¹' PrimeSpectrum.zeroLocus (fixedEquations ρ τ d g) =\n    PrimeSpectrum.zeroLocus (fixedEquations ρ τ (d + 1) g)",
+      "deps": [
+        "OMA.CompatibleResolution.EvalScheme",
+        "OMA.CompatibleResolution.StepData",
+        "OMA.CompatibleResolution.StepData.fixedEquations_image",
+        "OMA.CompatibleResolution.StepData.projection",
+        "OMA.CompatibleResolution.StepData.projectionRing"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.StepData.projection",
+      "kind": "def",
+      "statement": "{G : Type} →\n  [inst : Group G] →\n    {n m d : ℕ} →\n      {ρ : OMA.S_mo_102971.Representation G n} →\n        {τ : OMA.S_mo_102971.Representation G m} →\n          OMA.CompatibleResolution.StepData ρ τ d →\n            (OMA.CompatibleResolution.EvalScheme ρ τ (d + 1) ⟶ OMA.CompatibleResolution.EvalScheme ρ τ d)",
+      "deps": [
+        "OMA.CompatibleResolution.EvalScheme",
+        "OMA.CompatibleResolution.StepData",
+        "OMA.CompatibleResolution.StepData.projectionRing"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.StepData.projectionRing",
+      "kind": "def",
+      "statement": "{G : Type} →\n  [inst : Group G] →\n    {n m d : ℕ} →\n      {ρ : OMA.S_mo_102971.Representation G n} →\n        {τ : OMA.S_mo_102971.Representation G m} →\n          OMA.CompatibleResolution.StepData ρ τ d → EvaluationRing ρ τ d →+* EvaluationRing ρ τ (d + 1)",
+      "deps": [
+        "OMA.CompatibleResolution.StepData",
+        "OMA.CompatibleResolution.StepData.More",
+        "OMA.CompatibleResolution.StepData.ringIso"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.StepData.projectionRing_C",
+      "kind": "theorem",
+      "statement": "∀ {G : Type} [inst : Group G] {n m d : ℕ} {ρ : OMA.S_mo_102971.Representation G n}\n  {τ : OMA.S_mo_102971.Representation G m} (B : OMA.CompatibleResolution.StepData ρ τ d) (a : ℂ),\n  B.projectionRing ((Ideal.Quotient.mk (evaluationIdeal ρ τ d)) (MvPolynomial.C a)) =\n    (Ideal.Quotient.mk (evaluationIdeal ρ τ (d + 1))) (MvPolynomial.C a)",
+      "deps": [
+        "OMA.CompatibleResolution.PointRing",
+        "OMA.CompatibleResolution.StepData",
+        "OMA.CompatibleResolution.StepData.More",
+        "OMA.CompatibleResolution.StepData.fromProduct",
+        "OMA.CompatibleResolution.StepData.projectionRing",
+        "OMA.CompatibleResolution.StepData.ringIso",
+        "OMA.CompatibleResolution.StepData.ringIso_mk",
+        "OMA.CompatibleResolution.evaluationPoints",
+        "OMA.CompatibleResolution.pointIdeal",
+        "OMA.CompatibleResolution.productRingHom",
+        "OMA.CompatibleResolution.productRingHom_C"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.StepData.projectionRing_X",
+      "kind": "theorem",
+      "statement": "∀ {G : Type} [inst : Group G] {n m d : ℕ} {ρ : OMA.S_mo_102971.Representation G n}\n  {τ : OMA.S_mo_102971.Representation G m} (B : OMA.CompatibleResolution.StepData ρ τ d) (i : Fin n),\n  B.projectionRing ((Ideal.Quotient.mk (evaluationIdeal ρ τ d)) (MvPolynomial.X (Sum.inr i))) =\n    (Ideal.Quotient.mk (evaluationIdeal ρ τ (d + 1))) (MvPolynomial.X (Sum.inr i))",
+      "deps": [
+        "OMA.CompatibleResolution.PointRing",
+        "OMA.CompatibleResolution.StepData",
+        "OMA.CompatibleResolution.StepData.More",
+        "OMA.CompatibleResolution.StepData.fromProduct",
+        "OMA.CompatibleResolution.StepData.projectionRing",
+        "OMA.CompatibleResolution.StepData.ringIso",
+        "OMA.CompatibleResolution.StepData.ringIso_mk",
+        "OMA.CompatibleResolution.evaluationPoints",
+        "OMA.CompatibleResolution.pointIdeal",
+        "OMA.CompatibleResolution.productRingHom",
+        "OMA.CompatibleResolution.productRingHom_X_inr"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.StepData.projectionSmooth",
+      "kind": "theorem",
+      "statement": "∀ {G : Type} [inst : Group G] {n m d : ℕ} {ρ : OMA.S_mo_102971.Representation G n}\n  {τ : OMA.S_mo_102971.Representation G m} (B : OMA.CompatibleResolution.StepData ρ τ d), Smooth B.projection",
+      "deps": [
+        "OMA.CompatibleResolution.CoefficientSplit.dim",
+        "OMA.CompatibleResolution.EvalScheme",
+        "OMA.CompatibleResolution.StepData",
+        "OMA.CompatibleResolution.StepData.More",
+        "OMA.CompatibleResolution.StepData.projection",
+        "OMA.CompatibleResolution.StepData.ringIso",
+        "OMA.CompatibleResolution.StepData.split"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.StepData.projectionUniversallyOpen",
+      "kind": "theorem",
+      "statement": "∀ {G : Type} [inst : Group G] {n m d : ℕ} {ρ : OMA.S_mo_102971.Representation G n}\n  {τ : OMA.S_mo_102971.Representation G m} (B : OMA.CompatibleResolution.StepData ρ τ d), UniversallyOpen B.projection",
+      "deps": [
+        "OMA.CompatibleResolution.EvalScheme",
+        "OMA.CompatibleResolution.StepData",
+        "OMA.CompatibleResolution.StepData.More",
+        "OMA.CompatibleResolution.StepData.affineProjectionUniversallyOpen",
+        "OMA.CompatibleResolution.StepData.chart",
+        "OMA.CompatibleResolution.StepData.chart_projection",
+        "OMA.CompatibleResolution.StepData.projection"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.StepData.projection_isOpenMap",
+      "kind": "theorem",
+      "statement": "∀ {G : Type} [inst : Group G] {n m d : ℕ} {ρ : OMA.S_mo_102971.Representation G n}\n  {τ : OMA.S_mo_102971.Representation G m} (B : OMA.CompatibleResolution.StepData ρ τ d), IsOpenMap ⇑B.projection",
+      "deps": [
+        "OMA.CompatibleResolution.EvalScheme",
+        "OMA.CompatibleResolution.StepData",
+        "OMA.CompatibleResolution.StepData.More",
+        "OMA.CompatibleResolution.StepData.chart",
+        "OMA.CompatibleResolution.StepData.chart_projection",
+        "OMA.CompatibleResolution.StepData.projection"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.StepData.projection_structure",
+      "kind": "theorem",
+      "statement": "∀ {G : Type} [inst : Group G] {n m d : ℕ} {ρ : OMA.S_mo_102971.Representation G n}\n  {τ : OMA.S_mo_102971.Representation G m} (B : OMA.CompatibleResolution.StepData ρ τ d),\n  B.projection ≫ OMA.CompatibleResolution.evalInto ρ τ d ≫ ambientStructure n m d =\n    OMA.CompatibleResolution.evalInto ρ τ (d + 1) ≫ ambientStructure n m (d + 1)",
+      "deps": [
+        "OMA.CompatibleResolution.EvalScheme",
+        "OMA.CompatibleResolution.StepData",
+        "OMA.CompatibleResolution.StepData.projection",
+        "OMA.CompatibleResolution.StepData.projectionRing",
+        "OMA.CompatibleResolution.StepData.projectionRing_C",
+        "OMA.CompatibleResolution.evalInto"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.StepData.repr",
+      "kind": "def",
+      "statement": "{G : Type} →\n  [inst : Group G] →\n    {n m : ℕ} →\n      {ρ : OMA.S_mo_102971.Representation G n} →\n        {τ : OMA.S_mo_102971.Representation G m} →\n          {d : ℕ} →\n            (self : OMA.CompatibleResolution.StepData ρ τ d) →\n              Fin self.split.dim → ↥(OMA.CompatibleResolution.equivariant ρ τ d) →₀ OMA.CompatibleResolution.Poly n",
+      "deps": [
+        "OMA.CompatibleResolution.Coeff",
+        "OMA.CompatibleResolution.CoefficientSplit.dim",
+        "OMA.CompatibleResolution.Poly",
+        "OMA.CompatibleResolution.StepData",
+        "OMA.CompatibleResolution.StepData.split",
+        "OMA.CompatibleResolution.equivariant"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.StepData.repr_spec",
+      "kind": "theorem",
+      "statement": "∀ {G : Type} [inst : Group G] {n m : ℕ} {ρ : OMA.S_mo_102971.Representation G n}\n  {τ : OMA.S_mo_102971.Representation G m} {d : ℕ} (self : OMA.CompatibleResolution.StepData ρ τ d)\n  (k : Fin self.split.dim),\n  (Finsupp.linearCombination (OMA.CompatibleResolution.Poly n) fun c => OMA.CompatibleResolution.symbolic ↑c)\n      (self.repr k) =\n    OMA.CompatibleResolution.symbolic ↑(self.split.extra (Pi.single k 1))",
+      "deps": [
+        "OMA.CompatibleResolution.Coeff",
+        "OMA.CompatibleResolution.CoefficientSplit.dim",
+        "OMA.CompatibleResolution.CoefficientSplit.extra",
+        "OMA.CompatibleResolution.Poly",
+        "OMA.CompatibleResolution.StepData",
+        "OMA.CompatibleResolution.StepData.repr",
+        "OMA.CompatibleResolution.StepData.split",
+        "OMA.CompatibleResolution.equivariant",
+        "OMA.CompatibleResolution.symbolic"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.StepData.ringIso",
+      "kind": "def",
+      "statement": "{G : Type} →\n  [inst : Group G] →\n    {n m d : ℕ} →\n      {ρ : OMA.S_mo_102971.Representation G n} →\n        {τ : OMA.S_mo_102971.Representation G m} →\n          (B : OMA.CompatibleResolution.StepData ρ τ d) →\n            EvaluationRing ρ τ (d + 1) ≃+* MvPolynomial B.More (EvaluationRing ρ τ d)",
+      "deps": [
+        "OMA.CompatibleResolution.PointRing",
+        "OMA.CompatibleResolution.StepData",
+        "OMA.CompatibleResolution.StepData.More",
+        "OMA.CompatibleResolution.StepData.fromProduct",
+        "OMA.CompatibleResolution.StepData.fromProduct_mem",
+        "OMA.CompatibleResolution.StepData.from_toProduct",
+        "OMA.CompatibleResolution.StepData.toProduct",
+        "OMA.CompatibleResolution.StepData.toProduct_mem",
+        "OMA.CompatibleResolution.StepData.to_fromProduct",
+        "OMA.CompatibleResolution.evaluationPoints",
+        "OMA.CompatibleResolution.pointEquiv",
+        "OMA.CompatibleResolution.pointIdeal",
+        "OMA.CompatibleResolution.productPoints",
+        "OMA.CompatibleResolution.productRingEquiv"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.StepData.ringIso_mk",
+      "kind": "theorem",
+      "statement": "∀ {G : Type} [inst : Group G] {n m d : ℕ} {ρ : OMA.S_mo_102971.Representation G n}\n  {τ : OMA.S_mo_102971.Representation G m} (B : OMA.CompatibleResolution.StepData ρ τ d) (f : AmbientRing n m (d + 1)),\n  B.ringIso ((Ideal.Quotient.mk (evaluationIdeal ρ τ (d + 1))) f) =\n    (OMA.CompatibleResolution.productRingHom fun x =>\n        (∀ (g : G) (u : Fin n → ℂ), evalPolynomial x ((ρ g) u) = (τ g) (evalPolynomial x u)) ∧\n          (evalPolynomial x fun i => x (Sum.inr i)) = 0)\n      ((MvPolynomial.aeval B.fromProduct) f)",
+      "deps": [
+        "OMA.CompatibleResolution.PointRing",
+        "OMA.CompatibleResolution.StepData",
+        "OMA.CompatibleResolution.StepData.More",
+        "OMA.CompatibleResolution.StepData.fromProduct",
+        "OMA.CompatibleResolution.StepData.ringIso",
+        "OMA.CompatibleResolution.pointIdeal",
+        "OMA.CompatibleResolution.productRingHom"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.StepData.sectionRing",
+      "kind": "def",
+      "statement": "{G : Type} →\n  [inst : Group G] →\n    {n m d : ℕ} →\n      {ρ : OMA.S_mo_102971.Representation G n} →\n        {τ : OMA.S_mo_102971.Representation G m} →\n          OMA.CompatibleResolution.StepData ρ τ d → EvaluationRing ρ τ (d + 1) →+* EvaluationRing ρ τ d",
+      "deps": [
+        "OMA.CompatibleResolution.StepData",
+        "OMA.CompatibleResolution.StepData.More",
+        "OMA.CompatibleResolution.StepData.ringIso"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.StepData.sectionRing_ambient",
+      "kind": "theorem",
+      "statement": "∀ {G : Type} [inst : Group G] {n m d : ℕ} {ρ : OMA.S_mo_102971.Representation G n}\n  {τ : OMA.S_mo_102971.Representation G m} (B : OMA.CompatibleResolution.StepData ρ τ d),\n  B.sectionRing.comp (Ideal.Quotient.mk (evaluationIdeal ρ τ (d + 1))) =\n    (Ideal.Quotient.mk (evaluationIdeal ρ τ d)).comp\n      (MvPolynomial.aeval (OMA.CompatibleResolution.degreeCoords n m d)).toRingHom",
+      "deps": [
+        "OMA.CompatibleResolution.Coeff",
+        "OMA.CompatibleResolution.CoefficientSplit.dim",
+        "OMA.CompatibleResolution.CoefficientSplit.extra",
+        "OMA.CompatibleResolution.PointRing",
+        "OMA.CompatibleResolution.StepData",
+        "OMA.CompatibleResolution.StepData.More",
+        "OMA.CompatibleResolution.StepData.correction",
+        "OMA.CompatibleResolution.StepData.correction_zero",
+        "OMA.CompatibleResolution.StepData.eval_fromProduct",
+        "OMA.CompatibleResolution.StepData.fromProduct",
+        "OMA.CompatibleResolution.StepData.ringIso",
+        "OMA.CompatibleResolution.StepData.ringIso_mk",
+        "OMA.CompatibleResolution.StepData.sectionRing",
+        "OMA.CompatibleResolution.StepData.split",
+        "OMA.CompatibleResolution.degreeCoords",
+        "OMA.CompatibleResolution.equivariant",
+        "OMA.CompatibleResolution.evalCoords",
+        "OMA.CompatibleResolution.eval_degreeCoords",
+        "OMA.CompatibleResolution.eval_subst",
+        "OMA.CompatibleResolution.evaluationPoints",
+        "OMA.CompatibleResolution.extendCoeff",
+        "OMA.CompatibleResolution.pack",
+        "OMA.CompatibleResolution.pointIdeal",
+        "OMA.CompatibleResolution.pointRing_eq",
+        "OMA.CompatibleResolution.productRingHom",
+        "OMA.CompatibleResolution.productRingHom_zero"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.StepData.section_range",
+      "kind": "theorem",
+      "statement": "∀ {G : Type} [inst : Group G] {n m d : ℕ} {ρ : OMA.S_mo_102971.Representation G n}\n  {τ : OMA.S_mo_102971.Representation G m} (B : OMA.CompatibleResolution.StepData ρ τ d),\n  Set.range ⇑((effectiveOpen ρ τ d).ι ≫ B.zeroSection) ⊆ Set.range ⇑(effectiveOpen ρ τ (d + 1)).ι",
+      "deps": [
+        "OMA.CompatibleResolution.EvalScheme",
+        "OMA.CompatibleResolution.StepData",
+        "OMA.CompatibleResolution.StepData.preimage_effective",
+        "OMA.CompatibleResolution.StepData.projection",
+        "OMA.CompatibleResolution.StepData.zeroSection",
+        "OMA.CompatibleResolution.StepData.zeroSection_projection"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.StepData.split",
+      "kind": "def",
+      "statement": "{G : Type} →\n  [inst : Group G] →\n    {n m : ℕ} →\n      {ρ : OMA.S_mo_102971.Representation G n} →\n        {τ : OMA.S_mo_102971.Representation G m} →\n          {d : ℕ} → OMA.CompatibleResolution.StepData ρ τ d → OMA.CompatibleResolution.CoefficientSplit ρ τ d",
+      "deps": [
+        "OMA.CompatibleResolution.CoefficientSplit",
+        "OMA.CompatibleResolution.StepData"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.StepData.toProduct",
+      "kind": "def",
+      "statement": "{G : Type} →\n  [inst : Group G] →\n    {n m d : ℕ} →\n      {ρ : OMA.S_mo_102971.Representation G n} →\n        {τ : OMA.S_mo_102971.Representation G m} →\n          (B : OMA.CompatibleResolution.StepData ρ τ d) → B.More ⊕ Coordinate n m d → AmbientRing n m (d + 1)",
+      "deps": [
+        "OMA.CompatibleResolution.Coeff",
+        "OMA.CompatibleResolution.CoefficientSplit.low",
+        "OMA.CompatibleResolution.StepData",
+        "OMA.CompatibleResolution.StepData.More",
+        "OMA.CompatibleResolution.StepData.correctionForm",
+        "OMA.CompatibleResolution.StepData.paramForm",
+        "OMA.CompatibleResolution.StepData.split",
+        "OMA.CompatibleResolution.equivariant",
+        "OMA.CompatibleResolution.linearForm"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.StepData.toProduct_mem",
+      "kind": "theorem",
+      "statement": "∀ {G : Type} [inst : Group G] {n m d : ℕ} {ρ : OMA.S_mo_102971.Representation G n}\n  {τ : OMA.S_mo_102971.Representation G m} (B : OMA.CompatibleResolution.StepData ρ τ d),\n  ∀ x ∈ OMA.CompatibleResolution.evaluationPoints ρ τ (d + 1),\n    OMA.CompatibleResolution.evalCoords B.toProduct x ∈\n      OMA.CompatibleResolution.productPoints (OMA.CompatibleResolution.evaluationPoints ρ τ d)",
+      "deps": [
+        "OMA.CompatibleResolution.Coeff",
+        "OMA.CompatibleResolution.CoefficientSplit.dim",
+        "OMA.CompatibleResolution.CoefficientSplit.extra",
+        "OMA.CompatibleResolution.CoefficientSplit.low",
+        "OMA.CompatibleResolution.CoefficientSplit.param",
+        "OMA.CompatibleResolution.CoefficientSplit.reconstruct",
+        "OMA.CompatibleResolution.StepData",
+        "OMA.CompatibleResolution.StepData.More",
+        "OMA.CompatibleResolution.StepData.correction",
+        "OMA.CompatibleResolution.StepData.correction_eval",
+        "OMA.CompatibleResolution.StepData.eval_toProduct",
+        "OMA.CompatibleResolution.StepData.split",
+        "OMA.CompatibleResolution.StepData.toProduct",
+        "OMA.CompatibleResolution.atPoint",
+        "OMA.CompatibleResolution.atPoint_extend",
+        "OMA.CompatibleResolution.equivariant",
+        "OMA.CompatibleResolution.evalCoords",
+        "OMA.CompatibleResolution.evaluationPoints",
+        "OMA.CompatibleResolution.extendCoeff",
+        "OMA.CompatibleResolution.pack",
+        "OMA.CompatibleResolution.pack_evaluationPoints",
+        "OMA.CompatibleResolution.productPoints"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.StepData.to_fromProduct",
+      "kind": "theorem",
+      "statement": "∀ {G : Type} [inst : Group G] {n m d : ℕ} {ρ : OMA.S_mo_102971.Representation G n}\n  {τ : OMA.S_mo_102971.Representation G m} (B : OMA.CompatibleResolution.StepData ρ τ d),\n  ∀ x ∈ OMA.CompatibleResolution.productPoints (OMA.CompatibleResolution.evaluationPoints ρ τ d),\n    OMA.CompatibleResolution.evalCoords B.toProduct (OMA.CompatibleResolution.evalCoords B.fromProduct x) = x",
+      "deps": [
+        "OMA.CompatibleResolution.Coeff",
+        "OMA.CompatibleResolution.CoefficientSplit.dim",
+        "OMA.CompatibleResolution.CoefficientSplit.extra",
+        "OMA.CompatibleResolution.CoefficientSplit.low",
+        "OMA.CompatibleResolution.CoefficientSplit.low_extend",
+        "OMA.CompatibleResolution.CoefficientSplit.low_extra",
+        "OMA.CompatibleResolution.CoefficientSplit.param",
+        "OMA.CompatibleResolution.CoefficientSplit.param_extend",
+        "OMA.CompatibleResolution.CoefficientSplit.param_extra",
+        "OMA.CompatibleResolution.StepData",
+        "OMA.CompatibleResolution.StepData.More",
+        "OMA.CompatibleResolution.StepData.correction",
+        "OMA.CompatibleResolution.StepData.eval_fromProduct",
+        "OMA.CompatibleResolution.StepData.eval_toProduct",
+        "OMA.CompatibleResolution.StepData.fromProduct",
+        "OMA.CompatibleResolution.StepData.split",
+        "OMA.CompatibleResolution.StepData.toProduct",
+        "OMA.CompatibleResolution.atPoint",
+        "OMA.CompatibleResolution.equivariant",
+        "OMA.CompatibleResolution.evalCoords",
+        "OMA.CompatibleResolution.evaluationPoints",
+        "OMA.CompatibleResolution.extendCoeff",
+        "OMA.CompatibleResolution.pack",
+        "OMA.CompatibleResolution.pack_evaluationPoints",
+        "OMA.CompatibleResolution.productPoints"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.StepData.zeroSection",
+      "kind": "def",
+      "statement": "{G : Type} →\n  [inst : Group G] →\n    {n m d : ℕ} →\n      {ρ : OMA.S_mo_102971.Representation G n} →\n        {τ : OMA.S_mo_102971.Representation G m} →\n          OMA.CompatibleResolution.StepData ρ τ d →\n            (OMA.CompatibleResolution.EvalScheme ρ τ d ⟶ OMA.CompatibleResolution.EvalScheme ρ τ (d + 1))",
+      "deps": [
+        "OMA.CompatibleResolution.EvalScheme",
+        "OMA.CompatibleResolution.StepData",
+        "OMA.CompatibleResolution.StepData.sectionRing"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.StepData.zeroSection_ambient",
+      "kind": "theorem",
+      "statement": "∀ {G : Type} [inst : Group G] {n m d : ℕ} {ρ : OMA.S_mo_102971.Representation G n}\n  {τ : OMA.S_mo_102971.Representation G m} (B : OMA.CompatibleResolution.StepData ρ τ d),\n  B.zeroSection ≫ OMA.CompatibleResolution.evalInto ρ τ (d + 1) =\n    OMA.CompatibleResolution.evalInto ρ τ d ≫ degreeInclusion n m d",
+      "deps": [
+        "OMA.CompatibleResolution.EvalScheme",
+        "OMA.CompatibleResolution.StepData",
+        "OMA.CompatibleResolution.StepData.degreeInclusion_spec",
+        "OMA.CompatibleResolution.StepData.sectionRing",
+        "OMA.CompatibleResolution.StepData.sectionRing_ambient",
+        "OMA.CompatibleResolution.StepData.zeroSection",
+        "OMA.CompatibleResolution.degreeCoords",
+        "OMA.CompatibleResolution.evalInto"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.StepData.zeroSection_projection",
+      "kind": "theorem",
+      "statement": "∀ {G : Type} [inst : Group G] {n m d : ℕ} {ρ : OMA.S_mo_102971.Representation G n}\n  {τ : OMA.S_mo_102971.Representation G m} (B : OMA.CompatibleResolution.StepData ρ τ d),\n  B.zeroSection ≫ B.projection = 𝟙 (OMA.CompatibleResolution.EvalScheme ρ τ d)",
+      "deps": [
+        "OMA.CompatibleResolution.EvalScheme",
+        "OMA.CompatibleResolution.StepData",
+        "OMA.CompatibleResolution.StepData.More",
+        "OMA.CompatibleResolution.StepData.projection",
+        "OMA.CompatibleResolution.StepData.projectionRing",
+        "OMA.CompatibleResolution.StepData.ringIso",
+        "OMA.CompatibleResolution.StepData.sectionRing",
+        "OMA.CompatibleResolution.StepData.zeroSection"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.atPoint",
+      "kind": "def",
+      "statement": "{n m d : ℕ} → (Fin n → ℂ) → OMA.CompatibleResolution.Coeff n m d →ₗ[ℂ] Fin m → ℂ",
+      "deps": [
+        "OMA.CompatibleResolution.Coeff",
+        "OMA.CompatibleResolution.pack"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.atPoint_extend",
+      "kind": "theorem",
+      "statement": "∀ {n m d : ℕ} (c : OMA.CompatibleResolution.Coeff n m d) (u : Fin n → ℂ),\n  (OMA.CompatibleResolution.atPoint u) (OMA.CompatibleResolution.extendCoeff c) = (OMA.CompatibleResolution.atPoint u) c",
+      "deps": [
+        "OMA.CompatibleResolution.Coeff",
+        "OMA.CompatibleResolution.Poly",
+        "OMA.CompatibleResolution.atPoint",
+        "OMA.CompatibleResolution.extendCoeff",
+        "OMA.CompatibleResolution.pack",
+        "OMA.CompatibleResolution.symbolic",
+        "OMA.CompatibleResolution.symbolic_eval",
+        "OMA.CompatibleResolution.symbolic_extend"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.atPoint_pack",
+      "kind": "theorem",
+      "statement": "∀ {n m d : ℕ} (a : Coordinate n m d → ℂ),\n  ((OMA.CompatibleResolution.atPoint fun i => a (Sum.inr i)) fun j => a (Sum.inl j)) =\n    evalPolynomial a fun i => a (Sum.inr i)",
+      "deps": [
+        "OMA.CompatibleResolution.Coeff",
+        "OMA.CompatibleResolution.atPoint"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.correctionAt",
+      "kind": "def",
+      "statement": "{G : Type} →\n  [inst : Group G] →\n    {n m d : ℕ} →\n      {ρ : OMA.S_mo_102971.Representation G n} →\n        {τ : OMA.S_mo_102971.Representation G m} →\n          (↥(OMA.CompatibleResolution.equivariant ρ τ d) →₀ OMA.CompatibleResolution.Poly n) →\n            (Fin n → ℂ) → ↥(OMA.CompatibleResolution.equivariant ρ τ d)",
+      "deps": [
+        "OMA.CompatibleResolution.Coeff",
+        "OMA.CompatibleResolution.Poly",
+        "OMA.CompatibleResolution.equivariant"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.degreeCoords",
+      "kind": "def",
+      "statement": "(n m d : ℕ) → Coordinate n m (d + 1) → AmbientRing n m d",
+      "deps": [
+        "OMA.CompatibleResolution.lowerExponent"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.equivariant",
+      "kind": "def",
+      "statement": "{G : Type} →\n  [inst : Group G] →\n    {n m : ℕ} →\n      OMA.S_mo_102971.Representation G n →\n        OMA.S_mo_102971.Representation G m → (d : ℕ) → Submodule ℂ (OMA.CompatibleResolution.Coeff n m d)",
+      "deps": [
+        "OMA.CompatibleResolution.Coeff",
+        "OMA.CompatibleResolution.atPoint"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.equivariantExtend",
+      "kind": "def",
+      "statement": "{G : Type} →\n  [inst : Group G] →\n    {n m d : ℕ} →\n      (ρ : OMA.S_mo_102971.Representation G n) →\n        (τ : OMA.S_mo_102971.Representation G m) →\n          ↥(OMA.CompatibleResolution.equivariant ρ τ d) →ₗ[ℂ] ↥(OMA.CompatibleResolution.equivariant ρ τ (d + 1))",
+      "deps": [
+        "OMA.CompatibleResolution.Coeff",
+        "OMA.CompatibleResolution.atPoint",
+        "OMA.CompatibleResolution.atPoint_extend",
+        "OMA.CompatibleResolution.equivariant",
+        "OMA.CompatibleResolution.extendCoeff",
+        "OMA.CompatibleResolution.mem_equivariant"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.evalCoords",
+      "kind": "def",
+      "statement": "{σ γ : Type} → (γ → MvPolynomial σ ℂ) → (σ → ℂ) → γ → ℂ",
+      "deps": []
+    },
+    {
+      "id": "OMA.CompatibleResolution.evalInto",
+      "kind": "def",
+      "statement": "{G : Type} →\n  [inst : Group G] →\n    {n m : ℕ} →\n      (ρ : OMA.S_mo_102971.Representation G n) →\n        (τ : OMA.S_mo_102971.Representation G m) → (d : ℕ) → OMA.CompatibleResolution.EvalScheme ρ τ d ⟶ Ambient n m d",
+      "deps": [
+        "OMA.CompatibleResolution.EvalScheme"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.eval_correctionAt",
+      "kind": "theorem",
+      "statement": "∀ {G : Type} [inst : Group G] {n m d : ℕ} {ρ : OMA.S_mo_102971.Representation G n}\n  {τ : OMA.S_mo_102971.Representation G m}\n  (w : ↥(OMA.CompatibleResolution.equivariant ρ τ d) →₀ OMA.CompatibleResolution.Poly n)\n  (c : ↥(OMA.CompatibleResolution.equivariant ρ τ (d + 1))),\n  (Finsupp.linearCombination (OMA.CompatibleResolution.Poly n) fun b => OMA.CompatibleResolution.symbolic ↑b) w =\n      OMA.CompatibleResolution.symbolic ↑c →\n    ∀ (u : Fin n → ℂ),\n      (OMA.CompatibleResolution.atPoint u) ↑(OMA.CompatibleResolution.correctionAt w u) =\n        (OMA.CompatibleResolution.atPoint u) ↑c",
+      "deps": [
+        "OMA.CompatibleResolution.Coeff",
+        "OMA.CompatibleResolution.Poly",
+        "OMA.CompatibleResolution.atPoint",
+        "OMA.CompatibleResolution.correctionAt",
+        "OMA.CompatibleResolution.equivariant",
+        "OMA.CompatibleResolution.pack",
+        "OMA.CompatibleResolution.symbolic",
+        "OMA.CompatibleResolution.symbolic_eval"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.eval_degreeCoords",
+      "kind": "theorem",
+      "statement": "∀ {n m d : ℕ} (c : OMA.CompatibleResolution.Coeff n m d) (u : Fin n → ℂ),\n  OMA.CompatibleResolution.evalCoords (OMA.CompatibleResolution.degreeCoords n m d)\n      (OMA.CompatibleResolution.pack c u) =\n    OMA.CompatibleResolution.pack (OMA.CompatibleResolution.extendCoeff c) u",
+      "deps": [
+        "OMA.CompatibleResolution.Coeff",
+        "OMA.CompatibleResolution.degreeCoords",
+        "OMA.CompatibleResolution.evalCoords",
+        "OMA.CompatibleResolution.extendCoeff",
+        "OMA.CompatibleResolution.lowerExponent",
+        "OMA.CompatibleResolution.pack"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.eval_linearForm",
+      "kind": "theorem",
+      "statement": "∀ {α σ : Type} [inst : Fintype α] (f : (α → ℂ) →ₗ[ℂ] ℂ) (x : α → MvPolynomial σ ℂ) (y : σ → ℂ),\n  (MvPolynomial.eval y) (OMA.CompatibleResolution.linearForm f x) = f (OMA.CompatibleResolution.evalCoords x y)",
+      "deps": [
+        "OMA.CompatibleResolution.evalCoords",
+        "OMA.CompatibleResolution.linearForm"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.eval_subst",
+      "kind": "theorem",
+      "statement": "∀ {σ γ : Type} (p : γ → MvPolynomial σ ℂ) (x : σ → ℂ) (q : MvPolynomial γ ℂ),\n  (MvPolynomial.eval x) ((MvPolynomial.aeval p) q) = (MvPolynomial.eval (OMA.CompatibleResolution.evalCoords p x)) q",
+      "deps": [
+        "OMA.CompatibleResolution.evalCoords"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.evaluationPoints",
+      "kind": "def",
+      "statement": "{G : Type} →\n  [inst : Group G] →\n    {n m : ℕ} →\n      OMA.S_mo_102971.Representation G n → OMA.S_mo_102971.Representation G m → (d : ℕ) → Set (Coordinate n m d → ℂ)",
+      "deps": []
+    },
+    {
+      "id": "OMA.CompatibleResolution.evaluationSpan",
+      "kind": "def",
+      "statement": "{G : Type} →\n  [inst : Group G] →\n    {n m : ℕ} →\n      OMA.S_mo_102971.Representation G n →\n        OMA.S_mo_102971.Representation G m →\n          ℕ → Submodule (OMA.CompatibleResolution.Poly n) (Fin m → OMA.CompatibleResolution.Poly n)",
+      "deps": [
+        "OMA.CompatibleResolution.Coeff",
+        "OMA.CompatibleResolution.Poly",
+        "OMA.CompatibleResolution.equivariant",
+        "OMA.CompatibleResolution.symbolic"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.evaluationSpan_mono",
+      "kind": "theorem",
+      "statement": "∀ {G : Type} [inst : Group G] {n m : ℕ} (ρ : OMA.S_mo_102971.Representation G n)\n  (τ : OMA.S_mo_102971.Representation G m), Monotone (OMA.CompatibleResolution.evaluationSpan ρ τ)",
+      "deps": [
+        "OMA.CompatibleResolution.Coeff",
+        "OMA.CompatibleResolution.Poly",
+        "OMA.CompatibleResolution.equivariant",
+        "OMA.CompatibleResolution.equivariantExtend",
+        "OMA.CompatibleResolution.evaluationSpan",
+        "OMA.CompatibleResolution.symbolic",
+        "OMA.CompatibleResolution.symbolic_extend"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.evaluationSpan_stabilizes",
+      "kind": "theorem",
+      "statement": "∀ {G : Type} [inst : Group G] {n m : ℕ} (ρ : OMA.S_mo_102971.Representation G n)\n  (τ : OMA.S_mo_102971.Representation G m),\n  ∃ D,\n    ∀ (d : ℕ),\n      D ≤ d → OMA.CompatibleResolution.evaluationSpan ρ τ d = OMA.CompatibleResolution.evaluationSpan ρ τ (d + 1)",
+      "deps": [
+        "OMA.CompatibleResolution.Poly",
+        "OMA.CompatibleResolution.evaluationSpan",
+        "OMA.CompatibleResolution.evaluationSpan_mono"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.exists_correction",
+      "kind": "theorem",
+      "statement": "∀ {G : Type} [inst : Group G] {n m d : ℕ} {ρ : OMA.S_mo_102971.Representation G n}\n  {τ : OMA.S_mo_102971.Representation G m},\n  OMA.CompatibleResolution.evaluationSpan ρ τ d = OMA.CompatibleResolution.evaluationSpan ρ τ (d + 1) →\n    ∀ (c : ↥(OMA.CompatibleResolution.equivariant ρ τ (d + 1))),\n      ∃ w,\n        (Finsupp.linearCombination (OMA.CompatibleResolution.Poly n) fun b => OMA.CompatibleResolution.symbolic ↑b) w =\n          OMA.CompatibleResolution.symbolic ↑c",
+      "deps": [
+        "OMA.CompatibleResolution.Coeff",
+        "OMA.CompatibleResolution.Poly",
+        "OMA.CompatibleResolution.equivariant",
+        "OMA.CompatibleResolution.evaluationSpan",
+        "OMA.CompatibleResolution.symbolic"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.exponentEquiv",
+      "kind": "def",
+      "statement": "{n d : ℕ} → Exponent n d ≃ { e // ∑ i, ↑(↑e i) ≤ d }",
+      "deps": [
+        "OMA.CompatibleResolution.lowerExponent",
+        "OMA.CompatibleResolution.raiseExponent"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.extendCoeff",
+      "kind": "def",
+      "statement": "{n m d : ℕ} → OMA.CompatibleResolution.Coeff n m d →ₗ[ℂ] OMA.CompatibleResolution.Coeff n m (d + 1)",
+      "deps": [
+        "OMA.CompatibleResolution.Coeff",
+        "OMA.CompatibleResolution.lowerExponent"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.extendCoeff_injective",
+      "kind": "theorem",
+      "statement": "∀ {n m d : ℕ}, Function.Injective ⇑OMA.CompatibleResolution.extendCoeff",
+      "deps": [
+        "OMA.CompatibleResolution.Coeff",
+        "OMA.CompatibleResolution.exponentEquiv",
+        "OMA.CompatibleResolution.extendCoeff",
+        "OMA.CompatibleResolution.lowerExponent",
+        "OMA.CompatibleResolution.raiseExponent"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.linearForm",
+      "kind": "def",
+      "statement": "{α σ : Type} → [Fintype α] → ((α → ℂ) →ₗ[ℂ] ℂ) → (α → MvPolynomial σ ℂ) → MvPolynomial σ ℂ",
+      "deps": []
+    },
+    {
+      "id": "OMA.CompatibleResolution.lowerExponent",
+      "kind": "def",
+      "statement": "{n d : ℕ} → (e : Exponent n (d + 1)) → ∑ i, ↑(↑e i) ≤ d → Exponent n d",
+      "deps": []
+    },
+    {
+      "id": "OMA.CompatibleResolution.lowerExponent.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {n d : ℕ} (e e_1 : Exponent n (d + 1)) (e_e : e = e_1) (h : ∑ i, ↑(↑e i) ≤ d),\n  OMA.CompatibleResolution.lowerExponent e h = OMA.CompatibleResolution.lowerExponent e_1 ⋯",
+      "deps": [
+        "OMA.CompatibleResolution.lowerExponent"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.mem_equivariant",
+      "kind": "theorem",
+      "statement": "∀ {G : Type} [inst : Group G] {n m d : ℕ} (ρ : OMA.S_mo_102971.Representation G n)\n  (τ : OMA.S_mo_102971.Representation G m) (c : OMA.CompatibleResolution.Coeff n m d),\n  c ∈ OMA.CompatibleResolution.equivariant ρ τ d ↔\n    ∀ (g : G) (u : Fin n → ℂ),\n      (OMA.CompatibleResolution.atPoint ((ρ g) u)) c = (τ g) ((OMA.CompatibleResolution.atPoint u) c)",
+      "deps": [
+        "OMA.CompatibleResolution.Coeff",
+        "OMA.CompatibleResolution.atPoint",
+        "OMA.CompatibleResolution.equivariant"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.mem_pointIdeal",
+      "kind": "theorem",
+      "statement": "∀ {σ : Type} {S : Set (σ → ℂ)} {p : MvPolynomial σ ℂ},\n  p ∈ OMA.CompatibleResolution.pointIdeal S ↔ ∀ x ∈ S, (MvPolynomial.eval x) p = 0",
+      "deps": [
+        "OMA.CompatibleResolution.pointIdeal"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.nonempty_coefficientSplit",
+      "kind": "theorem",
+      "statement": "∀ {G : Type} [inst : Group G] {n m : ℕ} (ρ : OMA.S_mo_102971.Representation G n)\n  (τ : OMA.S_mo_102971.Representation G m) (d : ℕ), Nonempty (OMA.CompatibleResolution.CoefficientSplit ρ τ d)",
+      "deps": [
+        "OMA.CompatibleResolution.Coeff",
+        "OMA.CompatibleResolution.CoefficientSplit",
+        "OMA.CompatibleResolution.CoefficientSplit.mk",
+        "OMA.CompatibleResolution.equivariant",
+        "OMA.CompatibleResolution.equivariantExtend",
+        "OMA.CompatibleResolution.extendCoeff",
+        "OMA.CompatibleResolution.extendCoeff_injective"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.nonempty_stepData",
+      "kind": "theorem",
+      "statement": "∀ {G : Type} [inst : Group G] {n m d : ℕ} {ρ : OMA.S_mo_102971.Representation G n}\n  {τ : OMA.S_mo_102971.Representation G m},\n  OMA.CompatibleResolution.evaluationSpan ρ τ d = OMA.CompatibleResolution.evaluationSpan ρ τ (d + 1) →\n    Nonempty (OMA.CompatibleResolution.StepData ρ τ d)",
+      "deps": [
+        "OMA.CompatibleResolution.Coeff",
+        "OMA.CompatibleResolution.CoefficientSplit",
+        "OMA.CompatibleResolution.CoefficientSplit.dim",
+        "OMA.CompatibleResolution.CoefficientSplit.extra",
+        "OMA.CompatibleResolution.Poly",
+        "OMA.CompatibleResolution.StepData",
+        "OMA.CompatibleResolution.StepData.mk",
+        "OMA.CompatibleResolution.equivariant",
+        "OMA.CompatibleResolution.evaluationSpan",
+        "OMA.CompatibleResolution.exists_correction",
+        "OMA.CompatibleResolution.nonempty_coefficientSplit",
+        "OMA.CompatibleResolution.symbolic"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.pack",
+      "kind": "def",
+      "statement": "{n m d : ℕ} → OMA.CompatibleResolution.Coeff n m d → (Fin n → ℂ) → Coordinate n m d → ℂ",
+      "deps": [
+        "OMA.CompatibleResolution.Coeff"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.pack_evaluationPoints",
+      "kind": "theorem",
+      "statement": "∀ {G : Type} [inst : Group G] {n m d : ℕ} {ρ : OMA.S_mo_102971.Representation G n}\n  {τ : OMA.S_mo_102971.Representation G m} (c : OMA.CompatibleResolution.Coeff n m d) (u : Fin n → ℂ),\n  OMA.CompatibleResolution.pack c u ∈ OMA.CompatibleResolution.evaluationPoints ρ τ d ↔\n    c ∈ OMA.CompatibleResolution.equivariant ρ τ d ∧ (OMA.CompatibleResolution.atPoint u) c = 0",
+      "deps": [
+        "OMA.CompatibleResolution.Coeff",
+        "OMA.CompatibleResolution.atPoint",
+        "OMA.CompatibleResolution.equivariant",
+        "OMA.CompatibleResolution.evaluationPoints",
+        "OMA.CompatibleResolution.mem_equivariant",
+        "OMA.CompatibleResolution.pack"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.pointEquiv",
+      "kind": "def",
+      "statement": "{σ γ : Type} →\n  {S : Set (σ → ℂ)} →\n    {T : Set (γ → ℂ)} →\n      (p : γ → MvPolynomial σ ℂ) →\n        (q : σ → MvPolynomial γ ℂ) →\n          (∀ x ∈ S, OMA.CompatibleResolution.evalCoords p x ∈ T) →\n            (∀ x ∈ T, OMA.CompatibleResolution.evalCoords q x ∈ S) →\n              (∀ x ∈ S, OMA.CompatibleResolution.evalCoords q (OMA.CompatibleResolution.evalCoords p x) = x) →\n                (∀ x ∈ T, OMA.CompatibleResolution.evalCoords p (OMA.CompatibleResolution.evalCoords q x) = x) →\n                  OMA.CompatibleResolution.PointRing T ≃+* OMA.CompatibleResolution.PointRing S",
+      "deps": [
+        "OMA.CompatibleResolution.PointRing",
+        "OMA.CompatibleResolution.evalCoords",
+        "OMA.CompatibleResolution.eval_subst",
+        "OMA.CompatibleResolution.pointIdeal",
+        "OMA.CompatibleResolution.pointMap",
+        "OMA.CompatibleResolution.pointRing_eq"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.pointEval",
+      "kind": "def",
+      "statement": "{σ : Type} → {S : Set (σ → ℂ)} → (x : σ → ℂ) → x ∈ S → OMA.CompatibleResolution.PointRing S →+* ℂ",
+      "deps": [
+        "OMA.CompatibleResolution.PointRing",
+        "OMA.CompatibleResolution.mem_pointIdeal",
+        "OMA.CompatibleResolution.pointIdeal"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.pointEval.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {σ : Type} {S : Set (σ → ℂ)} (x x_1 : σ → ℂ) (e_x : x = x_1) (hx : x ∈ S),\n  OMA.CompatibleResolution.pointEval x hx = OMA.CompatibleResolution.pointEval x_1 ⋯",
+      "deps": [
+        "OMA.CompatibleResolution.PointRing",
+        "OMA.CompatibleResolution.pointEval",
+        "OMA.CompatibleResolution.pointIdeal"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.pointEval_mk",
+      "kind": "theorem",
+      "statement": "∀ {σ : Type} {S : Set (σ → ℂ)} (x : σ → ℂ) (hx : x ∈ S) (p : MvPolynomial σ ℂ),\n  (OMA.CompatibleResolution.pointEval x hx) ((Ideal.Quotient.mk (OMA.CompatibleResolution.pointIdeal S)) p) =\n    (MvPolynomial.eval x) p",
+      "deps": [
+        "OMA.CompatibleResolution.PointRing",
+        "OMA.CompatibleResolution.pointEval",
+        "OMA.CompatibleResolution.pointIdeal"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.pointIdeal",
+      "kind": "def",
+      "statement": "{σ : Type} → Set (σ → ℂ) → Ideal (MvPolynomial σ ℂ)",
+      "deps": []
+    },
+    {
+      "id": "OMA.CompatibleResolution.pointMap",
+      "kind": "def",
+      "statement": "{σ γ : Type} →\n  {S : Set (σ → ℂ)} →\n    {T : Set (γ → ℂ)} →\n      (p : γ → MvPolynomial σ ℂ) →\n        (∀ x ∈ S, OMA.CompatibleResolution.evalCoords p x ∈ T) →\n          OMA.CompatibleResolution.PointRing T →+* OMA.CompatibleResolution.PointRing S",
+      "deps": [
+        "OMA.CompatibleResolution.PointRing",
+        "OMA.CompatibleResolution.evalCoords",
+        "OMA.CompatibleResolution.eval_subst",
+        "OMA.CompatibleResolution.mem_pointIdeal",
+        "OMA.CompatibleResolution.pointIdeal"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.pointMap.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {σ γ : Type} {S : Set (σ → ℂ)} {T : Set (γ → ℂ)} (p p_1 : γ → MvPolynomial σ ℂ) (e_p : p = p_1)\n  (h : ∀ x ∈ S, OMA.CompatibleResolution.evalCoords p x ∈ T),\n  OMA.CompatibleResolution.pointMap p h = OMA.CompatibleResolution.pointMap p_1 ⋯",
+      "deps": [
+        "OMA.CompatibleResolution.PointRing",
+        "OMA.CompatibleResolution.evalCoords",
+        "OMA.CompatibleResolution.pointIdeal",
+        "OMA.CompatibleResolution.pointMap"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.pointMap_mk",
+      "kind": "theorem",
+      "statement": "∀ {σ γ : Type} {S : Set (σ → ℂ)} {T : Set (γ → ℂ)} (p : γ → MvPolynomial σ ℂ)\n  (h : ∀ x ∈ S, OMA.CompatibleResolution.evalCoords p x ∈ T) (q : MvPolynomial γ ℂ),\n  (OMA.CompatibleResolution.pointMap p h) ((Ideal.Quotient.mk (OMA.CompatibleResolution.pointIdeal T)) q) =\n    (Ideal.Quotient.mk (OMA.CompatibleResolution.pointIdeal S)) ((MvPolynomial.aeval p) q)",
+      "deps": [
+        "OMA.CompatibleResolution.PointRing",
+        "OMA.CompatibleResolution.evalCoords",
+        "OMA.CompatibleResolution.pointIdeal",
+        "OMA.CompatibleResolution.pointMap"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.pointRing_eq",
+      "kind": "theorem",
+      "statement": "∀ {σ : Type} {S : Set (σ → ℂ)} {p q : MvPolynomial σ ℂ},\n  (∀ x ∈ S, (MvPolynomial.eval x) p = (MvPolynomial.eval x) q) →\n    (Ideal.Quotient.mk (OMA.CompatibleResolution.pointIdeal S)) p =\n      (Ideal.Quotient.mk (OMA.CompatibleResolution.pointIdeal S)) q",
+      "deps": [
+        "OMA.CompatibleResolution.mem_pointIdeal",
+        "OMA.CompatibleResolution.pointIdeal"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.productPoints",
+      "kind": "def",
+      "statement": "{σ γ : Type} → Set (σ → ℂ) → Set (γ ⊕ σ → ℂ)",
+      "deps": []
+    },
+    {
+      "id": "OMA.CompatibleResolution.productRingEquiv",
+      "kind": "def",
+      "statement": "{σ γ : Type} →\n  (S : Set (σ → ℂ)) →\n    OMA.CompatibleResolution.PointRing (OMA.CompatibleResolution.productPoints S) ≃+*\n      MvPolynomial γ (OMA.CompatibleResolution.PointRing S)",
+      "deps": [
+        "OMA.CompatibleResolution.PointRing",
+        "OMA.CompatibleResolution.pointIdeal",
+        "OMA.CompatibleResolution.productPoints",
+        "OMA.CompatibleResolution.productRingHom",
+        "OMA.CompatibleResolution.productRingHom_ker"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.productRingEquiv_mk",
+      "kind": "theorem",
+      "statement": "∀ {σ γ : Type} (S : Set (σ → ℂ)) (p : MvPolynomial (γ ⊕ σ) ℂ),\n  (OMA.CompatibleResolution.productRingEquiv S)\n      ((Ideal.Quotient.mk (OMA.CompatibleResolution.pointIdeal (OMA.CompatibleResolution.productPoints S))) p) =\n    (OMA.CompatibleResolution.productRingHom S) p",
+      "deps": [
+        "OMA.CompatibleResolution.PointRing",
+        "OMA.CompatibleResolution.pointIdeal",
+        "OMA.CompatibleResolution.productPoints",
+        "OMA.CompatibleResolution.productRingEquiv",
+        "OMA.CompatibleResolution.productRingHom"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.productRingHom",
+      "kind": "def",
+      "statement": "{σ γ : Type} → (S : Set (σ → ℂ)) → MvPolynomial (γ ⊕ σ) ℂ →+* MvPolynomial γ (OMA.CompatibleResolution.PointRing S)",
+      "deps": [
+        "OMA.CompatibleResolution.PointRing",
+        "OMA.CompatibleResolution.pointIdeal"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.productRingHom_C",
+      "kind": "theorem",
+      "statement": "∀ {σ γ : Type} (S : Set (σ → ℂ)) (a : ℂ),\n  (OMA.CompatibleResolution.productRingHom S) (MvPolynomial.C a) =\n    MvPolynomial.C ((Ideal.Quotient.mk (OMA.CompatibleResolution.pointIdeal S)) (MvPolynomial.C a))",
+      "deps": [
+        "OMA.CompatibleResolution.PointRing",
+        "OMA.CompatibleResolution.pointIdeal",
+        "OMA.CompatibleResolution.productRingHom"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.productRingHom_X_inl",
+      "kind": "theorem",
+      "statement": "∀ {σ γ : Type} (S : Set (σ → ℂ)) (i : γ),\n  (OMA.CompatibleResolution.productRingHom S) (MvPolynomial.X (Sum.inl i)) = MvPolynomial.X i",
+      "deps": [
+        "OMA.CompatibleResolution.PointRing",
+        "OMA.CompatibleResolution.pointIdeal",
+        "OMA.CompatibleResolution.productRingHom"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.productRingHom_X_inr",
+      "kind": "theorem",
+      "statement": "∀ {σ γ : Type} (S : Set (σ → ℂ)) (i : σ),\n  (OMA.CompatibleResolution.productRingHom S) (MvPolynomial.X (Sum.inr i)) =\n    MvPolynomial.C ((Ideal.Quotient.mk (OMA.CompatibleResolution.pointIdeal S)) (MvPolynomial.X i))",
+      "deps": [
+        "OMA.CompatibleResolution.PointRing",
+        "OMA.CompatibleResolution.pointIdeal",
+        "OMA.CompatibleResolution.productRingHom"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.productRingHom_eval",
+      "kind": "theorem",
+      "statement": "∀ {σ γ : Type} (S : Set (σ → ℂ)) (x : σ → ℂ) (hx : x ∈ S) (a : γ → ℂ) (p : MvPolynomial (γ ⊕ σ) ℂ),\n  (MvPolynomial.eval a)\n      ((MvPolynomial.map (OMA.CompatibleResolution.pointEval x hx)) ((OMA.CompatibleResolution.productRingHom S) p)) =\n    (MvPolynomial.eval (Sum.elim a x)) p",
+      "deps": [
+        "OMA.CompatibleResolution.PointRing",
+        "OMA.CompatibleResolution.pointEval",
+        "OMA.CompatibleResolution.pointIdeal",
+        "OMA.CompatibleResolution.productRingHom",
+        "OMA.CompatibleResolution.productRingHom_C",
+        "OMA.CompatibleResolution.productRingHom_X_inl",
+        "OMA.CompatibleResolution.productRingHom_X_inr"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.productRingHom_ker",
+      "kind": "theorem",
+      "statement": "∀ {σ γ : Type} (S : Set (σ → ℂ)),\n  RingHom.ker (OMA.CompatibleResolution.productRingHom S) =\n    OMA.CompatibleResolution.pointIdeal (OMA.CompatibleResolution.productPoints S)",
+      "deps": [
+        "OMA.CompatibleResolution.PointRing",
+        "OMA.CompatibleResolution.mem_pointIdeal",
+        "OMA.CompatibleResolution.pointEval",
+        "OMA.CompatibleResolution.pointIdeal",
+        "OMA.CompatibleResolution.productPoints",
+        "OMA.CompatibleResolution.productRingHom",
+        "OMA.CompatibleResolution.productRingHom_eval"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.productRingHom_zero",
+      "kind": "theorem",
+      "statement": "∀ {σ γ : Type} (S : Set (σ → ℂ)) (p : MvPolynomial (γ ⊕ σ) ℂ),\n  (MvPolynomial.eval 0) ((OMA.CompatibleResolution.productRingHom S) p) =\n    (Ideal.Quotient.mk (OMA.CompatibleResolution.pointIdeal S))\n      ((MvPolynomial.aeval (Sum.elim (fun x => 0) MvPolynomial.X)) p)",
+      "deps": [
+        "OMA.CompatibleResolution.PointRing",
+        "OMA.CompatibleResolution.pointIdeal",
+        "OMA.CompatibleResolution.productRingHom",
+        "OMA.CompatibleResolution.productRingHom_C",
+        "OMA.CompatibleResolution.productRingHom_X_inl",
+        "OMA.CompatibleResolution.productRingHom_X_inr"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.pullResolution",
+      "kind": "def",
+      "statement": "{X Y : Scheme} →\n  {s : X ⟶ Spec (CommRingCat.of ℂ)} →\n    {t : Y ⟶ Spec (CommRingCat.of ℂ)} →\n      (p : Y ⟶ X) → [Smooth p] → [UniversallyOpen p] → p ≫ s = t → Resolution s → Resolution t",
+      "deps": [
+        "OMA.CompatibleResolution.pullback_preimage",
+        "OMA.CompatibleResolution.pullback_restrict_iso"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.pullback_preimage",
+      "kind": "theorem",
+      "statement": "∀ {X Y Z : Scheme} (f : Z ⟶ X) (p : Y ⟶ X) (W : X.Opens),\n  Limits.pullback.snd f p ⁻¹ᵁ p ⁻¹ᵁ W = Limits.pullback.fst f p ⁻¹ᵁ f ⁻¹ᵁ W",
+      "deps": []
+    },
+    {
+      "id": "OMA.CompatibleResolution.pullback_restrict_iso",
+      "kind": "theorem",
+      "statement": "∀ {X Y Z : Scheme} (f : Z ⟶ X) (p : Y ⟶ X) (W : X.Opens) [IsIso (f ∣_ W)], IsIso (Limits.pullback.snd f p ∣_ p ⁻¹ᵁ W)",
+      "deps": [
+        "OMA.CompatibleResolution.pullback_preimage"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.raiseExponent",
+      "kind": "def",
+      "statement": "{n d : ℕ} → Exponent n d → Exponent n (d + 1)",
+      "deps": []
+    },
+    {
+      "id": "OMA.CompatibleResolution.symbolic",
+      "kind": "def",
+      "statement": "{n m d : ℕ} → OMA.CompatibleResolution.Coeff n m d → Fin m → OMA.CompatibleResolution.Poly n",
+      "deps": [
+        "OMA.CompatibleResolution.Coeff",
+        "OMA.CompatibleResolution.Poly"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.symbolic_eval",
+      "kind": "theorem",
+      "statement": "∀ {n m d : ℕ} (c : OMA.CompatibleResolution.Coeff n m d) (u : Fin n → ℂ) (j : Fin m),\n  (MvPolynomial.eval u) (OMA.CompatibleResolution.symbolic c j) = evalPolynomial (OMA.CompatibleResolution.pack c u) u j",
+      "deps": [
+        "OMA.CompatibleResolution.Coeff",
+        "OMA.CompatibleResolution.Poly",
+        "OMA.CompatibleResolution.pack",
+        "OMA.CompatibleResolution.symbolic"
+      ]
+    },
+    {
+      "id": "OMA.CompatibleResolution.symbolic_extend",
+      "kind": "theorem",
+      "statement": "∀ {n m d : ℕ} (c : OMA.CompatibleResolution.Coeff n m d),\n  OMA.CompatibleResolution.symbolic (OMA.CompatibleResolution.extendCoeff c) = OMA.CompatibleResolution.symbolic c",
+      "deps": [
+        "OMA.CompatibleResolution.Coeff",
+        "OMA.CompatibleResolution.Poly",
+        "OMA.CompatibleResolution.exponentEquiv",
+        "OMA.CompatibleResolution.extendCoeff",
+        "OMA.CompatibleResolution.lowerExponent",
+        "OMA.CompatibleResolution.raiseExponent",
+        "OMA.CompatibleResolution.symbolic"
+      ]
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "∀ {G : Type} [inst : Group G] [Finite G] (n m : ℕ) (ρ : OMA.S_mo_102971.Representation G n)\n  (τ : OMA.S_mo_102971.Representation G m),\n  (∀ (d : ℕ), Nonempty (Resolution (intoAmbient ρ τ d ≫ ambientStructure n m d))) →\n    ∃ D R,\n      ∀ (d : ℕ) (hd : D ≤ d),\n        ∃ i,\n          IsImmersion i ∧\n            i ≫ (R (d + 1) ⋯).map ≫ intoAmbient ρ τ (d + 1) = (R d hd).map ≫ intoAmbient ρ τ d ≫ degreeInclusion n m d",
+      "deps": [
+        "OMA.CompatibleResolution.Poly",
+        "OMA.CompatibleResolution.StepData",
+        "OMA.CompatibleResolution.StepData.advance",
+        "OMA.CompatibleResolution.StepData.advance_embedding",
+        "OMA.CompatibleResolution.evaluationSpan",
+        "OMA.CompatibleResolution.evaluationSpan_stabilizes",
+        "OMA.CompatibleResolution.nonempty_stepData"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCommGroup.toAddCommMonoid",
+    "AddCommGroup.toAddGroup",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid.toAddCommSemigroup",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup",
+    "AddGroup.toSubNegMonoid",
+    "AddGroup.toSubtractionMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddHom.mk",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoidAlgebra.addCommGroup",
+    "AddMonoidAlgebra.algebra",
+    "AddMonoidAlgebra.commRing",
+    "AddMonoidAlgebra.commSemiring",
+    "AddMonoidAlgebra.instAddCommMonoid",
+    "AddMonoidAlgebra.instAddMonoid",
+    "AddMonoidAlgebra.instMul",
+    "AddMonoidAlgebra.nonAssocSemiring",
+    "AddMonoidAlgebra.nonUnitalCommRing",
+    "AddMonoidAlgebra.ring",
+    "AddMonoidAlgebra.semiring",
+    "AddMonoidHomClass.toAddHomClass",
+    "AddMonoidHomClass.toZeroHomClass",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddSemigroup.toAdd",
+    "AddSubgroupClass.sub",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "AlgEquiv",
+    "AlgEquiv.instFunLike",
+    "AlgEquiv.surjective",
+    "AlgEquiv.toRingEquiv",
+    "AlgHom",
+    "AlgHom.algHomClass",
+    "AlgHom.funLike",
+    "AlgHom.toRingHom",
+    "AlgHomClass.toRingHomClass",
+    "Algebra.FinitePresentation",
+    "Algebra.FinitePresentation.mvPolynomial",
+    "Algebra.FinitePresentation.of_finitePresentation",
+    "Algebra.FormallySmooth",
+    "Algebra.IsFiniteSplit.inst",
+    "Algebra.IsFiniteSplit.instFinitePresentation",
+    "Algebra.Smooth",
+    "Algebra.Smooth.finitePresentation._autoParam",
+    "Algebra.Smooth.formallySmooth._autoParam",
+    "Algebra.Smooth.mk",
+    "Algebra.algebraMap",
+    "Algebra.id",
+    "Algebra.instFormallySmoothMvPolynomial",
+    "AlgebraicGeometry.AffineSpace",
+    "AlgebraicGeometry.AffineSpace.SpecIso",
+    "AlgebraicGeometry.AffineSpace.SpecIso_inv_over",
+    "AlgebraicGeometry.AffineSpace.instGeometricallyIrreducibleOverSchemeInferInstanceOverClass",
+    "AlgebraicGeometry.AffineSpace.instSurjectiveOverSchemeInferInstanceOverClass",
+    "AlgebraicGeometry.AffineSpace.isOpenMap_over",
+    "AlgebraicGeometry.AffineSpace.isPullback_map",
+    "AlgebraicGeometry.AffineSpace.map",
+    "AlgebraicGeometry.AffineSpace.over",
+    "AlgebraicGeometry.GeometricallyIrreducible",
+    "AlgebraicGeometry.HasRingHomProperty.Spec_iff",
+    "AlgebraicGeometry.IsClosedImmersion",
+    "AlgebraicGeometry.IsClosedImmersion.instOfIsIsoScheme",
+    "AlgebraicGeometry.IsClosedImmersion.spec_of_surjective",
+    "AlgebraicGeometry.IsFinite.instOfIsClosedImmersion",
+    "AlgebraicGeometry.IsImmersion",
+    "AlgebraicGeometry.IsImmersion.instOfIsClosedImmersion",
+    "AlgebraicGeometry.IsImmersion.of_comp",
+    "AlgebraicGeometry.IsOpenImmersion",
+    "AlgebraicGeometry.IsOpenImmersion.lift",
+    "AlgebraicGeometry.IsOpenImmersion.lift_fac",
+    "AlgebraicGeometry.IsOpenImmersion.mono",
+    "AlgebraicGeometry.IsOpenImmersion.of_isIso",
+    "AlgebraicGeometry.IsProper",
+    "AlgebraicGeometry.IsProper.instOfIsFinite",
+    "AlgebraicGeometry.IsProper.instSndScheme",
+    "AlgebraicGeometry.IsProper.toUniversallyClosed",
+    "AlgebraicGeometry.LocallyRingedSpace.Hom.toHom",
+    "AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace",
+    "AlgebraicGeometry.PresheafedSpace.Hom.base",
+    "AlgebraicGeometry.PresheafedSpace.carrier",
+    "AlgebraicGeometry.Scheme",
+    "AlgebraicGeometry.Scheme.Hom.comp_preimage",
+    "AlgebraicGeometry.Scheme.Hom.homeomorph",
+    "AlgebraicGeometry.Scheme.Hom.irreducibleComponentsEquiv",
+    "AlgebraicGeometry.Scheme.Hom.isOpenMap",
+    "AlgebraicGeometry.Scheme.Hom.surjective",
+    "AlgebraicGeometry.Scheme.Hom.toLRSHom",
+    "AlgebraicGeometry.Scheme.Hom.toLRSHom'",
+    "AlgebraicGeometry.Scheme.Opens",
+    "AlgebraicGeometry.Scheme.Opens.instIsOpenImmersionι",
+    "AlgebraicGeometry.Scheme.Opens.range_ι",
+    "AlgebraicGeometry.Scheme.Opens.toScheme",
+    "AlgebraicGeometry.Scheme.Opens.ι",
+    "AlgebraicGeometry.Scheme.Pullback.instHasPullback",
+    "AlgebraicGeometry.Scheme.Spec",
+    "AlgebraicGeometry.Scheme.instCategory",
+    "AlgebraicGeometry.Scheme.isoOfEq",
+    "AlgebraicGeometry.Scheme.isoOfEq_hom_ι",
+    "AlgebraicGeometry.Scheme.isoOfEq_hom_ι_assoc",
+    "AlgebraicGeometry.Scheme.toLocallyRingedSpace",
+    "AlgebraicGeometry.SheafedSpace.instTopologicalSpaceCarrierCarrier",
+    "AlgebraicGeometry.SheafedSpace.toPresheafedSpace",
+    "AlgebraicGeometry.Smooth",
+    "AlgebraicGeometry.Spec",
+    "AlgebraicGeometry.Spec.map",
+    "AlgebraicGeometry.Spec.map_comp",
+    "AlgebraicGeometry.Spec.map_id",
+    "AlgebraicGeometry.Surjective.of_universallyClosed_of_isDominant",
+    "AlgebraicGeometry.UniversallyOpen",
+    "AlgebraicGeometry.UniversallyOpen.fst",
+    "AlgebraicGeometry.UniversallyOpen.instCompScheme",
+    "AlgebraicGeometry.UniversallyOpen.instIsStableUnderBaseChangeScheme",
+    "AlgebraicGeometry.UniversallyOpen.instOfIsOpenImmersion",
+    "AlgebraicGeometry.UniversallyOpen.mk",
+    "AlgebraicGeometry.instGeometricallyIrreducibleCompSchemeOfIsOpenImmersionOfSurjective",
+    "AlgebraicGeometry.instHasRingHomPropertySmoothSmooth",
+    "AlgebraicGeometry.instIsDominantOfIsSchemeTheoreticallyDominantOfQuasiCompact",
+    "AlgebraicGeometry.instIsSchemeTheoreticallyDominantOfIsIsoScheme",
+    "AlgebraicGeometry.instQuasiCompactOfUniversallyClosed",
+    "AlgebraicGeometry.instSmoothFstScheme",
+    "AlgebraicGeometry.instSmoothOfIsOpenImmersion",
+    "AlgebraicGeometry.instSurjectiveCompScheme",
+    "AlgebraicGeometry.instSurjectiveOfGeometricallyIrreducible",
+    "AlgebraicGeometry.isPullback_morphismRestrict",
+    "AlgebraicGeometry.morphismRestrict",
+    "AlgebraicGeometry.morphismRestrict_ι",
+    "AlgebraicGeometry.morphismRestrict_ι_assoc",
+    "AlgebraicGeometry.smooth_comp",
+    "AlgebraicGeometry.smooth_isStableUnderBaseChange",
+    "AlgebraicGeometry.topologically",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bot.bot",
+    "CategoryTheory.CanonicallyOverClass.toOverClass",
+    "CategoryTheory.Category.assoc",
+    "CategoryTheory.Category.comp_id",
+    "CategoryTheory.Category.id_comp",
+    "CategoryTheory.Category.opposite",
+    "CategoryTheory.Category.toCategoryStruct",
+    "CategoryTheory.CategoryStruct.comp",
+    "CategoryTheory.CategoryStruct.id",
+    "CategoryTheory.CategoryStruct.toQuiver",
+    "CategoryTheory.ConcreteCategory.hom",
+    "CategoryTheory.ConcreteCategory.hom_ofHom",
+    "CategoryTheory.Functor.mapIso",
+    "CategoryTheory.Functor.obj",
+    "CategoryTheory.IsIso",
+    "CategoryTheory.IsIso.id",
+    "CategoryTheory.IsPullback",
+    "CategoryTheory.IsPullback.flip",
+    "CategoryTheory.IsPullback.isIso_fst_of_isIso",
+    "CategoryTheory.IsPullback.isoIsPullback",
+    "CategoryTheory.IsPullback.isoIsPullback_hom_fst",
+    "CategoryTheory.IsPullback.lift",
+    "CategoryTheory.IsPullback.lift_fst",
+    "CategoryTheory.IsPullback.lift_snd",
+    "CategoryTheory.IsPullback.of_bot",
+    "CategoryTheory.IsPullback.of_hasPullback",
+    "CategoryTheory.IsPullback.paste_vert",
+    "CategoryTheory.Iso",
+    "CategoryTheory.Iso.hom",
+    "CategoryTheory.Iso.inv",
+    "CategoryTheory.Iso.isIso_hom",
+    "CategoryTheory.Iso.op",
+    "CategoryTheory.Iso.symm",
+    "CategoryTheory.Iso.trans",
+    "CategoryTheory.Limits.HasPullback",
+    "CategoryTheory.Limits.pullback",
+    "CategoryTheory.Limits.pullback.condition",
+    "CategoryTheory.Limits.pullback.fst",
+    "CategoryTheory.Limits.pullback.snd",
+    "CategoryTheory.MorphismProperty.of_isPullback",
+    "CategoryTheory.OverClass",
+    "CategoryTheory.ReflQuiver.toQuiver",
+    "CategoryTheory.cancel_mono",
+    "CategoryTheory.catToReflQuiver",
+    "CategoryTheory.over",
+    "Classical.choice",
+    "Classical.choose",
+    "Classical.choose_spec",
+    "Classical.propDecidable",
+    "CommMagma.toMul",
+    "CommRing",
+    "CommRing.toCommMonoid",
+    "CommRing.toCommSemiring",
+    "CommRingCat",
+    "CommRingCat.Hom.hom",
+    "CommRingCat.Hom.hom'",
+    "CommRingCat.carrier",
+    "CommRingCat.commRing",
+    "CommRingCat.hom_ext",
+    "CommRingCat.instCategory",
+    "CommRingCat.instCommRingObjForgetRingHomCarrier",
+    "CommRingCat.instConcreteCategoryRingHomCarrier",
+    "CommRingCat.of",
+    "CommRingCat.ofHom",
+    "CommSemiring.toSemiring",
+    "Complex",
+    "Complex.addCommGroup",
+    "Complex.addGroupWithOne",
+    "Complex.commRing",
+    "Complex.instAdd",
+    "Complex.instAddCommMonoid",
+    "Complex.instCommSemiring",
+    "Complex.instField",
+    "Complex.instMul",
+    "Complex.instNeg",
+    "Complex.instNonUnitalCommRing",
+    "Complex.instNontrivial",
+    "Complex.instOne",
+    "Complex.instRing",
+    "Complex.instSemiring",
+    "Complex.instSub",
+    "Complex.instZero",
+    "Complex.isAlgClosed",
+    "ContinuousMap",
+    "ContinuousMap.instFunLike",
+    "DFinsupp.instEquivLikeLinearEquiv",
+    "DFunLike.coe",
+    "DFunLike.congr_fun",
+    "Decidable",
+    "Decidable.casesOn",
+    "Dense",
+    "Dense.preimage",
+    "Distrib.rightDistribClass",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribMulAction.toDistribSMul",
+    "DistribMulAction.toMulAction",
+    "DistribMulActionSemiHomClass.toAddMonoidHomClass",
+    "DistribSMul.toSMulZeroClass",
+    "DivInvMonoid.toMonoid",
+    "DivInvOneMonoid.toInvOneClass",
+    "DivisionMonoid.toDivInvOneMonoid",
+    "DivisionRing.isSimpleRing",
+    "DivisionRing.toDivisionSemiring",
+    "DivisionSemiring.toSemiring",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.mpr_prop",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Equiv",
+    "Equiv.instEquivLike",
+    "Equiv.left_inv",
+    "Equiv.mk",
+    "Equiv.symm",
+    "Equiv.symm_apply_apply",
+    "EquivLike.toFunLike",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "Field.toDivisionRing",
+    "Fin",
+    "Fin.castSucc",
+    "Fin.ext",
+    "Fin.fintype",
+    "Fin.mk",
+    "Fin.val",
+    "Finite",
+    "Finite.instProd",
+    "Finite.of_fintype",
+    "FiniteDimensional.finiteDimensional_pi'",
+    "FiniteDimensional.finiteDimensional_submodule",
+    "Finset",
+    "Finset.instSetLike",
+    "Finset.mem_univ",
+    "Finset.mem_univ._simp_1",
+    "Finset.mul_sum",
+    "Finset.prod",
+    "Finset.prod_congr",
+    "Finset.single_le_sum",
+    "Finset.sum",
+    "Finset.sum_add_distrib",
+    "Finset.sum_apply",
+    "Finset.sum_congr",
+    "Finset.sum_const_zero",
+    "Finset.sum_eq_single",
+    "Finset.sum_eq_zero",
+    "Finset.univ",
+    "Finsupp",
+    "Finsupp.instAdd",
+    "Finsupp.instAddCommMonoid",
+    "Finsupp.instAddMonoid",
+    "Finsupp.instAddZeroClass",
+    "Finsupp.instFunLike",
+    "Finsupp.linearCombination",
+    "Finsupp.linearCombination_apply",
+    "Finsupp.mem_span_range_iff_exists_finsupp",
+    "Finsupp.module",
+    "Finsupp.sum",
+    "Finsupp.support",
+    "Fintype",
+    "Fintype.sum_equiv",
+    "Fintype.sum_subtype_add_sum_subtype",
+    "Function.Injective",
+    "Function.Injective.comp",
+    "Function.Surjective",
+    "Function.Surjective.comp",
+    "Function.comp",
+    "Function.hasSMul",
+    "Group",
+    "Group.toDivInvMonoid",
+    "Group.toDivisionMonoid",
+    "HAdd.hAdd",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSMul.hSMul",
+    "HSub.hSub",
+    "HasQuotient.Quotient",
+    "Homeomorph.isOpenMap",
+    "Ideal",
+    "Ideal.IsTwoSided",
+    "Ideal.Quotient.commRing",
+    "Ideal.Quotient.commSemiring",
+    "Ideal.Quotient.eq",
+    "Ideal.Quotient.eq_zero_iff_mem",
+    "Ideal.Quotient.instRingQuotient",
+    "Ideal.Quotient.lift",
+    "Ideal.Quotient.mk",
+    "Ideal.Quotient.mk_surjective",
+    "Ideal.Quotient.ring",
+    "Ideal.Quotient.semiring",
+    "Ideal.ext",
+    "Ideal.instHasQuotient",
+    "Ideal.instHasQuotient_1",
+    "Ideal.instIsTwoSided_1",
+    "Ideal.quotEquivOfEq",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.rfl",
+    "Iff.symm",
+    "Int",
+    "Int.instAdd",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "InvOneClass.toOne",
+    "IsAlgClosed.instInfinite",
+    "IsDomain.of_isSimpleRing",
+    "IsEmpty.forall_iff._simp_1",
+    "IsNoetherian",
+    "IsOpenMap",
+    "IsOpenMap.comp",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsPrincipalIdealRing.isDedekindDomain",
+    "IsPrincipalIdealRing.of_isSimpleRing",
+    "IsRegularRing.toIsNoetherian",
+    "IsScalarTower",
+    "IsScalarTower.right",
+    "LE.le",
+    "LE.le.trans",
+    "LT.lt",
+    "LinearEquiv",
+    "LinearEquiv.automorphismGroup",
+    "LinearEquiv.injective",
+    "LinearEquiv.instEquivLike",
+    "LinearEquiv.symm",
+    "LinearEquiv.symm_apply_apply",
+    "LinearEquiv.toLinearMap",
+    "LinearMap",
+    "LinearMap.codRestrict",
+    "LinearMap.comp",
+    "LinearMap.exists_leftInverse_of_injective",
+    "LinearMap.id",
+    "LinearMap.instFunLike",
+    "LinearMap.instSub",
+    "LinearMap.ker",
+    "LinearMap.ker_eq_bot",
+    "LinearMap.mem_ker._simp_1",
+    "LinearMap.mk",
+    "LinearMap.proj",
+    "LinearMap.semilinearMapClass",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Tactic.Abel.const_add_termg",
+    "Mathlib.Tactic.Abel.subst_into_addg",
+    "Mathlib.Tactic.Abel.subst_into_negg",
+    "Mathlib.Tactic.Abel.term_add_termg",
+    "Mathlib.Tactic.Abel.term_atomg",
+    "Mathlib.Tactic.Abel.term_neg",
+    "Mathlib.Tactic.Abel.termg",
+    "Mathlib.Tactic.Abel.unfold_sub",
+    "Mathlib.Tactic.Abel.zero_termg",
+    "Membership.mem",
+    "Module.Basis",
+    "Module.Basis.equivFun",
+    "Module.Basis.ofVectorSpace",
+    "Module.Basis.ofVectorSpaceIndex",
+    "Module.Finite",
+    "Module.Free.of_basis",
+    "Module.Invertible.inst",
+    "Module.Invertible.instFinite",
+    "Module.finBasis",
+    "Module.finrank",
+    "Module.toDistribMulAction",
+    "Module.toMulActionWithZero",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "Monoid.toSemigroup",
+    "MonoidHom.instFunLike",
+    "MonoidHom.map_mul'",
+    "MonoidHom.toOneHom",
+    "MonoidWithZeroHomClass.toMonoidHomClass",
+    "MonoidWithZeroHomClass.toZeroHomClass",
+    "Monotone",
+    "MulAction.toSemigroupAction",
+    "MulActionWithZero.toSMulWithZero",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toZero",
+    "MulZeroClass.zero_mul",
+    "MulZeroOneClass.toMulOneClass",
+    "MvPolynomial",
+    "MvPolynomial.C",
+    "MvPolynomial.C_0",
+    "MvPolynomial.X",
+    "MvPolynomial.aeval",
+    "MvPolynomial.aeval_C",
+    "MvPolynomial.aeval_X",
+    "MvPolynomial.algHom_C",
+    "MvPolynomial.bind₁",
+    "MvPolynomial.bind₁_X_right",
+    "MvPolynomial.coeff",
+    "MvPolynomial.coeff_map",
+    "MvPolynomial.coeff_zero",
+    "MvPolynomial.constantCoeff",
+    "MvPolynomial.constantCoeff_C",
+    "MvPolynomial.eval",
+    "MvPolynomial.eval_C",
+    "MvPolynomial.eval_X",
+    "MvPolynomial.eval_zero",
+    "MvPolynomial.ext",
+    "MvPolynomial.funext",
+    "MvPolynomial.isNoetherianRing",
+    "MvPolynomial.map",
+    "MvPolynomial.map_C",
+    "MvPolynomial.map_X",
+    "MvPolynomial.map_surjective",
+    "MvPolynomial.ringHom_ext",
+    "MvPolynomial.sumAlgEquiv",
+    "MvPolynomial.sumAlgEquiv_C_inl",
+    "MvPolynomial.sumAlgEquiv_X_inl",
+    "MvPolynomial.sumAlgEquiv_X_inr",
+    "NPow.toPow",
+    "Nat",
+    "Nat.decLe",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddMonoid",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instMulZeroClass",
+    "Nat.instPreorder",
+    "Nat.leRecOn",
+    "Nat.leRecOn_succ",
+    "Nat.le_succ",
+    "Nat.le_succ_of_le",
+    "Nat.lt_succ_of_le",
+    "Nat.succ",
+    "Nat.zero_le",
+    "Ne",
+    "Ne.symm",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toMulZeroOneClass",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalCommRing.toNonUnitalCommSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalCommSemiring.toNonUnitalSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocCommSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocCommSemiring.toCommMagma",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toAddCommMonoid",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "NonUnitalRingHomClass.toMulHomClass",
+    "NonUnitalSemiring.toSemigroupWithZero",
+    "Nonempty",
+    "Nonempty.casesOn",
+    "Nonempty.intro",
+    "Not",
+    "OMA.S_mo_102971.Ambient",
+    "OMA.S_mo_102971.AmbientRing",
+    "OMA.S_mo_102971.Coordinate",
+    "OMA.S_mo_102971.EvaluationRing",
+    "OMA.S_mo_102971.Exponent",
+    "OMA.S_mo_102971.IsEvaluationZero",
+    "OMA.S_mo_102971.Representation",
+    "OMA.S_mo_102971.Resolution",
+    "OMA.S_mo_102971.Resolution.birational",
+    "OMA.S_mo_102971.Resolution.map",
+    "OMA.S_mo_102971.Resolution.mk",
+    "OMA.S_mo_102971.Resolution.proper",
+    "OMA.S_mo_102971.Resolution.smooth",
+    "OMA.S_mo_102971.Resolution.space",
+    "OMA.S_mo_102971.ambientStructure",
+    "OMA.S_mo_102971.degreeInclusion",
+    "OMA.S_mo_102971.degreeInclusion._proof_1",
+    "OMA.S_mo_102971.degreeInclusion.match_1",
+    "OMA.S_mo_102971.effectiveOpen",
+    "OMA.S_mo_102971.evalPolynomial",
+    "OMA.S_mo_102971.evaluationIdeal",
+    "OMA.S_mo_102971.fixedEquations",
+    "OMA.S_mo_102971.fixedEquations._proof_1",
+    "OMA.S_mo_102971.intoAmbient",
+    "OfNat.ofNat",
+    "One.toOfNat1",
+    "OneHom.toFun",
+    "Opposite",
+    "Opposite.op",
+    "OrderHom",
+    "OrderHom.instFunLike",
+    "OrderHom.mk",
+    "PartialOrder.toPreorder",
+    "Pi.Function.module",
+    "Pi.addCommGroup",
+    "Pi.addCommMonoid",
+    "Pi.addGroup",
+    "Pi.addZeroClass",
+    "Pi.finite",
+    "Pi.instAdd",
+    "Pi.instFintype",
+    "Pi.instNeg",
+    "Pi.instSMul",
+    "Pi.instSub",
+    "Pi.instZero",
+    "Pi.isScalarTower",
+    "Pi.module",
+    "Pi.negZeroClass",
+    "Pi.single",
+    "Pi.single_eq_of_ne",
+    "Pi.single_eq_same",
+    "Pi.subNegMonoid",
+    "Pi.subNegZeroMonoid",
+    "Pi.subtractionMonoid",
+    "Preorder.smallCategory",
+    "Preorder.toLE",
+    "PrimeSpectrum",
+    "PrimeSpectrum.comap",
+    "PrimeSpectrum.preimage_comap_zeroLocus",
+    "PrimeSpectrum.zeroLocus",
+    "Prod",
+    "Prod.casesOn",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.snd",
+    "Quiver.Hom",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "RingEquiv",
+    "RingEquiv.apply_symm_apply",
+    "RingEquiv.injective",
+    "RingEquiv.instEquivLike",
+    "RingEquiv.instRingEquivClass",
+    "RingEquiv.mk",
+    "RingEquiv.symm",
+    "RingEquiv.toCommRingCatIso",
+    "RingEquiv.toRingHom",
+    "RingEquiv.trans",
+    "RingEquivClass.toRingHomClass",
+    "RingHom",
+    "RingHom.Smooth",
+    "RingHom.comp",
+    "RingHom.ext",
+    "RingHom.id",
+    "RingHom.instFunLike",
+    "RingHom.instRingHomClass",
+    "RingHom.ker",
+    "RingHom.map_add'",
+    "RingHom.mem_ker",
+    "RingHom.mem_ker._simp_1",
+    "RingHom.quotientKerEquivOfSurjective",
+    "RingHom.smooth_algebraMap",
+    "RingHom.toMonoidHom",
+    "RingHomClass",
+    "RingHomClass.toAddMonoidHomClass",
+    "RingHomClass.toMonoidWithZeroHomClass",
+    "RingHomClass.toNonUnitalRingHomClass",
+    "RingHomClass.toRingHom",
+    "RingHomCompTriple",
+    "RingHomCompTriple.ids",
+    "RingHomInvPair.ids",
+    "SMulZeroClass.toSMul",
+    "Semigroup.toMul",
+    "SemigroupAction.toSMul",
+    "SemigroupWithZero.toSemigroup",
+    "SemilinearMapClass.distribMulActionSemiHomClass",
+    "SemilinearMapClass.toAddHomClass",
+    "SemilinearMapClass.toMulActionSemiHomClass",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toModule",
+    "Semiring.toMonoid",
+    "Semiring.toMonoidWithZero",
+    "Semiring.toNonAssocSemiring",
+    "Set",
+    "Set.Elem",
+    "Set.ext",
+    "Set.image",
+    "Set.instLE",
+    "Set.instMembership",
+    "Set.mem_sUnion",
+    "Set.mem_setOf_eq",
+    "Set.ofPred",
+    "Set.preimage",
+    "Set.preimage_mono",
+    "Set.range",
+    "Set.range_comp",
+    "Set.sUnion",
+    "SetLike.coe",
+    "SetLike.instMembership",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toNeg",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubNegZeroMonoid.toSubNegMonoid",
+    "Submodule",
+    "Submodule.Quotient.addCommGroup",
+    "Submodule.Quotient.addCommMonoid",
+    "Submodule.Quotient.instZeroQuotient",
+    "Submodule.add",
+    "Submodule.addCommGroup",
+    "Submodule.addCommMonoid",
+    "Submodule.addSubgroupClass",
+    "Submodule.coe_sum",
+    "Submodule.coe_zero",
+    "Submodule.instBot",
+    "Submodule.instInfSet",
+    "Submodule.instPartialOrder",
+    "Submodule.mem_iInf._simp_1",
+    "Submodule.module",
+    "Submodule.setLike",
+    "Submodule.smul",
+    "Submodule.span",
+    "Submodule.span_le",
+    "Submodule.sub_mem",
+    "Submodule.subset_span",
+    "Submodule.subtype",
+    "Submodule.zero",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Subtype",
+    "Subtype.ext",
+    "Subtype.finite",
+    "Subtype.fintype",
+    "Subtype.forall._simp_1",
+    "Subtype.mk",
+    "Subtype.property",
+    "Subtype.val",
+    "Subtype.val_injective",
+    "Sum",
+    "Sum.casesOn",
+    "Sum.elim",
+    "Sum.inl",
+    "Sum.inr",
+    "TopCat",
+    "TopCat.Hom.hom'",
+    "TopCat.carrier",
+    "TopCat.instCategory",
+    "TopCat.instConcreteCategoryContinuousMapCarrier",
+    "TopCat.str",
+    "TopologicalSpace.Opens",
+    "TopologicalSpace.Opens.ext",
+    "TopologicalSpace.Opens.instPartialOrder",
+    "TopologicalSpace.Opens.instSetLike",
+    "TopologicalSpace.Opens.map",
+    "True",
+    "Zero",
+    "Zero.toOfNat0",
+    "add_mul",
+    "add_sub_cancel_right",
+    "add_zero",
+    "and_assoc",
+    "autoParam",
+    "commRing_strongRankCondition",
+    "congr",
+    "congrArg",
+    "congrFun",
+    "congrFun'",
+    "dif_neg",
+    "dif_pos",
+    "dite",
+    "dite_cond_eq_false",
+    "dite_congr",
+    "eq_false",
+    "eq_self",
+    "forall_congr",
+    "funext",
+    "iInf",
+    "id",
+    "iff_self",
+    "implies_congr",
+    "implies_true",
+    "inferInstance",
+    "instAddNat",
+    "instDecidableEqFin",
+    "instDecidableNot",
+    "instDistribOfSemiring",
+    "instFintypeProd",
+    "instHAdd",
+    "instHMul",
+    "instHPow",
+    "instHSMul",
+    "instHSub",
+    "instIsEmptyFalse",
+    "instIsRegularRingOfIsDedekindDomain",
+    "instLENat",
+    "instLTNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instOfNat",
+    "instOfNatNat",
+    "instSMulOfMul",
+    "irreducibleComponents",
+    "isNoetherian_pi'",
+    "map_add",
+    "map_mul",
+    "map_pow",
+    "map_prod",
+    "map_smul",
+    "map_sub",
+    "map_sum",
+    "map_zero",
+    "monotone_nat_of_le_succ",
+    "monotone_stabilizes_iff_noetherian",
+    "mul_assoc",
+    "mul_comm",
+    "mul_one",
+    "neg_add_cancel",
+    "neg_zero",
+    "not_congr",
+    "not_true_eq_false",
+    "of_eq_true",
+    "propext",
+    "rfl",
+    "sub_add_cancel",
+    "sub_eq_zero",
+    "sub_self",
+    "sub_zero",
+    "zero_add",
+    "zero_smul",
+    "zero_sub"
+  ]
+}

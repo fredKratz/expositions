@@ -1,0 +1,3933 @@
+{
+  "proofId": "arxiv-2607.15741",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "∀ (ε : ℝ), 0 < ε → ∃ c, ∀ (N : ℕ), 0 < N → Finite (RingAt N) ∧ Real.log ↑(Nat.card (RingAt N)) ≤ ε * ↑N ^ 2 + c",
+      "deps": [
+        "ThreeShiftedPowers.Grid.upper_bound",
+        "ThreeShiftedPowers.Jets.lower_bound",
+        "ThreeShiftedPowers.Reduction.main"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Count.logs",
+      "kind": "theorem",
+      "statement": "∀ (V : ℕ → ℕ) (m : ℕ),\n  (∃ K N, ∀ (n : ℕ), N ≤ n → V n ≤ (n + 2) ^ (K * (n + 1)) * 2 ^ (12 * m ^ 2 * n ^ 2)) →\n    ∃ C, 0 ≤ C ∧ ∀ (n : ℕ), 0 < n → Real.log ↑(V n) ≤ 12 * Real.log 2 * ↑m ^ 2 * ↑n ^ 2 + C * ↑n * Real.log (2 * ↑n)",
+      "deps": []
+    },
+    {
+      "id": "ThreeShiftedPowers.Count.meshes",
+      "kind": "theorem",
+      "statement": "∀ (m n d k c r t D E v : ℕ),\n  2 * c + 3 ≤ n + 2 →\n    r ≤ c * (n + 1) →\n      t ≤ c * (n + 1) →\n        D ≤ 6 * m * n + c →\n          D + E ≤ c * (n + 1) →\n            v ≤ c →\n              (2 * r * ((n + 2) ^ k * 2 ^ (2 * m * n)) + 3) ^ D *\n                  ((2 ^ (d * (n + 1))) ^ v * (2 * t * (n + 2) ^ k + 3) ^ E) ≤\n                (n + 2) ^ (((k + 2) * c + 2 * m * c + d * c) * (n + 1)) * 2 ^ (12 * m ^ 2 * n ^ 2)",
+      "deps": []
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.Dg",
+      "kind": "def",
+      "statement": "ℕ → ThreeShiftedPowers.Grid.R[X] → Prop",
+      "deps": [
+        "ThreeShiftedPowers.Grid.R"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.Dg.mul",
+      "kind": "theorem",
+      "statement": "∀ {a b : ℕ} {p q : ThreeShiftedPowers.Grid.R[X]},\n  ThreeShiftedPowers.Grid.Dg a p → ThreeShiftedPowers.Grid.Dg b q → ThreeShiftedPowers.Grid.Dg (a + b) (p * q)",
+      "deps": [
+        "ThreeShiftedPowers.Grid.Dg",
+        "ThreeShiftedPowers.Grid.R"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.Dg.pow",
+      "kind": "theorem",
+      "statement": "∀ {a : ℕ} {p : ThreeShiftedPowers.Grid.R[X]},\n  ThreeShiftedPowers.Grid.Dg a p → ∀ (k : ℕ), ThreeShiftedPowers.Grid.Dg (a * k) (p ^ k)",
+      "deps": [
+        "ThreeShiftedPowers.Grid.Dg",
+        "ThreeShiftedPowers.Grid.Dg.mul",
+        "ThreeShiftedPowers.Grid.R"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.Dg.sum",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} (T : Finset ι) (v : ι → ThreeShiftedPowers.Grid.R[X]) (a : ℕ),\n  (∀ i ∈ T, ThreeShiftedPowers.Grid.Dg a (v i)) → ThreeShiftedPowers.Grid.Dg a (∑ i ∈ T, v i)",
+      "deps": [
+        "ThreeShiftedPowers.Grid.Dg",
+        "ThreeShiftedPowers.Grid.R"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.G",
+      "kind": "def",
+      "statement": "(m : ℕ) → ℕ → ThreeShiftedPowers.Grid.Id m → ThreeShiftedPowers.Grid.J m",
+      "deps": [
+        "ThreeShiftedPowers.Grid.Id",
+        "ThreeShiftedPowers.Grid.J",
+        "ThreeShiftedPowers.Grid.R",
+        "ThreeShiftedPowers.Grid.base",
+        "ThreeShiftedPowers.Grid.dim",
+        "ThreeShiftedPowers.Trunc.mk"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.G_factors",
+      "kind": "theorem",
+      "statement": "∀ (m n : ℕ) (j : ThreeShiftedPowers.Grid.Id m),\n  ThreeShiftedPowers.Grid.G m n j =\n    ThreeShiftedPowers.Grid.g m n 0 ^ ↑((ThreeShiftedPowers.JetDeterminant.gridEquiv m) j).1 *\n        ThreeShiftedPowers.Grid.g m n 1 ^ ↑((ThreeShiftedPowers.JetDeterminant.gridEquiv m) j).2.1 *\n      ThreeShiftedPowers.Grid.g m n 2 ^ ↑((ThreeShiftedPowers.JetDeterminant.gridEquiv m) j).2.2",
+      "deps": [
+        "ThreeShiftedPowers.Grid.G",
+        "ThreeShiftedPowers.Grid.Id",
+        "ThreeShiftedPowers.Grid.J",
+        "ThreeShiftedPowers.Grid.R",
+        "ThreeShiftedPowers.Grid.dim",
+        "ThreeShiftedPowers.Grid.g",
+        "ThreeShiftedPowers.Grid.gbase",
+        "ThreeShiftedPowers.JetDeterminant.Grid",
+        "ThreeShiftedPowers.JetDeterminant.gridEquiv",
+        "ThreeShiftedPowers.Trunc.mk"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.Id",
+      "kind": "def",
+      "statement": "ℕ → Type",
+      "deps": [
+        "ThreeShiftedPowers.Grid.dim"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.J",
+      "kind": "def",
+      "statement": "ℕ → Type",
+      "deps": [
+        "ThreeShiftedPowers.Grid.R",
+        "ThreeShiftedPowers.Grid.dim",
+        "ThreeShiftedPowers.Trunc.Tr"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.L",
+      "kind": "def",
+      "statement": "(m : ℕ) → ℕ → ThreeShiftedPowers.Grid.J m →ₗ[ThreeShiftedPowers.Grid.R] ThreeShiftedPowers.Grid.R",
+      "deps": [
+        "ThreeShiftedPowers.Grid.J",
+        "ThreeShiftedPowers.Grid.M",
+        "ThreeShiftedPowers.Grid.R",
+        "ThreeShiftedPowers.Grid.dim",
+        "ThreeShiftedPowers.Grid.ugr",
+        "ThreeShiftedPowers.Interpolation.functional",
+        "ThreeShiftedPowers.Trunc.coord"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.L_column",
+      "kind": "theorem",
+      "statement": "∀ (m n : ℕ) (j : ThreeShiftedPowers.Grid.Id m),\n  (ThreeShiftedPowers.Grid.L m n) (ThreeShiftedPowers.Grid.G m n j) =\n    ThreeShiftedPowers.Grid.δ m n * ThreeShiftedPowers.Grid.ugr m n j",
+      "deps": [
+        "ThreeShiftedPowers.Grid.G",
+        "ThreeShiftedPowers.Grid.Id",
+        "ThreeShiftedPowers.Grid.J",
+        "ThreeShiftedPowers.Grid.L",
+        "ThreeShiftedPowers.Grid.M",
+        "ThreeShiftedPowers.Grid.R",
+        "ThreeShiftedPowers.Grid.dim",
+        "ThreeShiftedPowers.Grid.eq_col",
+        "ThreeShiftedPowers.Grid.ugr",
+        "ThreeShiftedPowers.Grid.δ",
+        "ThreeShiftedPowers.Interpolation.functional",
+        "ThreeShiftedPowers.Interpolation.functional_column",
+        "ThreeShiftedPowers.Trunc.Tr",
+        "ThreeShiftedPowers.Trunc.coord"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.L_eval",
+      "kind": "theorem",
+      "statement": "∀ (m n : ℕ) (z : ThreeShiftedPowers.Grid.S n m) (hz : z ^ ThreeShiftedPowers.Grid.dim m = 0),\n  (∀ (i : Fin 3),\n      (ThreeShiftedPowers.Trunc.lift (ThreeShiftedPowers.Grid.f m n) z hz) (ThreeShiftedPowers.Grid.g m n i) =\n        (ThreeShiftedPowers.Grid.f m n) (ThreeShiftedPowers.Grid.u n i)) →\n    ∀ (w : ThreeShiftedPowers.Grid.J m),\n      (ThreeShiftedPowers.Grid.f m n) ((ThreeShiftedPowers.Grid.L m n) w) =\n        (ThreeShiftedPowers.Grid.f m n) (ThreeShiftedPowers.Grid.δ m n) *\n          (ThreeShiftedPowers.Trunc.lift (ThreeShiftedPowers.Grid.f m n) z hz) w",
+      "deps": [
+        "ThreeShiftedPowers.Grid.G",
+        "ThreeShiftedPowers.Grid.G_factors",
+        "ThreeShiftedPowers.Grid.Id",
+        "ThreeShiftedPowers.Grid.J",
+        "ThreeShiftedPowers.Grid.L",
+        "ThreeShiftedPowers.Grid.M",
+        "ThreeShiftedPowers.Grid.R",
+        "ThreeShiftedPowers.Grid.S",
+        "ThreeShiftedPowers.Grid.dim",
+        "ThreeShiftedPowers.Grid.eq_col",
+        "ThreeShiftedPowers.Grid.f",
+        "ThreeShiftedPowers.Grid.g",
+        "ThreeShiftedPowers.Grid.u",
+        "ThreeShiftedPowers.Grid.ugr",
+        "ThreeShiftedPowers.Grid.δ",
+        "ThreeShiftedPowers.Interpolation.adjugate_lift",
+        "ThreeShiftedPowers.Interpolation.evaluate",
+        "ThreeShiftedPowers.JetDeterminant.Grid",
+        "ThreeShiftedPowers.JetDeterminant.gridEquiv",
+        "ThreeShiftedPowers.Trunc.Tr",
+        "ThreeShiftedPowers.Trunc.coord",
+        "ThreeShiftedPowers.Trunc.lift",
+        "ThreeShiftedPowers.Trunc.lift_eq"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.L_formula",
+      "kind": "theorem",
+      "statement": "∀ (m n : ℕ) (w : ThreeShiftedPowers.Grid.J m),\n  (ThreeShiftedPowers.Grid.L m n) w =\n    ∑ j,\n      (∑ k,\n          (ThreeShiftedPowers.Grid.M m n).adjugate j k *\n            (ThreeShiftedPowers.Trunc.coord ThreeShiftedPowers.Grid.R (ThreeShiftedPowers.Grid.dim m)) w k) *\n        ThreeShiftedPowers.Grid.ugr m n j",
+      "deps": [
+        "ThreeShiftedPowers.Grid.Id",
+        "ThreeShiftedPowers.Grid.J",
+        "ThreeShiftedPowers.Grid.L",
+        "ThreeShiftedPowers.Grid.M",
+        "ThreeShiftedPowers.Grid.R",
+        "ThreeShiftedPowers.Grid.dim",
+        "ThreeShiftedPowers.Grid.ugr",
+        "ThreeShiftedPowers.Trunc.Tr",
+        "ThreeShiftedPowers.Trunc.coord"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.L_slow_input",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ) (w : ℕ → ThreeShiftedPowers.Grid.J m),\n  (∀ (i : Fin (ThreeShiftedPowers.Grid.dim m)),\n      ThreeShiftedPowers.Height.Slow fun n =>\n        (ThreeShiftedPowers.Trunc.coord ThreeShiftedPowers.Grid.R (ThreeShiftedPowers.Grid.dim m)) (w n) i) →\n    ThreeShiftedPowers.Height.Bound (3 * (m - 1)) (2 * (m - 1)) fun n => (ThreeShiftedPowers.Grid.L m n) (w n)",
+      "deps": [
+        "ThreeShiftedPowers.Grid.Id",
+        "ThreeShiftedPowers.Grid.J",
+        "ThreeShiftedPowers.Grid.L",
+        "ThreeShiftedPowers.Grid.M",
+        "ThreeShiftedPowers.Grid.R",
+        "ThreeShiftedPowers.Grid.cofactor_size",
+        "ThreeShiftedPowers.Grid.dim",
+        "ThreeShiftedPowers.Grid.ugr",
+        "ThreeShiftedPowers.Grid.ugr_size",
+        "ThreeShiftedPowers.Height.Bound",
+        "ThreeShiftedPowers.Height.Bound.mul",
+        "ThreeShiftedPowers.Height.Slow",
+        "ThreeShiftedPowers.Height.sum",
+        "ThreeShiftedPowers.Trunc.Tr",
+        "ThreeShiftedPowers.Trunc.coord"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.M",
+      "kind": "def",
+      "statement": "(m : ℕ) → ℕ → Matrix (ThreeShiftedPowers.Grid.Id m) (ThreeShiftedPowers.Grid.Id m) ThreeShiftedPowers.Grid.R",
+      "deps": [
+        "ThreeShiftedPowers.Grid.Id",
+        "ThreeShiftedPowers.Grid.R",
+        "ThreeShiftedPowers.Grid.base",
+        "ThreeShiftedPowers.Grid.dim"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.P",
+      "kind": "def",
+      "statement": "(m : ℕ) → ℕ → Fin 3 × ThreeShiftedPowers.Grid.Id m → ThreeShiftedPowers.Grid.R",
+      "deps": [
+        "ThreeShiftedPowers.Grid.G",
+        "ThreeShiftedPowers.Grid.Id",
+        "ThreeShiftedPowers.Grid.J",
+        "ThreeShiftedPowers.Grid.L",
+        "ThreeShiftedPowers.Grid.R",
+        "ThreeShiftedPowers.Grid.dim",
+        "ThreeShiftedPowers.Grid.g",
+        "ThreeShiftedPowers.Grid.u"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.P_formula",
+      "kind": "theorem",
+      "statement": "∀ (m n : ℕ) (i : Fin 3) (j : ThreeShiftedPowers.Grid.Id m),\n  ThreeShiftedPowers.Grid.P m n (i, j) =\n    ThreeShiftedPowers.Grid.u n i * (ThreeShiftedPowers.Grid.δ m n * ThreeShiftedPowers.Grid.ugr m n j) -\n      (ThreeShiftedPowers.Grid.L m n)\n        ((ThreeShiftedPowers.Trunc.mk (ThreeShiftedPowers.Grid.dim m))\n          ((ThreeShiftedPowers.Grid.gbase m i * ThreeShiftedPowers.Grid.base m j) ^ n))",
+      "deps": [
+        "ThreeShiftedPowers.Grid.G",
+        "ThreeShiftedPowers.Grid.Id",
+        "ThreeShiftedPowers.Grid.J",
+        "ThreeShiftedPowers.Grid.L",
+        "ThreeShiftedPowers.Grid.L_column",
+        "ThreeShiftedPowers.Grid.P",
+        "ThreeShiftedPowers.Grid.R",
+        "ThreeShiftedPowers.Grid.base",
+        "ThreeShiftedPowers.Grid.dim",
+        "ThreeShiftedPowers.Grid.g",
+        "ThreeShiftedPowers.Grid.gbase",
+        "ThreeShiftedPowers.Grid.u",
+        "ThreeShiftedPowers.Grid.ugr",
+        "ThreeShiftedPowers.Grid.δ",
+        "ThreeShiftedPowers.Trunc.mk"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.P_size",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ) (j : Fin 3 × ThreeShiftedPowers.Grid.Id m),\n  ThreeShiftedPowers.Height.Bound (3 * m) (2 * m) fun n => ThreeShiftedPowers.Grid.P m n j",
+      "deps": [
+        "ThreeShiftedPowers.Grid.Id",
+        "ThreeShiftedPowers.Grid.J",
+        "ThreeShiftedPowers.Grid.L",
+        "ThreeShiftedPowers.Grid.L_slow_input",
+        "ThreeShiftedPowers.Grid.P",
+        "ThreeShiftedPowers.Grid.P_formula",
+        "ThreeShiftedPowers.Grid.R",
+        "ThreeShiftedPowers.Grid.base",
+        "ThreeShiftedPowers.Grid.det_size",
+        "ThreeShiftedPowers.Grid.dim",
+        "ThreeShiftedPowers.Grid.gbase",
+        "ThreeShiftedPowers.Grid.q",
+        "ThreeShiftedPowers.Grid.u",
+        "ThreeShiftedPowers.Grid.u_size",
+        "ThreeShiftedPowers.Grid.ugr",
+        "ThreeShiftedPowers.Grid.ugr_size",
+        "ThreeShiftedPowers.Grid.δ",
+        "ThreeShiftedPowers.Height.Bound",
+        "ThreeShiftedPowers.Height.Bound.add",
+        "ThreeShiftedPowers.Height.Bound.mono",
+        "ThreeShiftedPowers.Height.Bound.mul",
+        "ThreeShiftedPowers.Height.Bound.neg",
+        "ThreeShiftedPowers.Height.Slow",
+        "ThreeShiftedPowers.Height.fixed_jet",
+        "ThreeShiftedPowers.JetDeterminant.Grid",
+        "ThreeShiftedPowers.JetDeterminant.geomBase",
+        "ThreeShiftedPowers.JetDeterminant.geom_zero",
+        "ThreeShiftedPowers.JetDeterminant.gridBase",
+        "ThreeShiftedPowers.JetDeterminant.gridEquiv",
+        "ThreeShiftedPowers.JetDeterminant.grid_start",
+        "ThreeShiftedPowers.JetDeterminant.powerSum",
+        "ThreeShiftedPowers.Trunc.Tr",
+        "ThreeShiftedPowers.Trunc.coord",
+        "ThreeShiftedPowers.Trunc.coord_mk",
+        "ThreeShiftedPowers.Trunc.mk"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.P_zero",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ},\n  0 < n →\n    ∀ (m : ℕ) (j : Fin 3 × ThreeShiftedPowers.Grid.Id m),\n      (ThreeShiftedPowers.Grid.f m n) (ThreeShiftedPowers.Grid.P m n j) = 0",
+      "deps": [
+        "ThreeShiftedPowers.Grid.G",
+        "ThreeShiftedPowers.Grid.Id",
+        "ThreeShiftedPowers.Grid.J",
+        "ThreeShiftedPowers.Grid.L",
+        "ThreeShiftedPowers.Grid.L_eval",
+        "ThreeShiftedPowers.Grid.P",
+        "ThreeShiftedPowers.Grid.R",
+        "ThreeShiftedPowers.Grid.S",
+        "ThreeShiftedPowers.Grid.U",
+        "ThreeShiftedPowers.Grid.dim",
+        "ThreeShiftedPowers.Grid.f",
+        "ThreeShiftedPowers.Grid.g",
+        "ThreeShiftedPowers.Grid.s",
+        "ThreeShiftedPowers.Grid.specialization",
+        "ThreeShiftedPowers.Grid.u",
+        "ThreeShiftedPowers.Grid.δ",
+        "ThreeShiftedPowers.Trunc.Tr",
+        "ThreeShiftedPowers.Trunc.lift",
+        "ThreeShiftedPowers.Trunc.lift_scalar"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.QI",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Ideal ℚ[X]",
+      "deps": [
+        "ThreeShiftedPowers.Grid.Id",
+        "ThreeShiftedPowers.Grid.P",
+        "ThreeShiftedPowers.Shifts.asQ"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.R",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.S",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Type",
+      "deps": [
+        "ThreeShiftedPowers.Grid.dim",
+        "ThreeShiftedPowers.Trunc.Tr"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.U",
+      "kind": "def",
+      "statement": "ThreeShiftedPowers.Grid.R",
+      "deps": [
+        "ThreeShiftedPowers.Grid.R"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.base",
+      "kind": "def",
+      "statement": "(m : ℕ) → ThreeShiftedPowers.Grid.Id m → ℤ[X][X]",
+      "deps": [
+        "ThreeShiftedPowers.Grid.Id",
+        "ThreeShiftedPowers.Grid.dim",
+        "ThreeShiftedPowers.JetDeterminant.Grid",
+        "ThreeShiftedPowers.JetDeterminant.gridBase",
+        "ThreeShiftedPowers.JetDeterminant.gridEquiv"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.basis_expansion",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ},\n  0 < n →\n    ∀ (m : ℕ) (x : ThreeShiftedPowers.Grid.S n m),\n      ∃ a, x = ∑ j, ∑ i, ↑(a j i) * ThreeShiftedPowers.Grid.τ m n ^ ↑i * ThreeShiftedPowers.Grid.s m n ^ ↑j",
+      "deps": [
+        "ThreeShiftedPowers.Grid.Id",
+        "ThreeShiftedPowers.Grid.S",
+        "ThreeShiftedPowers.Grid.dim",
+        "ThreeShiftedPowers.Grid.s",
+        "ThreeShiftedPowers.Grid.t_powers",
+        "ThreeShiftedPowers.Grid.τ",
+        "ThreeShiftedPowers.Shifts.pack",
+        "ThreeShiftedPowers.TaylorRange.rootClass",
+        "ThreeShiftedPowers.Trunc.Tr",
+        "ThreeShiftedPowers.Trunc.coord",
+        "ThreeShiftedPowers.Trunc.expansion",
+        "ThreeShiftedPowers.Trunc.mk"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.center",
+      "kind": "def",
+      "statement": "Fin 3 → ℤ",
+      "deps": []
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.coeff_shift",
+      "kind": "theorem",
+      "statement": "∀ (p : ThreeShiftedPowers.Grid.R) (a i : ℕ), ((X ^ a * p).coeff i).natAbs ≤ ThreeShiftedPowers.Height.coeffSum p",
+      "deps": [
+        "ThreeShiftedPowers.Grid.R",
+        "ThreeShiftedPowers.Height.coeffSum",
+        "ThreeShiftedPowers.Height.coeff_le_sum"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.cofactor_size",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ) (i j : ThreeShiftedPowers.Grid.Id m),\n  ThreeShiftedPowers.Height.Slow fun n => (ThreeShiftedPowers.Grid.M m n).adjugate i j",
+      "deps": [
+        "ThreeShiftedPowers.Grid.Id",
+        "ThreeShiftedPowers.Grid.M",
+        "ThreeShiftedPowers.Grid.R",
+        "ThreeShiftedPowers.Grid.dim",
+        "ThreeShiftedPowers.Grid.entry_size",
+        "ThreeShiftedPowers.Height.Slow",
+        "ThreeShiftedPowers.Height.adjugate"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.compressed_degree",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ),\n  ∃ K,\n    ∀ (n : ℕ),\n      K ≤ n →\n        ∀ (w : ThreeShiftedPowers.Grid.J m) (a : ℕ),\n          (∀ (i : Fin (ThreeShiftedPowers.Grid.dim m)),\n              natDegree\n                  ((ThreeShiftedPowers.Trunc.coord ThreeShiftedPowers.Grid.R (ThreeShiftedPowers.Grid.dim m)) w i) ≤\n                a) →\n            natDegree (ThreeShiftedPowers.Grid.δ m n ^ 2 * (ThreeShiftedPowers.Grid.L m n) w) ≤ 3 * (m - 1) * n + K + a",
+      "deps": [
+        "ThreeShiftedPowers.Grid.Id",
+        "ThreeShiftedPowers.Grid.J",
+        "ThreeShiftedPowers.Grid.L",
+        "ThreeShiftedPowers.Grid.L_formula",
+        "ThreeShiftedPowers.Grid.M",
+        "ThreeShiftedPowers.Grid.R",
+        "ThreeShiftedPowers.Grid.cofactor_size",
+        "ThreeShiftedPowers.Grid.det_size",
+        "ThreeShiftedPowers.Grid.dim",
+        "ThreeShiftedPowers.Grid.ugr",
+        "ThreeShiftedPowers.Grid.ugr_size",
+        "ThreeShiftedPowers.Grid.δ",
+        "ThreeShiftedPowers.Height.Bound",
+        "ThreeShiftedPowers.Height.Bound.pow",
+        "ThreeShiftedPowers.Height.coeffSum",
+        "ThreeShiftedPowers.Height.uniform",
+        "ThreeShiftedPowers.Trunc.Tr",
+        "ThreeShiftedPowers.Trunc.coord"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.compressed_reps",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ},\n  2 ≤ m →\n    ∃ K,\n      ∀ (n : ℕ),\n        K ≤ n →\n          0 < n →\n            ∀ (p : ThreeShiftedPowers.Grid.R),\n              ∃ y,\n                natDegree y ≤ 3 * m * n + K ∧\n                  ThreeShiftedPowers.Shifts.asQ y ∈ ThreeShiftedPowers.Grid.QI m n ∧\n                    (ThreeShiftedPowers.Grid.f m n) (ThreeShiftedPowers.Grid.δ m n ^ 3 * p) =\n                      (ThreeShiftedPowers.Grid.f m n) y",
+      "deps": [
+        "ThreeShiftedPowers.Grid.Id",
+        "ThreeShiftedPowers.Grid.J",
+        "ThreeShiftedPowers.Grid.L",
+        "ThreeShiftedPowers.Grid.L_eval",
+        "ThreeShiftedPowers.Grid.QI",
+        "ThreeShiftedPowers.Grid.R",
+        "ThreeShiftedPowers.Grid.S",
+        "ThreeShiftedPowers.Grid.U",
+        "ThreeShiftedPowers.Grid.basis_expansion",
+        "ThreeShiftedPowers.Grid.compressed_degree",
+        "ThreeShiftedPowers.Grid.delta_square_mem",
+        "ThreeShiftedPowers.Grid.dim",
+        "ThreeShiftedPowers.Grid.f",
+        "ThreeShiftedPowers.Grid.fX",
+        "ThreeShiftedPowers.Grid.g",
+        "ThreeShiftedPowers.Grid.s",
+        "ThreeShiftedPowers.Grid.specialization",
+        "ThreeShiftedPowers.Grid.u",
+        "ThreeShiftedPowers.Grid.wpoly",
+        "ThreeShiftedPowers.Grid.wpoly_degree",
+        "ThreeShiftedPowers.Grid.δ",
+        "ThreeShiftedPowers.Grid.η",
+        "ThreeShiftedPowers.Grid.ξ",
+        "ThreeShiftedPowers.Grid.τ",
+        "ThreeShiftedPowers.Shifts.asQ",
+        "ThreeShiftedPowers.Trunc.Tr",
+        "ThreeShiftedPowers.Trunc.coord",
+        "ThreeShiftedPowers.Trunc.coord_mk",
+        "ThreeShiftedPowers.Trunc.lift",
+        "ThreeShiftedPowers.Trunc.mk"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.cube_size",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), ThreeShiftedPowers.Height.Slow fun n => ThreeShiftedPowers.Grid.δ m n ^ 3",
+      "deps": [
+        "ThreeShiftedPowers.Grid.R",
+        "ThreeShiftedPowers.Grid.det_size",
+        "ThreeShiftedPowers.Grid.δ",
+        "ThreeShiftedPowers.Height.Bound",
+        "ThreeShiftedPowers.Height.Bound.pow",
+        "ThreeShiftedPowers.Height.Slow"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.delta_square_mem",
+      "kind": "theorem",
+      "statement": "∀ {m n : ℕ},\n  2 ≤ m → 0 < n → ThreeShiftedPowers.Shifts.asQ (ThreeShiftedPowers.Grid.δ m n ^ 2) ∈ ThreeShiftedPowers.Grid.QI m n",
+      "deps": [
+        "ThreeShiftedPowers.Grid.G",
+        "ThreeShiftedPowers.Grid.Id",
+        "ThreeShiftedPowers.Grid.J",
+        "ThreeShiftedPowers.Grid.L",
+        "ThreeShiftedPowers.Grid.M",
+        "ThreeShiftedPowers.Grid.P",
+        "ThreeShiftedPowers.Grid.QI",
+        "ThreeShiftedPowers.Grid.R",
+        "ThreeShiftedPowers.Grid.base",
+        "ThreeShiftedPowers.Grid.dim",
+        "ThreeShiftedPowers.Grid.eq_col",
+        "ThreeShiftedPowers.Grid.g",
+        "ThreeShiftedPowers.Grid.gbase",
+        "ThreeShiftedPowers.Grid.q",
+        "ThreeShiftedPowers.Grid.rel",
+        "ThreeShiftedPowers.Grid.rel_power_top",
+        "ThreeShiftedPowers.Grid.u",
+        "ThreeShiftedPowers.Grid.ugr",
+        "ThreeShiftedPowers.Grid.δ",
+        "ThreeShiftedPowers.Interpolation.column_relations_contain_power",
+        "ThreeShiftedPowers.Interpolation.functional",
+        "ThreeShiftedPowers.JetDeterminant.Grid",
+        "ThreeShiftedPowers.JetDeterminant.geomBase",
+        "ThreeShiftedPowers.JetDeterminant.geom_zero",
+        "ThreeShiftedPowers.JetDeterminant.gridEquiv",
+        "ThreeShiftedPowers.Shifts.asQ",
+        "ThreeShiftedPowers.Trunc.Tr",
+        "ThreeShiftedPowers.Trunc.coord",
+        "ThreeShiftedPowers.Trunc.mk",
+        "ThreeShiftedPowers.Trunc.nil_of_const_one"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.det_eventual",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), ∃ k, ∀ (n : ℕ), k ≤ n → ThreeShiftedPowers.Grid.δ m n ≠ 0",
+      "deps": [
+        "ThreeShiftedPowers.Grid.Id",
+        "ThreeShiftedPowers.Grid.R",
+        "ThreeShiftedPowers.Grid.base",
+        "ThreeShiftedPowers.Grid.dim",
+        "ThreeShiftedPowers.Grid.δ",
+        "ThreeShiftedPowers.JetDeterminant.Grid",
+        "ThreeShiftedPowers.JetDeterminant.eventually_grid_det_ne_zero",
+        "ThreeShiftedPowers.JetDeterminant.gridBase",
+        "ThreeShiftedPowers.JetDeterminant.gridEquiv"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.det_size",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), ThreeShiftedPowers.Height.Slow (ThreeShiftedPowers.Grid.δ m)",
+      "deps": [
+        "ThreeShiftedPowers.Grid.Id",
+        "ThreeShiftedPowers.Grid.M",
+        "ThreeShiftedPowers.Grid.dim",
+        "ThreeShiftedPowers.Grid.entry_size",
+        "ThreeShiftedPowers.Grid.δ",
+        "ThreeShiftedPowers.Height.Slow",
+        "ThreeShiftedPowers.Height.det"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.dim",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.entry_size",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ) (i j : ThreeShiftedPowers.Grid.Id m),\n  ThreeShiftedPowers.Height.Slow fun n => ThreeShiftedPowers.Grid.M m n i j",
+      "deps": [
+        "ThreeShiftedPowers.Grid.Id",
+        "ThreeShiftedPowers.Grid.M",
+        "ThreeShiftedPowers.Grid.dim",
+        "ThreeShiftedPowers.Height.Slow",
+        "ThreeShiftedPowers.Height.fixed_jet",
+        "ThreeShiftedPowers.JetDeterminant.Grid",
+        "ThreeShiftedPowers.JetDeterminant.gridBase",
+        "ThreeShiftedPowers.JetDeterminant.gridEquiv",
+        "ThreeShiftedPowers.JetDeterminant.grid_start",
+        "ThreeShiftedPowers.JetDeterminant.powerSum"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.eq_col",
+      "kind": "theorem",
+      "statement": "∀ (m n : ℕ) (j : ThreeShiftedPowers.Grid.Id m),\n  (ThreeShiftedPowers.Trunc.coord ThreeShiftedPowers.Grid.R (ThreeShiftedPowers.Grid.dim m))\n      (ThreeShiftedPowers.Grid.G m n j) =\n    (ThreeShiftedPowers.Grid.M m n).col j",
+      "deps": [
+        "ThreeShiftedPowers.Grid.G",
+        "ThreeShiftedPowers.Grid.Id",
+        "ThreeShiftedPowers.Grid.M",
+        "ThreeShiftedPowers.Grid.R",
+        "ThreeShiftedPowers.Grid.base",
+        "ThreeShiftedPowers.Grid.dim",
+        "ThreeShiftedPowers.Trunc.Tr",
+        "ThreeShiftedPowers.Trunc.coord",
+        "ThreeShiftedPowers.Trunc.coord_mk"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.f",
+      "kind": "def",
+      "statement": "(m n : ℕ) → ℤ[X] →+* AdjoinRoot (X ^ ThreeShiftedPowers.Grid.dim m)",
+      "deps": [
+        "ThreeShiftedPowers.Grid.dim",
+        "ThreeShiftedPowers.TaylorRange.rootClass",
+        "ThreeShiftedPowers.TaylorRange.truncated"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.fX",
+      "kind": "theorem",
+      "statement": "∀ (m n : ℕ), (ThreeShiftedPowers.Grid.f m n) X = ThreeShiftedPowers.Grid.τ m n + ThreeShiftedPowers.Grid.s m n",
+      "deps": [
+        "ThreeShiftedPowers.Grid.S",
+        "ThreeShiftedPowers.Grid.dim",
+        "ThreeShiftedPowers.Grid.f",
+        "ThreeShiftedPowers.Grid.s",
+        "ThreeShiftedPowers.Grid.τ",
+        "ThreeShiftedPowers.TaylorRange.rootClass",
+        "ThreeShiftedPowers.Trunc.mk"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.g",
+      "kind": "def",
+      "statement": "(m : ℕ) → ℕ → Fin 3 → ThreeShiftedPowers.Grid.J m",
+      "deps": [
+        "ThreeShiftedPowers.Grid.J",
+        "ThreeShiftedPowers.Grid.R",
+        "ThreeShiftedPowers.Grid.dim",
+        "ThreeShiftedPowers.Grid.gbase",
+        "ThreeShiftedPowers.Trunc.mk"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.gbase",
+      "kind": "def",
+      "statement": "ℕ → Fin 3 → ThreeShiftedPowers.Grid.R[X]",
+      "deps": [
+        "ThreeShiftedPowers.Grid.R",
+        "ThreeShiftedPowers.Grid.dim",
+        "ThreeShiftedPowers.Grid.q",
+        "ThreeShiftedPowers.JetDeterminant.geomBase"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.index_estimate",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ},\n  2 ≤ m →\n    ∃ K N,\n      ∀ (n : ℕ),\n        N ≤ n →\n          Nat.card ↑(Set.range ⇑(ThreeShiftedPowers.Grid.f m n)) ≤ (n + 2) ^ (K * (n + 1)) * 2 ^ (12 * m ^ 2 * n ^ 2)",
+      "deps": [
+        "ThreeShiftedPowers.Count.meshes",
+        "ThreeShiftedPowers.Grid.Id",
+        "ThreeShiftedPowers.Grid.P",
+        "ThreeShiftedPowers.Grid.P_size",
+        "ThreeShiftedPowers.Grid.P_zero",
+        "ThreeShiftedPowers.Grid.QI",
+        "ThreeShiftedPowers.Grid.R",
+        "ThreeShiftedPowers.Grid.coeff_shift",
+        "ThreeShiftedPowers.Grid.compressed_reps",
+        "ThreeShiftedPowers.Grid.cube_size",
+        "ThreeShiftedPowers.Grid.delta_square_mem",
+        "ThreeShiftedPowers.Grid.det_eventual",
+        "ThreeShiftedPowers.Grid.dim",
+        "ThreeShiftedPowers.Grid.f",
+        "ThreeShiftedPowers.Grid.rel",
+        "ThreeShiftedPowers.Grid.rel_degree",
+        "ThreeShiftedPowers.Grid.rel_length",
+        "ThreeShiftedPowers.Grid.rel_mem",
+        "ThreeShiftedPowers.Grid.rel_power_top",
+        "ThreeShiftedPowers.Grid.short_rep",
+        "ThreeShiftedPowers.Grid.δ",
+        "ThreeShiftedPowers.Height.Slow",
+        "ThreeShiftedPowers.Height.coeffSum",
+        "ThreeShiftedPowers.Height.uniform",
+        "ThreeShiftedPowers.Rounding.Code",
+        "ThreeShiftedPowers.Shifts.Idx",
+        "ThreeShiftedPowers.Shifts.Width",
+        "ThreeShiftedPowers.Shifts.asQ",
+        "ThreeShiftedPowers.Shifts.table",
+        "ThreeShiftedPowers.Shifts.two_covers",
+        "ThreeShiftedPowers.TaylorRange.relation_power_mem_ker"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.inner_degrees",
+      "kind": "theorem",
+      "statement": "ThreeShiftedPowers.Grid.Dg 3 ThreeShiftedPowers.Grid.ξ ∧ ThreeShiftedPowers.Grid.Dg 3 ThreeShiftedPowers.Grid.η",
+      "deps": [
+        "ThreeShiftedPowers.Grid.Dg",
+        "ThreeShiftedPowers.Grid.R",
+        "ThreeShiftedPowers.Grid.U",
+        "ThreeShiftedPowers.Grid.η",
+        "ThreeShiftedPowers.Grid.ξ"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.lin",
+      "kind": "def",
+      "statement": "Fin 3 → ThreeShiftedPowers.Grid.R",
+      "deps": [
+        "ThreeShiftedPowers.Grid.R",
+        "ThreeShiftedPowers.Grid.center"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.q",
+      "kind": "def",
+      "statement": "Fin 3 → ThreeShiftedPowers.Grid.R",
+      "deps": [
+        "ThreeShiftedPowers.Grid.R"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.q_lin",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 3), ThreeShiftedPowers.Grid.q i * ThreeShiftedPowers.Grid.lin i = ThreeShiftedPowers.Grid.U",
+      "deps": [
+        "ThreeShiftedPowers.Grid.R",
+        "ThreeShiftedPowers.Grid.U",
+        "ThreeShiftedPowers.Grid.center",
+        "ThreeShiftedPowers.Grid.lin",
+        "ThreeShiftedPowers.Grid.q"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.rel",
+      "kind": "def",
+      "statement": "ℕ → Fin 3 → ThreeShiftedPowers.Grid.R",
+      "deps": [
+        "ThreeShiftedPowers.Grid.R",
+        "ThreeShiftedPowers.Grid.u"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.rel_degree",
+      "kind": "theorem",
+      "statement": "∀ (n d : ℕ) (i : Fin 3), natDegree (ThreeShiftedPowers.Grid.rel n i ^ d) ≤ d * n",
+      "deps": [
+        "ThreeShiftedPowers.Grid.R",
+        "ThreeShiftedPowers.Grid.center",
+        "ThreeShiftedPowers.Grid.lin",
+        "ThreeShiftedPowers.Grid.rel",
+        "ThreeShiftedPowers.Grid.u"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.rel_length",
+      "kind": "theorem",
+      "statement": "∀ (n d : ℕ) (i : Fin 3), ThreeShiftedPowers.Height.coeffSum (ThreeShiftedPowers.Grid.rel n i ^ d) ≤ 2 ^ (d * (n + 1))",
+      "deps": [
+        "ThreeShiftedPowers.Grid.R",
+        "ThreeShiftedPowers.Grid.center",
+        "ThreeShiftedPowers.Grid.lin",
+        "ThreeShiftedPowers.Grid.rel",
+        "ThreeShiftedPowers.Height.coeffSum",
+        "ThreeShiftedPowers.Height.coeffSum_X",
+        "ThreeShiftedPowers.Height.coeffSum_add",
+        "ThreeShiftedPowers.Height.coeffSum_neg",
+        "ThreeShiftedPowers.Height.coeffSum_one",
+        "ThreeShiftedPowers.Height.coeffSum_pow"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.rel_mem",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (i : Fin 3), ThreeShiftedPowers.Grid.rel n i ∈ powerRelations n",
+      "deps": [
+        "ThreeShiftedPowers.Grid.R",
+        "ThreeShiftedPowers.Grid.center",
+        "ThreeShiftedPowers.Grid.lin",
+        "ThreeShiftedPowers.Grid.rel",
+        "ThreeShiftedPowers.Grid.u",
+        "ThreeShiftedPowers.Reduction.mem_one",
+        "ThreeShiftedPowers.Reduction.mem_three",
+        "ThreeShiftedPowers.Reduction.mem_two"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.rel_power_top",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ},\n  0 < n →\n    ∀ (d : ℕ), Ideal.span (Set.range fun i => ThreeShiftedPowers.Shifts.asQ (ThreeShiftedPowers.Grid.rel n i ^ d)) = ⊤",
+      "deps": [
+        "ThreeShiftedPowers.Grid.R",
+        "ThreeShiftedPowers.Grid.center",
+        "ThreeShiftedPowers.Grid.lin",
+        "ThreeShiftedPowers.Grid.rel",
+        "ThreeShiftedPowers.Grid.u",
+        "ThreeShiftedPowers.Reduction.span_rat_eq_top",
+        "ThreeShiftedPowers.Shifts.asQ"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.root_shift",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (i : Fin 3), (ThreeShiftedPowers.TaylorRange.rootClass n - ↑(ThreeShiftedPowers.Grid.center i)) ^ n = 1",
+      "deps": [
+        "ThreeShiftedPowers.Grid.R",
+        "ThreeShiftedPowers.Grid.center",
+        "ThreeShiftedPowers.Grid.rel",
+        "ThreeShiftedPowers.Grid.rel_mem",
+        "ThreeShiftedPowers.TaylorRange.rootClass"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.s",
+      "kind": "def",
+      "statement": "(m n : ℕ) → ThreeShiftedPowers.Grid.S n m",
+      "deps": [
+        "ThreeShiftedPowers.Grid.S",
+        "ThreeShiftedPowers.Grid.dim",
+        "ThreeShiftedPowers.Trunc.root"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.short_rep",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ},\n  0 < n →\n    ∀ (m : ℕ) (p : ThreeShiftedPowers.Grid.R),\n      ∃ a,\n        natDegree a ≤ ThreeShiftedPowers.Grid.dim m * n ∧\n          (ThreeShiftedPowers.Grid.f m n) p = (ThreeShiftedPowers.Grid.f m n) a",
+      "deps": [
+        "ThreeShiftedPowers.Grid.R",
+        "ThreeShiftedPowers.Grid.center",
+        "ThreeShiftedPowers.Grid.dim",
+        "ThreeShiftedPowers.Grid.f",
+        "ThreeShiftedPowers.Grid.lin",
+        "ThreeShiftedPowers.Grid.rel",
+        "ThreeShiftedPowers.Grid.rel_degree",
+        "ThreeShiftedPowers.Grid.rel_mem",
+        "ThreeShiftedPowers.Grid.u",
+        "ThreeShiftedPowers.TaylorRange.relation_power_mem_ker"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.specialization",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ},\n  0 < n →\n    ∀ (m : ℕ),\n      ∃ z,\n        ∃ (hz : z ^ ThreeShiftedPowers.Grid.dim m = 0),\n          (ThreeShiftedPowers.Grid.f m n) ThreeShiftedPowers.Grid.U * z = ThreeShiftedPowers.Grid.s m n ∧\n            ∀ (i : Fin 3),\n              (ThreeShiftedPowers.Trunc.lift (ThreeShiftedPowers.Grid.f m n) z hz) (ThreeShiftedPowers.Grid.g m n i) =\n                (ThreeShiftedPowers.Grid.f m n) (ThreeShiftedPowers.Grid.u n i)",
+      "deps": [
+        "ThreeShiftedPowers.Grid.R",
+        "ThreeShiftedPowers.Grid.S",
+        "ThreeShiftedPowers.Grid.U",
+        "ThreeShiftedPowers.Grid.center",
+        "ThreeShiftedPowers.Grid.dim",
+        "ThreeShiftedPowers.Grid.f",
+        "ThreeShiftedPowers.Grid.fX",
+        "ThreeShiftedPowers.Grid.g",
+        "ThreeShiftedPowers.Grid.gbase",
+        "ThreeShiftedPowers.Grid.lin",
+        "ThreeShiftedPowers.Grid.q",
+        "ThreeShiftedPowers.Grid.q_lin",
+        "ThreeShiftedPowers.Grid.root_shift",
+        "ThreeShiftedPowers.Grid.s",
+        "ThreeShiftedPowers.Grid.u",
+        "ThreeShiftedPowers.Grid.τ",
+        "ThreeShiftedPowers.JetDeterminant.geom_eval_power",
+        "ThreeShiftedPowers.JetDeterminant.rescale_nilpotent",
+        "ThreeShiftedPowers.TaylorRange.rootClass",
+        "ThreeShiftedPowers.Trunc.Tr",
+        "ThreeShiftedPowers.Trunc.lift",
+        "ThreeShiftedPowers.Trunc.root",
+        "ThreeShiftedPowers.Trunc.root_pow"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.t_powers",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ}, 0 < n → ∀ (x : RingAt n), ∃ a, ∑ i, ↑(a i) * ThreeShiftedPowers.TaylorRange.rootClass n ^ ↑i = x",
+      "deps": [
+        "ThreeShiftedPowers.Grid.R",
+        "ThreeShiftedPowers.Reduction.mem_one",
+        "ThreeShiftedPowers.TaylorRange.rootClass"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.u",
+      "kind": "def",
+      "statement": "ℕ → Fin 3 → ThreeShiftedPowers.Grid.R",
+      "deps": [
+        "ThreeShiftedPowers.Grid.R",
+        "ThreeShiftedPowers.Grid.lin"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.u_size",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 3), ThreeShiftedPowers.Height.Bound 1 (if i = 0 then 0 else 1) fun n => ThreeShiftedPowers.Grid.u n i",
+      "deps": [
+        "ThreeShiftedPowers.Grid.R",
+        "ThreeShiftedPowers.Grid.center",
+        "ThreeShiftedPowers.Grid.lin",
+        "ThreeShiftedPowers.Grid.u",
+        "ThreeShiftedPowers.Height.Bound",
+        "ThreeShiftedPowers.Height.coeffSum",
+        "ThreeShiftedPowers.Height.coeffSum_X",
+        "ThreeShiftedPowers.Height.coeffSum_add",
+        "ThreeShiftedPowers.Height.coeffSum_neg",
+        "ThreeShiftedPowers.Height.coeffSum_one",
+        "ThreeShiftedPowers.Height.shifted_pow"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.ugr",
+      "kind": "def",
+      "statement": "(m : ℕ) → ℕ → ThreeShiftedPowers.Grid.Id m → ThreeShiftedPowers.Grid.R",
+      "deps": [
+        "ThreeShiftedPowers.Grid.Id",
+        "ThreeShiftedPowers.Grid.R",
+        "ThreeShiftedPowers.Grid.u",
+        "ThreeShiftedPowers.JetDeterminant.Grid",
+        "ThreeShiftedPowers.JetDeterminant.gridEquiv"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.ugr_size",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ) (j : ThreeShiftedPowers.Grid.Id m),\n  ThreeShiftedPowers.Height.Bound (3 * (m - 1)) (2 * (m - 1)) fun n => ThreeShiftedPowers.Grid.ugr m n j",
+      "deps": [
+        "ThreeShiftedPowers.Grid.Id",
+        "ThreeShiftedPowers.Grid.R",
+        "ThreeShiftedPowers.Grid.u",
+        "ThreeShiftedPowers.Grid.u_size",
+        "ThreeShiftedPowers.Grid.ugr",
+        "ThreeShiftedPowers.Height.Bound",
+        "ThreeShiftedPowers.Height.Bound.mono",
+        "ThreeShiftedPowers.Height.Bound.mul",
+        "ThreeShiftedPowers.Height.Bound.pow",
+        "ThreeShiftedPowers.JetDeterminant.Grid",
+        "ThreeShiftedPowers.JetDeterminant.gridEquiv"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.upper_bound",
+      "kind": "theorem",
+      "statement": "ThreeShiftedPowers.Reduction.H2",
+      "deps": [
+        "ThreeShiftedPowers.Count.logs",
+        "ThreeShiftedPowers.Grid.dim",
+        "ThreeShiftedPowers.Grid.f",
+        "ThreeShiftedPowers.Grid.index_estimate",
+        "ThreeShiftedPowers.Reduction.H2",
+        "ThreeShiftedPowers.TaylorRange.card_range",
+        "ThreeShiftedPowers.TaylorRange.coefficients",
+        "ThreeShiftedPowers.TaylorRange.rootClass",
+        "ThreeShiftedPowers.TaylorRange.truncated"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.wpoly",
+      "kind": "def",
+      "statement": "{m n : ℕ} → (ThreeShiftedPowers.Grid.Id m → Fin n → ℤ) → ThreeShiftedPowers.Grid.R[X]",
+      "deps": [
+        "ThreeShiftedPowers.Grid.Id",
+        "ThreeShiftedPowers.Grid.R",
+        "ThreeShiftedPowers.Grid.dim",
+        "ThreeShiftedPowers.Grid.η",
+        "ThreeShiftedPowers.Grid.ξ"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.wpoly_degree",
+      "kind": "theorem",
+      "statement": "∀ {m n : ℕ} (a : ThreeShiftedPowers.Grid.Id m → Fin n → ℤ),\n  ThreeShiftedPowers.Grid.Dg (3 * n + 3 * ThreeShiftedPowers.Grid.dim m) (ThreeShiftedPowers.Grid.wpoly a)",
+      "deps": [
+        "ThreeShiftedPowers.Grid.Dg",
+        "ThreeShiftedPowers.Grid.Dg.mul",
+        "ThreeShiftedPowers.Grid.Dg.pow",
+        "ThreeShiftedPowers.Grid.Dg.sum",
+        "ThreeShiftedPowers.Grid.Id",
+        "ThreeShiftedPowers.Grid.R",
+        "ThreeShiftedPowers.Grid.dim",
+        "ThreeShiftedPowers.Grid.inner_degrees",
+        "ThreeShiftedPowers.Grid.wpoly",
+        "ThreeShiftedPowers.Grid.η",
+        "ThreeShiftedPowers.Grid.ξ"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.δ",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ThreeShiftedPowers.Grid.R",
+      "deps": [
+        "ThreeShiftedPowers.Grid.Id",
+        "ThreeShiftedPowers.Grid.M",
+        "ThreeShiftedPowers.Grid.R",
+        "ThreeShiftedPowers.Grid.dim"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.η",
+      "kind": "def",
+      "statement": "ThreeShiftedPowers.Grid.R[X]",
+      "deps": [
+        "ThreeShiftedPowers.Grid.R",
+        "ThreeShiftedPowers.Grid.U"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.ξ",
+      "kind": "def",
+      "statement": "ThreeShiftedPowers.Grid.R[X]",
+      "deps": [
+        "ThreeShiftedPowers.Grid.R",
+        "ThreeShiftedPowers.Grid.η"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Grid.τ",
+      "kind": "def",
+      "statement": "(m n : ℕ) → ThreeShiftedPowers.Grid.S n m",
+      "deps": [
+        "ThreeShiftedPowers.Grid.S",
+        "ThreeShiftedPowers.Grid.dim",
+        "ThreeShiftedPowers.TaylorRange.rootClass"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Height.Bound",
+      "kind": "def",
+      "statement": "ℕ → ℕ → (ℕ → ℤ[X]) → Prop",
+      "deps": [
+        "ThreeShiftedPowers.Height.coeffSum"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Height.Bound.add",
+      "kind": "theorem",
+      "statement": "∀ {a b : ℕ} {p q : ℕ → ℤ[X]},\n  ThreeShiftedPowers.Height.Bound a b p →\n    ThreeShiftedPowers.Height.Bound a b q → ThreeShiftedPowers.Height.Bound a b fun n => p n + q n",
+      "deps": [
+        "ThreeShiftedPowers.Height.Bound",
+        "ThreeShiftedPowers.Height.budget_mono",
+        "ThreeShiftedPowers.Height.coeffSum",
+        "ThreeShiftedPowers.Height.coeffSum_add"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Height.Bound.mono",
+      "kind": "theorem",
+      "statement": "∀ {a b a' b' : ℕ} {p : ℕ → ℤ[X]},\n  ThreeShiftedPowers.Height.Bound a b p → a ≤ a' → b ≤ b' → ThreeShiftedPowers.Height.Bound a' b' p",
+      "deps": [
+        "ThreeShiftedPowers.Height.Bound",
+        "ThreeShiftedPowers.Height.budget_mono",
+        "ThreeShiftedPowers.Height.coeffSum"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Height.Bound.mul",
+      "kind": "theorem",
+      "statement": "∀ {a b c d : ℕ} {p q : ℕ → ℤ[X]},\n  ThreeShiftedPowers.Height.Bound a b p →\n    ThreeShiftedPowers.Height.Bound c d q → ThreeShiftedPowers.Height.Bound (a + c) (b + d) fun n => p n * q n",
+      "deps": [
+        "ThreeShiftedPowers.Height.Bound",
+        "ThreeShiftedPowers.Height.coeffSum",
+        "ThreeShiftedPowers.Height.coeffSum_mul"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Height.Bound.neg",
+      "kind": "theorem",
+      "statement": "∀ {a b : ℕ} {p : ℕ → ℤ[X]}, ThreeShiftedPowers.Height.Bound a b p → ThreeShiftedPowers.Height.Bound a b fun n => -p n",
+      "deps": [
+        "ThreeShiftedPowers.Height.Bound",
+        "ThreeShiftedPowers.Height.coeffSum",
+        "ThreeShiftedPowers.Height.coeffSum_neg"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Height.Bound.pow",
+      "kind": "theorem",
+      "statement": "∀ {a b : ℕ} {p : ℕ → ℤ[X]},\n  ThreeShiftedPowers.Height.Bound a b p → ∀ (k : ℕ), ThreeShiftedPowers.Height.Bound (a * k) (b * k) fun n => p n ^ k",
+      "deps": [
+        "ThreeShiftedPowers.Height.Bound",
+        "ThreeShiftedPowers.Height.Bound.mul",
+        "ThreeShiftedPowers.Height.constant"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Height.Slow",
+      "kind": "def",
+      "statement": "(ℕ → ℤ[X]) → Prop",
+      "deps": [
+        "ThreeShiftedPowers.Height.Bound"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Height.adjugate",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (M : ℕ → Matrix ι ι ℤ[X]),\n  (∀ (i j : ι), ThreeShiftedPowers.Height.Slow fun n => M n i j) →\n    ∀ (i j : ι), ThreeShiftedPowers.Height.Slow fun n => (M n).adjugate i j",
+      "deps": [
+        "ThreeShiftedPowers.Height.Slow",
+        "ThreeShiftedPowers.Height.constant",
+        "ThreeShiftedPowers.Height.det"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Height.budget_mono",
+      "kind": "theorem",
+      "statement": "∀ {k l b c n : ℕ}, k ≤ l → b ≤ c → (n + 2) ^ k * 2 ^ (b * n) ≤ (n + 2) ^ l * 2 ^ (c * n)",
+      "deps": []
+    },
+    {
+      "id": "ThreeShiftedPowers.Height.coeffSum",
+      "kind": "def",
+      "statement": "ℤ[X] → ℕ",
+      "deps": []
+    },
+    {
+      "id": "ThreeShiftedPowers.Height.coeffSum_X",
+      "kind": "theorem",
+      "statement": "ThreeShiftedPowers.Height.coeffSum X = 1",
+      "deps": [
+        "ThreeShiftedPowers.Height.coeffSum",
+        "ThreeShiftedPowers.Height.coeffSum_monomial"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Height.coeffSum_add",
+      "kind": "theorem",
+      "statement": "∀ (p q : ℤ[X]),\n  ThreeShiftedPowers.Height.coeffSum (p + q) ≤\n    ThreeShiftedPowers.Height.coeffSum p + ThreeShiftedPowers.Height.coeffSum q",
+      "deps": [
+        "ThreeShiftedPowers.Height.coeffSum",
+        "ThreeShiftedPowers.Height.sum_on"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Height.coeffSum_monomial",
+      "kind": "theorem",
+      "statement": "∀ (j : ℕ) (a : ℤ), ThreeShiftedPowers.Height.coeffSum ((monomial j) a) = a.natAbs",
+      "deps": [
+        "ThreeShiftedPowers.Height.coeffSum",
+        "ThreeShiftedPowers.Height.coeffSum_zero"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Height.coeffSum_mul",
+      "kind": "theorem",
+      "statement": "∀ (p q : ℤ[X]),\n  ThreeShiftedPowers.Height.coeffSum (p * q) ≤\n    ThreeShiftedPowers.Height.coeffSum p * ThreeShiftedPowers.Height.coeffSum q",
+      "deps": [
+        "ThreeShiftedPowers.Height.coeffSum",
+        "ThreeShiftedPowers.Height.coeffSum_monomial",
+        "ThreeShiftedPowers.Height.coeffSum_sum"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Height.coeffSum_nat_mul",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (p : ℤ[X]), ThreeShiftedPowers.Height.coeffSum (↑k * p) = k * ThreeShiftedPowers.Height.coeffSum p",
+      "deps": [
+        "ThreeShiftedPowers.Height.coeffSum",
+        "ThreeShiftedPowers.Height.coeffSum_zero"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Height.coeffSum_neg",
+      "kind": "theorem",
+      "statement": "∀ (p : ℤ[X]), ThreeShiftedPowers.Height.coeffSum (-p) = ThreeShiftedPowers.Height.coeffSum p",
+      "deps": [
+        "ThreeShiftedPowers.Height.coeffSum"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Height.coeffSum_one",
+      "kind": "theorem",
+      "statement": "ThreeShiftedPowers.Height.coeffSum 1 = 1",
+      "deps": [
+        "ThreeShiftedPowers.Height.coeffSum",
+        "ThreeShiftedPowers.Height.coeffSum_monomial"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Height.coeffSum_pow",
+      "kind": "theorem",
+      "statement": "∀ (p : ℤ[X]) (k : ℕ), ThreeShiftedPowers.Height.coeffSum (p ^ k) ≤ ThreeShiftedPowers.Height.coeffSum p ^ k",
+      "deps": [
+        "ThreeShiftedPowers.Height.coeffSum",
+        "ThreeShiftedPowers.Height.coeffSum_mul",
+        "ThreeShiftedPowers.Height.coeffSum_one"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Height.coeffSum_sum",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} (s : Finset ι) (p : ι → ℤ[X]),\n  ThreeShiftedPowers.Height.coeffSum (∑ i ∈ s, p i) ≤ ∑ i ∈ s, ThreeShiftedPowers.Height.coeffSum (p i)",
+      "deps": [
+        "ThreeShiftedPowers.Height.coeffSum",
+        "ThreeShiftedPowers.Height.coeffSum_add",
+        "ThreeShiftedPowers.Height.coeffSum_zero"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Height.coeffSum_zero",
+      "kind": "theorem",
+      "statement": "ThreeShiftedPowers.Height.coeffSum 0 = 0",
+      "deps": [
+        "ThreeShiftedPowers.Height.coeffSum"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Height.coeff_le_sum",
+      "kind": "theorem",
+      "statement": "∀ (p : ℤ[X]) (i : ℕ), (p.coeff i).natAbs ≤ ThreeShiftedPowers.Height.coeffSum p",
+      "deps": [
+        "ThreeShiftedPowers.Height.coeffSum"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Height.constant",
+      "kind": "theorem",
+      "statement": "∀ (p : ℤ[X]), ThreeShiftedPowers.Height.Slow fun x => p",
+      "deps": [
+        "ThreeShiftedPowers.Height.Slow",
+        "ThreeShiftedPowers.Height.coeffSum"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Height.det",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (M : ℕ → Matrix ι ι ℤ[X]),\n  (∀ (i j : ι), ThreeShiftedPowers.Height.Slow fun n => M n i j) → ThreeShiftedPowers.Height.Slow fun n => (M n).det",
+      "deps": [
+        "ThreeShiftedPowers.Height.Bound",
+        "ThreeShiftedPowers.Height.Bound.mul",
+        "ThreeShiftedPowers.Height.Slow",
+        "ThreeShiftedPowers.Height.constant",
+        "ThreeShiftedPowers.Height.product",
+        "ThreeShiftedPowers.Height.sum"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Height.eval_parameter",
+      "kind": "theorem",
+      "statement": "∀ (P : ℤ[X][X]), ThreeShiftedPowers.Height.Slow fun n => eval (↑n) P",
+      "deps": [
+        "ThreeShiftedPowers.Height.Bound",
+        "ThreeShiftedPowers.Height.Bound.mul",
+        "ThreeShiftedPowers.Height.Bound.pow",
+        "ThreeShiftedPowers.Height.Slow",
+        "ThreeShiftedPowers.Height.constant",
+        "ThreeShiftedPowers.Height.parameter",
+        "ThreeShiftedPowers.Height.sum"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Height.fixed_jet",
+      "kind": "theorem",
+      "statement": "∀ (b : ℤ[X][X]), b.coeff 0 = 1 → ∀ (j : ℕ), ThreeShiftedPowers.Height.Slow fun n => (b ^ n).coeff j",
+      "deps": [
+        "ThreeShiftedPowers.Height.Slow",
+        "ThreeShiftedPowers.Height.budget_mono",
+        "ThreeShiftedPowers.Height.coeffSum",
+        "ThreeShiftedPowers.Height.coeffSum_nat_mul",
+        "ThreeShiftedPowers.Height.eval_parameter",
+        "ThreeShiftedPowers.JetDeterminant.entry",
+        "ThreeShiftedPowers.JetDeterminant.entry_eval"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Height.parameter",
+      "kind": "theorem",
+      "statement": "ThreeShiftedPowers.Height.Slow fun n => ↑n",
+      "deps": [
+        "ThreeShiftedPowers.Height.Slow",
+        "ThreeShiftedPowers.Height.coeffSum",
+        "ThreeShiftedPowers.Height.coeffSum_nat_mul",
+        "ThreeShiftedPowers.Height.coeffSum_one"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Height.product",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} (s : Finset ι) (p : ι → ℕ → ℤ[X]),\n  (∀ i ∈ s, ThreeShiftedPowers.Height.Slow (p i)) → ThreeShiftedPowers.Height.Slow fun n => ∏ i ∈ s, p i n",
+      "deps": [
+        "ThreeShiftedPowers.Height.Bound",
+        "ThreeShiftedPowers.Height.Bound.mul",
+        "ThreeShiftedPowers.Height.Slow",
+        "ThreeShiftedPowers.Height.constant"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Height.shifted_pow",
+      "kind": "theorem",
+      "statement": "∀ (p : ℤ[X]) (a b : ℕ),\n  p.natDegree ≤ a → ThreeShiftedPowers.Height.coeffSum p ≤ 2 ^ b → ThreeShiftedPowers.Height.Bound a b fun n => p ^ n",
+      "deps": [
+        "ThreeShiftedPowers.Height.Bound",
+        "ThreeShiftedPowers.Height.coeffSum",
+        "ThreeShiftedPowers.Height.coeffSum_pow"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Height.sum",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} (s : Finset ι) {a b : ℕ} (p : ι → ℕ → ℤ[X]),\n  (∀ i ∈ s, ThreeShiftedPowers.Height.Bound a b (p i)) → ThreeShiftedPowers.Height.Bound a b fun n => ∑ i ∈ s, p i n",
+      "deps": [
+        "ThreeShiftedPowers.Height.Bound",
+        "ThreeShiftedPowers.Height.Bound.add",
+        "ThreeShiftedPowers.Height.Bound.mono",
+        "ThreeShiftedPowers.Height.constant"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Height.sum_on",
+      "kind": "theorem",
+      "statement": "∀ (p : ℤ[X]) (s : Finset ℕ), p.support ⊆ s → ThreeShiftedPowers.Height.coeffSum p = ∑ i ∈ s, (p.coeff i).natAbs",
+      "deps": [
+        "ThreeShiftedPowers.Height.coeffSum"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Height.uniform",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [Fintype ι] {a b : ℕ} (p : ι → ℕ → ℤ[X]),\n  (∀ (i : ι), ThreeShiftedPowers.Height.Bound a b (p i)) →\n    ∃ k,\n      ∀ (n : ℕ),\n        k ≤ n →\n          ∀ (i : ι),\n            (p i n).natDegree ≤ a * n + k ∧ ThreeShiftedPowers.Height.coeffSum (p i n) ≤ (n + 2) ^ k * 2 ^ (b * n)",
+      "deps": [
+        "ThreeShiftedPowers.Height.Bound",
+        "ThreeShiftedPowers.Height.budget_mono",
+        "ThreeShiftedPowers.Height.coeffSum"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Interpolation.adjugate_lift",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} {R : Type u_2} {S : Type u_3} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : CommRing R]\n  [inst_3 : CommRing S] (f : R →+* S) (z : ι → S) (M : Matrix ι ι R) (u : ι → R),\n  (∀ (j : ι), (ThreeShiftedPowers.Interpolation.evaluate f z fun i => M i j) = f (u j)) →\n    ∀ (v : ι → R), f (∑ j, (M.adjugate *ᵥ v) j * u j) = f M.det * ThreeShiftedPowers.Interpolation.evaluate f z v",
+      "deps": [
+        "ThreeShiftedPowers.Interpolation.evaluate",
+        "ThreeShiftedPowers.Interpolation.evaluate_mulVec",
+        "ThreeShiftedPowers.Interpolation.evaluate_smul",
+        "ThreeShiftedPowers.Interpolation.mulVec_adjugate"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Interpolation.clear_relations",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} {R : Type u_2} {J : Type u_3} [inst : Fintype ι] [inst_1 : CommRing R] [inst_2 : CommRing J]\n  [inst_3 : Algebra R J] (L : J →ₗ[R] R) (G : ι → J) (δ : R) (v : J) (I : Ideal R),\n  (∀ (w : J), ∃ a, δ • w = ∑ i, a i • G i) → (∀ (i : ι), L (v * G i) ∈ I) → ∀ (w : J), δ * L (v * w) ∈ I",
+      "deps": []
+    },
+    {
+      "id": "ThreeShiftedPowers.Interpolation.column_relations_contain_power",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} {R : Type u_2} {J : Type u_3} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : CommRing R]\n  [inst_3 : CommRing J] [inst_4 : Algebra R J] (E : J ≃ₗ[R] ι → R) (M : Matrix ι ι R) (u : ι → R) (j₀ : ι),\n  E 1 = M.col j₀ →\n    u j₀ = 1 →\n      ∀ (a : R) (g : J) (d : ℕ),\n        (g - 1) ^ d = 0 →\n          M.det ^ 2 * (a - 1) ^ d ∈\n            Ideal.span\n              (Set.range fun j =>\n                (ThreeShiftedPowers.Interpolation.functional E M u) (((algebraMap R J) a - g) * E.symm (M.col j)))",
+      "deps": [
+        "ThreeShiftedPowers.Interpolation.det_smul_span",
+        "ThreeShiftedPowers.Interpolation.det_sq_power_relation",
+        "ThreeShiftedPowers.Interpolation.functional",
+        "ThreeShiftedPowers.Interpolation.functional_column"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Interpolation.det_mul_mem_range",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} {R : Type u_2} {S : Type u_3} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : CommRing R]\n  [inst_3 : CommRing S] (f : R →+* S) (z : ι → S) (M : Matrix ι ι R),\n  (∀ (j : ι), (ThreeShiftedPowers.Interpolation.evaluate f z fun i => M i j) ∈ Set.range ⇑f) →\n    Function.Surjective (ThreeShiftedPowers.Interpolation.evaluate f z) → ∀ (x : S), f M.det * x ∈ Set.range ⇑f",
+      "deps": [
+        "ThreeShiftedPowers.Interpolation.adjugate_lift",
+        "ThreeShiftedPowers.Interpolation.evaluate"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Interpolation.det_smul_span",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} {R : Type u_2} {J : Type u_3} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : CommRing R]\n  [inst_3 : CommRing J] [inst_4 : Algebra R J] (E : J ≃ₗ[R] ι → R) (M : Matrix ι ι R) (w : J),\n  ∃ a, M.det • w = ∑ j, a j • E.symm (M.col j)",
+      "deps": [
+        "ThreeShiftedPowers.Interpolation.mulVec_adjugate"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Interpolation.det_sq_power_relation",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} {R : Type u_2} {J : Type u_3} [inst : Fintype ι] [inst_1 : CommRing R] [inst_2 : CommRing J]\n  [inst_3 : Algebra R J] (L : J →ₗ[R] R) (G : ι → J) (u δ : R) (g : J) (d : ℕ) (I : Ideal R),\n  L 1 = δ →\n    (∀ (w : J), ∃ a, δ • w = ∑ i, a i • G i) →\n      (∀ (i : ι), L (((algebraMap R J) u - g) * G i) ∈ I) → (g - 1) ^ d = 0 → δ ^ 2 * (u - 1) ^ d ∈ I",
+      "deps": [
+        "ThreeShiftedPowers.Interpolation.clear_relations"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Interpolation.evaluate",
+      "kind": "def",
+      "statement": "{ι : Type u_1} →\n  {R : Type u_2} →\n    {S : Type u_3} → [Fintype ι] → [inst : CommRing R] → [inst_1 : CommRing S] → (R →+* S) → (ι → S) → (ι → R) → S",
+      "deps": []
+    },
+    {
+      "id": "ThreeShiftedPowers.Interpolation.evaluate_mulVec",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} {R : Type u_2} {S : Type u_3} [inst : Fintype ι] [DecidableEq ι] [inst_2 : CommRing R]\n  [inst_3 : CommRing S] (f : R →+* S) (z : ι → S) (M : Matrix ι ι R) (v : ι → R),\n  ThreeShiftedPowers.Interpolation.evaluate f z (M *ᵥ v) =\n    ∑ j, f (v j) * ThreeShiftedPowers.Interpolation.evaluate f z fun i => M i j",
+      "deps": [
+        "ThreeShiftedPowers.Interpolation.evaluate"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Interpolation.evaluate_smul",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} {R : Type u_2} {S : Type u_3} [inst : Fintype ι] [DecidableEq ι] [inst_2 : CommRing R]\n  [inst_3 : CommRing S] (f : R →+* S) (z : ι → S) (a : R) (v : ι → R),\n  ThreeShiftedPowers.Interpolation.evaluate f z (a • v) = f a * ThreeShiftedPowers.Interpolation.evaluate f z v",
+      "deps": [
+        "ThreeShiftedPowers.Interpolation.evaluate"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Interpolation.functional",
+      "kind": "def",
+      "statement": "{ι : Type u_1} →\n  {R : Type u_2} →\n    {J : Type u_3} →\n      [Fintype ι] →\n        [DecidableEq ι] →\n          [inst : CommRing R] →\n            [inst_1 : CommRing J] → [inst_2 : Algebra R J] → (J ≃ₗ[R] ι → R) → Matrix ι ι R → (ι → R) → J →ₗ[R] R",
+      "deps": []
+    },
+    {
+      "id": "ThreeShiftedPowers.Interpolation.functional.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} {R : Type u_2} {J : Type u_3} [inst : Fintype ι] {inst_1 : DecidableEq ι} [inst_2 : DecidableEq ι]\n  [inst_3 : CommRing R] [inst_4 : CommRing J] [inst_5 : Algebra R J] (E E_1 : J ≃ₗ[R] ι → R),\n  E = E_1 →\n    ∀ (M M_1 : Matrix ι ι R),\n      M = M_1 →\n        ∀ (u u_1 : ι → R),\n          u = u_1 →\n            ThreeShiftedPowers.Interpolation.functional E M u = ThreeShiftedPowers.Interpolation.functional E_1 M_1 u_1",
+      "deps": [
+        "ThreeShiftedPowers.Interpolation.functional"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Interpolation.functional_column",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} {R : Type u_2} {J : Type u_3} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : CommRing R]\n  [inst_3 : CommRing J] [inst_4 : Algebra R J] (E : J ≃ₗ[R] ι → R) (M : Matrix ι ι R) (u : ι → R) (j : ι),\n  (ThreeShiftedPowers.Interpolation.functional E M u) (E.symm (M.col j)) = M.det * u j",
+      "deps": [
+        "ThreeShiftedPowers.Interpolation.functional"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Interpolation.functional_mem_ker",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} {R : Type u_2} {J : Type u_3} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : CommRing R]\n  [inst_3 : CommRing J] [inst_4 : Algebra R J] {S : Type u_4} [inst_5 : CommRing S] (f : R →+* S) (z : ι → S)\n  (E : J ≃ₗ[R] ι → R) (M : Matrix ι ι R) (u : ι → R),\n  (∀ (j : ι), (ThreeShiftedPowers.Interpolation.evaluate f z fun i => M i j) = f (u j)) →\n    ∀ (w : J),\n      ThreeShiftedPowers.Interpolation.evaluate f z (E w) = 0 →\n        (ThreeShiftedPowers.Interpolation.functional E M u) w ∈ RingHom.ker f",
+      "deps": [
+        "ThreeShiftedPowers.Interpolation.adjugate_lift",
+        "ThreeShiftedPowers.Interpolation.evaluate",
+        "ThreeShiftedPowers.Interpolation.functional"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Interpolation.mulVec_adjugate",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} {R : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : CommRing R] (M : Matrix ι ι R)\n  (v : ι → R), M *ᵥ M.adjugate *ᵥ v = M.det • v",
+      "deps": []
+    },
+    {
+      "id": "ThreeShiftedPowers.JetDeterminant.Grid",
+      "kind": "def",
+      "statement": "ℕ → Type",
+      "deps": []
+    },
+    {
+      "id": "ThreeShiftedPowers.JetDeterminant.coeff_det",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] {ι : Type u_2} [inst_1 : Fintype ι] [inst_2 : DecidableEq ι] (M : Matrix ι ι R[X])\n  (w : ι → ℕ),\n  (∀ (i j : ι), (M i j).natDegree ≤ w j) → M.det.coeff (∑ j, w j) = (Matrix.of fun i j => (M i j).coeff (w j)).det",
+      "deps": [
+        "ThreeShiftedPowers.JetDeterminant.product_top"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.JetDeterminant.coeff_one_plus_power",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] (W : R[X]) {n k : ℕ},\n  k ≤ n → ((X * W + 1) ^ n).coeff k = ∑ l ∈ Finset.range (k + 1), (W ^ l).coeff (k - l) * ↑(n.choose l)",
+      "deps": []
+    },
+    {
+      "id": "ThreeShiftedPowers.JetDeterminant.entry",
+      "kind": "def",
+      "statement": "{R : Type u_1} → [inst : CommRing R] → R[X] → ℕ → R[X]",
+      "deps": []
+    },
+    {
+      "id": "ThreeShiftedPowers.JetDeterminant.entry_eval",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] (W : R[X]) {n k : ℕ},\n  k ≤ n → eval (↑n) (ThreeShiftedPowers.JetDeterminant.entry W k) = ↑k.factorial * ((X * W + 1) ^ n).coeff k",
+      "deps": [
+        "ThreeShiftedPowers.JetDeterminant.coeff_one_plus_power",
+        "ThreeShiftedPowers.JetDeterminant.entry"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.JetDeterminant.entry_top",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] [IsDomain R] (W : R[X]) (k : ℕ),\n  (ThreeShiftedPowers.JetDeterminant.entry W k).natDegree ≤ k ∧\n    (ThreeShiftedPowers.JetDeterminant.entry W k).coeff k = W.coeff 0 ^ k",
+      "deps": [
+        "ThreeShiftedPowers.JetDeterminant.entry"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.JetDeterminant.eventually_eval_ne_zero",
+      "kind": "theorem",
+      "statement": "∀ (D : ℤ[X][X]), D ≠ 0 → ∃ n₀, ∀ (n : ℕ), n₀ ≤ n → eval (↑n) D ≠ 0",
+      "deps": []
+    },
+    {
+      "id": "ThreeShiftedPowers.JetDeterminant.eventually_grid_det_ne_zero",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ),\n  ∃ n₀,\n    ∀ (n : ℕ),\n      n₀ ≤ n →\n        (Matrix.of fun i j =>\n              (ThreeShiftedPowers.JetDeterminant.gridBase (m ^ 3) ((ThreeShiftedPowers.JetDeterminant.gridEquiv m) i) ^\n                    n).coeff\n                ↑j).det ≠\n          0",
+      "deps": [
+        "ThreeShiftedPowers.JetDeterminant.Grid",
+        "ThreeShiftedPowers.JetDeterminant.gridBase",
+        "ThreeShiftedPowers.JetDeterminant.gridEquiv",
+        "ThreeShiftedPowers.JetDeterminant.grid_start",
+        "ThreeShiftedPowers.JetDeterminant.powerSum",
+        "ThreeShiftedPowers.JetDeterminant.power_det_ne_zero",
+        "ThreeShiftedPowers.JetDeterminant.slope_injective"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.JetDeterminant.geomBase",
+      "kind": "def",
+      "statement": "{R : Type u_1} → [inst : CommRing R] → R → ℕ → R[X]",
+      "deps": []
+    },
+    {
+      "id": "ThreeShiftedPowers.JetDeterminant.geom_eval_power",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] {S : Type u_2} [inst_1 : CommRing S] (f : R →+* S) (q : R) (z U s x a : S)\n  (n d : ℕ),\n  z ^ d = 0 →\n    f q * x = U →\n      U * z = s → x - s = a → a ^ n = 1 → eval₂ f z (ThreeShiftedPowers.JetDeterminant.geomBase q d) ^ n = x ^ n",
+      "deps": [
+        "ThreeShiftedPowers.JetDeterminant.geomBase",
+        "ThreeShiftedPowers.JetDeterminant.geom_inverse"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.JetDeterminant.geom_inverse",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] (q : R) (d : ℕ),\n  (1 - C q * X) * ThreeShiftedPowers.JetDeterminant.geomBase q d = 1 - (C q * X) ^ (d + 2)",
+      "deps": [
+        "ThreeShiftedPowers.JetDeterminant.geomBase"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.JetDeterminant.geom_one",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] (q : R) (d : ℕ), (ThreeShiftedPowers.JetDeterminant.geomBase q d).coeff 1 = q",
+      "deps": [
+        "ThreeShiftedPowers.JetDeterminant.geomBase"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.JetDeterminant.geom_zero",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] (q : R) (d : ℕ), (ThreeShiftedPowers.JetDeterminant.geomBase q d).coeff 0 = 1",
+      "deps": [
+        "ThreeShiftedPowers.JetDeterminant.geomBase"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.JetDeterminant.gridBase",
+      "kind": "def",
+      "statement": "{m : ℕ} → ℕ → ThreeShiftedPowers.JetDeterminant.Grid m → ℤ[X][X]",
+      "deps": [
+        "ThreeShiftedPowers.JetDeterminant.Grid",
+        "ThreeShiftedPowers.JetDeterminant.geomBase"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.JetDeterminant.gridEquiv",
+      "kind": "def",
+      "statement": "(m : ℕ) → Fin (m ^ 3) ≃ ThreeShiftedPowers.JetDeterminant.Grid m",
+      "deps": [
+        "ThreeShiftedPowers.JetDeterminant.Grid"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.JetDeterminant.grid_start",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} (d : ℕ) (a : ThreeShiftedPowers.JetDeterminant.Grid m),\n  (ThreeShiftedPowers.JetDeterminant.gridBase d a).coeff 0 = 1 ∧\n    (ThreeShiftedPowers.JetDeterminant.gridBase d a).coeff 1 = ThreeShiftedPowers.JetDeterminant.powerSum a 1",
+      "deps": [
+        "ThreeShiftedPowers.JetDeterminant.Grid",
+        "ThreeShiftedPowers.JetDeterminant.geomBase",
+        "ThreeShiftedPowers.JetDeterminant.geom_one",
+        "ThreeShiftedPowers.JetDeterminant.geom_zero",
+        "ThreeShiftedPowers.JetDeterminant.gridBase",
+        "ThreeShiftedPowers.JetDeterminant.powerSum",
+        "ThreeShiftedPowers.JetDeterminant.power_start"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.JetDeterminant.powerSum",
+      "kind": "def",
+      "statement": "{m : ℕ} → ThreeShiftedPowers.JetDeterminant.Grid m → ℕ → ℤ[X]",
+      "deps": [
+        "ThreeShiftedPowers.JetDeterminant.Grid"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.JetDeterminant.power_det_ne_zero",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ} (b : Fin d → ℤ[X][X]),\n  (∀ (i : Fin d), (b i).coeff 0 = 1) →\n    (Function.Injective fun i => (b i).coeff 1) →\n      ∃ n₀, ∀ (n : ℕ), n₀ ≤ n → (Matrix.of fun i j => (b i ^ n).coeff ↑j).det ≠ 0",
+      "deps": [
+        "ThreeShiftedPowers.JetDeterminant.coeff_det",
+        "ThreeShiftedPowers.JetDeterminant.entry",
+        "ThreeShiftedPowers.JetDeterminant.entry_eval",
+        "ThreeShiftedPowers.JetDeterminant.entry_top",
+        "ThreeShiftedPowers.JetDeterminant.eventually_eval_ne_zero"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.JetDeterminant.power_start",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] (f : R[X]),\n  f.coeff 0 = 1 → ∀ (k : ℕ), (f ^ k).coeff 0 = 1 ∧ (f ^ k).coeff 1 = ↑k * f.coeff 1",
+      "deps": []
+    },
+    {
+      "id": "ThreeShiftedPowers.JetDeterminant.product_top",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] {ι : Type u_2} (s : Finset ι) (f : ι → R[X]) (w : ι → ℕ),\n  (∀ i ∈ s, (f i).natDegree ≤ w i) →\n    (∏ i ∈ s, f i).natDegree ≤ ∑ i ∈ s, w i ∧ (∏ i ∈ s, f i).coeff (∑ i ∈ s, w i) = ∏ i ∈ s, (f i).coeff (w i)",
+      "deps": []
+    },
+    {
+      "id": "ThreeShiftedPowers.JetDeterminant.rescale_nilpotent",
+      "kind": "theorem",
+      "statement": "∀ {S : Type u_2} [inst : CommRing S] {U : S}, IsUnit U → ∀ (s : S) (d : ℕ), s ^ d = 0 → ∃ z, U * z = s ∧ z ^ d = 0",
+      "deps": []
+    },
+    {
+      "id": "ThreeShiftedPowers.JetDeterminant.slope_injective",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), Function.Injective fun a => ThreeShiftedPowers.JetDeterminant.powerSum a 1",
+      "deps": [
+        "ThreeShiftedPowers.JetDeterminant.Grid",
+        "ThreeShiftedPowers.JetDeterminant.powerSum"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Jets.Jet",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Type",
+      "deps": [
+        "ThreeShiftedPowers.Jets.jet"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Jets.card_step",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ},\n  0 < n →\n    ∀ (d : ℕ),\n      Nat.card (ThreeShiftedPowers.Jets.Jet n d) * Nat.card (RingAt n) ≤\n        Nat.card (ThreeShiftedPowers.Jets.Jet n (d + 1)) * (n ^ d) ^ n",
+      "deps": [
+        "ThreeShiftedPowers.Jets.Jet",
+        "ThreeShiftedPowers.Jets.correct_last",
+        "ThreeShiftedPowers.Jets.dropLast",
+        "ThreeShiftedPowers.Jets.expand",
+        "ThreeShiftedPowers.Jets.jet",
+        "ThreeShiftedPowers.Jets.represented",
+        "ThreeShiftedPowers.Jets.residue",
+        "ThreeShiftedPowers.Jets.split_residue",
+        "ThreeShiftedPowers.Reduction.finite_ringAt"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Jets.correct_last",
+      "kind": "theorem",
+      "statement": "∀ (n d : ℕ) (a : RingAt n),\n  ∃ p,\n    (∀ i < d, ((ThreeShiftedPowers.Jets.expand n) p).coeff i = 0) ∧\n      ((ThreeShiftedPowers.Jets.expand n) p).coeff d = ↑n ^ d * a",
+      "deps": [
+        "ThreeShiftedPowers.Jets.correction",
+        "ThreeShiftedPowers.Jets.correction_factor",
+        "ThreeShiftedPowers.Jets.expand",
+        "ThreeShiftedPowers.Jets.expand_zero"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Jets.correction",
+      "kind": "def",
+      "statement": "ℕ → ℤ[X]",
+      "deps": []
+    },
+    {
+      "id": "ThreeShiftedPowers.Jets.correction_factor",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), ∃ q, (ThreeShiftedPowers.Jets.expand n) (ThreeShiftedPowers.Jets.correction n) = X * q ∧ q.coeff 0 = ↑n",
+      "deps": [
+        "ThreeShiftedPowers.Jets.correction",
+        "ThreeShiftedPowers.Jets.expand",
+        "ThreeShiftedPowers.Jets.expand_zero",
+        "ThreeShiftedPowers.Jets.t",
+        "ThreeShiftedPowers.Jets.t_pow"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Jets.dropLast",
+      "kind": "def",
+      "statement": "(n d : ℕ) → ThreeShiftedPowers.Jets.Jet n (d + 1) → ThreeShiftedPowers.Jets.Jet n d",
+      "deps": [
+        "ThreeShiftedPowers.Jets.Jet",
+        "ThreeShiftedPowers.Jets.jet"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Jets.expand",
+      "kind": "def",
+      "statement": "(n : ℕ) → ℤ[X] →+* (RingAt n)[X]",
+      "deps": [
+        "ThreeShiftedPowers.Jets.t"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Jets.expand_zero",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (p : ℤ[X]), ((ThreeShiftedPowers.Jets.expand n) p).coeff 0 = (Ideal.Quotient.mk (powerRelations n)) p",
+      "deps": [
+        "ThreeShiftedPowers.Jets.expand",
+        "ThreeShiftedPowers.Jets.mk_C_int",
+        "ThreeShiftedPowers.Jets.t"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Jets.jet",
+      "kind": "def",
+      "statement": "(n d : ℕ) → ℤ[X] → Fin d → RingAt n",
+      "deps": [
+        "ThreeShiftedPowers.Jets.expand"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Jets.jet_card_pos",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ}, 0 < n → ∀ (d : ℕ), 0 < Nat.card (ThreeShiftedPowers.Jets.Jet n d)",
+      "deps": [
+        "ThreeShiftedPowers.Jets.Jet",
+        "ThreeShiftedPowers.Jets.jet",
+        "ThreeShiftedPowers.Jets.represented",
+        "ThreeShiftedPowers.Reduction.finite_ringAt"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Jets.log_step",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ},\n  0 < n →\n    ∀ (d : ℕ),\n      Real.log ↑(Nat.card (ThreeShiftedPowers.Jets.Jet n d)) + Real.log ↑(Nat.card (RingAt n)) ≤\n        Real.log ↑(Nat.card (ThreeShiftedPowers.Jets.Jet n (d + 1))) + ↑d * ↑n * Real.log ↑n",
+      "deps": [
+        "ThreeShiftedPowers.Jets.Jet",
+        "ThreeShiftedPowers.Jets.card_step",
+        "ThreeShiftedPowers.Jets.jet_card_pos",
+        "ThreeShiftedPowers.Reduction.finite_ringAt"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Jets.lower_bound",
+      "kind": "theorem",
+      "statement": "ThreeShiftedPowers.Reduction.H1",
+      "deps": [
+        "ThreeShiftedPowers.Jets.Jet",
+        "ThreeShiftedPowers.Jets.lower_estimate",
+        "ThreeShiftedPowers.Reduction.H1"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Jets.lower_estimate",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  0 < n →\n    ∀ (d : ℕ),\n      ↑d * Real.log ↑(Nat.card (RingAt n)) ≤\n        Real.log ↑(Nat.card (ThreeShiftedPowers.Jets.Jet n d)) + ↑d * (↑d - 1) / 2 * ↑n * Real.log ↑n",
+      "deps": [
+        "ThreeShiftedPowers.Jets.Jet",
+        "ThreeShiftedPowers.Jets.jet_card_pos",
+        "ThreeShiftedPowers.Jets.log_step"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Jets.mk_C_int",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (a : ℤ), (Ideal.Quotient.mk (powerRelations n)) (C a) = ↑a",
+      "deps": []
+    },
+    {
+      "id": "ThreeShiftedPowers.Jets.represented",
+      "kind": "def",
+      "statement": "(n d : ℕ) → ℤ[X] → ThreeShiftedPowers.Jets.Jet n d",
+      "deps": [
+        "ThreeShiftedPowers.Jets.Jet",
+        "ThreeShiftedPowers.Jets.jet"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Jets.residue",
+      "kind": "def",
+      "statement": "(n k : ℕ) → (Fin n → Fin k) → RingAt n",
+      "deps": [
+        "ThreeShiftedPowers.Jets.value"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Jets.split_residue",
+      "kind": "theorem",
+      "statement": "∀ {n k : ℕ}, 0 < n → 0 < k → ∀ (x : RingAt n), ∃ r y, x = ThreeShiftedPowers.Jets.residue n k r + ↑k * y",
+      "deps": [
+        "ThreeShiftedPowers.Jets.residue",
+        "ThreeShiftedPowers.Jets.t",
+        "ThreeShiftedPowers.Jets.value",
+        "ThreeShiftedPowers.Jets.value_surjective"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Jets.t",
+      "kind": "def",
+      "statement": "(n : ℕ) → RingAt n",
+      "deps": []
+    },
+    {
+      "id": "ThreeShiftedPowers.Jets.t_pow",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), ThreeShiftedPowers.Jets.t n ^ n = 1",
+      "deps": [
+        "ThreeShiftedPowers.Jets.t",
+        "ThreeShiftedPowers.Reduction.mem_one"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Jets.value",
+      "kind": "def",
+      "statement": "(n : ℕ) → (Fin n → ℤ) → RingAt n",
+      "deps": [
+        "ThreeShiftedPowers.Jets.t"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Jets.value_surjective",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ}, 0 < n → Function.Surjective (ThreeShiftedPowers.Jets.value n)",
+      "deps": [
+        "ThreeShiftedPowers.Jets.mk_C_int",
+        "ThreeShiftedPowers.Jets.value",
+        "ThreeShiftedPowers.Reduction.mem_one"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Reduction.H1",
+      "kind": "def",
+      "statement": "Prop",
+      "deps": []
+    },
+    {
+      "id": "ThreeShiftedPowers.Reduction.H2",
+      "kind": "def",
+      "statement": "Prop",
+      "deps": []
+    },
+    {
+      "id": "ThreeShiftedPowers.Reduction.exists_int_mem",
+      "kind": "theorem",
+      "statement": "∀ {N : ℕ}, 0 < N → ∃ M, M ≠ 0 ∧ ↑M ∈ powerRelations N",
+      "deps": [
+        "ThreeShiftedPowers.Reduction.exists_int_multiple",
+        "ThreeShiftedPowers.Reduction.mem_one",
+        "ThreeShiftedPowers.Reduction.mem_three",
+        "ThreeShiftedPowers.Reduction.mem_two",
+        "ThreeShiftedPowers.Reduction.span_rat_eq_top"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Reduction.exists_int_multiple",
+      "kind": "theorem",
+      "statement": "∀ (r : ℚ[X]), ∃ m, m ≠ 0 ∧ ∃ r', map (Int.castRingHom ℚ) r' = ↑m * r",
+      "deps": []
+    },
+    {
+      "id": "ThreeShiftedPowers.Reduction.finite_ringAt",
+      "kind": "theorem",
+      "statement": "∀ {N : ℕ}, 0 < N → Finite (RingAt N)",
+      "deps": [
+        "ThreeShiftedPowers.Reduction.exists_int_mem",
+        "ThreeShiftedPowers.Reduction.moduleFinite_ringAt"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Reduction.from_fixed_order_estimate",
+      "kind": "theorem",
+      "statement": "∀ (aN : ℕ → ℝ),\n  (∀ (m : ℕ),\n      2 ≤ m → ∃ C, 0 ≤ C ∧ ∀ (n : ℕ), 0 < n → aN n ≤ 12 * Real.log 2 / ↑m * ↑n ^ 2 + C * ↑n * Real.log (2 * ↑n)) →\n    ∀ (ε : ℝ), 0 < ε → ∃ c, ∀ (n : ℕ), 0 < n → aN n ≤ ε * ↑n ^ 2 + c",
+      "deps": [
+        "ThreeShiftedPowers.Reduction.log_two_mul_bound"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Reduction.log_two_mul_bound",
+      "kind": "theorem",
+      "statement": "∀ (x a : ℝ), 0 < x → 0 < a → Real.log (2 * x) ≤ a * x + Real.log (2 / a)",
+      "deps": []
+    },
+    {
+      "id": "ThreeShiftedPowers.Reduction.main",
+      "kind": "theorem",
+      "statement": "ThreeShiftedPowers.Reduction.H1 →\n  ThreeShiftedPowers.Reduction.H2 →\n    ∀ (ε : ℝ), 0 < ε → ∃ c, ∀ (N : ℕ), 0 < N → Finite (RingAt N) ∧ Real.log ↑(Nat.card (RingAt N)) ≤ ε * ↑N ^ 2 + c",
+      "deps": [
+        "ThreeShiftedPowers.Reduction.H1",
+        "ThreeShiftedPowers.Reduction.H2",
+        "ThreeShiftedPowers.Reduction.finite_ringAt",
+        "ThreeShiftedPowers.Reduction.from_fixed_order_estimate"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Reduction.mem_one",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ), X ^ N - 1 ∈ powerRelations N",
+      "deps": []
+    },
+    {
+      "id": "ThreeShiftedPowers.Reduction.mem_three",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ), (X - 1) ^ N - 1 ∈ powerRelations N",
+      "deps": []
+    },
+    {
+      "id": "ThreeShiftedPowers.Reduction.mem_two",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ), (X + 1) ^ N - 1 ∈ powerRelations N",
+      "deps": []
+    },
+    {
+      "id": "ThreeShiftedPowers.Reduction.moduleFinite_ringAt",
+      "kind": "theorem",
+      "statement": "∀ {N : ℕ}, 0 < N → Module.Finite ℤ (RingAt N)",
+      "deps": []
+    },
+    {
+      "id": "ThreeShiftedPowers.Reduction.no_common_root",
+      "kind": "theorem",
+      "statement": "∀ {N : ℕ}, 0 < N → ∀ (z : ℂ), z ^ N = 1 → (z + 1) ^ N = 1 → (z - 1) ^ N = 1 → False",
+      "deps": []
+    },
+    {
+      "id": "ThreeShiftedPowers.Reduction.span_eq_top_of_no_common_root",
+      "kind": "theorem",
+      "statement": "∀ (s : Set ℚ[X]), ∀ f₀ ∈ s, f₀ ≠ 0 → (∀ (z : ℂ), (∀ f ∈ s, (aeval z) f = 0) → False) → Ideal.span s = ⊤",
+      "deps": []
+    },
+    {
+      "id": "ThreeShiftedPowers.Reduction.span_rat_eq_top",
+      "kind": "theorem",
+      "statement": "∀ {N : ℕ}, 0 < N → Ideal.span {X ^ N - 1, (X + 1) ^ N - 1, (X - 1) ^ N - 1} = ⊤",
+      "deps": [
+        "ThreeShiftedPowers.Reduction.no_common_root",
+        "ThreeShiftedPowers.Reduction.span_eq_top_of_no_common_root"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Rounding.Code",
+      "kind": "def",
+      "statement": "{ι : Type u_1} → [Fintype ι] → ℕ → ℕ → (ι → ℕ) → Type (max u_1 0)",
+      "deps": []
+    },
+    {
+      "id": "ThreeShiftedPowers.Rounding.card_code",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] (D B : ℕ) (K : ι → ℕ),\n  Nat.card (ThreeShiftedPowers.Rounding.Code D B K) = (∏ j, K j) * (2 * Fintype.card ι * B + 3) ^ D",
+      "deps": [
+        "ThreeShiftedPowers.Rounding.Code"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Rounding.center",
+      "kind": "def",
+      "statement": "{ι : Type u_1} → [Fintype ι] → {D : ℕ} → (K : ι → ℕ) → (ι → Fin D → ℤ) → ((j : ι) → Fin (K j)) → Fin D → ℚ",
+      "deps": []
+    },
+    {
+      "id": "ThreeShiftedPowers.Rounding.cover",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] {D B : ℕ} (K : ι → ℕ),\n  (∀ (j : ι), 0 < K j) →\n    ∀ (v : ι → Fin D → ℤ),\n      (∀ (j : ι) (i : Fin D), (v j i).natAbs ≤ K j * B) →\n        ∀ (x : Fin D → ℤ) (c : ι → ℚ),\n          (∀ (i : Fin D), ↑(x i) = ∑ j, c j * ↑(v j i)) →\n            ∃ z code, ∀ (i : Fin D), x i = ∑ j, z j * v j i + ThreeShiftedPowers.Rounding.decode K v code i",
+      "deps": [
+        "ThreeShiftedPowers.Rounding.Code",
+        "ThreeShiftedPowers.Rounding.center",
+        "ThreeShiftedPowers.Rounding.decode",
+        "ThreeShiftedPowers.Rounding.splitCoefficient"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Rounding.decode",
+      "kind": "def",
+      "statement": "{ι : Type u_1} →\n  [inst : Fintype ι] → {D B : ℕ} → (K : ι → ℕ) → (ι → Fin D → ℤ) → ThreeShiftedPowers.Rounding.Code D B K → Fin D → ℤ",
+      "deps": [
+        "ThreeShiftedPowers.Rounding.Code",
+        "ThreeShiftedPowers.Rounding.center"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Rounding.splitCoefficient",
+      "kind": "theorem",
+      "statement": "∀ (u : ℚ) (k : ℕ), 0 < k → ∃ z a, 0 ≤ ↑k * (u - ↑z) - ↑↑a ∧ ↑k * (u - ↑z) - ↑↑a < 1",
+      "deps": []
+    },
+    {
+      "id": "ThreeShiftedPowers.Shifts.Idx",
+      "kind": "def",
+      "statement": "Type u_2 → ℕ → ℕ → Type (max 0 u_2)",
+      "deps": []
+    },
+    {
+      "id": "ThreeShiftedPowers.Shifts.Width",
+      "kind": "def",
+      "statement": "ℤ[X] → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "ThreeShiftedPowers.Shifts.asQ",
+      "kind": "def",
+      "statement": "ℤ[X] → ℚ[X]",
+      "deps": []
+    },
+    {
+      "id": "ThreeShiftedPowers.Shifts.column",
+      "kind": "def",
+      "statement": "{ι : Type u_1} →\n  {R : Type u_2} → [inst : CommRing R] → R[X] → (ι → R[X]) → (e r : ℕ) → ThreeShiftedPowers.Shifts.Idx ι e r → R[X]",
+      "deps": [
+        "ThreeShiftedPowers.Shifts.Idx"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Shifts.column_deg",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [Fintype ι] (H : ℤ[X]) (P : ι → ℤ[X]) (e : ℕ),\n  (∀ (i : ι), (P i).natDegree ≤ e) →\n    ∀ (j : ThreeShiftedPowers.Shifts.Idx ι e H.natDegree),\n      (ThreeShiftedPowers.Shifts.column H P e H.natDegree j).natDegree ≤ e + H.natDegree",
+      "deps": [
+        "ThreeShiftedPowers.Shifts.Idx",
+        "ThreeShiftedPowers.Shifts.column"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Shifts.cover",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] (H : ℤ[X]) (P : ι → ℤ[X]) (e B : ℕ)\n  (K : ThreeShiftedPowers.Shifts.Idx ι e H.natDegree → ℕ),\n  H ≠ 0 →\n    (∀ (j : ι), (P j).natDegree ≤ e) →\n      (∀ (j : ThreeShiftedPowers.Shifts.Idx ι e H.natDegree), 0 < K j) →\n        (∀ (j : ThreeShiftedPowers.Shifts.Idx ι e H.natDegree) (i : Fin (ThreeShiftedPowers.Shifts.Width H e)),\n            (ThreeShiftedPowers.Shifts.table H P e j i).natAbs ≤ K j * B) →\n          ∀ (x : ℤ[X]),\n            x.natDegree ≤ e + H.natDegree →\n              ThreeShiftedPowers.Shifts.asQ x ∈ Ideal.span (Set.range fun j => ThreeShiftedPowers.Shifts.asQ (P j)) →\n                ∃ u c,\n                  x =\n                    ∑ j, C (u j) * ThreeShiftedPowers.Shifts.column H P e H.natDegree j +\n                      ThreeShiftedPowers.Shifts.representative H P e B K c",
+      "deps": [
+        "ThreeShiftedPowers.Rounding.Code",
+        "ThreeShiftedPowers.Rounding.cover",
+        "ThreeShiftedPowers.Rounding.decode",
+        "ThreeShiftedPowers.Shifts.Idx",
+        "ThreeShiftedPowers.Shifts.Width",
+        "ThreeShiftedPowers.Shifts.asQ",
+        "ThreeShiftedPowers.Shifts.column",
+        "ThreeShiftedPowers.Shifts.column_deg",
+        "ThreeShiftedPowers.Shifts.pack",
+        "ThreeShiftedPowers.Shifts.pack_coeff_of_natDegree",
+        "ThreeShiftedPowers.Shifts.rational_shifts",
+        "ThreeShiftedPowers.Shifts.representative",
+        "ThreeShiftedPowers.Shifts.table"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Shifts.cover_image",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] {S : Type u_2} [inst_1 : CommRing S] (f : ℤ[X] →+* S) (H : ℤ[X]) (P : ι → ℤ[X])\n  (e B : ℕ) (K : ThreeShiftedPowers.Shifts.Idx ι e H.natDegree → ℕ),\n  H ≠ 0 →\n    (∀ (j : ι), (P j).natDegree ≤ e) →\n      (∀ (j : ThreeShiftedPowers.Shifts.Idx ι e H.natDegree), 0 < K j) →\n        (∀ (j : ThreeShiftedPowers.Shifts.Idx ι e H.natDegree) (i : Fin (ThreeShiftedPowers.Shifts.Width H e)),\n            (ThreeShiftedPowers.Shifts.table H P e j i).natAbs ≤ K j * B) →\n          (∀ (j : ι), f (P j) = 0) →\n            ∀ (x : ℤ[X]),\n              x.natDegree ≤ e + H.natDegree →\n                ThreeShiftedPowers.Shifts.asQ x ∈ Ideal.span (Set.range fun j => ThreeShiftedPowers.Shifts.asQ (P j)) →\n                  ∃ a c, f x = f (H * a) + f (ThreeShiftedPowers.Shifts.representative H P e B K c)",
+      "deps": [
+        "ThreeShiftedPowers.Rounding.Code",
+        "ThreeShiftedPowers.Shifts.Idx",
+        "ThreeShiftedPowers.Shifts.Width",
+        "ThreeShiftedPowers.Shifts.asQ",
+        "ThreeShiftedPowers.Shifts.column",
+        "ThreeShiftedPowers.Shifts.cover",
+        "ThreeShiftedPowers.Shifts.representative",
+        "ThreeShiftedPowers.Shifts.table"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Shifts.division",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] {P : ι → ℚ[X]} {H x : ℚ[X]},\n  H ≠ 0 →\n    ∀ {e : ℕ},\n      (∀ (i : ι), (P i).natDegree ≤ e) →\n        x.natDegree ≤ e + H.natDegree →\n          x ∈ Ideal.span (Set.range P) →\n            ∃ b r, b.natDegree ≤ e ∧ (∀ (j : ι), (r j).degree < ↑H.natDegree) ∧ x = b * H + ∑ j, r j * P j",
+      "deps": []
+    },
+    {
+      "id": "ThreeShiftedPowers.Shifts.pack",
+      "kind": "def",
+      "statement": "{R : Type u_2} → [inst : Semiring R] → {D : ℕ} → (Fin D → R) → R[X]",
+      "deps": []
+    },
+    {
+      "id": "ThreeShiftedPowers.Shifts.pack_coeff",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_2} [inst : Semiring R] (p : R[X]) {D : ℕ},\n  p.degree < ↑D → (ThreeShiftedPowers.Shifts.pack fun i => p.coeff ↑i) = p",
+      "deps": [
+        "ThreeShiftedPowers.Shifts.pack"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Shifts.pack_coeff_of_natDegree",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_2} [inst : Semiring R] (p : R[X]) {D : ℕ},\n  p.natDegree < D → (ThreeShiftedPowers.Shifts.pack fun i => p.coeff ↑i) = p",
+      "deps": [
+        "ThreeShiftedPowers.Shifts.pack",
+        "ThreeShiftedPowers.Shifts.pack_coeff"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Shifts.rational_shifts",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] (H : ℤ[X]) (P : ι → ℤ[X]) (e : ℕ) (x : ℤ[X]),\n  H ≠ 0 →\n    (∀ (i : ι), (P i).natDegree ≤ e) →\n      x.natDegree ≤ e + H.natDegree →\n        ThreeShiftedPowers.Shifts.asQ x ∈ Ideal.span (Set.range fun j => ThreeShiftedPowers.Shifts.asQ (P j)) →\n          ∃ c,\n            ThreeShiftedPowers.Shifts.asQ x =\n              ∑ j, C (c j) * ThreeShiftedPowers.Shifts.asQ (ThreeShiftedPowers.Shifts.column H P e H.natDegree j)",
+      "deps": [
+        "ThreeShiftedPowers.Shifts.Idx",
+        "ThreeShiftedPowers.Shifts.asQ",
+        "ThreeShiftedPowers.Shifts.column",
+        "ThreeShiftedPowers.Shifts.division",
+        "ThreeShiftedPowers.Shifts.shifted_expand"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Shifts.representative",
+      "kind": "def",
+      "statement": "{ι : Type u_1} →\n  [inst : Fintype ι] →\n    (H : ℤ[X]) →\n      (ι → ℤ[X]) →\n        (e B : ℕ) →\n          (K : ThreeShiftedPowers.Shifts.Idx ι e H.natDegree → ℕ) →\n            ThreeShiftedPowers.Rounding.Code (ThreeShiftedPowers.Shifts.Width H e) B K → ℤ[X]",
+      "deps": [
+        "ThreeShiftedPowers.Rounding.Code",
+        "ThreeShiftedPowers.Rounding.decode",
+        "ThreeShiftedPowers.Shifts.Idx",
+        "ThreeShiftedPowers.Shifts.Width",
+        "ThreeShiftedPowers.Shifts.pack",
+        "ThreeShiftedPowers.Shifts.table"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Shifts.shifted_expand",
+      "kind": "theorem",
+      "statement": "∀ (q A : ℚ[X]) {d : ℕ}, q.degree < ↑d → ∑ i, C (q.coeff ↑i) * (X ^ ↑i * A) = q * A",
+      "deps": [
+        "ThreeShiftedPowers.Shifts.pack_coeff"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Shifts.table",
+      "kind": "def",
+      "statement": "{ι : Type u_1} →\n  (H : ℤ[X]) →\n    (ι → ℤ[X]) → (e : ℕ) → ThreeShiftedPowers.Shifts.Idx ι e H.natDegree → Fin (ThreeShiftedPowers.Shifts.Width H e) → ℤ",
+      "deps": [
+        "ThreeShiftedPowers.Shifts.Idx",
+        "ThreeShiftedPowers.Shifts.Width",
+        "ThreeShiftedPowers.Shifts.column"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Shifts.two_covers",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] {S : Type u_2} [inst_1 : CommRing S] {κ : Type u_3} [inst_2 : Fintype κ]\n  (f : ℤ[X] →+* S) (H D : ℤ[X]) (P : ι → ℤ[X]) (F : κ → ℤ[X]) (e b L L' : ℕ)\n  (K : ThreeShiftedPowers.Shifts.Idx ι e H.natDegree → ℕ) (K' : ThreeShiftedPowers.Shifts.Idx κ b D.natDegree → ℕ),\n  H ≠ 0 →\n    D ≠ 0 →\n      (∀ (j : ι), (P j).natDegree ≤ e) →\n        (∀ (j : κ), (F j).natDegree ≤ b) →\n          (∀ (j : ThreeShiftedPowers.Shifts.Idx ι e H.natDegree), 0 < K j) →\n            (∀ (j : ThreeShiftedPowers.Shifts.Idx κ b D.natDegree), 0 < K' j) →\n              (∀ (j : ThreeShiftedPowers.Shifts.Idx ι e H.natDegree) (i : Fin (ThreeShiftedPowers.Shifts.Width H e)),\n                  (ThreeShiftedPowers.Shifts.table H P e j i).natAbs ≤ K j * L) →\n                (∀ (j : ThreeShiftedPowers.Shifts.Idx κ b D.natDegree) (i : Fin (ThreeShiftedPowers.Shifts.Width D b)),\n                    (ThreeShiftedPowers.Shifts.table D F b j i).natAbs ≤ K' j * L') →\n                  f H = 0 →\n                    (∀ (j : ι), f (P j) = 0) →\n                      (∀ (j : κ), f (F j) = 0) →\n                        Ideal.span (Set.range fun j => ThreeShiftedPowers.Shifts.asQ (F j)) = ⊤ →\n                          (∀ (p : ℤ[X]), ∃ q, q.natDegree ≤ b + D.natDegree ∧ f p = f q) →\n                            (∀ (a : ℤ[X]),\n                                ∃ y,\n                                  y.natDegree ≤ e + H.natDegree ∧\n                                    ThreeShiftedPowers.Shifts.asQ y ∈\n                                        Ideal.span (Set.range fun j => ThreeShiftedPowers.Shifts.asQ (P j)) ∧\n                                      f (D * a) = f y) →\n                              Nat.card ↑(Set.range ⇑f) ≤\n                                Nat.card (ThreeShiftedPowers.Rounding.Code (ThreeShiftedPowers.Shifts.Width H e) L K) *\n                                  Nat.card\n                                    (ThreeShiftedPowers.Rounding.Code (ThreeShiftedPowers.Shifts.Width D b) L' K')",
+      "deps": [
+        "ThreeShiftedPowers.Rounding.Code",
+        "ThreeShiftedPowers.Shifts.Idx",
+        "ThreeShiftedPowers.Shifts.Width",
+        "ThreeShiftedPowers.Shifts.asQ",
+        "ThreeShiftedPowers.Shifts.cover_image",
+        "ThreeShiftedPowers.Shifts.representative",
+        "ThreeShiftedPowers.Shifts.table"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.TaylorRange.card_range",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : CommRing A] (t : A) (d : ℕ),\n  Nat.card ↑(Set.range ⇑(ThreeShiftedPowers.TaylorRange.truncated t d)) =\n    Nat.card ↑(Set.range (ThreeShiftedPowers.TaylorRange.coefficients t d))",
+      "deps": [
+        "ThreeShiftedPowers.TaylorRange.coefficients",
+        "ThreeShiftedPowers.TaylorRange.rangeEquiv",
+        "ThreeShiftedPowers.TaylorRange.same_truncation",
+        "ThreeShiftedPowers.TaylorRange.truncated"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.TaylorRange.coefficients",
+      "kind": "def",
+      "statement": "{A : Type u_1} → [CommRing A] → A → (d : ℕ) → ℤ[X] → Fin d → A",
+      "deps": [
+        "ThreeShiftedPowers.TaylorRange.expand"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.TaylorRange.expand",
+      "kind": "def",
+      "statement": "{A : Type u_1} → [inst : CommRing A] → A → ℤ[X] →+* A[X]",
+      "deps": []
+    },
+    {
+      "id": "ThreeShiftedPowers.TaylorRange.pow_mem_ker",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : CommRing A] (t : A) (d : ℕ) (p : ℤ[X]),\n  eval₂ (Int.castRingHom A) t p = 0 → p ^ d ∈ RingHom.ker (ThreeShiftedPowers.TaylorRange.truncated t d)",
+      "deps": [
+        "ThreeShiftedPowers.TaylorRange.expand",
+        "ThreeShiftedPowers.TaylorRange.truncated"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.TaylorRange.rangeEquiv",
+      "kind": "def",
+      "statement": "{P : Type u_2} →\n  {B : Type u_3} →\n    {C : Type u_4} → (f : P → B) → (g : P → C) → (∀ (p q : P), f p = f q ↔ g p = g q) → ↑(Set.range f) ≃ ↑(Set.range g)",
+      "deps": []
+    },
+    {
+      "id": "ThreeShiftedPowers.TaylorRange.relation_power_mem_ker",
+      "kind": "theorem",
+      "statement": "∀ (n d : ℕ) {p : ℤ[X]},\n  p ∈ powerRelations n →\n    p ^ d ∈ RingHom.ker (ThreeShiftedPowers.TaylorRange.truncated (ThreeShiftedPowers.TaylorRange.rootClass n) d)",
+      "deps": [
+        "ThreeShiftedPowers.TaylorRange.pow_mem_ker",
+        "ThreeShiftedPowers.TaylorRange.rootClass",
+        "ThreeShiftedPowers.TaylorRange.rootClass_eval",
+        "ThreeShiftedPowers.TaylorRange.truncated"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.TaylorRange.rootClass",
+      "kind": "def",
+      "statement": "(n : ℕ) → RingAt n",
+      "deps": []
+    },
+    {
+      "id": "ThreeShiftedPowers.TaylorRange.rootClass_eval",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (p : ℤ[X]),\n  eval₂ (Int.castRingHom (RingAt n)) (ThreeShiftedPowers.TaylorRange.rootClass n) p =\n    (Ideal.Quotient.mk (powerRelations n)) p",
+      "deps": [
+        "ThreeShiftedPowers.TaylorRange.rootClass"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.TaylorRange.same_truncation",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : CommRing A] (t : A) (d : ℕ) (p q : ℤ[X]),\n  (ThreeShiftedPowers.TaylorRange.truncated t d) p = (ThreeShiftedPowers.TaylorRange.truncated t d) q ↔\n    ThreeShiftedPowers.TaylorRange.coefficients t d p = ThreeShiftedPowers.TaylorRange.coefficients t d q",
+      "deps": [
+        "ThreeShiftedPowers.TaylorRange.coefficients",
+        "ThreeShiftedPowers.TaylorRange.expand",
+        "ThreeShiftedPowers.TaylorRange.truncated"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.TaylorRange.truncated",
+      "kind": "def",
+      "statement": "{A : Type u_1} → [inst : CommRing A] → A → (d : ℕ) → ℤ[X] →+* AdjoinRoot (X ^ d)",
+      "deps": [
+        "ThreeShiftedPowers.TaylorRange.expand"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Trunc.Tr",
+      "kind": "def",
+      "statement": "(R : Type u_1) → [CommRing R] → ℕ → Type u_1",
+      "deps": []
+    },
+    {
+      "id": "ThreeShiftedPowers.Trunc.coeff_pack",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] {d : ℕ} (a : Fin d → R) (i : Fin d),\n  (ThreeShiftedPowers.Shifts.pack a).coeff ↑i = a i",
+      "deps": [
+        "ThreeShiftedPowers.Shifts.pack"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Trunc.coord",
+      "kind": "def",
+      "statement": "(R : Type u_2) → [inst : CommRing R] → (d : ℕ) → ThreeShiftedPowers.Trunc.Tr R d ≃ₗ[R] Fin d → R",
+      "deps": [
+        "ThreeShiftedPowers.Shifts.pack",
+        "ThreeShiftedPowers.Trunc.Tr",
+        "ThreeShiftedPowers.Trunc.coeff_pack",
+        "ThreeShiftedPowers.Trunc.low",
+        "ThreeShiftedPowers.Trunc.low_ext",
+        "ThreeShiftedPowers.Trunc.low_mk",
+        "ThreeShiftedPowers.Trunc.mk"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Trunc.coord_mk",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] (d : ℕ) (p : R[X]) (i : Fin d),\n  (ThreeShiftedPowers.Trunc.coord R d) ((ThreeShiftedPowers.Trunc.mk d) p) i = p.coeff ↑i",
+      "deps": [
+        "ThreeShiftedPowers.Trunc.Tr",
+        "ThreeShiftedPowers.Trunc.coord",
+        "ThreeShiftedPowers.Trunc.low_mk",
+        "ThreeShiftedPowers.Trunc.mk"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Trunc.expansion",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] (d : ℕ) (w : ThreeShiftedPowers.Trunc.Tr R d),\n  w = (ThreeShiftedPowers.Trunc.mk d) (ThreeShiftedPowers.Shifts.pack ((ThreeShiftedPowers.Trunc.coord R d) w))",
+      "deps": [
+        "ThreeShiftedPowers.Shifts.pack",
+        "ThreeShiftedPowers.Trunc.Tr",
+        "ThreeShiftedPowers.Trunc.coord",
+        "ThreeShiftedPowers.Trunc.mk"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Trunc.lift",
+      "kind": "def",
+      "statement": "{R : Type u_1} →\n  [inst : CommRing R] →\n    {S : Type u_2} →\n      [inst_1 : CommRing S] → (R →+* S) → (z : S) → {d : ℕ} → z ^ d = 0 → ThreeShiftedPowers.Trunc.Tr R d →+* S",
+      "deps": [
+        "ThreeShiftedPowers.Trunc.Tr"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Trunc.lift.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] {S : Type u_2} [inst_1 : CommRing S] (f f_1 : R →+* S),\n  f = f_1 →\n    ∀ (z z_1 : S) (e_z : z = z_1) {d : ℕ} (hz : z ^ d = 0),\n      ThreeShiftedPowers.Trunc.lift f z hz = ThreeShiftedPowers.Trunc.lift f_1 z_1 ⋯",
+      "deps": [
+        "ThreeShiftedPowers.Trunc.Tr",
+        "ThreeShiftedPowers.Trunc.lift"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Trunc.lift_eq",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] {S : Type u_2} [inst_1 : CommRing S] (f : R →+* S) (z : S) {d : ℕ} (hz : z ^ d = 0)\n  (w : ThreeShiftedPowers.Trunc.Tr R d),\n  (ThreeShiftedPowers.Trunc.lift f z hz) w =\n    ThreeShiftedPowers.Interpolation.evaluate f (fun i => z ^ ↑i) ((ThreeShiftedPowers.Trunc.coord R d) w)",
+      "deps": [
+        "ThreeShiftedPowers.Interpolation.evaluate",
+        "ThreeShiftedPowers.Shifts.pack",
+        "ThreeShiftedPowers.Trunc.Tr",
+        "ThreeShiftedPowers.Trunc.coord",
+        "ThreeShiftedPowers.Trunc.expansion",
+        "ThreeShiftedPowers.Trunc.lift",
+        "ThreeShiftedPowers.Trunc.mk"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Trunc.lift_scalar",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] {S : Type u_2} [inst_1 : CommRing S] (f : R →+* S) (z : S) {d : ℕ} (hz : z ^ d = 0)\n  (v : R), (ThreeShiftedPowers.Trunc.lift f z hz) ((algebraMap R (ThreeShiftedPowers.Trunc.Tr R d)) v) = f v",
+      "deps": [
+        "ThreeShiftedPowers.Trunc.Tr",
+        "ThreeShiftedPowers.Trunc.lift"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Trunc.low",
+      "kind": "def",
+      "statement": "{R : Type u_1} → [inst : CommRing R] → (d : ℕ) → ThreeShiftedPowers.Trunc.Tr R d → Fin d → R",
+      "deps": [
+        "ThreeShiftedPowers.Trunc.Tr"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Trunc.low_ext",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] {d : ℕ} {a b : ThreeShiftedPowers.Trunc.Tr R d},\n  (∀ (i : Fin d), ThreeShiftedPowers.Trunc.low d a i = ThreeShiftedPowers.Trunc.low d b i) → a = b",
+      "deps": [
+        "ThreeShiftedPowers.Trunc.Tr",
+        "ThreeShiftedPowers.Trunc.low",
+        "ThreeShiftedPowers.Trunc.low_mk",
+        "ThreeShiftedPowers.Trunc.mk",
+        "ThreeShiftedPowers.Trunc.mk_eq"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Trunc.low_mk",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] (d : ℕ) (p : R[X]) (i : Fin d),\n  ThreeShiftedPowers.Trunc.low d ((ThreeShiftedPowers.Trunc.mk d) p) i = p.coeff ↑i",
+      "deps": [
+        "ThreeShiftedPowers.Trunc.low",
+        "ThreeShiftedPowers.Trunc.mk",
+        "ThreeShiftedPowers.Trunc.mk_eq"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Trunc.mk",
+      "kind": "def",
+      "statement": "{R : Type u_1} → [inst : CommRing R] → (d : ℕ) → R[X] →+* AdjoinRoot (X ^ d)",
+      "deps": []
+    },
+    {
+      "id": "ThreeShiftedPowers.Trunc.mk_eq",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] (d : ℕ) (p q : R[X]),\n  (ThreeShiftedPowers.Trunc.mk d) p = (ThreeShiftedPowers.Trunc.mk d) q ↔ ∀ (i : Fin d), p.coeff ↑i = q.coeff ↑i",
+      "deps": [
+        "ThreeShiftedPowers.Trunc.mk"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Trunc.nil_of_const_one",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] {d : ℕ} (p : R[X]), p.coeff 0 = 1 → ((ThreeShiftedPowers.Trunc.mk d) p - 1) ^ d = 0",
+      "deps": [
+        "ThreeShiftedPowers.Trunc.mk"
+      ]
+    },
+    {
+      "id": "ThreeShiftedPowers.Trunc.root",
+      "kind": "def",
+      "statement": "(R : Type u_1) → [inst : CommRing R] → (d : ℕ) → AdjoinRoot (X ^ d)",
+      "deps": []
+    },
+    {
+      "id": "ThreeShiftedPowers.Trunc.root_pow",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] (d : ℕ), ThreeShiftedPowers.Trunc.root R d ^ d = 0",
+      "deps": [
+        "ThreeShiftedPowers.Trunc.mk",
+        "ThreeShiftedPowers.Trunc.root"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelMonoid.toAddRightCancelMonoid",
+    "AddCommGroup.toAddCommMonoid",
+    "AddCommGroup.toAddGroup",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommGroup.toIntModule",
+    "AddCommGroupWithOne.toAddCommMonoidWithOne",
+    "AddCommGroupWithOne.toAddGroupWithOne",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid",
+    "AddCommMonoid.toAddCommSemigroup",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddCommMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup",
+    "AddGroup.existsAddOfLE",
+    "AddGroup.instFGInt",
+    "AddGroup.toAddCancelMonoid",
+    "AddGroup.toSubNegMonoid",
+    "AddGroup.toSubtractionMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddGroupWithOne.toIntCast",
+    "AddHom.mk",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.fg_of_addGroup_fg",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoid.toNSMul",
+    "AddMonoidHomClass.toAddHomClass",
+    "AddMonoidWithOne",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddRightCancelMonoid.toAddRightCancelSemigroup",
+    "AddRightCancelSemigroup.toIsRightCancelAdd",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "AdjoinRoot",
+    "AdjoinRoot.instAlgebra",
+    "AdjoinRoot.instCommRing",
+    "AdjoinRoot.instSMulAdjoinRoot",
+    "AdjoinRoot.lift",
+    "AdjoinRoot.lift_mk",
+    "AdjoinRoot.lift_of",
+    "AdjoinRoot.mk",
+    "AdjoinRoot.mk_eq_mk",
+    "AdjoinRoot.mk_eq_zero",
+    "AdjoinRoot.mk_self",
+    "AdjoinRoot.mk_surjective",
+    "AdjoinRoot.root",
+    "AlgHom",
+    "AlgHom.algHomClass",
+    "AlgHom.funLike",
+    "AlgHom.instNonUnitalAlgHomClassOfAlgHomClass",
+    "AlgHom.toLinearMap",
+    "AlgHom.toRingHom",
+    "AlgHomClass.toRingHomClass",
+    "Algebra",
+    "Algebra.algebraMap",
+    "Algebra.id",
+    "Algebra.smul_def",
+    "Algebra.toModule",
+    "Algebra.toSMul",
+    "Algebra.to_smulCommClass",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.false",
+    "Bool.rec",
+    "Bool.true",
+    "Bot.bot",
+    "CharP.cast_eq_zero",
+    "CharP.ofCharZero",
+    "Classical.choose",
+    "Classical.choose_spec",
+    "Classical.not_not._simp_2",
+    "Classical.propDecidable",
+    "CommCStarAlgebra.toNormedCommRing",
+    "CommGroupWithZero",
+    "CommGroupWithZero.toDivisionCommMonoid",
+    "CommGroupWithZero.toGroupWithZero",
+    "CommMagma.toMul",
+    "CommMonoid",
+    "CommMonoid.toMonoid",
+    "CommRing",
+    "CommRing.toCommMonoid",
+    "CommRing.toCommSemiring",
+    "CommRing.toNonAssocCommRing",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemiring.toNonUnitalCommSemiring",
+    "CommSemiring.toSemiring",
+    "Commute.all",
+    "Complex",
+    "Complex.addCommGroup",
+    "Complex.addGroupWithOne",
+    "Complex.im",
+    "Complex.instAdd",
+    "Complex.instCharZero",
+    "Complex.instField",
+    "Complex.instMul",
+    "Complex.instNonUnitalCommRing",
+    "Complex.instNontrivial",
+    "Complex.instNorm",
+    "Complex.instNormedField",
+    "Complex.instOne",
+    "Complex.instRCLike",
+    "Complex.instSemiring",
+    "Complex.instSub",
+    "Complex.instZero",
+    "Complex.isAlgClosed",
+    "Complex.normSq",
+    "Complex.normSq_apply",
+    "Complex.norm_eq_one_of_pow_eq_one",
+    "Complex.re",
+    "Complex.sq_norm",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "DFinsupp.instEquivLikeLinearEquiv",
+    "DFunLike.coe",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.casesOn",
+    "Decidable.decide",
+    "DecidableEq",
+    "Distrib.rightDistribClass",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DistribMulAction.toDistribSMul",
+    "DistribMulActionSemiHomClass.toAddMonoidHomClass",
+    "DistribSMul.toSMulZeroClass",
+    "DivInvMonoid.toDiv",
+    "DivInvMonoid.toMonoid",
+    "DivInvOneMonoid.toInvOneClass",
+    "DivisionCommMonoid.toDivisionMonoid",
+    "DivisionMonoid.toDivInvOneMonoid",
+    "DivisionRing.isSimpleRing",
+    "DivisionRing.toDivInvMonoid",
+    "DivisionRing.toDivisionSemiring",
+    "DivisionRing.toRatAlgebra",
+    "DivisionRing.toRing",
+    "DivisionSemiring.toGroupWithZero",
+    "DivisionSemiring.toSemiring",
+    "Dvd.dvd",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.casesOn",
+    "Eq.le",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Equiv",
+    "Equiv.Perm",
+    "Equiv.Perm.permGroup",
+    "Equiv.Perm.sign",
+    "Equiv.apply_symm_apply",
+    "Equiv.injective",
+    "Equiv.instEquivLike",
+    "Equiv.instFintype",
+    "Equiv.ofBijective",
+    "Equiv.symm",
+    "EquivLike.toFunLike",
+    "EuclideanDomain.div_add_mod",
+    "EuclideanDomain.instDiv",
+    "EuclideanDomain.instMod",
+    "EuclideanDomain.toCommRing",
+    "EuclideanDomain.to_principal_ideal_domain",
+    "Even",
+    "Even.neg_pow",
+    "Even.pow_nonneg",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Field.toCommRing",
+    "Field.toDivisionRing",
+    "Field.toSemifield",
+    "Fin",
+    "Fin.castSucc",
+    "Fin.ext",
+    "Fin.fintype",
+    "Fin.instCommMonoid",
+    "Fin.instInhabited",
+    "Fin.instNeZeroHAddNatOfNat_mathlib_1",
+    "Fin.instNonUnitalCommRing",
+    "Fin.instOfNat",
+    "Fin.instUnique",
+    "Fin.isLt",
+    "Fin.last",
+    "Fin.mk",
+    "Fin.val",
+    "Fin.val_eq_val",
+    "Finite",
+    "Finite.instProd",
+    "Finite.instSum",
+    "Finite.of_fintype",
+    "Finset",
+    "Finset.HasAntidiagonal.antidiagonal",
+    "Finset.Nat.instHasAntidiagonal",
+    "Finset.card",
+    "Finset.decidableMem",
+    "Finset.ext",
+    "Finset.induction_on",
+    "Finset.instEmptyCollection",
+    "Finset.instInsert",
+    "Finset.instPartialOrder",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.instUnion",
+    "Finset.le_sup",
+    "Finset.mem_insert._simp_1",
+    "Finset.mem_insert_of_mem",
+    "Finset.mem_insert_self",
+    "Finset.mem_preimage",
+    "Finset.mem_range",
+    "Finset.mem_range._simp_1",
+    "Finset.mem_univ",
+    "Finset.mem_univ._simp_1",
+    "Finset.mul_sum",
+    "Finset.notMem_empty._simp_1",
+    "Finset.preimage",
+    "Finset.prod",
+    "Finset.prod_congr",
+    "Finset.prod_const",
+    "Finset.prod_const_one",
+    "Finset.prod_insert",
+    "Finset.range",
+    "Finset.range_mono",
+    "Finset.single_le_sum",
+    "Finset.subset_union_left",
+    "Finset.subset_union_right",
+    "Finset.sum",
+    "Finset.sum_add_distrib",
+    "Finset.sum_apply",
+    "Finset.sum_comm",
+    "Finset.sum_congr",
+    "Finset.sum_const",
+    "Finset.sum_const_zero",
+    "Finset.sum_eq_single",
+    "Finset.sum_insert",
+    "Finset.sum_ite_eq'",
+    "Finset.sum_le_sum",
+    "Finset.sum_mul",
+    "Finset.sum_neg_distrib",
+    "Finset.sum_nonneg",
+    "Finset.sum_singleton",
+    "Finset.sum_sub_distrib",
+    "Finset.sum_subset",
+    "Finset.sup",
+    "Finset.univ",
+    "Fintype",
+    "Fintype.card",
+    "Fintype.card_congr'",
+    "Fintype.card_fin",
+    "Fintype.card_pi",
+    "Fintype.card_prod",
+    "Fintype.card_sum",
+    "Fintype.card_unique",
+    "Fintype.complete",
+    "Fintype.decidableExistsFintype",
+    "Fintype.elems",
+    "Fintype.equivOfCardEq",
+    "Fintype.prod_sum_type",
+    "Fintype.sum_prod_type",
+    "Fintype.sum_sum_type",
+    "FloorRing.toFloorSemiring",
+    "FloorSemiring.instCharZero",
+    "Function.Injective",
+    "Function.Injective.injOn",
+    "Function.Surjective",
+    "Function.hasSMul",
+    "GT.gt",
+    "Group.toDivInvMonoid",
+    "GroupWithZero",
+    "GroupWithZero.toDivInvMonoid",
+    "GroupWithZero.toDivisionMonoid",
+    "GroupWithZero.toMonoidWithZero",
+    "GroupWithZero.toNontrivial",
+    "HAdd.hAdd",
+    "HDiv.hDiv",
+    "HEq",
+    "HEq.refl",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSMul.hSMul",
+    "HSub.hSub",
+    "HasDistribNeg.toInvolutiveNeg",
+    "HasQuotient.Quotient",
+    "Ideal",
+    "Ideal.IsMaximal",
+    "Ideal.IsMaximal.isPrime",
+    "Ideal.IsMaximal.ne_top",
+    "Ideal.IsPrime.mem_of_pow_mem",
+    "Ideal.IsTwoSided",
+    "Ideal.Quotient.algebra",
+    "Ideal.Quotient.commRing",
+    "Ideal.Quotient.commSemiring",
+    "Ideal.Quotient.eq_zero_iff_mem",
+    "Ideal.Quotient.factorₐ",
+    "Ideal.Quotient.instNonemptyQuotient",
+    "Ideal.Quotient.instRingQuotient",
+    "Ideal.Quotient.mk",
+    "Ideal.Quotient.mk_surjective",
+    "Ideal.Quotient.one",
+    "Ideal.Quotient.ring",
+    "Ideal.Quotient.semiring",
+    "Ideal.add_mem",
+    "Ideal.comap",
+    "Ideal.exists_le_maximal",
+    "Ideal.instHasQuotient",
+    "Ideal.instHasQuotient_1",
+    "Ideal.instIsTwoSided_1",
+    "Ideal.mem_bot",
+    "Ideal.mem_span_range_iff_exists_fun",
+    "Ideal.mem_span_singleton",
+    "Ideal.mul_mem_left",
+    "Ideal.mul_mem_right",
+    "Ideal.span",
+    "Ideal.span_le",
+    "Ideal.span_mono",
+    "Ideal.span_singleton_eq_top",
+    "Ideal.subset_span",
+    "Ideal.sum_mem",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.symm",
+    "Insert.insert",
+    "Int",
+    "Int.add_one_le_iff",
+    "Int.add_one_le_of_lt",
+    "Int.cast",
+    "Int.castRingHom",
+    "Int.cast_abs._simp_1",
+    "Int.cast_add",
+    "Int.cast_add._simp_1",
+    "Int.cast_inj._simp_1",
+    "Int.cast_injective",
+    "Int.cast_le._simp_1",
+    "Int.cast_mul",
+    "Int.cast_mul._simp_1",
+    "Int.cast_natCast",
+    "Int.cast_neg",
+    "Int.cast_neg_natCast._simp_1",
+    "Int.cast_one",
+    "Int.cast_sub",
+    "Int.cast_sub._simp_1",
+    "Int.cast_sum",
+    "Int.cast_zero",
+    "Int.decLe",
+    "Int.decLt",
+    "Int.emod_add_mul_ediv",
+    "Int.emod_lt_of_pos",
+    "Int.emod_nonneg",
+    "Int.floor",
+    "Int.floor_le",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddCommMonoid",
+    "Int.instAddGroup",
+    "Int.instAddLeftMono",
+    "Int.instAddMonoid",
+    "Int.instCharZero",
+    "Int.instCommRing",
+    "Int.instCommSemiring",
+    "Int.instConditionallyCompleteLinearOrder",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instIsAddTorsionFree",
+    "Int.instIsCancelMulZero",
+    "Int.instIsDomain",
+    "Int.instIsOrderedAddMonoid",
+    "Int.instIsStrictOrderedRing",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instMax",
+    "Int.instMod",
+    "Int.instMonoid",
+    "Int.instMul",
+    "Int.instNatPow",
+    "Int.instNegInt",
+    "Int.instNontrivial",
+    "Int.instNormMulClass",
+    "Int.instNormedCommRing",
+    "Int.instRing",
+    "Int.instSemiring",
+    "Int.instStarOrderedRing",
+    "Int.instStarRing",
+    "Int.instSub",
+    "Int.instZeroLEOneClass",
+    "Int.lt_floor_add_one",
+    "Int.lt_or_gt_of_ne",
+    "Int.max_def",
+    "Int.natAbs",
+    "Int.natAbs_add_le",
+    "Int.natAbs_mul",
+    "Int.natAbs_neg",
+    "Int.natAbs_of_isUnit",
+    "Int.natCast_add",
+    "Int.natCast_eq_zero._simp_1",
+    "Int.natCast_mul",
+    "Int.natCast_natAbs",
+    "Int.natCast_nonneg",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.ofNat_inj._simp_2",
+    "Int.ofNat_le._simp_2",
+    "Int.ofNat_lt._simp_2",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "Int.toNat",
+    "Int.toNat_eq_max",
+    "Int.toNat_of_nonneg",
+    "Inv.inv",
+    "InvOneClass.toInv",
+    "InvOneClass.toOne",
+    "InvolutiveNeg.toNeg",
+    "IsAffineAddMonoid.mk",
+    "IsAffineAddMonoid.toIsCancelAdd",
+    "IsAlgClosed.exists_root",
+    "IsCancelMulZero.toIsLeftCancelMulZero",
+    "IsCancelMulZero.toIsRightCancelMulZero",
+    "IsDomain",
+    "IsDomain.toNontrivial",
+    "IsDomain.to_noZeroDivisors",
+    "IsEmpty.forall_iff._simp_1",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsLeftCancelAdd.addLeftStrictMono_of_addLeftMono",
+    "IsLocalization.integerNormalization",
+    "IsLocalization.integerNormalization_spec",
+    "IsNilpotent",
+    "IsNilpotent.isUnit_add_left_of_commute",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsOrderedCancelAddMonoid.toAddLeftReflectLE",
+    "IsOrderedCancelAddMonoid.toIsCancelAdd",
+    "IsOrderedRing.toMulPosMono",
+    "IsOrderedRing.toPosMulMono",
+    "IsPrincipalIdealRing.principal",
+    "IsScalarTower.right",
+    "IsStrictOrderedRing.toIsOrderedCancelAddMonoid",
+    "IsStrictOrderedRing.toIsOrderedRing",
+    "IsStrictOrderedRing.toMulPosStrictMono",
+    "IsStrictOrderedRing.toPosMulStrictMono",
+    "IsStrictOrderedRing.toZeroLEOneClass",
+    "IsUnit",
+    "IsUnit.mul",
+    "LE.le",
+    "LE.le.trans",
+    "LE.le.trans_eq",
+    "LE.le.trans_lt",
+    "LT.lt",
+    "LT.lt.le",
+    "LT.lt.ne'",
+    "Lattice.toSemilatticeInf",
+    "Lattice.toSemilatticeSup",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.or_not_not_of_not_and",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.le_of_not_lt",
+    "Lean.Omega.Int.lt_of_not_le",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.neg_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_max",
+    "Lean.Omega.Int.ofNat_mul_nonneg",
+    "Lean.Omega.Int.ofNat_pow",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instNeg",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.neg_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.ite_disjunction",
+    "Lean.Omega.tidy_sat",
+    "LinearEquiv",
+    "LinearEquiv.apply_symm_apply",
+    "LinearEquiv.injective",
+    "LinearEquiv.instEquivLike",
+    "LinearEquiv.instSemilinearEquivClass",
+    "LinearEquiv.mk",
+    "LinearEquiv.symm",
+    "LinearEquiv.symm_apply_apply",
+    "LinearMap",
+    "LinearMap.instFunLike",
+    "LinearMap.map_smul",
+    "LinearMap.mk",
+    "LinearMap.semilinearMapClass",
+    "LinearOrder.toMax",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "LinearOrderedCommMonoidWithZero.toPosMulStrictMono",
+    "List",
+    "List.Mem",
+    "List.Mem.casesOn",
+    "List.Mem.head",
+    "List.Mem.tail",
+    "List.cons",
+    "List.cons.noConfusion",
+    "List.ctorIdx",
+    "List.decidableBAll",
+    "List.finRange",
+    "List.nil",
+    "Mathlib.Meta.NormNum.IsInt.neg_to_eq",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNNRat.to_isNat",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.raw_refl",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_isNNRat",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit0",
+    "Mathlib.Meta.NormNum.IsNatPowT.run",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne'",
+    "Mathlib.Meta.NormNum.instAtLeastTwo",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isInt_sub",
+    "Mathlib.Meta.NormNum.isNNRat_div",
+    "Mathlib.Meta.NormNum.isNNRat_inv_pos",
+    "Mathlib.Meta.NormNum.isNNRat_mul",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_eq_false",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_le_true",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_natCast",
+    "Mathlib.Meta.NormNum.isNat_natMod",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.NormNum.isNat_pow",
+    "Mathlib.Meta.NormNum.one_natPow",
+    "Mathlib.Meta.Positivity.div_nonneg_of_nonneg_of_pos",
+    "Mathlib.Meta.Positivity.log_pos_of_isNat",
+    "Mathlib.Meta.Positivity.pos_of_isNat",
+    "Mathlib.Tactic.Abel.const_add_termg",
+    "Mathlib.Tactic.Abel.subst_into_addg",
+    "Mathlib.Tactic.Abel.subst_into_negg",
+    "Mathlib.Tactic.Abel.term_add_constg",
+    "Mathlib.Tactic.Abel.term_add_termg",
+    "Mathlib.Tactic.Abel.term_atomg",
+    "Mathlib.Tactic.Abel.term_neg",
+    "Mathlib.Tactic.Abel.termg",
+    "Mathlib.Tactic.Abel.unfold_sub",
+    "Mathlib.Tactic.Abel.zero_termg",
+    "Mathlib.Tactic.CancelDenoms.add_subst",
+    "Mathlib.Tactic.CancelDenoms.div_subst",
+    "Mathlib.Tactic.CancelDenoms.mul_subst",
+    "Mathlib.Tactic.CancelDenoms.pow_subst",
+    "Mathlib.Tactic.CancelDenoms.sub_subst",
+    "Mathlib.Tactic.FieldSimp.NF.atom_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.cons",
+    "Mathlib.Tactic.FieldSimp.NF.cons_eq_div_of_eq_div",
+    "Mathlib.Tactic.FieldSimp.NF.cons_ne_zero",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval₁",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval₃",
+    "Mathlib.Tactic.FieldSimp.NF.eval",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_eq_eval_of_eq_of_eq",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_mul_eval",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_mul_eval_cons_neg",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_of_pow_eq_zero",
+    "Mathlib.Tactic.FieldSimp.NF.eval_mul_eval_cons",
+    "Mathlib.Tactic.FieldSimp.NF.eval_mul_eval_cons_zero",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₁",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₂",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₃",
+    "Mathlib.Tactic.FieldSimp.NF.one_div_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.one_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.pow_eq_eval",
+    "Mathlib.Tactic.FieldSimp.eq_div_of_eq_one_of_subst",
+    "Mathlib.Tactic.FieldSimp.eq_eq_cancel_eq",
+    "Mathlib.Tactic.FieldSimp.eq_mul_of_eq_eq_eq_mul",
+    "Mathlib.Tactic.FieldSimp.subst_add",
+    "Mathlib.Tactic.FieldSimp.subst_sub",
+    "Mathlib.Tactic.FieldSimp.zpow'",
+    "Mathlib.Tactic.FieldSimp.zpow'_ofNat",
+    "Mathlib.Tactic.FieldSimp.zpow'_one",
+    "Mathlib.Tactic.Linarith.add_lt_of_le_of_neg",
+    "Mathlib.Tactic.Linarith.add_lt_of_neg_of_le",
+    "Mathlib.Tactic.Linarith.add_neg",
+    "Mathlib.Tactic.Linarith.le_of_le_of_eq",
+    "Mathlib.Tactic.Linarith.lt_irrefl",
+    "Mathlib.Tactic.Linarith.lt_of_lt_of_eq",
+    "Mathlib.Tactic.Linarith.mul_eq",
+    "Mathlib.Tactic.Linarith.mul_neg",
+    "Mathlib.Tactic.Linarith.mul_nonpos",
+    "Mathlib.Tactic.Linarith.natCast_nonneg",
+    "Mathlib.Tactic.Linarith.sub_neg_of_lt",
+    "Mathlib.Tactic.Linarith.sub_nonpos_of_le",
+    "Mathlib.Tactic.Linarith.without_one_mul",
+    "Mathlib.Tactic.Linarith.zero_lt_one",
+    "Mathlib.Tactic.LinearCombination.add_eq_eq",
+    "Mathlib.Tactic.LinearCombination.eq_of_eq",
+    "Mathlib.Tactic.LinearCombination.eq_rearrange",
+    "Mathlib.Tactic.LinearCombination.mul_const_eq",
+    "Mathlib.Tactic.Push.not_exists._simp_1",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.atom_pf'",
+    "Mathlib.Tactic.Ring.Common.coeff_one",
+    "Mathlib.Tactic.Ring.Common.div_congr",
+    "Mathlib.Tactic.Ring.Common.div_pf",
+    "Mathlib.Tactic.Ring.Common.inv_mul",
+    "Mathlib.Tactic.Ring.Common.inv_single",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_atom",
+    "Mathlib.Tactic.Ring.Common.pow_bit0",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_nat",
+    "Mathlib.Tactic.Ring.Common.pow_one",
+    "Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat",
+    "Mathlib.Tactic.Ring.Common.pow_prod_atom",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Matrix",
+    "Matrix.adjugate",
+    "Matrix.adjugate_apply",
+    "Matrix.adjugate_mul",
+    "Matrix.col",
+    "Matrix.det",
+    "Matrix.det_apply",
+    "Matrix.det_apply'",
+    "Matrix.det_mul_row",
+    "Matrix.det_transpose",
+    "Matrix.det_vandermonde_ne_zero_iff",
+    "Matrix.ext",
+    "Matrix.instHMulOfFintypeOfMulOfAddCommMonoid",
+    "Matrix.mulVec",
+    "Matrix.mulVec_add",
+    "Matrix.mulVec_mulVec",
+    "Matrix.mulVec_single_one",
+    "Matrix.mulVec_smul",
+    "Matrix.mul_adjugate",
+    "Matrix.nonAssocSemiring",
+    "Matrix.of",
+    "Matrix.one",
+    "Matrix.one_mulVec",
+    "Matrix.smul",
+    "Matrix.smul_mulVec",
+    "Matrix.transpose",
+    "Matrix.updateRow",
+    "Matrix.updateRow_ne",
+    "Matrix.updateRow_self",
+    "Matrix.vandermonde",
+    "Matrix.vecCons",
+    "Matrix.vecEmpty",
+    "Max.max",
+    "Membership",
+    "Membership.mem",
+    "Module.Finite",
+    "Module.Finite.of_surjective",
+    "Module.finite_of_fg_torsion",
+    "Module.toDistribMulAction",
+    "Monoid",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MonoidHom",
+    "MonoidHom.id",
+    "MonoidHom.instFunLike",
+    "MonoidHomClass.toOneHomClass",
+    "MonoidWithZero.toMonoid",
+    "MonoidWithZero.toMulZeroOneClass",
+    "MonoidWithZeroHom",
+    "MonoidWithZeroHom.funLike",
+    "MonoidWithZeroHomClass.toMonoidHomClass",
+    "Mul",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulPosReflectLE.toMulPosReflectLT",
+    "MulPosStrictMono.toMulPosReflectLE",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toMul",
+    "MulZeroClass.toZero",
+    "MulZeroClass.zero_mul",
+    "MulZeroOneClass.toMulOneClass",
+    "MulZeroOneClass.toMulZeroClass",
+    "Multiset",
+    "Multiset.instMembership",
+    "Multiset.mem_toFinset",
+    "Multiset.toFinset",
+    "NPow.toPow",
+    "NSMul.toSMul",
+    "Nat",
+    "Nat.AtLeastTwo",
+    "Nat.Simproc.add_le_add_ge",
+    "Nat.add_assoc",
+    "Nat.add_le_add",
+    "Nat.add_le_add_left",
+    "Nat.add_le_add_right",
+    "Nat.add_mul",
+    "Nat.ble",
+    "Nat.card",
+    "Nat.card_congr",
+    "Nat.card_eq_fintype_card",
+    "Nat.card_fin",
+    "Nat.card_fun",
+    "Nat.card_le_card_of_surjective",
+    "Nat.card_pi",
+    "Nat.card_pos",
+    "Nat.card_prod",
+    "Nat.casesAuxOn",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_add._simp_1",
+    "Nat.cast_inj._simp_1",
+    "Nat.cast_injective",
+    "Nat.cast_le._simp_1",
+    "Nat.cast_lt._simp_1",
+    "Nat.cast_mul",
+    "Nat.cast_mul._simp_1",
+    "Nat.cast_nonneg",
+    "Nat.cast_nonneg'",
+    "Nat.cast_one",
+    "Nat.cast_pos'",
+    "Nat.cast_pow",
+    "Nat.cast_pow._simp_1",
+    "Nat.cast_succ",
+    "Nat.cast_zero",
+    "Nat.choose",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.descFactorial",
+    "Nat.descFactorial_eq_factorial_mul_choose",
+    "Nat.div_mul_cancel",
+    "Nat.div_self",
+    "Nat.even_iff",
+    "Nat.exists_eq_succ_of_ne_zero",
+    "Nat.factorial",
+    "Nat.factorial_dvd_factorial",
+    "Nat.factorial_pos",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCanonicallyOrderedAdd",
+    "Nat.instCharZero",
+    "Nat.instCommMonoid",
+    "Nat.instCommSemiring",
+    "Nat.instDiv",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instIsOrderedCancelAddMonoid",
+    "Nat.instIsStrictOrderedRing",
+    "Nat.instLattice",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMax",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMonoidWithZero",
+    "Nat.instMulOneClass",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNoMaxOrder",
+    "Nat.instNonUnitalNonAssocSemiring",
+    "Nat.instNontrivial",
+    "Nat.instOne",
+    "Nat.instOrderBot",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemigroup",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.instSuccAddOrder",
+    "Nat.instTransLe",
+    "Nat.instZeroLEOneClass",
+    "Nat.le_add_right",
+    "Nat.le_max_left",
+    "Nat.le_max_right",
+    "Nat.le_of_lt",
+    "Nat.le_of_lt_succ",
+    "Nat.le_of_not_lt",
+    "Nat.le_refl",
+    "Nat.lt_of_not_ge",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.lt_succ_of_le",
+    "Nat.mul",
+    "Nat.mul_add",
+    "Nat.mul_assoc",
+    "Nat.mul_comm",
+    "Nat.mul_le_mul",
+    "Nat.mul_le_mul_left",
+    "Nat.mul_le_mul_right",
+    "Nat.mul_one",
+    "Nat.mul_pos",
+    "Nat.not_le_of_lt",
+    "Nat.ofNat_pos._simp_1",
+    "Nat.one_le_ofNat._simp_1",
+    "Nat.pos_of_ne_zero",
+    "Nat.pow_le_pow_left",
+    "Nat.pow_le_pow_right",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.sub_self",
+    "Nat.succ",
+    "Nat.succ_le_of_lt",
+    "Nat.succ_le_succ",
+    "Nat.succ_pos",
+    "Nat.zero_add",
+    "Nat.zero_le",
+    "Ne",
+    "NeZero",
+    "NeZero.charZero_one",
+    "NeZero.one",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocCommRing.toNonAssocRing",
+    "NonAssocRing.toAddCommGroupWithOne",
+    "NonAssocRing.toNonUnitalNonAssocRing",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toMulZeroOneClass",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalAlgHomClass.instLinearMapClass",
+    "NonUnitalAlgSemiHomClass.toDistribMulActionSemiHomClass",
+    "NonUnitalAlgSemiHomClass.toMulHomClass",
+    "NonUnitalCommRing.toNonUnitalCommSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalCommSemiring.toNonUnitalSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocCommSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocCommSemiring.toCommMagma",
+    "NonUnitalNonAssocRing.toAddCommGroup",
+    "NonUnitalNonAssocRing.toHasDistribNeg",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toAddCommMonoid",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "NonUnitalNonAssocSemiring.toDistribSMul",
+    "NonUnitalNonAssocSemiring.toMulZeroClass",
+    "NonUnitalRingHomClass.toMulHomClass",
+    "NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing",
+    "NonUnitalSeminormedRing.toSeminormedAddCommGroup",
+    "NonUnitalSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalSemiring.toSemigroupWithZero",
+    "Nonempty",
+    "Nonempty.forall._simp_1",
+    "Nonempty.intro",
+    "Norm.norm",
+    "NormMulClass.toNoZeroDivisors",
+    "NormedAlgebra.toNormedSpace",
+    "NormedCommRing.toNormedRing",
+    "NormedCommRing.toSeminormedCommRing",
+    "NormedDivisionRing.toNormMulClass",
+    "NormedField.toNormedCommRing",
+    "NormedField.toNormedDivisionRing",
+    "NormedSpace.toModule",
+    "Not",
+    "OMA.S_arxiv_2607_15741.RingAt",
+    "OMA.S_arxiv_2607_15741.powerRelations",
+    "OfNat.ofNat",
+    "One.toOfNat1",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Order.add_one_le_iff._simp_1",
+    "Order.lt_add_one_iff._simp_1",
+    "Order.lt_one_iff._simp_1",
+    "Order.lt_two_iff._simp_1",
+    "PartialOrder",
+    "PartialOrder.toPreorder",
+    "Pi.Function.module",
+    "Pi.addCommMonoid",
+    "Pi.finite",
+    "Pi.instAdd",
+    "Pi.instFintype",
+    "Pi.instSubsingleton",
+    "Pi.single",
+    "Pi.single_eq_of_ne",
+    "Pi.single_eq_same",
+    "Pi.unique",
+    "Polynomial",
+    "Polynomial.C",
+    "Polynomial.C_mul_X_pow_eq_monomial",
+    "Polynomial.IsRoot",
+    "Polynomial.Monic",
+    "Polynomial.Monic.coeff_natDegree",
+    "Polynomial.Monic.finite_quotient",
+    "Polynomial.Monic.pow",
+    "Polynomial.X",
+    "Polynomial.X_dvd_iff",
+    "Polynomial.X_mul_divX_add",
+    "Polynomial.X_pow_dvd_iff",
+    "Polynomial.X_pow_sub_C_ne_zero",
+    "Polynomial.aeval",
+    "Polynomial.aeval_X",
+    "Polynomial.aeval_def",
+    "Polynomial.algebraOfAlgebra",
+    "Polynomial.charZero",
+    "Polynomial.coeff",
+    "Polynomial.coeff_C",
+    "Polynomial.coeff_C_mul",
+    "Polynomial.coeff_C_mul_X",
+    "Polynomial.coeff_C_succ",
+    "Polynomial.coeff_C_zero",
+    "Polynomial.coeff_X_mul",
+    "Polynomial.coeff_X_one",
+    "Polynomial.coeff_X_pow_mul'",
+    "Polynomial.coeff_X_zero",
+    "Polynomial.coeff_add",
+    "Polynomial.coeff_divX",
+    "Polynomial.coeff_eq_zero_of_natDegree_lt",
+    "Polynomial.coeff_map",
+    "Polynomial.coeff_monomial",
+    "Polynomial.coeff_mul",
+    "Polynomial.coeff_mul_add_eq_of_natDegree_le",
+    "Polynomial.coeff_mul_natCast",
+    "Polynomial.coeff_natCast_mul",
+    "Polynomial.coeff_neg",
+    "Polynomial.coeff_one",
+    "Polynomial.coeff_one_zero",
+    "Polynomial.coeff_smul",
+    "Polynomial.coeff_sub",
+    "Polynomial.coeff_zero",
+    "Polynomial.commRing",
+    "Polynomial.commSemiring",
+    "Polynomial.constantCoeff",
+    "Polynomial.degree",
+    "Polynomial.degree_X_pow_sub_C",
+    "Polynomial.degree_eq_natDegree",
+    "Polynomial.degree_le_natDegree",
+    "Polynomial.degree_map",
+    "Polynomial.degree_mod_lt",
+    "Polynomial.derivative",
+    "Polynomial.derivative_X",
+    "Polynomial.derivative_X_pow_succ",
+    "Polynomial.derivative_sub",
+    "Polynomial.divByMonic",
+    "Polynomial.divX",
+    "Polynomial.eval",
+    "Polynomial.evalRingHom",
+    "Polynomial.eval_C",
+    "Polynomial.eval_X",
+    "Polynomial.eval_add",
+    "Polynomial.eval_eq_sum",
+    "Polynomial.eval_finsetSum",
+    "Polynomial.eval_map",
+    "Polynomial.eval_mul",
+    "Polynomial.eval_natCast",
+    "Polynomial.eval_one",
+    "Polynomial.eval_pow",
+    "Polynomial.eval_sub",
+    "Polynomial.eval₂",
+    "Polynomial.eval₂RingHom",
+    "Polynomial.eval₂_C",
+    "Polynomial.eval₂_X",
+    "Polynomial.eval₂_X_pow",
+    "Polynomial.eval₂_add",
+    "Polynomial.eval₂_eq_eval_map",
+    "Polynomial.eval₂_monomial",
+    "Polynomial.eval₂_mul",
+    "Polynomial.eval₂_one",
+    "Polynomial.eval₂_pow",
+    "Polynomial.eval₂_sub",
+    "Polynomial.finsetSum_coeff",
+    "Polynomial.induction_on'",
+    "Polynomial.instAdd",
+    "Polynomial.instCharP",
+    "Polynomial.instDecidableEq",
+    "Polynomial.instDiv",
+    "Polynomial.instEuclideanDomain",
+    "Polynomial.instIntCast",
+    "Polynomial.instIsDomainOfIsCancelAdd",
+    "Polynomial.instMod",
+    "Polynomial.instMul",
+    "Polynomial.instNatCast",
+    "Polynomial.instNeg",
+    "Polynomial.instNoZeroDivisors",
+    "Polynomial.instOne",
+    "Polynomial.instSub",
+    "Polynomial.instZero",
+    "Polynomial.isUnit_iff_degree_eq_zero",
+    "Polynomial.map",
+    "Polynomial.mapRingHom",
+    "Polynomial.map_X",
+    "Polynomial.map_add",
+    "Polynomial.map_injective",
+    "Polynomial.map_intCast",
+    "Polynomial.map_mul",
+    "Polynomial.map_ne_zero_iff",
+    "Polynomial.map_one",
+    "Polynomial.map_pow",
+    "Polynomial.map_sub",
+    "Polynomial.map_zero",
+    "Polynomial.mem_roots",
+    "Polynomial.mem_support_iff._simp_1",
+    "Polynomial.modByMonic",
+    "Polynomial.modByMonic_eq_sub_mul_div",
+    "Polynomial.module",
+    "Polynomial.monic_X_pow_sub_C",
+    "Polynomial.monomial",
+    "Polynomial.monomial_mul_monomial",
+    "Polynomial.monomial_zero_right",
+    "Polynomial.mul_coeff_one",
+    "Polynomial.mul_coeff_zero",
+    "Polynomial.natDegree",
+    "Polynomial.natDegree_C_mul_le",
+    "Polynomial.natDegree_X",
+    "Polynomial.natDegree_X_pow",
+    "Polynomial.natDegree_add_le",
+    "Polynomial.natDegree_intCast",
+    "Polynomial.natDegree_lt_iff_degree_lt",
+    "Polynomial.natDegree_map_eq_of_injective",
+    "Polynomial.natDegree_modByMonic_le",
+    "Polynomial.natDegree_mul",
+    "Polynomial.natDegree_mul_le",
+    "Polynomial.natDegree_natCast",
+    "Polynomial.natDegree_neg",
+    "Polynomial.natDegree_one",
+    "Polynomial.natDegree_pow",
+    "Polynomial.natDegree_pow_le",
+    "Polynomial.natDegree_pow_le_of_le",
+    "Polynomial.natDegree_sub_le",
+    "Polynomial.natDegree_sum_le_of_forall_le",
+    "Polynomial.notMem_support_iff",
+    "Polynomial.ring",
+    "Polynomial.roots",
+    "Polynomial.semiring",
+    "Polynomial.smulZeroClass",
+    "Polynomial.sum",
+    "Polynomial.sum_fin",
+    "Polynomial.sum_modByMonic_coeff",
+    "Polynomial.sum_monomial_eq",
+    "Polynomial.support",
+    "Polynomial.support_add",
+    "Polynomial.support_monomial",
+    "Polynomial.support_neg",
+    "Polynomial.taylor",
+    "Polynomial.taylorAlgHom",
+    "Polynomial.taylor_X",
+    "Polynomial.taylor_coeff_one",
+    "Polynomial.taylor_coeff_zero",
+    "PosMulReflectLE.toPosMulReflectLT",
+    "PosMulStrictMono.toPosMulReflectLE",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.casesOn",
+    "Prod.exists._simp_1",
+    "Prod.ext",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.snd",
+    "RCLike.toNormedAlgebra",
+    "Rat",
+    "Rat.addCommGroup",
+    "Rat.addCommMonoid",
+    "Rat.addCommSemigroup",
+    "Rat.addGroup",
+    "Rat.addMonoid",
+    "Rat.commGroupWithZero",
+    "Rat.commRing",
+    "Rat.commSemiring",
+    "Rat.instAdd",
+    "Rat.instAddLeftMono",
+    "Rat.instCharZero",
+    "Rat.instDecidableLe",
+    "Rat.instDiv",
+    "Rat.instDivisionRing",
+    "Rat.instField",
+    "Rat.instFloorRing",
+    "Rat.instIntCast",
+    "Rat.instIsOrderedAddMonoid",
+    "Rat.instIsStrictOrderedRing",
+    "Rat.instLE",
+    "Rat.instLT",
+    "Rat.instLattice",
+    "Rat.instMul",
+    "Rat.instNatCast",
+    "Rat.instNeg",
+    "Rat.instNormedField",
+    "Rat.instOfNat",
+    "Rat.instPartialOrder",
+    "Rat.instPosMulMono",
+    "Rat.instPreorder",
+    "Rat.instStarOrderedRing",
+    "Rat.instStarRing",
+    "Rat.instSub",
+    "Rat.instZeroLEOneClass",
+    "Rat.isFractionRing",
+    "Rat.linearOrder",
+    "Rat.nontrivial",
+    "Rat.semiring",
+    "Real",
+    "Real.commRing",
+    "Real.instAdd",
+    "Real.instAddCommGroup",
+    "Real.instAddCommMonoid",
+    "Real.instAddCommSemigroup",
+    "Real.instAddGroup",
+    "Real.instAddLeftCancelSemigroup",
+    "Real.instAddMonoid",
+    "Real.instArchimedean",
+    "Real.instCommSemiring",
+    "Real.instDivInvMonoid",
+    "Real.instField",
+    "Real.instFloorRing",
+    "Real.instIsOrderedAddMonoid",
+    "Real.instIsOrderedRing",
+    "Real.instIsStrictOrderedRing",
+    "Real.instLE",
+    "Real.instLT",
+    "Real.instMax",
+    "Real.instMonoid",
+    "Real.instMonoidWithZero",
+    "Real.instMul",
+    "Real.instNatCast",
+    "Real.instNontrivial",
+    "Real.instOne",
+    "Real.instPreorder",
+    "Real.instRing",
+    "Real.instSemigroup",
+    "Real.instStarOrderedRing",
+    "Real.instSub",
+    "Real.instZero",
+    "Real.instZeroLEOneClass",
+    "Real.lattice",
+    "Real.linearOrder",
+    "Real.log",
+    "Real.log_le_log",
+    "Real.log_le_sub_one_of_pos",
+    "Real.log_mul",
+    "Real.log_nonneg",
+    "Real.log_pos",
+    "Real.log_pow",
+    "Real.log_zero",
+    "Real.partialOrder",
+    "Real.semiring",
+    "Right.add_pos_of_nonneg_of_pos",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toIntAlgebra",
+    "Ring.toSemiring",
+    "RingHom",
+    "RingHom.comp",
+    "RingHom.id",
+    "RingHom.instFunLike",
+    "RingHom.instRingHomClass",
+    "RingHom.ker",
+    "RingHom.mapMatrix",
+    "RingHom.map_det",
+    "RingHom.map_pow",
+    "RingHomClass.toAddMonoidHomClass",
+    "RingHomClass.toMonoidWithZeroHomClass",
+    "RingHomClass.toNonUnitalRingHomClass",
+    "RingHomInvPair",
+    "RingHomInvPair.ids",
+    "SMulZeroClass.toSMul",
+    "Semifield.toCommGroupWithZero",
+    "Semifield.toDivisionSemiring",
+    "Semigroup",
+    "Semigroup.toMul",
+    "SemigroupWithZero.toMulZeroClass",
+    "SemigroupWithZero.toSemigroup",
+    "SemilatticeInf.toPartialOrder",
+    "SemilatticeSup.toPartialOrder",
+    "SemilinearEquivClass.instSemilinearMapClass",
+    "SemilinearMapClass.distribMulActionSemiHomClass",
+    "SemilinearMapClass.toAddHomClass",
+    "SemilinearMapClass.toMulActionSemiHomClass",
+    "SeminormedCommRing.toNonUnitalSeminormedCommRing",
+    "SeminormedCommRing.toSeminormedRing",
+    "Semiring",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toModule",
+    "Semiring.toMonoid",
+    "Semiring.toMonoidWithZero",
+    "Semiring.toNonAssocSemiring",
+    "Semiring.toNonUnitalSemiring",
+    "Set",
+    "Set.Elem",
+    "Set.ext",
+    "Set.instInsert",
+    "Set.instLE",
+    "Set.instMembership",
+    "Set.instSingletonSet",
+    "Set.mem_insert",
+    "Set.mem_insert_iff",
+    "Set.mem_insert_iff._simp_1",
+    "Set.mem_insert_of_mem",
+    "Set.mem_range._simp_1",
+    "Set.mem_range_self",
+    "Set.mem_singleton",
+    "Set.mem_singleton_iff",
+    "Set.mem_singleton_iff._simp_1",
+    "Set.ncard",
+    "Set.preimage",
+    "Set.range",
+    "Set.singleton_subset_iff",
+    "SetLike.coe",
+    "SetLike.instMembership",
+    "Singleton.singleton",
+    "StarOrderedRing.toExistsAddOfLE",
+    "StarOrderedRing.toIsOrderedRing",
+    "Std.le_refl._simp_1",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toNeg",
+    "SubNegMonoid.toSub",
+    "SubNegMonoid.toZSMul",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubNegZeroMonoid.toSubNegMonoid",
+    "Submodule",
+    "Submodule.IsPrincipal.principal",
+    "Submodule.Quotient.addCommGroup",
+    "Submodule.Quotient.addCommMonoid",
+    "Submodule.Quotient.addMonoid",
+    "Submodule.Quotient.instZeroQuotient",
+    "Submodule.Quotient.module'",
+    "Submodule.decidableEq",
+    "Submodule.instBot",
+    "Submodule.instOrderTop",
+    "Submodule.instPartialOrder",
+    "Submodule.instTop",
+    "Submodule.mem_span_triple",
+    "Submodule.mem_top",
+    "Submodule.setLike",
+    "Submodule.span",
+    "Submodule.span_eq_bot._simp_1",
+    "Submonoid",
+    "Submonoid.instSetLike",
+    "Submonoid.smul",
+    "Subsingleton.elim",
+    "SubtractionCommMonoid.toAddCommMonoid",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Subtype",
+    "Subtype.casesOn",
+    "Subtype.ext",
+    "Subtype.finite",
+    "Subtype.mk",
+    "Subtype.property",
+    "Subtype.val",
+    "Sum",
+    "Sum.casesOn",
+    "Sum.elim",
+    "Sum.inl",
+    "Sum.inr",
+    "Top.top",
+    "Trans.trans",
+    "True",
+    "True.intro",
+    "Union.union",
+    "Units",
+    "Units.instInv",
+    "Units.instMulOneClass",
+    "Units.instSMul",
+    "Units.instSMulZeroClass",
+    "Units.mul_inv",
+    "Units.val",
+    "WithBot",
+    "WithBot.addLeftMono",
+    "WithBot.addMonoidWithOne",
+    "WithBot.charZero",
+    "WithBot.instNatCast",
+    "WithBot.instPartialOrder",
+    "WithBot.instPreorder",
+    "WithBot.zero",
+    "WithBot.zeroLEOneClass",
+    "ZSMul.toSMul",
+    "Zero",
+    "Zero.ofOfNat0",
+    "Zero.toOfNat0",
+    "abs",
+    "abs_le",
+    "abs_mul",
+    "abs_nonneg",
+    "abs_of_nonneg",
+    "addRightReflectLE_of_addLeftReflectLE",
+    "add_comm",
+    "add_le_add_left",
+    "add_le_add_right",
+    "add_mul",
+    "add_nonneg",
+    "add_pos'",
+    "add_pos_iff._simp_1",
+    "add_pow",
+    "add_sub_cancel_right",
+    "add_zero",
+    "and_imp._simp_1",
+    "and_self",
+    "binderNameHint",
+    "cast",
+    "congr",
+    "congrArg",
+    "congrArg₂",
+    "congrFun",
+    "congrFun'",
+    "congr_arg",
+    "congr_arg₂",
+    "contravariant_lt_of_covariant_le",
+    "covariant_swap_add_of_covariant_add",
+    "descPochhammer",
+    "descPochhammer_eval_eq_descFactorial",
+    "descPochhammer_natDegree",
+    "dite",
+    "div_le_iff₀",
+    "div_nonneg",
+    "div_one",
+    "div_pos",
+    "dvd_mul_right",
+    "eq_false",
+    "eq_false_of_decide",
+    "eq_intCast",
+    "eq_of_heq",
+    "eq_self",
+    "eq_true",
+    "even_two_mul",
+    "exists_const._simp_1",
+    "exists_const_iff._simp_1",
+    "exists_nat_gt",
+    "false_or",
+    "forall_apply_eq_imp_iff._simp_1",
+    "forall_congr",
+    "funext",
+    "ge_iff_le._simp_1",
+    "geom_sum_mul",
+    "id",
+    "if_neg",
+    "if_pos",
+    "iff_self",
+    "imp_self._simp_1",
+    "implies_congr",
+    "implies_true",
+    "inferInstance",
+    "instAddNat",
+    "instCommCStarAlgebraComplex",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqFin",
+    "instDecidableEqNat",
+    "instDecidableEqProd",
+    "instDecidableEqRat",
+    "instDecidableEqSum",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instFintypeProd",
+    "instFintypeSum",
+    "instHAdd",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSMul",
+    "instHSub",
+    "instIsCancelMulZero",
+    "instIsDedekindFiniteMonoid",
+    "instIsEmptyFalse",
+    "instIsLeftCancelAddOfAddLeftReflectLE",
+    "instIsRightCancelAddOfAddRightReflectLE",
+    "instLENat",
+    "instLTNat",
+    "instLatticeInt",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instNatCastNat",
+    "instNatPowNat",
+    "instNeZeroNatHAdd_1",
+    "instNonemptyOfInhabited",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instPowNat",
+    "instReflLe",
+    "instSMulOfMul",
+    "instStarRingReal",
+    "instSubNat",
+    "instSubsingletonDecidable",
+    "instTransEq",
+    "instTransEq_1",
+    "instTransLE",
+    "isReduced_of_noZeroDivisors",
+    "isUnit_iff_exists_inv",
+    "isUnit_one._simp_2",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "ite_mul",
+    "le_abs_self",
+    "le_add_iff_nonneg_right._simp_1",
+    "le_div_iff₀",
+    "le_max_left",
+    "le_max_right",
+    "le_of_le_of_eq",
+    "le_of_lt",
+    "le_of_not_gt",
+    "le_refl",
+    "le_rfl",
+    "le_trans",
+    "lt_add_iff_pos_right._simp_1",
+    "lt_of_le_of_lt",
+    "lt_of_lt_of_le",
+    "lt_of_not_ge",
+    "map_add",
+    "map_intCast",
+    "map_mul",
+    "map_natCast",
+    "map_one",
+    "map_pow",
+    "map_smul",
+    "map_sub",
+    "map_sum",
+    "max_le",
+    "mem_nonZeroDivisors_of_ne_zero",
+    "monic_descPochhammer",
+    "mul_assoc",
+    "mul_comm",
+    "mul_eq_mul_right_iff._simp_1",
+    "mul_eq_zero._simp_1",
+    "mul_le_mul",
+    "mul_le_mul_iff_left₀._simp_1",
+    "mul_le_mul_iff_of_pos_left",
+    "mul_le_mul_iff_right₀._simp_1",
+    "mul_le_mul_of_nonneg_left",
+    "mul_le_mul_of_nonneg_right",
+    "mul_ne_zero",
+    "mul_neg",
+    "mul_neg_of_neg_of_pos",
+    "mul_nonneg",
+    "mul_one",
+    "mul_pos",
+    "mul_pos_iff_of_pos_left._simp_1",
+    "mul_pow",
+    "mul_smul_comm",
+    "ne_of_gt",
+    "neg_add_cancel",
+    "neg_eq_zero",
+    "neg_inj._simp_1",
+    "neg_neg_of_pos",
+    "neg_zero",
+    "noConfusion_of_Nat",
+    "nonZeroDivisors",
+    "nonZeroDivisors.ne_zero",
+    "normedAlgebraRat",
+    "not_le._simp_1",
+    "not_lt_of_ge",
+    "not_true_eq_false",
+    "nsmul_eq_mul",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_mul",
+    "one_ne_zero",
+    "one_ne_zero._simp_1",
+    "one_pow",
+    "or_false",
+    "or_true",
+    "outParam",
+    "pow_add",
+    "pow_mul",
+    "pow_ne_zero",
+    "pow_one",
+    "pow_pos",
+    "pow_succ",
+    "pow_two",
+    "pow_zero",
+    "propext",
+    "rfl",
+    "semigroupDvd",
+    "smul_eq_mul",
+    "sq_nonneg",
+    "sub_dvd_pow_sub_pow",
+    "sub_eq_add_neg",
+    "sub_eq_zero",
+    "sub_eq_zero_of_eq",
+    "sub_left_inj._simp_1",
+    "sub_mul",
+    "sub_neg_eq_add",
+    "sub_self",
+    "sub_zero",
+    "sup_of_le_left",
+    "top_unique",
+    "true_and",
+    "true_or",
+    "zero_add",
+    "zero_div",
+    "zero_dvd_iff",
+    "zero_le._simp_1",
+    "zero_pow",
+    "zero_sub",
+    "zsmul_eq_mul"
+  ]
+}
