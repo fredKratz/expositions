@@ -1,0 +1,29 @@
+{
+  "id": "arxiv-2610.07442",
+  "upstream": {
+    "repo": "lefttosolve2/open-math-agents",
+    "commit": "e07a26f03004842bfd2ae5576ab3244055998bb6"
+  },
+  "proofPath": "proofs/arxiv-2610.07442.lean",
+  "statementPath": "statements/arxiv-2610.07442.lean",
+  "verdict": {
+    "status": "confirmed",
+    "pr": 82382,
+    "reviewed": "2026-12-13",
+    "evidence": [
+      "https://arxiv.org/abs/2610.07442",
+      "https://arxiv.org/html/2610.07442",
+      "https://export.arxiv.org/api/query?search_query=all:%22alternating%20sign%20rectangles%22&max_results=20",
+      "https://arxiv.org/pdf/2610.07442"
+    ],
+    "note": "Conjecture 4.5 of Hoengesberg, Konvalinka and Linusson gives a closed form for S^{312}_{r,k,d}, the number of r x k alternating sign rectangles with d nonempty rows that extendably avoid 312, valid for all d <= r, k. The formula is sum_{i=1}^d 2^{i-1} C(k,i)(C(r-2,d-i) - 2C(r-2,d-i-2)) + C(r,d) + sum_{i>=0} C_{2i} C(r-1+2i,d-1-2i) + 2 sum_{i=1}^d (-1)^i C(r,d-i). The paper proves it only on diagonal slices. The Lean statement encodes the paper's definitions faithfully. Rows and columns have prefix sums in {0,1}, so the entries lie in {-1,0,1}, alternate and begin with 1, and every nonempty row also sums to 1. Extendable avoidance means the matrix is the top-left corner of some n x n ASM with no 1s at (a,z), (b,x), (c,y) for a<b<c and x<y<z, the paper's 312 convention M_{i1,j_pi(1)} = ... = 1. d counts the nonempty rows. The right-hand side is the paper's formula, with binomials of negative lower index read as 0. The only differences are the edge cases r = 0 or k = 0, which the paper excludes; the statement also covers them, and the formula is correct there. The 5,675-line proof (no sorry, axioms or native_decide) is a full combinatorial argument. It formalizes the first-column decomposition behind the paper's recurrences (Proposition 4.2, Proposition 4.3, Theorem 4.4), with large Schroeder numbers handled through their power series, and shows that F satisfies the same recurrences and base cases. Novelty search: the paper has only v1, and arXiv and web searches for alternating sign rectangles and the 312 closed form found no later proof (part II of the series is about classical avoidance). No earlier proof found as of this review; corrections welcome."
+  },
+  "license": "Apache-2.0",
+  "fields": [
+    "Combinatorics"
+  ],
+  "attention": {
+    "fame": 32,
+    "source": "arXiv abstracts (not formalized)"
+  }
+}
