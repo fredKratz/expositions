@@ -1,0 +1,31 @@
+{
+  "id": "oeis-a395261",
+  "upstream": {
+    "repo": "lefttosolve2/open-math-agents",
+    "commit": "cf3589ed0f6cba95b940d82bb84d2254df71242b"
+  },
+  "proofPath": "proofs/oeis-a395261.lean",
+  "statementPath": "statements/oeis-a395261.lean",
+  "verdict": {
+    "status": "confirmed",
+    "pr": 276045,
+    "reviewed": "2026-12-13",
+    "evidence": [
+      "https://oeis.org/A395261",
+      "https://oeis.org/A000293",
+      "https://arxiv.org/abs/1406.5605",
+      "https://arxiv.org/abs/2609.03034",
+      "https://arxiv.org/abs/2208.02113",
+      "https://arxiv.org/abs/2303.14397"
+    ],
+    "note": "The OEIS entry A395261 (self-convolution of the solid-partition numbers A000293) conjectures that log a(n) ~ 2^(1/4) * C_3 * n^(3/4), where C_3 is the constant with log A000293(n) ~ C_3 * n^(3/4); the existence of C_3 itself is taken for granted there. The Lean statement asks for strictly more: a constant C > 0 such that log p_3(n)/n^(3/4) tends to C and log a(n)/n^(3/4) tends to 2^(1/4)*C. Here p_3(n) is defined as the number of n-element lower sets of Fin 4 -> Fin n under the pointwise order, which is exactly the number of four-dimensional Ferrers diagrams of size n (every such set fits in the box, since a point with coordinate j forces j+1 points), i.e. A000293 (1, 1, 4, 10, ...), and a(n) is the literal convolution sum; the exponent is the real number 3/4. No numerical value of C is asserted, which matches the conjecture (1.822 is only a Monte Carlo estimate). The proof (PR #276045, about 2,600 lines, no sorry, axioms or native_decide) proves the existence and positivity of the limit for solid partitions directly, by a multiscale regularity argument on monotone three-dimensional height functions, an amplification argument across scales and a separate bound for the mass outside a large box, and then derives the convolution limit by a standard max-over-splits argument. The existence of lim n^(-3/4) log p_3(n) is itself open: Dai, Prymak, Shadrin, Temlyakov and Tikhonov (arXiv:2208.02113) point out that earlier claims that Bhatia, Prasad and Arora proved it are mistaken (only two-sided bounds are known), and Mondal (arXiv:2609.03034, Sep 2026) states that it is not yet rigorously proven for d >= 3 and works under the assumption that the limit exists. arXiv searches (solid partitions, higher-dimensional partitions, multidimensional partitions) and web searches found no proof of the limit or of the convolution conjecture. No earlier proof found as of this review; corrections welcome. [third-pass arbiter agreed with one earlier pass]"
+  },
+  "license": "Apache-2.0",
+  "fields": [
+    "Combinatorics"
+  ],
+  "attention": {
+    "fame": 20,
+    "source": "OEIS conjectures (not formalized)"
+  }
+}
