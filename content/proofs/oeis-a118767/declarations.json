@@ -1,0 +1,1248 @@
+{
+  "proofId": "oeis-a118767",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "A118767Proof.Best",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → Prop",
+      "deps": []
+    },
+    {
+      "id": "A118767Proof.Covered",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Prop",
+      "deps": [
+        "A118767Proof.landing",
+        "A118767Proof.ord"
+      ]
+    },
+    {
+      "id": "A118767Proof.Filled",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → Prop",
+      "deps": [
+        "A118767Proof.Reached"
+      ]
+    },
+    {
+      "id": "A118767Proof.Reached",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → Prop",
+      "deps": [
+        "A118767Proof.Covered",
+        "A118767Proof.landing",
+        "A118767Proof.ord"
+      ]
+    },
+    {
+      "id": "A118767Proof.Run",
+      "kind": "def",
+      "statement": "ℕ → (ℕ → Prop) → Prop",
+      "deps": [
+        "A118767Proof.Seen"
+      ]
+    },
+    {
+      "id": "A118767Proof.Seen",
+      "kind": "def",
+      "statement": "(ℕ → ℕ) → ℕ → ℕ → Prop",
+      "deps": []
+    },
+    {
+      "id": "A118767Proof.advance",
+      "kind": "theorem",
+      "statement": "∀ {s : ℕ},\n  0 < s →\n    s < 10000020 →\n      Run (10 * (s - 1) + lastDigit s) (Covered s) → Run (10 * (s + 1 - 1) + lastDigit (s + 1)) (Covered (s + 1))",
+      "deps": [
+        "A118767Proof.Covered",
+        "A118767Proof.Filled",
+        "A118767Proof.Reached",
+        "A118767Proof.Run",
+        "A118767Proof.digit_lt",
+        "A118767Proof.greater_prior",
+        "A118767Proof.grow_block",
+        "A118767Proof.landing",
+        "A118767Proof.lastDigit",
+        "A118767Proof.not_last_prior",
+        "A118767Proof.ord",
+        "A118767Proof.p",
+        "A118767Proof.reached_digit",
+        "A118767Proof.run_chain",
+        "A118767Proof.run_congr",
+        "A118767Proof.run_fill"
+      ]
+    },
+    {
+      "id": "A118767Proof.append_parts",
+      "kind": "theorem",
+      "statement": "∀ {l r u v : List ℕ}, l.length = r.length → l ++ u = r ++ v → l = r ∧ u = v",
+      "deps": []
+    },
+    {
+      "id": "A118767Proof.append_step",
+      "kind": "theorem",
+      "statement": "∀ {n y : ℕ} {a : ℕ → ℕ},\n  GreedyPrefix a n →\n    ¬Seen a n y →\n      OneEdit (decimalDigits (a n)) (decimalDigits y) →\n        (∀ z < y, OneEdit (decimalDigits (a n)) (decimalDigits z) → Seen a n z) →\n          ∃ b, GreedyPrefix b (n + 1) ∧ b (n + 1) = y ∧ ∀ (z : ℕ), Seen b (n + 1) z ↔ Seen a n z ∨ z = y",
+      "deps": [
+        "A118767Proof.Seen"
+      ]
+    },
+    {
+      "id": "A118767Proof.best_down",
+      "kind": "theorem",
+      "statement": "∀ {s j : ℕ}, 0 < s → s < 100000000 → j < ord s → Best (landing s (j + 1)) (10 * s) (landing s j)",
+      "deps": [
+        "A118767Proof.Best",
+        "A118767Proof.best_replace",
+        "A118767Proof.digit_lt",
+        "A118767Proof.landing",
+        "A118767Proof.lastDigit",
+        "A118767Proof.ord",
+        "A118767Proof.ord_dvd",
+        "A118767Proof.p",
+        "A118767Proof.p_pos",
+        "A118767Proof.p_succ"
+      ]
+    },
+    {
+      "id": "A118767Proof.best_first",
+      "kind": "theorem",
+      "statement": "∀ {s : ℕ}, 0 < s → s < 100000000 → Best (10 * (s - 1) + lastDigit s) (10 * s) (landing s (ord s))",
+      "deps": [
+        "A118767Proof.Best",
+        "A118767Proof.best_insert",
+        "A118767Proof.best_replace",
+        "A118767Proof.digit_lt",
+        "A118767Proof.landing",
+        "A118767Proof.lastDigit",
+        "A118767Proof.ord",
+        "A118767Proof.ord_quot",
+        "A118767Proof.ord_repr",
+        "A118767Proof.p",
+        "A118767Proof.p_dvd",
+        "A118767Proof.p_pos",
+        "A118767Proof.p_succ",
+        "A118767Proof.pos_of_mod_ne_zero",
+        "A118767Proof.previous_repr"
+      ]
+    },
+    {
+      "id": "A118767Proof.best_insert",
+      "kind": "theorem",
+      "statement": "∀ {j r : ℕ}, r < p j → Best (r + p j * 9) (p (j + 1)) (p (j + 1) + (r + p j * 9))",
+      "deps": [
+        "A118767Proof.Best",
+        "A118767Proof.low",
+        "A118767Proof.low_len",
+        "A118767Proof.p",
+        "A118767Proof.p_pos",
+        "A118767Proof.p_succ",
+        "A118767Proof.word",
+        "A118767Proof.word_inj",
+        "A118767Proof.word_pad",
+        "A118767Proof.word_pos"
+      ]
+    },
+    {
+      "id": "A118767Proof.best_replace",
+      "kind": "theorem",
+      "statement": "∀ {j r a d e : ℕ},\n  r < p j →\n    d < 10 →\n      e < 10 →\n        d ≠ e →\n          0 < d + 10 * a → 0 < e + 10 * a → Best (r + p j * (d + 10 * a)) (p j * (e + 10 * a)) (r + p j * (e + 10 * a))",
+      "deps": [
+        "A118767Proof.Best",
+        "A118767Proof.low",
+        "A118767Proof.low_inj",
+        "A118767Proof.low_len",
+        "A118767Proof.p",
+        "A118767Proof.replace_edit",
+        "A118767Proof.substWord",
+        "A118767Proof.subst_of_edit",
+        "A118767Proof.subst_split",
+        "A118767Proof.word",
+        "A118767Proof.word_pad"
+      ]
+    },
+    {
+      "id": "A118767Proof.block_edit",
+      "kind": "theorem",
+      "statement": "∀ {t d e : ℕ}, d < 10 → e < 10 → d ≠ e → OneEdit (decimalDigits (10 * t + d)) (decimalDigits (10 * t + e))",
+      "deps": [
+        "A118767Proof.replace_edit",
+        "A118767Proof.word",
+        "A118767Proof.word_units"
+      ]
+    },
+    {
+      "id": "A118767Proof.digit_lower",
+      "kind": "theorem",
+      "statement": "∀ {s j : ℕ}, 0 < s → s < 100000000 → j < ord s → p j < s ∧ lastDigit (s - p j) = 9 - j",
+      "deps": [
+        "A118767Proof.digit_of_repr",
+        "A118767Proof.lastDigit",
+        "A118767Proof.ord",
+        "A118767Proof.ord_dvd",
+        "A118767Proof.p",
+        "A118767Proof.p_pos",
+        "A118767Proof.p_succ",
+        "A118767Proof.previous_repr"
+      ]
+    },
+    {
+      "id": "A118767Proof.digit_lt",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ), lastDigit s < 10",
+      "deps": [
+        "A118767Proof.lastDigit",
+        "A118767Proof.ord",
+        "A118767Proof.p"
+      ]
+    },
+    {
+      "id": "A118767Proof.digit_of_repr",
+      "kind": "theorem",
+      "statement": "∀ {s j q : ℕ}, 0 < s → s < 100000000 → s = p j * q → q % 10 ≠ 0 → lastDigit s = 9 - j - if q % 2 = 0 then 1 else 0",
+      "deps": [
+        "A118767Proof.lastDigit",
+        "A118767Proof.ord",
+        "A118767Proof.ord_of_repr",
+        "A118767Proof.p",
+        "A118767Proof.p_pos"
+      ]
+    },
+    {
+      "id": "A118767Proof.digit_top",
+      "kind": "theorem",
+      "statement": "∀ {s : ℕ},\n  0 < s →\n    s < 100000000 →\n      p (ord s) < s →\n        lastDigit (s - p (ord s)) ≤ 9 - ord s ∧ (lastDigit (s - p (ord s)) = 9 - ord s ↔ s / p (ord s) % 2 = 0)",
+      "deps": [
+        "A118767Proof.digit_of_repr",
+        "A118767Proof.lastDigit",
+        "A118767Proof.ord",
+        "A118767Proof.ord_dvd",
+        "A118767Proof.ord_le",
+        "A118767Proof.ord_quot",
+        "A118767Proof.ord_repr",
+        "A118767Proof.p",
+        "A118767Proof.p_succ",
+        "A118767Proof.pos_of_mod_ne_zero",
+        "A118767Proof.previous_repr"
+      ]
+    },
+    {
+      "id": "A118767Proof.digits_pad",
+      "kind": "theorem",
+      "statement": "∀ (j : ℕ) {r q : ℕ}, r < p j → 0 < q → Nat.digits 10 (r + p j * q) = low j r ++ Nat.digits 10 q",
+      "deps": [
+        "A118767Proof.low",
+        "A118767Proof.p",
+        "A118767Proof.p_pos",
+        "A118767Proof.p_succ"
+      ]
+    },
+    {
+      "id": "A118767Proof.extras",
+      "kind": "def",
+      "statement": "Finset ℕ",
+      "deps": []
+    },
+    {
+      "id": "A118767Proof.extras_landing",
+      "kind": "theorem",
+      "statement": "∀ {j : ℕ}, 2 ≤ j → j ≤ 7 → landing 10000000 j ∈ extras",
+      "deps": [
+        "A118767Proof.extras",
+        "A118767Proof.landing"
+      ]
+    },
+    {
+      "id": "A118767Proof.far_landing",
+      "kind": "theorem",
+      "statement": "∀ {r j : ℕ}, 0 < r → r < 10000020 → j ≤ ord r → 100000200 ≤ landing r j → r = 10000000 ∧ 2 ≤ j ∧ j ≤ 7",
+      "deps": [
+        "A118767Proof.digit_lt",
+        "A118767Proof.landing",
+        "A118767Proof.lastDigit",
+        "A118767Proof.ord",
+        "A118767Proof.ord_dvd",
+        "A118767Proof.ord_le",
+        "A118767Proof.p"
+      ]
+    },
+    {
+      "id": "A118767Proof.filled_succ",
+      "kind": "theorem",
+      "statement": "∀ (s d z : ℕ), Filled s (d + 1) z ↔ Filled s d z ∨ z = 10 * s + d",
+      "deps": [
+        "A118767Proof.Filled",
+        "A118767Proof.Reached"
+      ]
+    },
+    {
+      "id": "A118767Proof.finalExtras",
+      "kind": "def",
+      "statement": "Finset ℕ",
+      "deps": [
+        "A118767Proof.extras"
+      ]
+    },
+    {
+      "id": "A118767Proof.final_covered",
+      "kind": "theorem",
+      "statement": "∀ (x : ℕ), Covered 10000020 x ↔ x < 100000200 ∨ x ∈ extras",
+      "deps": [
+        "A118767Proof.Covered",
+        "A118767Proof.extras",
+        "A118767Proof.extras_landing",
+        "A118767Proof.far_landing",
+        "A118767Proof.landing",
+        "A118767Proof.ord"
+      ]
+    },
+    {
+      "id": "A118767Proof.final_index",
+      "kind": "theorem",
+      "statement": "∀ {a : ℕ → ℕ} {n : ℕ}, GreedyPrefix a n → (∀ (x : ℕ), Seen a n x ↔ Reached 10000020 0 x) → n = 100000207",
+      "deps": [
+        "A118767Proof.Reached",
+        "A118767Proof.Seen",
+        "A118767Proof.finalExtras",
+        "A118767Proof.final_reached",
+        "A118767Proof.prefix_inj"
+      ]
+    },
+    {
+      "id": "A118767Proof.final_reached",
+      "kind": "theorem",
+      "statement": "∀ (x : ℕ), Reached 10000020 0 x ↔ x ∈ Finset.range 100000200 ∪ finalExtras",
+      "deps": [
+        "A118767Proof.Covered",
+        "A118767Proof.Reached",
+        "A118767Proof.extras",
+        "A118767Proof.finalExtras",
+        "A118767Proof.final_covered",
+        "A118767Proof.landing",
+        "A118767Proof.ord"
+      ]
+    },
+    {
+      "id": "A118767Proof.greater_prior",
+      "kind": "theorem",
+      "statement": "∀ {s d : ℕ}, 0 < s → s < 100000000 → d < 10 → lastDigit s < d → ∃ j ≤ ord s, p j < s ∧ lastDigit (s - p j) = d",
+      "deps": [
+        "A118767Proof.digit_lower",
+        "A118767Proof.digit_top",
+        "A118767Proof.lastDigit",
+        "A118767Proof.ord",
+        "A118767Proof.ord_le",
+        "A118767Proof.ord_quot",
+        "A118767Proof.ord_repr",
+        "A118767Proof.p",
+        "A118767Proof.p_pos",
+        "A118767Proof.pos_of_mod_ne_zero"
+      ]
+    },
+    {
+      "id": "A118767Proof.grow",
+      "kind": "theorem",
+      "statement": "∀ {x y : ℕ} {V W : ℕ → Prop},\n  Run x V →\n    ¬V y →\n      OneEdit (decimalDigits x) (decimalDigits y) →\n        (∀ z < y, OneEdit (decimalDigits x) (decimalDigits z) → V z) → (∀ (z : ℕ), W z ↔ V z ∨ z = y) → Run y W",
+      "deps": [
+        "A118767Proof.Run",
+        "A118767Proof.Seen",
+        "A118767Proof.append_step"
+      ]
+    },
+    {
+      "id": "A118767Proof.grow_best",
+      "kind": "theorem",
+      "statement": "∀ {x m y : ℕ} {V W : ℕ → Prop}, Run x V → ¬V y → Best x m y → (∀ z < m, V z) → (∀ (z : ℕ), W z ↔ V z ∨ z = y) → Run y W",
+      "deps": [
+        "A118767Proof.Best",
+        "A118767Proof.Run",
+        "A118767Proof.grow"
+      ]
+    },
+    {
+      "id": "A118767Proof.grow_block",
+      "kind": "theorem",
+      "statement": "∀ {s d x : ℕ},\n  d < 10 →\n    10 * s ≤ x → x < 10 * s + 10 → Run x (Filled s d) → ¬Filled s d (10 * s + d) → Run (10 * s + d) (Filled s (d + 1))",
+      "deps": [
+        "A118767Proof.Covered",
+        "A118767Proof.Filled",
+        "A118767Proof.Reached",
+        "A118767Proof.Run",
+        "A118767Proof.Seen",
+        "A118767Proof.block_edit",
+        "A118767Proof.filled_succ",
+        "A118767Proof.grow",
+        "A118767Proof.landing",
+        "A118767Proof.ord"
+      ]
+    },
+    {
+      "id": "A118767Proof.landing",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": [
+        "A118767Proof.lastDigit",
+        "A118767Proof.p"
+      ]
+    },
+    {
+      "id": "A118767Proof.landing_eq",
+      "kind": "theorem",
+      "statement": "∀ {s j t d : ℕ}, d < 10 → 10 * t + d = landing s j → s + p j = t + 1 ∧ lastDigit s = d",
+      "deps": [
+        "A118767Proof.digit_lt",
+        "A118767Proof.landing",
+        "A118767Proof.lastDigit",
+        "A118767Proof.p",
+        "A118767Proof.p_pos"
+      ]
+    },
+    {
+      "id": "A118767Proof.landing_inj",
+      "kind": "theorem",
+      "statement": "∀ {s r i j : ℕ},\n  0 < s → 0 < r → s ≤ 10000020 → r ≤ 10000020 → i ≤ ord s → j ≤ ord r → landing s i = landing r j → s = r ∧ i = j",
+      "deps": [
+        "A118767Proof.digit_lt",
+        "A118767Proof.landing",
+        "A118767Proof.lastDigit",
+        "A118767Proof.ord",
+        "A118767Proof.ord_dvd",
+        "A118767Proof.ord_le",
+        "A118767Proof.p",
+        "A118767Proof.p_dvd",
+        "A118767Proof.p_pos",
+        "A118767Proof.prior_lt"
+      ]
+    },
+    {
+      "id": "A118767Proof.landing_new",
+      "kind": "theorem",
+      "statement": "∀ {s j : ℕ}, 0 < s → s ≤ 10000020 → j ≤ ord s → ¬Covered s (landing s j)",
+      "deps": [
+        "A118767Proof.Covered",
+        "A118767Proof.landing",
+        "A118767Proof.landing_inj",
+        "A118767Proof.lastDigit",
+        "A118767Proof.ord",
+        "A118767Proof.p",
+        "A118767Proof.p_pos"
+      ]
+    },
+    {
+      "id": "A118767Proof.lastDigit",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "A118767Proof.ord",
+        "A118767Proof.p"
+      ]
+    },
+    {
+      "id": "A118767Proof.low",
+      "kind": "def",
+      "statement": "ℕ → ℕ → List ℕ",
+      "deps": []
+    },
+    {
+      "id": "A118767Proof.low_inj",
+      "kind": "theorem",
+      "statement": "∀ {j r t : ℕ}, r < p j → t < p j → low j r = low j t → r = t",
+      "deps": [
+        "A118767Proof.low",
+        "A118767Proof.p",
+        "A118767Proof.word",
+        "A118767Proof.word_inj",
+        "A118767Proof.word_pad"
+      ]
+    },
+    {
+      "id": "A118767Proof.low_len",
+      "kind": "theorem",
+      "statement": "∀ (j n : ℕ), (low j n).length = j",
+      "deps": [
+        "A118767Proof.low"
+      ]
+    },
+    {
+      "id": "A118767Proof.not_last_prior",
+      "kind": "theorem",
+      "statement": "∀ {s j : ℕ}, 0 < s → s < 100000000 → j ≤ ord s → p j < s → lastDigit (s - p j) ≠ lastDigit s",
+      "deps": [
+        "A118767Proof.digit_lower",
+        "A118767Proof.digit_top",
+        "A118767Proof.lastDigit",
+        "A118767Proof.ord",
+        "A118767Proof.ord_le",
+        "A118767Proof.p"
+      ]
+    },
+    {
+      "id": "A118767Proof.ord",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "A118767Proof.ord_dvd",
+      "kind": "theorem",
+      "statement": "∀ {s j : ℕ}, 0 < s → s < 100000000 → (p j ∣ s ↔ j ≤ ord s)",
+      "deps": [
+        "A118767Proof.ord",
+        "A118767Proof.ord_info",
+        "A118767Proof.p",
+        "A118767Proof.p_dvd"
+      ]
+    },
+    {
+      "id": "A118767Proof.ord_info",
+      "kind": "theorem",
+      "statement": "∀ {s : ℕ}, 0 < s → s < 100000000 → p (ord s) ∣ s ∧ ¬p (ord s + 1) ∣ s",
+      "deps": [
+        "A118767Proof.ord",
+        "A118767Proof.p"
+      ]
+    },
+    {
+      "id": "A118767Proof.ord_le",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ), ord s ≤ 7",
+      "deps": [
+        "A118767Proof.ord"
+      ]
+    },
+    {
+      "id": "A118767Proof.ord_of_repr",
+      "kind": "theorem",
+      "statement": "∀ {s j q : ℕ}, 0 < s → s < 100000000 → s = p j * q → q % 10 ≠ 0 → ord s = j",
+      "deps": [
+        "A118767Proof.ord",
+        "A118767Proof.ord_dvd",
+        "A118767Proof.p",
+        "A118767Proof.p_pos",
+        "A118767Proof.p_succ"
+      ]
+    },
+    {
+      "id": "A118767Proof.ord_quot",
+      "kind": "theorem",
+      "statement": "∀ {s : ℕ}, 0 < s → s < 100000000 → s / p (ord s) % 10 ≠ 0",
+      "deps": [
+        "A118767Proof.ord",
+        "A118767Proof.ord_info",
+        "A118767Proof.ord_repr",
+        "A118767Proof.p",
+        "A118767Proof.p_succ"
+      ]
+    },
+    {
+      "id": "A118767Proof.ord_repr",
+      "kind": "theorem",
+      "statement": "∀ {s : ℕ}, 0 < s → s < 100000000 → s = p (ord s) * (s / p (ord s))",
+      "deps": [
+        "A118767Proof.ord",
+        "A118767Proof.ord_info",
+        "A118767Proof.p"
+      ]
+    },
+    {
+      "id": "A118767Proof.p",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "A118767Proof.p_dvd",
+      "kind": "theorem",
+      "statement": "∀ {i j : ℕ}, i ≤ j → p i ∣ p j",
+      "deps": [
+        "A118767Proof.p"
+      ]
+    },
+    {
+      "id": "A118767Proof.p_pos",
+      "kind": "theorem",
+      "statement": "∀ (j : ℕ), 0 < p j",
+      "deps": [
+        "A118767Proof.p"
+      ]
+    },
+    {
+      "id": "A118767Proof.p_succ",
+      "kind": "theorem",
+      "statement": "∀ (j : ℕ), p (j + 1) = 10 * p j",
+      "deps": [
+        "A118767Proof.p"
+      ]
+    },
+    {
+      "id": "A118767Proof.pos_of_mod_ne_zero",
+      "kind": "theorem",
+      "statement": "∀ {q : ℕ}, q % 10 ≠ 0 → 0 < q",
+      "deps": []
+    },
+    {
+      "id": "A118767Proof.prefix_inj",
+      "kind": "theorem",
+      "statement": "∀ {a : ℕ → ℕ} {n i j : ℕ}, GreedyPrefix a n → i ≤ n → j ≤ n → a i = a j → i = j",
+      "deps": []
+    },
+    {
+      "id": "A118767Proof.previous_repr",
+      "kind": "theorem",
+      "statement": "∀ {s j q : ℕ}, s = p j * q → 0 < q → s - p j = p j * (q - 1)",
+      "deps": [
+        "A118767Proof.p"
+      ]
+    },
+    {
+      "id": "A118767Proof.prior_lt",
+      "kind": "theorem",
+      "statement": "∀ {s i j : ℕ}, 0 < s → s < 100000000 → i < j → j ≤ ord s → p j < s → lastDigit (s - p j) < lastDigit (s - p i)",
+      "deps": [
+        "A118767Proof.digit_lower",
+        "A118767Proof.digit_top",
+        "A118767Proof.lastDigit",
+        "A118767Proof.ord",
+        "A118767Proof.ord_le",
+        "A118767Proof.p"
+      ]
+    },
+    {
+      "id": "A118767Proof.reached_digit",
+      "kind": "theorem",
+      "statement": "∀ {s d : ℕ},\n  0 < s →\n    s ≤ 10000020 → d < 10 → (Reached s 0 (10 * s + d) ↔ ∃ j ≤ ord (s + 1), p j < s + 1 ∧ lastDigit (s + 1 - p j) = d)",
+      "deps": [
+        "A118767Proof.Covered",
+        "A118767Proof.Reached",
+        "A118767Proof.landing",
+        "A118767Proof.landing_eq",
+        "A118767Proof.lastDigit",
+        "A118767Proof.ord",
+        "A118767Proof.ord_dvd",
+        "A118767Proof.p",
+        "A118767Proof.p_pos"
+      ]
+    },
+    {
+      "id": "A118767Proof.replace_edit",
+      "kind": "theorem",
+      "statement": "∀ {x y d e : ℕ} {l w : List ℕ},\n  word x = l ++ d :: w → word y = l ++ e :: w → d ≠ e → OneEdit (decimalDigits x) (decimalDigits y)",
+      "deps": [
+        "A118767Proof.word"
+      ]
+    },
+    {
+      "id": "A118767Proof.run_chain",
+      "kind": "theorem",
+      "statement": "∀ {s j : ℕ},\n  0 < s → s ≤ 10000020 → Run (10 * (s - 1) + lastDigit s) (Covered s) → j ≤ ord s → Run (landing s j) (Reached s j)",
+      "deps": [
+        "A118767Proof.Covered",
+        "A118767Proof.Reached",
+        "A118767Proof.Run",
+        "A118767Proof.best_down",
+        "A118767Proof.best_first",
+        "A118767Proof.grow_best",
+        "A118767Proof.landing",
+        "A118767Proof.landing_inj",
+        "A118767Proof.landing_new",
+        "A118767Proof.lastDigit",
+        "A118767Proof.ord"
+      ]
+    },
+    {
+      "id": "A118767Proof.run_congr",
+      "kind": "theorem",
+      "statement": "∀ {x : ℕ} {V W : ℕ → Prop}, Run x V → (∀ (z : ℕ), W z ↔ V z) → Run x W",
+      "deps": [
+        "A118767Proof.Run",
+        "A118767Proof.Seen"
+      ]
+    },
+    {
+      "id": "A118767Proof.run_fill",
+      "kind": "theorem",
+      "statement": "∀ {s : ℕ}, Run (landing s 0) (Reached s 0) → ∀ {d : ℕ}, d ≤ 10 → ∃ x, 10 * s ≤ x ∧ x < 10 * s + 10 ∧ Run x (Filled s d)",
+      "deps": [
+        "A118767Proof.Filled",
+        "A118767Proof.Reached",
+        "A118767Proof.Run",
+        "A118767Proof.digit_lt",
+        "A118767Proof.filled_succ",
+        "A118767Proof.grow_block",
+        "A118767Proof.landing",
+        "A118767Proof.lastDigit",
+        "A118767Proof.p",
+        "A118767Proof.run_congr"
+      ]
+    },
+    {
+      "id": "A118767Proof.run_stages",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ), 0 < s → s ≤ 10000020 → Run (10 * (s - 1) + lastDigit s) (Covered s)",
+      "deps": [
+        "A118767Proof.Covered",
+        "A118767Proof.Run",
+        "A118767Proof.advance",
+        "A118767Proof.lastDigit",
+        "A118767Proof.run_start"
+      ]
+    },
+    {
+      "id": "A118767Proof.run_start",
+      "kind": "theorem",
+      "statement": "Run (10 * (1 - 1) + lastDigit 1) (Covered 1)",
+      "deps": [
+        "A118767Proof.Covered",
+        "A118767Proof.Run",
+        "A118767Proof.Seen",
+        "A118767Proof.block_edit",
+        "A118767Proof.landing",
+        "A118767Proof.lastDigit",
+        "A118767Proof.ord"
+      ]
+    },
+    {
+      "id": "A118767Proof.substWord",
+      "kind": "def",
+      "statement": "List ℕ → List ℕ → Prop",
+      "deps": []
+    },
+    {
+      "id": "A118767Proof.subst_here",
+      "kind": "theorem",
+      "statement": "∀ (l w : List ℕ) {d e : ℕ}, d ≠ e → substWord (l ++ d :: w) (l ++ e :: w)",
+      "deps": [
+        "A118767Proof.substWord"
+      ]
+    },
+    {
+      "id": "A118767Proof.subst_of_edit",
+      "kind": "theorem",
+      "statement": "∀ {x y : ℕ},\n  (word x).length = (word y).length → OneEdit (decimalDigits x) (decimalDigits y) → substWord (word x) (word y)",
+      "deps": [
+        "A118767Proof.substWord",
+        "A118767Proof.subst_here",
+        "A118767Proof.word"
+      ]
+    },
+    {
+      "id": "A118767Proof.subst_split",
+      "kind": "theorem",
+      "statement": "∀ {l r u v : List ℕ}, l.length = r.length → substWord (l ++ u) (r ++ v) → l = r ∨ u = v",
+      "deps": [
+        "A118767Proof.append_parts",
+        "A118767Proof.substWord"
+      ]
+    },
+    {
+      "id": "A118767Proof.word",
+      "kind": "def",
+      "statement": "ℕ → List ℕ",
+      "deps": []
+    },
+    {
+      "id": "A118767Proof.word_inj",
+      "kind": "theorem",
+      "statement": "∀ {x y : ℕ}, word x = word y → x = y",
+      "deps": [
+        "A118767Proof.word",
+        "A118767Proof.word_value"
+      ]
+    },
+    {
+      "id": "A118767Proof.word_pad",
+      "kind": "theorem",
+      "statement": "∀ (j : ℕ) {r q : ℕ}, r < p j → 0 < q → word (r + p j * q) = low j r ++ Nat.digits 10 q",
+      "deps": [
+        "A118767Proof.digits_pad",
+        "A118767Proof.low",
+        "A118767Proof.p",
+        "A118767Proof.p_pos",
+        "A118767Proof.word",
+        "A118767Proof.word_pos"
+      ]
+    },
+    {
+      "id": "A118767Proof.word_pos",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ}, n ≠ 0 → word n = Nat.digits 10 n",
+      "deps": [
+        "A118767Proof.word"
+      ]
+    },
+    {
+      "id": "A118767Proof.word_units",
+      "kind": "theorem",
+      "statement": "∀ (t d : ℕ), d < 10 → word (d + 10 * t) = d :: Nat.digits 10 t",
+      "deps": [
+        "A118767Proof.word",
+        "A118767Proof.word_pos"
+      ]
+    },
+    {
+      "id": "A118767Proof.word_value",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), Nat.ofDigits 10 (word n) = n",
+      "deps": [
+        "A118767Proof.word",
+        "A118767Proof.word_pos"
+      ]
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "∃ n, 10 ^ 8 < n ∧ ∃ a, GreedyPrefix a n ∧ a n = n",
+      "deps": [
+        "A118767Proof.Covered",
+        "A118767Proof.Reached",
+        "A118767Proof.Run",
+        "A118767Proof.Seen",
+        "A118767Proof.final_index",
+        "A118767Proof.landing",
+        "A118767Proof.lastDigit",
+        "A118767Proof.ord",
+        "A118767Proof.run_chain",
+        "A118767Proof.run_stages"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddSemigroup.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.false",
+    "Bool.true",
+    "Classical.byContradiction",
+    "Classical.propDecidable",
+    "CommSemiring.toSemiring",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "Decidable.of_not_not",
+    "DecidableEq",
+    "Disjoint",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "Dvd.dvd",
+    "Dvd.dvd.trans",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Finset",
+    "Finset.card",
+    "Finset.card_image_of_injOn",
+    "Finset.card_range",
+    "Finset.card_union_of_disjoint",
+    "Finset.decidableMem",
+    "Finset.disjoint_left",
+    "Finset.ext",
+    "Finset.image",
+    "Finset.instInsert",
+    "Finset.instOrderBot",
+    "Finset.instPartialOrder",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.instUnion",
+    "Finset.mem_image",
+    "Finset.mem_insert",
+    "Finset.mem_range",
+    "Finset.mem_singleton",
+    "Finset.mem_union",
+    "Finset.range",
+    "GT.gt",
+    "HAdd.hAdd",
+    "HAppend.hAppend",
+    "HDiv.hDiv",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSub.hSub",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.rfl",
+    "Iff.symm",
+    "Iff.trans",
+    "Insert.insert",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.decLt",
+    "Int.emod_def",
+    "Int.instAdd",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instMod",
+    "Int.instMul",
+    "Int.instNegInt",
+    "Int.instSub",
+    "Int.lt_mul_ediv_self_add",
+    "Int.mul_ediv_self_le",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_emod",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "IsLeast",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsStrictOrderedRing.toPosMulStrictMono",
+    "IsStrictOrderedRing.toZeroLEOneClass",
+    "LE.le",
+    "LE.le.trans",
+    "LE.le.trans_lt",
+    "LT.lt",
+    "LT.lt.trans",
+    "Lean.Data.AC.Context.eq_of_norm",
+    "Lean.Data.AC.Context.mk",
+    "Lean.Data.AC.Expr.op",
+    "Lean.Data.AC.Expr.var",
+    "Lean.Data.AC.Variable",
+    "Lean.Data.AC.Variable.mk",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.and_not_or_not_and_of_not_iff",
+    "Lean.Omega.Decidable.or_not_not_of_not_and",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_mul_nonneg",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.ofNat_sub_sub",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.and_not_not_of_not_or",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "List",
+    "List.append",
+    "List.append_assoc",
+    "List.below",
+    "List.brecOn",
+    "List.casesOn",
+    "List.cons",
+    "List.cons.inj",
+    "List.cons.injEq",
+    "List.cons_append",
+    "List.ctorIdx",
+    "List.decidableBAll",
+    "List.instAppend",
+    "List.length",
+    "List.length_append",
+    "List.length_eq_zero_iff._simp_1",
+    "List.length_reverse",
+    "List.nil",
+    "List.rec",
+    "List.reverse",
+    "List.reverse_append",
+    "List.reverse_cons",
+    "List.reverse_reverse",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit0",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit1",
+    "Mathlib.Meta.NormNum.IsNatPowT.run",
+    "Mathlib.Meta.NormNum.IsNatPowT.trans",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_le_false",
+    "Mathlib.Meta.NormNum.isNat_le_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.NormNum.isNat_pow",
+    "Mathlib.Meta.NormNum.natPow_one",
+    "Mathlib.Meta.NormNum.natPow_zero",
+    "Mathlib.Meta.Positivity.pos_of_isNat",
+    "Mathlib.Tactic.IntervalCases.of_le_left",
+    "Mathlib.Tactic.IntervalCases.of_le_right",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Membership.mem",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toZero",
+    "NPow.toPow",
+    "Nat",
+    "Nat.add_assoc",
+    "Nat.add_comm",
+    "Nat.add_eq_left._simp_1",
+    "Nat.add_eq_zero_iff._simp_1",
+    "Nat.add_left_cancel_iff._simp_1",
+    "Nat.add_right_cancel_iff._simp_1",
+    "Nat.below",
+    "Nat.ble",
+    "Nat.brecOn",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableExistsLE",
+    "Nat.decreasingInduction",
+    "Nat.digits",
+    "Nat.digits_add",
+    "Nat.digits_append_digits",
+    "Nat.digits_of_lt",
+    "Nat.div_mod_unique",
+    "Nat.dvd_add",
+    "Nat.dvd_iff_mod_eq_zero",
+    "Nat.dvd_of_mod_eq_zero",
+    "Nat.dvd_sub",
+    "Nat.ge_of_not_lt",
+    "Nat.hasNotBit",
+    "Nat.instAddCancelCommMonoid",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAssociativeHAdd",
+    "Nat.instAssociativeHMul",
+    "Nat.instCanonicallyOrderedAdd",
+    "Nat.instCharZero",
+    "Nat.instCommSemiring",
+    "Nat.instCommutativeHAdd",
+    "Nat.instCommutativeHMul",
+    "Nat.instDiv",
+    "Nat.instDvd",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instIsStrictOrderedRing",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMulOneClass",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNontrivial",
+    "Nat.instOne",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemigroup",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.instSuccAddOrder",
+    "Nat.land",
+    "Nat.le_antisymm",
+    "Nat.le_of_dvd",
+    "Nat.le_of_lt",
+    "Nat.le_of_not_lt",
+    "Nat.left_eq_add._simp_1",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.mod_add_div",
+    "Nat.mod_eq_zero_of_dvd",
+    "Nat.mod_lt",
+    "Nat.mul_add",
+    "Nat.mul_assoc",
+    "Nat.mul_comm",
+    "Nat.mul_div_cancel'",
+    "Nat.mul_dvd_mul_iff_left",
+    "Nat.mul_dvd_mul_left",
+    "Nat.mul_lt_mul_of_pos_left",
+    "Nat.mul_one",
+    "Nat.mul_pos",
+    "Nat.ne_of_beq_eq_false",
+    "Nat.ne_of_gt",
+    "Nat.ofDigits",
+    "Nat.ofDigits_digits",
+    "Nat.pos_of_ne_zero",
+    "Nat.pow",
+    "Nat.pow_dvd_pow",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.right_eq_add._simp_1",
+    "Nat.shiftRight",
+    "Nat.sub_le",
+    "Nat.sub_pos_of_lt",
+    "Nat.succ",
+    "Nat.succ.injEq",
+    "Nat.zero_add",
+    "Nat.zero_le",
+    "Ne",
+    "Neg.neg",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "Not",
+    "OMA.S_oeis_a118767.GreedyPrefix",
+    "OMA.S_oeis_a118767.OneEdit",
+    "OMA.S_oeis_a118767.decimalDigits",
+    "OfNat.ofNat",
+    "One.toOfNat1",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "Order.lt_one_iff._simp_1",
+    "PLift",
+    "PLift.up",
+    "PartialOrder.toPreorder",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Semiring.toMonoid",
+    "Semiring.toMonoidWithZero",
+    "Semiring.toNonAssocSemiring",
+    "Set",
+    "Set.instMembership",
+    "Set.ofPred",
+    "SetLike.coe",
+    "SetLike.instMembership",
+    "Singleton.singleton",
+    "StarOrderedRing.toIsOrderedRing",
+    "Std.Commutative",
+    "Std.IdempotentOp",
+    "Std.LawfulIdentity",
+    "Trans.trans",
+    "True",
+    "True.intro",
+    "Union.union",
+    "Zero.toOfNat0",
+    "add_tsub_cancel_right",
+    "add_zero",
+    "and_false",
+    "and_self",
+    "and_true",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "contravariant_lt_of_covariant_le",
+    "dite",
+    "dvd_refl",
+    "eq_false",
+    "eq_self",
+    "eq_true",
+    "funext",
+    "id",
+    "if_neg",
+    "if_pos",
+    "instAddNat",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqNat",
+    "instDecidableIff",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDistribOfSemiring",
+    "instHAdd",
+    "instHAppendOfAppend",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSub",
+    "instLENat",
+    "instLTNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instNatCastInt",
+    "instOfNat",
+    "instOfNatNat",
+    "instSubNat",
+    "instTransEq",
+    "instTransEq_1",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "le_antisymm",
+    "le_of_le_of_eq",
+    "le_rfl",
+    "lowerBounds",
+    "lt_trichotomy",
+    "mul_one",
+    "not_false",
+    "not_le._simp_1",
+    "not_lt._simp_1",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_mul",
+    "one_ne_zero._simp_1",
+    "or_congr",
+    "pow_pos",
+    "pow_succ",
+    "pow_zero",
+    "propext",
+    "rfl",
+    "tsub_self",
+    "tsub_zero",
+    "zero_add"
+  ]
+}
