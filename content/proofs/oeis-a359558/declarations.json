@@ -1,0 +1,657 @@
+{
+  "proofId": "oeis-a359558",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.S_oeis_a359558.Proof.card_le",
+      "kind": "theorem",
+      "statement": "∀ (j m K : ℕ) (s : Finset (List ℕ)),\n  (∀ l ∈ s,\n      List.Pairwise (fun x1 x2 => x1 > x2) l ∧\n        l.length = j ∧ (∀ x ∈ l, x < K) ∧ (List.map OMA.S_oeis_a359558.weight l).sum = m) →\n    s.card ≤ OMA.S_oeis_a359558.Proof.cnt j m K",
+      "deps": [
+        "OMA.S_oeis_a359558.Proof.cnt",
+        "OMA.S_oeis_a359558.Proof.cnt_succ",
+        "OMA.S_oeis_a359558.Proof.g"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a359558.Proof.cnt",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a359558.Proof.cnt1_le",
+      "kind": "theorem",
+      "statement": "∀ (r t : ℕ), OMA.S_oeis_a359558.Proof.cnt 1 r t ≤ 1",
+      "deps": [
+        "OMA.S_oeis_a359558.Proof.cnt",
+        "OMA.S_oeis_a359558.Proof.g",
+        "OMA.S_oeis_a359558.Proof.g_zero",
+        "OMA.S_oeis_a359558.Proof.two_tops",
+        "OMA.S_oeis_a359558.Proof.w_lt"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a359558.Proof.cnt1_ne",
+      "kind": "theorem",
+      "statement": "∀ {r t : ℕ}, OMA.S_oeis_a359558.Proof.cnt 1 r t ≠ 0 → ∃ b < t, OMA.S_oeis_a359558.weight b = r",
+      "deps": [
+        "OMA.S_oeis_a359558.Proof.cnt",
+        "OMA.S_oeis_a359558.Proof.cnt_ne",
+        "OMA.S_oeis_a359558.Proof.g",
+        "OMA.S_oeis_a359558.Proof.g_zero"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a359558.Proof.cnt2_le",
+      "kind": "theorem",
+      "statement": "∀ (m K : ℕ), OMA.S_oeis_a359558.Proof.cnt 2 m K ≤ 1",
+      "deps": [
+        "OMA.S_oeis_a359558.Proof.cnt",
+        "OMA.S_oeis_a359558.Proof.cnt1_le",
+        "OMA.S_oeis_a359558.Proof.cnt1_ne",
+        "OMA.S_oeis_a359558.Proof.g",
+        "OMA.S_oeis_a359558.Proof.g_le",
+        "OMA.S_oeis_a359558.Proof.g_ne'",
+        "OMA.S_oeis_a359558.Proof.two_tops",
+        "OMA.S_oeis_a359558.Proof.w_le",
+        "OMA.S_oeis_a359558.Proof.w_pos",
+        "OMA.S_oeis_a359558.Proof.w_rec"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a359558.Proof.cnt2_ne",
+      "kind": "theorem",
+      "statement": "∀ {r t : ℕ},\n  OMA.S_oeis_a359558.Proof.cnt 2 r t ≠ 0 →\n    ∃ a < t, ∃ b < a, r = OMA.S_oeis_a359558.weight a + OMA.S_oeis_a359558.weight b",
+      "deps": [
+        "OMA.S_oeis_a359558.Proof.cnt",
+        "OMA.S_oeis_a359558.Proof.cnt1_ne",
+        "OMA.S_oeis_a359558.Proof.cnt_ne",
+        "OMA.S_oeis_a359558.Proof.g",
+        "OMA.S_oeis_a359558.Proof.g_ne'"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a359558.Proof.cnt3_fib",
+      "kind": "theorem",
+      "statement": "∀ (e K : ℕ), OMA.S_oeis_a359558.Proof.cnt 3 (OMA.S_oeis_a359558.weight (e + 1)) K ≤ 1",
+      "deps": [
+        "OMA.S_oeis_a359558.Proof.cnt",
+        "OMA.S_oeis_a359558.Proof.cnt2_le",
+        "OMA.S_oeis_a359558.Proof.cnt_zero",
+        "OMA.S_oeis_a359558.Proof.g",
+        "OMA.S_oeis_a359558.Proof.g_le",
+        "OMA.S_oeis_a359558.Proof.g_ne",
+        "OMA.S_oeis_a359558.Proof.one_top",
+        "OMA.S_oeis_a359558.Proof.w_le",
+        "OMA.S_oeis_a359558.Proof.w_lt"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a359558.Proof.cnt3_le",
+      "kind": "theorem",
+      "statement": "∀ (m K : ℕ), OMA.S_oeis_a359558.Proof.cnt 3 m K ≤ 2",
+      "deps": [
+        "OMA.S_oeis_a359558.Proof.cnt",
+        "OMA.S_oeis_a359558.Proof.cnt2_le",
+        "OMA.S_oeis_a359558.Proof.g",
+        "OMA.S_oeis_a359558.Proof.g_le",
+        "OMA.S_oeis_a359558.Proof.two_tops"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a359558.Proof.cnt4_le",
+      "kind": "theorem",
+      "statement": "∀ (m K : ℕ), OMA.S_oeis_a359558.Proof.cnt 4 m K ≤ 3",
+      "deps": [
+        "OMA.S_oeis_a359558.Proof.cnt",
+        "OMA.S_oeis_a359558.Proof.cnt2_le",
+        "OMA.S_oeis_a359558.Proof.cnt2_ne",
+        "OMA.S_oeis_a359558.Proof.cnt3_fib",
+        "OMA.S_oeis_a359558.Proof.cnt3_le",
+        "OMA.S_oeis_a359558.Proof.g",
+        "OMA.S_oeis_a359558.Proof.g_le",
+        "OMA.S_oeis_a359558.Proof.g_ne",
+        "OMA.S_oeis_a359558.Proof.g_ne'",
+        "OMA.S_oeis_a359558.Proof.pair_le",
+        "OMA.S_oeis_a359558.Proof.two_of_ge",
+        "OMA.S_oeis_a359558.Proof.two_tops",
+        "OMA.S_oeis_a359558.Proof.w_le",
+        "OMA.S_oeis_a359558.Proof.w_pos",
+        "OMA.S_oeis_a359558.Proof.w_rec"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a359558.Proof.cnt5_le",
+      "kind": "theorem",
+      "statement": "∀ (m K : ℕ), OMA.S_oeis_a359558.Proof.cnt 5 m K ≤ 6",
+      "deps": [
+        "OMA.S_oeis_a359558.Proof.cnt",
+        "OMA.S_oeis_a359558.Proof.cnt4_le",
+        "OMA.S_oeis_a359558.Proof.g",
+        "OMA.S_oeis_a359558.Proof.g_le",
+        "OMA.S_oeis_a359558.Proof.two_tops"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a359558.Proof.cnt_big",
+      "kind": "theorem",
+      "statement": "∀ (j m K : ℕ), OMA.S_oeis_a359558.weight (K + 1) ≤ m → OMA.S_oeis_a359558.Proof.cnt j m K = 0",
+      "deps": [
+        "OMA.S_oeis_a359558.Proof.cnt",
+        "OMA.S_oeis_a359558.Proof.cnt_succ",
+        "OMA.S_oeis_a359558.Proof.g",
+        "OMA.S_oeis_a359558.Proof.w_le",
+        "OMA.S_oeis_a359558.Proof.w_pos",
+        "OMA.S_oeis_a359558.Proof.w_rec"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a359558.Proof.cnt_ne",
+      "kind": "theorem",
+      "statement": "∀ {j m K : ℕ}, OMA.S_oeis_a359558.Proof.cnt (j + 1) m K ≠ 0 → ∃ t < K, OMA.S_oeis_a359558.Proof.g j m t ≠ 0",
+      "deps": [
+        "OMA.S_oeis_a359558.Proof.cnt",
+        "OMA.S_oeis_a359558.Proof.cnt_succ",
+        "OMA.S_oeis_a359558.Proof.g"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a359558.Proof.cnt_succ",
+      "kind": "theorem",
+      "statement": "∀ (j m K : ℕ), OMA.S_oeis_a359558.Proof.cnt (j + 1) m K = ∑ t ∈ Finset.range K, OMA.S_oeis_a359558.Proof.g j m t",
+      "deps": [
+        "OMA.S_oeis_a359558.Proof.cnt",
+        "OMA.S_oeis_a359558.Proof.g"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a359558.Proof.cnt_zero",
+      "kind": "theorem",
+      "statement": "∀ (j K : ℕ), OMA.S_oeis_a359558.Proof.cnt (j + 1) 0 K = 0",
+      "deps": [
+        "OMA.S_oeis_a359558.Proof.cnt",
+        "OMA.S_oeis_a359558.Proof.cnt_succ",
+        "OMA.S_oeis_a359558.Proof.g",
+        "OMA.S_oeis_a359558.Proof.w_pos"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a359558.Proof.g",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ",
+      "deps": [
+        "OMA.S_oeis_a359558.Proof.cnt"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a359558.Proof.g_le",
+      "kind": "theorem",
+      "statement": "∀ {j B : ℕ}, (∀ (m K : ℕ), OMA.S_oeis_a359558.Proof.cnt j m K ≤ B) → ∀ (m t : ℕ), OMA.S_oeis_a359558.Proof.g j m t ≤ B",
+      "deps": [
+        "OMA.S_oeis_a359558.Proof.cnt",
+        "OMA.S_oeis_a359558.Proof.g"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a359558.Proof.g_ne",
+      "kind": "theorem",
+      "statement": "∀ {j m t : ℕ},\n  OMA.S_oeis_a359558.Proof.g j m t ≠ 0 → OMA.S_oeis_a359558.weight t ≤ m ∧ m < OMA.S_oeis_a359558.weight (t + 2)",
+      "deps": [
+        "OMA.S_oeis_a359558.Proof.cnt",
+        "OMA.S_oeis_a359558.Proof.cnt_big",
+        "OMA.S_oeis_a359558.Proof.g",
+        "OMA.S_oeis_a359558.Proof.w_rec"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a359558.Proof.g_ne'",
+      "kind": "theorem",
+      "statement": "∀ {j m t : ℕ},\n  OMA.S_oeis_a359558.Proof.g j m t ≠ 0 →\n    OMA.S_oeis_a359558.weight t ≤ m ∧\n      OMA.S_oeis_a359558.Proof.cnt j (m - OMA.S_oeis_a359558.weight t) t ≠ 0 ∧\n        OMA.S_oeis_a359558.Proof.g j m t = OMA.S_oeis_a359558.Proof.cnt j (m - OMA.S_oeis_a359558.weight t) t",
+      "deps": [
+        "OMA.S_oeis_a359558.Proof.cnt",
+        "OMA.S_oeis_a359558.Proof.g"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a359558.Proof.g_zero",
+      "kind": "theorem",
+      "statement": "∀ (m t : ℕ), OMA.S_oeis_a359558.Proof.g 0 m t = if OMA.S_oeis_a359558.weight t = m then 1 else 0",
+      "deps": [
+        "OMA.S_oeis_a359558.Proof.g"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a359558.Proof.le_w",
+      "kind": "theorem",
+      "statement": "∀ (i : ℕ), i ≤ OMA.S_oeis_a359558.weight i",
+      "deps": [
+        "OMA.S_oeis_a359558.Proof.w_smono"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a359558.Proof.one_top",
+      "kind": "theorem",
+      "statement": "∀ (j m K s : ℕ),\n  (∀ (t : ℕ), OMA.S_oeis_a359558.Proof.g j m t ≠ 0 → t = s) →\n    OMA.S_oeis_a359558.Proof.cnt (j + 1) m K ≤ OMA.S_oeis_a359558.Proof.g j m s",
+      "deps": [
+        "OMA.S_oeis_a359558.Proof.cnt",
+        "OMA.S_oeis_a359558.Proof.cnt_succ",
+        "OMA.S_oeis_a359558.Proof.g"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a359558.Proof.pair_le",
+      "kind": "theorem",
+      "statement": "∀ {c d : ℕ}, d < c → OMA.S_oeis_a359558.weight c + OMA.S_oeis_a359558.weight d ≤ OMA.S_oeis_a359558.weight (c + 1)",
+      "deps": [
+        "OMA.S_oeis_a359558.Proof.w_le",
+        "OMA.S_oeis_a359558.Proof.w_rec"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a359558.Proof.solution_main",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (s : Finset (List ℕ)), (∀ l ∈ s, OMA.S_oeis_a359558.Represents n l) → s.card ≤ 6",
+      "deps": [
+        "OMA.S_oeis_a359558.Proof.card_le",
+        "OMA.S_oeis_a359558.Proof.cnt",
+        "OMA.S_oeis_a359558.Proof.cnt5_le",
+        "OMA.S_oeis_a359558.Proof.le_w"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a359558.Proof.tops_close",
+      "kind": "theorem",
+      "statement": "∀ {j m t t' : ℕ}, OMA.S_oeis_a359558.Proof.g j m t ≠ 0 → OMA.S_oeis_a359558.Proof.g j m t' ≠ 0 → t' ≤ t + 1",
+      "deps": [
+        "OMA.S_oeis_a359558.Proof.g",
+        "OMA.S_oeis_a359558.Proof.g_ne",
+        "OMA.S_oeis_a359558.Proof.w_le"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a359558.Proof.two_of_ge",
+      "kind": "theorem",
+      "statement": "∀ (j m K : ℕ),\n  (∀ (t : ℕ), OMA.S_oeis_a359558.Proof.g j m t ≤ 1) →\n    2 ≤ OMA.S_oeis_a359558.Proof.cnt (j + 1) m K →\n      ∃ t, t + 1 < K ∧ OMA.S_oeis_a359558.Proof.g j m t ≠ 0 ∧ OMA.S_oeis_a359558.Proof.g j m (t + 1) ≠ 0",
+      "deps": [
+        "OMA.S_oeis_a359558.Proof.cnt",
+        "OMA.S_oeis_a359558.Proof.cnt_succ",
+        "OMA.S_oeis_a359558.Proof.g",
+        "OMA.S_oeis_a359558.Proof.tops_close"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a359558.Proof.two_tops",
+      "kind": "theorem",
+      "statement": "∀ (j m K : ℕ),\n  ∃ u,\n    OMA.S_oeis_a359558.Proof.cnt (j + 1) m K ≤ OMA.S_oeis_a359558.Proof.g j m u + OMA.S_oeis_a359558.Proof.g j m (u + 1)",
+      "deps": [
+        "OMA.S_oeis_a359558.Proof.cnt",
+        "OMA.S_oeis_a359558.Proof.cnt_succ",
+        "OMA.S_oeis_a359558.Proof.g",
+        "OMA.S_oeis_a359558.Proof.tops_close"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a359558.Proof.w_inj",
+      "kind": "theorem",
+      "statement": "∀ {i j : ℕ}, OMA.S_oeis_a359558.weight i = OMA.S_oeis_a359558.weight j → i = j",
+      "deps": [
+        "OMA.S_oeis_a359558.Proof.w_smono"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a359558.Proof.w_le",
+      "kind": "theorem",
+      "statement": "∀ {i j : ℕ}, i ≤ j → OMA.S_oeis_a359558.weight i ≤ OMA.S_oeis_a359558.weight j",
+      "deps": [
+        "OMA.S_oeis_a359558.Proof.w_smono"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a359558.Proof.w_lt",
+      "kind": "theorem",
+      "statement": "∀ {i j : ℕ}, i < j → OMA.S_oeis_a359558.weight i < OMA.S_oeis_a359558.weight j",
+      "deps": [
+        "OMA.S_oeis_a359558.Proof.w_smono"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a359558.Proof.w_pos",
+      "kind": "theorem",
+      "statement": "∀ (i : ℕ), 1 ≤ OMA.S_oeis_a359558.weight i",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a359558.Proof.w_rec",
+      "kind": "theorem",
+      "statement": "∀ (i : ℕ), OMA.S_oeis_a359558.weight (i + 2) = OMA.S_oeis_a359558.weight (i + 1) + OMA.S_oeis_a359558.weight i",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a359558.Proof.w_smono",
+      "kind": "theorem",
+      "statement": "StrictMono OMA.S_oeis_a359558.weight",
+      "deps": []
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (s : Finset (List ℕ)), (∀ l ∈ s, OMA.S_oeis_a359558.Represents n l) → s.card ≤ 6",
+      "deps": [
+        "OMA.S_oeis_a359558.Proof.solution_main"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoid.toNSMul",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.true",
+    "CommSemiring.toSemiring",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "DecidableEq",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.casesOn",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Finset",
+    "Finset.Nonempty",
+    "Finset.card",
+    "Finset.card_eq_sum_card_fiberwise",
+    "Finset.card_eq_zero",
+    "Finset.card_image_of_injOn",
+    "Finset.card_le_card",
+    "Finset.card_singleton",
+    "Finset.coe_range",
+    "Finset.eq_empty_iff_forall_notMem",
+    "Finset.eq_empty_or_nonempty",
+    "Finset.exists_ne_zero_of_sum_ne_zero",
+    "Finset.filter",
+    "Finset.image",
+    "Finset.instEmptyCollection",
+    "Finset.instInsert",
+    "Finset.instPartialOrder",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.mem_filter",
+    "Finset.mem_image",
+    "Finset.mem_insert",
+    "Finset.mem_range",
+    "Finset.mem_singleton",
+    "Finset.min'",
+    "Finset.min'_le",
+    "Finset.min'_mem",
+    "Finset.one_lt_card",
+    "Finset.range",
+    "Finset.sum",
+    "Finset.sum_const",
+    "Finset.sum_eq_zero",
+    "Finset.sum_filter_ne_zero",
+    "Finset.sum_le_sum",
+    "Finset.sum_le_sum_of_subset",
+    "Finset.sum_pair",
+    "Finset.sum_singleton",
+    "GT.gt",
+    "HAdd.hAdd",
+    "HEq",
+    "HEq.refl",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSMul.hSMul",
+    "HSub.hSub",
+    "Iff.mp",
+    "Iff.mpr",
+    "Insert.insert",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.instAdd",
+    "Int.instLEInt",
+    "Int.instNegInt",
+    "Int.instSub",
+    "Int.natCast_add",
+    "Int.natCast_nonneg",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "LE.le",
+    "LE.le.trans",
+    "LT.lt",
+    "Lattice.toSemilatticeInf",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.and_not_not_of_not_or",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "List",
+    "List.Pairwise",
+    "List.casesOn",
+    "List.cons",
+    "List.eq_nil_of_length_eq_zero",
+    "List.headD",
+    "List.headD_eq_head?_getD",
+    "List.instMembership",
+    "List.le_sum_of_mem",
+    "List.length",
+    "List.map",
+    "List.map_cons",
+    "List.map_nil",
+    "List.mem_cons._simp_1",
+    "List.mem_map_of_mem",
+    "List.nil",
+    "List.pairwise_cons",
+    "List.sum",
+    "List.tail",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.atom_pf'",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Mathlib.Tactic.RingNF.add_assoc_rev",
+    "Mathlib.Tactic.RingNF.nat_rawCast_1",
+    "Membership.mem",
+    "Monoid.toNPow",
+    "MulZeroClass.toZero",
+    "NPow.toPow",
+    "NSMul.toSMul",
+    "Nat",
+    "Nat.add",
+    "Nat.add_right_cancel_iff._simp_1",
+    "Nat.below",
+    "Nat.brecOn",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.ctorIdx",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.eq_zero_or_pos",
+    "Nat.fib",
+    "Nat.fib_add_two",
+    "Nat.fib_add_two_strictMono",
+    "Nat.fib_pos",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCanonicallyOrderedAdd",
+    "Nat.instCommSemiring",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMonoid",
+    "Nat.instMulOneClass",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instTransLe",
+    "Nat.le_of_not_lt",
+    "Nat.le_zero",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.rawCast",
+    "Nat.sub_self",
+    "Nat.succ",
+    "Nat.zero",
+    "Nat.zero_le",
+    "Ne",
+    "Neg.neg",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "Not",
+    "OMA.S_oeis_a359558.Represents",
+    "OMA.S_oeis_a359558.weight",
+    "OfNat.ofNat",
+    "One.toOfNat1",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "PartialOrder.toPreorder",
+    "Preorder",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "SemilatticeInf.toPartialOrder",
+    "Semiring.toMonoid",
+    "Semiring.toNonAssocSemiring",
+    "Set",
+    "Set.Iio",
+    "Set.instMembership",
+    "Set.mem_Iio._simp_2",
+    "SetLike.coe",
+    "SetLike.instMembership",
+    "Singleton.singleton",
+    "Std.le_refl._simp_1",
+    "StrictMono",
+    "StrictMono.id_le",
+    "StrictMono.injective",
+    "StrictMono.monotone",
+    "Trans.trans",
+    "True",
+    "Zero.toOfNat0",
+    "absurd",
+    "add_zero",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "dite",
+    "eq_false",
+    "eq_self",
+    "eq_true",
+    "gt_iff_lt._simp_1",
+    "id",
+    "if_false",
+    "if_neg",
+    "if_pos",
+    "if_true",
+    "instAddNat",
+    "instDecidableEqBool",
+    "instDecidableEqList",
+    "instDecidableEqNat",
+    "instDecidableFalse",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDecidableTrue",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instHAdd",
+    "instHMul",
+    "instHPow",
+    "instHSMul",
+    "instHSub",
+    "instLENat",
+    "instLTNat",
+    "instMulZeroClassOfSemiring",
+    "instNatCastInt",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instReflLe",
+    "instSubNat",
+    "instTransEq_1",
+    "instWellFoundedLTNat",
+    "ite",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "le_of_le_of_eq",
+    "le_refl",
+    "mul_one",
+    "noConfusion_of_Nat",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "pow_one",
+    "propext",
+    "rfl",
+    "true_or",
+    "tsub_self",
+    "zero_add",
+    "zero_le._simp_1"
+  ]
+}

@@ -1,0 +1,4390 @@
+{
+  "proofId": "oeis-a358696",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "GridCut.boundary_connectivity",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} {β : Type u_2} (R : α → α → Prop) (S : β → β → Prop) (P : α → β → Prop),\n  (∀ (a : α), ∃ d b, Relation.EqvGen R a d ∧ P d b) →\n    ∀ (b c : β),\n      Relation.EqvGen (GridCut.joined R S P) (Sum.inr b) (Sum.inr c) ↔ Relation.EqvGen (GridCut.condensed R S P) b c",
+      "deps": [
+        "GridCut.condensed",
+        "GridCut.joined",
+        "GridCut.map_walk"
+      ]
+    },
+    {
+      "id": "GridCut.condensed",
+      "kind": "def",
+      "statement": "{α : Type u_1} → {β : Type u_2} → (α → α → Prop) → (β → β → Prop) → (α → β → Prop) → β → β → Prop",
+      "deps": []
+    },
+    {
+      "id": "GridCut.connected_iff",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} {β : Type u_2} (R : α → α → Prop) (S : β → β → Prop) (P : α → β → Prop),\n  (∀ (a : α), ∃ d b, Relation.EqvGen R a d ∧ P d b) →\n    ((∀ (z w : α ⊕ β), Relation.EqvGen (GridCut.joined R S P) z w) ↔\n      ∀ (b c : β), Relation.EqvGen (GridCut.condensed R S P) b c)",
+      "deps": [
+        "GridCut.boundary_connectivity",
+        "GridCut.condensed",
+        "GridCut.joined",
+        "GridCut.reaches_new"
+      ]
+    },
+    {
+      "id": "GridCut.joined",
+      "kind": "def",
+      "statement": "{α : Type u_1} → {β : Type u_2} → (α → α → Prop) → (β → β → Prop) → (α → β → Prop) → α ⊕ β → α ⊕ β → Prop",
+      "deps": []
+    },
+    {
+      "id": "GridCut.map_walk",
+      "kind": "theorem",
+      "statement": "∀ {X : Type u_3} {Y : Type u_4} {A : X → X → Prop} {B : Y → Y → Prop} (f : X → Y),\n  (∀ (x y : X), A x y → Relation.EqvGen B (f x) (f y)) →\n    ∀ {x y : X}, Relation.EqvGen A x y → Relation.EqvGen B (f x) (f y)",
+      "deps": []
+    },
+    {
+      "id": "GridCut.reaches_exits_iff",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} {β : Type u_2} (R : α → α → Prop) (S : β → β → Prop) (P : α → β → Prop),\n  (∀ (a : α), ∃ d b, Relation.EqvGen R a d ∧ P d b) →\n    ∀ (exit : β → Prop),\n      (∀ (z : α ⊕ β), ∃ b, exit b ∧ Relation.EqvGen (GridCut.joined R S P) z (Sum.inr b)) ↔\n        ∀ (c : β), ∃ b, exit b ∧ Relation.EqvGen (GridCut.condensed R S P) c b",
+      "deps": [
+        "GridCut.boundary_connectivity",
+        "GridCut.condensed",
+        "GridCut.joined",
+        "GridCut.reaches_new"
+      ]
+    },
+    {
+      "id": "GridCut.reaches_new",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} {β : Type u_2} (R : α → α → Prop) (S : β → β → Prop) (P : α → β → Prop),\n  (∀ (a : α), ∃ d b, Relation.EqvGen R a d ∧ P d b) →\n    ∀ (z : α ⊕ β), ∃ b, Relation.EqvGen (GridCut.joined R S P) z (Sum.inr b)",
+      "deps": [
+        "GridCut.joined",
+        "GridCut.map_walk"
+      ]
+    },
+    {
+      "id": "GridPrefix.CanCross",
+      "kind": "def",
+      "statement": "{V : Type u_1} → SimpleGraph V → (V → ℕ) → ℕ → Prop",
+      "deps": [
+        "GridPrefix.Column",
+        "GridPrefix.Prefix",
+        "GridPrefix.cross",
+        "GridPrefix.prefGraph"
+      ]
+    },
+    {
+      "id": "GridPrefix.Column",
+      "kind": "def",
+      "statement": "{V : Type u_1} → (V → ℕ) → ℕ → Type (max 0 u_1)",
+      "deps": []
+    },
+    {
+      "id": "GridPrefix.Nearest",
+      "kind": "def",
+      "statement": "{V : Type u_1} → SimpleGraph V → (V → ℕ) → Prop",
+      "deps": []
+    },
+    {
+      "id": "GridPrefix.Prefix",
+      "kind": "def",
+      "statement": "{V : Type u_1} → (V → ℕ) → ℕ → Type (max 0 u_1)",
+      "deps": []
+    },
+    {
+      "id": "GridPrefix.canCross_of_preconnected",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} (G : SimpleGraph V) (col : V → ℕ),\n  GridPrefix.Nearest G col → G.Preconnected → ∀ (k : ℕ), (∃ z, k ≤ col z) → GridPrefix.CanCross G col k",
+      "deps": [
+        "GridPrefix.CanCross",
+        "GridPrefix.Column",
+        "GridPrefix.Nearest",
+        "GridPrefix.Prefix",
+        "GridPrefix.cross",
+        "GridPrefix.prefGraph"
+      ]
+    },
+    {
+      "id": "GridPrefix.canCross_succ_iff",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} (G : SimpleGraph V) (col : V → ℕ),\n  GridPrefix.Nearest G col →\n    ∀ (k : ℕ), (∀ t ≤ k, GridPrefix.CanCross G col t) → (GridPrefix.CanCross G col (k + 1) ↔ GridPrefix.live G col k)",
+      "deps": [
+        "GridPrefix.CanCross",
+        "GridPrefix.Column",
+        "GridPrefix.Nearest",
+        "GridPrefix.Prefix",
+        "GridPrefix.cross",
+        "GridPrefix.frontier",
+        "GridPrefix.frontier_correct",
+        "GridPrefix.lastCol",
+        "GridPrefix.live",
+        "GridPrefix.prefGraph",
+        "GridPrefix.reaches_last"
+      ]
+    },
+    {
+      "id": "GridPrefix.condense_succ",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} (G : SimpleGraph V) (col : V → ℕ),\n  GridPrefix.Nearest G col →\n    ∀ (k : ℕ),\n      (∀ (a d : GridPrefix.Column col k),\n          Relation.EqvGen (GridPrefix.prefGraph G col (k + 1)).Adj (GridPrefix.lastCol a) (GridPrefix.lastCol d) ↔\n            GridPrefix.frontier G col k a d) →\n        ∀ (b c : GridPrefix.Column col (k + 1)),\n          GridCut.condensed (GridPrefix.prefGraph G col (k + 1)).Adj (GridPrefix.within G) (GridPrefix.cross G) b c ↔\n            GridPrefix.nextRelation G (GridPrefix.frontier G col k) b c",
+      "deps": [
+        "GridCut.condensed",
+        "GridPrefix.Column",
+        "GridPrefix.Nearest",
+        "GridPrefix.Prefix",
+        "GridPrefix.cross",
+        "GridPrefix.frontier",
+        "GridPrefix.lastCol",
+        "GridPrefix.nextRelation",
+        "GridPrefix.prefGraph",
+        "GridPrefix.within"
+      ]
+    },
+    {
+      "id": "GridPrefix.condense_zero",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} (G : SimpleGraph V) (col : V → ℕ) (b c : GridPrefix.Column col 0),\n  GridCut.condensed (GridPrefix.prefGraph G col 0).Adj (GridPrefix.within G) (GridPrefix.cross G) b c ↔\n    GridPrefix.within G b c",
+      "deps": [
+        "GridCut.condensed",
+        "GridPrefix.Column",
+        "GridPrefix.Prefix",
+        "GridPrefix.cross",
+        "GridPrefix.prefGraph",
+        "GridPrefix.within"
+      ]
+    },
+    {
+      "id": "GridPrefix.cross",
+      "kind": "def",
+      "statement": "{V : Type u_1} → SimpleGraph V → {col : V → ℕ} → {k : ℕ} → GridPrefix.Prefix col k → GridPrefix.Column col k → Prop",
+      "deps": [
+        "GridPrefix.Column",
+        "GridPrefix.Prefix"
+      ]
+    },
+    {
+      "id": "GridPrefix.cuts_iff_live",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} (G : SimpleGraph V) (col : V → ℕ),\n  GridPrefix.Nearest G col → ∀ (k : ℕ), (∀ t ≤ k, GridPrefix.CanCross G col t) ↔ ∀ t < k, GridPrefix.live G col t",
+      "deps": [
+        "GridPrefix.CanCross",
+        "GridPrefix.Column",
+        "GridPrefix.Nearest",
+        "GridPrefix.Prefix",
+        "GridPrefix.canCross_succ_iff",
+        "GridPrefix.cross",
+        "GridPrefix.live",
+        "GridPrefix.prefGraph"
+      ]
+    },
+    {
+      "id": "GridPrefix.eqv_equiv",
+      "kind": "theorem",
+      "statement": "∀ {X : Type u_2} {Y : Type u_3} {A : X → X → Prop} {B : Y → Y → Prop} (e : X ≃ Y),\n  (∀ (x y : X), A x y ↔ B (e x) (e y)) → ∀ (x y : X), Relation.EqvGen A x y ↔ Relation.EqvGen B (e x) (e y)",
+      "deps": [
+        "GridPrefix.map_eqv"
+      ]
+    },
+    {
+      "id": "GridPrefix.frontier",
+      "kind": "def",
+      "statement": "{V : Type u_1} → SimpleGraph V → (col : V → ℕ) → (k : ℕ) → GridPrefix.Column col k → GridPrefix.Column col k → Prop",
+      "deps": [
+        "GridPrefix.Column",
+        "GridPrefix.nextRelation",
+        "GridPrefix.within"
+      ]
+    },
+    {
+      "id": "GridPrefix.frontier_connected_graph",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} (G : SimpleGraph V) (col : V → ℕ),\n  GridPrefix.Nearest G col →\n    G.Preconnected →\n      ∀ (k : ℕ),\n        (∃ z, k ≤ col z) →\n          ∀ (b c : GridPrefix.Column col k),\n            GridPrefix.frontier G col k b c ↔\n              (GridPrefix.prefGraph G col (k + 1)).Reachable (GridPrefix.lastCol b) (GridPrefix.lastCol c)",
+      "deps": [
+        "GridPrefix.Column",
+        "GridPrefix.Nearest",
+        "GridPrefix.Prefix",
+        "GridPrefix.canCross_of_preconnected",
+        "GridPrefix.frontier",
+        "GridPrefix.frontier_reachable",
+        "GridPrefix.lastCol",
+        "GridPrefix.prefGraph"
+      ]
+    },
+    {
+      "id": "GridPrefix.frontier_correct",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} (G : SimpleGraph V) (col : V → ℕ),\n  GridPrefix.Nearest G col →\n    ∀ (k : ℕ),\n      (∀ t ≤ k, GridPrefix.CanCross G col t) →\n        ∀ (b c : GridPrefix.Column col k),\n          Relation.EqvGen (GridPrefix.prefGraph G col (k + 1)).Adj (GridPrefix.lastCol b) (GridPrefix.lastCol c) ↔\n            GridPrefix.frontier G col k b c",
+      "deps": [
+        "GridCut.condensed",
+        "GridPrefix.CanCross",
+        "GridPrefix.Column",
+        "GridPrefix.Nearest",
+        "GridPrefix.Prefix",
+        "GridPrefix.condense_succ",
+        "GridPrefix.condense_zero",
+        "GridPrefix.cross",
+        "GridPrefix.eqv_equiv",
+        "GridPrefix.frontier",
+        "GridPrefix.grow_boundary",
+        "GridPrefix.lastCol",
+        "GridPrefix.nextRelation",
+        "GridPrefix.prefGraph",
+        "GridPrefix.within"
+      ]
+    },
+    {
+      "id": "GridPrefix.frontier_reachable",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} (G : SimpleGraph V) (col : V → ℕ),\n  GridPrefix.Nearest G col →\n    ∀ (k : ℕ),\n      (∀ t ≤ k, GridPrefix.CanCross G col t) →\n        ∀ (b c : GridPrefix.Column col k),\n          GridPrefix.frontier G col k b c ↔\n            (GridPrefix.prefGraph G col (k + 1)).Reachable (GridPrefix.lastCol b) (GridPrefix.lastCol c)",
+      "deps": [
+        "GridPrefix.CanCross",
+        "GridPrefix.Column",
+        "GridPrefix.Nearest",
+        "GridPrefix.Prefix",
+        "GridPrefix.frontier",
+        "GridPrefix.frontier_correct",
+        "GridPrefix.lastCol",
+        "GridPrefix.prefGraph",
+        "GridPrefix.reachable_iff_eqv"
+      ]
+    },
+    {
+      "id": "GridPrefix.fullEquiv",
+      "kind": "def",
+      "statement": "{V : Type u_1} → (col : V → ℕ) → (k : ℕ) → (∀ (v : V), col v ≤ k) → GridPrefix.Prefix col (k + 1) ≃ V",
+      "deps": [
+        "GridPrefix.Prefix"
+      ]
+    },
+    {
+      "id": "GridPrefix.grow",
+      "kind": "def",
+      "statement": "{V : Type u_1} →\n  {col : V → ℕ} → (k : ℕ) → GridPrefix.Prefix col k ⊕ GridPrefix.Column col k ≃ GridPrefix.Prefix col (k + 1)",
+      "deps": [
+        "GridPrefix.Column",
+        "GridPrefix.Prefix",
+        "GridPrefix.lastCol"
+      ]
+    },
+    {
+      "id": "GridPrefix.grow_boundary",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} (G : SimpleGraph V) (col : V → ℕ) (k : ℕ),\n  GridPrefix.CanCross G col k →\n    ∀ (b c : GridPrefix.Column col k),\n      Relation.EqvGen (GridPrefix.prefGraph G col (k + 1)).Adj (GridPrefix.lastCol b) (GridPrefix.lastCol c) ↔\n        Relation.EqvGen\n          (GridCut.condensed (GridPrefix.prefGraph G col k).Adj (GridPrefix.within G) (GridPrefix.cross G)) b c",
+      "deps": [
+        "GridCut.boundary_connectivity",
+        "GridCut.condensed",
+        "GridCut.joined",
+        "GridPrefix.CanCross",
+        "GridPrefix.Column",
+        "GridPrefix.Prefix",
+        "GridPrefix.cross",
+        "GridPrefix.eqv_equiv",
+        "GridPrefix.grow",
+        "GridPrefix.grow_edge",
+        "GridPrefix.lastCol",
+        "GridPrefix.prefGraph",
+        "GridPrefix.within"
+      ]
+    },
+    {
+      "id": "GridPrefix.grow_edge",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} (G : SimpleGraph V) (col : V → ℕ) (k : ℕ) (x y : GridPrefix.Prefix col k ⊕ GridPrefix.Column col k),\n  GridCut.joined (GridPrefix.prefGraph G col k).Adj (GridPrefix.within G) (GridPrefix.cross G) x y ↔\n    (GridPrefix.prefGraph G col (k + 1)).Adj ((GridPrefix.grow k) x) ((GridPrefix.grow k) y)",
+      "deps": [
+        "GridCut.joined",
+        "GridPrefix.Column",
+        "GridPrefix.Prefix",
+        "GridPrefix.cross",
+        "GridPrefix.grow",
+        "GridPrefix.prefGraph",
+        "GridPrefix.within"
+      ]
+    },
+    {
+      "id": "GridPrefix.lastCol",
+      "kind": "def",
+      "statement": "{V : Type u_1} → {col : V → ℕ} → {k : ℕ} → GridPrefix.Column col k → GridPrefix.Prefix col (k + 1)",
+      "deps": [
+        "GridPrefix.Column",
+        "GridPrefix.Prefix"
+      ]
+    },
+    {
+      "id": "GridPrefix.live",
+      "kind": "def",
+      "statement": "{V : Type u_1} → SimpleGraph V → (V → ℕ) → ℕ → Prop",
+      "deps": [
+        "GridPrefix.Column",
+        "GridPrefix.frontier"
+      ]
+    },
+    {
+      "id": "GridPrefix.map_eqv",
+      "kind": "theorem",
+      "statement": "∀ {X : Type u_2} {Y : Type u_3} {A : X → X → Prop} {B : Y → Y → Prop} (f : X → Y),\n  (∀ (x y : X), A x y → B (f x) (f y)) → ∀ {x y : X}, Relation.EqvGen A x y → Relation.EqvGen B (f x) (f y)",
+      "deps": []
+    },
+    {
+      "id": "GridPrefix.nextRelation",
+      "kind": "def",
+      "statement": "{V : Type u_1} →\n  SimpleGraph V →\n    {col : V → ℕ} →\n      {k : ℕ} →\n        (GridPrefix.Column col k → GridPrefix.Column col k → Prop) →\n          GridPrefix.Column col (k + 1) → GridPrefix.Column col (k + 1) → Prop",
+      "deps": [
+        "GridPrefix.Column",
+        "GridPrefix.within"
+      ]
+    },
+    {
+      "id": "GridPrefix.preconnected_iff",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} (G : SimpleGraph V) (col : V → ℕ),\n  GridPrefix.Nearest G col →\n    ∀ (k : ℕ),\n      (∀ (x : V), col x ≤ k) →\n        Nonempty (GridPrefix.Column col k) →\n          (G.Preconnected ↔\n            (∀ t < k, GridPrefix.live G col t) ∧ ∀ (b c : GridPrefix.Column col k), GridPrefix.frontier G col k b c)",
+      "deps": [
+        "GridPrefix.CanCross",
+        "GridPrefix.Column",
+        "GridPrefix.Nearest",
+        "GridPrefix.Prefix",
+        "GridPrefix.canCross_of_preconnected",
+        "GridPrefix.cuts_iff_live",
+        "GridPrefix.eqv_equiv",
+        "GridPrefix.frontier",
+        "GridPrefix.frontier_correct",
+        "GridPrefix.fullEquiv",
+        "GridPrefix.lastCol",
+        "GridPrefix.live",
+        "GridPrefix.prefGraph",
+        "GridPrefix.reachable_iff_eqv",
+        "GridPrefix.reaches_last"
+      ]
+    },
+    {
+      "id": "GridPrefix.prefGraph",
+      "kind": "def",
+      "statement": "{V : Type u_1} → SimpleGraph V → (col : V → ℕ) → (k : ℕ) → SimpleGraph (GridPrefix.Prefix col k)",
+      "deps": [
+        "GridPrefix.Prefix"
+      ]
+    },
+    {
+      "id": "GridPrefix.reachable_iff_eqv",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} (G : SimpleGraph V) (v w : V), G.Reachable v w ↔ Relation.EqvGen G.Adj v w",
+      "deps": []
+    },
+    {
+      "id": "GridPrefix.reaches_last",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} (G : SimpleGraph V) (col : V → ℕ) (k : ℕ),\n  GridPrefix.CanCross G col k →\n    ∀ (z : GridPrefix.Prefix col (k + 1)),\n      ∃ b, Relation.EqvGen (GridPrefix.prefGraph G col (k + 1)).Adj z (GridPrefix.lastCol b)",
+      "deps": [
+        "GridCut.joined",
+        "GridCut.reaches_new",
+        "GridPrefix.CanCross",
+        "GridPrefix.Column",
+        "GridPrefix.Prefix",
+        "GridPrefix.cross",
+        "GridPrefix.eqv_equiv",
+        "GridPrefix.grow",
+        "GridPrefix.grow_edge",
+        "GridPrefix.lastCol",
+        "GridPrefix.prefGraph",
+        "GridPrefix.within"
+      ]
+    },
+    {
+      "id": "GridPrefix.within",
+      "kind": "def",
+      "statement": "{V : Type u_1} → SimpleGraph V → {col : V → ℕ} → {k : ℕ} → GridPrefix.Column col k → GridPrefix.Column col k → Prop",
+      "deps": [
+        "GridPrefix.Column"
+      ]
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  11 ≤ n →\n    OMA.S_oeis_a358696.a n =\n      6 * OMA.S_oeis_a358696.a (n - 1) + OMA.S_oeis_a358696.a (n - 2) - 20 * OMA.S_oeis_a358696.a (n - 3) +\n                  37 * OMA.S_oeis_a358696.a (n - 4) +\n                16 * OMA.S_oeis_a358696.a (n - 5) -\n              12 * OMA.S_oeis_a358696.a (n - 6) -\n            7 * OMA.S_oeis_a358696.a (n - 7) +\n          5 * OMA.S_oeis_a358696.a (n - 8) -\n        OMA.S_oeis_a358696.a (n - 9)",
+      "deps": [
+        "OMA358.EdgeArrays",
+        "OMA358.MaskWord",
+        "OMA358.acceptedWord_realized",
+        "OMA358.acceptedWords",
+        "OMA358.admissible",
+        "OMA358.admissibleWord_of_geom",
+        "OMA358.geom_of_admissible",
+        "OMA358.graph_count_eq_after_of_bijection",
+        "OMA358.graph_recurrence_of_counts"
+      ]
+    },
+    {
+      "id": "OMA358.ActiveVertex",
+      "kind": "def",
+      "statement": "{n : ℕ} → Finset (OMA358.EdgePos n) → Set (OMA.S_oeis_a358696.Vertex n)",
+      "deps": [
+        "OMA358.EdgePos",
+        "OMA358.selectedGraph"
+      ]
+    },
+    {
+      "id": "OMA358.CheckedColumn",
+      "kind": "other",
+      "statement": "OMA358.ColumnKind → List ℕ → OMA358.ColumnMask → List ℕ → Prop",
+      "deps": [
+        "OMA358.CheckedColumn.mk",
+        "OMA358.ColumnKind",
+        "OMA358.ColumnMask"
+      ]
+    },
+    {
+      "id": "OMA358.CheckedColumn.check",
+      "kind": "theorem",
+      "statement": "∀ {kind : OMA358.ColumnKind} {old : List ℕ} {v : OMA358.ColumnMask} {out : List ℕ},\n  OMA358.CheckedColumn kind old v out → OMA358.graphCheck kind old v",
+      "deps": [
+        "OMA358.CheckedColumn",
+        "OMA358.ColumnKind",
+        "OMA358.ColumnMask",
+        "OMA358.graphCheck"
+      ]
+    },
+    {
+      "id": "OMA358.CheckedColumn.degree",
+      "kind": "theorem",
+      "statement": "∀ {kind : OMA358.ColumnKind} {old : List ℕ} {v : OMA358.ColumnMask} {out : List ℕ},\n  OMA358.CheckedColumn kind old v out →\n    ∀ (r : Fin 5),\n      OMA358.maskDegree (OMA358.pairedRowMask old) v (OMA358.pairedRowMask out) r = 2 ∨\n        kind = OMA358.ColumnKind.middle ∧\n          ↑r ≠ 0 ∧ ↑r ≠ 4 ∧ OMA358.maskDegree (OMA358.pairedRowMask old) v (OMA358.pairedRowMask out) r = 0",
+      "deps": [
+        "OMA358.CheckedColumn",
+        "OMA358.CheckedColumn.exit_iff",
+        "OMA358.CheckedColumn.geometric",
+        "OMA358.ColumnKind",
+        "OMA358.ColumnKind.last",
+        "OMA358.ColumnKind.middle",
+        "OMA358.ColumnMask",
+        "OMA358.active",
+        "OMA358.beforeExit",
+        "OMA358.columnGraph",
+        "OMA358.exitRows",
+        "OMA358.instDecidableEqColumnKind",
+        "OMA358.instDecidableRelFinOfNatNatAdjColumnGraph",
+        "OMA358.maskDegree",
+        "OMA358.pairedRowMask",
+        "OMA358.pairedRowMask_testBit",
+        "OMA358.validDegree"
+      ]
+    },
+    {
+      "id": "OMA358.CheckedColumn.exit_iff",
+      "kind": "theorem",
+      "statement": "∀ {kind : OMA358.ColumnKind} {old : List ℕ} {v : OMA358.ColumnMask} {out : List ℕ},\n  OMA358.CheckedColumn kind old v out →\n    ∀ (r : Fin 5), (↑(OMA358.pairedRowMask out)).testBit ↑r = true ↔ r ∈ OMA358.exitRows old v",
+      "deps": [
+        "OMA358.CheckedColumn",
+        "OMA358.CheckedColumn.check",
+        "OMA358.CheckedColumn.geometric",
+        "OMA358.CheckedColumn.step",
+        "OMA358.ColumnKind",
+        "OMA358.ColumnKind.last",
+        "OMA358.ColumnKind.middle",
+        "OMA358.ColumnMask",
+        "OMA358.active",
+        "OMA358.beforeExit",
+        "OMA358.columnGraph",
+        "OMA358.columnStep",
+        "OMA358.exitRows",
+        "OMA358.geometricChoice",
+        "OMA358.instDecidableEqColumnKind",
+        "OMA358.instDecidableRelFinOfNatNatAdjColumnGraph",
+        "OMA358.pairedRowMask",
+        "OMA358.pairedRowMask_nil",
+        "OMA358.pairedRowMask_testBit",
+        "OMA358.pathsMatch",
+        "OMA358.validDegree"
+      ]
+    },
+    {
+      "id": "OMA358.CheckedColumn.geometric",
+      "kind": "theorem",
+      "statement": "∀ {kind : OMA358.ColumnKind} {old : List ℕ} {v : OMA358.ColumnMask} {out : List ℕ},\n  OMA358.CheckedColumn kind old v out → OMA358.geometricChoice kind old v",
+      "deps": [
+        "OMA358.CheckedColumn",
+        "OMA358.CheckedColumn.check",
+        "OMA358.CheckedColumn.step",
+        "OMA358.ColumnKind",
+        "OMA358.ColumnKind.last",
+        "OMA358.ColumnMask",
+        "OMA358.columnStep",
+        "OMA358.geometricChoice",
+        "OMA358.instDecidableEqColumnKind",
+        "OMA358.pathsMatch"
+      ]
+    },
+    {
+      "id": "OMA358.CheckedColumn.mk",
+      "kind": "other",
+      "statement": "∀ {kind : OMA358.ColumnKind} {old : List ℕ} {v : OMA358.ColumnMask} {out : List ℕ},\n  OMA358.columnStep kind old v = some out → OMA358.graphCheck kind old v → OMA358.CheckedColumn kind old v out",
+      "deps": [
+        "OMA358.CheckedColumn",
+        "OMA358.ColumnKind",
+        "OMA358.ColumnMask",
+        "OMA358.columnStep",
+        "OMA358.graphCheck"
+      ]
+    },
+    {
+      "id": "OMA358.CheckedColumn.paths_of_nonlast",
+      "kind": "theorem",
+      "statement": "∀ {kind : OMA358.ColumnKind} {old : List ℕ} {v : OMA358.ColumnMask} {out : List ℕ},\n  OMA358.CheckedColumn kind old v out → kind ≠ OMA358.ColumnKind.last → OMA358.pathsMatch old v out",
+      "deps": [
+        "OMA358.CheckedColumn",
+        "OMA358.CheckedColumn.check",
+        "OMA358.CheckedColumn.step",
+        "OMA358.ColumnKind",
+        "OMA358.ColumnKind.last",
+        "OMA358.ColumnMask",
+        "OMA358.columnStep",
+        "OMA358.geometricChoice",
+        "OMA358.instDecidableEqColumnKind",
+        "OMA358.pathsMatch"
+      ]
+    },
+    {
+      "id": "OMA358.CheckedColumn.step",
+      "kind": "theorem",
+      "statement": "∀ {kind : OMA358.ColumnKind} {old : List ℕ} {v : OMA358.ColumnMask} {out : List ℕ},\n  OMA358.CheckedColumn kind old v out → OMA358.columnStep kind old v = some out",
+      "deps": [
+        "OMA358.CheckedColumn",
+        "OMA358.ColumnKind",
+        "OMA358.ColumnMask",
+        "OMA358.columnStep"
+      ]
+    },
+    {
+      "id": "OMA358.ColumnKind",
+      "kind": "other",
+      "statement": "Type",
+      "deps": [
+        "OMA358.ColumnKind.first",
+        "OMA358.ColumnKind.last",
+        "OMA358.ColumnKind.middle"
+      ]
+    },
+    {
+      "id": "OMA358.ColumnKind.ctorElimType",
+      "kind": "def",
+      "statement": "{motive : OMA358.ColumnKind → Sort u} → ℕ → Sort (max 1 u)",
+      "deps": [
+        "OMA358.ColumnKind",
+        "OMA358.ColumnKind.first",
+        "OMA358.ColumnKind.last",
+        "OMA358.ColumnKind.middle"
+      ]
+    },
+    {
+      "id": "OMA358.ColumnKind.first",
+      "kind": "other",
+      "statement": "OMA358.ColumnKind",
+      "deps": [
+        "OMA358.ColumnKind"
+      ]
+    },
+    {
+      "id": "OMA358.ColumnKind.last",
+      "kind": "other",
+      "statement": "OMA358.ColumnKind",
+      "deps": [
+        "OMA358.ColumnKind"
+      ]
+    },
+    {
+      "id": "OMA358.ColumnKind.middle",
+      "kind": "other",
+      "statement": "OMA358.ColumnKind",
+      "deps": [
+        "OMA358.ColumnKind"
+      ]
+    },
+    {
+      "id": "OMA358.ColumnKind.ofNat",
+      "kind": "def",
+      "statement": "ℕ → OMA358.ColumnKind",
+      "deps": [
+        "OMA358.ColumnKind",
+        "OMA358.ColumnKind.first",
+        "OMA358.ColumnKind.last",
+        "OMA358.ColumnKind.middle"
+      ]
+    },
+    {
+      "id": "OMA358.ColumnKind.ofNat_ctorIdx",
+      "kind": "theorem",
+      "statement": "∀ (x : OMA358.ColumnKind), OMA358.ColumnKind.ofNat x.ctorIdx = x",
+      "deps": [
+        "OMA358.ColumnKind",
+        "OMA358.ColumnKind.first",
+        "OMA358.ColumnKind.last",
+        "OMA358.ColumnKind.middle",
+        "OMA358.ColumnKind.ofNat"
+      ]
+    },
+    {
+      "id": "OMA358.ColumnKind.toCtorIdx",
+      "kind": "def",
+      "statement": "OMA358.ColumnKind → ℕ",
+      "deps": [
+        "OMA358.ColumnKind",
+        "OMA358.ColumnKind.first",
+        "OMA358.ColumnKind.last",
+        "OMA358.ColumnKind.middle"
+      ]
+    },
+    {
+      "id": "OMA358.ColumnMask",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "OMA358.EdgeArrays",
+      "kind": "def",
+      "statement": "ℕ → Type",
+      "deps": []
+    },
+    {
+      "id": "OMA358.EdgePos",
+      "kind": "def",
+      "statement": "ℕ → Type",
+      "deps": []
+    },
+    {
+      "id": "OMA358.HistoryFrom",
+      "kind": "other",
+      "statement": "ℕ → List ℕ → OMA358.MaskWord → Prop",
+      "deps": [
+        "OMA358.HistoryFrom.last",
+        "OMA358.HistoryFrom.middle",
+        "OMA358.MaskWord"
+      ]
+    },
+    {
+      "id": "OMA358.HistoryFrom.indexedCuts",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} {s : List ℕ} {w : OMA358.MaskWord},\n  OMA358.HistoryFrom k s w →\n    (∃ j, s = OMA358.frontier j) →\n      ∃ masks cuts,\n        List.ofFn masks = w ∧\n          cuts 0 = s ∧\n            cuts (Fin.last (k + 1)) = [] ∧\n              ∀ (i : Fin (k + 1)), OMA358.CheckedColumn (OMA358.suffixKind i) (cuts i.castSucc) (masks i) (cuts i.succ)",
+      "deps": [
+        "OMA358.CheckedColumn",
+        "OMA358.CheckedColumn.mk",
+        "OMA358.ColumnKind",
+        "OMA358.ColumnKind.first",
+        "OMA358.ColumnKind.last",
+        "OMA358.ColumnKind.middle",
+        "OMA358.ColumnMask",
+        "OMA358.HistoryFrom",
+        "OMA358.HistoryFrom.last",
+        "OMA358.HistoryFrom.middle",
+        "OMA358.MaskWord",
+        "OMA358.State",
+        "OMA358.columnStep",
+        "OMA358.column_checks",
+        "OMA358.frontier",
+        "OMA358.graphCheck",
+        "OMA358.middle_indexed",
+        "OMA358.suffixKind"
+      ]
+    },
+    {
+      "id": "OMA358.HistoryFrom.last",
+      "kind": "other",
+      "statement": "∀ {s : List ℕ} {v : Fin 16}, OMA358.columnStep OMA358.ColumnKind.last s v = some [] → OMA358.HistoryFrom 0 s [v]",
+      "deps": [
+        "OMA358.ColumnKind.last",
+        "OMA358.ColumnMask",
+        "OMA358.HistoryFrom",
+        "OMA358.columnStep"
+      ]
+    },
+    {
+      "id": "OMA358.HistoryFrom.length",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} {s : List ℕ} {w : OMA358.MaskWord}, OMA358.HistoryFrom k s w → List.length w = k + 1",
+      "deps": [
+        "OMA358.ColumnKind.last",
+        "OMA358.ColumnKind.middle",
+        "OMA358.ColumnMask",
+        "OMA358.HistoryFrom",
+        "OMA358.HistoryFrom.last",
+        "OMA358.HistoryFrom.middle",
+        "OMA358.MaskWord",
+        "OMA358.columnStep"
+      ]
+    },
+    {
+      "id": "OMA358.HistoryFrom.middle",
+      "kind": "other",
+      "statement": "∀ {k : ℕ} {s : List ℕ} {v : Fin 16} {next : List ℕ} {tail : OMA358.MaskWord},\n  OMA358.columnStep OMA358.ColumnKind.middle s v = some next →\n    OMA358.HistoryFrom k next tail → OMA358.HistoryFrom (k + 1) s (v :: tail)",
+      "deps": [
+        "OMA358.ColumnKind.middle",
+        "OMA358.ColumnMask",
+        "OMA358.HistoryFrom",
+        "OMA358.MaskWord",
+        "OMA358.columnStep"
+      ]
+    },
+    {
+      "id": "OMA358.IsColumnHistory",
+      "kind": "def",
+      "statement": "ℕ → OMA358.MaskWord → Prop",
+      "deps": [
+        "OMA358.ColumnKind.first",
+        "OMA358.ColumnMask",
+        "OMA358.HistoryFrom",
+        "OMA358.MaskWord",
+        "OMA358.columnStep"
+      ]
+    },
+    {
+      "id": "OMA358.IsColumnHistory.exists_admissible",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} {w : OMA358.MaskWord},\n  OMA358.IsColumnHistory k w →\n    ∃ vert hor, List.ofFn ((OMA358.verticalMaskEquiv (k + 2)) vert) = w ∧ OMA358.admissible (vert, hor)",
+      "deps": [
+        "OMA358.CheckedColumn",
+        "OMA358.IsColumnHistory",
+        "OMA358.IsColumnHistory.exists_localTests",
+        "OMA358.MaskWord",
+        "OMA358.admissible",
+        "OMA358.admissible_of_checked_columns",
+        "OMA358.exitRows",
+        "OMA358.localTests",
+        "OMA358.outgoingMask",
+        "OMA358.recordsIncoming",
+        "OMA358.stripKind",
+        "OMA358.tracks_checked_history",
+        "OMA358.verticalMaskEquiv"
+      ]
+    },
+    {
+      "id": "OMA358.IsColumnHistory.exists_localTests",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} {w : OMA358.MaskWord},\n  OMA358.IsColumnHistory k w →\n    ∃ vert hor cuts,\n      List.ofFn ((OMA358.verticalMaskEquiv (k + 2)) vert) = w ∧\n        cuts 0 = [] ∧\n          cuts (Fin.last (k + 2)) = [] ∧\n            (∀ (j : Fin (k + 2)),\n                OMA358.CheckedColumn (OMA358.stripKind j) (cuts j.castSucc) ((OMA358.verticalMaskEquiv (k + 2)) vert j)\n                  (cuts j.succ)) ∧\n              (∀ (j : Fin (k + 2)), OMA358.recordsIncoming hor j (cuts j.castSucc)) ∧\n                (∀ (j : Fin (k + 2)) (r : Fin 5),\n                    (OMA358.outgoingMask hor j).testBit ↑r = true ↔\n                      r ∈ OMA358.exitRows (cuts j.castSucc) ((OMA358.verticalMaskEquiv (k + 2)) vert j)) ∧\n                  OMA358.localTests vert hor",
+      "deps": [
+        "OMA358.CheckedColumn",
+        "OMA358.CheckedColumn.degree",
+        "OMA358.CheckedColumn.exit_iff",
+        "OMA358.ColumnKind",
+        "OMA358.ColumnKind.first",
+        "OMA358.ColumnKind.last",
+        "OMA358.ColumnKind.middle",
+        "OMA358.ColumnMask",
+        "OMA358.IsColumnHistory",
+        "OMA358.IsColumnHistory.indexedCuts",
+        "OMA358.MaskWord",
+        "OMA358.edgesOfCuts",
+        "OMA358.exitRows",
+        "OMA358.incomingMask",
+        "OMA358.incomingMask_edgesOfCuts",
+        "OMA358.localDegree",
+        "OMA358.localDegree_bits",
+        "OMA358.localTests",
+        "OMA358.maskDegree",
+        "OMA358.outgoingMask",
+        "OMA358.outgoingMask_edgesOfCuts",
+        "OMA358.pairedRowMask",
+        "OMA358.pairedRowMask_nil",
+        "OMA358.pairedRowMask_testBit",
+        "OMA358.recordsIncoming",
+        "OMA358.stripKind",
+        "OMA358.suffixKind",
+        "OMA358.verticalMaskEquiv"
+      ]
+    },
+    {
+      "id": "OMA358.IsColumnHistory.horizontalMasks",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} {w : OMA358.MaskWord},\n  OMA358.IsColumnHistory k w →\n    ∃ masks cuts hor,\n      List.ofFn masks = w ∧\n        hor 0 = 0 ∧\n          hor (Fin.last (k + 2)) = 0 ∧\n            (∀ (j : Fin (k + 3)), hor j = OMA358.pairedRowMask (cuts j)) ∧\n              ∀ (i : Fin (k + 2)) (r : Fin 5),\n                ((↑(hor i.succ)).testBit ↑r = true ↔ r ∈ OMA358.exitRows (cuts i.castSucc) (masks i)) ∧\n                  (OMA358.maskDegree (hor i.castSucc) (masks i) (hor i.succ) r = 2 ∨\n                    ↑i ≠ 0 ∧\n                      ↑i + 1 ≠ k + 2 ∧\n                        ↑r ≠ 0 ∧ ↑r ≠ 4 ∧ OMA358.maskDegree (hor i.castSucc) (masks i) (hor i.succ) r = 0)",
+      "deps": [
+        "OMA358.CheckedColumn",
+        "OMA358.CheckedColumn.degree",
+        "OMA358.CheckedColumn.exit_iff",
+        "OMA358.ColumnKind",
+        "OMA358.ColumnKind.first",
+        "OMA358.ColumnKind.last",
+        "OMA358.ColumnKind.middle",
+        "OMA358.ColumnMask",
+        "OMA358.IsColumnHistory",
+        "OMA358.IsColumnHistory.indexedCuts",
+        "OMA358.MaskWord",
+        "OMA358.exitRows",
+        "OMA358.maskDegree",
+        "OMA358.pairedRowMask",
+        "OMA358.pairedRowMask_nil",
+        "OMA358.stripKind",
+        "OMA358.suffixKind"
+      ]
+    },
+    {
+      "id": "OMA358.IsColumnHistory.indexedCuts",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} {w : OMA358.MaskWord},\n  OMA358.IsColumnHistory k w →\n    ∃ masks cuts,\n      List.ofFn masks = w ∧\n        cuts 0 = [] ∧\n          cuts (Fin.last (k + 2)) = [] ∧\n            ∀ (i : Fin (k + 2)), OMA358.CheckedColumn (OMA358.stripKind i) (cuts i.castSucc) (masks i) (cuts i.succ)",
+      "deps": [
+        "OMA358.CheckedColumn",
+        "OMA358.CheckedColumn.mk",
+        "OMA358.ColumnKind",
+        "OMA358.ColumnKind.first",
+        "OMA358.ColumnKind.last",
+        "OMA358.ColumnKind.middle",
+        "OMA358.ColumnMask",
+        "OMA358.HistoryFrom",
+        "OMA358.HistoryFrom.indexedCuts",
+        "OMA358.IsColumnHistory",
+        "OMA358.MaskWord",
+        "OMA358.State",
+        "OMA358.columnStep",
+        "OMA358.column_checks",
+        "OMA358.first_indexed",
+        "OMA358.frontier",
+        "OMA358.graphCheck",
+        "OMA358.stripKind",
+        "OMA358.suffixKind"
+      ]
+    },
+    {
+      "id": "OMA358.IsColumnHistory.length",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} {w : OMA358.MaskWord}, OMA358.IsColumnHistory k w → List.length w = k + 2",
+      "deps": [
+        "OMA358.ColumnKind.first",
+        "OMA358.ColumnMask",
+        "OMA358.HistoryFrom",
+        "OMA358.HistoryFrom.length",
+        "OMA358.IsColumnHistory",
+        "OMA358.MaskWord",
+        "OMA358.columnStep"
+      ]
+    },
+    {
+      "id": "OMA358.MaskWord",
+      "kind": "def",
+      "statement": "Type",
+      "deps": [
+        "OMA358.ColumnMask"
+      ]
+    },
+    {
+      "id": "OMA358.RecordsCut",
+      "kind": "def",
+      "statement": "{n : ℕ} → Finset (Fin 4 × Fin n) → Finset (Fin 5 × Fin (n - 1)) → Fin n → List ℕ → Prop",
+      "deps": [
+        "GridPrefix.frontier",
+        "OMA358.ActiveVertex",
+        "OMA358.SupportedColumn",
+        "OMA358.activeColumn",
+        "OMA358.activeGraph",
+        "OMA358.outgoingMask",
+        "OMA358.samePair"
+      ]
+    },
+    {
+      "id": "OMA358.State",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "OMA358.SupportedColumn",
+      "kind": "def",
+      "statement": "{n : ℕ} → Finset (Fin 4 × Fin n) → Finset (Fin 5 × Fin (n - 1)) → Fin n → Type",
+      "deps": [
+        "GridPrefix.Column",
+        "OMA358.ActiveVertex",
+        "OMA358.activeColumn"
+      ]
+    },
+    {
+      "id": "OMA358.TracksFrontier",
+      "kind": "def",
+      "statement": "{n : ℕ} → Finset (Fin 4 × Fin n) → Finset (Fin 5 × Fin (n - 1)) → Fin n → List ℕ → Prop",
+      "deps": [
+        "GridPrefix.frontier",
+        "OMA358.ActiveVertex",
+        "OMA358.SupportedColumn",
+        "OMA358.activeColumn",
+        "OMA358.activeGraph",
+        "OMA358.columnGraph",
+        "OMA358.verticalMaskEquiv"
+      ]
+    },
+    {
+      "id": "OMA358.Vec",
+      "kind": "def",
+      "statement": "Type",
+      "deps": [
+        "OMA358.State"
+      ]
+    },
+    {
+      "id": "OMA358.acceptedWord_realized",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} {w : OMA358.MaskWord}, w ∈ OMA358.acceptedWords k → ∃ arr, ↑((OMA358.verticalWordEquiv (k + 2)) (↑arr).1) = w",
+      "deps": [
+        "OMA358.EdgeArrays",
+        "OMA358.IsColumnHistory",
+        "OMA358.IsColumnHistory.exists_admissible",
+        "OMA358.MaskWord",
+        "OMA358.acceptedWords",
+        "OMA358.admissible",
+        "OMA358.mem_acceptedWords_iff",
+        "OMA358.verticalMaskEquiv",
+        "OMA358.verticalWordEquiv"
+      ]
+    },
+    {
+      "id": "OMA358.acceptedWords",
+      "kind": "def",
+      "statement": "ℕ → List OMA358.MaskWord",
+      "deps": [
+        "OMA358.ColumnKind.first",
+        "OMA358.MaskWord",
+        "OMA358.columnStep",
+        "OMA358.prependChoices",
+        "OMA358.wordsFrom"
+      ]
+    },
+    {
+      "id": "OMA358.acceptedWords_card",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), ↑(OMA358.acceptedWords k).toFinset.card = OMA358.after k",
+      "deps": [
+        "OMA358.ColumnMask",
+        "OMA358.MaskWord",
+        "OMA358.acceptedWords",
+        "OMA358.acceptedWords_length",
+        "OMA358.acceptedWords_nodup",
+        "OMA358.after"
+      ]
+    },
+    {
+      "id": "OMA358.acceptedWords_length",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), ↑(OMA358.acceptedWords k).length = OMA358.after k",
+      "deps": [
+        "OMA358.ColumnKind.first",
+        "OMA358.ColumnMask",
+        "OMA358.MaskWord",
+        "OMA358.State",
+        "OMA358.acceptedWords",
+        "OMA358.after",
+        "OMA358.columnStep",
+        "OMA358.expand",
+        "OMA358.firstVec",
+        "OMA358.first_nonneg",
+        "OMA358.first_outcomes",
+        "OMA358.frontier",
+        "OMA358.length_prependChoices",
+        "OMA358.orbit",
+        "OMA358.outcomes",
+        "OMA358.prependChoices",
+        "OMA358.sum_expansion",
+        "OMA358.wordsFrom",
+        "OMA358.wordsFrom_length"
+      ]
+    },
+    {
+      "id": "OMA358.acceptedWords_nodup",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), (OMA358.acceptedWords k).Nodup",
+      "deps": [
+        "OMA358.ColumnKind.first",
+        "OMA358.MaskWord",
+        "OMA358.acceptedWords",
+        "OMA358.columnStep",
+        "OMA358.prependChoices_nodup",
+        "OMA358.wordsFrom",
+        "OMA358.wordsFrom_nodup"
+      ]
+    },
+    {
+      "id": "OMA358.accepted_of_geometric_induction",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} (m : Fin (k + 2) → OMA358.ColumnMask) (inv : Fin (k + 2) → List ℕ → Prop),\n  inv 0 [] →\n    (∀ (j : Fin (k + 2)) (s : List ℕ), inv j s → OMA358.geometricChoice (OMA358.stripKind j) s (m j)) →\n      (∀ (j l : Fin (k + 2)),\n          ↑j + 1 = ↑l →\n            ∀ (s t : List ℕ),\n              inv j s →\n                OMA358.columnStep (OMA358.stripKind j) s (m j) = some t → OMA358.pathsMatch s (m j) t → inv l t) →\n        List.ofFn m ∈ OMA358.acceptedWords k",
+      "deps": [
+        "OMA358.ColumnKind",
+        "OMA358.ColumnKind.first",
+        "OMA358.ColumnKind.last",
+        "OMA358.ColumnKind.middle",
+        "OMA358.ColumnMask",
+        "OMA358.HistoryFrom",
+        "OMA358.IsColumnHistory",
+        "OMA358.MaskWord",
+        "OMA358.State",
+        "OMA358.acceptedWords",
+        "OMA358.checked_progress",
+        "OMA358.columnStep",
+        "OMA358.column_checks",
+        "OMA358.first_next_indexed",
+        "OMA358.forward_suffix",
+        "OMA358.frontier",
+        "OMA358.geometricChoice",
+        "OMA358.graphCheck",
+        "OMA358.instDecidableEqColumnKind",
+        "OMA358.mem_acceptedWords_iff",
+        "OMA358.pathsMatch",
+        "OMA358.stripKind",
+        "OMA358.suffixKind"
+      ]
+    },
+    {
+      "id": "OMA358.active",
+      "kind": "def",
+      "statement": "List ℕ → Fin 16 → Finset (Fin 5)",
+      "deps": [
+        "OMA358.beforeExit"
+      ]
+    },
+    {
+      "id": "OMA358.activeColumn",
+      "kind": "def",
+      "statement": "{n : ℕ} → (sel : Finset (OMA358.EdgePos n)) → ↑(OMA358.ActiveVertex sel) → ℕ",
+      "deps": [
+        "OMA358.ActiveVertex",
+        "OMA358.EdgePos"
+      ]
+    },
+    {
+      "id": "OMA358.activeGraph",
+      "kind": "def",
+      "statement": "{n : ℕ} → (sel : Finset (OMA358.EdgePos n)) → SimpleGraph ↑(OMA358.ActiveVertex sel)",
+      "deps": [
+        "OMA358.ActiveVertex",
+        "OMA358.EdgePos",
+        "OMA358.selectedGraph"
+      ]
+    },
+    {
+      "id": "OMA358.activeGraph_degree_two",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {vert : Finset (Fin 4 × Fin n)} {hor : Finset (Fin 5 × Fin (n - 1))},\n  OMA358.localTests vert hor →\n    ∀ (v : ↑(OMA358.ActiveVertex (vert.disjSum hor)))\n      [inst : Fintype ↑((OMA358.activeGraph (vert.disjSum hor)).neighborSet v)],\n      (OMA358.activeGraph (vert.disjSum hor)).degree v = 2",
+      "deps": [
+        "OMA358.ActiveVertex",
+        "OMA358.activeGraph",
+        "OMA358.degree_eq_localDegree",
+        "OMA358.gridDegreeCard",
+        "OMA358.localDegree",
+        "OMA358.localTests",
+        "OMA358.mem_support_iff_localDegree_pos",
+        "OMA358.neighborsFintype",
+        "OMA358.selectedGraph"
+      ]
+    },
+    {
+      "id": "OMA358.activeGraph_nearest",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (sel : Finset (OMA358.EdgePos n)), GridPrefix.Nearest (OMA358.activeGraph sel) (OMA358.activeColumn sel)",
+      "deps": [
+        "GridPrefix.Nearest",
+        "OMA358.ActiveVertex",
+        "OMA358.EdgePos",
+        "OMA358.activeColumn",
+        "OMA358.activeGraph",
+        "OMA358.edgeMaskEquiv",
+        "OMA358.selectedGraph",
+        "OMA358.selectedGraph_edgeSet"
+      ]
+    },
+    {
+      "id": "OMA358.activeLayerEquiv",
+      "kind": "def",
+      "statement": "{n : ℕ} →\n  {vert : Finset (Fin 4 × Fin n)} →\n    {hor : Finset (Fin 5 × Fin (n - 1))} →\n      OMA358.localTests vert hor →\n        (j : Fin n) →\n          {old : List ℕ} →\n            OMA358.recordsIncoming hor j old →\n              OMA358.SupportedColumn vert hor j ≃ ↥(OMA358.active old ((OMA358.verticalMaskEquiv n) vert j))",
+      "deps": [
+        "OMA358.ActiveVertex",
+        "OMA358.SupportedColumn",
+        "OMA358.active",
+        "OMA358.activeColumn",
+        "OMA358.layer_col_eq",
+        "OMA358.localTests",
+        "OMA358.mem_active_iff_graph_support",
+        "OMA358.recordsIncoming",
+        "OMA358.selectedGraph",
+        "OMA358.verticalMaskEquiv"
+      ]
+    },
+    {
+      "id": "OMA358.adjacent_column_distance",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {sel : Finset (OMA358.EdgePos n)} {a b : OMA.S_oeis_a358696.Vertex n},\n  (OMA358.selectedGraph sel).Adj a b → ↑a.2 ≤ ↑b.2 + 1 ∧ ↑b.2 ≤ ↑a.2 + 1",
+      "deps": [
+        "OMA358.EdgePos",
+        "OMA358.selectedGraph",
+        "OMA358.selected_le_grid"
+      ]
+    },
+    {
+      "id": "OMA358.admissible",
+      "kind": "def",
+      "statement": "{n : ℕ} → OMA358.EdgeArrays n → Prop",
+      "deps": [
+        "OMA358.EdgeArrays",
+        "OMA358.localTests",
+        "OMA358.selectedGraph"
+      ]
+    },
+    {
+      "id": "OMA358.admissibleVerticalEmbedding",
+      "kind": "def",
+      "statement": "(n : ℕ) → { arr // OMA358.admissible arr } ↪ Finset (Fin 4 × Fin n)",
+      "deps": [
+        "OMA358.EdgeArrays",
+        "OMA358.admissible",
+        "OMA358.horizontal_unique",
+        "OMA358.localTests",
+        "OMA358.selectedGraph"
+      ]
+    },
+    {
+      "id": "OMA358.admissibleWord_of_geom",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} {vert : Finset (Fin 4 × Fin (k + 2))} {hor : Finset (Fin 5 × Fin (k + 2 - 1))},\n  OMA358.admissible (vert, hor) →\n    (∀ (j : Fin (k + 2)) (old : List ℕ),\n        OMA358.recordsIncoming hor j old →\n          OMA358.TracksFrontier vert hor j old →\n            OMA358.geometricChoice (OMA358.stripKind j) old ((OMA358.verticalMaskEquiv (k + 2)) vert j)) →\n      List.ofFn ((OMA358.verticalMaskEquiv (k + 2)) vert) ∈ OMA358.acceptedWords k",
+      "deps": [
+        "OMA358.MaskWord",
+        "OMA358.TracksFrontier",
+        "OMA358.acceptedWords",
+        "OMA358.admissible",
+        "OMA358.columnStep",
+        "OMA358.geometricChoice",
+        "OMA358.graphWord_accepted_of_geometry",
+        "OMA358.localTests",
+        "OMA358.pathsMatch",
+        "OMA358.recordsCut_of_pathsMatch",
+        "OMA358.recordsIncoming",
+        "OMA358.recordsIncoming_next",
+        "OMA358.selectedGraph",
+        "OMA358.stripKind",
+        "OMA358.tracks_first",
+        "OMA358.tracks_succ",
+        "OMA358.verticalMaskEquiv"
+      ]
+    },
+    {
+      "id": "OMA358.admissible_iff_frontier",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} (vert : Finset (Fin 4 × Fin (k + 1))) (hor : Finset (Fin 5 × Fin (k + 1 - 1))),\n  OMA358.localTests vert hor →\n    have sel := vert.disjSum hor;\n    have G := OMA358.activeGraph sel;\n    have col := OMA358.activeColumn sel;\n    OMA358.admissible (vert, hor) ↔\n      (∀ t < k, GridPrefix.live G col t) ∧ ∀ (b c : GridPrefix.Column col k), GridPrefix.frontier G col k b c",
+      "deps": [
+        "GridPrefix.Column",
+        "GridPrefix.frontier",
+        "GridPrefix.live",
+        "GridPrefix.preconnected_iff",
+        "OMA358.ActiveVertex",
+        "OMA358.EdgePos",
+        "OMA358.activeColumn",
+        "OMA358.activeGraph",
+        "OMA358.activeGraph_nearest",
+        "OMA358.admissible",
+        "OMA358.localDegree",
+        "OMA358.localTests",
+        "OMA358.mem_support_iff_localDegree_pos",
+        "OMA358.selectedGraph"
+      ]
+    },
+    {
+      "id": "OMA358.admissible_of_checked_columns",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} (vert : Finset (Fin 4 × Fin (k + 2))) (hor : Finset (Fin 5 × Fin (k + 2 - 1))),\n  OMA358.localTests vert hor →\n    ∀ (cuts : Fin (k + 3) → List ℕ),\n      (∀ (j : Fin (k + 2)),\n          OMA358.CheckedColumn (OMA358.stripKind j) (cuts j.castSucc) ((OMA358.verticalMaskEquiv (k + 2)) vert j)\n            (cuts j.succ)) →\n        (∀ (j : Fin (k + 2)), OMA358.recordsIncoming hor j (cuts j.castSucc)) →\n          (∀ (j : Fin (k + 2)), OMA358.TracksFrontier vert hor j (cuts j.castSucc)) → OMA358.admissible (vert, hor)",
+      "deps": [
+        "GridPrefix.Column",
+        "GridPrefix.frontier",
+        "GridPrefix.live",
+        "OMA358.ActiveVertex",
+        "OMA358.CheckedColumn",
+        "OMA358.ColumnKind",
+        "OMA358.ColumnKind.first",
+        "OMA358.ColumnKind.last",
+        "OMA358.ColumnKind.middle",
+        "OMA358.TracksFrontier",
+        "OMA358.activeColumn",
+        "OMA358.activeGraph",
+        "OMA358.admissible",
+        "OMA358.admissible_iff_frontier",
+        "OMA358.last_connected_of_checked_column",
+        "OMA358.live_of_checked_column",
+        "OMA358.localTests",
+        "OMA358.recordsIncoming",
+        "OMA358.stripKind",
+        "OMA358.suffixKind",
+        "OMA358.verticalMaskEquiv"
+      ]
+    },
+    {
+      "id": "OMA358.after",
+      "kind": "def",
+      "statement": "ℕ → ℤ",
+      "deps": [
+        "OMA358.State",
+        "OMA358.firstVec",
+        "OMA358.orbit"
+      ]
+    },
+    {
+      "id": "OMA358.after_recurrence",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ),\n  OMA358.after (k + 9) =\n    OMA358.recurrenceRHS (OMA358.after k) (OMA358.after (k + 1)) (OMA358.after (k + 2)) (OMA358.after (k + 3))\n      (OMA358.after (k + 4)) (OMA358.after (k + 5)) (OMA358.after (k + 6)) (OMA358.after (k + 7)) (OMA358.after (k + 8))",
+      "deps": [
+        "OMA358.State",
+        "OMA358.Vec",
+        "OMA358.after",
+        "OMA358.firstVec",
+        "OMA358.map_rhs",
+        "OMA358.orbit",
+        "OMA358.orbit_recurrence",
+        "OMA358.recurrenceRHS"
+      ]
+    },
+    {
+      "id": "OMA358.allRows",
+      "kind": "def",
+      "statement": "List ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA358.asEdge",
+      "kind": "def",
+      "statement": "{n : ℕ} → OMA358.EdgePos n → Sym2 (OMA.S_oeis_a358696.Vertex n)",
+      "deps": [
+        "OMA358.EdgePos",
+        "OMA358.posLeft",
+        "OMA358.posRight"
+      ]
+    },
+    {
+      "id": "OMA358.asEdge_injective",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ}, Function.Injective OMA358.asEdge",
+      "deps": [
+        "OMA358.EdgePos",
+        "OMA358.asEdge"
+      ]
+    },
+    {
+      "id": "OMA358.asEdge_mem",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (p : OMA358.EdgePos n), OMA358.asEdge p ∈ (OMA.S_oeis_a358696.grid n).edgeSet",
+      "deps": [
+        "OMA358.EdgePos",
+        "OMA358.asEdge",
+        "OMA358.posLeft",
+        "OMA358.posRight"
+      ]
+    },
+    {
+      "id": "OMA358.asEdge_onto",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ}, ∀ e ∈ (OMA.S_oeis_a358696.grid n).edgeSet, ∃ p, OMA358.asEdge p = e",
+      "deps": [
+        "OMA358.EdgePos",
+        "OMA358.asEdge",
+        "OMA358.posLeft",
+        "OMA358.posRight"
+      ]
+    },
+    {
+      "id": "OMA358.beforeExit",
+      "kind": "def",
+      "statement": "List ℕ → Fin 16 → Fin 5 → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA358.bit",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA358.checked_progress",
+      "kind": "theorem",
+      "statement": "∀ {kind : OMA358.ColumnKind} {s : List ℕ} {m : Fin 16},\n  OMA358.graphCheck kind s m →\n    OMA358.geometricChoice kind s m →\n      ∃ out,\n        OMA358.columnStep kind s m = some out ∧\n          if kind = OMA358.ColumnKind.last then out = [] else OMA358.pathsMatch s m out",
+      "deps": [
+        "OMA358.ColumnKind",
+        "OMA358.ColumnKind.last",
+        "OMA358.columnStep",
+        "OMA358.geometricChoice",
+        "OMA358.graphCheck",
+        "OMA358.instDecidableEqColumnKind",
+        "OMA358.pathsMatch"
+      ]
+    },
+    {
+      "id": "OMA358.columnGraph",
+      "kind": "def",
+      "statement": "List ℕ → Fin 16 → SimpleGraph (Fin 5)",
+      "deps": []
+    },
+    {
+      "id": "OMA358.columnStep",
+      "kind": "def",
+      "statement": "OMA358.ColumnKind → List ℕ → Fin 16 → Option (List ℕ)",
+      "deps": [
+        "OMA358.ColumnKind",
+        "OMA358.ColumnKind.last",
+        "OMA358.ColumnKind.middle",
+        "OMA358.allRows",
+        "OMA358.bit",
+        "OMA358.connect",
+        "OMA358.instDecidableEqColumnKind",
+        "OMA358.leastRow",
+        "OMA358.maskOf"
+      ]
+    },
+    {
+      "id": "OMA358.column_checks",
+      "kind": "theorem",
+      "statement": "(∀ (v : Fin 16), OMA358.graphCheck OMA358.ColumnKind.first [] v) ∧\n  (∀ (i : OMA358.State) (v : Fin 16), OMA358.graphCheck OMA358.ColumnKind.middle (OMA358.frontier i) v) ∧\n    ∀ (i : OMA358.State) (v : Fin 16), OMA358.graphCheck OMA358.ColumnKind.last (OMA358.frontier i) v",
+      "deps": [
+        "OMA358.ColumnKind.first",
+        "OMA358.ColumnKind.last",
+        "OMA358.ColumnKind.middle",
+        "OMA358.State",
+        "OMA358.frontier",
+        "OMA358.graphCheck",
+        "OMA358.instDecidableGraphCheck"
+      ]
+    },
+    {
+      "id": "OMA358.column_edge_of_outgoing",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (vert : Finset (Fin 4 × Fin n)) (hor : Finset (Fin 5 × Fin (n - 1))) (j : Fin n),\n  ↑j + 1 < n →\n    ∀ (r : Fin 5),\n      (OMA358.outgoingMask hor j).testBit ↑r = true →\n        have s := vert.disjSum hor;\n        ∃ d z, (↑↑d).1 = r ∧ (OMA358.activeGraph s).Adj ↑d ↑z",
+      "deps": [
+        "GridPrefix.Column",
+        "OMA358.ActiveVertex",
+        "OMA358.EdgePos",
+        "OMA358.activeColumn",
+        "OMA358.activeGraph",
+        "OMA358.asEdge",
+        "OMA358.edgeMaskEquiv",
+        "OMA358.horizontalMaskEquiv",
+        "OMA358.horizontal_testBit_iff",
+        "OMA358.mem_edgeMaskEquiv",
+        "OMA358.outgoingMask",
+        "OMA358.posLeft",
+        "OMA358.posRight",
+        "OMA358.selectedGraph",
+        "OMA358.selectedGraph_edgeSet"
+      ]
+    },
+    {
+      "id": "OMA358.component_card_eq_row_count",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {vert : Finset (Fin 4 × Fin n)} {hor : Finset (Fin 5 × Fin (n - 1))},\n  OMA358.admissible (vert, hor) →\n    ∀ (j : Fin n) {old : List ℕ},\n      OMA358.recordsIncoming hor j old →\n        OMA358.TracksFrontier vert hor j old →\n          (∀ (x : GridPrefix.Prefix (OMA358.activeColumn (vert.disjSum hor)) (↑j + 1)),\n              (∃ y,\n                  ¬OMA358.activeColumn (vert.disjSum hor) y < ↑j + 1 ∧\n                    (OMA358.activeGraph (vert.disjSum hor)).Adj (↑x) y) ↔\n                (↑↑x).2 = j ∧ (OMA358.outgoingMask hor j).testBit ↑(↑↑x).1 = true) →\n            (∀\n                (C :\n                  (GridPrefix.prefGraph (OMA358.activeGraph (vert.disjSum hor)) (OMA358.activeColumn (vert.disjSum hor))\n                      (↑j + 1)).ConnectedComponent),\n                Nat.card\n                    { x //\n                      ∃ y,\n                        ¬OMA358.activeColumn (vert.disjSum hor) y < ↑j + 1 ∧\n                          (OMA358.activeGraph (vert.disjSum hor)).Adj (↑↑x) y } =\n                  2) →\n              ∀ i ∈ OMA358.active old ((OMA358.verticalMaskEquiv n) vert j),\n                (Finset.filter ((OMA358.columnGraph old ((OMA358.verticalMaskEquiv n) vert j)).Reachable i)\n                      (OMA358.exitRows old ((OMA358.verticalMaskEquiv n) vert j))).card =\n                  2",
+      "deps": [
+        "GridPrefix.Prefix",
+        "GridPrefix.frontier",
+        "GridPrefix.frontier_connected_graph",
+        "GridPrefix.lastCol",
+        "GridPrefix.prefGraph",
+        "OMA358.ActiveVertex",
+        "OMA358.SupportedColumn",
+        "OMA358.TracksFrontier",
+        "OMA358.active",
+        "OMA358.activeColumn",
+        "OMA358.activeGraph",
+        "OMA358.activeGraph_nearest",
+        "OMA358.activeLayerEquiv",
+        "OMA358.admissible",
+        "OMA358.beforeExit",
+        "OMA358.columnGraph",
+        "OMA358.exitRows",
+        "OMA358.instDecidableRelFinOfNatNatAdjColumnGraph",
+        "OMA358.localTests",
+        "OMA358.mem_exitRows_iff_outgoing",
+        "OMA358.outgoingMask",
+        "OMA358.recordsIncoming",
+        "OMA358.selectedGraph",
+        "OMA358.verticalMaskEquiv"
+      ]
+    },
+    {
+      "id": "OMA358.component_port_count",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj],\n  G.Connected →\n    (∀ (x : V), G.degree x = 2) →\n      ∀ (U : Set V),\n        Uᶜ.Nonempty →\n          (∀ x ∈ U, ∀ y ∉ U, ∀ z ∉ U, G.Adj x y → G.Adj x z → y = z) →\n            ∀ (C : (SimpleGraph.induce U G).ConnectedComponent), Nat.card { x // ∃ y ∉ U, G.Adj (↑↑x) y } = 2",
+      "deps": [
+        "OMA358.degree_as_card",
+        "OMA358.induced_component_has_exit",
+        "OMA358.port_card_eq_two"
+      ]
+    },
+    {
+      "id": "OMA358.connect",
+      "kind": "def",
+      "statement": "List ℕ → ℕ → List ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA358.coordNeighbors",
+      "kind": "def",
+      "statement": "{n : ℕ} →\n  (sel : Finset (OMA358.EdgePos n)) →\n    (v : OMA.S_oeis_a358696.Vertex n) → Fintype ↑((OMA358.selectedGraph sel).neighborSet v)",
+      "deps": [
+        "OMA358.EdgePos",
+        "OMA358.selectedGraph"
+      ]
+    },
+    {
+      "id": "OMA358.count",
+      "kind": "def",
+      "statement": "ℕ → ℤ",
+      "deps": [
+        "OMA358.after"
+      ]
+    },
+    {
+      "id": "OMA358.count_add_two",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), OMA358.count (k + 2) = OMA358.after k",
+      "deps": [
+        "OMA358.after",
+        "OMA358.count"
+      ]
+    },
+    {
+      "id": "OMA358.count_eq_admissible",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.S_oeis_a358696.a n = ↑(Nat.card { arr // OMA358.admissible arr })",
+      "deps": [
+        "OMA358.EdgeArrays",
+        "OMA358.admissible",
+        "OMA358.cycleArrayEquiv"
+      ]
+    },
+    {
+      "id": "OMA358.cross_iff_right",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (vert : Finset (Fin 4 × Fin n)) (hor : Finset (Fin 5 × Fin (n - 1))) (j : Fin n)\n  (x : GridPrefix.Prefix (OMA358.activeColumn (vert.disjSum hor)) ↑j) (y : OMA358.SupportedColumn vert hor j),\n  GridPrefix.cross (OMA358.activeGraph (vert.disjSum hor)) x y ↔\n    ↑(↑↑x).2 + 1 = ↑j ∧ (↑↑x).1 = (↑↑y).1 ∧ (OMA358.outgoingMask hor (↑↑x).2).testBit ↑(↑↑x).1 = true",
+      "deps": [
+        "GridPrefix.Prefix",
+        "GridPrefix.cross",
+        "OMA358.ActiveVertex",
+        "OMA358.SupportedColumn",
+        "OMA358.activeColumn",
+        "OMA358.activeGraph",
+        "OMA358.adjacent_column_distance",
+        "OMA358.layer_col_eq",
+        "OMA358.outgoingMask",
+        "OMA358.selectedGraph",
+        "OMA358.selected_next_column_iff"
+      ]
+    },
+    {
+      "id": "OMA358.cycleArrayEquiv",
+      "kind": "def",
+      "statement": "(n : ℕ) → { arr // OMA358.admissible arr } ≃ { E // OMA.S_oeis_a358696.isBoundaryCycle E }",
+      "deps": [
+        "OMA358.EdgeArrays",
+        "OMA358.EdgePos",
+        "OMA358.admissible",
+        "OMA358.edgeMaskEquiv",
+        "OMA358.isBoundaryCycle_iff",
+        "OMA358.localTests",
+        "OMA358.selectedGraph",
+        "OMA358.splitMaskEquiv"
+      ]
+    },
+    {
+      "id": "OMA358.cycleVerticalEmbedding",
+      "kind": "def",
+      "statement": "(n : ℕ) → { E // OMA.S_oeis_a358696.isBoundaryCycle E } ↪ Finset (Fin 4 × Fin n)",
+      "deps": [
+        "OMA358.EdgeArrays",
+        "OMA358.admissible",
+        "OMA358.admissibleVerticalEmbedding",
+        "OMA358.cycleArrayEquiv"
+      ]
+    },
+    {
+      "id": "OMA358.decodeEdgeMasks",
+      "kind": "def",
+      "statement": "{rows cols : ℕ} → (Fin cols → Fin (2 ^ rows)) → Finset (Fin rows × Fin cols)",
+      "deps": []
+    },
+    {
+      "id": "OMA358.degree_as_card",
+      "kind": "theorem",
+      "statement": "∀ {X : Type u_1} (G : SimpleGraph X) (x : X) [inst : Fintype ↑(G.neighborSet x)],\n  G.degree x = Nat.card ↑(G.neighborSet x)",
+      "deps": []
+    },
+    {
+      "id": "OMA358.degree_eq_localDegree",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (vert : Finset (Fin 4 × Fin n)) (hor : Finset (Fin 5 × Fin (n - 1))) (v : OMA.S_oeis_a358696.Vertex n),\n  (OMA358.selectedGraph (vert.disjSum hor)).degree v = OMA358.localDegree vert hor v",
+      "deps": [
+        "OMA358.EdgePos",
+        "OMA358.asEdge",
+        "OMA358.hEnd",
+        "OMA358.hStart",
+        "OMA358.hit",
+        "OMA358.localDegree",
+        "OMA358.neighborsFintype",
+        "OMA358.selectedDegree_sum",
+        "OMA358.selectedGraph",
+        "OMA358.sum_pair_hits",
+        "OMA358.vEnd",
+        "OMA358.vStart"
+      ]
+    },
+    {
+      "id": "OMA358.edgeEquiv",
+      "kind": "def",
+      "statement": "(n : ℕ) → OMA358.EdgePos n ≃ ↑(OMA.S_oeis_a358696.grid n).edgeSet",
+      "deps": [
+        "OMA358.EdgePos",
+        "OMA358.asEdge",
+        "OMA358.asEdge_injective",
+        "OMA358.asEdge_mem",
+        "OMA358.asEdge_onto"
+      ]
+    },
+    {
+      "id": "OMA358.edgeEquiv_val",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (p : OMA358.EdgePos n), ↑((OMA358.edgeEquiv n) p) = OMA358.asEdge p",
+      "deps": [
+        "OMA358.EdgePos",
+        "OMA358.asEdge",
+        "OMA358.edgeEquiv"
+      ]
+    },
+    {
+      "id": "OMA358.edgeMaskEquiv",
+      "kind": "def",
+      "statement": "(n : ℕ) → Finset (OMA358.EdgePos n) ≃ { E // ↑E ⊆ (OMA.S_oeis_a358696.grid n).edgeSet }",
+      "deps": [
+        "OMA358.EdgePos",
+        "OMA358.edgeEquiv"
+      ]
+    },
+    {
+      "id": "OMA358.edgeMaskEquiv_val",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (s : Finset (OMA358.EdgePos n)),\n  ↑((OMA358.edgeMaskEquiv n) s) = Finset.map { toFun := OMA358.asEdge, inj' := ⋯ } s",
+      "deps": [
+        "OMA358.EdgePos",
+        "OMA358.asEdge",
+        "OMA358.asEdge_injective",
+        "OMA358.edgeEquiv",
+        "OMA358.edgeMaskEquiv"
+      ]
+    },
+    {
+      "id": "OMA358.edgesOfCuts",
+      "kind": "def",
+      "statement": "{n : ℕ} → (Fin (n + 1) → Fin 32) → Finset (Fin 5 × Fin (n - 1))",
+      "deps": [
+        "OMA358.horizontalMaskEquiv"
+      ]
+    },
+    {
+      "id": "OMA358.empty_records_first",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (hor : Finset (Fin 5 × Fin (n - 1))) (j : Fin n), ↑j = 0 → OMA358.recordsIncoming hor j []",
+      "deps": [
+        "OMA358.incomingMask",
+        "OMA358.incomingMask_first",
+        "OMA358.recordsIncoming"
+      ]
+    },
+    {
+      "id": "OMA358.encodeEdgeMasks",
+      "kind": "def",
+      "statement": "{rows cols : ℕ} → Finset (Fin rows × Fin cols) → Fin cols → Fin (2 ^ rows)",
+      "deps": []
+    },
+    {
+      "id": "OMA358.encodeEdgeMasks_testBit",
+      "kind": "theorem",
+      "statement": "∀ {rows cols : ℕ} (edges : Finset (Fin rows × Fin cols)) (i : Fin rows) (j : Fin cols),\n  (↑(OMA358.encodeEdgeMasks edges j)).testBit ↑i = decide ((i, j) ∈ edges)",
+      "deps": [
+        "OMA358.encodeEdgeMasks"
+      ]
+    },
+    {
+      "id": "OMA358.eq_mask_of_bits",
+      "kind": "theorem",
+      "statement": "∀ {r : ℕ} {a b : Fin (2 ^ r)}, (∀ (i : Fin r), (↑a).testBit ↑i = (↑b).testBit ↑i) → a = b",
+      "deps": []
+    },
+    {
+      "id": "OMA358.exists_crossing_edge",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} (G : SimpleGraph V),\n  G.Connected → ∀ (A : Set V), A.Nonempty → Aᶜ.Nonempty → ∃ x ∈ A, ∃ y ∉ A, G.Adj x y",
+      "deps": []
+    },
+    {
+      "id": "OMA358.exitRows",
+      "kind": "def",
+      "statement": "List ℕ → Fin 16 → Finset (Fin 5)",
+      "deps": [
+        "OMA358.beforeExit"
+      ]
+    },
+    {
+      "id": "OMA358.expand",
+      "kind": "def",
+      "statement": "(OMA358.State → ℤ) → List (List ℕ)",
+      "deps": [
+        "OMA358.State",
+        "OMA358.frontier"
+      ]
+    },
+    {
+      "id": "OMA358.final_column_connected",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {vert : Finset (Fin 4 × Fin n)} {hor : Finset (Fin 5 × Fin (n - 1))},\n  OMA358.admissible (vert, hor) →\n    ∀ (j : Fin n),\n      ↑j + 1 = n →\n        ∀ {old : List ℕ},\n          OMA358.recordsIncoming hor j old →\n            OMA358.TracksFrontier vert hor j old →\n              ∀ r ∈ OMA358.active old ((OMA358.verticalMaskEquiv n) vert j),\n                ∀ t ∈ OMA358.active old ((OMA358.verticalMaskEquiv n) vert j),\n                  (OMA358.columnGraph old ((OMA358.verticalMaskEquiv n) vert j)).Reachable r t",
+      "deps": [
+        "GridPrefix.Column",
+        "GridPrefix.frontier",
+        "GridPrefix.live",
+        "GridPrefix.preconnected_iff",
+        "OMA358.ActiveVertex",
+        "OMA358.SupportedColumn",
+        "OMA358.TracksFrontier",
+        "OMA358.active",
+        "OMA358.activeColumn",
+        "OMA358.activeGraph",
+        "OMA358.activeGraph_nearest",
+        "OMA358.activeLayerEquiv",
+        "OMA358.admissible",
+        "OMA358.columnGraph",
+        "OMA358.localTests",
+        "OMA358.recordsIncoming",
+        "OMA358.selectedGraph",
+        "OMA358.verticalMaskEquiv"
+      ]
+    },
+    {
+      "id": "OMA358.firstVec",
+      "kind": "def",
+      "statement": "OMA358.Vec",
+      "deps": [
+        "OMA358.State",
+        "OMA358.Vec"
+      ]
+    },
+    {
+      "id": "OMA358.first_indexed",
+      "kind": "theorem",
+      "statement": "∀ {v : OMA358.ColumnMask} {out : List ℕ},\n  OMA358.columnStep OMA358.ColumnKind.first [] v = some out → ∃ j, out = OMA358.frontier j",
+      "deps": [
+        "OMA358.ColumnKind.first",
+        "OMA358.ColumnMask",
+        "OMA358.State",
+        "OMA358.columnStep",
+        "OMA358.expand",
+        "OMA358.firstVec",
+        "OMA358.first_outcomes",
+        "OMA358.frontier",
+        "OMA358.indexed_of_expanded",
+        "OMA358.outcomes"
+      ]
+    },
+    {
+      "id": "OMA358.first_next_indexed",
+      "kind": "theorem",
+      "statement": "∀ {v : OMA358.ColumnMask} {t : List ℕ},\n  OMA358.columnStep OMA358.ColumnKind.first [] v = some t → ∃ i, t = OMA358.frontier i",
+      "deps": [
+        "OMA358.ColumnKind.first",
+        "OMA358.ColumnMask",
+        "OMA358.State",
+        "OMA358.columnStep",
+        "OMA358.expand",
+        "OMA358.firstVec",
+        "OMA358.first_outcomes",
+        "OMA358.frontier",
+        "OMA358.outcomes"
+      ]
+    },
+    {
+      "id": "OMA358.first_nonneg",
+      "kind": "theorem",
+      "statement": "∀ (i : OMA358.State), 0 ≤ OMA358.firstVec i",
+      "deps": [
+        "OMA358.State",
+        "OMA358.firstVec"
+      ]
+    },
+    {
+      "id": "OMA358.first_outcomes",
+      "kind": "theorem",
+      "statement": "(OMA358.outcomes OMA358.ColumnKind.first []).Perm (OMA358.expand OMA358.firstVec)",
+      "deps": [
+        "OMA358.ColumnKind.first",
+        "OMA358.expand",
+        "OMA358.firstVec",
+        "OMA358.outcomes"
+      ]
+    },
+    {
+      "id": "OMA358.forward_suffix",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} (m : Fin (k + 1) → OMA358.ColumnMask) (inv : Fin (k + 1) → List ℕ → Prop),\n  (∀ (j : Fin (k + 1)) (s : List ℕ), inv j s → OMA358.geometricChoice (OMA358.suffixKind j) s (m j)) →\n    (∀ (j l : Fin (k + 1)),\n        ↑j + 1 = ↑l →\n          ∀ (s t : List ℕ),\n            inv j s →\n              OMA358.columnStep (OMA358.suffixKind j) s (m j) = some t → OMA358.pathsMatch s (m j) t → inv l t) →\n      ∀ {s : List ℕ}, (∃ i, s = OMA358.frontier i) → inv 0 s → OMA358.HistoryFrom k s (List.ofFn m)",
+      "deps": [
+        "OMA358.ColumnKind",
+        "OMA358.ColumnKind.first",
+        "OMA358.ColumnKind.last",
+        "OMA358.ColumnKind.middle",
+        "OMA358.ColumnMask",
+        "OMA358.HistoryFrom",
+        "OMA358.HistoryFrom.last",
+        "OMA358.HistoryFrom.middle",
+        "OMA358.State",
+        "OMA358.checked_progress",
+        "OMA358.columnStep",
+        "OMA358.column_checks",
+        "OMA358.frontier",
+        "OMA358.geometricChoice",
+        "OMA358.graphCheck",
+        "OMA358.instDecidableEqColumnKind",
+        "OMA358.middle_next_indexed",
+        "OMA358.pathsMatch",
+        "OMA358.suffixKind"
+      ]
+    },
+    {
+      "id": "OMA358.frontier",
+      "kind": "def",
+      "statement": "OMA358.State → List ℕ",
+      "deps": [
+        "OMA358.State"
+      ]
+    },
+    {
+      "id": "OMA358.frontier_injective",
+      "kind": "theorem",
+      "statement": "Function.Injective OMA358.frontier",
+      "deps": [
+        "OMA358.State",
+        "OMA358.frontier"
+      ]
+    },
+    {
+      "id": "OMA358.frontier_transfer",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {vert : Finset (Fin 4 × Fin n)} {hor : Finset (Fin 5 × Fin (n - 1))},\n  OMA358.localTests vert hor →\n    ∀ (j : Fin n) {old : List ℕ},\n      OMA358.recordsIncoming hor j old →\n        ∀ (A : OMA358.SupportedColumn vert hor j → OMA358.SupportedColumn vert hor j → Prop),\n          (∀ (x y : OMA358.SupportedColumn vert hor j),\n              A x y ↔\n                OMA358.rowStep ((OMA358.verticalMaskEquiv n) vert j) (↑↑x).1 (↑↑y).1 ∨\n                  OMA358.samePair old (↑↑x).1 (↑↑y).1) →\n            ∀ (x y : OMA358.SupportedColumn vert hor j),\n              Relation.EqvGen A x y ↔\n                (OMA358.columnGraph old ((OMA358.verticalMaskEquiv n) vert j)).Reachable (↑↑x).1 (↑↑y).1",
+      "deps": [
+        "OMA358.ActiveVertex",
+        "OMA358.SupportedColumn",
+        "OMA358.active",
+        "OMA358.activeColumn",
+        "OMA358.activeLayerEquiv",
+        "OMA358.columnGraph",
+        "OMA358.incident_row_active",
+        "OMA358.localTests",
+        "OMA358.recordsIncoming",
+        "OMA358.rowStep",
+        "OMA358.row_adj",
+        "OMA358.row_reach",
+        "OMA358.samePair",
+        "OMA358.verticalMaskEquiv"
+      ]
+    },
+    {
+      "id": "OMA358.geom_of_admissible",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} {vert : Finset (Fin 4 × Fin (k + 2))} {hor : Finset (Fin 5 × Fin (k + 2 - 1))},\n  OMA358.admissible (vert, hor) →\n    ∀ (j : Fin (k + 2)) (old : List ℕ),\n      OMA358.recordsIncoming hor j old →\n        OMA358.TracksFrontier vert hor j old →\n          OMA358.geometricChoice (OMA358.stripKind j) old ((OMA358.verticalMaskEquiv (k + 2)) vert j)",
+      "deps": [
+        "GridPrefix.Prefix",
+        "GridPrefix.prefGraph",
+        "OMA358.ActiveVertex",
+        "OMA358.ColumnKind",
+        "OMA358.ColumnKind.first",
+        "OMA358.ColumnKind.last",
+        "OMA358.ColumnKind.middle",
+        "OMA358.TracksFrontier",
+        "OMA358.active",
+        "OMA358.activeColumn",
+        "OMA358.activeGraph",
+        "OMA358.admissible",
+        "OMA358.beforeExit",
+        "OMA358.columnGraph",
+        "OMA358.component_card_eq_row_count",
+        "OMA358.exitRows",
+        "OMA358.final_column_connected",
+        "OMA358.geometricChoice",
+        "OMA358.instDecidableEqColumnKind",
+        "OMA358.instDecidableRelFinOfNatNatAdjColumnGraph",
+        "OMA358.localTests",
+        "OMA358.prefix_exit_iff_outgoing",
+        "OMA358.proper_prefix_port_count",
+        "OMA358.recordsIncoming",
+        "OMA358.selectedGraph",
+        "OMA358.stripKind",
+        "OMA358.suffixKind",
+        "OMA358.validDegree",
+        "OMA358.validDegree_of_localTests",
+        "OMA358.verticalMaskEquiv"
+      ]
+    },
+    {
+      "id": "OMA358.geometricChoice",
+      "kind": "def",
+      "statement": "OMA358.ColumnKind → List ℕ → Fin 16 → Prop",
+      "deps": [
+        "OMA358.ColumnKind",
+        "OMA358.ColumnKind.last",
+        "OMA358.active",
+        "OMA358.beforeExit",
+        "OMA358.columnGraph",
+        "OMA358.exitRows",
+        "OMA358.instDecidableEqColumnKind",
+        "OMA358.instDecidableRelFinOfNatNatAdjColumnGraph",
+        "OMA358.validDegree"
+      ]
+    },
+    {
+      "id": "OMA358.graphCheck",
+      "kind": "def",
+      "statement": "OMA358.ColumnKind → List ℕ → Fin 16 → Prop",
+      "deps": [
+        "OMA358.ColumnKind",
+        "OMA358.ColumnKind.last",
+        "OMA358.columnStep",
+        "OMA358.geometricChoice",
+        "OMA358.instDecidableEqColumnKind",
+        "OMA358.pathsMatch"
+      ]
+    },
+    {
+      "id": "OMA358.graphDegree_eq_beforeExit_add",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (vert : Finset (Fin 4 × Fin n)) (hor : Finset (Fin 5 × Fin (n - 1))) (j : Fin n) {old : List ℕ},\n  OMA358.recordsIncoming hor j old →\n    ∀ (r : Fin 5),\n      (OMA358.selectedGraph (vert.disjSum hor)).degree (r, j) =\n        OMA358.beforeExit old ((OMA358.verticalMaskEquiv n) vert j) r + ((OMA358.outgoingMask hor j).testBit ↑r).toNat",
+      "deps": [
+        "OMA358.beforeExit",
+        "OMA358.coordNeighbors",
+        "OMA358.degree_eq_localDegree",
+        "OMA358.localDegree",
+        "OMA358.localDegree_eq_beforeExit_add",
+        "OMA358.neighborsFintype",
+        "OMA358.outgoingMask",
+        "OMA358.recordsIncoming",
+        "OMA358.selectedGraph",
+        "OMA358.verticalMaskEquiv"
+      ]
+    },
+    {
+      "id": "OMA358.graphWord_accepted_of_geometry",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} {vert : Finset (Fin 4 × Fin (k + 2))} {hor : Finset (Fin 5 × Fin (k + 2 - 1))},\n  OMA358.localTests vert hor →\n    ∀ (tracks : Fin (k + 2) → List ℕ → Prop),\n      tracks 0 [] →\n        (∀ (j : Fin (k + 2)) (old : List ℕ),\n            OMA358.recordsIncoming hor j old →\n              tracks j old →\n                OMA358.geometricChoice (OMA358.stripKind j) old ((OMA358.verticalMaskEquiv (k + 2)) vert j)) →\n          (∀ (j l : Fin (k + 2)),\n              ↑j + 1 = ↑l →\n                ∀ (old out : List ℕ),\n                  OMA358.recordsIncoming hor j old →\n                    tracks j old →\n                      OMA358.columnStep (OMA358.stripKind j) old ((OMA358.verticalMaskEquiv (k + 2)) vert j) =\n                          some out →\n                        OMA358.pathsMatch old ((OMA358.verticalMaskEquiv (k + 2)) vert j) out → tracks l out) →\n            List.ofFn ((OMA358.verticalMaskEquiv (k + 2)) vert) ∈ OMA358.acceptedWords k",
+      "deps": [
+        "OMA358.MaskWord",
+        "OMA358.acceptedWords",
+        "OMA358.accepted_of_geometric_induction",
+        "OMA358.columnStep",
+        "OMA358.empty_records_first",
+        "OMA358.geometricChoice",
+        "OMA358.localTests",
+        "OMA358.pathsMatch",
+        "OMA358.recordsIncoming",
+        "OMA358.recordsIncoming_next",
+        "OMA358.stripKind",
+        "OMA358.verticalMaskEquiv"
+      ]
+    },
+    {
+      "id": "OMA358.graph_count_eq_after_of_bijection",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ},\n  (∀ (arr : { a // OMA358.admissible a }),\n      List.ofFn ((OMA358.verticalMaskEquiv (k + 2)) (↑arr).1) ∈ OMA358.acceptedWords k) →\n    (∀ w ∈ OMA358.acceptedWords k, ∃ arr, ↑((OMA358.verticalWordEquiv (k + 2)) (↑arr).1) = w) →\n      OMA.S_oeis_a358696.a (k + 2) = OMA358.after k",
+      "deps": [
+        "OMA358.ColumnMask",
+        "OMA358.EdgeArrays",
+        "OMA358.MaskWord",
+        "OMA358.acceptedWords",
+        "OMA358.acceptedWords_card",
+        "OMA358.admissible",
+        "OMA358.admissibleVerticalEmbedding",
+        "OMA358.after",
+        "OMA358.count_eq_admissible",
+        "OMA358.verticalMaskEquiv",
+        "OMA358.verticalWordEquiv"
+      ]
+    },
+    {
+      "id": "OMA358.graph_recurrence_of_counts",
+      "kind": "theorem",
+      "statement": "(∀ (k : ℕ), OMA.S_oeis_a358696.a (k + 2) = OMA358.after k) →\n  ∀ (n : ℕ),\n    11 ≤ n →\n      OMA.S_oeis_a358696.a n =\n        6 * OMA.S_oeis_a358696.a (n - 1) + OMA.S_oeis_a358696.a (n - 2) - 20 * OMA.S_oeis_a358696.a (n - 3) +\n                    37 * OMA.S_oeis_a358696.a (n - 4) +\n                  16 * OMA.S_oeis_a358696.a (n - 5) -\n                12 * OMA.S_oeis_a358696.a (n - 6) -\n              7 * OMA.S_oeis_a358696.a (n - 7) +\n            5 * OMA.S_oeis_a358696.a (n - 8) -\n          OMA.S_oeis_a358696.a (n - 9)",
+      "deps": [
+        "OMA358.after",
+        "OMA358.count",
+        "OMA358.count_add_two",
+        "OMA358.width_recurrence"
+      ]
+    },
+    {
+      "id": "OMA358.gridDegreeCard",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} (G : SimpleGraph V) (v : V) [inst : Fintype ↑(G.neighborSet v)],\n  G.degree v = Nat.card ↑(G.neighborSet v)",
+      "deps": []
+    },
+    {
+      "id": "OMA358.hEnd",
+      "kind": "def",
+      "statement": "{n : ℕ} → Fin 5 × Fin (n - 1) ↪ OMA.S_oeis_a358696.Vertex n",
+      "deps": [
+        "OMA358.rightEmbed"
+      ]
+    },
+    {
+      "id": "OMA358.hStart",
+      "kind": "def",
+      "statement": "{n : ℕ} → Fin 5 × Fin (n - 1) ↪ OMA.S_oeis_a358696.Vertex n",
+      "deps": [
+        "OMA358.leftEmbed"
+      ]
+    },
+    {
+      "id": "OMA358.historyFrom_of_frontiers",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} (masks : Fin (k + 1) → OMA358.ColumnMask) (fronts : Fin (k + 1) → List ℕ),\n  (∀ (i : Fin k),\n      OMA358.columnStep OMA358.ColumnKind.middle (fronts i.castSucc) (masks i.castSucc) = some (fronts i.succ)) →\n    OMA358.columnStep OMA358.ColumnKind.last (fronts (Fin.last k)) (masks (Fin.last k)) = some [] →\n      OMA358.HistoryFrom k (fronts 0) (List.ofFn masks)",
+      "deps": [
+        "OMA358.ColumnKind.last",
+        "OMA358.ColumnKind.middle",
+        "OMA358.ColumnMask",
+        "OMA358.HistoryFrom",
+        "OMA358.HistoryFrom.last",
+        "OMA358.HistoryFrom.middle",
+        "OMA358.columnStep"
+      ]
+    },
+    {
+      "id": "OMA358.hit",
+      "kind": "def",
+      "statement": "{α : Type u_1} → {β : Type u_2} → [DecidableEq β] → Finset α → (α ↪ β) → β → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA358.hit_bit",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} {β : Type u_2} [inst : DecidableEq β] (s : Finset α) (e : α ↪ β) (v : β) (b : Bool),\n  (v ∈ Finset.map e s ↔ b = true) → OMA358.hit s e v = b.toNat",
+      "deps": [
+        "OMA358.hit"
+      ]
+    },
+    {
+      "id": "OMA358.hit_down",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (vert : Finset (Fin 4 × Fin n)) (j : Fin n) (r : Fin 5),\n  OMA358.hit vert OMA358.vStart (r, j) = ((↑((OMA358.verticalMaskEquiv n) vert j)).testBit ↑r).toNat",
+      "deps": [
+        "OMA358.hit",
+        "OMA358.hit_bit",
+        "OMA358.vStart",
+        "OMA358.verticalMaskEquiv",
+        "OMA358.vertical_testBit_iff"
+      ]
+    },
+    {
+      "id": "OMA358.hit_incoming",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (hor : Finset (Fin 5 × Fin (n - 1))) (j : Fin n) (r : Fin 5),\n  OMA358.hit hor OMA358.hEnd (r, j) = ((OMA358.incomingMask hor j).testBit ↑r).toNat",
+      "deps": [
+        "OMA358.hEnd",
+        "OMA358.hit",
+        "OMA358.hit_bit",
+        "OMA358.horizontalMaskEquiv",
+        "OMA358.horizontal_testBit_iff",
+        "OMA358.incomingMask"
+      ]
+    },
+    {
+      "id": "OMA358.hit_le_one",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} {β : Type u_2} [inst : DecidableEq β] (sel : Finset α) (e : α ↪ β) (v : β), OMA358.hit sel e v ≤ 1",
+      "deps": [
+        "OMA358.hit"
+      ]
+    },
+    {
+      "id": "OMA358.hit_outgoing",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (hor : Finset (Fin 5 × Fin (n - 1))) (j : Fin n) (r : Fin 5),\n  OMA358.hit hor OMA358.hStart (r, j) = ((OMA358.outgoingMask hor j).testBit ↑r).toNat",
+      "deps": [
+        "OMA358.hStart",
+        "OMA358.hit",
+        "OMA358.hit_bit",
+        "OMA358.horizontalMaskEquiv",
+        "OMA358.horizontal_testBit_iff",
+        "OMA358.outgoingMask"
+      ]
+    },
+    {
+      "id": "OMA358.hit_up",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (vert : Finset (Fin 4 × Fin n)) (j : Fin n) (r : Fin 5),\n  OMA358.hit vert OMA358.vEnd (r, j) = ((↑((OMA358.verticalMaskEquiv n) vert j) <<< 1).testBit ↑r).toNat",
+      "deps": [
+        "OMA358.hit",
+        "OMA358.hit_bit",
+        "OMA358.vEnd",
+        "OMA358.verticalMaskEquiv",
+        "OMA358.vertical_testBit_iff"
+      ]
+    },
+    {
+      "id": "OMA358.horizontalMaskEquiv",
+      "kind": "def",
+      "statement": "(n : ℕ) → Finset (Fin 5 × Fin (n - 1)) ≃ (Fin (n - 1) → Fin 32)",
+      "deps": [
+        "OMA358.rowMaskEquiv"
+      ]
+    },
+    {
+      "id": "OMA358.horizontalWordEquiv",
+      "kind": "def",
+      "statement": "(n : ℕ) → Finset (Fin 5 × Fin (n - 1)) ≃ { w // w.length = n - 1 }",
+      "deps": [
+        "OMA358.horizontalMaskEquiv",
+        "OMA358.listOfFnEquiv"
+      ]
+    },
+    {
+      "id": "OMA358.horizontalWordEquiv_apply",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (edges : Finset (Fin 5 × Fin (n - 1))),\n  ↑((OMA358.horizontalWordEquiv n) edges) = List.ofFn ((OMA358.horizontalMaskEquiv n) edges)",
+      "deps": [
+        "OMA358.horizontalMaskEquiv",
+        "OMA358.horizontalWordEquiv"
+      ]
+    },
+    {
+      "id": "OMA358.horizontal_position",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (vert : Finset (Fin 4 × Fin n)) (hor : Finset (Fin 5 × Fin (n - 1))) (r : Fin 5) (d : Fin (n - 1)),\n  (OMA358.selectedGraph (vert.disjSum hor)).Adj (r, OMA358.posLeft d) (r, OMA358.posRight d) ↔ (r, d) ∈ hor",
+      "deps": [
+        "OMA358.EdgePos",
+        "OMA358.asEdge",
+        "OMA358.edgeMaskEquiv",
+        "OMA358.mem_edgeMaskEquiv",
+        "OMA358.posLeft",
+        "OMA358.posRight",
+        "OMA358.selectedGraph",
+        "OMA358.selectedGraph_edgeSet"
+      ]
+    },
+    {
+      "id": "OMA358.horizontal_step",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (vert : Finset (Fin 4 × Fin n)) (hor : Finset (Fin 5 × Fin (n - 1))) (r : Fin 5) {j k : Fin n},\n  ↑j + 1 = ↑k →\n    ((OMA358.selectedGraph (vert.disjSum hor)).Adj (r, j) (r, k) ↔ (OMA358.outgoingMask hor j).testBit ↑r = true)",
+      "deps": [
+        "OMA358.horizontalMaskEquiv",
+        "OMA358.horizontal_position",
+        "OMA358.horizontal_testBit_iff",
+        "OMA358.outgoingMask",
+        "OMA358.posLeft",
+        "OMA358.posRight",
+        "OMA358.selectedGraph"
+      ]
+    },
+    {
+      "id": "OMA358.horizontal_testBit_iff",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (edges : Finset (Fin 5 × Fin (n - 1))) (i : Fin 5) (j : Fin (n - 1)),\n  (↑((OMA358.horizontalMaskEquiv n) edges j)).testBit ↑i = true ↔ (i, j) ∈ edges",
+      "deps": [
+        "OMA358.encodeEdgeMasks",
+        "OMA358.encodeEdgeMasks_testBit",
+        "OMA358.horizontalMaskEquiv"
+      ]
+    },
+    {
+      "id": "OMA358.horizontal_unique",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {vert : Finset (Fin 4 × Fin n)} {a b : Finset (Fin 5 × Fin (n - 1))},\n  OMA358.localTests vert a → OMA358.localTests vert b → a = b",
+      "deps": [
+        "OMA358.hEnd",
+        "OMA358.hStart",
+        "OMA358.hit",
+        "OMA358.incoming_mem_iff_of_previous",
+        "OMA358.localTests",
+        "OMA358.outgoing_hit_eq"
+      ]
+    },
+    {
+      "id": "OMA358.incident_row_active",
+      "kind": "theorem",
+      "statement": "∀ (s : List ℕ) (v : Fin 16) (r t : Fin 5), (OMA358.columnGraph s v).Adj r t → r ∈ OMA358.active s v",
+      "deps": [
+        "OMA358.active",
+        "OMA358.beforeExit",
+        "OMA358.columnGraph",
+        "OMA358.rowStep",
+        "OMA358.row_adj",
+        "OMA358.samePair"
+      ]
+    },
+    {
+      "id": "OMA358.incomingMask",
+      "kind": "def",
+      "statement": "{n : ℕ} → Finset (Fin 5 × Fin (n - 1)) → Fin n → ℕ",
+      "deps": [
+        "OMA358.horizontalMaskEquiv"
+      ]
+    },
+    {
+      "id": "OMA358.incomingMask_edgesOfCuts",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (h : Fin (n + 1) → Fin 32),\n  h 0 = 0 → ∀ (j : Fin n), OMA358.incomingMask (OMA358.edgesOfCuts h) j = ↑(h j.castSucc)",
+      "deps": [
+        "OMA358.edgesOfCuts",
+        "OMA358.horizontalMaskEquiv",
+        "OMA358.incomingMask"
+      ]
+    },
+    {
+      "id": "OMA358.incomingMask_eq_prev_outgoing",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (hor : Finset (Fin 5 × Fin (n - 1))) {j k : Fin n},\n  ↑j + 1 = ↑k → OMA358.incomingMask hor k = OMA358.outgoingMask hor j",
+      "deps": [
+        "OMA358.horizontalMaskEquiv",
+        "OMA358.incomingMask",
+        "OMA358.outgoingMask"
+      ]
+    },
+    {
+      "id": "OMA358.incomingMask_first",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (hor : Finset (Fin 5 × Fin (n - 1))) (j : Fin n), ↑j = 0 → OMA358.incomingMask hor j = 0",
+      "deps": [
+        "OMA358.horizontalMaskEquiv",
+        "OMA358.incomingMask"
+      ]
+    },
+    {
+      "id": "OMA358.incoming_mem_iff_of_previous",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (a b : Finset (Fin 5 × Fin (n - 1))) (p : Fin 5 × Fin (n - 1)),\n  (∀ (q : Fin 5 × Fin (n - 1)), ↑q.2 < ↑p.2 → (q ∈ a ↔ q ∈ b)) →\n    (OMA358.hStart p ∈ Finset.map OMA358.hEnd a ↔ OMA358.hStart p ∈ Finset.map OMA358.hEnd b)",
+      "deps": [
+        "OMA358.hEnd",
+        "OMA358.hStart"
+      ]
+    },
+    {
+      "id": "OMA358.indexed_of_expanded",
+      "kind": "theorem",
+      "statement": "∀ {w : OMA358.State → ℤ} {s : List ℕ},\n  s ∈ List.flatMap (fun j => List.replicate (w j).toNat (OMA358.frontier j)) (List.finRange 20) →\n    ∃ j, s = OMA358.frontier j",
+      "deps": [
+        "OMA358.State",
+        "OMA358.frontier"
+      ]
+    },
+    {
+      "id": "OMA358.induced_component_has_exit",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} (G : SimpleGraph V),\n  G.Connected →\n    ∀ (prefixVerts : Set V),\n      prefixVertsᶜ.Nonempty →\n        ∀ (C : (SimpleGraph.induce prefixVerts G).ConnectedComponent), ∃ x ∈ C.supp, ∃ y ∉ prefixVerts, G.Adj (↑x) y",
+      "deps": [
+        "OMA358.exists_crossing_edge"
+      ]
+    },
+    {
+      "id": "OMA358.initial_counts",
+      "kind": "theorem",
+      "statement": "List.map OMA358.after (List.range 10) = [1, 5, 36, 191, 1123, 6410, 37165, 214515, 1240200, 7165033]",
+      "deps": [
+        "OMA358.State",
+        "OMA358.after",
+        "OMA358.firstVec",
+        "OMA358.orbit",
+        "OMA358.orbit_table",
+        "OMA358.table"
+      ]
+    },
+    {
+      "id": "OMA358.instDecidableEqColumnKind",
+      "kind": "def",
+      "statement": "DecidableEq OMA358.ColumnKind",
+      "deps": [
+        "OMA358.ColumnKind",
+        "OMA358.ColumnKind.first",
+        "OMA358.ColumnKind.last",
+        "OMA358.ColumnKind.middle",
+        "OMA358.ColumnKind.ofNat",
+        "OMA358.ColumnKind.ofNat_ctorIdx"
+      ]
+    },
+    {
+      "id": "OMA358.instDecidableGeometricChoice",
+      "kind": "def",
+      "statement": "(k : OMA358.ColumnKind) → (s : List ℕ) → (v : Fin 16) → Decidable (OMA358.geometricChoice k s v)",
+      "deps": [
+        "OMA358.ColumnKind",
+        "OMA358.ColumnKind.last",
+        "OMA358.ColumnKind.middle",
+        "OMA358.active",
+        "OMA358.beforeExit",
+        "OMA358.columnGraph",
+        "OMA358.exitRows",
+        "OMA358.geometricChoice",
+        "OMA358.instDecidableEqColumnKind",
+        "OMA358.instDecidableRelFinOfNatNatAdjColumnGraph",
+        "OMA358.validDegree"
+      ]
+    },
+    {
+      "id": "OMA358.instDecidableGraphCheck",
+      "kind": "def",
+      "statement": "(k : OMA358.ColumnKind) → (s : List ℕ) → (v : Fin 16) → Decidable (OMA358.graphCheck k s v)",
+      "deps": [
+        "OMA358.ColumnKind",
+        "OMA358.ColumnKind.last",
+        "OMA358.columnGraph",
+        "OMA358.columnStep",
+        "OMA358.exitRows",
+        "OMA358.geometricChoice",
+        "OMA358.graphCheck",
+        "OMA358.instDecidableEqColumnKind",
+        "OMA358.instDecidableGeometricChoice",
+        "OMA358.instDecidableRelFinOfNatNatAdjColumnGraph",
+        "OMA358.pathsMatch"
+      ]
+    },
+    {
+      "id": "OMA358.instDecidableRelFinOfNatNatAdjColumnGraph",
+      "kind": "def",
+      "statement": "(old : List ℕ) → (down : Fin 16) → DecidableRel (OMA358.columnGraph old down).Adj",
+      "deps": [
+        "OMA358.columnGraph"
+      ]
+    },
+    {
+      "id": "OMA358.isBoundaryCycle_iff",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (vert : Finset (Fin 4 × Fin n)) (hor : Finset (Fin 5 × Fin (n - 1))),\n  OMA.S_oeis_a358696.isBoundaryCycle ↑((OMA358.edgeMaskEquiv n) (vert.disjSum hor)) ↔\n    have G := OMA358.selectedGraph (vert.disjSum hor);\n    (SimpleGraph.induce G.support G).Connected ∧ OMA358.localTests vert hor",
+      "deps": [
+        "OMA358.EdgePos",
+        "OMA358.edgeMaskEquiv",
+        "OMA358.isCycles_iff_localDegree",
+        "OMA358.localDegree",
+        "OMA358.localTests",
+        "OMA358.mem_support_iff_localDegree_pos",
+        "OMA358.selectedGraph"
+      ]
+    },
+    {
+      "id": "OMA358.isCycles_iff_localDegree",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (vert : Finset (Fin 4 × Fin n)) (hor : Finset (Fin 5 × Fin (n - 1))),\n  (OMA358.selectedGraph (vert.disjSum hor)).IsCycles ↔\n    ∀ (v : OMA.S_oeis_a358696.Vertex n), OMA358.localDegree vert hor v = 0 ∨ OMA358.localDegree vert hor v = 2",
+      "deps": [
+        "OMA358.degree_eq_localDegree",
+        "OMA358.localDegree",
+        "OMA358.neighborsFintype",
+        "OMA358.selectedGraph"
+      ]
+    },
+    {
+      "id": "OMA358.krylov_identity",
+      "kind": "theorem",
+      "statement": "OMA358.orbit 9 =\n  OMA358.recurrenceRHS (OMA358.orbit 0) (OMA358.orbit 1) (OMA358.orbit 2) (OMA358.orbit 3) (OMA358.orbit 4)\n    (OMA358.orbit 5) (OMA358.orbit 6) (OMA358.orbit 7) (OMA358.orbit 8)",
+      "deps": [
+        "OMA358.State",
+        "OMA358.Vec",
+        "OMA358.orbit",
+        "OMA358.orbit_table",
+        "OMA358.recurrenceRHS",
+        "OMA358.table"
+      ]
+    },
+    {
+      "id": "OMA358.lastVec",
+      "kind": "def",
+      "statement": "OMA358.Vec",
+      "deps": [
+        "OMA358.State",
+        "OMA358.Vec"
+      ]
+    },
+    {
+      "id": "OMA358.last_connected_of_checked_column",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (vert : Finset (Fin 4 × Fin n)) (hor : Finset (Fin 5 × Fin (n - 1))),\n  OMA358.localTests vert hor →\n    ∀ (j : Fin n) {old out : List ℕ},\n      OMA358.CheckedColumn OMA358.ColumnKind.last old ((OMA358.verticalMaskEquiv n) vert j) out →\n        OMA358.recordsIncoming hor j old →\n          OMA358.TracksFrontier vert hor j old →\n            ∀ (b c : GridPrefix.Column (OMA358.activeColumn (vert.disjSum hor)) ↑j),\n              GridPrefix.frontier (OMA358.activeGraph (vert.disjSum hor)) (OMA358.activeColumn (vert.disjSum hor)) (↑j)\n                b c",
+      "deps": [
+        "GridPrefix.Column",
+        "GridPrefix.frontier",
+        "OMA358.ActiveVertex",
+        "OMA358.CheckedColumn",
+        "OMA358.CheckedColumn.geometric",
+        "OMA358.ColumnKind",
+        "OMA358.ColumnKind.last",
+        "OMA358.TracksFrontier",
+        "OMA358.active",
+        "OMA358.activeColumn",
+        "OMA358.activeGraph",
+        "OMA358.beforeExit",
+        "OMA358.columnGraph",
+        "OMA358.exitRows",
+        "OMA358.instDecidableEqColumnKind",
+        "OMA358.instDecidableRelFinOfNatNatAdjColumnGraph",
+        "OMA358.localTests",
+        "OMA358.mem_active_iff_graph_support",
+        "OMA358.recordsIncoming",
+        "OMA358.selectedGraph",
+        "OMA358.validDegree",
+        "OMA358.verticalMaskEquiv"
+      ]
+    },
+    {
+      "id": "OMA358.last_nonneg",
+      "kind": "theorem",
+      "statement": "∀ (i : OMA358.State), 0 ≤ OMA358.lastVec i",
+      "deps": [
+        "OMA358.State",
+        "OMA358.lastVec"
+      ]
+    },
+    {
+      "id": "OMA358.last_outcomes",
+      "kind": "theorem",
+      "statement": "∀ (i : OMA358.State),\n  OMA358.outcomes OMA358.ColumnKind.last (OMA358.frontier i) = List.replicate (OMA358.lastVec i).toNat []",
+      "deps": [
+        "OMA358.ColumnKind.last",
+        "OMA358.State",
+        "OMA358.frontier",
+        "OMA358.lastVec",
+        "OMA358.outcomes"
+      ]
+    },
+    {
+      "id": "OMA358.last_output_empty",
+      "kind": "theorem",
+      "statement": "∀ {s : List ℕ} {v : OMA358.ColumnMask} {t : List ℕ}, OMA358.columnStep OMA358.ColumnKind.last s v = some t → t = []",
+      "deps": [
+        "OMA358.ColumnKind",
+        "OMA358.ColumnKind.first",
+        "OMA358.ColumnKind.last",
+        "OMA358.ColumnKind.middle",
+        "OMA358.ColumnMask",
+        "OMA358.allRows",
+        "OMA358.bit",
+        "OMA358.columnStep",
+        "OMA358.connect",
+        "OMA358.instDecidableEqColumnKind",
+        "OMA358.leastRow",
+        "OMA358.maskOf"
+      ]
+    },
+    {
+      "id": "OMA358.layer_col_eq",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {vert : Finset (Fin 4 × Fin n)} {hor : Finset (Fin 5 × Fin (n - 1))} {j : Fin n}\n  (x : OMA358.SupportedColumn vert hor j), (↑↑x).2 = j",
+      "deps": [
+        "OMA358.ActiveVertex",
+        "OMA358.SupportedColumn",
+        "OMA358.activeColumn"
+      ]
+    },
+    {
+      "id": "OMA358.leastRow",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "OMA358.allRows"
+      ]
+    },
+    {
+      "id": "OMA358.leftEmbed",
+      "kind": "def",
+      "statement": "{m : ℕ} → Fin (m - 1) ↪ Fin m",
+      "deps": [
+        "OMA358.posLeft"
+      ]
+    },
+    {
+      "id": "OMA358.length_prependChoices",
+      "kind": "theorem",
+      "statement": "∀ (choices : List OMA358.ColumnMask) (step : OMA358.ColumnMask → Option (List ℕ))\n  (tails : List ℕ → List OMA358.MaskWord),\n  ↑(OMA358.prependChoices choices step tails).length =\n    (List.map (fun s => ↑(tails s).length) (List.filterMap step choices)).sum",
+      "deps": [
+        "OMA358.ColumnMask",
+        "OMA358.MaskWord",
+        "OMA358.prependChoices"
+      ]
+    },
+    {
+      "id": "OMA358.listOfFnEquiv",
+      "kind": "def",
+      "statement": "(n : ℕ) → (α : Type u_1) → (Fin n → α) ≃ { w // w.length = n }",
+      "deps": []
+    },
+    {
+      "id": "OMA358.live_of_checked_column",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (vert : Finset (Fin 4 × Fin n)) (hor : Finset (Fin 5 × Fin (n - 1))),\n  OMA358.localTests vert hor →\n    ∀ (j : Fin n),\n      ↑j + 1 < n →\n        ∀ {old out : List ℕ} {kind : OMA358.ColumnKind},\n          kind ≠ OMA358.ColumnKind.last →\n            OMA358.CheckedColumn kind old ((OMA358.verticalMaskEquiv n) vert j) out →\n              OMA358.recordsIncoming hor j old →\n                OMA358.TracksFrontier vert hor j old →\n                  GridPrefix.live (OMA358.activeGraph (vert.disjSum hor)) (OMA358.activeColumn (vert.disjSum hor)) ↑j",
+      "deps": [
+        "GridPrefix.Column",
+        "GridPrefix.frontier",
+        "GridPrefix.live",
+        "OMA358.ActiveVertex",
+        "OMA358.CheckedColumn",
+        "OMA358.CheckedColumn.geometric",
+        "OMA358.ColumnKind",
+        "OMA358.ColumnKind.last",
+        "OMA358.TracksFrontier",
+        "OMA358.active",
+        "OMA358.activeColumn",
+        "OMA358.activeGraph",
+        "OMA358.beforeExit",
+        "OMA358.columnGraph",
+        "OMA358.column_edge_of_outgoing",
+        "OMA358.exitRows",
+        "OMA358.instDecidableEqColumnKind",
+        "OMA358.instDecidableRelFinOfNatNatAdjColumnGraph",
+        "OMA358.localTests",
+        "OMA358.mem_active_iff_graph_support",
+        "OMA358.mem_exitRows_iff_outgoing",
+        "OMA358.outgoingMask",
+        "OMA358.recordsIncoming",
+        "OMA358.selectedGraph",
+        "OMA358.validDegree",
+        "OMA358.verticalMaskEquiv"
+      ]
+    },
+    {
+      "id": "OMA358.localDegree",
+      "kind": "def",
+      "statement": "{n : ℕ} → Finset (Fin 4 × Fin n) → Finset (Fin 5 × Fin (n - 1)) → OMA.S_oeis_a358696.Vertex n → ℕ",
+      "deps": [
+        "OMA358.hEnd",
+        "OMA358.hStart",
+        "OMA358.hit",
+        "OMA358.vEnd",
+        "OMA358.vStart"
+      ]
+    },
+    {
+      "id": "OMA358.localDegree_bits",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (vert : Finset (Fin 4 × Fin n)) (hor : Finset (Fin 5 × Fin (n - 1))) (r : Fin 5) (j : Fin n),\n  OMA358.localDegree vert hor (r, j) =\n    ((OMA358.incomingMask hor j).testBit ↑r).toNat + ((↑((OMA358.verticalMaskEquiv n) vert j) <<< 1).testBit ↑r).toNat +\n        ((↑((OMA358.verticalMaskEquiv n) vert j)).testBit ↑r).toNat +\n      ((OMA358.outgoingMask hor j).testBit ↑r).toNat",
+      "deps": [
+        "OMA358.hEnd",
+        "OMA358.hStart",
+        "OMA358.hit",
+        "OMA358.hit_down",
+        "OMA358.hit_incoming",
+        "OMA358.hit_outgoing",
+        "OMA358.hit_up",
+        "OMA358.incomingMask",
+        "OMA358.localDegree",
+        "OMA358.outgoingMask",
+        "OMA358.vEnd",
+        "OMA358.vStart",
+        "OMA358.verticalMaskEquiv"
+      ]
+    },
+    {
+      "id": "OMA358.localDegree_eq_beforeExit_add",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (vert : Finset (Fin 4 × Fin n)) (hor : Finset (Fin 5 × Fin (n - 1))) (j : Fin n) {old : List ℕ},\n  OMA358.recordsIncoming hor j old →\n    ∀ (r : Fin 5),\n      OMA358.localDegree vert hor (r, j) =\n        OMA358.beforeExit old ((OMA358.verticalMaskEquiv n) vert j) r + ((OMA358.outgoingMask hor j).testBit ↑r).toNat",
+      "deps": [
+        "OMA358.beforeExit",
+        "OMA358.incomingMask",
+        "OMA358.localDegree",
+        "OMA358.localDegree_bits",
+        "OMA358.outgoingMask",
+        "OMA358.recordsIncoming",
+        "OMA358.verticalMaskEquiv"
+      ]
+    },
+    {
+      "id": "OMA358.localTests",
+      "kind": "def",
+      "statement": "{n : ℕ} → Finset (Fin 4 × Fin n) → Finset (Fin 5 × Fin (n - 1)) → Prop",
+      "deps": [
+        "OMA358.localDegree"
+      ]
+    },
+    {
+      "id": "OMA358.localTests_boundary_degree",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {vert : Finset (Fin 4 × Fin n)} {hor : Finset (Fin 5 × Fin (n - 1))},\n  OMA358.localTests vert hor →\n    ∀ (v : OMA.S_oeis_a358696.Vertex n), OMA.S_oeis_a358696.boundary v → OMA358.localDegree vert hor v = 2",
+      "deps": [
+        "OMA358.localDegree",
+        "OMA358.localTests"
+      ]
+    },
+    {
+      "id": "OMA358.map_rhs",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} {B : Type u_2} [inst : AddCommGroup A] [inst_1 : AddCommGroup B] (L : A →+ B) (a b c d e f g h i : A),\n  L (OMA358.recurrenceRHS a b c d e f g h i) =\n    OMA358.recurrenceRHS (L a) (L b) (L c) (L d) (L e) (L f) (L g) (L h) (L i)",
+      "deps": [
+        "OMA358.recurrenceRHS"
+      ]
+    },
+    {
+      "id": "OMA358.maskDegree",
+      "kind": "def",
+      "statement": "Fin 32 → OMA358.ColumnMask → Fin 32 → Fin 5 → ℕ",
+      "deps": [
+        "OMA358.ColumnMask"
+      ]
+    },
+    {
+      "id": "OMA358.maskOf",
+      "kind": "def",
+      "statement": "List ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA358.mem_acceptedWords_iff",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} {w : OMA358.MaskWord}, w ∈ OMA358.acceptedWords k ↔ OMA358.IsColumnHistory k w",
+      "deps": [
+        "OMA358.ColumnKind.first",
+        "OMA358.ColumnMask",
+        "OMA358.HistoryFrom",
+        "OMA358.IsColumnHistory",
+        "OMA358.MaskWord",
+        "OMA358.acceptedWords",
+        "OMA358.columnStep",
+        "OMA358.mem_prepend",
+        "OMA358.mem_wordsFrom_iff",
+        "OMA358.prependChoices",
+        "OMA358.wordsFrom"
+      ]
+    },
+    {
+      "id": "OMA358.mem_acceptedWords_of_frontiers",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} (masks : Fin (k + 2) → OMA358.ColumnMask) (fronts : Fin (k + 1) → List ℕ),\n  OMA358.columnStep OMA358.ColumnKind.first [] (masks 0) = some (fronts 0) →\n    (∀ (i : Fin k),\n        OMA358.columnStep OMA358.ColumnKind.middle (fronts i.castSucc) (masks i.castSucc.succ) = some (fronts i.succ)) →\n      OMA358.columnStep OMA358.ColumnKind.last (fronts (Fin.last k)) (masks (Fin.last (k + 1))) = some [] →\n        List.ofFn masks ∈ OMA358.acceptedWords k",
+      "deps": [
+        "OMA358.ColumnKind.first",
+        "OMA358.ColumnKind.last",
+        "OMA358.ColumnKind.middle",
+        "OMA358.ColumnMask",
+        "OMA358.HistoryFrom",
+        "OMA358.IsColumnHistory",
+        "OMA358.MaskWord",
+        "OMA358.acceptedWords",
+        "OMA358.columnStep",
+        "OMA358.historyFrom_of_frontiers",
+        "OMA358.mem_acceptedWords_iff"
+      ]
+    },
+    {
+      "id": "OMA358.mem_active_iff_graph_support",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {vert : Finset (Fin 4 × Fin n)} {hor : Finset (Fin 5 × Fin (n - 1))},\n  OMA358.localTests vert hor →\n    ∀ (j : Fin n) {old : List ℕ},\n      OMA358.recordsIncoming hor j old →\n        ∀ (r : Fin 5),\n          r ∈ OMA358.active old ((OMA358.verticalMaskEquiv n) vert j) ↔\n            (r, j) ∈ (OMA358.selectedGraph (vert.disjSum hor)).support",
+      "deps": [
+        "OMA358.active",
+        "OMA358.beforeExit",
+        "OMA358.localDegree",
+        "OMA358.localDegree_eq_beforeExit_add",
+        "OMA358.localTests",
+        "OMA358.mem_support_iff_localDegree_pos",
+        "OMA358.outgoingMask",
+        "OMA358.outgoing_iff_beforeExit_one",
+        "OMA358.recordsIncoming",
+        "OMA358.selectedGraph",
+        "OMA358.verticalMaskEquiv"
+      ]
+    },
+    {
+      "id": "OMA358.mem_decodeEdgeMasks",
+      "kind": "theorem",
+      "statement": "∀ {rows cols : ℕ} (masks : Fin cols → Fin (2 ^ rows)) (i : Fin rows) (j : Fin cols),\n  (i, j) ∈ OMA358.decodeEdgeMasks masks ↔ (↑(masks j)).testBit ↑i = true",
+      "deps": [
+        "OMA358.decodeEdgeMasks"
+      ]
+    },
+    {
+      "id": "OMA358.mem_edgeMaskEquiv",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (s : Finset (OMA358.EdgePos n)) (p : OMA358.EdgePos n),\n  OMA358.asEdge p ∈ ↑((OMA358.edgeMaskEquiv n) s) ↔ p ∈ s",
+      "deps": [
+        "OMA358.EdgePos",
+        "OMA358.asEdge",
+        "OMA358.asEdge_injective",
+        "OMA358.edgeMaskEquiv",
+        "OMA358.edgeMaskEquiv_val"
+      ]
+    },
+    {
+      "id": "OMA358.mem_exitRows_iff_outgoing",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {vert : Finset (Fin 4 × Fin n)} {hor : Finset (Fin 5 × Fin (n - 1))},\n  OMA358.localTests vert hor →\n    ∀ (j : Fin n) {old : List ℕ},\n      OMA358.recordsIncoming hor j old →\n        ∀ (r : Fin 5),\n          r ∈ OMA358.exitRows old ((OMA358.verticalMaskEquiv n) vert j) ↔ (OMA358.outgoingMask hor j).testBit ↑r = true",
+      "deps": [
+        "OMA358.beforeExit",
+        "OMA358.exitRows",
+        "OMA358.localTests",
+        "OMA358.outgoingMask",
+        "OMA358.outgoing_iff_beforeExit_one",
+        "OMA358.recordsIncoming",
+        "OMA358.verticalMaskEquiv"
+      ]
+    },
+    {
+      "id": "OMA358.mem_prepend",
+      "kind": "theorem",
+      "statement": "∀ {w : OMA358.MaskWord} {step : OMA358.ColumnMask → Option (List ℕ)} {tails : List ℕ → List OMA358.MaskWord},\n  w ∈ OMA358.prependChoices (List.finRange 16) step tails ↔ ∃ v s t, step v = some s ∧ t ∈ tails s ∧ w = v :: t",
+      "deps": [
+        "OMA358.ColumnMask",
+        "OMA358.MaskWord",
+        "OMA358.prependChoices"
+      ]
+    },
+    {
+      "id": "OMA358.mem_support_iff_localDegree_pos",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (vert : Finset (Fin 4 × Fin n)) (hor : Finset (Fin 5 × Fin (n - 1))) (v : OMA.S_oeis_a358696.Vertex n),\n  v ∈ (OMA358.selectedGraph (vert.disjSum hor)).support ↔ 0 < OMA358.localDegree vert hor v",
+      "deps": [
+        "OMA358.degree_eq_localDegree",
+        "OMA358.localDegree",
+        "OMA358.neighborsFintype",
+        "OMA358.selectedGraph"
+      ]
+    },
+    {
+      "id": "OMA358.mem_wordsFrom_iff",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} {s : List ℕ} {w : OMA358.MaskWord}, w ∈ OMA358.wordsFrom k s ↔ OMA358.HistoryFrom k s w",
+      "deps": [
+        "OMA358.ColumnKind.last",
+        "OMA358.ColumnKind.middle",
+        "OMA358.ColumnMask",
+        "OMA358.HistoryFrom",
+        "OMA358.HistoryFrom.last",
+        "OMA358.HistoryFrom.middle",
+        "OMA358.MaskWord",
+        "OMA358.columnStep",
+        "OMA358.last_output_empty",
+        "OMA358.mem_prepend",
+        "OMA358.prependChoices",
+        "OMA358.wordsFrom"
+      ]
+    },
+    {
+      "id": "OMA358.middle_indexed",
+      "kind": "theorem",
+      "statement": "∀ (i : OMA358.State) {v : OMA358.ColumnMask} {out : List ℕ},\n  OMA358.columnStep OMA358.ColumnKind.middle (OMA358.frontier i) v = some out → ∃ j, out = OMA358.frontier j",
+      "deps": [
+        "OMA358.ColumnKind.middle",
+        "OMA358.ColumnMask",
+        "OMA358.State",
+        "OMA358.columnStep",
+        "OMA358.expand",
+        "OMA358.frontier",
+        "OMA358.indexed_of_expanded",
+        "OMA358.middle_outcomes",
+        "OMA358.outcomes",
+        "OMA358.trans"
+      ]
+    },
+    {
+      "id": "OMA358.middle_next_indexed",
+      "kind": "theorem",
+      "statement": "∀ (i : OMA358.State) {v : OMA358.ColumnMask} {t : List ℕ},\n  OMA358.columnStep OMA358.ColumnKind.middle (OMA358.frontier i) v = some t → ∃ j, t = OMA358.frontier j",
+      "deps": [
+        "OMA358.ColumnKind.middle",
+        "OMA358.ColumnMask",
+        "OMA358.State",
+        "OMA358.columnStep",
+        "OMA358.expand",
+        "OMA358.frontier",
+        "OMA358.middle_outcomes",
+        "OMA358.outcomes",
+        "OMA358.trans"
+      ]
+    },
+    {
+      "id": "OMA358.middle_outcomes",
+      "kind": "theorem",
+      "statement": "∀ (i : OMA358.State),\n  (OMA358.outcomes OMA358.ColumnKind.middle (OMA358.frontier i)).Perm (OMA358.expand (OMA358.trans i))",
+      "deps": [
+        "OMA358.ColumnKind.middle",
+        "OMA358.State",
+        "OMA358.expand",
+        "OMA358.frontier",
+        "OMA358.outcomes",
+        "OMA358.trans"
+      ]
+    },
+    {
+      "id": "OMA358.neighborsFintype",
+      "kind": "def",
+      "statement": "{n : ℕ} →\n  (sel : Finset (OMA358.EdgePos n)) →\n    (v : OMA.S_oeis_a358696.Vertex n) → Fintype ↑((OMA358.selectedGraph sel).neighborSet v)",
+      "deps": [
+        "OMA358.EdgePos",
+        "OMA358.selectedGraph"
+      ]
+    },
+    {
+      "id": "OMA358.next_edge",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (vert : Finset (Fin 4 × Fin n)) (hor : Finset (Fin 5 × Fin (n - 1))) {j k : Fin n},\n  ↑j + 1 = ↑k →\n    ∀ (x : OMA358.SupportedColumn vert hor j) (y : OMA358.SupportedColumn vert hor k),\n      (OMA358.activeGraph (vert.disjSum hor)).Adj ↑x ↑y ↔\n        (↑↑x).1 = (↑↑y).1 ∧ (OMA358.outgoingMask hor j).testBit ↑(↑↑x).1 = true",
+      "deps": [
+        "OMA358.ActiveVertex",
+        "OMA358.SupportedColumn",
+        "OMA358.activeColumn",
+        "OMA358.activeGraph",
+        "OMA358.outgoingMask",
+        "OMA358.selectedGraph",
+        "OMA358.selected_next_column_iff"
+      ]
+    },
+    {
+      "id": "OMA358.orbit",
+      "kind": "def",
+      "statement": "ℕ → OMA358.Vec",
+      "deps": [
+        "OMA358.State",
+        "OMA358.Vec",
+        "OMA358.lastVec",
+        "OMA358.trans"
+      ]
+    },
+    {
+      "id": "OMA358.orbit_eq_pow_mulVec",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), OMA358.orbit k = (OMA358.trans ^ k).mulVec OMA358.lastVec",
+      "deps": [
+        "OMA358.State",
+        "OMA358.Vec",
+        "OMA358.lastVec",
+        "OMA358.orbit",
+        "OMA358.trans"
+      ]
+    },
+    {
+      "id": "OMA358.orbit_recurrence",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ),\n  OMA358.orbit (k + 9) =\n    OMA358.recurrenceRHS (OMA358.orbit k) (OMA358.orbit (k + 1)) (OMA358.orbit (k + 2)) (OMA358.orbit (k + 3))\n      (OMA358.orbit (k + 4)) (OMA358.orbit (k + 5)) (OMA358.orbit (k + 6)) (OMA358.orbit (k + 7)) (OMA358.orbit (k + 8))",
+      "deps": [
+        "OMA358.State",
+        "OMA358.Vec",
+        "OMA358.krylov_identity",
+        "OMA358.map_rhs",
+        "OMA358.orbit",
+        "OMA358.recurrenceRHS",
+        "OMA358.trans"
+      ]
+    },
+    {
+      "id": "OMA358.orbit_table",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ}, k < 10 → OMA358.orbit k = OMA358.table k",
+      "deps": [
+        "OMA358.State",
+        "OMA358.Vec",
+        "OMA358.orbit",
+        "OMA358.table",
+        "OMA358.table_steps",
+        "OMA358.table_zero",
+        "OMA358.trans"
+      ]
+    },
+    {
+      "id": "OMA358.outcomes",
+      "kind": "def",
+      "statement": "OMA358.ColumnKind → List ℕ → List (List ℕ)",
+      "deps": [
+        "OMA358.ColumnKind",
+        "OMA358.columnStep"
+      ]
+    },
+    {
+      "id": "OMA358.outgoingMask",
+      "kind": "def",
+      "statement": "{n : ℕ} → Finset (Fin 5 × Fin (n - 1)) → Fin n → ℕ",
+      "deps": [
+        "OMA358.horizontalMaskEquiv"
+      ]
+    },
+    {
+      "id": "OMA358.outgoingMask_edgesOfCuts",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (h : Fin (n + 1) → Fin 32),\n  h (Fin.last n) = 0 → ∀ (j : Fin n), OMA358.outgoingMask (OMA358.edgesOfCuts h) j = ↑(h j.succ)",
+      "deps": [
+        "OMA358.edgesOfCuts",
+        "OMA358.horizontalMaskEquiv",
+        "OMA358.outgoingMask"
+      ]
+    },
+    {
+      "id": "OMA358.outgoingMask_last",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (hor : Finset (Fin 5 × Fin (n - 1))) (j : Fin n), ↑j + 1 = n → OMA358.outgoingMask hor j = 0",
+      "deps": [
+        "OMA358.horizontalMaskEquiv",
+        "OMA358.outgoingMask"
+      ]
+    },
+    {
+      "id": "OMA358.outgoing_hit_eq",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {vert : Finset (Fin 4 × Fin n)} {a b : Finset (Fin 5 × Fin (n - 1))},\n  OMA358.localTests vert a →\n    OMA358.localTests vert b →\n      ∀ (w : OMA.S_oeis_a358696.Vertex n),\n        OMA358.hit a OMA358.hEnd w = OMA358.hit b OMA358.hEnd w →\n          OMA358.hit a OMA358.hStart w = OMA358.hit b OMA358.hStart w",
+      "deps": [
+        "OMA358.hEnd",
+        "OMA358.hStart",
+        "OMA358.hit",
+        "OMA358.hit_le_one",
+        "OMA358.localDegree",
+        "OMA358.localTests",
+        "OMA358.vEnd",
+        "OMA358.vStart"
+      ]
+    },
+    {
+      "id": "OMA358.outgoing_iff_beforeExit_one",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {vert : Finset (Fin 4 × Fin n)} {hor : Finset (Fin 5 × Fin (n - 1))},\n  OMA358.localTests vert hor →\n    ∀ (j : Fin n) {old : List ℕ},\n      OMA358.recordsIncoming hor j old →\n        ∀ (r : Fin 5),\n          (OMA358.outgoingMask hor j).testBit ↑r = true ↔\n            OMA358.beforeExit old ((OMA358.verticalMaskEquiv n) vert j) r = 1",
+      "deps": [
+        "OMA358.beforeExit",
+        "OMA358.localDegree",
+        "OMA358.localDegree_eq_beforeExit_add",
+        "OMA358.localTests",
+        "OMA358.outgoingMask",
+        "OMA358.recordsIncoming",
+        "OMA358.verticalMaskEquiv"
+      ]
+    },
+    {
+      "id": "OMA358.pairedRowMask",
+      "kind": "def",
+      "statement": "List ℕ → Fin 32",
+      "deps": []
+    },
+    {
+      "id": "OMA358.pairedRowMask_nil",
+      "kind": "theorem",
+      "statement": "OMA358.pairedRowMask [] = 0",
+      "deps": [
+        "OMA358.pairedRowMask"
+      ]
+    },
+    {
+      "id": "OMA358.pairedRowMask_testBit",
+      "kind": "theorem",
+      "statement": "∀ (s : List ℕ) (r : Fin 5), (↑(OMA358.pairedRowMask s)).testBit ↑r = s.any fun p => p.testBit ↑r",
+      "deps": [
+        "OMA358.pairedRowMask"
+      ]
+    },
+    {
+      "id": "OMA358.pathsMatch",
+      "kind": "def",
+      "statement": "List ℕ → Fin 16 → List ℕ → Prop",
+      "deps": [
+        "OMA358.columnGraph",
+        "OMA358.exitRows"
+      ]
+    },
+    {
+      "id": "OMA358.port_card_eq_two",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.Connected →\n    ∀ (ports : Finset V), ports.Nonempty → (∀ (v : V), (G.degree v + if v ∈ ports then 1 else 0) = 2) → ports.card = 2",
+      "deps": []
+    },
+    {
+      "id": "OMA358.posLeft",
+      "kind": "def",
+      "statement": "{m : ℕ} → Fin (m - 1) → Fin m",
+      "deps": []
+    },
+    {
+      "id": "OMA358.posRight",
+      "kind": "def",
+      "statement": "{m : ℕ} → Fin (m - 1) → Fin m",
+      "deps": []
+    },
+    {
+      "id": "OMA358.prefix_exit_iff_outgoing",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (vert : Finset (Fin 4 × Fin n)) (hor : Finset (Fin 5 × Fin (n - 1))) (j : Fin n),\n  ↑j + 1 < n →\n    ∀ (x : GridPrefix.Prefix (OMA358.activeColumn (vert.disjSum hor)) (↑j + 1)),\n      (∃ y, ¬OMA358.activeColumn (vert.disjSum hor) y < ↑j + 1 ∧ (OMA358.activeGraph (vert.disjSum hor)).Adj (↑x) y) ↔\n        (↑↑x).2 = j ∧ (OMA358.outgoingMask hor j).testBit ↑(↑↑x).1 = true",
+      "deps": [
+        "GridPrefix.Prefix",
+        "OMA358.ActiveVertex",
+        "OMA358.activeColumn",
+        "OMA358.activeGraph",
+        "OMA358.adjacent_column_distance",
+        "OMA358.outgoingMask",
+        "OMA358.selectedGraph",
+        "OMA358.selected_next_column_iff"
+      ]
+    },
+    {
+      "id": "OMA358.prefix_outside",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {vert : Finset (Fin 4 × Fin n)} {hor : Finset (Fin 5 × Fin (n - 1))},\n  OMA358.localTests vert hor → ∀ k < n, {x | OMA358.activeColumn (vert.disjSum hor) x < k}ᶜ.Nonempty",
+      "deps": [
+        "OMA358.ActiveVertex",
+        "OMA358.activeColumn",
+        "OMA358.localDegree",
+        "OMA358.localTests",
+        "OMA358.localTests_boundary_degree",
+        "OMA358.mem_support_iff_localDegree_pos",
+        "OMA358.selectedGraph"
+      ]
+    },
+    {
+      "id": "OMA358.prefix_unique_exit",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (vert : Finset (Fin 4 × Fin n)) (hor : Finset (Fin 5 × Fin (n - 1))) (k : ℕ),\n  have sel := vert.disjSum hor;\n  have U := {x | OMA358.activeColumn sel x < k};\n  ∀ x ∈ U, ∀ y ∉ U, ∀ z ∉ U, (OMA358.activeGraph sel).Adj x y → (OMA358.activeGraph sel).Adj x z → y = z",
+      "deps": [
+        "OMA358.ActiveVertex",
+        "OMA358.activeColumn",
+        "OMA358.activeGraph",
+        "OMA358.right_neighbor_unique"
+      ]
+    },
+    {
+      "id": "OMA358.prependChoices",
+      "kind": "def",
+      "statement": "List OMA358.ColumnMask → (OMA358.ColumnMask → Option (List ℕ)) → (List ℕ → List OMA358.MaskWord) → List OMA358.MaskWord",
+      "deps": [
+        "OMA358.ColumnMask",
+        "OMA358.MaskWord"
+      ]
+    },
+    {
+      "id": "OMA358.prependChoices_nodup",
+      "kind": "theorem",
+      "statement": "∀ (choices : List OMA358.ColumnMask) (step : OMA358.ColumnMask → Option (List ℕ))\n  (tails : List ℕ → List OMA358.MaskWord),\n  choices.Nodup → (∀ (s : List ℕ), (tails s).Nodup) → (OMA358.prependChoices choices step tails).Nodup",
+      "deps": [
+        "OMA358.ColumnMask",
+        "OMA358.MaskWord",
+        "OMA358.prependChoices",
+        "OMA358.words_have_prefix"
+      ]
+    },
+    {
+      "id": "OMA358.proper_prefix_port_count",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {vert : Finset (Fin 4 × Fin n)} {hor : Finset (Fin 5 × Fin (n - 1))},\n  OMA358.admissible (vert, hor) →\n    ∀ k < n,\n      ∀\n        (C :\n          (SimpleGraph.induce {x | OMA358.activeColumn (vert.disjSum hor) x < k}\n              (OMA358.activeGraph (vert.disjSum hor))).ConnectedComponent),\n        Nat.card\n            { x //\n              ∃ y,\n                ¬OMA358.activeColumn (vert.disjSum hor) y < k ∧ (OMA358.activeGraph (vert.disjSum hor)).Adj (↑↑x) y } =\n          2",
+      "deps": [
+        "OMA358.ActiveVertex",
+        "OMA358.activeColumn",
+        "OMA358.activeGraph",
+        "OMA358.activeGraph_degree_two",
+        "OMA358.admissible",
+        "OMA358.component_port_count",
+        "OMA358.localTests",
+        "OMA358.prefix_outside",
+        "OMA358.prefix_unique_exit",
+        "OMA358.selectedGraph"
+      ]
+    },
+    {
+      "id": "OMA358.recordsCut_of_pathsMatch",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {vert : Finset (Fin 4 × Fin n)} {hor : Finset (Fin 5 × Fin (n - 1))},\n  OMA358.localTests vert hor →\n    ∀ (j : Fin n) {old out : List ℕ},\n      OMA358.recordsIncoming hor j old →\n        OMA358.TracksFrontier vert hor j old →\n          OMA358.pathsMatch old ((OMA358.verticalMaskEquiv n) vert j) out → OMA358.RecordsCut vert hor j out",
+      "deps": [
+        "GridPrefix.frontier",
+        "OMA358.ActiveVertex",
+        "OMA358.RecordsCut",
+        "OMA358.SupportedColumn",
+        "OMA358.TracksFrontier",
+        "OMA358.active",
+        "OMA358.activeColumn",
+        "OMA358.activeGraph",
+        "OMA358.activeLayerEquiv",
+        "OMA358.beforeExit",
+        "OMA358.columnGraph",
+        "OMA358.exitRows",
+        "OMA358.localTests",
+        "OMA358.mem_exitRows_iff_outgoing",
+        "OMA358.outgoingMask",
+        "OMA358.pathsMatch",
+        "OMA358.recordsIncoming",
+        "OMA358.samePair",
+        "OMA358.verticalMaskEquiv"
+      ]
+    },
+    {
+      "id": "OMA358.recordsIncoming",
+      "kind": "def",
+      "statement": "{n : ℕ} → Finset (Fin 5 × Fin (n - 1)) → Fin n → List ℕ → Prop",
+      "deps": [
+        "OMA358.incomingMask"
+      ]
+    },
+    {
+      "id": "OMA358.recordsIncoming_next",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {vert : Finset (Fin 4 × Fin n)} {hor : Finset (Fin 5 × Fin (n - 1))},\n  OMA358.localTests vert hor →\n    ∀ {j k : Fin n},\n      ↑j + 1 = ↑k →\n        ∀ {old next : List ℕ},\n          OMA358.recordsIncoming hor j old →\n            OMA358.pathsMatch old ((OMA358.verticalMaskEquiv n) vert j) next → OMA358.recordsIncoming hor k next",
+      "deps": [
+        "OMA358.beforeExit",
+        "OMA358.columnGraph",
+        "OMA358.exitRows",
+        "OMA358.incomingMask",
+        "OMA358.incomingMask_eq_prev_outgoing",
+        "OMA358.localTests",
+        "OMA358.outgoingMask",
+        "OMA358.outgoing_iff_beforeExit_one",
+        "OMA358.pathsMatch",
+        "OMA358.recordsIncoming",
+        "OMA358.verticalMaskEquiv"
+      ]
+    },
+    {
+      "id": "OMA358.recurrenceRHS",
+      "kind": "def",
+      "statement": "{A : Type u_1} → [AddCommGroup A] → A → A → A → A → A → A → A → A → A → A",
+      "deps": []
+    },
+    {
+      "id": "OMA358.rightEmbed",
+      "kind": "def",
+      "statement": "{m : ℕ} → Fin (m - 1) ↪ Fin m",
+      "deps": [
+        "OMA358.posRight"
+      ]
+    },
+    {
+      "id": "OMA358.right_neighbor_unique",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (vert : Finset (Fin 4 × Fin n)) (hor : Finset (Fin 5 × Fin (n - 1))) {a b c : OMA.S_oeis_a358696.Vertex n},\n  (OMA358.selectedGraph (vert.disjSum hor)).Adj a b →\n    (OMA358.selectedGraph (vert.disjSum hor)).Adj a c → ↑a.2 < ↑b.2 → ↑a.2 < ↑c.2 → b = c",
+      "deps": [
+        "OMA358.adjacent_column_distance",
+        "OMA358.outgoingMask",
+        "OMA358.selectedGraph",
+        "OMA358.selected_next_column_iff"
+      ]
+    },
+    {
+      "id": "OMA358.rowMaskEquiv",
+      "kind": "def",
+      "statement": "(rows cols : ℕ) → Finset (Fin rows × Fin cols) ≃ (Fin cols → Fin (2 ^ rows))",
+      "deps": [
+        "OMA358.decodeEdgeMasks",
+        "OMA358.encodeEdgeMasks",
+        "OMA358.encodeEdgeMasks_testBit",
+        "OMA358.eq_mask_of_bits",
+        "OMA358.mem_decodeEdgeMasks"
+      ]
+    },
+    {
+      "id": "OMA358.rowStep",
+      "kind": "def",
+      "statement": "Fin 16 → Fin 5 → Fin 5 → Prop",
+      "deps": []
+    },
+    {
+      "id": "OMA358.row_adj",
+      "kind": "theorem",
+      "statement": "∀ (s : List ℕ) (v : Fin 16) (r t : Fin 5),\n  (OMA358.columnGraph s v).Adj r t ↔ r ≠ t ∧ (OMA358.rowStep v r t ∨ OMA358.samePair s r t)",
+      "deps": [
+        "OMA358.columnGraph",
+        "OMA358.rowStep",
+        "OMA358.samePair",
+        "OMA358.samePair_comm"
+      ]
+    },
+    {
+      "id": "OMA358.row_reach",
+      "kind": "theorem",
+      "statement": "∀ {X : Type u_1} (g : SimpleGraph (Fin 5)) (row : X → Fin 5),\n  Function.Injective row →\n    (∀ (r t : Fin 5), g.Adj r t → ∃ x, row x = r) →\n      ∀ (A : X → X → Prop),\n        (∀ (x y : X), row x ≠ row y → (A x y ↔ g.Adj (row x) (row y))) →\n          ∀ (x y : X), Relation.EqvGen A x y ↔ g.Reachable (row x) (row y)",
+      "deps": []
+    },
+    {
+      "id": "OMA358.samePair",
+      "kind": "def",
+      "statement": "List ℕ → Fin 5 → Fin 5 → Prop",
+      "deps": []
+    },
+    {
+      "id": "OMA358.samePair_comm",
+      "kind": "theorem",
+      "statement": "∀ (s : List ℕ) (r t : Fin 5), OMA358.samePair s r t ↔ OMA358.samePair s t r",
+      "deps": [
+        "OMA358.samePair"
+      ]
+    },
+    {
+      "id": "OMA358.selectedDegree_sum",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (sel : Finset (OMA358.EdgePos n)) (v : OMA.S_oeis_a358696.Vertex n),\n  (OMA358.selectedGraph sel).degree v = ∑ p ∈ sel, if v ∈ OMA358.asEdge p then 1 else 0",
+      "deps": [
+        "OMA358.EdgePos",
+        "OMA358.asEdge",
+        "OMA358.asEdge_injective",
+        "OMA358.edgeMaskEquiv",
+        "OMA358.edgeMaskEquiv_val",
+        "OMA358.neighborsFintype",
+        "OMA358.selectedGraph",
+        "OMA358.selectedGraph_edgeSet"
+      ]
+    },
+    {
+      "id": "OMA358.selectedGraph",
+      "kind": "def",
+      "statement": "{n : ℕ} → Finset (OMA358.EdgePos n) → SimpleGraph (OMA.S_oeis_a358696.Vertex n)",
+      "deps": [
+        "OMA358.EdgePos",
+        "OMA358.edgeMaskEquiv"
+      ]
+    },
+    {
+      "id": "OMA358.selectedGraph_edgeSet",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (sel : Finset (OMA358.EdgePos n)), (OMA358.selectedGraph sel).edgeSet = ↑↑((OMA358.edgeMaskEquiv n) sel)",
+      "deps": [
+        "OMA358.EdgePos",
+        "OMA358.edgeMaskEquiv",
+        "OMA358.selectedGraph"
+      ]
+    },
+    {
+      "id": "OMA358.selected_le_grid",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (sel : Finset (OMA358.EdgePos n)), OMA358.selectedGraph sel ≤ OMA.S_oeis_a358696.grid n",
+      "deps": [
+        "OMA358.EdgePos",
+        "OMA358.edgeMaskEquiv",
+        "OMA358.selectedGraph",
+        "OMA358.selectedGraph_edgeSet"
+      ]
+    },
+    {
+      "id": "OMA358.selected_next_column_iff",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (vert : Finset (Fin 4 × Fin n)) (hor : Finset (Fin 5 × Fin (n - 1))) {j k : Fin n},\n  ↑j + 1 = ↑k →\n    ∀ (r t : Fin 5),\n      (OMA358.selectedGraph (vert.disjSum hor)).Adj (r, j) (t, k) ↔\n        r = t ∧ (OMA358.outgoingMask hor j).testBit ↑r = true",
+      "deps": [
+        "OMA358.horizontal_step",
+        "OMA358.outgoingMask",
+        "OMA358.selectedGraph",
+        "OMA358.selected_le_grid"
+      ]
+    },
+    {
+      "id": "OMA358.selected_same_column_iff",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (vert : Finset (Fin 4 × Fin n)) (hor : Finset (Fin 5 × Fin (n - 1))) (j : Fin n) (r t : Fin 5),\n  (OMA358.selectedGraph (vert.disjSum hor)).Adj (r, j) (t, j) ↔ OMA358.rowStep ((OMA358.verticalMaskEquiv n) vert j) r t",
+      "deps": [
+        "OMA358.rowStep",
+        "OMA358.selectedGraph",
+        "OMA358.selected_le_grid",
+        "OMA358.verticalMaskEquiv",
+        "OMA358.vertical_step"
+      ]
+    },
+    {
+      "id": "OMA358.splitMaskEquiv",
+      "kind": "def",
+      "statement": "(n : ℕ) → Finset (Fin 4 × Fin n) × Finset (Fin 5 × Fin (n - 1)) ≃ { E // ↑E ⊆ (OMA.S_oeis_a358696.grid n).edgeSet }",
+      "deps": [
+        "OMA358.edgeMaskEquiv"
+      ]
+    },
+    {
+      "id": "OMA358.stripKind",
+      "kind": "def",
+      "statement": "{n : ℕ} → Fin n → OMA358.ColumnKind",
+      "deps": [
+        "OMA358.ColumnKind",
+        "OMA358.ColumnKind.first",
+        "OMA358.suffixKind"
+      ]
+    },
+    {
+      "id": "OMA358.suffixKind",
+      "kind": "def",
+      "statement": "{n : ℕ} → Fin n → OMA358.ColumnKind",
+      "deps": [
+        "OMA358.ColumnKind",
+        "OMA358.ColumnKind.last",
+        "OMA358.ColumnKind.middle"
+      ]
+    },
+    {
+      "id": "OMA358.sum_expansion",
+      "kind": "theorem",
+      "statement": "∀ (w : OMA358.State → ℤ),\n  (∀ (j : OMA358.State), 0 ≤ w j) →\n    ∀ (f : List ℕ → ℤ), (List.map f (OMA358.expand w)).sum = w ⬝ᵥ fun i => f (OMA358.frontier i)",
+      "deps": [
+        "OMA358.State",
+        "OMA358.expand",
+        "OMA358.frontier",
+        "OMA358.sum_finRange"
+      ]
+    },
+    {
+      "id": "OMA358.sum_finRange",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (f : Fin n → ℤ), (List.map f (List.finRange n)).sum = ∑ i, f i",
+      "deps": []
+    },
+    {
+      "id": "OMA358.sum_hit",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} {β : Type u_2} [inst : DecidableEq β] (sel : Finset α) (e : α ↪ β) (v : β),\n  (∑ x ∈ sel, if v = e x then 1 else 0) = OMA358.hit sel e v",
+      "deps": [
+        "OMA358.hit"
+      ]
+    },
+    {
+      "id": "OMA358.sum_pair_hits",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} {β : Type u_2} [inst : DecidableEq β] (sel : Finset α) (f g : α ↪ β),\n  (∀ (x : α), f x ≠ g x) →\n    ∀ (v : β), (∑ x ∈ sel, if v ∈ s(f x, g x) then 1 else 0) = OMA358.hit sel f v + OMA358.hit sel g v",
+      "deps": [
+        "OMA358.hit",
+        "OMA358.sum_hit"
+      ]
+    },
+    {
+      "id": "OMA358.table",
+      "kind": "def",
+      "statement": "ℕ → OMA358.State → ℤ",
+      "deps": [
+        "OMA358.State"
+      ]
+    },
+    {
+      "id": "OMA358.table_steps",
+      "kind": "theorem",
+      "statement": "∀ (k : Fin 9) (i : OMA358.State), OMA358.trans.mulVec (OMA358.table ↑k) i = OMA358.table (↑k + 1) i",
+      "deps": [
+        "OMA358.State",
+        "OMA358.table",
+        "OMA358.trans"
+      ]
+    },
+    {
+      "id": "OMA358.table_zero",
+      "kind": "theorem",
+      "statement": "OMA358.lastVec = OMA358.table 0",
+      "deps": [
+        "OMA358.State",
+        "OMA358.Vec",
+        "OMA358.lastVec",
+        "OMA358.table"
+      ]
+    },
+    {
+      "id": "OMA358.tracks_checked_history",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} (vert : Finset (Fin 4 × Fin (k + 2))) (hor : Finset (Fin 5 × Fin (k + 2 - 1))),\n  OMA358.localTests vert hor →\n    ∀ (cuts : Fin (k + 3) → List ℕ),\n      cuts 0 = [] →\n        (∀ (j : Fin (k + 2)),\n            OMA358.CheckedColumn (OMA358.stripKind j) (cuts j.castSucc) ((OMA358.verticalMaskEquiv (k + 2)) vert j)\n              (cuts j.succ)) →\n          (∀ (j : Fin (k + 2)), OMA358.recordsIncoming hor j (cuts j.castSucc)) →\n            ∀ (j : Fin (k + 2)), OMA358.TracksFrontier vert hor j (cuts j.castSucc)",
+      "deps": [
+        "OMA358.CheckedColumn",
+        "OMA358.CheckedColumn.paths_of_nonlast",
+        "OMA358.ColumnKind",
+        "OMA358.ColumnKind.first",
+        "OMA358.ColumnKind.last",
+        "OMA358.ColumnKind.middle",
+        "OMA358.RecordsCut",
+        "OMA358.TracksFrontier",
+        "OMA358.localTests",
+        "OMA358.recordsCut_of_pathsMatch",
+        "OMA358.recordsIncoming",
+        "OMA358.stripKind",
+        "OMA358.suffixKind",
+        "OMA358.tracks_first",
+        "OMA358.tracks_succ",
+        "OMA358.verticalMaskEquiv"
+      ]
+    },
+    {
+      "id": "OMA358.tracks_first",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {vert : Finset (Fin 4 × Fin n)} {hor : Finset (Fin 5 × Fin (n - 1))},\n  OMA358.localTests vert hor → ∀ (j : Fin n), ↑j = 0 → OMA358.TracksFrontier vert hor j []",
+      "deps": [
+        "GridPrefix.within",
+        "OMA358.ActiveVertex",
+        "OMA358.SupportedColumn",
+        "OMA358.TracksFrontier",
+        "OMA358.activeColumn",
+        "OMA358.activeGraph",
+        "OMA358.empty_records_first",
+        "OMA358.frontier_transfer",
+        "OMA358.localTests",
+        "OMA358.rowStep",
+        "OMA358.samePair",
+        "OMA358.verticalMaskEquiv",
+        "OMA358.within_iff_rowStep"
+      ]
+    },
+    {
+      "id": "OMA358.tracks_succ",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {vert : Finset (Fin 4 × Fin n)} {hor : Finset (Fin 5 × Fin (n - 1))},\n  OMA358.localTests vert hor →\n    ∀ {j k : Fin n},\n      ↑j + 1 = ↑k →\n        ∀ {old : List ℕ},\n          OMA358.RecordsCut vert hor j old → OMA358.recordsIncoming hor k old → OMA358.TracksFrontier vert hor k old",
+      "deps": [
+        "GridPrefix.Column",
+        "GridPrefix.frontier",
+        "GridPrefix.nextRelation",
+        "GridPrefix.within",
+        "OMA358.ActiveVertex",
+        "OMA358.RecordsCut",
+        "OMA358.SupportedColumn",
+        "OMA358.TracksFrontier",
+        "OMA358.activeColumn",
+        "OMA358.activeGraph",
+        "OMA358.frontier_transfer",
+        "OMA358.localTests",
+        "OMA358.next_edge",
+        "OMA358.outgoingMask",
+        "OMA358.recordsIncoming",
+        "OMA358.rowStep",
+        "OMA358.samePair",
+        "OMA358.verticalMaskEquiv",
+        "OMA358.within_iff_rowStep"
+      ]
+    },
+    {
+      "id": "OMA358.trans",
+      "kind": "def",
+      "statement": "Matrix OMA358.State OMA358.State ℤ",
+      "deps": [
+        "OMA358.State"
+      ]
+    },
+    {
+      "id": "OMA358.trans_nonneg",
+      "kind": "theorem",
+      "statement": "∀ (i j : OMA358.State), 0 ≤ OMA358.trans i j",
+      "deps": [
+        "OMA358.State",
+        "OMA358.trans"
+      ]
+    },
+    {
+      "id": "OMA358.vEnd",
+      "kind": "def",
+      "statement": "{n : ℕ} → Fin 4 × Fin n ↪ OMA.S_oeis_a358696.Vertex n",
+      "deps": [
+        "OMA358.rightEmbed"
+      ]
+    },
+    {
+      "id": "OMA358.vStart",
+      "kind": "def",
+      "statement": "{n : ℕ} → Fin 4 × Fin n ↪ OMA.S_oeis_a358696.Vertex n",
+      "deps": [
+        "OMA358.leftEmbed"
+      ]
+    },
+    {
+      "id": "OMA358.validDegree",
+      "kind": "def",
+      "statement": "OMA358.ColumnKind → Fin 5 → ℕ → Prop",
+      "deps": [
+        "OMA358.ColumnKind",
+        "OMA358.ColumnKind.last",
+        "OMA358.ColumnKind.middle"
+      ]
+    },
+    {
+      "id": "OMA358.validDegree_of_localTests",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {vert : Finset (Fin 4 × Fin n)} {hor : Finset (Fin 5 × Fin (n - 1))},\n  OMA358.localTests vert hor →\n    ∀ (j : Fin n) {old : List ℕ},\n      OMA358.recordsIncoming hor j old →\n        ∀ (kind : OMA358.ColumnKind),\n          (kind ≠ OMA358.ColumnKind.middle → ↑j = 0 ∨ ↑j + 1 = n) →\n            (kind = OMA358.ColumnKind.last → ↑j + 1 = n) →\n              ∀ (r : Fin 5), OMA358.validDegree kind r (OMA358.beforeExit old ((OMA358.verticalMaskEquiv n) vert j) r)",
+      "deps": [
+        "OMA358.ColumnKind",
+        "OMA358.ColumnKind.last",
+        "OMA358.ColumnKind.middle",
+        "OMA358.beforeExit",
+        "OMA358.localDegree",
+        "OMA358.localDegree_eq_beforeExit_add",
+        "OMA358.localTests",
+        "OMA358.localTests_boundary_degree",
+        "OMA358.outgoingMask",
+        "OMA358.outgoingMask_last",
+        "OMA358.recordsIncoming",
+        "OMA358.validDegree",
+        "OMA358.verticalMaskEquiv"
+      ]
+    },
+    {
+      "id": "OMA358.verticalMaskEquiv",
+      "kind": "def",
+      "statement": "(n : ℕ) → Finset (Fin 4 × Fin n) ≃ (Fin n → Fin 16)",
+      "deps": [
+        "OMA358.rowMaskEquiv"
+      ]
+    },
+    {
+      "id": "OMA358.verticalWordEquiv",
+      "kind": "def",
+      "statement": "(n : ℕ) → Finset (Fin 4 × Fin n) ≃ { w // w.length = n }",
+      "deps": [
+        "OMA358.listOfFnEquiv",
+        "OMA358.verticalMaskEquiv"
+      ]
+    },
+    {
+      "id": "OMA358.verticalWordEquiv_apply",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (edges : Finset (Fin 4 × Fin n)),\n  ↑((OMA358.verticalWordEquiv n) edges) = List.ofFn ((OMA358.verticalMaskEquiv n) edges)",
+      "deps": [
+        "OMA358.verticalMaskEquiv",
+        "OMA358.verticalWordEquiv"
+      ]
+    },
+    {
+      "id": "OMA358.vertical_position",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (vert : Finset (Fin 4 × Fin n)) (hor : Finset (Fin 5 × Fin (n - 1))) (d : Fin 4) (j : Fin n),\n  (OMA358.selectedGraph (vert.disjSum hor)).Adj (OMA358.posLeft d, j) (OMA358.posRight d, j) ↔ (d, j) ∈ vert",
+      "deps": [
+        "OMA358.EdgePos",
+        "OMA358.asEdge",
+        "OMA358.edgeMaskEquiv",
+        "OMA358.mem_edgeMaskEquiv",
+        "OMA358.posLeft",
+        "OMA358.posRight",
+        "OMA358.selectedGraph",
+        "OMA358.selectedGraph_edgeSet"
+      ]
+    },
+    {
+      "id": "OMA358.vertical_step",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (vert : Finset (Fin 4 × Fin n)) (hor : Finset (Fin 5 × Fin (n - 1))) {r t : Fin 5} (j : Fin n),\n  ↑r + 1 = ↑t →\n    ((OMA358.selectedGraph (vert.disjSum hor)).Adj (r, j) (t, j) ↔\n      (↑((OMA358.verticalMaskEquiv n) vert j)).testBit ↑r = true)",
+      "deps": [
+        "OMA358.posLeft",
+        "OMA358.posRight",
+        "OMA358.selectedGraph",
+        "OMA358.verticalMaskEquiv",
+        "OMA358.vertical_position",
+        "OMA358.vertical_testBit_iff"
+      ]
+    },
+    {
+      "id": "OMA358.vertical_testBit_iff",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (edges : Finset (Fin 4 × Fin n)) (i : Fin 4) (j : Fin n),\n  (↑((OMA358.verticalMaskEquiv n) edges j)).testBit ↑i = true ↔ (i, j) ∈ edges",
+      "deps": [
+        "OMA358.encodeEdgeMasks",
+        "OMA358.encodeEdgeMasks_testBit",
+        "OMA358.verticalMaskEquiv"
+      ]
+    },
+    {
+      "id": "OMA358.width_recurrence",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  10 < n →\n    OMA358.count n =\n      6 * OMA358.count (n - 1) + OMA358.count (n - 2) - 20 * OMA358.count (n - 3) + 37 * OMA358.count (n - 4) +\n                16 * OMA358.count (n - 5) -\n              12 * OMA358.count (n - 6) -\n            7 * OMA358.count (n - 7) +\n          5 * OMA358.count (n - 8) -\n        OMA358.count (n - 9)",
+      "deps": [
+        "OMA358.after",
+        "OMA358.after_recurrence",
+        "OMA358.count"
+      ]
+    },
+    {
+      "id": "OMA358.within_iff_rowStep",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (vert : Finset (Fin 4 × Fin n)) (hor : Finset (Fin 5 × Fin (n - 1))) (j : Fin n)\n  (x y : OMA358.SupportedColumn vert hor j),\n  GridPrefix.within (OMA358.activeGraph (vert.disjSum hor)) x y ↔\n    OMA358.rowStep ((OMA358.verticalMaskEquiv n) vert j) (↑↑x).1 (↑↑y).1",
+      "deps": [
+        "GridPrefix.within",
+        "OMA358.ActiveVertex",
+        "OMA358.SupportedColumn",
+        "OMA358.activeColumn",
+        "OMA358.activeGraph",
+        "OMA358.layer_col_eq",
+        "OMA358.rowStep",
+        "OMA358.selectedGraph",
+        "OMA358.selected_same_column_iff",
+        "OMA358.verticalMaskEquiv"
+      ]
+    },
+    {
+      "id": "OMA358.wordsFrom",
+      "kind": "def",
+      "statement": "ℕ → List ℕ → List OMA358.MaskWord",
+      "deps": [
+        "OMA358.ColumnKind.last",
+        "OMA358.ColumnKind.middle",
+        "OMA358.ColumnMask",
+        "OMA358.MaskWord",
+        "OMA358.columnStep",
+        "OMA358.prependChoices"
+      ]
+    },
+    {
+      "id": "OMA358.wordsFrom_length",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (i : OMA358.State), ↑(OMA358.wordsFrom k (OMA358.frontier i)).length = OMA358.orbit k i",
+      "deps": [
+        "OMA358.ColumnKind.last",
+        "OMA358.ColumnKind.middle",
+        "OMA358.ColumnMask",
+        "OMA358.MaskWord",
+        "OMA358.State",
+        "OMA358.columnStep",
+        "OMA358.expand",
+        "OMA358.frontier",
+        "OMA358.lastVec",
+        "OMA358.last_nonneg",
+        "OMA358.last_outcomes",
+        "OMA358.length_prependChoices",
+        "OMA358.middle_outcomes",
+        "OMA358.orbit",
+        "OMA358.outcomes",
+        "OMA358.prependChoices",
+        "OMA358.sum_expansion",
+        "OMA358.trans",
+        "OMA358.trans_nonneg",
+        "OMA358.wordsFrom"
+      ]
+    },
+    {
+      "id": "OMA358.wordsFrom_nodup",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (s : List ℕ), (OMA358.wordsFrom k s).Nodup",
+      "deps": [
+        "OMA358.ColumnKind.last",
+        "OMA358.ColumnKind.middle",
+        "OMA358.ColumnMask",
+        "OMA358.MaskWord",
+        "OMA358.columnStep",
+        "OMA358.prependChoices_nodup",
+        "OMA358.wordsFrom"
+      ]
+    },
+    {
+      "id": "OMA358.words_have_prefix",
+      "kind": "theorem",
+      "statement": "∀ {choices : List OMA358.ColumnMask} {step : OMA358.ColumnMask → Option (List ℕ)}\n  {tails : List ℕ → List OMA358.MaskWord} {w : OMA358.MaskWord},\n  w ∈ OMA358.prependChoices choices step tails → ∃ v ∈ choices, ∃ t, w = v :: t",
+      "deps": [
+        "OMA358.ColumnMask",
+        "OMA358.MaskWord",
+        "OMA358.prependChoices"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCommGroup",
+    "AddCommGroup.toAddCommMonoid",
+    "AddCommGroup.toAddGroup",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid.toAddCommSemigroup",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddCommMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.addLeftReflectLE_of_addLeftMono",
+    "AddGroup.toSubNegMonoid",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoid.toNSMul",
+    "AddMonoidHom",
+    "AddMonoidHom.instAddMonoidHomClass",
+    "AddMonoidHom.instFunLike",
+    "AddMonoidHomClass.toAddHomClass",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "Algebra.id",
+    "Algebra.to_smulCommClass",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Applicative.toPure",
+    "Array",
+    "Array.getD",
+    "BEq.beq",
+    "BEq.rfl",
+    "BitVec",
+    "BitVec.getLsbD",
+    "BitVec.getLsbD_ofBoolListLE",
+    "BitVec.ofBoolListLE",
+    "BitVec.toFin",
+    "BitVec.toNat",
+    "Bool",
+    "Bool.and",
+    "Bool.and_comm",
+    "Bool.and_eq_false_imp._simp_1",
+    "Bool.and_eq_true",
+    "Bool.and_eq_true_iff",
+    "Bool.and_self",
+    "Bool.casesOn",
+    "Bool.decide_eq_true",
+    "Bool.eq_iff_iff",
+    "Bool.false",
+    "Bool.false_and",
+    "Bool.false_eq_true",
+    "Bool.not_eq_true",
+    "Bool.or",
+    "Bool.or_eq_true",
+    "Bool.toNat",
+    "Bool.toNat_eq_zero._simp_1",
+    "Bool.true",
+    "Bool.true_and",
+    "CharP.cast_eq_zero",
+    "CharP.ofCharZero",
+    "Classical.byContradiction",
+    "Classical.choose",
+    "Classical.choose_spec",
+    "Classical.or_iff_not_imp_left",
+    "Classical.propDecidable",
+    "CommRing.toNonUnitalCommRing",
+    "CommSemiring.toSemiring",
+    "Compl.compl",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "DFunLike.coe",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.casesOn",
+    "Decidable.decide",
+    "Decidable.decide.congr_simp",
+    "Decidable.iff_iff_and_or_not_and_not",
+    "Decidable.isFalse",
+    "Decidable.isTrue",
+    "Decidable.not_and_iff_not_or_not'",
+    "Decidable.not_not._simp_1",
+    "Decidable.of_not_not",
+    "DecidableEq",
+    "DecidablePred",
+    "DecidableRel",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.casesOn",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Equiv",
+    "Equiv.apply_symm_apply",
+    "Equiv.finsetCongr",
+    "Equiv.finsetSubtypeComm",
+    "Equiv.finsetSubtypeComm._proof_1",
+    "Equiv.injective",
+    "Equiv.instEquivLike",
+    "Equiv.mk",
+    "Equiv.ofBijective",
+    "Equiv.refl",
+    "Equiv.symm",
+    "Equiv.symm_apply_apply",
+    "Equiv.toEmbedding",
+    "Equiv.trans",
+    "EquivBEq.toReflBEq",
+    "EquivLike.toFunLike",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.choose",
+    "Exists.imp",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Fin",
+    "Fin.cases",
+    "Fin.casesOn",
+    "Fin.castSucc",
+    "Fin.cons",
+    "Fin.ext",
+    "Fin.ext_iff",
+    "Fin.fintype",
+    "Fin.induction",
+    "Fin.instOfNat",
+    "Fin.isEmpty'",
+    "Fin.isLt",
+    "Fin.is_lt._simp_1",
+    "Fin.last",
+    "Fin.mk",
+    "Fin.mk.congr_simp",
+    "Fin.succ",
+    "Fin.sum_univ_succ",
+    "Fin.val",
+    "Fin.val_congr",
+    "Fin.val_eq_zero",
+    "Fin.val_eq_zero_iff._simp_1",
+    "Finite",
+    "Finite.instProd",
+    "Finite.of_fintype",
+    "Finset",
+    "Finset.Nonempty",
+    "Finset.Subtype.fintype",
+    "Finset.card",
+    "Finset.card_eq_sum_ite",
+    "Finset.card_inter_add_card_sdiff",
+    "Finset.card_map",
+    "Finset.card_pos",
+    "Finset.card_singleton",
+    "Finset.decidableExistsAndFinsetCoe",
+    "Finset.decidableMem",
+    "Finset.disjSum",
+    "Finset.eq_empty_iff_forall_notMem",
+    "Finset.ext",
+    "Finset.filter",
+    "Finset.filter_congr",
+    "Finset.filter_map",
+    "Finset.inl_mem_disjSum._simp_1",
+    "Finset.inr_mem_disjSum._simp_1",
+    "Finset.instEmptyCollection",
+    "Finset.instInter",
+    "Finset.instPartialOrder",
+    "Finset.instSDiff",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.map",
+    "Finset.map_map",
+    "Finset.mem_filter",
+    "Finset.mem_filter._simp_1",
+    "Finset.mem_map",
+    "Finset.mem_map'",
+    "Finset.mem_map._simp_1",
+    "Finset.mem_sdiff",
+    "Finset.mem_singleton",
+    "Finset.mem_univ",
+    "Finset.mem_univ._simp_1",
+    "Finset.subset_univ",
+    "Finset.sum",
+    "Finset.sumEquiv",
+    "Finset.sum_add_distrib",
+    "Finset.sum_boole",
+    "Finset.sum_congr",
+    "Finset.sum_const",
+    "Finset.sum_disjSum",
+    "Finset.sum_ite_eq",
+    "Finset.sum_map",
+    "Finset.univ",
+    "Finset.univ_eq_empty",
+    "Fintype",
+    "Fintype.card",
+    "Fintype.card_coe",
+    "Fintype.card_subtype",
+    "Fintype.complete",
+    "Fintype.decidableExistsFintype",
+    "Fintype.elems",
+    "Fintype.ofFinite",
+    "Function.Embedding",
+    "Function.Embedding.injective",
+    "Function.Embedding.mk",
+    "Function.Embedding.prodMap",
+    "Function.Embedding.refl",
+    "Function.Embedding.subtype",
+    "Function.Embedding.trans",
+    "Function.Injective",
+    "Function.Surjective",
+    "Function.comp",
+    "Function.instFunLikeEmbedding",
+    "GE.ge",
+    "GT.gt",
+    "GetElem.getElem",
+    "GetElem?.getElem?",
+    "HAdd.hAdd",
+    "HAnd.hAnd",
+    "HAppend.hAppend",
+    "HEq",
+    "HEq.refl",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HOr.hOr",
+    "HPow.hPow",
+    "HSMul.hSMul",
+    "HShiftLeft.hShiftLeft",
+    "HSub.hSub",
+    "Id",
+    "Id.instMonad",
+    "Id.run",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.of_eq",
+    "Iff.rfl",
+    "Iff.symm",
+    "Iff.trans",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.decLe",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddCommMonoid",
+    "Int.instAddGroup",
+    "Int.instAddLeftMono",
+    "Int.instAddMonoid",
+    "Int.instAssociativeHAdd",
+    "Int.instCharZero",
+    "Int.instCommRing",
+    "Int.instCommSemiring",
+    "Int.instConditionallyCompleteLinearOrder",
+    "Int.instDecidableEq",
+    "Int.instLEInt",
+    "Int.instLawfulIdentityHAddOfNat",
+    "Int.instMul",
+    "Int.instNatPow",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSemiring",
+    "Int.instSub",
+    "Int.natCast_add",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "Int.toNat",
+    "Int.toNat_of_nonneg",
+    "Inter.inter",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsRightCancelAdd.addRightReflectLE_of_addRightReflectLT",
+    "IsScalarTower.right",
+    "LE.le",
+    "LE.le.trans",
+    "LT.lt",
+    "LT.lt.trans_le",
+    "Lattice.toSemilatticeInf",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.or_not_not_of_not_and",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "LinearMap",
+    "LinearMap.addCommMonoid",
+    "LinearMap.instFunLike",
+    "LinearMap.module",
+    "LinearMap.toAddMonoidHom",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "List",
+    "List.Mem",
+    "List.Mem.casesOn",
+    "List.Mem.head",
+    "List.Mem.tail",
+    "List.Nodup",
+    "List.Nodup.map",
+    "List.Perm",
+    "List.Perm.map",
+    "List.Perm.mem_iff",
+    "List.Perm.sum_eq",
+    "List.all",
+    "List.any",
+    "List.any_eq_false._simp_1",
+    "List.any_eq_true",
+    "List.any_eq_true._simp_1",
+    "List.casesOn",
+    "List.cons",
+    "List.cons.inj",
+    "List.cons.injEq",
+    "List.cons.noConfusion",
+    "List.cons_injective._simp_1",
+    "List.ctorIdx",
+    "List.decidableBAll",
+    "List.decidableBEx",
+    "List.decidablePerm",
+    "List.eq_of_mem_replicate",
+    "List.filter",
+    "List.filterMap",
+    "List.filterMap_cons_none",
+    "List.filterMap_cons_some",
+    "List.finRange",
+    "List.finRange_succ",
+    "List.finRange_zero",
+    "List.find?",
+    "List.flatMap",
+    "List.flatMap_cons",
+    "List.flatMap_nil",
+    "List.foldl",
+    "List.foldl_append",
+    "List.getD",
+    "List.getD_eq_getElem?_getD",
+    "List.getElem?_eq_getElem",
+    "List.getElem_ofFn",
+    "List.getElem_ofFn._proof_1",
+    "List.insertionSort",
+    "List.instAppend",
+    "List.instDecidableEqNil",
+    "List.instGetElem?NatLtLength",
+    "List.instGetElemNatLtLength",
+    "List.instMembership",
+    "List.isEmpty",
+    "List.length",
+    "List.length_append",
+    "List.length_flatMap",
+    "List.length_map",
+    "List.length_ofFn",
+    "List.map",
+    "List.map_append",
+    "List.map_congr_left",
+    "List.map_cons",
+    "List.map_map",
+    "List.map_nil",
+    "List.map_replicate",
+    "List.mem_cons._simp_1",
+    "List.mem_filterMap",
+    "List.mem_finRange",
+    "List.mem_finRange._simp_1",
+    "List.mem_flatMap",
+    "List.mem_map",
+    "List.mem_map_of_injective._simp_1",
+    "List.mem_range",
+    "List.mem_singleton",
+    "List.mem_toFinset",
+    "List.nil",
+    "List.nodup_append",
+    "List.nodup_cons",
+    "List.nodup_cons._simp_1",
+    "List.nodup_finRange",
+    "List.nodup_nil._simp_1",
+    "List.not_mem_nil._simp_1",
+    "List.ofFn",
+    "List.ofFn_congr",
+    "List.ofFn_getElem",
+    "List.ofFn_succ",
+    "List.ofFn_zero",
+    "List.partition",
+    "List.range",
+    "List.rec",
+    "List.replicate",
+    "List.sum",
+    "List.sum_append",
+    "List.sum_replicate",
+    "List.toArray",
+    "List.toFinset",
+    "List.toFinset_card_of_nodup",
+    "Mathlib.Tactic.Contrapose.contrapose₂",
+    "Mathlib.Tactic.Push.not_and_eq",
+    "Mathlib.Tactic.Push.not_exists._simp_1",
+    "Matrix",
+    "Matrix.instHMulOfFintypeOfMulOfAddCommMonoid",
+    "Matrix.mulVec",
+    "Matrix.mulVecLin",
+    "Matrix.mulVec_mulVec",
+    "Matrix.one_mulVec",
+    "Matrix.semiring",
+    "Membership.mem",
+    "Monad.toApplicative",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.toZero",
+    "MulZeroOneClass.toMulOneClass",
+    "NPow.toPow",
+    "NSMul.toSMul",
+    "Nat",
+    "Nat.Internal.elimOffset",
+    "Nat.Simproc.add_eq_le",
+    "Nat.add",
+    "Nat.add_eq_zero_iff._simp_1",
+    "Nat.add_left_cancel_iff._simp_1",
+    "Nat.add_left_inj",
+    "Nat.add_one_ne_zero",
+    "Nat.add_right_cancel",
+    "Nat.add_right_cancel_iff._simp_1",
+    "Nat.add_sub_assoc",
+    "Nat.below",
+    "Nat.ble",
+    "Nat.brecOn",
+    "Nat.card",
+    "Nat.card_congr",
+    "Nat.card_eq_fintype_card",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_list_sum",
+    "Nat.ctorIdx",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableForallFin",
+    "Nat.eq_of_testBit_eq",
+    "Nat.eq_zero_of_not_pos",
+    "Nat.instAddCancelCommMonoid",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommMonoidWithOne",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAndOp",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instLawfulBEq",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNoMaxOrder",
+    "Nat.instNonAssocSemiring",
+    "Nat.instOne",
+    "Nat.instOrOp",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instShiftLeft",
+    "Nat.instSuccAddOrder",
+    "Nat.le_of_eq",
+    "Nat.le_of_lt_succ",
+    "Nat.le_of_not_lt",
+    "Nat.le_refl",
+    "Nat.lt_irrefl",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.lt_succ_of_le",
+    "Nat.not_lt_zero",
+    "Nat.pos_of_ne_zero",
+    "Nat.pow_le_pow_right",
+    "Nat.recAux",
+    "Nat.right_eq_add._simp_1",
+    "Nat.strong_induction_on",
+    "Nat.succ",
+    "Nat.testBit",
+    "Nat.testBit_eq_false_of_lt",
+    "Nat.testBit_shiftLeft",
+    "Nat.testBit_zero",
+    "Nat.zero_testBit",
+    "NatCast.natCast",
+    "Ne",
+    "NeZero",
+    "Neg.neg",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalCommRing.toNonUnitalCommSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalCommSemiring.toNonUnitalSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toAddCommMonoid",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "NonUnitalSemiring.toNonUnitalNonAssocSemiring",
+    "Nonempty",
+    "Nonempty.casesOn",
+    "Nonempty.intro",
+    "Not",
+    "OMA.S_oeis_a358696.Vertex",
+    "OMA.S_oeis_a358696.a",
+    "OMA.S_oeis_a358696.boundary",
+    "OMA.S_oeis_a358696.grid",
+    "OMA.S_oeis_a358696.isBoundaryCycle",
+    "OfNat.ofNat",
+    "One.toOfNat1",
+    "Option",
+    "Option.casesOn",
+    "Option.ctorIdx",
+    "Option.getD",
+    "Option.isSome",
+    "Option.none",
+    "Option.some",
+    "Option.some.inj",
+    "Option.some.injEq",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "Or.resolve_right",
+    "Order.lt_two_iff._simp_1",
+    "PULift",
+    "PartialOrder.toPreorder",
+    "Pi.Function.module",
+    "Pi.addCommGroup",
+    "Pi.addCommMonoid",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.casesOn",
+    "Prod.ext",
+    "Prod.fst",
+    "Prod.instLE_mathlib",
+    "Prod.mk",
+    "Prod.mk.injEq",
+    "Prod.snd",
+    "Pure.pure",
+    "RelIso.toEquiv",
+    "Relation.EqvGen",
+    "Relation.EqvGen.rec",
+    "Relation.EqvGen.refl",
+    "Relation.EqvGen.rel",
+    "Relation.EqvGen.symm",
+    "Relation.EqvGen.trans",
+    "Relation.ReflTransGen",
+    "Relation.ReflTransGen.rec",
+    "Ring.toAddGroupWithOne",
+    "RingHom.id",
+    "SDiff.sdiff",
+    "SemilatticeInf.toPartialOrder",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toModule",
+    "Semiring.toMonoid",
+    "Semiring.toNonAssocSemiring",
+    "Set",
+    "Set.Elem",
+    "Set.Nonempty",
+    "Set.Nonempty.image",
+    "Set.ext",
+    "Set.image",
+    "Set.instCompl",
+    "Set.instLE",
+    "Set.instMembership",
+    "Set.instSDiff",
+    "Set.mem_toFinset",
+    "Set.mem_toFinset._simp_1",
+    "Set.ncard",
+    "Set.ncard_eq_toFinset_card'",
+    "Set.ofPred",
+    "Set.toFinset",
+    "SetLike.coe",
+    "SetLike.instMembership",
+    "SetLike.mem_coe",
+    "SimpleGraph",
+    "SimpleGraph.Adj",
+    "SimpleGraph.Adj.left_mem_support",
+    "SimpleGraph.Adj.ne",
+    "SimpleGraph.Adj.reachable",
+    "SimpleGraph.Adj.right_mem_support",
+    "SimpleGraph.Adj.symm",
+    "SimpleGraph.Connected",
+    "SimpleGraph.Connected.card_vert_le_card_edgeSet_add_one",
+    "SimpleGraph.Connected.preconnected",
+    "SimpleGraph.ConnectedComponent",
+    "SimpleGraph.ConnectedComponent.connected_toSimpleGraph",
+    "SimpleGraph.ConnectedComponent.eq",
+    "SimpleGraph.ConnectedComponent.mem_supp_of_adj_mem_supp",
+    "SimpleGraph.ConnectedComponent.nonempty_supp",
+    "SimpleGraph.ConnectedComponent.supp",
+    "SimpleGraph.IsCycles",
+    "SimpleGraph.Preconnected",
+    "SimpleGraph.Reachable",
+    "SimpleGraph.Reachable.refl",
+    "SimpleGraph.Reachable.rfl._simp_1",
+    "SimpleGraph.Reachable.symm",
+    "SimpleGraph.Reachable.trans",
+    "SimpleGraph.Walk",
+    "SimpleGraph.Walk.rec",
+    "SimpleGraph.adj_comm",
+    "SimpleGraph.card_incidenceFinset_eq_degree",
+    "SimpleGraph.card_neighborFinset_eq_degree",
+    "SimpleGraph.card_neighborSet_eq_degree",
+    "SimpleGraph.connectedComponentMk",
+    "SimpleGraph.connected_iff",
+    "SimpleGraph.degree",
+    "SimpleGraph.degree_induce_of_neighborSet_subset",
+    "SimpleGraph.degree_pos_iff_mem_support",
+    "SimpleGraph.degree_pos_iff_nonempty",
+    "SimpleGraph.edgeFinset",
+    "SimpleGraph.edgeFinset_card",
+    "SimpleGraph.edgeSet",
+    "SimpleGraph.edgeSet_fromEdgeSet",
+    "SimpleGraph.fintypeEdgeSet",
+    "SimpleGraph.fromEdgeSet",
+    "SimpleGraph.fromRel",
+    "SimpleGraph.incidenceFinset",
+    "SimpleGraph.incidenceSet",
+    "SimpleGraph.induce",
+    "SimpleGraph.instDecidableComapAdj",
+    "SimpleGraph.instDecidableMemSupp",
+    "SimpleGraph.instDecidablePredMemSetSupport",
+    "SimpleGraph.instDecidableRelReachable",
+    "SimpleGraph.instLE",
+    "SimpleGraph.map_neighborFinset_induce",
+    "SimpleGraph.mem_incidenceFinset",
+    "SimpleGraph.mem_neighborFinset",
+    "SimpleGraph.mem_support",
+    "SimpleGraph.neighborFinset",
+    "SimpleGraph.neighborSet",
+    "SimpleGraph.neighborSet.memDecidable",
+    "SimpleGraph.not_isDiag_of_mem_edgeSet",
+    "SimpleGraph.pathGraph",
+    "SimpleGraph.pathGraph_adj",
+    "SimpleGraph.reachable_iff_reflTransGen",
+    "SimpleGraph.sum_degrees_eq_twice_card_edges",
+    "SimpleGraph.support",
+    "Singleton.singleton",
+    "Std.LawfulIdentity.toLawfulLeftIdentity",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toSub",
+    "SubNegMonoid.toZSMul",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "Subtype",
+    "Subtype.casesOn",
+    "Subtype.coe_eta",
+    "Subtype.ext",
+    "Subtype.finite",
+    "Subtype.fintype",
+    "Subtype.instDecidableEq",
+    "Subtype.mk",
+    "Subtype.property",
+    "Subtype.val",
+    "Sum",
+    "Sum.casesOn",
+    "Sum.ctorIdx",
+    "Sum.elim",
+    "Sum.inl",
+    "Sum.inl.injEq",
+    "Sum.inr",
+    "Sum.inr.injEq",
+    "Sym2",
+    "Sym2.IsDiag",
+    "Sym2.Mem.decidable",
+    "Sym2.diagSet",
+    "Sym2.eq_iff",
+    "Sym2.ind",
+    "Sym2.instFintype",
+    "Sym2.instSetLike",
+    "Sym2.mem_iff",
+    "Sym2.mk",
+    "Trans.trans",
+    "True",
+    "Unit",
+    "Unit.unit",
+    "ZSMul.toSMul",
+    "Zero.ofOfNat0",
+    "Zero.toOfNat0",
+    "absurd",
+    "addRightReflectLE_of_addLeftReflectLE",
+    "add_right_inj._simp_1",
+    "add_tsub_cancel_right",
+    "add_zero",
+    "and_congr_left",
+    "and_congr_right",
+    "and_false",
+    "and_iff_left",
+    "and_iff_right",
+    "and_self",
+    "and_true",
+    "beq_iff_eq._simp_1",
+    "binderNameHint",
+    "bne",
+    "bne_iff_ne._simp_1",
+    "cond",
+    "congr",
+    "congrArg",
+    "congrFun",
+    "congrFun'",
+    "contravariant_lt_of_covariant_le",
+    "contravariant_swap_add_of_contravariant_add",
+    "covariant_swap_add_of_covariant_add",
+    "decide_eq_true_eq",
+    "decide_false",
+    "decide_true",
+    "dif_neg",
+    "dif_pos",
+    "dite",
+    "dite_cond_eq_false",
+    "dite_cond_eq_true",
+    "dotProduct",
+    "dotProductBilin",
+    "eq_false",
+    "eq_false'",
+    "eq_of_heq",
+    "eq_self",
+    "eq_true",
+    "exists_congr",
+    "false_and",
+    "false_iff",
+    "false_or",
+    "forall_congr",
+    "forall_prop_decidable",
+    "funext",
+    "ge_iff_le._simp_1",
+    "gt_iff_lt._simp_1",
+    "id",
+    "if_neg",
+    "if_pos",
+    "iff_false",
+    "iff_self",
+    "iff_true",
+    "imp_false._simp_1",
+    "implies_congr",
+    "implies_congr_ctx",
+    "implies_true",
+    "inferInstance",
+    "instAddNat",
+    "instBEqOfDecidableEq",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqFin",
+    "instDecidableEqList",
+    "instDecidableEqNat",
+    "instDecidableEqProd",
+    "instDecidableFalse",
+    "instDecidableIff",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDecidablePredComp_batteries",
+    "instDecidableRelAdjFromRelOfDecidableEq",
+    "instDecidableTrue",
+    "instDistribLatticeOfLinearOrder",
+    "instEquivBEqOfLawfulBEq",
+    "instFintypeProd",
+    "instHAdd",
+    "instHAndOfAndOp",
+    "instHAppendOfAppend",
+    "instHMod",
+    "instHMul",
+    "instHOrOfOrOp",
+    "instHPow",
+    "instHSMul",
+    "instHShiftLeftOfShiftLeft",
+    "instHSub",
+    "instIsLeftCancelAddOfAddLeftReflectLE",
+    "instIsRightCancelAddOfAddRightReflectLE",
+    "instLENat",
+    "instLTNat",
+    "instLawfulBEq",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instNatPowNat",
+    "instNeZeroNatHAdd_1",
+    "instOfNat",
+    "instOfNatNat",
+    "instPowNat",
+    "instSubNat",
+    "instTransEq",
+    "ite",
+    "ite.congr_simp",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "ite_eq_left_iff._simp_1",
+    "ite_eq_right_iff._simp_1",
+    "ite_not",
+    "le_add_iff_nonneg_left._simp_1",
+    "le_of_le_of_eq",
+    "le_refl",
+    "lt_irrefl",
+    "lt_self_iff_false._simp_1",
+    "map_add",
+    "map_sub",
+    "map_zsmul",
+    "mul_one",
+    "ne_iff_gt_iff_ge._simp_1",
+    "noConfusion_of_Nat",
+    "not_and._simp_1",
+    "not_exists._simp_1",
+    "not_false_eq_true",
+    "not_or",
+    "not_or._simp_2",
+    "not_true_eq_false",
+    "nsmul_eq_mul",
+    "of_decide_eq_true",
+    "of_eq_false",
+    "of_eq_true",
+    "one_ne_zero._simp_1",
+    "or_congr_right",
+    "or_false",
+    "pow_succ'",
+    "pow_zero",
+    "propext",
+    "rfl",
+    "true_and",
+    "true_iff",
+    "true_or",
+    "zero_add",
+    "zero_le._simp_1",
+    "zero_ne_one._simp_1"
+  ]
+}

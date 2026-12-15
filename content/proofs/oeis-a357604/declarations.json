@@ -1,0 +1,671 @@
+{
+  "proofId": "oeis-a357604",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.disproof",
+  "nodes": [
+    {
+      "id": "OMA.A357604.WeightTree",
+      "kind": "other",
+      "statement": "Type",
+      "deps": [
+        "OMA.A357604.WeightTree.leaf",
+        "OMA.A357604.WeightTree.node"
+      ]
+    },
+    {
+      "id": "OMA.A357604.WeightTree.ctorElimType",
+      "kind": "def",
+      "statement": "{motive : OMA.A357604.WeightTree → Sort u} → ℕ → Sort (max 1 u)",
+      "deps": [
+        "OMA.A357604.WeightTree",
+        "OMA.A357604.WeightTree.leaf",
+        "OMA.A357604.WeightTree.node"
+      ]
+    },
+    {
+      "id": "OMA.A357604.WeightTree.leaf",
+      "kind": "other",
+      "statement": "OMA.A357604.WeightTree",
+      "deps": [
+        "OMA.A357604.WeightTree"
+      ]
+    },
+    {
+      "id": "OMA.A357604.WeightTree.node",
+      "kind": "other",
+      "statement": "ℕ → ℤ → OMA.A357604.WeightTree → OMA.A357604.WeightTree → OMA.A357604.WeightTree",
+      "deps": [
+        "OMA.A357604.WeightTree"
+      ]
+    },
+    {
+      "id": "OMA.A357604.bounded_check",
+      "kind": "theorem",
+      "statement": "(OMA.A357604.candidates.all fun m => decide (OMA.A357604.dropValue m < 68)) = true",
+      "deps": [
+        "OMA.A357604.candidates",
+        "OMA.A357604.dropValue"
+      ]
+    },
+    {
+      "id": "OMA.A357604.cache",
+      "kind": "def",
+      "statement": "OMA.A357604.WeightTree",
+      "deps": [
+        "OMA.A357604.WeightTree",
+        "OMA.A357604.WeightTree.leaf",
+        "OMA.A357604.WeightTree.node"
+      ]
+    },
+    {
+      "id": "OMA.A357604.cache_ok",
+      "kind": "theorem",
+      "statement": "OMA.A357604.treeOK OMA.A357604.cache = true",
+      "deps": [
+        "OMA.A357604.cache",
+        "OMA.A357604.treeOK"
+      ]
+    },
+    {
+      "id": "OMA.A357604.cachedWeight",
+      "kind": "def",
+      "statement": "ℕ → ℤ",
+      "deps": [
+        "OMA.A357604.cache",
+        "OMA.A357604.lookupWeight"
+      ]
+    },
+    {
+      "id": "OMA.A357604.cachedWeight_eq",
+      "kind": "theorem",
+      "statement": "∀ (d : ℕ), OMA.A357604.cachedWeight d = OMA.A357604.weight d",
+      "deps": [
+        "OMA.A357604.cache",
+        "OMA.A357604.cache_ok",
+        "OMA.A357604.cachedWeight",
+        "OMA.A357604.lookupWeight_eq",
+        "OMA.A357604.weight"
+      ]
+    },
+    {
+      "id": "OMA.A357604.candidates",
+      "kind": "def",
+      "statement": "List ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.A357604.closed_check",
+      "kind": "theorem",
+      "statement": "(OMA.A357604.candidates.all fun m =>\n    OMA.A357604.multipliers.all fun g => decide (m * g > 327600) || OMA.A357604.candidates.contains (m * g)) =\n  true",
+      "deps": [
+        "OMA.A357604.candidates",
+        "OMA.A357604.multipliers"
+      ]
+    },
+    {
+      "id": "OMA.A357604.covers",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ}, OMA.S_oeis_a357604.leastSignature m → m ≤ 327600 → m ∈ OMA.A357604.candidates",
+      "deps": [
+        "OMA.A357604.candidates",
+        "OMA.A357604.closed_check",
+        "OMA.A357604.multipliers",
+        "OMA.A357604.primorial_small"
+      ]
+    },
+    {
+      "id": "OMA.A357604.dropValue",
+      "kind": "def",
+      "statement": "ℕ → ℤ",
+      "deps": [
+        "OMA.A357604.pairSum",
+        "OMA.A357604.radius"
+      ]
+    },
+    {
+      "id": "OMA.A357604.dropValue_eq",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), 0 < m → OMA.S_oeis_a357604.a (m - 1) - OMA.S_oeis_a357604.a m = OMA.A357604.dropValue m",
+      "deps": [
+        "OMA.A357604.cachedWeight",
+        "OMA.A357604.cachedWeight_eq",
+        "OMA.A357604.dropValue",
+        "OMA.A357604.drop_eq",
+        "OMA.A357604.pairSum",
+        "OMA.A357604.pairSum_eq",
+        "OMA.A357604.pairWeight",
+        "OMA.A357604.pairedTerm",
+        "OMA.A357604.powerTest",
+        "OMA.A357604.powerTest_iff",
+        "OMA.A357604.radius",
+        "OMA.A357604.sqrt_bound",
+        "OMA.A357604.weight"
+      ]
+    },
+    {
+      "id": "OMA.A357604.drop_eq",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ),\n  0 < m →\n    OMA.S_oeis_a357604.a (m - 1) - OMA.S_oeis_a357604.a m =\n      ∑ d ∈ m.divisors, (OMA.S_oeis_a357604.indicator (d - 1) - OMA.S_oeis_a357604.indicator d)",
+      "deps": []
+    },
+    {
+      "id": "OMA.A357604.firstFactor",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "OMA.A357604.radius",
+        "OMA.A357604.trial"
+      ]
+    },
+    {
+      "id": "OMA.A357604.firstFactor_eq",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.A357604.firstFactor n = n.minFac",
+      "deps": [
+        "OMA.A357604.firstFactor",
+        "OMA.A357604.radius",
+        "OMA.A357604.sqrt_bound",
+        "OMA.A357604.trial",
+        "OMA.A357604.trial_eq"
+      ]
+    },
+    {
+      "id": "OMA.A357604.lookupWeight",
+      "kind": "def",
+      "statement": "ℕ → OMA.A357604.WeightTree → ℤ",
+      "deps": [
+        "OMA.A357604.WeightTree",
+        "OMA.A357604.WeightTree.leaf",
+        "OMA.A357604.WeightTree.node",
+        "OMA.A357604.weight"
+      ]
+    },
+    {
+      "id": "OMA.A357604.lookupWeight_eq",
+      "kind": "theorem",
+      "statement": "∀ (d : ℕ) (t : OMA.A357604.WeightTree),\n  OMA.A357604.treeOK t = true → OMA.A357604.lookupWeight d t = OMA.A357604.weight d",
+      "deps": [
+        "OMA.A357604.WeightTree",
+        "OMA.A357604.WeightTree.leaf",
+        "OMA.A357604.WeightTree.node",
+        "OMA.A357604.lookupWeight",
+        "OMA.A357604.treeOK",
+        "OMA.A357604.weight"
+      ]
+    },
+    {
+      "id": "OMA.A357604.multipliers",
+      "kind": "def",
+      "statement": "List ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.A357604.pairSum",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℤ",
+      "deps": [
+        "OMA.A357604.pairedTerm"
+      ]
+    },
+    {
+      "id": "OMA.A357604.pairSum_eq",
+      "kind": "theorem",
+      "statement": "∀ (m k : ℕ), OMA.A357604.pairSum m k = ∑ d ∈ Finset.range k, OMA.A357604.pairedTerm m d",
+      "deps": [
+        "OMA.A357604.pairSum",
+        "OMA.A357604.pairedTerm"
+      ]
+    },
+    {
+      "id": "OMA.A357604.pairWeight",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℤ",
+      "deps": [
+        "OMA.A357604.cachedWeight"
+      ]
+    },
+    {
+      "id": "OMA.A357604.pairedTerm",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℤ",
+      "deps": [
+        "OMA.A357604.pairWeight"
+      ]
+    },
+    {
+      "id": "OMA.A357604.powerTest",
+      "kind": "def",
+      "statement": "ℕ → Bool",
+      "deps": [
+        "OMA.A357604.firstFactor"
+      ]
+    },
+    {
+      "id": "OMA.A357604.powerTest_iff",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.A357604.powerTest n = true ↔ IsPrimePow n",
+      "deps": [
+        "OMA.A357604.firstFactor",
+        "OMA.A357604.firstFactor_eq",
+        "OMA.A357604.powerTest"
+      ]
+    },
+    {
+      "id": "OMA.A357604.primorial_small",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ}, primorial k ≤ 327600 → primorial k ∈ OMA.A357604.multipliers",
+      "deps": [
+        "OMA.A357604.multipliers"
+      ]
+    },
+    {
+      "id": "OMA.A357604.radius",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.A357604.sqrt_bound",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), m.sqrt ≤ OMA.A357604.radius m",
+      "deps": [
+        "OMA.A357604.radius"
+      ]
+    },
+    {
+      "id": "OMA.A357604.treeOK",
+      "kind": "def",
+      "statement": "OMA.A357604.WeightTree → Bool",
+      "deps": [
+        "OMA.A357604.WeightTree",
+        "OMA.A357604.WeightTree.leaf",
+        "OMA.A357604.WeightTree.node",
+        "OMA.A357604.weight"
+      ]
+    },
+    {
+      "id": "OMA.A357604.trial",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.A357604.trial_eq",
+      "kind": "theorem",
+      "statement": "∀ (n k fuel : ℕ), 3 ≤ k → n.sqrt < k + fuel → OMA.A357604.trial n k fuel = n.minFacAux k",
+      "deps": [
+        "OMA.A357604.trial"
+      ]
+    },
+    {
+      "id": "OMA.A357604.weight",
+      "kind": "def",
+      "statement": "ℕ → ℤ",
+      "deps": [
+        "OMA.A357604.powerTest"
+      ]
+    },
+    {
+      "id": "OMA.A357604.witness",
+      "kind": "theorem",
+      "statement": "OMA.A357604.dropValue 327600 = 68",
+      "deps": [
+        "OMA.A357604.dropValue"
+      ]
+    },
+    {
+      "id": "OMA.disproof",
+      "kind": "theorem",
+      "statement": "¬((∀ (n : ℕ),\n      OMA.S_oeis_a357604.recordAt (fun j => OMA.S_oeis_a357604.a (j + 1) - OMA.S_oeis_a357604.a j) n →\n        (∃ e, n + 1 = 2 ^ e) ∧ ¬Nat.Prime n) ∧\n    ∀ (n : ℕ),\n      OMA.S_oeis_a357604.recordAt (fun j => OMA.S_oeis_a357604.a (j - 1) - OMA.S_oeis_a357604.a j) n →\n        OMA.S_oeis_a357604.leastSignature n)",
+      "deps": [
+        "OMA.A357604.bounded_check",
+        "OMA.A357604.candidates",
+        "OMA.A357604.covers",
+        "OMA.A357604.dropValue",
+        "OMA.A357604.dropValue_eq",
+        "OMA.A357604.witness"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.toSubNegMonoid",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddZeroClass",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.and",
+    "Bool.and_eq_true",
+    "Bool.decide_and",
+    "Bool.or",
+    "Bool.or_eq_true",
+    "Bool.true",
+    "CommMonoidWithZero",
+    "CommMonoidWithZero.toMonoidWithZero",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.casesOn",
+    "Decidable.decide",
+    "Decidable.decide.congr_simp",
+    "DecidablePred",
+    "DistribLattice.toLattice",
+    "Dvd.dvd",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.choose",
+    "Exists.intro",
+    "False",
+    "Fin",
+    "Fin.mk",
+    "Fin.val",
+    "Finset",
+    "Finset.ext",
+    "Finset.filter",
+    "Finset.instSetLike",
+    "Finset.mem_filter",
+    "Finset.mem_range",
+    "Finset.range",
+    "Finset.sum",
+    "Finset.sum_add_distrib",
+    "Finset.sum_congr",
+    "Finset.sum_filter",
+    "Finset.sum_range_succ",
+    "Finset.sum_sub_distrib",
+    "GT.gt",
+    "HAdd.hAdd",
+    "HDiv.hDiv",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSub.hSub",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.decLe",
+    "Int.decLt",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddCommMonoid",
+    "Int.instAddGroup",
+    "Int.instAddMonoid",
+    "Int.instConditionallyCompleteLinearOrder",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instLinearOrder",
+    "Int.instMod",
+    "Int.instMul",
+    "Int.instNegInt",
+    "Int.instSub",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.natCast_succ",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsPrimePow",
+    "IsReduced",
+    "IsStrictOrderedRing.noZeroDivisors",
+    "LE.le",
+    "LE.le.trans",
+    "LT.lt",
+    "LT.lt.ne'",
+    "LT.lt.trans_le",
+    "Lattice.toSemilatticeInf",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_mul_nonneg",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toPosMulStrictMono",
+    "List",
+    "List.all",
+    "List.all_eq_true",
+    "List.any",
+    "List.any_eq_true._simp_1",
+    "List.cons",
+    "List.contains",
+    "List.contains_eq_mem",
+    "List.instDecidableMemOfLawfulBEq",
+    "List.instMembership",
+    "List.map",
+    "List.map_cons",
+    "List.mem_map",
+    "List.mem_range._simp_1",
+    "List.nil",
+    "List.prod",
+    "List.prod_pos",
+    "List.range",
+    "List.rec",
+    "Membership.mem",
+    "Monoid.toNPow",
+    "MonoidWithZero.toMonoid",
+    "MonoidWithZero.toMulZeroOneClass",
+    "MulZeroClass.toZero",
+    "MulZeroOneClass.toMulZeroClass",
+    "NPow.toPow",
+    "Nat",
+    "Nat.Prime",
+    "Nat.ble",
+    "Nat.cast",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableForallFin",
+    "Nat.decidable_dvd",
+    "Nat.div_div_self",
+    "Nat.div_eq_of_lt",
+    "Nat.div_mul_cancel",
+    "Nat.divisors",
+    "Nat.exists_eq_succ_of_ne_zero",
+    "Nat.filter_dvd_eq_divisors",
+    "Nat.find",
+    "Nat.find_min",
+    "Nat.find_min'",
+    "Nat.find_spec",
+    "Nat.instAddCancelCommMonoid",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommSemigroup",
+    "Nat.instCommMonoidWithZero",
+    "Nat.instDiv",
+    "Nat.instDvd",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instIsStrictOrderedRing",
+    "Nat.instLawfulBEq",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMonoid",
+    "Nat.instMonoidWithZero",
+    "Nat.instNeZeroSucc",
+    "Nat.instNoMaxOrder",
+    "Nat.instNonUnitalSemiring",
+    "Nat.instOne",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.instSuccAddOrder",
+    "Nat.instZeroLEOneClass",
+    "Nat.le_mul_of_pos_left",
+    "Nat.le_mul_of_pos_right",
+    "Nat.le_of_eq",
+    "Nat.le_of_not_lt",
+    "Nat.log",
+    "Nat.log2",
+    "Nat.log2_eq_log_two",
+    "Nat.lt_of_not_ge",
+    "Nat.lt_of_not_le",
+    "Nat.lt_succ_self",
+    "Nat.lt_succ_sqrt",
+    "Nat.mem_divisors",
+    "Nat.minFac",
+    "Nat.minFacAux",
+    "Nat.minFacAux.eq_1",
+    "Nat.minFac_eq",
+    "Nat.mul_comm",
+    "Nat.mul_le_mul",
+    "Nat.mul_le_mul_right",
+    "Nat.not_lt",
+    "Nat.pos_of_dvd_of_pos",
+    "Nat.rec",
+    "Nat.recAux",
+    "Nat.sqrt",
+    "Nat.sqrt_le",
+    "Nat.succ",
+    "Nat.succ_div_of_dvd",
+    "Nat.succ_div_of_not_dvd",
+    "Nat.sum_div_divisors",
+    "Nat.zero",
+    "Ne",
+    "Neg.neg",
+    "Not",
+    "OMA.S_oeis_a357604.a",
+    "OMA.S_oeis_a357604.indicator",
+    "OMA.S_oeis_a357604.leastSignature",
+    "OMA.S_oeis_a357604.recordAt",
+    "OfNat.ofNat",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.resolve_left",
+    "Order.lt_add_one_iff._simp_1",
+    "PProd",
+    "PProd.mk",
+    "PULift",
+    "PUnit",
+    "PUnit.unit",
+    "PartialOrder.toPreorder",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "SemilatticeInf.toPartialOrder",
+    "SetLike.instMembership",
+    "StarOrderedRing.toExistsAddOfLE",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toSub",
+    "SubtractionCommMonoid.toAddCommMonoid",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "True",
+    "Unit",
+    "Unit.unit",
+    "Zero.toOfNat0",
+    "add_tsub_cancel_right",
+    "add_zero",
+    "cond",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "contravariant_lt_of_covariant_le",
+    "decide_eq_true_eq",
+    "dite",
+    "eq_false",
+    "eq_self",
+    "eq_true",
+    "funext",
+    "gt_iff_lt._simp_1",
+    "id",
+    "if_neg",
+    "if_pos",
+    "iff_self",
+    "instAddNat",
+    "instBEqOfDecidableEq",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqNat",
+    "instDecidableIsPrimePowNat",
+    "instDistribLatticeOfLinearOrder",
+    "instHAdd",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSub",
+    "instLENat",
+    "instLTNat",
+    "instMulNat",
+    "instNatCastInt",
+    "instOfNat",
+    "instOfNatNat",
+    "instSubNat",
+    "isPrimePow_nat_iff_bounded_log_minFac",
+    "isReduced_of_noZeroDivisors",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "le_of_le_of_eq",
+    "le_refl",
+    "not_isPrimePow_zero",
+    "not_le._simp_1",
+    "not_lt._simp_1",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "primorial",
+    "primorial_mono",
+    "primorial_pos",
+    "propext",
+    "rfl",
+    "sub_self",
+    "zero_add"
+  ]
+}

@@ -1,0 +1,682 @@
+{
+  "proofId": "oeis-a357601",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.A357601Proof.D",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.A357601Proof.D_forced",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ), 1 ≤ N → N = 2 ^ Nat.log 2 N → OMA.A357601Proof.D N = Nat.log 2 N + 1",
+      "deps": [
+        "OMA.A357601Proof.D",
+        "OMA.A357601Proof.a_forced",
+        "OMA.A357601Proof.card_divisors_prime_pow"
+      ]
+    },
+    {
+      "id": "OMA.A357601Proof.D_le",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ), 1 ≤ N → OMA.A357601Proof.D N ≤ Nat.log 2 N + 1",
+      "deps": [
+        "OMA.A357601Proof.D",
+        "OMA.A357601Proof.D_forced",
+        "OMA.A357601Proof.D_nonforced",
+        "OMA.A357601Proof.kk",
+        "OMA.A357601Proof.kk_lt_self",
+        "OMA.A357601Proof.kk_pos",
+        "OMA.A357601Proof.log_kk_lt"
+      ]
+    },
+    {
+      "id": "OMA.A357601Proof.D_nonforced",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ), 1 ≤ N → N ≠ 2 ^ Nat.log 2 N → OMA.A357601Proof.D N = OMA.A357601Proof.D (OMA.A357601Proof.kk N) + 1",
+      "deps": [
+        "OMA.A357601Proof.D",
+        "OMA.A357601Proof.D_pos",
+        "OMA.A357601Proof.S",
+        "OMA.A357601Proof.a_mem",
+        "OMA.A357601Proof.kk",
+        "OMA.A357601Proof.kk_pos",
+        "OMA.A357601Proof.mem_S"
+      ]
+    },
+    {
+      "id": "OMA.A357601Proof.D_pos",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ), 1 ≤ N → 1 ≤ OMA.A357601Proof.D N",
+      "deps": [
+        "OMA.A357601Proof.D",
+        "OMA.A357601Proof.D_forced",
+        "OMA.A357601Proof.S",
+        "OMA.A357601Proof.a_mem",
+        "OMA.A357601Proof.kk",
+        "OMA.A357601Proof.kk_lt_self",
+        "OMA.A357601Proof.kk_pos",
+        "OMA.A357601Proof.mem_S"
+      ]
+    },
+    {
+      "id": "OMA.A357601Proof.D_two_pow",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ), OMA.A357601Proof.D (2 ^ s) = s + 1",
+      "deps": [
+        "OMA.A357601Proof.D",
+        "OMA.A357601Proof.D_forced"
+      ]
+    },
+    {
+      "id": "OMA.A357601Proof.S",
+      "kind": "def",
+      "statement": "List ℕ → ℕ → Set ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.A357601Proof.a_forced",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ), 1 ≤ N → N = 2 ^ Nat.log 2 N → OMA.S_oeis_a357601.a N = N",
+      "deps": [
+        "OMA.A357601Proof.a_succ",
+        "OMA.A357601Proof.nxt",
+        "OMA.A357601Proof.nxt_forced"
+      ]
+    },
+    {
+      "id": "OMA.A357601Proof.a_inj",
+      "kind": "theorem",
+      "statement": "∀ (i j : ℕ), 1 ≤ i → 1 ≤ j → OMA.S_oeis_a357601.a i = OMA.S_oeis_a357601.a j → i = j",
+      "deps": [
+        "OMA.A357601Proof.a_ne"
+      ]
+    },
+    {
+      "id": "OMA.A357601Proof.a_le_of_mem",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ),\n  1 ≤ N →\n    N ≠ 2 ^ Nat.log 2 N →\n      ∀ v ∈ OMA.A357601Proof.S (OMA.S_oeis_a357601.pre (N - 1)) (OMA.A357601Proof.D (OMA.A357601Proof.kk N) + 1),\n        OMA.S_oeis_a357601.a N ≤ v",
+      "deps": [
+        "OMA.A357601Proof.D",
+        "OMA.A357601Proof.S",
+        "OMA.A357601Proof.a_nonforced",
+        "OMA.A357601Proof.kk"
+      ]
+    },
+    {
+      "id": "OMA.A357601Proof.a_mem",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ),\n  1 ≤ N →\n    N ≠ 2 ^ Nat.log 2 N →\n      1 ≤ OMA.A357601Proof.D (OMA.A357601Proof.kk N) →\n        OMA.S_oeis_a357601.a N ∈\n          OMA.A357601Proof.S (OMA.S_oeis_a357601.pre (N - 1)) (OMA.A357601Proof.D (OMA.A357601Proof.kk N) + 1)",
+      "deps": [
+        "OMA.A357601Proof.D",
+        "OMA.A357601Proof.S",
+        "OMA.A357601Proof.a_nonforced",
+        "OMA.A357601Proof.exists_mem_S",
+        "OMA.A357601Proof.kk"
+      ]
+    },
+    {
+      "id": "OMA.A357601Proof.a_ne",
+      "kind": "theorem",
+      "statement": "∀ (i j : ℕ), 1 ≤ i → i < j → OMA.S_oeis_a357601.a i ≠ OMA.S_oeis_a357601.a j",
+      "deps": [
+        "OMA.A357601Proof.D",
+        "OMA.A357601Proof.D_forced",
+        "OMA.A357601Proof.D_pos",
+        "OMA.A357601Proof.S",
+        "OMA.A357601Proof.a_mem",
+        "OMA.A357601Proof.kk",
+        "OMA.A357601Proof.kk_pos",
+        "OMA.A357601Proof.mem_S",
+        "OMA.A357601Proof.mem_pre",
+        "OMA.A357601Proof.pow_le_of_D"
+      ]
+    },
+    {
+      "id": "OMA.A357601Proof.a_nonforced",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ),\n  1 ≤ N →\n    N ≠ 2 ^ Nat.log 2 N →\n      OMA.S_oeis_a357601.a N =\n        sInf (OMA.A357601Proof.S (OMA.S_oeis_a357601.pre (N - 1)) (OMA.A357601Proof.D (OMA.A357601Proof.kk N) + 1))",
+      "deps": [
+        "OMA.A357601Proof.D",
+        "OMA.A357601Proof.S",
+        "OMA.A357601Proof.a_succ",
+        "OMA.A357601Proof.kk",
+        "OMA.A357601Proof.nxt",
+        "OMA.A357601Proof.nxt_nonforced"
+      ]
+    },
+    {
+      "id": "OMA.A357601Proof.a_one",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a357601.a 1 = 1",
+      "deps": [
+        "OMA.A357601Proof.a_forced"
+      ]
+    },
+    {
+      "id": "OMA.A357601Proof.a_pos",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ), 1 ≤ N → 1 ≤ OMA.S_oeis_a357601.a N",
+      "deps": [
+        "OMA.A357601Proof.D",
+        "OMA.A357601Proof.D_pos"
+      ]
+    },
+    {
+      "id": "OMA.A357601Proof.a_succ",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.S_oeis_a357601.a (n + 1) = OMA.A357601Proof.nxt (OMA.S_oeis_a357601.pre n) n",
+      "deps": [
+        "OMA.A357601Proof.nxt",
+        "OMA.A357601Proof.pre_succ"
+      ]
+    },
+    {
+      "id": "OMA.A357601Proof.card_divisors_prime_pow",
+      "kind": "theorem",
+      "statement": "∀ (q t : ℕ), Nat.Prime q → (q ^ t).divisors.card = t + 1",
+      "deps": []
+    },
+    {
+      "id": "OMA.A357601Proof.card_prime",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Nat.Prime p → p.divisors.card = 2",
+      "deps": []
+    },
+    {
+      "id": "OMA.A357601Proof.class_lt",
+      "kind": "theorem",
+      "statement": "∀ (m s N : ℕ),\n  m.divisors.card = s + 2 →\n    (∀ (n : ℕ), 1 ≤ n → OMA.S_oeis_a357601.a n ≠ m) →\n      1 ≤ N → N ≠ 2 ^ Nat.log 2 N → OMA.A357601Proof.kk N = 2 ^ s → OMA.S_oeis_a357601.a N < m",
+      "deps": [
+        "OMA.A357601Proof.D",
+        "OMA.A357601Proof.D_two_pow",
+        "OMA.A357601Proof.S",
+        "OMA.A357601Proof.a_le_of_mem",
+        "OMA.A357601Proof.kk",
+        "OMA.A357601Proof.mem_S",
+        "OMA.A357601Proof.mem_pre"
+      ]
+    },
+    {
+      "id": "OMA.A357601Proof.class_mono",
+      "kind": "theorem",
+      "statement": "∀ (i j : ℕ),\n  1 ≤ i →\n    i < j →\n      i ≠ 2 ^ Nat.log 2 i →\n        OMA.A357601Proof.D i = OMA.A357601Proof.D j → OMA.S_oeis_a357601.a i < OMA.S_oeis_a357601.a j",
+      "deps": [
+        "OMA.A357601Proof.D",
+        "OMA.A357601Proof.D_nonforced",
+        "OMA.A357601Proof.S",
+        "OMA.A357601Proof.a_le_of_mem",
+        "OMA.A357601Proof.a_ne",
+        "OMA.A357601Proof.kk",
+        "OMA.A357601Proof.mem_S",
+        "OMA.A357601Proof.mem_pre"
+      ]
+    },
+    {
+      "id": "OMA.A357601Proof.exists_mem_S",
+      "kind": "theorem",
+      "statement": "∀ (l : List ℕ) (t : ℕ), 2 ≤ t → ∃ v, v ∈ OMA.A357601Proof.S l t",
+      "deps": [
+        "OMA.A357601Proof.S",
+        "OMA.A357601Proof.card_divisors_prime_pow",
+        "OMA.A357601Proof.le_sum_of_mem'",
+        "OMA.A357601Proof.mem_S"
+      ]
+    },
+    {
+      "id": "OMA.A357601Proof.getD_pre",
+      "kind": "theorem",
+      "statement": "∀ (n i : ℕ), i < n → (OMA.S_oeis_a357601.pre n).getD i 0 = OMA.S_oeis_a357601.a (i + 1)",
+      "deps": [
+        "OMA.A357601Proof.pre_eq_map"
+      ]
+    },
+    {
+      "id": "OMA.A357601Proof.idx_log",
+      "kind": "theorem",
+      "statement": "∀ (s M : ℕ), Nat.log 2 (2 ^ (s + 1 + M) + 2 ^ s) = s + 1 + M",
+      "deps": []
+    },
+    {
+      "id": "OMA.A357601Proof.kk",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.A357601Proof.kk_lt",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ), 1 ≤ N → OMA.A357601Proof.kk N < 2 ^ Nat.log 2 N",
+      "deps": [
+        "OMA.A357601Proof.kk",
+        "OMA.A357601Proof.lt_two_pow_log",
+        "OMA.A357601Proof.pow_log_le"
+      ]
+    },
+    {
+      "id": "OMA.A357601Proof.kk_lt_self",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ), 1 ≤ N → N ≠ 2 ^ Nat.log 2 N → OMA.A357601Proof.kk N < N",
+      "deps": [
+        "OMA.A357601Proof.kk",
+        "OMA.A357601Proof.pow_log_le"
+      ]
+    },
+    {
+      "id": "OMA.A357601Proof.kk_pos",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ), 1 ≤ N → N ≠ 2 ^ Nat.log 2 N → 1 ≤ OMA.A357601Proof.kk N",
+      "deps": [
+        "OMA.A357601Proof.kk",
+        "OMA.A357601Proof.pow_log_le"
+      ]
+    },
+    {
+      "id": "OMA.A357601Proof.le_sum_of_mem'",
+      "kind": "theorem",
+      "statement": "∀ (l : List ℕ), ∀ x ∈ l, x ≤ l.sum",
+      "deps": []
+    },
+    {
+      "id": "OMA.A357601Proof.length_pre",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), (OMA.S_oeis_a357601.pre n).length = n",
+      "deps": [
+        "OMA.A357601Proof.nxt",
+        "OMA.A357601Proof.pre_succ"
+      ]
+    },
+    {
+      "id": "OMA.A357601Proof.log_kk_lt",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ), 1 ≤ N → N ≠ 2 ^ Nat.log 2 N → Nat.log 2 (OMA.A357601Proof.kk N) < Nat.log 2 N",
+      "deps": [
+        "OMA.A357601Proof.kk",
+        "OMA.A357601Proof.kk_lt",
+        "OMA.A357601Proof.kk_pos"
+      ]
+    },
+    {
+      "id": "OMA.A357601Proof.lt_two_pow_log",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ), N < 2 * 2 ^ Nat.log 2 N",
+      "deps": []
+    },
+    {
+      "id": "OMA.A357601Proof.mem_S",
+      "kind": "theorem",
+      "statement": "∀ {l : List ℕ} {t v : ℕ}, v ∈ OMA.A357601Proof.S l t ↔ v.divisors.card = t ∧ v ∉ l",
+      "deps": [
+        "OMA.A357601Proof.S"
+      ]
+    },
+    {
+      "id": "OMA.A357601Proof.mem_pre",
+      "kind": "theorem",
+      "statement": "∀ (n k : ℕ), k ∈ OMA.S_oeis_a357601.pre n ↔ ∃ j, 1 ≤ j ∧ j ≤ n ∧ OMA.S_oeis_a357601.a j = k",
+      "deps": [
+        "OMA.A357601Proof.pre_eq_map"
+      ]
+    },
+    {
+      "id": "OMA.A357601Proof.nxt",
+      "kind": "def",
+      "statement": "List ℕ → ℕ → ℕ",
+      "deps": [
+        "OMA.A357601Proof.S"
+      ]
+    },
+    {
+      "id": "OMA.A357601Proof.nxt_forced",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), n + 1 = 2 ^ Nat.log 2 (n + 1) → OMA.A357601Proof.nxt (OMA.S_oeis_a357601.pre n) n = n + 1",
+      "deps": [
+        "OMA.A357601Proof.S",
+        "OMA.A357601Proof.nxt"
+      ]
+    },
+    {
+      "id": "OMA.A357601Proof.nxt_nonforced",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  n + 1 ≠ 2 ^ Nat.log 2 (n + 1) →\n    OMA.A357601Proof.nxt (OMA.S_oeis_a357601.pre n) n =\n      sInf (OMA.A357601Proof.S (OMA.S_oeis_a357601.pre n) (OMA.A357601Proof.D (OMA.A357601Proof.kk (n + 1)) + 1))",
+      "deps": [
+        "OMA.A357601Proof.D",
+        "OMA.A357601Proof.S",
+        "OMA.A357601Proof.getD_pre",
+        "OMA.A357601Proof.kk",
+        "OMA.A357601Proof.kk_lt_self",
+        "OMA.A357601Proof.kk_pos",
+        "OMA.A357601Proof.nxt"
+      ]
+    },
+    {
+      "id": "OMA.A357601Proof.pow_le_of_D",
+      "kind": "theorem",
+      "statement": "∀ (N t : ℕ), 1 ≤ N → OMA.A357601Proof.D N = t + 1 → 2 ^ t ≤ N",
+      "deps": [
+        "OMA.A357601Proof.D",
+        "OMA.A357601Proof.D_le"
+      ]
+    },
+    {
+      "id": "OMA.A357601Proof.pow_log_le",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ), 1 ≤ N → 2 ^ Nat.log 2 N ≤ N",
+      "deps": []
+    },
+    {
+      "id": "OMA.A357601Proof.pre_eq_map",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.S_oeis_a357601.pre n = List.map (fun i => OMA.S_oeis_a357601.a (i + 1)) (List.range n)",
+      "deps": [
+        "OMA.A357601Proof.a_succ",
+        "OMA.A357601Proof.nxt",
+        "OMA.A357601Proof.pre_succ"
+      ]
+    },
+    {
+      "id": "OMA.A357601Proof.pre_succ",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  OMA.S_oeis_a357601.pre (n + 1) = OMA.S_oeis_a357601.pre n ++ [OMA.A357601Proof.nxt (OMA.S_oeis_a357601.pre n) n]",
+      "deps": [
+        "OMA.A357601Proof.nxt"
+      ]
+    },
+    {
+      "id": "OMA.A357601Proof.primes_order",
+      "kind": "theorem",
+      "statement": "∀ (i j : ℕ),\n  1 ≤ i →\n    i < j →\n      Nat.Prime (OMA.S_oeis_a357601.a i) →\n        Nat.Prime (OMA.S_oeis_a357601.a j) → OMA.S_oeis_a357601.a i < OMA.S_oeis_a357601.a j",
+      "deps": [
+        "OMA.A357601Proof.D",
+        "OMA.A357601Proof.D_forced",
+        "OMA.A357601Proof.a_forced",
+        "OMA.A357601Proof.a_ne",
+        "OMA.A357601Proof.a_one",
+        "OMA.A357601Proof.card_prime",
+        "OMA.A357601Proof.class_mono"
+      ]
+    },
+    {
+      "id": "OMA.A357601Proof.surj",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), 1 ≤ m → ∃ n, 1 ≤ n ∧ OMA.S_oeis_a357601.a n = m",
+      "deps": [
+        "OMA.A357601Proof.a_inj",
+        "OMA.A357601Proof.a_one",
+        "OMA.A357601Proof.class_lt",
+        "OMA.A357601Proof.idx_log",
+        "OMA.A357601Proof.kk"
+      ]
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "(∀ (n : ℕ), 1 ≤ n → 1 ≤ OMA.S_oeis_a357601.a n) ∧\n  (∀ (i j : ℕ), 1 ≤ i → 1 ≤ j → OMA.S_oeis_a357601.a i = OMA.S_oeis_a357601.a j → i = j) ∧\n    (∀ (m : ℕ), 1 ≤ m → ∃ n, 1 ≤ n ∧ OMA.S_oeis_a357601.a n = m) ∧\n      ∀ (i j : ℕ),\n        1 ≤ i →\n          i < j →\n            Nat.Prime (OMA.S_oeis_a357601.a i) →\n              Nat.Prime (OMA.S_oeis_a357601.a j) → OMA.S_oeis_a357601.a i < OMA.S_oeis_a357601.a j",
+      "deps": [
+        "OMA.A357601Proof.a_inj",
+        "OMA.A357601Proof.a_pos",
+        "OMA.A357601Proof.primes_order",
+        "OMA.A357601Proof.surj"
+      ]
+    }
+  ],
+  "premises": [
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.true",
+    "Classical.byContradiction",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Finset",
+    "Finset.card",
+    "Finset.card_empty",
+    "Finset.card_le_card_of_injOn",
+    "Finset.card_le_one",
+    "Finset.card_map",
+    "Finset.card_pair",
+    "Finset.card_range",
+    "Finset.instEmptyCollection",
+    "Finset.instInsert",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.map",
+    "Finset.mem_range",
+    "Finset.range",
+    "Function.Embedding.mk",
+    "GT.gt",
+    "GetElem?.getElem?",
+    "HAdd.hAdd",
+    "HAppend.hAppend",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSub.hSub",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.rfl",
+    "InfSet.sInf",
+    "Insert.insert",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.instAdd",
+    "Int.instDecidableEq",
+    "Int.instLEInt",
+    "Int.instMul",
+    "Int.instNatPow",
+    "Int.instNegInt",
+    "Int.instSub",
+    "Int.natCast_add",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "LE.le",
+    "LT.lt",
+    "LT.lt.ne",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_pow",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "LinearOrder.toPartialOrder",
+    "List",
+    "List.below",
+    "List.brecOn",
+    "List.casesOn",
+    "List.cons",
+    "List.decidableBAll",
+    "List.getD",
+    "List.getD_eq_getElem?_getD",
+    "List.getElem?_map",
+    "List.getElem?_range",
+    "List.getLastD",
+    "List.getLastD_concat",
+    "List.instAppend",
+    "List.instGetElem?NatLtLength",
+    "List.instMembership",
+    "List.length",
+    "List.length_append",
+    "List.length_singleton",
+    "List.map",
+    "List.map_append",
+    "List.map_cons",
+    "List.map_nil",
+    "List.mem_cons",
+    "List.mem_map",
+    "List.mem_range",
+    "List.nil",
+    "List.not_mem_nil._simp_1",
+    "List.range",
+    "List.range_succ",
+    "List.sum",
+    "List.sum_cons",
+    "Membership.mem",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.toZero",
+    "NPow.toPow",
+    "Nat",
+    "Nat.Prime",
+    "Nat.Prime.divisors",
+    "Nat.Prime.one_lt",
+    "Nat.Prime.two_le",
+    "Nat.add_sub_cancel",
+    "Nat.cast",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.divisors",
+    "Nat.divisors_prime_pow",
+    "Nat.divisors_zero",
+    "Nat.exists_infinite_primes",
+    "Nat.instInfSet",
+    "Nat.instLinearOrder",
+    "Nat.instMonoid",
+    "Nat.instMulZeroClass",
+    "Nat.instPreorder",
+    "Nat.le_of_not_lt",
+    "Nat.le_self_pow",
+    "Nat.log",
+    "Nat.log_eq_of_pow_le_of_lt_pow",
+    "Nat.log_lt_of_lt_pow",
+    "Nat.log_one_right",
+    "Nat.log_pow",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.lt_pow_succ_log_self",
+    "Nat.mem_divisors_self",
+    "Nat.not_prime_one",
+    "Nat.one_le_two_pow",
+    "Nat.one_lt_two",
+    "Nat.one_mem_divisors",
+    "Nat.pow_le_of_le_log",
+    "Nat.pow_log_le_self",
+    "Nat.pow_lt_pow_right",
+    "Nat.pow_right_injective",
+    "Nat.prime_two",
+    "Nat.recAux",
+    "Nat.sInf_le",
+    "Nat.sInf_mem",
+    "Nat.strong_induction_on",
+    "Nat.sub_add_cancel",
+    "Nat.succ",
+    "Nat.two_pow_pos",
+    "Ne",
+    "Neg.neg",
+    "Not",
+    "OMA.S_oeis_a357601.a",
+    "OMA.S_oeis_a357601.pre",
+    "OfNat.ofNat",
+    "One.toOfNat1",
+    "Option",
+    "Option.getD",
+    "Option.map",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "PartialOrder.toPreorder",
+    "Preorder.toLT",
+    "Set",
+    "Set.InjOn",
+    "Set.instMembership",
+    "Set.ofPred",
+    "SetLike.coe",
+    "SetLike.instMembership",
+    "Singleton.singleton",
+    "absurd",
+    "congrArg",
+    "dite",
+    "id",
+    "if_neg",
+    "if_pos",
+    "instAddNat",
+    "instDecidableEqBool",
+    "instDecidableEqNat",
+    "instDecidableOr",
+    "instHAdd",
+    "instHAppendOfAppend",
+    "instHMul",
+    "instHPow",
+    "instHSub",
+    "instLENat",
+    "instLTNat",
+    "instMulNat",
+    "instNatCastInt",
+    "instNatPowNat",
+    "instOfNat",
+    "instOfNatNat",
+    "instPowNat",
+    "instSubNat",
+    "ite",
+    "le_of_le_of_eq",
+    "le_refl",
+    "le_rfl",
+    "lt_trichotomy",
+    "of_decide_eq_true",
+    "pow_one",
+    "pow_succ",
+    "pow_zero",
+    "propext",
+    "rfl"
+  ]
+}
