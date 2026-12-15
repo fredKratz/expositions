@@ -1,0 +1,746 @@
+{
+  "proofId": "oeis-a356992",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "A356988Base.Plateau",
+      "kind": "def",
+      "statement": "(ℕ → ℕ) → ℕ → Prop",
+      "deps": []
+    },
+    {
+      "id": "A356988Base.Ramp",
+      "kind": "def",
+      "statement": "(ℕ → ℕ) → ℕ → Prop",
+      "deps": []
+    },
+    {
+      "id": "A356988Base.early_ramp",
+      "kind": "theorem",
+      "statement": "∀ (b : ℕ → ℕ),\n  (∀ (n : ℕ), 2 ≤ n → b n = n - b (b (n - b (b (b (n - 1)))))) →\n    b 1 = 1 → ∀ {k : ℕ}, 1 ≤ k → ∀ j ≤ Nat.fib k, b (Nat.fib (k + 2) + j) = Nat.fib (k + 1) + j",
+      "deps": [
+        "A356988Base.Plateau",
+        "A356988Base.Ramp",
+        "A356988Base.intervals",
+        "A356988Base.small"
+      ]
+    },
+    {
+      "id": "A356988Base.fib_value",
+      "kind": "theorem",
+      "statement": "∀ (b : ℕ → ℕ),\n  (∀ (n : ℕ), 2 ≤ n → b n = n - b (b (n - b (b (b (n - 1)))))) →\n    b 1 = 1 → ∀ {k : ℕ}, 1 ≤ k → b (Nat.fib (k + 2)) = Nat.fib (k + 1)",
+      "deps": [
+        "A356988Base.early_ramp"
+      ]
+    },
+    {
+      "id": "A356988Base.interval_step",
+      "kind": "theorem",
+      "statement": "∀ (b : ℕ → ℕ),\n  (∀ (n : ℕ), 2 ≤ n → b n = n - b (b (n - b (b (b (n - 1)))))) →\n    ∀ (u v : ℕ),\n      1 ≤ v →\n        (∀ j ≤ u + v, b (2 * u + 3 * v + j) = u + 2 * v + j) →\n          (∀ j ≤ v, b (3 * u + 4 * v + j) = 2 * u + 3 * v) →\n            (∀ j ≤ u + 2 * v, b (3 * u + 5 * v + j) = 2 * u + 3 * v + j) →\n              (∀ j ≤ u + v, b (4 * u + 7 * v + j) = 3 * u + 5 * v) ∧\n                ∀ j ≤ 2 * u + 3 * v, b (5 * u + 8 * v + j) = 3 * u + 5 * v + j",
+      "deps": []
+    },
+    {
+      "id": "A356988Base.intervals",
+      "kind": "theorem",
+      "statement": "∀ (b : ℕ → ℕ),\n  (∀ (n : ℕ), 2 ≤ n → b n = n - b (b (n - b (b (b (n - 1)))))) →\n    b 1 = 1 → ∀ (k : ℕ), A356988Base.Plateau b k ∧ A356988Base.Ramp b k",
+      "deps": [
+        "A356988Base.Plateau",
+        "A356988Base.Ramp",
+        "A356988Base.interval_step",
+        "A356988Base.small"
+      ]
+    },
+    {
+      "id": "A356988Base.small",
+      "kind": "theorem",
+      "statement": "∀ (b : ℕ → ℕ),\n  (∀ (n : ℕ), 2 ≤ n → b n = n - b (b (n - b (b (b (n - 1)))))) →\n    b 1 = 1 → b 2 = 1 ∧ b 3 = 2 ∧ b 4 = 3 ∧ b 5 = 3 ∧ b 6 = 4 ∧ b 7 = 5",
+      "deps": []
+    },
+    {
+      "id": "A356992Proof.D",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "A356992Proof.D_zero",
+      "kind": "theorem",
+      "statement": "A356992Proof.D 0 = 3",
+      "deps": [
+        "A356992Proof.D"
+      ]
+    },
+    {
+      "id": "A356992Proof.E",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "A356992Proof.D",
+        "A356992Proof.H"
+      ]
+    },
+    {
+      "id": "A356992Proof.E_eq_a013655",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), A356992Proof.E k = OMA.S_oeis_a356992.a013655 (k + 3)",
+      "deps": [
+        "A356992Proof.E",
+        "A356992Proof.H",
+        "A356992Proof.H_eq_lucas"
+      ]
+    },
+    {
+      "id": "A356992Proof.E_lt_S_succ",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), A356992Proof.E k < A356992Proof.S (k + 1)",
+      "deps": [
+        "A356992Proof.D",
+        "A356992Proof.E",
+        "A356992Proof.H",
+        "A356992Proof.H_strict",
+        "A356992Proof.S",
+        "A356992Proof.S_succ"
+      ]
+    },
+    {
+      "id": "A356992Proof.E_zero",
+      "kind": "theorem",
+      "statement": "A356992Proof.E 0 = 7",
+      "deps": [
+        "A356992Proof.E"
+      ]
+    },
+    {
+      "id": "A356992Proof.H",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "A356992Proof.H_eq_lucas",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), A356992Proof.H k = OMA.S_oeis_a356992.lucas (k + 3)",
+      "deps": [
+        "A356992Proof.H",
+        "A356992Proof.lucas_eq_fib"
+      ]
+    },
+    {
+      "id": "A356992Proof.H_le_S",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), A356992Proof.H k ≤ A356992Proof.S k",
+      "deps": [
+        "A356992Proof.H",
+        "A356992Proof.S"
+      ]
+    },
+    {
+      "id": "A356992Proof.H_strict",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), A356992Proof.H k < A356992Proof.H (k + 1)",
+      "deps": [
+        "A356992Proof.H"
+      ]
+    },
+    {
+      "id": "A356992Proof.H_zero",
+      "kind": "theorem",
+      "statement": "A356992Proof.H 0 = 4",
+      "deps": [
+        "A356992Proof.H"
+      ]
+    },
+    {
+      "id": "A356992Proof.S",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "A356992Proof.S_ge_five",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), 5 ≤ A356992Proof.S k",
+      "deps": [
+        "A356992Proof.S",
+        "A356992Proof.S_mono",
+        "A356992Proof.S_zero"
+      ]
+    },
+    {
+      "id": "A356992Proof.S_lt_E",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), A356992Proof.S k < A356992Proof.E k",
+      "deps": [
+        "A356992Proof.E",
+        "A356992Proof.S"
+      ]
+    },
+    {
+      "id": "A356992Proof.S_mono",
+      "kind": "theorem",
+      "statement": "Monotone A356992Proof.S",
+      "deps": [
+        "A356992Proof.S",
+        "A356992Proof.S_strict"
+      ]
+    },
+    {
+      "id": "A356992Proof.S_strict",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), A356992Proof.S k < A356992Proof.S (k + 1)",
+      "deps": [
+        "A356992Proof.E",
+        "A356992Proof.E_lt_S_succ",
+        "A356992Proof.S",
+        "A356992Proof.S_lt_E"
+      ]
+    },
+    {
+      "id": "A356992Proof.S_succ",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), A356992Proof.S (k + 1) = A356992Proof.H (k + 1) + A356992Proof.D k",
+      "deps": [
+        "A356992Proof.D",
+        "A356992Proof.H",
+        "A356992Proof.S"
+      ]
+    },
+    {
+      "id": "A356992Proof.S_zero",
+      "kind": "theorem",
+      "statement": "A356992Proof.S 0 = 5",
+      "deps": [
+        "A356992Proof.S"
+      ]
+    },
+    {
+      "id": "A356992Proof.a_small",
+      "kind": "theorem",
+      "statement": "∀ (b : ℕ → ℕ),\n  (∀ (n : ℕ), 2 ≤ n → b n = n - b (b (n - b (b (b (n - 1)))))) →\n    b 1 = 1 → ∀ (n : ℕ), 2 ≤ n → n ≤ 5 → OMA.S_oeis_a356992.a b n = n - 1",
+      "deps": [
+        "A356988Base.small"
+      ]
+    },
+    {
+      "id": "A356992Proof.complement",
+      "kind": "def",
+      "statement": "(ℕ → ℕ) → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "A356992Proof.complement_after",
+      "kind": "theorem",
+      "statement": "∀ (f : ℕ → ℕ),\n  (∀ (n : ℕ), 2 ≤ n → n ≤ 5 → f n = n - 1) →\n    (∀ (k n : ℕ), A356992Proof.S k ≤ n → n ≤ A356992Proof.E k → f n = A356992Proof.H k) →\n      (∀ (k n : ℕ), A356992Proof.E k ≤ n → n ≤ A356992Proof.S (k + 1) → f n = n - A356992Proof.D k) →\n        ∀ (k : ℕ), A356992Proof.complement f (A356992Proof.S (k + 1) + 1) = A356992Proof.D k + 1",
+      "deps": [
+        "A356992Proof.D",
+        "A356992Proof.E",
+        "A356992Proof.H",
+        "A356992Proof.S",
+        "A356992Proof.S_lt_E",
+        "A356992Proof.S_succ",
+        "A356992Proof.complement",
+        "A356992Proof.complement_on_plateau"
+      ]
+    },
+    {
+      "id": "A356992Proof.complement_before",
+      "kind": "theorem",
+      "statement": "∀ (f : ℕ → ℕ),\n  (∀ (n : ℕ), 2 ≤ n → n ≤ 5 → f n = n - 1) →\n    (∀ (k n : ℕ), A356992Proof.S k ≤ n → n ≤ A356992Proof.E k → f n = A356992Proof.H k) →\n      (∀ (k n : ℕ), A356992Proof.E k ≤ n → n ≤ A356992Proof.S (k + 1) → f n = n - A356992Proof.D k) →\n        ∀ (k : ℕ), A356992Proof.complement f (A356992Proof.E k - 1) + 1 = A356992Proof.D k",
+      "deps": [
+        "A356992Proof.D",
+        "A356992Proof.E",
+        "A356992Proof.H",
+        "A356992Proof.S",
+        "A356992Proof.S_lt_E",
+        "A356992Proof.complement",
+        "A356992Proof.complement_on_plateau"
+      ]
+    },
+    {
+      "id": "A356992Proof.complement_mono",
+      "kind": "theorem",
+      "statement": "∀ (f : ℕ → ℕ),\n  (∀ (n : ℕ), 2 ≤ n → n ≤ 5 → f n = n - 1) →\n    (∀ (k n : ℕ), A356992Proof.S k ≤ n → n ≤ A356992Proof.E k → f n = A356992Proof.H k) →\n      (∀ (k n : ℕ), A356992Proof.E k ≤ n → n ≤ A356992Proof.S (k + 1) → f n = n - A356992Proof.D k) →\n        ∀ {x y : ℕ}, 2 ≤ x → x ≤ y → A356992Proof.complement f x ≤ A356992Proof.complement f y",
+      "deps": [
+        "A356992Proof.D",
+        "A356992Proof.E",
+        "A356992Proof.H",
+        "A356992Proof.S",
+        "A356992Proof.complement",
+        "A356992Proof.complement_slow"
+      ]
+    },
+    {
+      "id": "A356992Proof.complement_on_plateau",
+      "kind": "theorem",
+      "statement": "∀ (f : ℕ → ℕ),\n  (∀ (n : ℕ), 2 ≤ n → n ≤ 5 → f n = n - 1) →\n    (∀ (k n : ℕ), A356992Proof.S k ≤ n → n ≤ A356992Proof.E k → f n = A356992Proof.H k) →\n      (∀ (k n : ℕ), A356992Proof.E k ≤ n → n ≤ A356992Proof.S (k + 1) → f n = n - A356992Proof.D k) →\n        ∀ (k n : ℕ), A356992Proof.S k ≤ n → n ≤ A356992Proof.E k → A356992Proof.complement f n = n - A356992Proof.H k",
+      "deps": [
+        "A356992Proof.D",
+        "A356992Proof.E",
+        "A356992Proof.H",
+        "A356992Proof.S",
+        "A356992Proof.complement"
+      ]
+    },
+    {
+      "id": "A356992Proof.complement_on_ramp",
+      "kind": "theorem",
+      "statement": "∀ (f : ℕ → ℕ),\n  (∀ (n : ℕ), 2 ≤ n → n ≤ 5 → f n = n - 1) →\n    (∀ (k n : ℕ), A356992Proof.S k ≤ n → n ≤ A356992Proof.E k → f n = A356992Proof.H k) →\n      (∀ (k n : ℕ), A356992Proof.E k ≤ n → n ≤ A356992Proof.S (k + 1) → f n = n - A356992Proof.D k) →\n        ∀ (k n : ℕ), A356992Proof.E k ≤ n → n ≤ A356992Proof.S (k + 1) → A356992Proof.complement f n = A356992Proof.D k",
+      "deps": [
+        "A356992Proof.D",
+        "A356992Proof.E",
+        "A356992Proof.H",
+        "A356992Proof.S",
+        "A356992Proof.complement"
+      ]
+    },
+    {
+      "id": "A356992Proof.complement_plateau_classification",
+      "kind": "theorem",
+      "statement": "∀ (f : ℕ → ℕ),\n  (∀ (n : ℕ), 2 ≤ n → n ≤ 5 → f n = n - 1) →\n    (∀ (k n : ℕ), A356992Proof.S k ≤ n → n ≤ A356992Proof.E k → f n = A356992Proof.H k) →\n      (∀ (k n : ℕ), A356992Proof.E k ≤ n → n ≤ A356992Proof.S (k + 1) → f n = n - A356992Proof.D k) →\n        ∀ {s e : ℕ},\n          2 < s →\n            OMA.S_oeis_a356992.IsPlateau (A356992Proof.complement f) 2 s e →\n              ∃ k, s = A356992Proof.E k ∧ e = A356992Proof.S (k + 1)",
+      "deps": [
+        "A356992Proof.D",
+        "A356992Proof.E",
+        "A356992Proof.H",
+        "A356992Proof.H_le_S",
+        "A356992Proof.S",
+        "A356992Proof.S_ge_five",
+        "A356992Proof.complement",
+        "A356992Proof.complement_after",
+        "A356992Proof.complement_mono",
+        "A356992Proof.complement_on_plateau",
+        "A356992Proof.complement_on_ramp",
+        "A356992Proof.exists_region"
+      ]
+    },
+    {
+      "id": "A356992Proof.complement_plateau_of_k",
+      "kind": "theorem",
+      "statement": "∀ (f : ℕ → ℕ),\n  (∀ (n : ℕ), 2 ≤ n → n ≤ 5 → f n = n - 1) →\n    (∀ (k n : ℕ), A356992Proof.S k ≤ n → n ≤ A356992Proof.E k → f n = A356992Proof.H k) →\n      (∀ (k n : ℕ), A356992Proof.E k ≤ n → n ≤ A356992Proof.S (k + 1) → f n = n - A356992Proof.D k) →\n        ∀ (k : ℕ),\n          OMA.S_oeis_a356992.IsPlateau (A356992Proof.complement f) 2 (A356992Proof.E k) (A356992Proof.S (k + 1))",
+      "deps": [
+        "A356992Proof.D",
+        "A356992Proof.E",
+        "A356992Proof.E_lt_S_succ",
+        "A356992Proof.H",
+        "A356992Proof.S",
+        "A356992Proof.S_ge_five",
+        "A356992Proof.S_lt_E",
+        "A356992Proof.complement",
+        "A356992Proof.complement_after",
+        "A356992Proof.complement_before",
+        "A356992Proof.complement_on_ramp"
+      ]
+    },
+    {
+      "id": "A356992Proof.complement_slow",
+      "kind": "theorem",
+      "statement": "∀ (f : ℕ → ℕ),\n  (∀ (n : ℕ), 2 ≤ n → n ≤ 5 → f n = n - 1) →\n    (∀ (k n : ℕ), A356992Proof.S k ≤ n → n ≤ A356992Proof.E k → f n = A356992Proof.H k) →\n      (∀ (k n : ℕ), A356992Proof.E k ≤ n → n ≤ A356992Proof.S (k + 1) → f n = n - A356992Proof.D k) →\n        ∀ (n : ℕ),\n          2 ≤ n →\n            A356992Proof.complement f (n + 1) = A356992Proof.complement f n ∨\n              A356992Proof.complement f (n + 1) = A356992Proof.complement f n + 1",
+      "deps": [
+        "A356992Proof.D",
+        "A356992Proof.E",
+        "A356992Proof.H",
+        "A356992Proof.S",
+        "A356992Proof.complement",
+        "A356992Proof.f_le",
+        "A356992Proof.f_slow"
+      ]
+    },
+    {
+      "id": "A356992Proof.composition_plateau",
+      "kind": "theorem",
+      "statement": "∀ (b : ℕ → ℕ) (u v : ℕ),\n  0 ≤ u →\n    u ≤ v →\n      (∀ (x : ℕ), u + 2 * v ≤ x → x ≤ u + 3 * v → b x = x - v) →\n        (∀ (x : ℕ), u + 3 * v ≤ x → x ≤ 2 * u + 3 * v → b x = u + 2 * v) →\n          (∀ (x : ℕ), 2 * u + 3 * v ≤ x → x ≤ 3 * u + 4 * v → b x = x - u - v) →\n            (∀ (x : ℕ), 3 * u + 4 * v ≤ x → x ≤ 3 * u + 5 * v → b x = 2 * u + 3 * v) →\n              (∀ (x : ℕ), 3 * u + 5 * v ≤ x → x ≤ 4 * u + 7 * v → b x = x - u - 2 * v) →\n                (∀ (x : ℕ), 4 * u + 7 * v ≤ x → x ≤ 5 * u + 8 * v → b x = 3 * u + 5 * v) →\n                  (∀ (x : ℕ), 5 * u + 8 * v ≤ x → x ≤ 7 * u + 11 * v → b x = x - 2 * u - 3 * v) →\n                    ∀ (n : ℕ), 4 * u + 6 * v ≤ n → n ≤ 5 * u + 7 * v → OMA.S_oeis_a356992.a b n = 3 * u + 4 * v",
+      "deps": [
+        "A356992Proof.six_of_chain"
+      ]
+    },
+    {
+      "id": "A356992Proof.composition_ramp",
+      "kind": "theorem",
+      "statement": "∀ (b : ℕ → ℕ) (u v : ℕ),\n  0 ≤ u →\n    u ≤ v →\n      (∀ (x : ℕ), u + 2 * v ≤ x → x ≤ u + 3 * v → b x = x - v) →\n        (∀ (x : ℕ), u + 3 * v ≤ x → x ≤ 2 * u + 3 * v → b x = u + 2 * v) →\n          (∀ (x : ℕ), 2 * u + 3 * v ≤ x → x ≤ 3 * u + 4 * v → b x = x - u - v) →\n            (∀ (x : ℕ), 3 * u + 4 * v ≤ x → x ≤ 3 * u + 5 * v → b x = 2 * u + 3 * v) →\n              (∀ (x : ℕ), 3 * u + 5 * v ≤ x → x ≤ 4 * u + 7 * v → b x = x - u - 2 * v) →\n                (∀ (x : ℕ), 4 * u + 7 * v ≤ x → x ≤ 5 * u + 8 * v → b x = 3 * u + 5 * v) →\n                  (∀ (x : ℕ), 5 * u + 8 * v ≤ x → x ≤ 7 * u + 11 * v → b x = x - 2 * u - 3 * v) →\n                    ∀ (n : ℕ), 5 * u + 7 * v ≤ n → n ≤ 6 * u + 10 * v → OMA.S_oeis_a356992.a b n = n - 2 * u - 3 * v",
+      "deps": [
+        "A356992Proof.six_of_chain"
+      ]
+    },
+    {
+      "id": "A356992Proof.consequences",
+      "kind": "theorem",
+      "statement": "∀ (f : ℕ → ℕ),\n  (∀ (n : ℕ), 2 ≤ n → n ≤ 5 → f n = n - 1) →\n    (∀ (k n : ℕ), A356992Proof.S k ≤ n → n ≤ A356992Proof.E k → f n = A356992Proof.H k) →\n      (∀ (k n : ℕ), A356992Proof.E k ≤ n → n ≤ A356992Proof.S (k + 1) → f n = n - A356992Proof.D k) →\n        (∀ (n : ℕ), 2 ≤ n → f (n + 1) = f n ∨ f (n + 1) = f n + 1) ∧\n          {h | ∃ s e, OMA.S_oeis_a356992.IsPlateau f 2 s e ∧ f s = h} =\n              {h | ∃ k, 3 ≤ k ∧ h = OMA.S_oeis_a356992.lucas k} ∧\n            {e | ∃ s, OMA.S_oeis_a356992.IsPlateau f 2 s e} = {e | ∃ k, 3 ≤ k ∧ e = OMA.S_oeis_a356992.a013655 k} ∧\n              {s | ∃ e, OMA.S_oeis_a356992.IsPlateau f 2 s e} = {s | s = 5 ∨ ∃ k, 5 ≤ k ∧ s = 2 * Nat.fib k} ∧\n                {h | ∃ s e, 2 < s ∧ OMA.S_oeis_a356992.IsPlateau (fun n => n - f n) 2 s e ∧ s - f s = h} =\n                  {h | ∃ k, 4 ≤ k ∧ h = Nat.fib k}",
+      "deps": [
+        "A356992Proof.D",
+        "A356992Proof.E",
+        "A356992Proof.E_eq_a013655",
+        "A356992Proof.E_lt_S_succ",
+        "A356992Proof.H",
+        "A356992Proof.H_eq_lucas",
+        "A356992Proof.S",
+        "A356992Proof.S_ge_five",
+        "A356992Proof.S_lt_E",
+        "A356992Proof.S_zero",
+        "A356992Proof.complement",
+        "A356992Proof.complement_on_ramp",
+        "A356992Proof.complement_plateau_classification",
+        "A356992Proof.complement_plateau_of_k",
+        "A356992Proof.f_slow",
+        "A356992Proof.plateau_classification",
+        "A356992Proof.plateau_of_k"
+      ]
+    },
+    {
+      "id": "A356992Proof.exists_region",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), 5 ≤ n → ∃ k, A356992Proof.S k ≤ n ∧ n < A356992Proof.S (k + 1)",
+      "deps": [
+        "A356992Proof.S",
+        "A356992Proof.S_zero"
+      ]
+    },
+    {
+      "id": "A356992Proof.f_after",
+      "kind": "theorem",
+      "statement": "∀ (f : ℕ → ℕ),\n  (∀ (n : ℕ), 2 ≤ n → n ≤ 5 → f n = n - 1) →\n    (∀ (k n : ℕ), A356992Proof.S k ≤ n → n ≤ A356992Proof.E k → f n = A356992Proof.H k) →\n      (∀ (k n : ℕ), A356992Proof.E k ≤ n → n ≤ A356992Proof.S (k + 1) → f n = n - A356992Proof.D k) →\n        ∀ (k : ℕ), f (A356992Proof.E k + 1) = A356992Proof.H k + 1",
+      "deps": [
+        "A356992Proof.D",
+        "A356992Proof.E",
+        "A356992Proof.E_lt_S_succ",
+        "A356992Proof.H",
+        "A356992Proof.S"
+      ]
+    },
+    {
+      "id": "A356992Proof.f_before",
+      "kind": "theorem",
+      "statement": "∀ (f : ℕ → ℕ),\n  (∀ (n : ℕ), 2 ≤ n → n ≤ 5 → f n = n - 1) →\n    (∀ (k n : ℕ), A356992Proof.S k ≤ n → n ≤ A356992Proof.E k → f n = A356992Proof.H k) →\n      (∀ (k n : ℕ), A356992Proof.E k ≤ n → n ≤ A356992Proof.S (k + 1) → f n = n - A356992Proof.D k) →\n        ∀ (k : ℕ), f (A356992Proof.S k - 1) + 1 = A356992Proof.H k",
+      "deps": [
+        "A356992Proof.D",
+        "A356992Proof.E",
+        "A356992Proof.E_lt_S_succ",
+        "A356992Proof.H",
+        "A356992Proof.H_strict",
+        "A356992Proof.H_zero",
+        "A356992Proof.S",
+        "A356992Proof.S_succ",
+        "A356992Proof.S_zero"
+      ]
+    },
+    {
+      "id": "A356992Proof.f_le",
+      "kind": "theorem",
+      "statement": "∀ (f : ℕ → ℕ),\n  (∀ (n : ℕ), 2 ≤ n → n ≤ 5 → f n = n - 1) →\n    (∀ (k n : ℕ), A356992Proof.S k ≤ n → n ≤ A356992Proof.E k → f n = A356992Proof.H k) →\n      (∀ (k n : ℕ), A356992Proof.E k ≤ n → n ≤ A356992Proof.S (k + 1) → f n = n - A356992Proof.D k) →\n        ∀ (n : ℕ), 2 ≤ n → f n ≤ n",
+      "deps": [
+        "A356992Proof.D",
+        "A356992Proof.E",
+        "A356992Proof.H",
+        "A356992Proof.H_le_S",
+        "A356992Proof.S",
+        "A356992Proof.exists_region"
+      ]
+    },
+    {
+      "id": "A356992Proof.f_mono",
+      "kind": "theorem",
+      "statement": "∀ (f : ℕ → ℕ),\n  (∀ (n : ℕ), 2 ≤ n → n ≤ 5 → f n = n - 1) →\n    (∀ (k n : ℕ), A356992Proof.S k ≤ n → n ≤ A356992Proof.E k → f n = A356992Proof.H k) →\n      (∀ (k n : ℕ), A356992Proof.E k ≤ n → n ≤ A356992Proof.S (k + 1) → f n = n - A356992Proof.D k) →\n        ∀ {x y : ℕ}, 2 ≤ x → x ≤ y → f x ≤ f y",
+      "deps": [
+        "A356992Proof.D",
+        "A356992Proof.E",
+        "A356992Proof.H",
+        "A356992Proof.S",
+        "A356992Proof.f_slow"
+      ]
+    },
+    {
+      "id": "A356992Proof.f_slow",
+      "kind": "theorem",
+      "statement": "∀ (f : ℕ → ℕ),\n  (∀ (n : ℕ), 2 ≤ n → n ≤ 5 → f n = n - 1) →\n    (∀ (k n : ℕ), A356992Proof.S k ≤ n → n ≤ A356992Proof.E k → f n = A356992Proof.H k) →\n      (∀ (k n : ℕ), A356992Proof.E k ≤ n → n ≤ A356992Proof.S (k + 1) → f n = n - A356992Proof.D k) →\n        ∀ (n : ℕ), 2 ≤ n → f (n + 1) = f n ∨ f (n + 1) = f n + 1",
+      "deps": [
+        "A356992Proof.D",
+        "A356992Proof.E",
+        "A356992Proof.H",
+        "A356992Proof.S",
+        "A356992Proof.exists_region"
+      ]
+    },
+    {
+      "id": "A356992Proof.linear_shapes",
+      "kind": "theorem",
+      "statement": "∀ (b : ℕ → ℕ),\n  (∀ (n : ℕ), 2 ≤ n → b n = n - b (b (n - b (b (b (n - 1)))))) →\n    b 1 = 1 →\n      ∀ (k : ℕ),\n        (∀ (n : ℕ),\n            4 * Nat.fib k + 6 * Nat.fib (k + 1) ≤ n →\n              n ≤ 5 * Nat.fib k + 7 * Nat.fib (k + 1) →\n                OMA.S_oeis_a356992.a b n = 3 * Nat.fib k + 4 * Nat.fib (k + 1)) ∧\n          ∀ (n : ℕ),\n            5 * Nat.fib k + 7 * Nat.fib (k + 1) ≤ n →\n              n ≤ 6 * Nat.fib k + 10 * Nat.fib (k + 1) →\n                OMA.S_oeis_a356992.a b n = n - 2 * Nat.fib k - 3 * Nat.fib (k + 1)",
+      "deps": [
+        "A356988Base.Plateau",
+        "A356988Base.Ramp",
+        "A356988Base.early_ramp",
+        "A356988Base.intervals",
+        "A356992Proof.composition_plateau",
+        "A356992Proof.composition_ramp"
+      ]
+    },
+    {
+      "id": "A356992Proof.lucas_eq_fib",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), OMA.S_oeis_a356992.lucas (k + 1) = Nat.fib k + Nat.fib (k + 2)",
+      "deps": []
+    },
+    {
+      "id": "A356992Proof.plateau_classification",
+      "kind": "theorem",
+      "statement": "∀ (f : ℕ → ℕ),\n  (∀ (n : ℕ), 2 ≤ n → n ≤ 5 → f n = n - 1) →\n    (∀ (k n : ℕ), A356992Proof.S k ≤ n → n ≤ A356992Proof.E k → f n = A356992Proof.H k) →\n      (∀ (k n : ℕ), A356992Proof.E k ≤ n → n ≤ A356992Proof.S (k + 1) → f n = n - A356992Proof.D k) →\n        ∀ {s e : ℕ}, OMA.S_oeis_a356992.IsPlateau f 2 s e → ∃ k, s = A356992Proof.S k ∧ e = A356992Proof.E k",
+      "deps": [
+        "A356992Proof.D",
+        "A356992Proof.E",
+        "A356992Proof.H",
+        "A356992Proof.S",
+        "A356992Proof.exists_region",
+        "A356992Proof.f_after",
+        "A356992Proof.f_mono"
+      ]
+    },
+    {
+      "id": "A356992Proof.plateau_of_k",
+      "kind": "theorem",
+      "statement": "∀ (f : ℕ → ℕ),\n  (∀ (n : ℕ), 2 ≤ n → n ≤ 5 → f n = n - 1) →\n    (∀ (k n : ℕ), A356992Proof.S k ≤ n → n ≤ A356992Proof.E k → f n = A356992Proof.H k) →\n      (∀ (k n : ℕ), A356992Proof.E k ≤ n → n ≤ A356992Proof.S (k + 1) → f n = n - A356992Proof.D k) →\n        ∀ (k : ℕ), OMA.S_oeis_a356992.IsPlateau f 2 (A356992Proof.S k) (A356992Proof.E k)",
+      "deps": [
+        "A356992Proof.D",
+        "A356992Proof.E",
+        "A356992Proof.H",
+        "A356992Proof.S",
+        "A356992Proof.S_ge_five",
+        "A356992Proof.S_lt_E",
+        "A356992Proof.f_after",
+        "A356992Proof.f_before"
+      ]
+    },
+    {
+      "id": "A356992Proof.sequence_shapes",
+      "kind": "theorem",
+      "statement": "∀ (b : ℕ → ℕ),\n  (∀ (n : ℕ), 2 ≤ n → b n = n - b (b (n - b (b (b (n - 1)))))) →\n    b 1 = 1 →\n      (∀ (k n : ℕ), A356992Proof.S k ≤ n → n ≤ A356992Proof.E k → OMA.S_oeis_a356992.a b n = A356992Proof.H k) ∧\n        ∀ (k n : ℕ), A356992Proof.E k ≤ n → n ≤ A356992Proof.S (k + 1) → OMA.S_oeis_a356992.a b n = n - A356992Proof.D k",
+      "deps": [
+        "A356992Proof.D",
+        "A356992Proof.E",
+        "A356992Proof.H",
+        "A356992Proof.H_zero",
+        "A356992Proof.S",
+        "A356992Proof.S_zero",
+        "A356992Proof.a_small",
+        "A356992Proof.linear_shapes"
+      ]
+    },
+    {
+      "id": "A356992Proof.six_of_chain",
+      "kind": "theorem",
+      "statement": "∀ (b : ℕ → ℕ) (n x1 x2 x3 x4 x5 x6 : ℕ),\n  n - b n = x1 →\n    n - b x1 = x2 → n - b x2 = x3 → n - b x3 = x4 → n - b x4 = x5 → n - b x5 = x6 → OMA.S_oeis_a356992.a b n = x6",
+      "deps": []
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "∀ (b : ℕ → ℕ),\n  b 1 = 1 →\n    (∀ (n : ℕ), 2 ≤ n → b n = n - b (b (n - b (b (b (n - 1)))))) →\n      (∀ (n : ℕ),\n          2 ≤ n →\n            OMA.S_oeis_a356992.a b (n + 1) = OMA.S_oeis_a356992.a b n ∨\n              OMA.S_oeis_a356992.a b (n + 1) = OMA.S_oeis_a356992.a b n + 1) ∧\n        {h | ∃ s e, OMA.S_oeis_a356992.IsPlateau (OMA.S_oeis_a356992.a b) 2 s e ∧ OMA.S_oeis_a356992.a b s = h} =\n            {h | ∃ k, 3 ≤ k ∧ h = OMA.S_oeis_a356992.lucas k} ∧\n          {e | ∃ s, OMA.S_oeis_a356992.IsPlateau (OMA.S_oeis_a356992.a b) 2 s e} =\n              {e | ∃ k, 3 ≤ k ∧ e = OMA.S_oeis_a356992.a013655 k} ∧\n            {s | ∃ e, OMA.S_oeis_a356992.IsPlateau (OMA.S_oeis_a356992.a b) 2 s e} =\n                {s | s = 5 ∨ ∃ k, 5 ≤ k ∧ s = 2 * Nat.fib k} ∧\n              {h |\n                  ∃ s e,\n                    2 < s ∧\n                      OMA.S_oeis_a356992.IsPlateau (fun n => n - OMA.S_oeis_a356992.a b n) 2 s e ∧\n                        s - OMA.S_oeis_a356992.a b s = h} =\n                {h | ∃ k, 4 ≤ k ∧ h = Nat.fib k}",
+      "deps": [
+        "A356992Proof.D",
+        "A356992Proof.E",
+        "A356992Proof.H",
+        "A356992Proof.S",
+        "A356992Proof.a_small",
+        "A356992Proof.consequences",
+        "A356992Proof.sequence_shapes"
+      ]
+    }
+  ],
+  "premises": [
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddSemigroup.toAdd",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.true",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "Eq",
+    "Eq.casesOn",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.choose",
+    "Exists.intro",
+    "False",
+    "GT.gt",
+    "HAdd.hAdd",
+    "HEq",
+    "HEq.refl",
+    "HMul.hMul",
+    "HSub.hSub",
+    "Iff.intro",
+    "Iff.mpr",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.instAdd",
+    "Int.instDecidableEq",
+    "Int.instLEInt",
+    "Int.instMul",
+    "Int.instNegInt",
+    "Int.instSub",
+    "Int.natCast_add",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "LE.le",
+    "LE.le.trans",
+    "LT.lt",
+    "LT.lt.le",
+    "LT.lt.trans",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.ofNat_sub_sub",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.and_not_not_of_not_or",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "List.cons",
+    "List.decidableBAll",
+    "List.nil",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_natSub",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Tactic.IntervalCases.of_le_left",
+    "Mathlib.Tactic.IntervalCases.of_le_right",
+    "Membership.mem",
+    "Monotone",
+    "Nat",
+    "Nat.add_assoc",
+    "Nat.add_eq_zero_iff",
+    "Nat.casesAuxOn",
+    "Nat.cast",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.eq_zero_of_le_zero",
+    "Nat.fib",
+    "Nat.fib_add_two",
+    "Nat.fib_le_fib_succ",
+    "Nat.fib_lt_fib_succ",
+    "Nat.fib_mono",
+    "Nat.fib_pos",
+    "Nat.find",
+    "Nat.find_min",
+    "Nat.find_spec",
+    "Nat.ge_of_not_lt",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.le_fib_add_one",
+    "Nat.le_induction",
+    "Nat.le_of_not_lt",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.one_ne_zero",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.succ",
+    "Nat.twoStepInduction",
+    "Nat.zero_le",
+    "Ne",
+    "Neg.neg",
+    "Not",
+    "OMA.S_oeis_a356992.IsPlateau",
+    "OMA.S_oeis_a356992.a",
+    "OMA.S_oeis_a356992.a013655",
+    "OMA.S_oeis_a356992.lucas",
+    "OfNat.ofNat",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "Preorder.toLE",
+    "Set",
+    "Set.ext",
+    "Set.instMembership",
+    "Set.ofPred",
+    "True",
+    "True.intro",
+    "add_zero",
+    "and_false",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "dite",
+    "eq_false",
+    "eq_of_heq",
+    "eq_self",
+    "eq_true",
+    "forall_congr",
+    "id",
+    "implies_congr",
+    "instAddNat",
+    "instDecidableEqBool",
+    "instDecidableEqNat",
+    "instDecidableOr",
+    "instHAdd",
+    "instHMul",
+    "instHSub",
+    "instLENat",
+    "instLTNat",
+    "instMulNat",
+    "instNatCastInt",
+    "instOfNat",
+    "instOfNatNat",
+    "instSubNat",
+    "ite",
+    "ite_cond_eq_false",
+    "le_antisymm",
+    "le_of_le_of_eq",
+    "le_rfl",
+    "monotone_nat_of_le_succ",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "propext",
+    "rfl"
+  ]
+}
