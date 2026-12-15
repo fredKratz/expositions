@@ -1,0 +1,55 @@
+{
+  "proofId": "opg-atomicity-of-the-poset-of-multifuncoids-0",
+  "declarationsSha": "f102dedfd377cec53ccfd05a3e04071e9283d65e75bc029df6dee90ae761c748",
+  "nodes": [
+    {
+      "id": "main",
+      "kind": "theorem",
+      "title": "Two distinct multifuncoids have exactly the same atoms",
+      "statement": "For tuples of subsets of $\\{\\mathrm{false},\\mathrm{true}\\}$ indexed by $\\mathbb N$, let $F$ require every coordinate to be nonempty. Let $G$ also require false to occur arbitrarily far out. Every atom below $F$ lies below $G$, yet the constant tuple $\\{\\mathrm{true}\\}$ belongs only to $F$. Thus atoms fail to determine inclusion, refuting the atomisticity clause.",
+      "decls": [
+        "OMA.disproof"
+      ]
+    },
+    {
+      "id": "nonempty",
+      "kind": "lemma",
+      "title": "Requiring every coordinate to be nonempty defines a multifuncoid",
+      "statement": "Let $F$ consist of all tuples $L$ with $L_i\\ne\\varnothing$ for every $i$. This condition is upward closed. With all other coordinates fixed, the allowed replacements at $i$ are all nonempty sets if the other coordinates are nonempty, and none otherwise. Both cases satisfy the union rule.",
+      "decls": [
+        "OMA.PortonMultifuncoid.nonemptyTuples",
+        "OMA.PortonMultifuncoid.nonempty_multifuncoid",
+        "OMA.S_opg_atomicity_of_the_poset_of_multifuncoids_0.val.congr_simp"
+      ]
+    },
+    {
+      "id": "tail",
+      "kind": "lemma",
+      "title": "One coordinate change cannot affect arbitrarily late occurrences",
+      "statement": "Write $P(L)$ if for every $n$ there exists $j\\ge n$ with $\\mathrm{false}\\in L_j$. Replacing $L_i$ by any set preserves $P$ in both directions, since witnesses can always be sought beyond $i$.",
+      "decls": [
+        "OMA.PortonMultifuncoid.frequentFalse",
+        "OMA.PortonMultifuncoid.frequentFalse_update"
+      ]
+    },
+    {
+      "id": "restriction",
+      "kind": "lemma",
+      "title": "The extra condition preserves the multifuncoid axioms",
+      "statement": "For any multifuncoid $A$, the restriction $R(A)=\\{L\\in A\\mid P(L)\\}$ is a multifuncoid. Enlarging coordinates preserves each witness to $P$, and the same truth value of $P$ applies to all three replacements in the union rule.",
+      "decls": [
+        "OMA.PortonMultifuncoid.restricted",
+        "OMA.PortonMultifuncoid.restricted_multifuncoid"
+      ]
+    },
+    {
+      "id": "atoms",
+      "kind": "lemma",
+      "title": "Every atom survives the restriction intact",
+      "statement": "Every atom $A$ contains the tuple with both Boolean values in every coordinate, by nonemptiness and upward closure. This tuple belongs to $R(A)$, so minimality gives $R(A)=A$. Consequently every member of every atom contains false at arbitrarily large indices.",
+      "decls": [
+        "OMA.PortonMultifuncoid.any_atom_frequent"
+      ]
+    }
+  ]
+}
