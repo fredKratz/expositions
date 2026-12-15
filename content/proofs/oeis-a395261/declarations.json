@@ -1,0 +1,5290 @@
+{
+  "proofId": "oeis-a395261",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "∃ C,\n  0 < C ∧\n    Tendsto (fun n => Real.log ↑(solidPartitions n) / ↑n ^ (3 / 4)) atTop (𝓝 C) ∧\n      Tendsto (fun n => Real.log ↑(selfConvolution n) / ↑n ^ (3 / 4)) atTop (𝓝 (2 ^ (1 / 4) * C))",
+      "deps": [
+        "SolidRate.C",
+        "SolidRate.C_pos",
+        "SolidRate.Transfer.convolution_limit",
+        "SolidRate.rate",
+        "SolidRate.root",
+        "SolidRate.root_three",
+        "SolidRate.solid_limit",
+        "SolidRate.solid_pos"
+      ]
+    },
+    {
+      "id": "SolidRate.Axis",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "SolidRate.BQuad",
+      "kind": "def",
+      "statement": "ℕ → Type",
+      "deps": [
+        "SolidRate.Four"
+      ]
+    },
+    {
+      "id": "SolidRate.Below",
+      "kind": "def",
+      "statement": "SolidRate.Pt → ℕ → Prop",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Pt"
+      ]
+    },
+    {
+      "id": "SolidRate.C",
+      "kind": "def",
+      "statement": "ℝ",
+      "deps": [
+        "SolidRate.rate"
+      ]
+    },
+    {
+      "id": "SolidRate.C_pos",
+      "kind": "theorem",
+      "statement": "0 < SolidRate.C",
+      "deps": [
+        "SolidRate.C",
+        "SolidRate.amplification",
+        "SolidRate.ripple_count",
+        "SolidRate.solid_mono"
+      ]
+    },
+    {
+      "id": "SolidRate.Core",
+      "kind": "def",
+      "statement": "ℕ → ℕ → SolidRate.Height → Prop",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Below",
+        "SolidRate.Height",
+        "SolidRate.Pt",
+        "SolidRate.mass"
+      ]
+    },
+    {
+      "id": "SolidRate.Cube",
+      "kind": "def",
+      "statement": "ℕ → Type",
+      "deps": [
+        "SolidRate.Axis"
+      ]
+    },
+    {
+      "id": "SolidRate.Four",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "SolidRate.Height",
+      "kind": "def",
+      "statement": "Type",
+      "deps": [
+        "SolidRate.Pt"
+      ]
+    },
+    {
+      "id": "SolidRate.Index",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Type",
+      "deps": [
+        "SolidRate.Pair",
+        "SolidRate.Perm",
+        "SolidRate.rays"
+      ]
+    },
+    {
+      "id": "SolidRate.Inner",
+      "kind": "def",
+      "statement": "{R : ℕ} → SolidRate.Cube R → Prop",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.val"
+      ]
+    },
+    {
+      "id": "SolidRate.Interior",
+      "kind": "def",
+      "statement": "ℕ → ℕ → SolidRate.Pt → Prop",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Pt"
+      ]
+    },
+    {
+      "id": "SolidRate.Packet",
+      "kind": "other",
+      "statement": "ℕ → ℕ → ℕ → ℝ → ℝ → Type",
+      "deps": [
+        "SolidRate.Packet.mk"
+      ]
+    },
+    {
+      "id": "SolidRate.Packet.Choice",
+      "kind": "def",
+      "statement": "{m L W : ℕ} → {U δ : ℝ} → SolidRate.Packet m L W U δ → ℕ → Type",
+      "deps": [
+        "SolidRate.Cube",
+        "SolidRate.Height",
+        "SolidRate.Packet",
+        "SolidRate.Packet.family"
+      ]
+    },
+    {
+      "id": "SolidRate.Packet.a",
+      "kind": "def",
+      "statement": "{m L W : ℕ} → {U δ : ℝ} → SolidRate.Packet m L W U δ → SolidRate.Cube m → ℝ",
+      "deps": [
+        "SolidRate.Cube",
+        "SolidRate.Packet"
+      ]
+    },
+    {
+      "id": "SolidRate.Packet.affine",
+      "kind": "theorem",
+      "statement": "∀ {m L W : ℕ} {U δ : ℝ} (self : SolidRate.Packet m L W U δ),\n  ∀ H ∈ self.family,\n    ∀ (q : SolidRate.Cube m),\n      self.good q →\n        ∀ (u : SolidRate.Pt),\n          SolidRate.Below u L → |↑(H (L • SolidRate.val q + u)) - (self.a q - SolidRate.dot (self.b q) u)| ≤ δ",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Below",
+        "SolidRate.Cube",
+        "SolidRate.Height",
+        "SolidRate.Packet",
+        "SolidRate.Packet.a",
+        "SolidRate.Packet.b",
+        "SolidRate.Packet.family",
+        "SolidRate.Packet.good",
+        "SolidRate.Pt",
+        "SolidRate.dot",
+        "SolidRate.val"
+      ]
+    },
+    {
+      "id": "SolidRate.Packet.b",
+      "kind": "def",
+      "statement": "{m L W : ℕ} → {U δ : ℝ} → SolidRate.Packet m L W U δ → SolidRate.Cube m → SolidRate.Slope",
+      "deps": [
+        "SolidRate.Cube",
+        "SolidRate.Packet",
+        "SolidRate.Slope"
+      ]
+    },
+    {
+      "id": "SolidRate.Packet.base",
+      "kind": "def",
+      "statement": "{m L W : ℕ} → {U δ : ℝ} → SolidRate.Packet m L W U δ → SolidRate.Height",
+      "deps": [
+        "SolidRate.Height",
+        "SolidRate.Packet"
+      ]
+    },
+    {
+      "id": "SolidRate.Packet.card_choice",
+      "kind": "theorem",
+      "statement": "∀ {m T L W : ℕ} {U δ : ℝ} (p : SolidRate.Packet m L W U δ), Fintype.card (p.Choice T) = #p.family ^ T ^ 3",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.Height",
+        "SolidRate.Packet",
+        "SolidRate.Packet.Choice",
+        "SolidRate.Packet.family",
+        "SolidRate.card_cube"
+      ]
+    },
+    {
+      "id": "SolidRate.Packet.core",
+      "kind": "theorem",
+      "statement": "∀ {m L W : ℕ} {U δ : ℝ} (self : SolidRate.Packet m L W U δ), ∀ H ∈ self.family, SolidRate.Core (m * L) W H",
+      "deps": [
+        "SolidRate.Core",
+        "SolidRate.Height",
+        "SolidRate.Packet",
+        "SolidRate.Packet.family"
+      ]
+    },
+    {
+      "id": "SolidRate.Packet.dot_scale",
+      "kind": "theorem",
+      "statement": "∀ {T : ℕ} {U : ℝ} {s : SolidRate.Slope},\n  (∀ (i : Fin 3), 0 ≤ s i ∧ s i ≤ U) →\n    ∀ [NeZero T] (z : SolidRate.Pt),\n      0 ≤ SolidRate.dot s z - ↑T * SolidRate.dot s (SolidRate.coarsen T z) ∧\n        SolidRate.dot s z - ↑T * SolidRate.dot s (SolidRate.coarsen T z) ≤ 3 * ↑T * U",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Pt",
+        "SolidRate.Slope",
+        "SolidRate.coarsen",
+        "SolidRate.dot",
+        "SolidRate.dot_mono",
+        "SolidRate.dot_near",
+        "SolidRate.dot_smul"
+      ]
+    },
+    {
+      "id": "SolidRate.Packet.family",
+      "kind": "def",
+      "statement": "{m L W : ℕ} → {U δ : ℝ} → SolidRate.Packet m L W U δ → Finset SolidRate.Height",
+      "deps": [
+        "SolidRate.Height",
+        "SolidRate.Packet"
+      ]
+    },
+    {
+      "id": "SolidRate.Packet.good",
+      "kind": "def",
+      "statement": "{m L W : ℕ} → {U δ : ℝ} → SolidRate.Packet m L W U δ → SolidRate.Cube m → Prop",
+      "deps": [
+        "SolidRate.Cube",
+        "SolidRate.Packet"
+      ]
+    },
+    {
+      "id": "SolidRate.Packet.ideal",
+      "kind": "def",
+      "statement": "{m T L W : ℕ} → {U δ : ℝ} → SolidRate.Packet m L W U δ → SolidRate.Cube m → SolidRate.Cube T → SolidRate.Cube L → ℝ",
+      "deps": [
+        "SolidRate.Cube",
+        "SolidRate.Packet",
+        "SolidRate.Packet.a",
+        "SolidRate.Packet.b",
+        "SolidRate.dot",
+        "SolidRate.grid",
+        "SolidRate.val"
+      ]
+    },
+    {
+      "id": "SolidRate.Packet.member",
+      "kind": "theorem",
+      "statement": "∀ {m L W : ℕ} {U δ : ℝ} (self : SolidRate.Packet m L W U δ), self.base ∈ self.family",
+      "deps": [
+        "SolidRate.Height",
+        "SolidRate.Packet",
+        "SolidRate.Packet.base",
+        "SolidRate.Packet.family"
+      ]
+    },
+    {
+      "id": "SolidRate.Packet.mk",
+      "kind": "other",
+      "statement": "{m L W : ℕ} →\n  {U δ : ℝ} →\n    (family : Finset SolidRate.Height) →\n      (∀ H ∈ family, SolidRate.Core (m * L) W H) →\n        (base : SolidRate.Height) →\n          base ∈ family →\n            (good : SolidRate.Cube m → Prop) →\n              (b : SolidRate.Cube m → SolidRate.Slope) →\n                (a : SolidRate.Cube m → ℝ) →\n                  (∀ (q : SolidRate.Cube m), good q → ∀ (i : Fin 3), 0 ≤ b q i ∧ b q i ≤ U) →\n                    (∀ H ∈ family,\n                        ∀ (q : SolidRate.Cube m),\n                          good q →\n                            ∀ (u : SolidRate.Pt),\n                              SolidRate.Below u L →\n                                |↑(H (L • SolidRate.val q + u)) - (a q - SolidRate.dot (b q) u)| ≤ δ) →\n                      (∀ H ∈ family,\n                          ∀ K ∈ family,\n                            (∀ (q : SolidRate.Cube m),\n                                good q →\n                                  ∀ (u : SolidRate.Cube L),\n                                    H (L • SolidRate.val q + SolidRate.val u) =\n                                      K (L • SolidRate.val q + SolidRate.val u)) →\n                              H = K) →\n                        SolidRate.Packet m L W U δ",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Below",
+        "SolidRate.Core",
+        "SolidRate.Cube",
+        "SolidRate.Height",
+        "SolidRate.Packet",
+        "SolidRate.Pt",
+        "SolidRate.Slope",
+        "SolidRate.dot",
+        "SolidRate.val"
+      ]
+    },
+    {
+      "id": "SolidRate.Packet.out",
+      "kind": "def",
+      "statement": "{m T L W : ℕ} → {U δ : ℝ} → (p : SolidRate.Packet m L W U δ) → ℕ → p.Choice T → SolidRate.Cube (m * (T * L)) → ℕ",
+      "deps": [
+        "SolidRate.Cube",
+        "SolidRate.Packet",
+        "SolidRate.Packet.Choice",
+        "SolidRate.Packet.padded",
+        "SolidRate.blockEquiv"
+      ]
+    },
+    {
+      "id": "SolidRate.Packet.out_anti",
+      "kind": "theorem",
+      "statement": "∀ {m T L W E : ℕ} {U δ : ℝ} (p : SolidRate.Packet m L W U δ) [NeZero T] [NeZero m] [NeZero L],\n  δ + 1 ≤ ↑E → δ + 3 * U ≤ ↑E → ∀ (c : p.Choice T), Antitone (p.out E c)",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.Packet",
+        "SolidRate.Packet.Choice",
+        "SolidRate.Packet.out",
+        "SolidRate.Packet.out_block",
+        "SolidRate.Packet.padded",
+        "SolidRate.Packet.padded_anti",
+        "SolidRate.block",
+        "SolidRate.blocks"
+      ]
+    },
+    {
+      "id": "SolidRate.Packet.out_block",
+      "kind": "theorem",
+      "statement": "∀ {m T L W E : ℕ} {U δ : ℝ} (p : SolidRate.Packet m L W U δ) [NeZero T] [NeZero m],\n  δ + 1 ≤ ↑E →\n    δ + 3 * U ≤ ↑E →\n      ∀ (c : p.Choice T) (q : SolidRate.Cube m) (i : SolidRate.Cube T) (u : SolidRate.Cube L),\n        ↑(p.out E c (SolidRate.block q i u)) = p.padded E c q i u",
+      "deps": [
+        "SolidRate.Cube",
+        "SolidRate.Packet",
+        "SolidRate.Packet.Choice",
+        "SolidRate.Packet.out",
+        "SolidRate.Packet.padded",
+        "SolidRate.Packet.padded_bounds",
+        "SolidRate.Packet.reference",
+        "SolidRate.block",
+        "SolidRate.blockEquiv"
+      ]
+    },
+    {
+      "id": "SolidRate.Packet.out_injective",
+      "kind": "theorem",
+      "statement": "∀ {m T L W E : ℕ} {U δ : ℝ} (p : SolidRate.Packet m L W U δ) [NeZero T] [NeZero m],\n  δ + 1 ≤ ↑E → δ + 3 * U ≤ ↑E → Function.Injective (p.out E)",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.Height",
+        "SolidRate.Packet",
+        "SolidRate.Packet.Choice",
+        "SolidRate.Packet.family",
+        "SolidRate.Packet.good",
+        "SolidRate.Packet.out",
+        "SolidRate.Packet.out_block",
+        "SolidRate.Packet.padded",
+        "SolidRate.Packet.raw",
+        "SolidRate.Packet.recover",
+        "SolidRate.Packet.reference",
+        "SolidRate.Packet.shift",
+        "SolidRate.Pt",
+        "SolidRate.block",
+        "SolidRate.stairs",
+        "SolidRate.val"
+      ]
+    },
+    {
+      "id": "SolidRate.Packet.out_mass",
+      "kind": "theorem",
+      "statement": "∀ {m T L W E : ℕ} {U δ : ℝ} (p : SolidRate.Packet m L W U δ) [NeZero T] [NeZero m],\n  δ + 1 ≤ ↑E → δ + 3 * U ≤ ↑E → ∀ (c : p.Choice T), ∑ z, p.out E c z ≤ T ^ 4 * W + (m * (T * L)) ^ 3 * (22 * m * T * E)",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Below",
+        "SolidRate.Cube",
+        "SolidRate.Packet",
+        "SolidRate.Packet.Choice",
+        "SolidRate.Packet.base",
+        "SolidRate.Packet.core",
+        "SolidRate.Packet.member",
+        "SolidRate.Packet.out",
+        "SolidRate.Packet.out_mem",
+        "SolidRate.Pt",
+        "SolidRate.card_cube",
+        "SolidRate.coarsen",
+        "SolidRate.coarsen_grid",
+        "SolidRate.grid",
+        "SolidRate.gridTo",
+        "SolidRate.mass",
+        "SolidRate.val"
+      ]
+    },
+    {
+      "id": "SolidRate.Packet.out_mem",
+      "kind": "theorem",
+      "statement": "∀ {m T L W E : ℕ} {U δ : ℝ} (p : SolidRate.Packet m L W U δ) [NeZero T] [NeZero m],\n  δ + 1 ≤ ↑E →\n    δ + 3 * U ≤ ↑E →\n      ∀ (c : p.Choice T) (z : SolidRate.Cube (m * (T * L))),\n        p.out E c z ≤ T * p.base (SolidRate.coarsen T (SolidRate.val z)) + 22 * m * T * E",
+      "deps": [
+        "SolidRate.Cube",
+        "SolidRate.Packet",
+        "SolidRate.Packet.Choice",
+        "SolidRate.Packet.base",
+        "SolidRate.Packet.out",
+        "SolidRate.Packet.out_block",
+        "SolidRate.Packet.padded",
+        "SolidRate.Packet.padded_bounds",
+        "SolidRate.Packet.reference",
+        "SolidRate.block",
+        "SolidRate.blocks",
+        "SolidRate.coarsen",
+        "SolidRate.val"
+      ]
+    },
+    {
+      "id": "SolidRate.Packet.padded",
+      "kind": "def",
+      "statement": "{m T L W : ℕ} →\n  {U δ : ℝ} →\n    (p : SolidRate.Packet m L W U δ) → ℕ → p.Choice T → SolidRate.Cube m → SolidRate.Cube T → SolidRate.Cube L → ℤ",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.Packet",
+        "SolidRate.Packet.Choice",
+        "SolidRate.Packet.raw",
+        "SolidRate.Pt",
+        "SolidRate.stairs",
+        "SolidRate.val"
+      ]
+    },
+    {
+      "id": "SolidRate.Packet.padded_anti",
+      "kind": "theorem",
+      "statement": "∀ {m T L W E : ℕ} {U δ : ℝ} (p : SolidRate.Packet m L W U δ) [NeZero T] [NeZero L],\n  δ + 1 ≤ ↑E →\n    δ + 3 * U ≤ ↑E →\n      ∀ (c : p.Choice T) {q q' : SolidRate.Cube m} {i i' : SolidRate.Cube T} {u u' : SolidRate.Cube L},\n        SolidRate.block q i u ≤ SolidRate.block q' i' u' → p.padded E c q' i' u' ≤ p.padded E c q i u",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.Packet",
+        "SolidRate.Packet.Choice",
+        "SolidRate.Packet.padded",
+        "SolidRate.Packet.raw",
+        "SolidRate.Packet.raw_far",
+        "SolidRate.Packet.raw_near",
+        "SolidRate.Packet.raw_point",
+        "SolidRate.Pt",
+        "SolidRate.block",
+        "SolidRate.block_order",
+        "SolidRate.stairs",
+        "SolidRate.stairs_drop",
+        "SolidRate.stairs_mono",
+        "SolidRate.val",
+        "SolidRate.val_inj"
+      ]
+    },
+    {
+      "id": "SolidRate.Packet.padded_bounds",
+      "kind": "theorem",
+      "statement": "∀ {m T L W E : ℕ} {U δ : ℝ} (p : SolidRate.Packet m L W U δ) [NeZero T] [NeZero m],\n  δ + 1 ≤ ↑E →\n    δ + 3 * U ≤ ↑E →\n      ∀ (c : p.Choice T) (q : SolidRate.Cube m) (i : SolidRate.Cube T) (u : SolidRate.Cube L),\n        0 ≤ p.padded E c q i u ∧ p.padded E c q i u ≤ p.reference q i u + 22 * ↑m * ↑T * ↑E",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.Packet",
+        "SolidRate.Packet.Choice",
+        "SolidRate.Packet.base",
+        "SolidRate.Packet.padded",
+        "SolidRate.Packet.raw",
+        "SolidRate.Packet.raw_ref",
+        "SolidRate.Packet.reference",
+        "SolidRate.Pt",
+        "SolidRate.below_val",
+        "SolidRate.block",
+        "SolidRate.coarsen",
+        "SolidRate.grid",
+        "SolidRate.stairs",
+        "SolidRate.stairs_bounds",
+        "SolidRate.val",
+        "SolidRate.val_grid"
+      ]
+    },
+    {
+      "id": "SolidRate.Packet.raw",
+      "kind": "def",
+      "statement": "{m T L W : ℕ} →\n  {U δ : ℝ} → (p : SolidRate.Packet m L W U δ) → p.Choice T → SolidRate.Cube m → SolidRate.Cube T → SolidRate.Cube L → ℤ",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.Height",
+        "SolidRate.Packet",
+        "SolidRate.Packet.Choice",
+        "SolidRate.Packet.family",
+        "SolidRate.Packet.good",
+        "SolidRate.Packet.reference",
+        "SolidRate.Packet.shift",
+        "SolidRate.Pt",
+        "SolidRate.val"
+      ]
+    },
+    {
+      "id": "SolidRate.Packet.raw_far",
+      "kind": "theorem",
+      "statement": "∀ {m T L W E : ℕ} {U δ : ℝ} (p : SolidRate.Packet m L W U δ) [NeZero T],\n  δ + 1 ≤ ↑E →\n    δ + 3 * U ≤ ↑E →\n      ∀ (c : p.Choice T) {q q' : SolidRate.Cube m} {i i' : SolidRate.Cube T} {u u' : SolidRate.Cube L},\n        SolidRate.block q i u ≤ SolidRate.block q' i' u' → p.raw c q' i' u' ≤ p.raw c q i u + 4 * ↑T * ↑E",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.Packet",
+        "SolidRate.Packet.Choice",
+        "SolidRate.Packet.raw",
+        "SolidRate.Packet.raw_ref",
+        "SolidRate.Packet.reference",
+        "SolidRate.Packet.reference_anti",
+        "SolidRate.block"
+      ]
+    },
+    {
+      "id": "SolidRate.Packet.raw_ideal",
+      "kind": "theorem",
+      "statement": "∀ {m T L W : ℕ} {U δ : ℝ} (p : SolidRate.Packet m L W U δ) (c : p.Choice T) {q : SolidRate.Cube m},\n  p.good q → ∀ (i : SolidRate.Cube T) (u : SolidRate.Cube L), |↑(p.raw c q i u) - p.ideal q i u| ≤ δ + 1",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.Height",
+        "SolidRate.Packet",
+        "SolidRate.Packet.Choice",
+        "SolidRate.Packet.a",
+        "SolidRate.Packet.affine",
+        "SolidRate.Packet.b",
+        "SolidRate.Packet.family",
+        "SolidRate.Packet.good",
+        "SolidRate.Packet.ideal",
+        "SolidRate.Packet.raw",
+        "SolidRate.Packet.reference",
+        "SolidRate.Packet.shift",
+        "SolidRate.Pt",
+        "SolidRate.below_val",
+        "SolidRate.dot",
+        "SolidRate.dot_add",
+        "SolidRate.grid",
+        "SolidRate.val",
+        "SolidRate.val_grid"
+      ]
+    },
+    {
+      "id": "SolidRate.Packet.raw_near",
+      "kind": "theorem",
+      "statement": "∀ {m T L W E : ℕ} {U δ : ℝ} (p : SolidRate.Packet m L W U δ),\n  δ + 1 ≤ ↑E →\n    ∀ (c : p.Choice T) {q : SolidRate.Cube m} {i i' : SolidRate.Cube T} {u u' : SolidRate.Cube L},\n      SolidRate.block q i u ≤ SolidRate.block q i' u' → p.raw c q i' u' ≤ p.raw c q i u + 2 * ↑E",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.Height",
+        "SolidRate.Packet",
+        "SolidRate.Packet.Choice",
+        "SolidRate.Packet.a",
+        "SolidRate.Packet.b",
+        "SolidRate.Packet.family",
+        "SolidRate.Packet.good",
+        "SolidRate.Packet.ideal",
+        "SolidRate.Packet.raw",
+        "SolidRate.Packet.raw_ideal",
+        "SolidRate.Packet.reference",
+        "SolidRate.Packet.reference_anti",
+        "SolidRate.Packet.shift",
+        "SolidRate.Packet.slope",
+        "SolidRate.Pt",
+        "SolidRate.block",
+        "SolidRate.dot",
+        "SolidRate.dot_mono",
+        "SolidRate.grid",
+        "SolidRate.val",
+        "SolidRate.val_grid"
+      ]
+    },
+    {
+      "id": "SolidRate.Packet.raw_point",
+      "kind": "theorem",
+      "statement": "∀ {m T L W : ℕ} {U δ : ℝ} (p : SolidRate.Packet m L W U δ) [NeZero T] [NeZero L] (c : p.Choice T) {q : SolidRate.Cube m}\n  {i : SolidRate.Cube T} {u u' : SolidRate.Cube L},\n  SolidRate.block q i u ≤ SolidRate.block q i u' → p.raw c q i u' ≤ p.raw c q i u",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Below",
+        "SolidRate.Cube",
+        "SolidRate.Height",
+        "SolidRate.Packet",
+        "SolidRate.Packet.Choice",
+        "SolidRate.Packet.core",
+        "SolidRate.Packet.family",
+        "SolidRate.Packet.good",
+        "SolidRate.Packet.raw",
+        "SolidRate.Packet.reference",
+        "SolidRate.Packet.reference_anti",
+        "SolidRate.Packet.shift",
+        "SolidRate.Pt",
+        "SolidRate.block",
+        "SolidRate.block_order",
+        "SolidRate.mass",
+        "SolidRate.val"
+      ]
+    },
+    {
+      "id": "SolidRate.Packet.raw_ref",
+      "kind": "theorem",
+      "statement": "∀ {m T L W E : ℕ} {U δ : ℝ} (p : SolidRate.Packet m L W U δ) [NeZero T],\n  δ + 1 ≤ ↑E →\n    δ + 3 * U ≤ ↑E →\n      ∀ (c : p.Choice T) (q : SolidRate.Cube m) (i : SolidRate.Cube T) (u : SolidRate.Cube L),\n        |p.raw c q i u - p.reference q i u| ≤ 2 * ↑T * ↑E",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.Height",
+        "SolidRate.Packet",
+        "SolidRate.Packet.Choice",
+        "SolidRate.Packet.family",
+        "SolidRate.Packet.good",
+        "SolidRate.Packet.ideal",
+        "SolidRate.Packet.raw",
+        "SolidRate.Packet.raw_ideal",
+        "SolidRate.Packet.ref_ideal",
+        "SolidRate.Packet.reference",
+        "SolidRate.Packet.shift",
+        "SolidRate.Pt",
+        "SolidRate.val"
+      ]
+    },
+    {
+      "id": "SolidRate.Packet.recover",
+      "kind": "theorem",
+      "statement": "∀ {m L W : ℕ} {U δ : ℝ} (self : SolidRate.Packet m L W U δ),\n  ∀ H ∈ self.family,\n    ∀ K ∈ self.family,\n      (∀ (q : SolidRate.Cube m),\n          self.good q →\n            ∀ (u : SolidRate.Cube L),\n              H (L • SolidRate.val q + SolidRate.val u) = K (L • SolidRate.val q + SolidRate.val u)) →\n        H = K",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.Height",
+        "SolidRate.Packet",
+        "SolidRate.Packet.family",
+        "SolidRate.Packet.good",
+        "SolidRate.Pt",
+        "SolidRate.val"
+      ]
+    },
+    {
+      "id": "SolidRate.Packet.ref_ideal",
+      "kind": "theorem",
+      "statement": "∀ {m T L W : ℕ} {U δ : ℝ} (p : SolidRate.Packet m L W U δ) [NeZero T] {q : SolidRate.Cube m},\n  p.good q → ∀ (i : SolidRate.Cube T) (u : SolidRate.Cube L), |↑(p.reference q i u) - p.ideal q i u| ≤ ↑T * (δ + 3 * U)",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.Packet",
+        "SolidRate.Packet.a",
+        "SolidRate.Packet.affine",
+        "SolidRate.Packet.b",
+        "SolidRate.Packet.base",
+        "SolidRate.Packet.dot_scale",
+        "SolidRate.Packet.good",
+        "SolidRate.Packet.ideal",
+        "SolidRate.Packet.member",
+        "SolidRate.Packet.reference",
+        "SolidRate.Packet.slope",
+        "SolidRate.Pt",
+        "SolidRate.below_old",
+        "SolidRate.block",
+        "SolidRate.coarsen",
+        "SolidRate.coarsen_old",
+        "SolidRate.dot",
+        "SolidRate.grid",
+        "SolidRate.val"
+      ]
+    },
+    {
+      "id": "SolidRate.Packet.reference",
+      "kind": "def",
+      "statement": "{m T L W : ℕ} → {U δ : ℝ} → SolidRate.Packet m L W U δ → SolidRate.Cube m → SolidRate.Cube T → SolidRate.Cube L → ℤ",
+      "deps": [
+        "SolidRate.Cube",
+        "SolidRate.Packet",
+        "SolidRate.Packet.base",
+        "SolidRate.block",
+        "SolidRate.coarsen",
+        "SolidRate.val"
+      ]
+    },
+    {
+      "id": "SolidRate.Packet.reference_anti",
+      "kind": "theorem",
+      "statement": "∀ {m T L W : ℕ} {U δ : ℝ} (p : SolidRate.Packet m L W U δ) {q q' : SolidRate.Cube m} {i i' : SolidRate.Cube T}\n  {u u' : SolidRate.Cube L}, SolidRate.block q i u ≤ SolidRate.block q' i' u' → p.reference q' i' u' ≤ p.reference q i u",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Below",
+        "SolidRate.Cube",
+        "SolidRate.Packet",
+        "SolidRate.Packet.base",
+        "SolidRate.Packet.core",
+        "SolidRate.Packet.member",
+        "SolidRate.Packet.reference",
+        "SolidRate.Pt",
+        "SolidRate.block",
+        "SolidRate.coarsen",
+        "SolidRate.coarsen_mono",
+        "SolidRate.mass",
+        "SolidRate.val"
+      ]
+    },
+    {
+      "id": "SolidRate.Packet.shift",
+      "kind": "def",
+      "statement": "{m T L W : ℕ} → {U δ : ℝ} → SolidRate.Packet m L W U δ → SolidRate.Cube m → SolidRate.Cube T → ℤ",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.Packet",
+        "SolidRate.Packet.a",
+        "SolidRate.Packet.b",
+        "SolidRate.Pt",
+        "SolidRate.dot",
+        "SolidRate.val"
+      ]
+    },
+    {
+      "id": "SolidRate.Packet.slope",
+      "kind": "theorem",
+      "statement": "∀ {m L W : ℕ} {U δ : ℝ} (self : SolidRate.Packet m L W U δ) (q : SolidRate.Cube m),\n  self.good q → ∀ (i : Fin 3), 0 ≤ self.b q i ∧ self.b q i ≤ U",
+      "deps": [
+        "SolidRate.Cube",
+        "SolidRate.Packet",
+        "SolidRate.Packet.b",
+        "SolidRate.Packet.good"
+      ]
+    },
+    {
+      "id": "SolidRate.Pair",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "SolidRate.Params",
+      "kind": "other",
+      "statement": "ℝ → ℝ → Type",
+      "deps": [
+        "SolidRate.Params.mk"
+      ]
+    },
+    {
+      "id": "SolidRate.Params.J",
+      "kind": "def",
+      "statement": "{ε σ : ℝ} → SolidRate.Params ε σ → ℕ",
+      "deps": [
+        "SolidRate.Params"
+      ]
+    },
+    {
+      "id": "SolidRate.Params.R",
+      "kind": "def",
+      "statement": "{ε σ : ℝ} → SolidRate.Params ε σ → ℕ",
+      "deps": [
+        "SolidRate.Params"
+      ]
+    },
+    {
+      "id": "SolidRate.Params.U",
+      "kind": "def",
+      "statement": "{ε σ : ℝ} → SolidRate.Params ε σ → ℝ",
+      "deps": [
+        "SolidRate.Params"
+      ]
+    },
+    {
+      "id": "SolidRate.Params.d",
+      "kind": "def",
+      "statement": "{ε σ : ℝ} → SolidRate.Params ε σ → ℕ",
+      "deps": [
+        "SolidRate.Params"
+      ]
+    },
+    {
+      "id": "SolidRate.Params.exists",
+      "kind": "theorem",
+      "statement": "∀ {ε σ : ℝ}, 0 < ε → 0 < σ → Nonempty (SolidRate.Params ε σ)",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.Params",
+        "SolidRate.Params.mk",
+        "SolidRate.penalty",
+        "SolidRate.penalty_pos"
+      ]
+    },
+    {
+      "id": "SolidRate.Params.hJ",
+      "kind": "theorem",
+      "statement": "∀ {ε σ : ℝ} (self : SolidRate.Params ε σ), 0 < self.J",
+      "deps": [
+        "SolidRate.Params",
+        "SolidRate.Params.J"
+      ]
+    },
+    {
+      "id": "SolidRate.Params.hU",
+      "kind": "theorem",
+      "statement": "∀ {ε σ : ℝ} (self : SolidRate.Params ε σ), 0 < self.U",
+      "deps": [
+        "SolidRate.Params",
+        "SolidRate.Params.U"
+      ]
+    },
+    {
+      "id": "SolidRate.Params.hd",
+      "kind": "theorem",
+      "statement": "∀ {ε σ : ℝ} (self : SolidRate.Params ε σ), self.d = self.R * self.R",
+      "deps": [
+        "SolidRate.Params",
+        "SolidRate.Params.R",
+        "SolidRate.Params.d"
+      ]
+    },
+    {
+      "id": "SolidRate.Params.heps",
+      "kind": "theorem",
+      "statement": "∀ {ε σ : ℝ} (self : SolidRate.Params ε σ), 3 * ↑self.d * self.γ + 12 * (self.U + 1) ≤ ε * ↑self.R",
+      "deps": [
+        "SolidRate.Params",
+        "SolidRate.Params.R",
+        "SolidRate.Params.U",
+        "SolidRate.Params.d",
+        "SolidRate.Params.γ"
+      ]
+    },
+    {
+      "id": "SolidRate.Params.hg",
+      "kind": "theorem",
+      "statement": "∀ {ε σ : ℝ} (self : SolidRate.Params ε σ), 0 < self.γ",
+      "deps": [
+        "SolidRate.Params",
+        "SolidRate.Params.γ"
+      ]
+    },
+    {
+      "id": "SolidRate.Params.hg'",
+      "kind": "theorem",
+      "statement": "∀ {ε σ : ℝ} (self : SolidRate.Params ε σ), self.γ ≤ 1",
+      "deps": [
+        "SolidRate.Params",
+        "SolidRate.Params.γ"
+      ]
+    },
+    {
+      "id": "SolidRate.Params.hr",
+      "kind": "theorem",
+      "statement": "∀ {ε σ : ℝ} (self : SolidRate.Params ε σ), 0 < self.r",
+      "deps": [
+        "SolidRate.Params",
+        "SolidRate.Params.r"
+      ]
+    },
+    {
+      "id": "SolidRate.Params.hr'",
+      "kind": "theorem",
+      "statement": "∀ {ε σ : ℝ} (self : SolidRate.Params ε σ), self.r < 1",
+      "deps": [
+        "SolidRate.Params",
+        "SolidRate.Params.r"
+      ]
+    },
+    {
+      "id": "SolidRate.Params.hs",
+      "kind": "theorem",
+      "statement": "∀ {ε σ : ℝ} (self : SolidRate.Params ε σ),\n  3 / self.U + 3 / ↑self.J / SolidRate.penalty (SolidRate.Cube self.d) self.U self.γ ≤ self.α",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.Params",
+        "SolidRate.Params.J",
+        "SolidRate.Params.U",
+        "SolidRate.Params.d",
+        "SolidRate.Params.α",
+        "SolidRate.Params.γ",
+        "SolidRate.penalty"
+      ]
+    },
+    {
+      "id": "SolidRate.Params.hν",
+      "kind": "theorem",
+      "statement": "∀ {ε σ : ℝ} (self : SolidRate.Params ε σ), -Real.log self.r - (self.α + 6 / ↑self.R) * Real.log (1 - self.r) ≤ σ",
+      "deps": [
+        "SolidRate.Params",
+        "SolidRate.Params.R",
+        "SolidRate.Params.r",
+        "SolidRate.Params.α"
+      ]
+    },
+    {
+      "id": "SolidRate.Params.make_packet",
+      "kind": "theorem",
+      "statement": "∀ {N W : ℕ} [NeZero N] {X : Finset SolidRate.Height} {ε σ : ℝ} (c : SolidRate.Params ε σ),\n  X.Nonempty →\n    (∀ H ∈ X, SolidRate.Core (c.d ^ c.J * N) W H) →\n      ∃ m L,\n        0 < m ∧\n          N ≤ L ∧\n            m * L = c.d ^ c.J * N ∧\n              ∃ p,\n                Real.log ↑(#X) ≤\n                  Real.log ↑(#p.family) + SolidRate.fineCost c.d c.J (c.d ^ c.J * N) + σ * ↑(c.d ^ c.J * N) ^ 3",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Below",
+        "SolidRate.Core",
+        "SolidRate.Cube",
+        "SolidRate.Height",
+        "SolidRate.Inner",
+        "SolidRate.Packet",
+        "SolidRate.Packet.family",
+        "SolidRate.Packet.mk",
+        "SolidRate.Params",
+        "SolidRate.Params.J",
+        "SolidRate.Params.R",
+        "SolidRate.Params.U",
+        "SolidRate.Params.d",
+        "SolidRate.Params.hJ",
+        "SolidRate.Params.hU",
+        "SolidRate.Params.hd",
+        "SolidRate.Params.heps",
+        "SolidRate.Params.hg",
+        "SolidRate.Params.hg'",
+        "SolidRate.Params.hr",
+        "SolidRate.Params.hr'",
+        "SolidRate.Params.hs",
+        "SolidRate.Params.hν",
+        "SolidRate.Params.nzR",
+        "SolidRate.Params.nzd",
+        "SolidRate.Params.r",
+        "SolidRate.Params.α",
+        "SolidRate.Params.γ",
+        "SolidRate.Pt",
+        "SolidRate.Slope",
+        "SolidRate.Slot",
+        "SolidRate.Stable",
+        "SolidRate.cube_regular",
+        "SolidRate.cut_loss",
+        "SolidRate.depth",
+        "SolidRate.dot",
+        "SolidRate.exclude_away",
+        "SolidRate.excluded",
+        "SolidRate.excluded_size",
+        "SolidRate.field",
+        "SolidRate.fineCost",
+        "SolidRate.grad",
+        "SolidRate.grad_nonneg",
+        "SolidRate.grid",
+        "SolidRate.label",
+        "SolidRate.mass",
+        "SolidRate.mediumSlope",
+        "SolidRate.mediumValue",
+        "SolidRate.medium_size",
+        "SolidRate.medium_spec",
+        "SolidRate.realH",
+        "SolidRate.real_anti",
+        "SolidRate.select_codes",
+        "SolidRate.val"
+      ]
+    },
+    {
+      "id": "SolidRate.Params.mk",
+      "kind": "other",
+      "statement": "{ε σ : ℝ} →\n  (U γ α r : ℝ) →\n    (R d J : ℕ) →\n      NeZero R →\n        NeZero d →\n          0 < J →\n            d = R * R →\n              0 < U →\n                0 < γ →\n                  γ ≤ 1 →\n                    0 < r →\n                      r < 1 →\n                        3 / U + 3 / ↑J / SolidRate.penalty (SolidRate.Cube d) U γ ≤ α →\n                          3 * ↑d * γ + 12 * (U + 1) ≤ ε * ↑R →\n                            -Real.log r - (α + 6 / ↑R) * Real.log (1 - r) ≤ σ → SolidRate.Params ε σ",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.Params",
+        "SolidRate.penalty"
+      ]
+    },
+    {
+      "id": "SolidRate.Params.nzR",
+      "kind": "theorem",
+      "statement": "∀ {ε σ : ℝ} (self : SolidRate.Params ε σ), NeZero self.R",
+      "deps": [
+        "SolidRate.Params",
+        "SolidRate.Params.R"
+      ]
+    },
+    {
+      "id": "SolidRate.Params.nzd",
+      "kind": "theorem",
+      "statement": "∀ {ε σ : ℝ} (self : SolidRate.Params ε σ), NeZero self.d",
+      "deps": [
+        "SolidRate.Params",
+        "SolidRate.Params.d"
+      ]
+    },
+    {
+      "id": "SolidRate.Params.r",
+      "kind": "def",
+      "statement": "{ε σ : ℝ} → SolidRate.Params ε σ → ℝ",
+      "deps": [
+        "SolidRate.Params"
+      ]
+    },
+    {
+      "id": "SolidRate.Params.α",
+      "kind": "def",
+      "statement": "{ε σ : ℝ} → SolidRate.Params ε σ → ℝ",
+      "deps": [
+        "SolidRate.Params"
+      ]
+    },
+    {
+      "id": "SolidRate.Params.γ",
+      "kind": "def",
+      "statement": "{ε σ : ℝ} → SolidRate.Params ε σ → ℝ",
+      "deps": [
+        "SolidRate.Params"
+      ]
+    },
+    {
+      "id": "SolidRate.Perm",
+      "kind": "def",
+      "statement": "Type",
+      "deps": [
+        "SolidRate.Four"
+      ]
+    },
+    {
+      "id": "SolidRate.Pt",
+      "kind": "def",
+      "statement": "Type",
+      "deps": [
+        "SolidRate.Axis"
+      ]
+    },
+    {
+      "id": "SolidRate.Quad",
+      "kind": "def",
+      "statement": "Type",
+      "deps": [
+        "SolidRate.Four"
+      ]
+    },
+    {
+      "id": "SolidRate.Shape",
+      "kind": "def",
+      "statement": "Type",
+      "deps": [
+        "SolidRate.Quad"
+      ]
+    },
+    {
+      "id": "SolidRate.Slope",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "SolidRate.Slot",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Type",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube"
+      ]
+    },
+    {
+      "id": "SolidRate.Stable",
+      "kind": "def",
+      "statement": "{P : Type} → ℝ → ℝ → SolidRate.Slope → (P → SolidRate.Slope) → Prop",
+      "deps": [
+        "SolidRate.Slope"
+      ]
+    },
+    {
+      "id": "SolidRate.Transfer.ceil_half",
+      "kind": "theorem",
+      "statement": "Tendsto (fun n => ↑(n - n / 2) / ↑n) atTop (𝓝 (1 / 2))",
+      "deps": [
+        "SolidRate.Transfer.floor_half"
+      ]
+    },
+    {
+      "id": "SolidRate.Transfer.convolution_limit",
+      "kind": "theorem",
+      "statement": "∀ {f : ℕ → ℝ} {a C : ℝ},\n  0 < a →\n    a ≤ 1 →\n      (∀ (n : ℕ), 0 < f n) →\n        0 ≤ C →\n          Tendsto (fun n => Real.log (f n) / ↑n ^ a) atTop (𝓝 C) →\n            Tendsto (fun n => Real.log (∑ k ∈ range (n + 1), f k * f (n - k)) / ↑n ^ a) atTop (𝓝 (2 ^ (1 - a) * C))",
+      "deps": [
+        "SolidRate.Transfer.midpoint_bound",
+        "SolidRate.Transfer.split_limit"
+      ]
+    },
+    {
+      "id": "SolidRate.Transfer.floor_half",
+      "kind": "theorem",
+      "statement": "Tendsto (fun n => ↑(n / 2) / ↑n) atTop (𝓝 (1 / 2))",
+      "deps": []
+    },
+    {
+      "id": "SolidRate.Transfer.halfScale",
+      "kind": "theorem",
+      "statement": "∀ (a : ℝ), (1 / 2) ^ a + (1 / 2) ^ a = 2 ^ (1 - a)",
+      "deps": []
+    },
+    {
+      "id": "SolidRate.Transfer.midpoint_bound",
+      "kind": "theorem",
+      "statement": "∀ {a x y : ℝ}, 0 < a → a ≤ 1 → 0 ≤ x → 0 ≤ y → x ^ a + y ^ a ≤ 2 ^ (1 - a) * (x + y) ^ a",
+      "deps": []
+    },
+    {
+      "id": "SolidRate.Transfer.split_limit",
+      "kind": "theorem",
+      "statement": "∀ {f : ℕ → ℝ} {a C : ℝ},\n  0 < a →\n    Tendsto (fun n => Real.log (f n) / ↑n ^ a) atTop (𝓝 C) →\n      Tendsto (fun n => (Real.log (f (n / 2)) + Real.log (f (n - n / 2))) / ↑n ^ a) atTop (𝓝 (2 ^ (1 - a) * C))",
+      "deps": [
+        "SolidRate.Transfer.ceil_half",
+        "SolidRate.Transfer.floor_half",
+        "SolidRate.Transfer.halfScale"
+      ]
+    },
+    {
+      "id": "SolidRate.Uniform",
+      "kind": "def",
+      "statement": "(SolidRate.Pt → ℝ) → SolidRate.Pt → ℕ → ℕ → SolidRate.Slope → ℝ → ℝ → Prop",
+      "deps": [
+        "SolidRate.Below",
+        "SolidRate.Pt",
+        "SolidRate.Slope",
+        "SolidRate.child",
+        "SolidRate.grad"
+      ]
+    },
+    {
+      "id": "SolidRate.Uniform.affine",
+      "kind": "theorem",
+      "statement": "∀ {H : SolidRate.Pt → ℝ} {a : SolidRate.Pt} {l d : ℕ} [NeZero l] {b : SolidRate.Slope} {U γ : ℝ},\n  SolidRate.Uniform H a l d b U γ →\n    Antitone H →\n      (∀ (i : Fin 3), 0 ≤ b i) →\n        0 ≤ γ →\n          γ ≤ 1 →\n            ∀ {z : SolidRate.Pt},\n              SolidRate.Interior l d z →\n                |H (a + z) - (SolidRate.average H a l - SolidRate.dot b z)| ≤ 3 * ↑d * ↑l * γ + 12 * ↑l * (U + 1)",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Below",
+        "SolidRate.Interior",
+        "SolidRate.Pt",
+        "SolidRate.Slope",
+        "SolidRate.Uniform",
+        "SolidRate.Uniform.cube_average",
+        "SolidRate.average",
+        "SolidRate.bracket",
+        "SolidRate.child",
+        "SolidRate.dot",
+        "SolidRate.dot_near",
+        "SolidRate.grad",
+        "SolidRate.sandwich"
+      ]
+    },
+    {
+      "id": "SolidRate.Uniform.cube_average",
+      "kind": "theorem",
+      "statement": "∀ {H : SolidRate.Pt → ℝ} {a : SolidRate.Pt} {l d : ℕ} [NeZero l] {b : SolidRate.Slope} {U γ : ℝ},\n  SolidRate.Uniform H a l d b U γ →\n    Antitone H →\n      0 ≤ γ →\n        γ ≤ 1 →\n          ∀ {j : SolidRate.Pt},\n            SolidRate.Below j d →\n              |SolidRate.average H (SolidRate.child a l j) l - SolidRate.average H a l + SolidRate.dot b (l • j)| ≤\n                3 * ↑d * ↑l * γ + 6 * ↑l * (U + 1)",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Below",
+        "SolidRate.Pt",
+        "SolidRate.Slope",
+        "SolidRate.Uniform",
+        "SolidRate.Uniform.walk",
+        "SolidRate.average",
+        "SolidRate.child",
+        "SolidRate.dot",
+        "SolidRate.dot_add",
+        "SolidRate.dot_single",
+        "SolidRate.dot_smul"
+      ]
+    },
+    {
+      "id": "SolidRate.Uniform.face_error",
+      "kind": "theorem",
+      "statement": "∀ {H : SolidRate.Pt → ℝ} {a : SolidRate.Pt} {l d : ℕ} [NeZero l] {b : SolidRate.Slope} {U γ : ℝ},\n  SolidRate.Uniform H a l d b U γ →\n    Antitone H →\n      γ ≤ 1 →\n        ∀ {j : SolidRate.Pt},\n          SolidRate.Below j d →\n            ∀ (i : SolidRate.Axis),\n              |SolidRate.average H (SolidRate.child a l j) l - SolidRate.face H (SolidRate.child a l j) l i| ≤\n                ↑l * (U + 1)",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Below",
+        "SolidRate.Pt",
+        "SolidRate.Slope",
+        "SolidRate.Uniform",
+        "SolidRate.average",
+        "SolidRate.child",
+        "SolidRate.face",
+        "SolidRate.face_bounds",
+        "SolidRate.grad",
+        "SolidRate.grad_face"
+      ]
+    },
+    {
+      "id": "SolidRate.Uniform.medium",
+      "kind": "theorem",
+      "statement": "∀ {H : SolidRate.Pt → ℝ} {a : SolidRate.Pt} {l d : ℕ} [NeZero l] {b : SolidRate.Slope} {U γ : ℝ},\n  SolidRate.Uniform H a l d b U γ →\n    Antitone H →\n      (∀ (i : Fin 3), 0 ≤ b i) →\n        0 ≤ γ →\n          γ ≤ 1 →\n            ∀ {R : ℕ},\n              d = R * R →\n                ∀ (p : SolidRate.Cube R),\n                  SolidRate.Inner p →\n                    ∀ (u : SolidRate.Cube (R * l)),\n                      |H (SolidRate.child a (R * l) (SolidRate.val p) + SolidRate.val u) -\n                            (SolidRate.average H a l - SolidRate.dot b ((R * l) • SolidRate.val p) -\n                              SolidRate.dot b (SolidRate.val u))| ≤\n                        3 * ↑d * ↑l * γ + 12 * ↑l * (U + 1)",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.Inner",
+        "SolidRate.Pt",
+        "SolidRate.Slope",
+        "SolidRate.Uniform",
+        "SolidRate.Uniform.affine",
+        "SolidRate.average",
+        "SolidRate.child",
+        "SolidRate.dot",
+        "SolidRate.dot_add",
+        "SolidRate.medium_interior",
+        "SolidRate.val"
+      ]
+    },
+    {
+      "id": "SolidRate.Uniform.of_stable",
+      "kind": "theorem",
+      "statement": "∀ {H : SolidRate.Pt → ℝ} {a : SolidRate.Pt} {l d : ℕ} {b : SolidRate.Slope} {U γ : ℝ},\n  (SolidRate.Stable U γ b fun p => SolidRate.grad H (a + l • SolidRate.val p) l) → SolidRate.Uniform H a l d b U γ",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Below",
+        "SolidRate.Cube",
+        "SolidRate.Pt",
+        "SolidRate.Slope",
+        "SolidRate.Stable",
+        "SolidRate.Uniform",
+        "SolidRate.child",
+        "SolidRate.grad",
+        "SolidRate.val"
+      ]
+    },
+    {
+      "id": "SolidRate.Uniform.walk",
+      "kind": "theorem",
+      "statement": "∀ {H : SolidRate.Pt → ℝ} {a : SolidRate.Pt} {l d : ℕ} [NeZero l] {b : SolidRate.Slope} {U γ : ℝ},\n  SolidRate.Uniform H a l d b U γ →\n    Antitone H →\n      0 ≤ γ →\n        γ ≤ 1 →\n          ∀ {j : SolidRate.Pt} {i : SolidRate.Axis} {k : ℕ},\n            SolidRate.Below (j + Pi.single i k) d →\n              |SolidRate.average H (SolidRate.child a l (j + Pi.single i k)) l -\n                      SolidRate.average H (SolidRate.child a l j) l +\n                    ↑l * b i * ↑k| ≤\n                ↑d * ↑l * γ + 2 * ↑l * (U + 1)",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Below",
+        "SolidRate.Pt",
+        "SolidRate.Slope",
+        "SolidRate.Uniform",
+        "SolidRate.Uniform.face_error",
+        "SolidRate.Uniform.walk_face",
+        "SolidRate.average",
+        "SolidRate.below_part",
+        "SolidRate.child",
+        "SolidRate.face"
+      ]
+    },
+    {
+      "id": "SolidRate.Uniform.walk_face",
+      "kind": "theorem",
+      "statement": "∀ {H : SolidRate.Pt → ℝ} {a : SolidRate.Pt} {l d : ℕ} [NeZero l] {b : SolidRate.Slope} {U γ : ℝ},\n  SolidRate.Uniform H a l d b U γ →\n    ∀ {j : SolidRate.Pt} {i : SolidRate.Axis} {k : ℕ},\n      SolidRate.Below (j + Pi.single i k) d →\n        |SolidRate.face H (SolidRate.child a l (j + Pi.single i k)) l i - SolidRate.face H (SolidRate.child a l j) l i +\n              ↑l * b i * ↑k| ≤\n          ↑k * ↑l * γ",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Below",
+        "SolidRate.Pt",
+        "SolidRate.Slope",
+        "SolidRate.Uniform",
+        "SolidRate.below_part",
+        "SolidRate.child",
+        "SolidRate.child_ax",
+        "SolidRate.face",
+        "SolidRate.grad",
+        "SolidRate.grad_face"
+      ]
+    },
+    {
+      "id": "SolidRate.Valid",
+      "kind": "def",
+      "statement": "SolidRate.Shape → Prop",
+      "deps": [
+        "SolidRate.Four",
+        "SolidRate.Quad",
+        "SolidRate.Shape"
+      ]
+    },
+    {
+      "id": "SolidRate.addr",
+      "kind": "def",
+      "statement": "ℕ → SolidRate.Pair → SolidRate.Pt",
+      "deps": [
+        "SolidRate.Pair",
+        "SolidRate.Pt"
+      ]
+    },
+    {
+      "id": "SolidRate.addr_eq",
+      "kind": "theorem",
+      "statement": "∀ (p : SolidRate.Perm) (x : SolidRate.Quad), SolidRate.addr (x (p 1)) (x (p 2), x (p 3)) = SolidRate.key p x",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Four",
+        "SolidRate.Perm",
+        "SolidRate.Pt",
+        "SolidRate.Quad",
+        "SolidRate.addr",
+        "SolidRate.key"
+      ]
+    },
+    {
+      "id": "SolidRate.addr_inj",
+      "kind": "theorem",
+      "statement": "Function.Injective fun w => SolidRate.addr w.1 w.2",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Pair",
+        "SolidRate.Pt",
+        "SolidRate.addr"
+      ]
+    },
+    {
+      "id": "SolidRate.addr_mono",
+      "kind": "theorem",
+      "statement": "∀ {t s : ℕ}, t ≤ s → ∀ (v : SolidRate.Pair), SolidRate.addr t v ≤ SolidRate.addr s v",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Pair",
+        "SolidRate.Pt",
+        "SolidRate.addr"
+      ]
+    },
+    {
+      "id": "SolidRate.agreeBeyond",
+      "kind": "def",
+      "statement": "ℕ → Finset SolidRate.Shape → Prop",
+      "deps": [
+        "SolidRate.Four",
+        "SolidRate.Quad",
+        "SolidRate.Shape"
+      ]
+    },
+    {
+      "id": "SolidRate.amplification",
+      "kind": "theorem",
+      "statement": "∀ {A : ℕ} {d : ℝ},\n  0 < A →\n    0 < d →\n      (∀ (T : ℕ), 0 < T → ∀ (n : ℕ), (↑T * d) ^ 4 ≤ ↑n → A ^ T ^ 3 ≤ (n + 1) * solidPartitions n) →\n        Real.log ↑A ≤ SolidRate.C * d ^ 3",
+      "deps": [
+        "SolidRate.C",
+        "SolidRate.log_card_mul",
+        "SolidRate.log_cost",
+        "SolidRate.rate",
+        "SolidRate.rate_co",
+        "SolidRate.root",
+        "SolidRate.root_four",
+        "SolidRate.root_pos",
+        "SolidRate.root_top"
+      ]
+    },
+    {
+      "id": "SolidRate.approx_upper",
+      "kind": "theorem",
+      "statement": "∀ {η b : ℝ}, 0 < η → SolidRate.C * (1 + η) ^ 3 + 3 * η < b → ∀ᶠ (n : ℕ) in atTop, SolidRate.rate n < b",
+      "deps": [
+        "SolidRate.C",
+        "SolidRate.rate",
+        "SolidRate.root",
+        "SolidRate.root_le_pow",
+        "SolidRate.root_pos",
+        "SolidRate.root_top",
+        "SolidRate.stages"
+      ]
+    },
+    {
+      "id": "SolidRate.arrayShape",
+      "kind": "def",
+      "statement": "{M : ℕ} → (SolidRate.Cube M → ℕ) → SolidRate.Shape",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.Four",
+        "SolidRate.Perm",
+        "SolidRate.Quad",
+        "SolidRate.Shape",
+        "SolidRate.stack",
+        "SolidRate.val"
+      ]
+    },
+    {
+      "id": "SolidRate.array_inj",
+      "kind": "theorem",
+      "statement": "∀ {M : ℕ}, Function.Injective SolidRate.arrayShape",
+      "deps": [
+        "SolidRate.Cube",
+        "SolidRate.Four",
+        "SolidRate.Perm",
+        "SolidRate.Quad",
+        "SolidRate.Shape",
+        "SolidRate.arrayShape",
+        "SolidRate.array_mem",
+        "SolidRate.stack",
+        "SolidRate.val"
+      ]
+    },
+    {
+      "id": "SolidRate.array_mass",
+      "kind": "theorem",
+      "statement": "∀ {M : ℕ} (H : SolidRate.Cube M → ℕ), #(SolidRate.arrayShape H) ≤ ∑ z, H z",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.Four",
+        "SolidRate.Perm",
+        "SolidRate.Quad",
+        "SolidRate.arrayShape",
+        "SolidRate.stack",
+        "SolidRate.val"
+      ]
+    },
+    {
+      "id": "SolidRate.array_mem",
+      "kind": "theorem",
+      "statement": "∀ {M : ℕ} {H : SolidRate.Cube M → ℕ} {z : SolidRate.Cube M} {r : ℕ},\n  SolidRate.stack 1 r (SolidRate.val z) ∈ SolidRate.arrayShape H ↔ r < H z",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.Four",
+        "SolidRate.Perm",
+        "SolidRate.Pt",
+        "SolidRate.Quad",
+        "SolidRate.Shape",
+        "SolidRate.arrayShape",
+        "SolidRate.key",
+        "SolidRate.kstack",
+        "SolidRate.rstack",
+        "SolidRate.stack",
+        "SolidRate.val",
+        "SolidRate.val_inj"
+      ]
+    },
+    {
+      "id": "SolidRate.array_valid",
+      "kind": "theorem",
+      "statement": "∀ {M : ℕ} {H : SolidRate.Cube M → ℕ}, Antitone H → SolidRate.Valid (SolidRate.arrayShape H)",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.Four",
+        "SolidRate.Perm",
+        "SolidRate.Pt",
+        "SolidRate.Quad",
+        "SolidRate.Shape",
+        "SolidRate.Valid",
+        "SolidRate.arrayShape",
+        "SolidRate.array_mem",
+        "SolidRate.key",
+        "SolidRate.kstack",
+        "SolidRate.rstack",
+        "SolidRate.stack",
+        "SolidRate.stack_key",
+        "SolidRate.val"
+      ]
+    },
+    {
+      "id": "SolidRate.average",
+      "kind": "def",
+      "statement": "(SolidRate.Pt → ℝ) → SolidRate.Pt → ℕ → ℝ",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.Pt",
+        "SolidRate.val"
+      ]
+    },
+    {
+      "id": "SolidRate.axis_mean",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} [NeZero m] (i : SolidRate.Axis) (f : SolidRate.Cube m → ℝ),\n  (univ.expect fun x => univ.expect fun j => f (Function.update x i j)) = univ.expect fun x => f x",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.exchange",
+        "SolidRate.mean_join"
+      ]
+    },
+    {
+      "id": "SolidRate.axis_telescope",
+      "kind": "theorem",
+      "statement": "∀ {l : ℕ} (x : SolidRate.Cube l) (i : SolidRate.Axis) (a : SolidRate.Pt) (H : SolidRate.Pt → ℝ),\n  ∑ k, SolidRate.delta H i (a + SolidRate.val (Function.update x i k)) =\n    H (a + Function.update (SolidRate.val x) i 0) - H (a + Pi.single i l + Function.update (SolidRate.val x) i 0)",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.Pt",
+        "SolidRate.delta",
+        "SolidRate.translate",
+        "SolidRate.val",
+        "SolidRate.val_update"
+      ]
+    },
+    {
+      "id": "SolidRate.bad_defect",
+      "kind": "theorem",
+      "statement": "∀ {P : Type} [inst : Fintype P] [Nonempty P] {u U γ : ℝ} {v : P → ℝ},\n  0 ≤ u →\n    (∀ (p : P), 0 ≤ v p) →\n      (univ.expect fun p => v p) = u →\n        u ≤ U →\n          0 < γ → ∀ {i : P}, γ ≤ |v i - u| → SolidRate.penalty P U γ ≤ univ.expect fun p => SolidRate.defect u (v p)",
+      "deps": [
+        "SolidRate.defect",
+        "SolidRate.defect_nonneg",
+        "SolidRate.penalty",
+        "SolidRate.single_le_mean"
+      ]
+    },
+    {
+      "id": "SolidRate.below_old",
+      "kind": "theorem",
+      "statement": "∀ {T L : ℕ} [NeZero T] (i : SolidRate.Cube T) (u : SolidRate.Cube L),\n  SolidRate.Below (SolidRate.coarsen T (SolidRate.val ((SolidRate.grid T L) (i, u)))) L",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Below",
+        "SolidRate.Cube",
+        "SolidRate.coarsen",
+        "SolidRate.grid",
+        "SolidRate.val"
+      ]
+    },
+    {
+      "id": "SolidRate.below_part",
+      "kind": "theorem",
+      "statement": "∀ {j : SolidRate.Pt} {d : ℕ} {i : SolidRate.Axis} {k : ℕ},\n  SolidRate.Below (j + Pi.single i k) d → ∀ {r : ℕ}, r ≤ k → SolidRate.Below (j + Pi.single i r) d",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Below",
+        "SolidRate.Pt"
+      ]
+    },
+    {
+      "id": "SolidRate.below_val",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (x : SolidRate.Cube n), SolidRate.Below (SolidRate.val x) n",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Below",
+        "SolidRate.Cube",
+        "SolidRate.val"
+      ]
+    },
+    {
+      "id": "SolidRate.block",
+      "kind": "def",
+      "statement": "{m T L : ℕ} → SolidRate.Cube m → SolidRate.Cube T → SolidRate.Cube L → SolidRate.Cube (m * (T * L))",
+      "deps": [
+        "SolidRate.Cube",
+        "SolidRate.blockEquiv"
+      ]
+    },
+    {
+      "id": "SolidRate.blockEquiv",
+      "kind": "def",
+      "statement": "(m T L : ℕ) → SolidRate.Cube m × SolidRate.Cube T × SolidRate.Cube L ≃ SolidRate.Cube (m * (T * L))",
+      "deps": [
+        "SolidRate.Cube",
+        "SolidRate.grid"
+      ]
+    },
+    {
+      "id": "SolidRate.block_order",
+      "kind": "theorem",
+      "statement": "∀ {m T L : ℕ} [NeZero T] [NeZero L] {q q' : SolidRate.Cube m} {i i' : SolidRate.Cube T} {u u' : SolidRate.Cube L},\n  SolidRate.block q i u ≤ SolidRate.block q' i' u' →\n    SolidRate.val q ≤ SolidRate.val q' ∧\n      T • SolidRate.val q + SolidRate.val i ≤ T • SolidRate.val q' + SolidRate.val i' ∧\n        (q = q' → i = i' → SolidRate.val u ≤ SolidRate.val u')",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.Pt",
+        "SolidRate.block",
+        "SolidRate.coarsen",
+        "SolidRate.coarsen_macro",
+        "SolidRate.coarsen_micro",
+        "SolidRate.coarsen_mono",
+        "SolidRate.val",
+        "SolidRate.val_block"
+      ]
+    },
+    {
+      "id": "SolidRate.blocks",
+      "kind": "theorem",
+      "statement": "∀ {m T L : ℕ} (z : SolidRate.Cube (m * (T * L))), ∃ q i u, SolidRate.block q i u = z",
+      "deps": [
+        "SolidRate.Cube",
+        "SolidRate.block",
+        "SolidRate.blockEquiv"
+      ]
+    },
+    {
+      "id": "SolidRate.boundary",
+      "kind": "def",
+      "statement": "(R : ℕ) → [NeZero R] → Finset (SolidRate.Cube R)",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.wall"
+      ]
+    },
+    {
+      "id": "SolidRate.boundary.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ (R : ℕ) [inst : NeZero R], SolidRate.boundary R = SolidRate.boundary R",
+      "deps": [
+        "SolidRate.Cube",
+        "SolidRate.boundary"
+      ]
+    },
+    {
+      "id": "SolidRate.boundary_card",
+      "kind": "theorem",
+      "statement": "∀ {R : ℕ} [inst : NeZero R], #(SolidRate.boundary R) ≤ 6 * R ^ 2",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.boundary",
+        "SolidRate.wall",
+        "SolidRate.wall_size"
+      ]
+    },
+    {
+      "id": "SolidRate.box_bound",
+      "kind": "theorem",
+      "statement": "∀ {I : SolidRate.Shape}, SolidRate.Valid I → ∀ {x : SolidRate.Quad}, x ∈ I → ∏ i, (x i + 1) ≤ #I",
+      "deps": [
+        "SolidRate.Four",
+        "SolidRate.Quad",
+        "SolidRate.Shape",
+        "SolidRate.Valid"
+      ]
+    },
+    {
+      "id": "SolidRate.bracket",
+      "kind": "theorem",
+      "statement": "∀ {l d : ℕ} [NeZero l] {z : SolidRate.Pt},\n  SolidRate.Interior l d z →\n    ∃ j k,\n      SolidRate.Below j d ∧\n        SolidRate.Below k d ∧\n          (∀ (i : SolidRate.Axis), l * j i + l ≤ z i) ∧\n            (∀ (i : SolidRate.Axis), z i ≤ l * k i) ∧\n              (∀ (i : SolidRate.Axis), z i ≤ l * j i + 2 * l) ∧ ∀ (i : SolidRate.Axis), l * k i ≤ z i + 2 * l",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Below",
+        "SolidRate.Interior",
+        "SolidRate.Pt"
+      ]
+    },
+    {
+      "id": "SolidRate.card_cube",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), Fintype.card (SolidRate.Cube m) = m ^ 3",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube"
+      ]
+    },
+    {
+      "id": "SolidRate.child",
+      "kind": "def",
+      "statement": "SolidRate.Pt → ℕ → SolidRate.Pt → SolidRate.Pt",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Pt"
+      ]
+    },
+    {
+      "id": "SolidRate.child_ax",
+      "kind": "theorem",
+      "statement": "∀ (a j : SolidRate.Pt) (l : ℕ) (i : SolidRate.Axis) (k : ℕ),\n  SolidRate.child a l (j + Pi.single i k) = SolidRate.child a l j + Pi.single i (l * k)",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Pt",
+        "SolidRate.child"
+      ]
+    },
+    {
+      "id": "SolidRate.clip",
+      "kind": "def",
+      "statement": "SolidRate.Shape → ℕ → SolidRate.Height",
+      "deps": [
+        "SolidRate.Below",
+        "SolidRate.Four",
+        "SolidRate.Height",
+        "SolidRate.Perm",
+        "SolidRate.Pt",
+        "SolidRate.Shape",
+        "SolidRate.col"
+      ]
+    },
+    {
+      "id": "SolidRate.clip_core",
+      "kind": "theorem",
+      "statement": "∀ {I : SolidRate.Shape}, SolidRate.Valid I → ∀ (M : ℕ) {W : ℕ}, #I ≤ W → SolidRate.Core M W (SolidRate.clip I M)",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Below",
+        "SolidRate.Core",
+        "SolidRate.Cube",
+        "SolidRate.Four",
+        "SolidRate.Perm",
+        "SolidRate.Pt",
+        "SolidRate.Quad",
+        "SolidRate.Shape",
+        "SolidRate.Valid",
+        "SolidRate.below_val",
+        "SolidRate.clip",
+        "SolidRate.col",
+        "SolidRate.col_anti",
+        "SolidRate.col_sum",
+        "SolidRate.mass",
+        "SolidRate.val",
+        "SolidRate.val_inj"
+      ]
+    },
+    {
+      "id": "SolidRate.clip_inj",
+      "kind": "theorem",
+      "statement": "∀ {M : ℕ} {Y : Finset SolidRate.Shape},\n  SolidRate.agreeBeyond M Y → (∀ I ∈ Y, SolidRate.Valid I) → Set.InjOn (fun I => SolidRate.clip I M) ↑Y",
+      "deps": [
+        "SolidRate.Four",
+        "SolidRate.Height",
+        "SolidRate.Perm",
+        "SolidRate.Quad",
+        "SolidRate.Shape",
+        "SolidRate.Valid",
+        "SolidRate.agreeBeyond",
+        "SolidRate.clip",
+        "SolidRate.clip_mem",
+        "SolidRate.key"
+      ]
+    },
+    {
+      "id": "SolidRate.clip_mem",
+      "kind": "theorem",
+      "statement": "∀ {I : SolidRate.Shape},\n  SolidRate.Valid I →\n    ∀ {M : ℕ} {x : SolidRate.Quad},\n      (∀ (i : SolidRate.Four), x i < M) → (x ∈ I ↔ x 0 < SolidRate.clip I M (SolidRate.key 1 x))",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Below",
+        "SolidRate.Four",
+        "SolidRate.Perm",
+        "SolidRate.Pt",
+        "SolidRate.Quad",
+        "SolidRate.Shape",
+        "SolidRate.Valid",
+        "SolidRate.clip",
+        "SolidRate.col",
+        "SolidRate.col_iff",
+        "SolidRate.key",
+        "SolidRate.stack",
+        "SolidRate.stack_key"
+      ]
+    },
+    {
+      "id": "SolidRate.coarsen",
+      "kind": "def",
+      "statement": "ℕ → SolidRate.Pt → SolidRate.Pt",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Pt"
+      ]
+    },
+    {
+      "id": "SolidRate.coarsen_grid",
+      "kind": "theorem",
+      "statement": "∀ {r n : ℕ} [NeZero n] (x : SolidRate.Cube r) (y : SolidRate.Cube n),\n  SolidRate.coarsen n (SolidRate.val ((SolidRate.grid r n) (x, y))) = SolidRate.val x",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.Pt",
+        "SolidRate.coarsen",
+        "SolidRate.grid",
+        "SolidRate.val"
+      ]
+    },
+    {
+      "id": "SolidRate.coarsen_macro",
+      "kind": "theorem",
+      "statement": "∀ {m T L : ℕ} [NeZero T] [NeZero L] (q : SolidRate.Cube m) (i : SolidRate.Cube T) (u : SolidRate.Cube L),\n  SolidRate.coarsen (T * L) (SolidRate.val (SolidRate.block q i u)) = SolidRate.val q",
+      "deps": [
+        "SolidRate.Cube",
+        "SolidRate.Pt",
+        "SolidRate.block",
+        "SolidRate.coarsen",
+        "SolidRate.coarsen_grid",
+        "SolidRate.grid",
+        "SolidRate.val"
+      ]
+    },
+    {
+      "id": "SolidRate.coarsen_micro",
+      "kind": "theorem",
+      "statement": "∀ {m T L : ℕ} [NeZero L] (q : SolidRate.Cube m) (i : SolidRate.Cube T) (u : SolidRate.Cube L),\n  SolidRate.coarsen L (SolidRate.val (SolidRate.block q i u)) = T • SolidRate.val q + SolidRate.val i",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.Pt",
+        "SolidRate.block",
+        "SolidRate.coarsen",
+        "SolidRate.val",
+        "SolidRate.val_block"
+      ]
+    },
+    {
+      "id": "SolidRate.coarsen_mono",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ}, Monotone (SolidRate.coarsen n)",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Pt",
+        "SolidRate.coarsen"
+      ]
+    },
+    {
+      "id": "SolidRate.coarsen_old",
+      "kind": "theorem",
+      "statement": "∀ {m T L : ℕ} [NeZero T] (q : SolidRate.Cube m) (i : SolidRate.Cube T) (u : SolidRate.Cube L),\n  SolidRate.coarsen T (SolidRate.val (SolidRate.block q i u)) =\n    L • SolidRate.val q + SolidRate.coarsen T (SolidRate.val ((SolidRate.grid T L) (i, u)))",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.Pt",
+        "SolidRate.block",
+        "SolidRate.coarsen",
+        "SolidRate.grid",
+        "SolidRate.val",
+        "SolidRate.val_block",
+        "SolidRate.val_grid"
+      ]
+    },
+    {
+      "id": "SolidRate.col",
+      "kind": "def",
+      "statement": "SolidRate.Shape → SolidRate.Perm → SolidRate.Pt → ℕ",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Perm",
+        "SolidRate.Pt",
+        "SolidRate.Quad",
+        "SolidRate.Shape",
+        "SolidRate.key"
+      ]
+    },
+    {
+      "id": "SolidRate.col_anti",
+      "kind": "theorem",
+      "statement": "∀ {I : SolidRate.Shape}, SolidRate.Valid I → ∀ (p : SolidRate.Perm), Antitone (SolidRate.col I p)",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Perm",
+        "SolidRate.Pt",
+        "SolidRate.Quad",
+        "SolidRate.Shape",
+        "SolidRate.Valid",
+        "SolidRate.col",
+        "SolidRate.col_iff",
+        "SolidRate.stack",
+        "SolidRate.stack_mono"
+      ]
+    },
+    {
+      "id": "SolidRate.col_iff",
+      "kind": "theorem",
+      "statement": "∀ {I : SolidRate.Shape},\n  SolidRate.Valid I →\n    ∀ {p : SolidRate.Perm} {r : ℕ} {z : SolidRate.Pt}, r < SolidRate.col I p z ↔ SolidRate.stack p r z ∈ I",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Four",
+        "SolidRate.Perm",
+        "SolidRate.Pt",
+        "SolidRate.Quad",
+        "SolidRate.Shape",
+        "SolidRate.Valid",
+        "SolidRate.col",
+        "SolidRate.key",
+        "SolidRate.kstack",
+        "SolidRate.stack",
+        "SolidRate.stack_apply",
+        "SolidRate.stack_key",
+        "SolidRate.stack_mono"
+      ]
+    },
+    {
+      "id": "SolidRate.col_plane",
+      "kind": "theorem",
+      "statement": "∀ {I : SolidRate.Shape},\n  SolidRate.Valid I →\n    ∀ (p : SolidRate.Perm) (R : Finset SolidRate.Pair) (T : ℕ), T * ∑ v ∈ R, SolidRate.col I p (SolidRate.addr T v) ≤ #I",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Pair",
+        "SolidRate.Perm",
+        "SolidRate.Pt",
+        "SolidRate.Quad",
+        "SolidRate.Shape",
+        "SolidRate.Valid",
+        "SolidRate.addr",
+        "SolidRate.addr_inj",
+        "SolidRate.addr_mono",
+        "SolidRate.col",
+        "SolidRate.col_anti",
+        "SolidRate.col_sum"
+      ]
+    },
+    {
+      "id": "SolidRate.col_sum",
+      "kind": "theorem",
+      "statement": "∀ (I : SolidRate.Shape) (p : SolidRate.Perm) (s : Finset SolidRate.Pt), ∑ z ∈ s, SolidRate.col I p z ≤ #I",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Perm",
+        "SolidRate.Pt",
+        "SolidRate.Quad",
+        "SolidRate.Shape",
+        "SolidRate.col",
+        "SolidRate.key"
+      ]
+    },
+    {
+      "id": "SolidRate.component",
+      "kind": "def",
+      "statement": "SolidRate.Height → Option SolidRate.Axis → SolidRate.Pt → ℕ",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Height",
+        "SolidRate.Pt"
+      ]
+    },
+    {
+      "id": "SolidRate.core_family",
+      "kind": "theorem",
+      "statement": "∀ {N s n : ℕ},\n  0 < N →\n    0 < s →\n      n ≤ N ^ 4 →\n        ∃ X,\n          X.Nonempty ∧\n            (∀ H ∈ X, SolidRate.Core (s ^ 3 * N) n H) ∧\n              Real.log ↑(solidPartitions n) ≤ Real.log ↑(#X) + 1728 * ↑N ^ 3 / ↑s",
+      "deps": [
+        "SolidRate.Core",
+        "SolidRate.Height",
+        "SolidRate.Quad",
+        "SolidRate.Shape",
+        "SolidRate.Valid",
+        "SolidRate.agreeBeyond",
+        "SolidRate.clip",
+        "SolidRate.clip_core",
+        "SolidRate.clip_inj",
+        "SolidRate.shapes",
+        "SolidRate.shapes_count",
+        "SolidRate.shapes_spec",
+        "SolidRate.solid_pos",
+        "SolidRate.trim_tail"
+      ]
+    },
+    {
+      "id": "SolidRate.cube_regular",
+      "kind": "theorem",
+      "statement": "∀ {H : SolidRate.Pt → ℝ} {d J N : ℕ} [NeZero d] [NeZero N],\n  Antitone H →\n    (∀ (z : SolidRate.Pt), 0 ≤ H z) →\n      (∀ (z : SolidRate.Pt), H z ≤ ↑(d ^ J * N)) →\n        ∀ {U γ α : ℝ},\n          0 < U →\n            0 < γ →\n              0 < J →\n                3 / U + 3 / ↑J / SolidRate.penalty (SolidRate.Cube d) U γ ≤ α →\n                  ∃ t < J,\n                    ∃ B,\n                      ↑(#B) ≤ α * ↑(Fintype.card (SolidRate.Cube (d ^ t))) ∧\n                        ∀ x ∉ B,\n                          SolidRate.Stable U γ (SolidRate.field H d J N t x) fun p =>\n                            SolidRate.grad H\n                              (SolidRate.depth d J N t • SolidRate.val x +\n                                SolidRate.depth d J N (t + 1) • SolidRate.val p)\n                              (SolidRate.depth d J N (t + 1))",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.Pt",
+        "SolidRate.Slope",
+        "SolidRate.Stable",
+        "SolidRate.depth",
+        "SolidRate.depth_mul",
+        "SolidRate.depth_split",
+        "SolidRate.field",
+        "SolidRate.grad",
+        "SolidRate.grad_nonneg",
+        "SolidRate.grad_one",
+        "SolidRate.gridTo",
+        "SolidRate.penalty",
+        "SolidRate.regular_layer",
+        "SolidRate.split_grad",
+        "SolidRate.val",
+        "SolidRate.val_gridTo"
+      ]
+    },
+    {
+      "id": "SolidRate.cut_loss",
+      "kind": "theorem",
+      "statement": "∀ {m L W : ℕ} [NeZero m] [NeZero L] {X : Finset SolidRate.Height},\n  X.Nonempty →\n    (∀ H ∈ X, SolidRate.Core (m * L) W H) →\n      ∀ {D : Finset (SolidRate.Cube m)} {r ν σ : ℝ},\n        ↑(#D) ≤ ν * ↑m ^ 3 →\n          0 < r →\n            r < 1 →\n              -Real.log r - ν * Real.log (1 - r) ≤ σ →\n                ∃ Y,\n                  Y.Nonempty ∧\n                    Y ⊆ X ∧\n                      (∀ H ∈ Y,\n                          ∀ K ∈ Y,\n                            (∀ q ∉ D,\n                                ∀ (u : SolidRate.Cube L),\n                                  H (L • SolidRate.val q + SolidRate.val u) =\n                                    K (L • SolidRate.val q + SolidRate.val u)) →\n                              H = K) ∧\n                        Real.log ↑(#X) ≤ Real.log ↑(#Y) + σ * ↑(m * L) ^ 3",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Core",
+        "SolidRate.Cube",
+        "SolidRate.Height",
+        "SolidRate.Pt",
+        "SolidRate.remove_bad",
+        "SolidRate.val"
+      ]
+    },
+    {
+      "id": "SolidRate.defect",
+      "kind": "def",
+      "statement": "ℝ → ℝ → ℝ",
+      "deps": []
+    },
+    {
+      "id": "SolidRate.defect_average",
+      "kind": "theorem",
+      "statement": "∀ {P : Type} [inst : Fintype P] [Nonempty P] {u : ℝ} {v : P → ℝ},\n  0 ≤ u →\n    (∀ (p : P), 0 ≤ v p) →\n      (univ.expect fun p => v p) = u →\n        (univ.expect fun p => SolidRate.defect u (v p)) =\n          SolidRate.potential u - univ.expect fun p => SolidRate.potential (v p)",
+      "deps": [
+        "SolidRate.defect",
+        "SolidRate.defect_formula",
+        "SolidRate.potential"
+      ]
+    },
+    {
+      "id": "SolidRate.defect_formula",
+      "kind": "theorem",
+      "statement": "∀ {u v : ℝ},\n  0 ≤ u → 0 ≤ v → SolidRate.defect u v = SolidRate.potential u - SolidRate.potential v + (v - u) / (1 + u) ^ 2",
+      "deps": [
+        "SolidRate.defect",
+        "SolidRate.potential"
+      ]
+    },
+    {
+      "id": "SolidRate.defect_nonneg",
+      "kind": "theorem",
+      "statement": "∀ {u v : ℝ}, 0 ≤ u → 0 ≤ v → 0 ≤ SolidRate.defect u v",
+      "deps": [
+        "SolidRate.defect"
+      ]
+    },
+    {
+      "id": "SolidRate.delta",
+      "kind": "def",
+      "statement": "(SolidRate.Pt → ℝ) → SolidRate.Axis → SolidRate.Pt → ℝ",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Pt"
+      ]
+    },
+    {
+      "id": "SolidRate.depth",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "SolidRate.depth_mul",
+      "kind": "theorem",
+      "statement": "∀ {d J N t : ℕ}, t ≤ J → d ^ t * SolidRate.depth d J N t = d ^ J * N",
+      "deps": [
+        "SolidRate.depth"
+      ]
+    },
+    {
+      "id": "SolidRate.depth_split",
+      "kind": "theorem",
+      "statement": "∀ {d J N t : ℕ}, t < J → SolidRate.depth d J N t = d * SolidRate.depth d J N (t + 1)",
+      "deps": [
+        "SolidRate.depth"
+      ]
+    },
+    {
+      "id": "SolidRate.diff",
+      "kind": "def",
+      "statement": "SolidRate.Shape → SolidRate.Perm → SolidRate.Pair → ℕ → ℕ → ℕ",
+      "deps": [
+        "SolidRate.Pair",
+        "SolidRate.Perm",
+        "SolidRate.Shape",
+        "SolidRate.strip"
+      ]
+    },
+    {
+      "id": "SolidRate.dot",
+      "kind": "def",
+      "statement": "SolidRate.Slope → SolidRate.Pt → ℝ",
+      "deps": [
+        "SolidRate.Pt",
+        "SolidRate.Slope"
+      ]
+    },
+    {
+      "id": "SolidRate.dot_add",
+      "kind": "theorem",
+      "statement": "∀ (b : SolidRate.Slope) (x y : SolidRate.Pt), SolidRate.dot b (x + y) = SolidRate.dot b x + SolidRate.dot b y",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Pt",
+        "SolidRate.Slope",
+        "SolidRate.dot"
+      ]
+    },
+    {
+      "id": "SolidRate.dot_mono",
+      "kind": "theorem",
+      "statement": "∀ {b : SolidRate.Slope},\n  (∀ (i : Fin 3), 0 ≤ b i) → ∀ {x y : SolidRate.Pt}, x ≤ y → SolidRate.dot b x ≤ SolidRate.dot b y",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Pt",
+        "SolidRate.Slope",
+        "SolidRate.dot"
+      ]
+    },
+    {
+      "id": "SolidRate.dot_near",
+      "kind": "theorem",
+      "statement": "∀ {b : SolidRate.Slope} {U : ℝ},\n  (∀ (i : Fin 3), 0 ≤ b i) →\n    (∀ (i : Fin 3), b i ≤ U) →\n      ∀ {z w : SolidRate.Pt} {s : ℕ},\n        (∀ (i : SolidRate.Axis), z i ≤ w i + s) → SolidRate.dot b z ≤ SolidRate.dot b w + 3 * ↑s * U",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Pt",
+        "SolidRate.Slope",
+        "SolidRate.dot"
+      ]
+    },
+    {
+      "id": "SolidRate.dot_single",
+      "kind": "theorem",
+      "statement": "∀ (b : SolidRate.Slope) (i : SolidRate.Axis) (k : ℕ), SolidRate.dot b (Pi.single i k) = b i * ↑k",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Slope",
+        "SolidRate.dot"
+      ]
+    },
+    {
+      "id": "SolidRate.dot_smul",
+      "kind": "theorem",
+      "statement": "∀ (b : SolidRate.Slope) (l : ℕ) (x : SolidRate.Pt), SolidRate.dot b (l • x) = ↑l * SolidRate.dot b x",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Pt",
+        "SolidRate.Slope",
+        "SolidRate.dot"
+      ]
+    },
+    {
+      "id": "SolidRate.dot_zero",
+      "kind": "theorem",
+      "statement": "∀ (b : SolidRate.Slope), SolidRate.dot b 0 = 0",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Pt",
+        "SolidRate.Slope",
+        "SolidRate.dot"
+      ]
+    },
+    {
+      "id": "SolidRate.drops",
+      "kind": "def",
+      "statement": "SolidRate.Height → SolidRate.Pt → ℕ",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Height",
+        "SolidRate.Pt"
+      ]
+    },
+    {
+      "id": "SolidRate.drops_recover",
+      "kind": "theorem",
+      "statement": "∀ {H K : SolidRate.Height} {M W : ℕ},\n  SolidRate.Core M W H →\n    SolidRate.Core M W K →\n      (∀ (x : SolidRate.Cube M),\n          H (SolidRate.val x) = K (SolidRate.val x) ∨\n            SolidRate.drops H (SolidRate.val x) = SolidRate.drops K (SolidRate.val x)) →\n        H = K",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Below",
+        "SolidRate.Core",
+        "SolidRate.Cube",
+        "SolidRate.Height",
+        "SolidRate.Pt",
+        "SolidRate.drops",
+        "SolidRate.mass",
+        "SolidRate.val"
+      ]
+    },
+    {
+      "id": "SolidRate.drops_sum",
+      "kind": "theorem",
+      "statement": "∀ {M W : ℕ} [NeZero M] {H : SolidRate.Height}, SolidRate.Core M W H → ∑ x, SolidRate.drops H (SolidRate.val x) ≤ M ^ 3",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Below",
+        "SolidRate.Core",
+        "SolidRate.Cube",
+        "SolidRate.Height",
+        "SolidRate.Pt",
+        "SolidRate.card_cube",
+        "SolidRate.delta",
+        "SolidRate.drops",
+        "SolidRate.grad",
+        "SolidRate.grad_one",
+        "SolidRate.mass",
+        "SolidRate.realH",
+        "SolidRate.real_drop",
+        "SolidRate.val"
+      ]
+    },
+    {
+      "id": "SolidRate.exchange",
+      "kind": "def",
+      "statement": "(m : ℕ) → SolidRate.Axis → SolidRate.Cube m × Fin m ≃ SolidRate.Cube m × Fin m",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube"
+      ]
+    },
+    {
+      "id": "SolidRate.exclude_away",
+      "kind": "theorem",
+      "statement": "∀ {m R : ℕ} [inst : NeZero R] {B : Finset (SolidRate.Cube m)} {q : SolidRate.Cube m} {p : SolidRate.Cube R},\n  (SolidRate.grid m R) (q, p) ∉ SolidRate.excluded B → q ∉ B ∧ SolidRate.Inner p",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.Inner",
+        "SolidRate.boundary",
+        "SolidRate.excluded",
+        "SolidRate.grid",
+        "SolidRate.inner_of_away"
+      ]
+    },
+    {
+      "id": "SolidRate.excluded",
+      "kind": "def",
+      "statement": "{m R : ℕ} → [NeZero R] → Finset (SolidRate.Cube m) → Finset (SolidRate.Cube (m * R))",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.boundary",
+        "SolidRate.grid"
+      ]
+    },
+    {
+      "id": "SolidRate.excluded.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {m R : ℕ} [inst : NeZero R] (B B_1 : Finset (SolidRate.Cube m)),\n  B = B_1 → SolidRate.excluded B = SolidRate.excluded B_1",
+      "deps": [
+        "SolidRate.Cube",
+        "SolidRate.excluded"
+      ]
+    },
+    {
+      "id": "SolidRate.excluded_size",
+      "kind": "theorem",
+      "statement": "∀ {m R : ℕ} [inst : NeZero R] {B : Finset (SolidRate.Cube m)} {α : ℝ},\n  ↑(#B) ≤ α * ↑(Fintype.card (SolidRate.Cube m)) → ↑(#(SolidRate.excluded B)) ≤ (α + 6 / ↑R) * ↑(m * R) ^ 3",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.boundary",
+        "SolidRate.boundary_card",
+        "SolidRate.card_cube",
+        "SolidRate.excluded",
+        "SolidRate.grid"
+      ]
+    },
+    {
+      "id": "SolidRate.face",
+      "kind": "def",
+      "statement": "(SolidRate.Pt → ℝ) → SolidRate.Pt → ℕ → SolidRate.Axis → ℝ",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.Pt",
+        "SolidRate.val"
+      ]
+    },
+    {
+      "id": "SolidRate.face_bounds",
+      "kind": "theorem",
+      "statement": "∀ {H : SolidRate.Pt → ℝ},\n  Antitone H →\n    ∀ (i : SolidRate.Axis) (a : SolidRate.Pt) (l : ℕ),\n      SolidRate.face H (a + Pi.single i l) l i ≤ SolidRate.average H a l ∧\n        SolidRate.average H a l ≤ SolidRate.face H a l i",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.Pt",
+        "SolidRate.average",
+        "SolidRate.face",
+        "SolidRate.val"
+      ]
+    },
+    {
+      "id": "SolidRate.field",
+      "kind": "def",
+      "statement": "(SolidRate.Pt → ℝ) → (d : ℕ) → ℕ → ℕ → (t : ℕ) → SolidRate.Cube (d ^ t) → SolidRate.Slope",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.Pt",
+        "SolidRate.Slope",
+        "SolidRate.depth",
+        "SolidRate.grad",
+        "SolidRate.val"
+      ]
+    },
+    {
+      "id": "SolidRate.fineCost",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℝ",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.Slot"
+      ]
+    },
+    {
+      "id": "SolidRate.fine_bound",
+      "kind": "theorem",
+      "statement": "∀ {d J B N : ℕ} (η : ℝ),\n  ↑(Fintype.card (SolidRate.Slot d J)) * 4 * ↑B ≤ η * ↑N ^ 2 → SolidRate.fineCost d J (B * N) ≤ η * ↑N ^ 3",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.Slot",
+        "SolidRate.fineCost"
+      ]
+    },
+    {
+      "id": "SolidRate.finiteShapes",
+      "kind": "def",
+      "statement": "(n : ℕ) → Finset (Finset (SolidRate.BQuad n))",
+      "deps": [
+        "SolidRate.BQuad",
+        "SolidRate.Four"
+      ]
+    },
+    {
+      "id": "SolidRate.fits",
+      "kind": "theorem",
+      "statement": "∀ {I : SolidRate.Shape}, SolidRate.Valid I → ∀ {x : SolidRate.Quad}, x ∈ I → ∀ (i : SolidRate.Four), x i < #I",
+      "deps": [
+        "SolidRate.Four",
+        "SolidRate.Quad",
+        "SolidRate.Shape",
+        "SolidRate.Valid"
+      ]
+    },
+    {
+      "id": "SolidRate.grad",
+      "kind": "def",
+      "statement": "(SolidRate.Pt → ℝ) → SolidRate.Pt → ℕ → SolidRate.Slope",
+      "deps": [
+        "SolidRate.Pt",
+        "SolidRate.Slope",
+        "SolidRate.average",
+        "SolidRate.delta"
+      ]
+    },
+    {
+      "id": "SolidRate.grad_face",
+      "kind": "theorem",
+      "statement": "∀ {l : ℕ} [NeZero l] (i : SolidRate.Axis) (a : SolidRate.Pt) (H : SolidRate.Pt → ℝ),\n  ↑l * SolidRate.grad H a l i = SolidRate.face H a l i - SolidRate.face H (a + Pi.single i l) l i",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.Pt",
+        "SolidRate.average",
+        "SolidRate.axis_mean",
+        "SolidRate.axis_telescope",
+        "SolidRate.delta",
+        "SolidRate.face",
+        "SolidRate.grad",
+        "SolidRate.val"
+      ]
+    },
+    {
+      "id": "SolidRate.grad_nonneg",
+      "kind": "theorem",
+      "statement": "∀ {H : SolidRate.Pt → ℝ}, Antitone H → ∀ (a : SolidRate.Pt) (l : ℕ) (i : SolidRate.Axis), 0 ≤ SolidRate.grad H a l i",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.Pt",
+        "SolidRate.delta",
+        "SolidRate.grad",
+        "SolidRate.val"
+      ]
+    },
+    {
+      "id": "SolidRate.grad_one",
+      "kind": "theorem",
+      "statement": "∀ {H : SolidRate.Pt → ℝ} {M : ℕ} [NeZero M],\n  (∀ (z : SolidRate.Pt), 0 ≤ H z) →\n    (∀ (z : SolidRate.Pt), H z ≤ ↑M) → ∀ (i : SolidRate.Axis), SolidRate.grad H 0 M i ≤ 1",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.Pt",
+        "SolidRate.face",
+        "SolidRate.grad",
+        "SolidRate.grad_face",
+        "SolidRate.val"
+      ]
+    },
+    {
+      "id": "SolidRate.grid",
+      "kind": "def",
+      "statement": "(m n : ℕ) → SolidRate.Cube m × SolidRate.Cube n ≃ SolidRate.Cube (m * n)",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube"
+      ]
+    },
+    {
+      "id": "SolidRate.gridTo",
+      "kind": "def",
+      "statement": "(m n c : ℕ) → c = m * n → SolidRate.Cube m × SolidRate.Cube n ≃ SolidRate.Cube c",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.grid"
+      ]
+    },
+    {
+      "id": "SolidRate.heavy_class",
+      "kind": "theorem",
+      "statement": "∀ {A D : Type} {s : Finset A},\n  s.Nonempty →\n    ∀ {f : A → D} {Y : Finset D},\n      (∀ x ∈ s, f x ∈ Y) → ∃ X, X.Nonempty ∧ X ⊆ s ∧ (∀ a ∈ X, ∀ b ∈ X, f a = f b) ∧ #s ≤ #Y * #X",
+      "deps": []
+    },
+    {
+      "id": "SolidRate.heavy_finite",
+      "kind": "theorem",
+      "statement": "∀ {A D : Type} {s : Finset A},\n  s.Nonempty →\n    ∀ [inst : Fintype D] (f : A → D), ∃ X, X.Nonempty ∧ X ⊆ s ∧ (∀ a ∈ X, ∀ b ∈ X, f a = f b) ∧ #s ≤ Fintype.card D * #X",
+      "deps": [
+        "SolidRate.heavy_class"
+      ]
+    },
+    {
+      "id": "SolidRate.index_size",
+      "kind": "theorem",
+      "statement": "∀ {N s : ℕ}, 0 < N → 0 < s → ↑(Fintype.card (SolidRate.Index (N ^ 4) (s ^ 3 * N))) ≤ 768 * ↑s * ↑N ^ 3",
+      "deps": [
+        "SolidRate.Four",
+        "SolidRate.Index",
+        "SolidRate.Pair",
+        "SolidRate.Perm",
+        "SolidRate.ray_count",
+        "SolidRate.ray_div",
+        "SolidRate.rays"
+      ]
+    },
+    {
+      "id": "SolidRate.inner_of_away",
+      "kind": "theorem",
+      "statement": "∀ {R : ℕ} [inst : NeZero R] {p : SolidRate.Cube R}, p ∉ SolidRate.boundary R → SolidRate.Inner p",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.Inner",
+        "SolidRate.boundary",
+        "SolidRate.val",
+        "SolidRate.wall"
+      ]
+    },
+    {
+      "id": "SolidRate.key",
+      "kind": "def",
+      "statement": "SolidRate.Perm → SolidRate.Quad → SolidRate.Pt",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Four",
+        "SolidRate.Perm",
+        "SolidRate.Pt",
+        "SolidRate.Quad"
+      ]
+    },
+    {
+      "id": "SolidRate.kstack",
+      "kind": "theorem",
+      "statement": "∀ (p : SolidRate.Perm) (r : ℕ) (z : SolidRate.Pt), SolidRate.key p (SolidRate.stack p r z) = z",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Four",
+        "SolidRate.Perm",
+        "SolidRate.Pt",
+        "SolidRate.key",
+        "SolidRate.stack",
+        "SolidRate.stack_apply"
+      ]
+    },
+    {
+      "id": "SolidRate.label",
+      "kind": "def",
+      "statement": "(d J N : ℕ) → SolidRate.Height → SolidRate.Slot d J → Fin ((d ^ J * N) ^ 4 + 1)",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.Height",
+        "SolidRate.Pt",
+        "SolidRate.Slot",
+        "SolidRate.depth",
+        "SolidRate.total",
+        "SolidRate.val"
+      ]
+    },
+    {
+      "id": "SolidRate.log_bound",
+      "kind": "theorem",
+      "statement": "∀ {N n : ℕ}, 0 < N → n ≤ N ^ 4 → Real.log ↑(solidPartitions n) ≤ 1730 * ↑N ^ 3",
+      "deps": [
+        "SolidRate.Core",
+        "SolidRate.Height",
+        "SolidRate.core_family",
+        "SolidRate.log_core"
+      ]
+    },
+    {
+      "id": "SolidRate.log_budgets",
+      "kind": "theorem",
+      "statement": "∀ {s : ℝ}, 1 ≤ s → ∃ r, 0 < r ∧ r < 1 ∧ -Real.log r ≤ 4 * s ∧ -Real.log (1 - r) ≤ 1 / s ^ 4",
+      "deps": []
+    },
+    {
+      "id": "SolidRate.log_card_mul",
+      "kind": "theorem",
+      "statement": "∀ {x y z : ℕ}, 0 < x → x ≤ y * z → Real.log ↑x ≤ Real.log ↑y + Real.log ↑z",
+      "deps": []
+    },
+    {
+      "id": "SolidRate.log_core",
+      "kind": "theorem",
+      "statement": "∀ {M W : ℕ} [NeZero M] {X : Finset SolidRate.Height},\n  X.Nonempty → (∀ H ∈ X, SolidRate.Core M W H) → Real.log ↑(#X) ≤ 2 * ↑M ^ 3",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Core",
+        "SolidRate.Cube",
+        "SolidRate.Height",
+        "SolidRate.card_cube",
+        "SolidRate.drops",
+        "SolidRate.drops_recover",
+        "SolidRate.drops_sum",
+        "SolidRate.log_vectors",
+        "SolidRate.val"
+      ]
+    },
+    {
+      "id": "SolidRate.log_cost",
+      "kind": "theorem",
+      "statement": "Tendsto (fun n => Real.log (↑n + 1) / SolidRate.root n ^ 3) atTop (𝓝 0)",
+      "deps": [
+        "SolidRate.root",
+        "SolidRate.root_pos",
+        "SolidRate.root_three",
+        "SolidRate.root_top"
+      ]
+    },
+    {
+      "id": "SolidRate.log_vectors",
+      "kind": "theorem",
+      "statement": "∀ {D : Type} [inst : Fintype D] {s : Finset (D → ℕ)},\n  s.Nonempty →\n    ∀ {W : ℕ},\n      (∀ x ∈ s, ∑ i, x i ≤ W) →\n        ∀ {r : ℝ}, 0 < r → r < 1 → Real.log ↑(#s) ≤ -↑W * Real.log r - ↑(Fintype.card D) * Real.log (1 - r)",
+      "deps": []
+    },
+    {
+      "id": "SolidRate.loss",
+      "kind": "def",
+      "statement": "{P : Type} → [Fintype P] → SolidRate.Slope → (P → SolidRate.Slope) → ℝ",
+      "deps": [
+        "SolidRate.Slope",
+        "SolidRate.defect"
+      ]
+    },
+    {
+      "id": "SolidRate.loss_formula",
+      "kind": "theorem",
+      "statement": "∀ {P : Type} [inst : Fintype P] [Nonempty P] {u : SolidRate.Slope} {v : P → SolidRate.Slope},\n  (∀ (i : Fin 3), 0 ≤ u i) →\n    (∀ (p : P) (i : Fin 3), 0 ≤ v p i) →\n      (∀ (i : Fin 3), (univ.expect fun p => v p i) = u i) →\n        SolidRate.loss u v = SolidRate.score u - univ.expect fun p => SolidRate.score (v p)",
+      "deps": [
+        "SolidRate.Slope",
+        "SolidRate.defect",
+        "SolidRate.defect_average",
+        "SolidRate.loss",
+        "SolidRate.potential",
+        "SolidRate.score"
+      ]
+    },
+    {
+      "id": "SolidRate.low_drop",
+      "kind": "theorem",
+      "statement": "∀ {s : ℕ → ℝ} {J : ℕ}, 0 < J → s 0 ≤ 3 → 0 ≤ s J → ∃ t < J, s t - s (t + 1) ≤ 3 / ↑J",
+      "deps": []
+    },
+    {
+      "id": "SolidRate.mass",
+      "kind": "def",
+      "statement": "ℕ → SolidRate.Height → ℕ",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.Height",
+        "SolidRate.val"
+      ]
+    },
+    {
+      "id": "SolidRate.mean_join",
+      "kind": "theorem",
+      "statement": "∀ {A B C : Type} [inst : Fintype A] [inst_1 : Fintype B] [inst_2 : Fintype C] (e : A × B ≃ C) (f : C → ℝ),\n  (univ.expect fun a => univ.expect fun b => f (e (a, b))) = univ.expect fun c => f c",
+      "deps": []
+    },
+    {
+      "id": "SolidRate.mediumSlope",
+      "kind": "def",
+      "statement": "SolidRate.Height → (d : ℕ) → ℕ → ℕ → (t R : ℕ) → SolidRate.Cube (d ^ t * R) → SolidRate.Slope",
+      "deps": [
+        "SolidRate.Cube",
+        "SolidRate.Height",
+        "SolidRate.Slope",
+        "SolidRate.field",
+        "SolidRate.grid",
+        "SolidRate.realH"
+      ]
+    },
+    {
+      "id": "SolidRate.mediumValue",
+      "kind": "def",
+      "statement": "SolidRate.Height → (d : ℕ) → ℕ → ℕ → (t R : ℕ) → SolidRate.Cube (d ^ t * R) → ℝ",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.Height",
+        "SolidRate.Pt",
+        "SolidRate.average",
+        "SolidRate.depth",
+        "SolidRate.dot",
+        "SolidRate.grid",
+        "SolidRate.mediumSlope",
+        "SolidRate.realH",
+        "SolidRate.val"
+      ]
+    },
+    {
+      "id": "SolidRate.medium_interior",
+      "kind": "theorem",
+      "statement": "∀ {l : ℕ} [NeZero l] {R : ℕ} (p : SolidRate.Cube R),\n  SolidRate.Inner p →\n    ∀ (u : SolidRate.Cube (R * l)), SolidRate.Interior l (R * R) ((R * l) • SolidRate.val p + SolidRate.val u)",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.Inner",
+        "SolidRate.Interior",
+        "SolidRate.Pt",
+        "SolidRate.val"
+      ]
+    },
+    {
+      "id": "SolidRate.medium_offset",
+      "kind": "theorem",
+      "statement": "∀ {d J N t R : ℕ},\n  d = R * R →\n    t < J →\n      ∀ (x : SolidRate.Cube (d ^ t)) (p : SolidRate.Cube R),\n        (R * SolidRate.depth d J N (t + 1)) • SolidRate.val ((SolidRate.grid (d ^ t) R) (x, p)) =\n          SolidRate.child (SolidRate.depth d J N t • SolidRate.val x) (R * SolidRate.depth d J N (t + 1))\n            (SolidRate.val p)",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.Pt",
+        "SolidRate.child",
+        "SolidRate.depth",
+        "SolidRate.depth_split",
+        "SolidRate.grid",
+        "SolidRate.val",
+        "SolidRate.val_grid"
+      ]
+    },
+    {
+      "id": "SolidRate.medium_size",
+      "kind": "theorem",
+      "statement": "∀ {d J N t R : ℕ}, d = R * R → t < J → d ^ t * R * (R * SolidRate.depth d J N (t + 1)) = d ^ J * N",
+      "deps": [
+        "SolidRate.depth",
+        "SolidRate.depth_mul",
+        "SolidRate.depth_split"
+      ]
+    },
+    {
+      "id": "SolidRate.medium_spec",
+      "kind": "theorem",
+      "statement": "∀ {d J N W t R : ℕ} [NeZero d] [NeZero N] {K H : SolidRate.Height} {U γ ε : ℝ},\n  SolidRate.Core (d ^ J * N) W K →\n    SolidRate.Core (d ^ J * N) W H →\n      SolidRate.label d J N H = SolidRate.label d J N K →\n        d = R * R →\n          t < J →\n            0 < γ →\n              γ ≤ 1 →\n                3 * ↑d * γ + 12 * (U + 1) ≤ ε * ↑R →\n                  ∀ (x : SolidRate.Cube (d ^ t)) (p : SolidRate.Cube R),\n                    SolidRate.Inner p →\n                      (SolidRate.Stable U γ (SolidRate.field (SolidRate.realH K) d J N t x) fun y =>\n                          SolidRate.grad (SolidRate.realH K)\n                            (SolidRate.depth d J N t • SolidRate.val x +\n                              SolidRate.depth d J N (t + 1) • SolidRate.val y)\n                            (SolidRate.depth d J N (t + 1))) →\n                        ∀ (u : SolidRate.Pt),\n                          SolidRate.Below u (R * SolidRate.depth d J N (t + 1)) →\n                            have q := (SolidRate.grid (d ^ t) R) (x, p);\n                            have L := R * SolidRate.depth d J N (t + 1);\n                            |↑(H (L • SolidRate.val q + u)) -\n                                  (SolidRate.mediumValue K d J N t R q -\n                                    SolidRate.dot (SolidRate.mediumSlope K d J N t R q) u)| ≤\n                              ε * ↑L",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Below",
+        "SolidRate.Core",
+        "SolidRate.Cube",
+        "SolidRate.Height",
+        "SolidRate.Inner",
+        "SolidRate.Pt",
+        "SolidRate.Slope",
+        "SolidRate.Slot",
+        "SolidRate.Stable",
+        "SolidRate.Uniform.medium",
+        "SolidRate.Uniform.of_stable",
+        "SolidRate.average",
+        "SolidRate.child",
+        "SolidRate.depth",
+        "SolidRate.dot",
+        "SolidRate.field",
+        "SolidRate.grad",
+        "SolidRate.grad_nonneg",
+        "SolidRate.grid",
+        "SolidRate.label",
+        "SolidRate.mass",
+        "SolidRate.mediumSlope",
+        "SolidRate.mediumValue",
+        "SolidRate.medium_offset",
+        "SolidRate.realH",
+        "SolidRate.real_anti",
+        "SolidRate.same_avg",
+        "SolidRate.same_child",
+        "SolidRate.val"
+      ]
+    },
+    {
+      "id": "SolidRate.nextCell",
+      "kind": "def",
+      "statement": "SolidRate.Shape → SolidRate.Quad",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Four",
+        "SolidRate.Perm",
+        "SolidRate.Pt",
+        "SolidRate.Quad",
+        "SolidRate.Shape",
+        "SolidRate.col",
+        "SolidRate.stack"
+      ]
+    },
+    {
+      "id": "SolidRate.next_inj",
+      "kind": "theorem",
+      "statement": "∀ {I K : SolidRate.Shape},\n  SolidRate.Valid I → SolidRate.Valid K → insert (SolidRate.nextCell I) I = insert (SolidRate.nextCell K) K → I = K",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Four",
+        "SolidRate.Perm",
+        "SolidRate.Pt",
+        "SolidRate.Quad",
+        "SolidRate.Shape",
+        "SolidRate.Valid",
+        "SolidRate.col",
+        "SolidRate.col_iff",
+        "SolidRate.nextCell",
+        "SolidRate.next_not_mem",
+        "SolidRate.stack"
+      ]
+    },
+    {
+      "id": "SolidRate.next_not_mem",
+      "kind": "theorem",
+      "statement": "∀ {I : SolidRate.Shape}, SolidRate.Valid I → SolidRate.nextCell I ∉ I",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Four",
+        "SolidRate.Perm",
+        "SolidRate.Pt",
+        "SolidRate.Quad",
+        "SolidRate.Shape",
+        "SolidRate.Valid",
+        "SolidRate.col",
+        "SolidRate.col_iff",
+        "SolidRate.nextCell",
+        "SolidRate.stack"
+      ]
+    },
+    {
+      "id": "SolidRate.next_valid",
+      "kind": "theorem",
+      "statement": "∀ {I : SolidRate.Shape}, SolidRate.Valid I → SolidRate.Valid (insert (SolidRate.nextCell I) I)",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Four",
+        "SolidRate.Perm",
+        "SolidRate.Pt",
+        "SolidRate.Quad",
+        "SolidRate.Shape",
+        "SolidRate.Valid",
+        "SolidRate.col",
+        "SolidRate.col_iff",
+        "SolidRate.key",
+        "SolidRate.kstack",
+        "SolidRate.nextCell",
+        "SolidRate.rstack",
+        "SolidRate.stack",
+        "SolidRate.stack_key"
+      ]
+    },
+    {
+      "id": "SolidRate.packet_count",
+      "kind": "theorem",
+      "statement": "∀ {m L W E T n : ℕ} [NeZero m] [NeZero L] [NeZero T] {U δ : ℝ} (p : SolidRate.Packet m L W U δ),\n  δ + 1 ≤ ↑E →\n    δ + 3 * U ≤ ↑E →\n      T ^ 4 * W + (m * (T * L)) ^ 3 * (22 * m * T * E) ≤ n → #p.family ^ T ^ 3 ≤ (n + 1) * solidPartitions n",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.Height",
+        "SolidRate.Packet",
+        "SolidRate.Packet.Choice",
+        "SolidRate.Packet.card_choice",
+        "SolidRate.Packet.family",
+        "SolidRate.Packet.out",
+        "SolidRate.Packet.out_anti",
+        "SolidRate.Packet.out_injective",
+        "SolidRate.Packet.out_mass",
+        "SolidRate.Quad",
+        "SolidRate.Shape",
+        "SolidRate.arrayShape",
+        "SolidRate.array_inj",
+        "SolidRate.array_mass",
+        "SolidRate.array_valid",
+        "SolidRate.solid_le_total"
+      ]
+    },
+    {
+      "id": "SolidRate.packet_log",
+      "kind": "theorem",
+      "statement": "∀ {n m L N B : ℕ} [NeZero m] [NeZero L] [NeZero N] {ε η U : ℝ} (p : SolidRate.Packet m L n U (ε * ↑L)),\n  0 < η →\n    0 < U →\n      44 * ε * ↑B ^ 4 = η →\n        n ≤ N ^ 4 → m * L = B * N → 3 * U + 2 ≤ ε * ↑L → Real.log ↑(#p.family) ≤ SolidRate.C * ((1 + η) * ↑N) ^ 3",
+      "deps": [
+        "SolidRate.C",
+        "SolidRate.Height",
+        "SolidRate.Packet",
+        "SolidRate.Packet.base",
+        "SolidRate.Packet.family",
+        "SolidRate.Packet.member",
+        "SolidRate.amplification",
+        "SolidRate.packet_count",
+        "SolidRate.packet_volume"
+      ]
+    },
+    {
+      "id": "SolidRate.packet_volume",
+      "kind": "theorem",
+      "statement": "∀ {n T m L E N B : ℕ} {ε η : ℝ},\n  0 < η →\n    44 * ε * ↑B ^ 4 = η →\n      n ≤ N ^ 4 →\n        m * L = B * N →\n          ↑E ≤ 2 * ε * ↑L → ↑(T ^ 4 * n + (m * (T * L)) ^ 3 * (22 * m * T * E)) ≤ (↑T * ((1 + η) * ↑N)) ^ 4",
+      "deps": []
+    },
+    {
+      "id": "SolidRate.penalty",
+      "kind": "def",
+      "statement": "(P : Type) → [Fintype P] → ℝ → ℝ → ℝ",
+      "deps": []
+    },
+    {
+      "id": "SolidRate.penalty_pos",
+      "kind": "theorem",
+      "statement": "∀ (P : Type) [inst : Fintype P] [Nonempty P] {U γ : ℝ}, 0 < U → 0 < γ → 0 < SolidRate.penalty P U γ",
+      "deps": [
+        "SolidRate.penalty"
+      ]
+    },
+    {
+      "id": "SolidRate.potential",
+      "kind": "def",
+      "statement": "ℝ → ℝ",
+      "deps": []
+    },
+    {
+      "id": "SolidRate.raise",
+      "kind": "def",
+      "statement": "{n : ℕ} → SolidRate.BQuad n → SolidRate.Quad",
+      "deps": [
+        "SolidRate.BQuad",
+        "SolidRate.Four",
+        "SolidRate.Quad"
+      ]
+    },
+    {
+      "id": "SolidRate.raise_inj",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ}, Function.Injective SolidRate.raise",
+      "deps": [
+        "SolidRate.BQuad",
+        "SolidRate.Four",
+        "SolidRate.Quad",
+        "SolidRate.raise"
+      ]
+    },
+    {
+      "id": "SolidRate.rate",
+      "kind": "def",
+      "statement": "ℕ → ℝ",
+      "deps": [
+        "SolidRate.root"
+      ]
+    },
+    {
+      "id": "SolidRate.rate_co",
+      "kind": "theorem",
+      "statement": "IsCoboundedUnder (fun x1 x2 => x1 ≥ x2) atTop SolidRate.rate",
+      "deps": [
+        "SolidRate.log_bound",
+        "SolidRate.rate",
+        "SolidRate.root",
+        "SolidRate.root_le_pow",
+        "SolidRate.root_top"
+      ]
+    },
+    {
+      "id": "SolidRate.rate_low",
+      "kind": "theorem",
+      "statement": "IsBoundedUnder (fun x1 x2 => x1 ≥ x2) atTop SolidRate.rate",
+      "deps": [
+        "SolidRate.rate",
+        "SolidRate.root"
+      ]
+    },
+    {
+      "id": "SolidRate.ray_count",
+      "kind": "theorem",
+      "statement": "∀ {A : ℕ} {x : ℝ}, 0 < x → ↑A ≤ x ^ 3 → ↑(#(SolidRate.rays A)) ≤ 4 * x ^ 2",
+      "deps": [
+        "SolidRate.Pair",
+        "SolidRate.rays",
+        "SolidRate.span",
+        "SolidRate.span_est"
+      ]
+    },
+    {
+      "id": "SolidRate.ray_div",
+      "kind": "theorem",
+      "statement": "∀ {N s : ℕ}, 0 < N → 0 < s → ↑(N ^ 4 / (s ^ 3 * N)) ≤ (↑N / ↑s) ^ 3",
+      "deps": []
+    },
+    {
+      "id": "SolidRate.ray_mem",
+      "kind": "theorem",
+      "statement": "∀ {A u v : ℕ}, v ≤ u → (v + 1) * (u + 1) ^ 2 ≤ A → (u, v) ∈ SolidRate.rays A",
+      "deps": [
+        "SolidRate.Pair",
+        "SolidRate.rays",
+        "SolidRate.span"
+      ]
+    },
+    {
+      "id": "SolidRate.rays",
+      "kind": "def",
+      "statement": "ℕ → Finset SolidRate.Pair",
+      "deps": [
+        "SolidRate.Pair",
+        "SolidRate.span"
+      ]
+    },
+    {
+      "id": "SolidRate.realH",
+      "kind": "def",
+      "statement": "SolidRate.Height → SolidRate.Pt → ℝ",
+      "deps": [
+        "SolidRate.Height",
+        "SolidRate.Pt"
+      ]
+    },
+    {
+      "id": "SolidRate.real_anti",
+      "kind": "theorem",
+      "statement": "∀ {H : SolidRate.Height}, Antitone H → Antitone (SolidRate.realH H)",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Height",
+        "SolidRate.Pt",
+        "SolidRate.realH"
+      ]
+    },
+    {
+      "id": "SolidRate.real_drop",
+      "kind": "theorem",
+      "statement": "∀ {H : SolidRate.Height},\n  Antitone H → ∀ (z : SolidRate.Pt), ↑(SolidRate.drops H z) = SolidRate.delta (SolidRate.realH H) 0 z",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Height",
+        "SolidRate.Pt",
+        "SolidRate.delta",
+        "SolidRate.drops",
+        "SolidRate.realH"
+      ]
+    },
+    {
+      "id": "SolidRate.rec_equal",
+      "kind": "theorem",
+      "statement": "∀ {I K : SolidRate.Shape},\n  SolidRate.Valid I →\n    SolidRate.Valid K →\n      ∀ {W T : ℕ},\n        #I ≤ W →\n          0 < T →\n            SolidRate.record W T I = SolidRate.record W T K →\n              ∀ {x : SolidRate.Quad}, x ∈ I → (∃ i, T ≤ x i) → (∀ (i : SolidRate.Four), x i < 8 * T) → x ∈ K",
+      "deps": [
+        "SolidRate.Four",
+        "SolidRate.Index",
+        "SolidRate.Pair",
+        "SolidRate.Perm",
+        "SolidRate.Pt",
+        "SolidRate.Quad",
+        "SolidRate.Shape",
+        "SolidRate.Valid",
+        "SolidRate.addr",
+        "SolidRate.addr_eq",
+        "SolidRate.col",
+        "SolidRate.col_iff",
+        "SolidRate.diff",
+        "SolidRate.key",
+        "SolidRate.rays",
+        "SolidRate.record",
+        "SolidRate.sorted_mem",
+        "SolidRate.sorted_quad",
+        "SolidRate.stack",
+        "SolidRate.stack_key",
+        "SolidRate.strip",
+        "SolidRate.strip_anti",
+        "SolidRate.sum_diff"
+      ]
+    },
+    {
+      "id": "SolidRate.rec_sum",
+      "kind": "theorem",
+      "statement": "∀ {I : SolidRate.Shape}, SolidRate.Valid I → ∀ {W T : ℕ}, #I ≤ W → 0 < T → ∑ a, SolidRate.record W T I a ≤ 24 * (W / T)",
+      "deps": [
+        "SolidRate.Four",
+        "SolidRate.Index",
+        "SolidRate.Pair",
+        "SolidRate.Perm",
+        "SolidRate.Quad",
+        "SolidRate.Shape",
+        "SolidRate.Valid",
+        "SolidRate.addr",
+        "SolidRate.col",
+        "SolidRate.col_plane",
+        "SolidRate.diff",
+        "SolidRate.rays",
+        "SolidRate.record",
+        "SolidRate.strip",
+        "SolidRate.sum_diff"
+      ]
+    },
+    {
+      "id": "SolidRate.record",
+      "kind": "def",
+      "statement": "(W T : ℕ) → SolidRate.Shape → SolidRate.Index W T → ℕ",
+      "deps": [
+        "SolidRate.Index",
+        "SolidRate.Pair",
+        "SolidRate.Perm",
+        "SolidRate.Shape",
+        "SolidRate.diff",
+        "SolidRate.rays"
+      ]
+    },
+    {
+      "id": "SolidRate.regular_layer",
+      "kind": "theorem",
+      "statement": "∀ {P : Type} [inst : Fintype P] [Nonempty P] {J : ℕ} (I : ℕ → Type) [inst_2 : (t : ℕ) → Fintype (I t)]\n  [∀ (t : ℕ), Nonempty (I t)] (join : (t : ℕ) → I t × P ≃ I (t + 1)) (g : (t : ℕ) → I t → SolidRate.Slope),\n  (∀ t ≤ J, ∀ (x : I t) (i : Fin 3), 0 ≤ g t x i) →\n    (∀ t ≤ J, ∀ (i : Fin 3), (univ.expect fun x => g t x i) ≤ 1) →\n      (∀ t < J, ∀ (x : I t) (i : Fin 3), (univ.expect fun p => g (t + 1) ((join t) (x, p)) i) = g t x i) →\n        ∀ {U γ α : ℝ},\n          0 < U →\n            0 < γ →\n              0 < J →\n                3 / U + 3 / ↑J / SolidRate.penalty P U γ ≤ α →\n                  ∃ t < J,\n                    ∃ B,\n                      ↑(#B) ≤ α * ↑(Fintype.card (I t)) ∧\n                        ∀ x ∉ B, SolidRate.Stable U γ (g t x) fun p => g (t + 1) ((join t) (x, p))",
+      "deps": [
+        "SolidRate.Slope",
+        "SolidRate.Stable",
+        "SolidRate.loss",
+        "SolidRate.loss_formula",
+        "SolidRate.low_drop",
+        "SolidRate.mean_join",
+        "SolidRate.penalty",
+        "SolidRate.penalty_pos",
+        "SolidRate.score",
+        "SolidRate.score_three",
+        "SolidRate.score_zero",
+        "SolidRate.unstable_cost"
+      ]
+    },
+    {
+      "id": "SolidRate.remove_bad",
+      "kind": "theorem",
+      "statement": "∀ {m L W : ℕ} [NeZero m] [NeZero L] {X : Finset SolidRate.Height},\n  X.Nonempty →\n    (∀ H ∈ X, SolidRate.Core (m * L) W H) →\n      ∀ (D : Finset (SolidRate.Cube m)) {r : ℝ},\n        0 < r →\n          r < 1 →\n            ∃ Y,\n              Y.Nonempty ∧\n                Y ⊆ X ∧\n                  (∀ H ∈ Y,\n                      ∀ K ∈ Y,\n                        (∀ q ∉ D,\n                            ∀ (u : SolidRate.Cube L),\n                              H (L • SolidRate.val q + SolidRate.val u) = K (L • SolidRate.val q + SolidRate.val u)) →\n                          H = K) ∧\n                    Real.log ↑(#X) ≤ Real.log ↑(#Y) - ↑(m * L) ^ 3 * Real.log r - ↑(#D) * ↑L ^ 3 * Real.log (1 - r)",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Core",
+        "SolidRate.Cube",
+        "SolidRate.Height",
+        "SolidRate.Pt",
+        "SolidRate.card_cube",
+        "SolidRate.drops",
+        "SolidRate.drops_recover",
+        "SolidRate.drops_sum",
+        "SolidRate.grid",
+        "SolidRate.heavy_class",
+        "SolidRate.log_card_mul",
+        "SolidRate.log_vectors",
+        "SolidRate.val",
+        "SolidRate.val_grid"
+      ]
+    },
+    {
+      "id": "SolidRate.ripple",
+      "kind": "def",
+      "statement": "{M : ℕ} → (SolidRate.Cube M → Fin 2) → SolidRate.Cube M → ℕ",
+      "deps": [
+        "SolidRate.Cube",
+        "SolidRate.stairs",
+        "SolidRate.val"
+      ]
+    },
+    {
+      "id": "SolidRate.ripple_anti",
+      "kind": "theorem",
+      "statement": "∀ {M : ℕ} (c : SolidRate.Cube M → Fin 2), Antitone (SolidRate.ripple c)",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.Pt",
+        "SolidRate.below_val",
+        "SolidRate.ripple",
+        "SolidRate.stairs",
+        "SolidRate.stairs_bounds",
+        "SolidRate.stairs_drop",
+        "SolidRate.val",
+        "SolidRate.val_inj"
+      ]
+    },
+    {
+      "id": "SolidRate.ripple_count",
+      "kind": "theorem",
+      "statement": "∀ (M : ℕ), 2 ^ M ^ 3 ≤ ((2 * M) ^ 4 + 1) * solidPartitions ((2 * M) ^ 4)",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.Quad",
+        "SolidRate.Shape",
+        "SolidRate.arrayShape",
+        "SolidRate.array_inj",
+        "SolidRate.array_mass",
+        "SolidRate.array_valid",
+        "SolidRate.card_cube",
+        "SolidRate.ripple",
+        "SolidRate.ripple_anti",
+        "SolidRate.ripple_inj",
+        "SolidRate.ripple_mass",
+        "SolidRate.solid_le_total"
+      ]
+    },
+    {
+      "id": "SolidRate.ripple_inj",
+      "kind": "theorem",
+      "statement": "∀ {M : ℕ}, Function.Injective SolidRate.ripple",
+      "deps": [
+        "SolidRate.Cube",
+        "SolidRate.ripple",
+        "SolidRate.stairs",
+        "SolidRate.val"
+      ]
+    },
+    {
+      "id": "SolidRate.ripple_mass",
+      "kind": "theorem",
+      "statement": "∀ {M : ℕ} (c : SolidRate.Cube M → Fin 2), ∑ z, SolidRate.ripple c z ≤ (2 * M) ^ 4",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.below_val",
+        "SolidRate.card_cube",
+        "SolidRate.ripple",
+        "SolidRate.stairs",
+        "SolidRate.stairs_bounds",
+        "SolidRate.val"
+      ]
+    },
+    {
+      "id": "SolidRate.root",
+      "kind": "def",
+      "statement": "ℕ → ℝ",
+      "deps": []
+    },
+    {
+      "id": "SolidRate.root_four",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), SolidRate.root n ^ 4 = ↑n",
+      "deps": [
+        "SolidRate.root"
+      ]
+    },
+    {
+      "id": "SolidRate.root_le_pow",
+      "kind": "theorem",
+      "statement": "∀ {n N : ℕ}, SolidRate.root n ≤ ↑N → n ≤ N ^ 4",
+      "deps": [
+        "SolidRate.root",
+        "SolidRate.root_four"
+      ]
+    },
+    {
+      "id": "SolidRate.root_pos",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ}, 0 < n → 0 < SolidRate.root n",
+      "deps": [
+        "SolidRate.root"
+      ]
+    },
+    {
+      "id": "SolidRate.root_three",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), SolidRate.root n ^ 3 = ↑n ^ (3 / 4)",
+      "deps": [
+        "SolidRate.root"
+      ]
+    },
+    {
+      "id": "SolidRate.root_top",
+      "kind": "theorem",
+      "statement": "Tendsto SolidRate.root atTop atTop",
+      "deps": [
+        "SolidRate.root"
+      ]
+    },
+    {
+      "id": "SolidRate.rstack",
+      "kind": "theorem",
+      "statement": "∀ (p : SolidRate.Perm) (r : ℕ) (z : SolidRate.Pt), SolidRate.stack p r z (p 0) = r",
+      "deps": [
+        "SolidRate.Four",
+        "SolidRate.Perm",
+        "SolidRate.Pt",
+        "SolidRate.stack",
+        "SolidRate.stack_apply"
+      ]
+    },
+    {
+      "id": "SolidRate.same_avg",
+      "kind": "theorem",
+      "statement": "∀ {d J N W : ℕ} [NeZero d] {H K : SolidRate.Height},\n  SolidRate.Core (d ^ J * N) W H →\n    SolidRate.Core (d ^ J * N) W K →\n      SolidRate.label d J N H = SolidRate.label d J N K →\n        ∀ {t : ℕ},\n          t < J →\n            ∀ (q : SolidRate.Cube (d ^ t)),\n              SolidRate.average (SolidRate.realH H) (SolidRate.depth d J N t • SolidRate.val q)\n                  (SolidRate.depth d J N (t + 1)) =\n                SolidRate.average (SolidRate.realH K) (SolidRate.depth d J N t • SolidRate.val q)\n                  (SolidRate.depth d J N (t + 1))",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Core",
+        "SolidRate.Cube",
+        "SolidRate.Height",
+        "SolidRate.Pt",
+        "SolidRate.Slot",
+        "SolidRate.average",
+        "SolidRate.depth",
+        "SolidRate.depth_split",
+        "SolidRate.gridTo",
+        "SolidRate.label",
+        "SolidRate.realH",
+        "SolidRate.total",
+        "SolidRate.total_avg",
+        "SolidRate.total_equal",
+        "SolidRate.val",
+        "SolidRate.val_gridTo"
+      ]
+    },
+    {
+      "id": "SolidRate.same_child",
+      "kind": "theorem",
+      "statement": "∀ {d J N W : ℕ} [NeZero d] {H K : SolidRate.Height},\n  SolidRate.Core (d ^ J * N) W H →\n    SolidRate.Core (d ^ J * N) W K →\n      SolidRate.label d J N H = SolidRate.label d J N K →\n        ∀ {t : ℕ},\n          t < J →\n            ∀ (q : SolidRate.Cube (d ^ t)) (p : SolidRate.Cube d),\n              SolidRate.grad (SolidRate.realH H)\n                  (SolidRate.depth d J N t • SolidRate.val q + SolidRate.depth d J N (t + 1) • SolidRate.val p)\n                  (SolidRate.depth d J N (t + 1)) =\n                SolidRate.grad (SolidRate.realH K)\n                  (SolidRate.depth d J N t • SolidRate.val q + SolidRate.depth d J N (t + 1) • SolidRate.val p)\n                  (SolidRate.depth d J N (t + 1))",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Core",
+        "SolidRate.Cube",
+        "SolidRate.Height",
+        "SolidRate.Pt",
+        "SolidRate.Slope",
+        "SolidRate.Slot",
+        "SolidRate.depth",
+        "SolidRate.depth_split",
+        "SolidRate.field",
+        "SolidRate.grad",
+        "SolidRate.gridTo",
+        "SolidRate.label",
+        "SolidRate.realH",
+        "SolidRate.same_grad",
+        "SolidRate.val",
+        "SolidRate.val_gridTo"
+      ]
+    },
+    {
+      "id": "SolidRate.same_grad",
+      "kind": "theorem",
+      "statement": "∀ {d J N W : ℕ} [NeZero d] {H K : SolidRate.Height},\n  SolidRate.Core (d ^ J * N) W H →\n    SolidRate.Core (d ^ J * N) W K →\n      SolidRate.label d J N H = SolidRate.label d J N K →\n        ∀ {t : ℕ},\n          t ≤ J →\n            ∀ (q : SolidRate.Cube (d ^ t)),\n              SolidRate.field (SolidRate.realH H) d J N t q = SolidRate.field (SolidRate.realH K) d J N t q",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Below",
+        "SolidRate.Core",
+        "SolidRate.Cube",
+        "SolidRate.Height",
+        "SolidRate.Pt",
+        "SolidRate.Slope",
+        "SolidRate.Slot",
+        "SolidRate.depth",
+        "SolidRate.field",
+        "SolidRate.grad",
+        "SolidRate.label",
+        "SolidRate.mass",
+        "SolidRate.realH",
+        "SolidRate.total",
+        "SolidRate.total_equal",
+        "SolidRate.total_grad",
+        "SolidRate.val"
+      ]
+    },
+    {
+      "id": "SolidRate.sandwich",
+      "kind": "theorem",
+      "statement": "∀ {H : SolidRate.Pt → ℝ} {a : SolidRate.Pt} {l : ℕ} [NeZero l] {z j k : SolidRate.Pt},\n  Antitone H →\n    (∀ (i : SolidRate.Axis), l * j i + l ≤ z i) →\n      (∀ (i : SolidRate.Axis), z i ≤ l * k i) →\n        SolidRate.average H (SolidRate.child a l k) l ≤ H (a + z) ∧\n          H (a + z) ≤ SolidRate.average H (SolidRate.child a l j) l",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.Pt",
+        "SolidRate.average",
+        "SolidRate.child",
+        "SolidRate.val"
+      ]
+    },
+    {
+      "id": "SolidRate.score",
+      "kind": "def",
+      "statement": "SolidRate.Slope → ℝ",
+      "deps": [
+        "SolidRate.Slope",
+        "SolidRate.potential"
+      ]
+    },
+    {
+      "id": "SolidRate.score_three",
+      "kind": "theorem",
+      "statement": "∀ {u : SolidRate.Slope}, (∀ (i : Fin 3), 0 ≤ u i) → SolidRate.score u ≤ 3",
+      "deps": [
+        "SolidRate.Slope",
+        "SolidRate.potential",
+        "SolidRate.score"
+      ]
+    },
+    {
+      "id": "SolidRate.score_zero",
+      "kind": "theorem",
+      "statement": "∀ {u : SolidRate.Slope}, (∀ (i : Fin 3), 0 ≤ u i) → 0 ≤ SolidRate.score u",
+      "deps": [
+        "SolidRate.Slope",
+        "SolidRate.potential",
+        "SolidRate.score"
+      ]
+    },
+    {
+      "id": "SolidRate.select_codes",
+      "kind": "theorem",
+      "statement": "∀ {d J N : ℕ} {X : Finset SolidRate.Height},\n  X.Nonempty →\n    ∃ Y,\n      Y.Nonempty ∧\n        Y ⊆ X ∧\n          (∀ H ∈ Y, ∀ K ∈ Y, SolidRate.label d J N H = SolidRate.label d J N K) ∧\n            Real.log ↑(#X) ≤ Real.log ↑(#Y) + SolidRate.fineCost d J (d ^ J * N)",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.Height",
+        "SolidRate.Slot",
+        "SolidRate.fineCost",
+        "SolidRate.heavy_finite",
+        "SolidRate.label",
+        "SolidRate.log_card_mul"
+      ]
+    },
+    {
+      "id": "SolidRate.shapes",
+      "kind": "def",
+      "statement": "ℕ → Finset SolidRate.Shape",
+      "deps": [
+        "SolidRate.BQuad",
+        "SolidRate.Four",
+        "SolidRate.Quad",
+        "SolidRate.Shape",
+        "SolidRate.finiteShapes",
+        "SolidRate.raise"
+      ]
+    },
+    {
+      "id": "SolidRate.shapes_count",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), #(SolidRate.shapes n) = solidPartitions n",
+      "deps": [
+        "SolidRate.BQuad",
+        "SolidRate.Four",
+        "SolidRate.Quad",
+        "SolidRate.Shape",
+        "SolidRate.finiteShapes",
+        "SolidRate.raise",
+        "SolidRate.raise_inj",
+        "SolidRate.shapes"
+      ]
+    },
+    {
+      "id": "SolidRate.shapes_spec",
+      "kind": "theorem",
+      "statement": "∀ {I : SolidRate.Shape} {n : ℕ}, I ∈ SolidRate.shapes n ↔ #I = n ∧ SolidRate.Valid I",
+      "deps": [
+        "SolidRate.BQuad",
+        "SolidRate.Four",
+        "SolidRate.Quad",
+        "SolidRate.Shape",
+        "SolidRate.Valid",
+        "SolidRate.finiteShapes",
+        "SolidRate.fits",
+        "SolidRate.raise",
+        "SolidRate.raise_inj",
+        "SolidRate.shapes"
+      ]
+    },
+    {
+      "id": "SolidRate.single_le_mean",
+      "kind": "theorem",
+      "statement": "∀ {P : Type} [inst : Fintype P] {f : P → ℝ},\n  (∀ (p : P), 0 ≤ f p) → ∀ (i : P), f i ≤ ↑(Fintype.card P) * univ.expect fun p => f p",
+      "deps": []
+    },
+    {
+      "id": "SolidRate.slab_entropy",
+      "kind": "theorem",
+      "statement": "∀ {s N : ℕ},\n  0 < s →\n    0 < N →\n      ∀ {Z : Finset SolidRate.Shape},\n        Z.Nonempty →\n          (∀ I ∈ Z, SolidRate.Valid I) →\n            (∀ I ∈ Z, #I ≤ N ^ 4) → Real.log ↑(#(image (SolidRate.record (N ^ 4) (s ^ 3 * N)) Z)) ≤ 864 * ↑N ^ 3 / ↑s",
+      "deps": [
+        "SolidRate.Four",
+        "SolidRate.Index",
+        "SolidRate.Pair",
+        "SolidRate.Perm",
+        "SolidRate.Quad",
+        "SolidRate.Shape",
+        "SolidRate.Valid",
+        "SolidRate.index_size",
+        "SolidRate.log_budgets",
+        "SolidRate.log_vectors",
+        "SolidRate.ray_div",
+        "SolidRate.rays",
+        "SolidRate.rec_sum",
+        "SolidRate.record"
+      ]
+    },
+    {
+      "id": "SolidRate.solid_le_total",
+      "kind": "theorem",
+      "statement": "∀ {α : Type} [inst : Fintype α] {f : α → SolidRate.Shape} {n : ℕ},\n  Function.Injective f →\n    (∀ (a : α), SolidRate.Valid (f a)) → (∀ (a : α), #(f a) ≤ n) → Fintype.card α ≤ (n + 1) * solidPartitions n",
+      "deps": [
+        "SolidRate.Four",
+        "SolidRate.Quad",
+        "SolidRate.Shape",
+        "SolidRate.Valid",
+        "SolidRate.shapes",
+        "SolidRate.shapes_count",
+        "SolidRate.shapes_spec",
+        "SolidRate.solid_mono"
+      ]
+    },
+    {
+      "id": "SolidRate.solid_limit",
+      "kind": "theorem",
+      "statement": "Tendsto SolidRate.rate atTop (𝓝 SolidRate.C)",
+      "deps": [
+        "SolidRate.C",
+        "SolidRate.approx_upper",
+        "SolidRate.rate",
+        "SolidRate.rate_low"
+      ]
+    },
+    {
+      "id": "SolidRate.solid_mono",
+      "kind": "theorem",
+      "statement": "Monotone solidPartitions",
+      "deps": [
+        "SolidRate.Four",
+        "SolidRate.Quad",
+        "SolidRate.Shape",
+        "SolidRate.Valid",
+        "SolidRate.nextCell",
+        "SolidRate.next_inj",
+        "SolidRate.next_not_mem",
+        "SolidRate.next_valid",
+        "SolidRate.shapes",
+        "SolidRate.shapes_count",
+        "SolidRate.shapes_spec"
+      ]
+    },
+    {
+      "id": "SolidRate.solid_pos",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), 0 < solidPartitions n",
+      "deps": [
+        "SolidRate.Four",
+        "SolidRate.Quad",
+        "SolidRate.Shape",
+        "SolidRate.Valid",
+        "SolidRate.shapes",
+        "SolidRate.shapes_count",
+        "SolidRate.shapes_spec",
+        "SolidRate.solid_mono"
+      ]
+    },
+    {
+      "id": "SolidRate.sorted_mem",
+      "kind": "theorem",
+      "statement": "∀ {I : SolidRate.Shape},\n  SolidRate.Valid I →\n    ∀ {x : SolidRate.Quad},\n      x ∈ I →\n        ∀ {T : ℕ},\n          0 < T →\n            ∀ {p : SolidRate.Perm},\n              x (p 3) ≤ x (p 2) →\n                x (p 2) ≤ x (p 0) → T ≤ x (p 1) → ∀ {W : ℕ}, #I ≤ W → (x (p 2), x (p 3)) ∈ SolidRate.rays (W / T)",
+      "deps": [
+        "SolidRate.Four",
+        "SolidRate.Pair",
+        "SolidRate.Perm",
+        "SolidRate.Quad",
+        "SolidRate.Shape",
+        "SolidRate.Valid",
+        "SolidRate.box_bound",
+        "SolidRate.ray_mem",
+        "SolidRate.rays"
+      ]
+    },
+    {
+      "id": "SolidRate.sorted_quad",
+      "kind": "theorem",
+      "statement": "∀ (x : SolidRate.Quad),\n  ∃ p, x (p 3) ≤ x (p 2) ∧ x (p 2) ≤ x (p 0) ∧ x (p 0) ≤ x (p 1) ∧ ∀ (i : SolidRate.Four), x i ≤ x (p 1)",
+      "deps": [
+        "SolidRate.Four",
+        "SolidRate.Perm",
+        "SolidRate.Quad"
+      ]
+    },
+    {
+      "id": "SolidRate.span",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "SolidRate.span_est",
+      "kind": "theorem",
+      "statement": "∀ {A : ℕ} {x : ℝ},\n  0 < x → ↑A ≤ x ^ 3 → ∀ (u : ℕ), ↑(SolidRate.span A u) ≤ 4 * x ^ 3 * (1 / (x + ↑u) - 1 / (x + (↑u + 1)))",
+      "deps": [
+        "SolidRate.span"
+      ]
+    },
+    {
+      "id": "SolidRate.split_average",
+      "kind": "theorem",
+      "statement": "∀ (H : SolidRate.Pt → ℝ) (a : SolidRate.Pt) (m n : ℕ),\n  (univ.expect fun x => SolidRate.average H (a + n • SolidRate.val x) n) = SolidRate.average H a (m * n)",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.Pt",
+        "SolidRate.average",
+        "SolidRate.grid",
+        "SolidRate.mean_join",
+        "SolidRate.val",
+        "SolidRate.val_grid"
+      ]
+    },
+    {
+      "id": "SolidRate.split_grad",
+      "kind": "theorem",
+      "statement": "∀ (H : SolidRate.Pt → ℝ) (a : SolidRate.Pt) (m n : ℕ) (i : SolidRate.Axis),\n  (univ.expect fun x => SolidRate.grad H (a + n • SolidRate.val x) n i) = SolidRate.grad H a (m * n) i",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.Pt",
+        "SolidRate.delta",
+        "SolidRate.grad",
+        "SolidRate.split_average",
+        "SolidRate.val"
+      ]
+    },
+    {
+      "id": "SolidRate.stack",
+      "kind": "def",
+      "statement": "SolidRate.Perm → ℕ → SolidRate.Pt → SolidRate.Quad",
+      "deps": [
+        "SolidRate.Four",
+        "SolidRate.Perm",
+        "SolidRate.Pt",
+        "SolidRate.Quad"
+      ]
+    },
+    {
+      "id": "SolidRate.stack_apply",
+      "kind": "theorem",
+      "statement": "∀ (p : SolidRate.Perm) (r : ℕ) (z : SolidRate.Pt) (i : SolidRate.Four), SolidRate.stack p r z (p i) = Fin.cons r z i",
+      "deps": [
+        "SolidRate.Four",
+        "SolidRate.Perm",
+        "SolidRate.Pt",
+        "SolidRate.stack"
+      ]
+    },
+    {
+      "id": "SolidRate.stack_key",
+      "kind": "theorem",
+      "statement": "∀ (p : SolidRate.Perm) (x : SolidRate.Quad), SolidRate.stack p (x (p 0)) (SolidRate.key p x) = x",
+      "deps": [
+        "SolidRate.Four",
+        "SolidRate.Perm",
+        "SolidRate.Quad",
+        "SolidRate.key",
+        "SolidRate.stack",
+        "SolidRate.stack_apply"
+      ]
+    },
+    {
+      "id": "SolidRate.stack_mono",
+      "kind": "theorem",
+      "statement": "∀ (p : SolidRate.Perm) {r s : ℕ} {z w : SolidRate.Pt}, r ≤ s → z ≤ w → SolidRate.stack p r z ≤ SolidRate.stack p s w",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Four",
+        "SolidRate.Perm",
+        "SolidRate.Pt",
+        "SolidRate.Quad",
+        "SolidRate.stack"
+      ]
+    },
+    {
+      "id": "SolidRate.stage",
+      "kind": "theorem",
+      "statement": "∀ {η ε σ : ℝ} (c : SolidRate.Params ε σ) {s B N K n : ℕ},\n  0 < η →\n    0 < s →\n      B = s ^ 3 →\n        0 < K →\n          N = c.d ^ c.J * K →\n            n ≤ N ^ 4 →\n              44 * ε * ↑B ^ 4 = η →\n                σ * ↑B ^ 3 = η →\n                  1728 ≤ η * ↑s →\n                    0 < ε →\n                      3 * c.U + 2 ≤ ε * ↑K →\n                        ↑(Fintype.card (SolidRate.Slot c.d c.J)) * 4 * ↑B ≤ η * ↑K →\n                          Real.log ↑(solidPartitions n) ≤ (SolidRate.C * (1 + η) ^ 3 + 3 * η) * ↑N ^ 3",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.C",
+        "SolidRate.Core",
+        "SolidRate.Cube",
+        "SolidRate.Height",
+        "SolidRate.Packet",
+        "SolidRate.Packet.family",
+        "SolidRate.Params",
+        "SolidRate.Params.J",
+        "SolidRate.Params.U",
+        "SolidRate.Params.d",
+        "SolidRate.Params.hU",
+        "SolidRate.Params.make_packet",
+        "SolidRate.Params.nzd",
+        "SolidRate.Slot",
+        "SolidRate.core_family",
+        "SolidRate.fineCost",
+        "SolidRate.fine_bound",
+        "SolidRate.packet_log"
+      ]
+    },
+    {
+      "id": "SolidRate.stages",
+      "kind": "theorem",
+      "statement": "∀ {η : ℝ},\n  0 < η →\n    ∃ D,\n      0 < D ∧\n        ∀ᶠ (K : ℕ) in atTop,\n          ∀ n ≤ (D * K) ^ 4, Real.log ↑(solidPartitions n) ≤ (SolidRate.C * (1 + η) ^ 3 + 3 * η) * ↑(D * K) ^ 3",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.C",
+        "SolidRate.Cube",
+        "SolidRate.Params",
+        "SolidRate.Params.J",
+        "SolidRate.Params.U",
+        "SolidRate.Params.d",
+        "SolidRate.Params.exists",
+        "SolidRate.Params.nzd",
+        "SolidRate.Slot",
+        "SolidRate.stage"
+      ]
+    },
+    {
+      "id": "SolidRate.stairs",
+      "kind": "def",
+      "statement": "ℕ → SolidRate.Pt → ℤ",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Pt"
+      ]
+    },
+    {
+      "id": "SolidRate.stairs_bounds",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {x : SolidRate.Pt}, SolidRate.Below x n → 0 ≤ SolidRate.stairs n x ∧ SolidRate.stairs n x ≤ 3 * ↑n",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Below",
+        "SolidRate.Pt",
+        "SolidRate.stairs"
+      ]
+    },
+    {
+      "id": "SolidRate.stairs_drop",
+      "kind": "theorem",
+      "statement": "∀ {x y : SolidRate.Pt} (n : ℕ), x ≤ y → x ≠ y → SolidRate.stairs n y + 1 ≤ SolidRate.stairs n x",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Pt",
+        "SolidRate.stairs"
+      ]
+    },
+    {
+      "id": "SolidRate.stairs_mono",
+      "kind": "theorem",
+      "statement": "∀ {x y : SolidRate.Pt} (n : ℕ), x ≤ y → SolidRate.stairs n y ≤ SolidRate.stairs n x",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Pt",
+        "SolidRate.stairs"
+      ]
+    },
+    {
+      "id": "SolidRate.strip",
+      "kind": "def",
+      "statement": "SolidRate.Shape → SolidRate.Perm → SolidRate.Pair → ℕ → ℕ → ℕ",
+      "deps": [
+        "SolidRate.Pair",
+        "SolidRate.Perm",
+        "SolidRate.Shape",
+        "SolidRate.addr",
+        "SolidRate.col"
+      ]
+    },
+    {
+      "id": "SolidRate.strip_anti",
+      "kind": "theorem",
+      "statement": "∀ {I : SolidRate.Shape},\n  SolidRate.Valid I → ∀ (p : SolidRate.Perm) (v : SolidRate.Pair) (T : ℕ), Antitone (SolidRate.strip I p v T)",
+      "deps": [
+        "SolidRate.Pair",
+        "SolidRate.Perm",
+        "SolidRate.Shape",
+        "SolidRate.Valid",
+        "SolidRate.addr",
+        "SolidRate.addr_mono",
+        "SolidRate.col",
+        "SolidRate.col_anti",
+        "SolidRate.strip"
+      ]
+    },
+    {
+      "id": "SolidRate.sum_diff",
+      "kind": "theorem",
+      "statement": "∀ {I : SolidRate.Shape},\n  SolidRate.Valid I →\n    ∀ (p : SolidRate.Perm) (v : SolidRate.Pair) (T n : ℕ),\n      ∑ k ∈ range n, SolidRate.diff I p v T k = SolidRate.strip I p v T 0 - SolidRate.strip I p v T n",
+      "deps": [
+        "SolidRate.Pair",
+        "SolidRate.Perm",
+        "SolidRate.Shape",
+        "SolidRate.Valid",
+        "SolidRate.diff",
+        "SolidRate.strip",
+        "SolidRate.strip_anti"
+      ]
+    },
+    {
+      "id": "SolidRate.total",
+      "kind": "def",
+      "statement": "SolidRate.Height → Option SolidRate.Axis → SolidRate.Pt → ℕ → ℕ",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.Height",
+        "SolidRate.Pt",
+        "SolidRate.component",
+        "SolidRate.val"
+      ]
+    },
+    {
+      "id": "SolidRate.total_avg",
+      "kind": "theorem",
+      "statement": "∀ (H : SolidRate.Height) (a : SolidRate.Pt) (l : ℕ),\n  SolidRate.average (SolidRate.realH H) a l = ↑(SolidRate.total H none a l) / ↑(Fintype.card (SolidRate.Cube l))",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.Height",
+        "SolidRate.Pt",
+        "SolidRate.average",
+        "SolidRate.component",
+        "SolidRate.realH",
+        "SolidRate.total",
+        "SolidRate.val"
+      ]
+    },
+    {
+      "id": "SolidRate.total_bound",
+      "kind": "theorem",
+      "statement": "∀ {M W : ℕ} {H : SolidRate.Height},\n  SolidRate.Core M W H →\n    ∀ (o : Option SolidRate.Axis) (a : SolidRate.Pt) {l : ℕ}, l ≤ M → SolidRate.total H o a l ≤ M ^ 4",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Below",
+        "SolidRate.Core",
+        "SolidRate.Cube",
+        "SolidRate.Height",
+        "SolidRate.Pt",
+        "SolidRate.card_cube",
+        "SolidRate.component",
+        "SolidRate.mass",
+        "SolidRate.total",
+        "SolidRate.val"
+      ]
+    },
+    {
+      "id": "SolidRate.total_equal",
+      "kind": "theorem",
+      "statement": "∀ {d J N W : ℕ} [NeZero d] {H K : SolidRate.Height},\n  SolidRate.Core (d ^ J * N) W H →\n    SolidRate.Core (d ^ J * N) W K →\n      SolidRate.label d J N H = SolidRate.label d J N K →\n        ∀ {t : ℕ},\n          t ≤ J →\n            ∀ (q : SolidRate.Cube (d ^ t)) (o : Option SolidRate.Axis),\n              SolidRate.total H o (SolidRate.depth d J N t • SolidRate.val q) (SolidRate.depth d J N t) =\n                SolidRate.total K o (SolidRate.depth d J N t • SolidRate.val q) (SolidRate.depth d J N t)",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Core",
+        "SolidRate.Cube",
+        "SolidRate.Height",
+        "SolidRate.Pt",
+        "SolidRate.Slot",
+        "SolidRate.depth",
+        "SolidRate.depth_mul",
+        "SolidRate.label",
+        "SolidRate.total",
+        "SolidRate.total_bound",
+        "SolidRate.val"
+      ]
+    },
+    {
+      "id": "SolidRate.total_grad",
+      "kind": "theorem",
+      "statement": "∀ (H : SolidRate.Height),\n  Antitone H →\n    ∀ (i : SolidRate.Axis) (a : SolidRate.Pt) (l : ℕ),\n      SolidRate.grad (SolidRate.realH H) a l i = ↑(SolidRate.total H (some i) a l) / ↑(Fintype.card (SolidRate.Cube l))",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.Height",
+        "SolidRate.Pt",
+        "SolidRate.average",
+        "SolidRate.component",
+        "SolidRate.delta",
+        "SolidRate.grad",
+        "SolidRate.realH",
+        "SolidRate.total",
+        "SolidRate.val"
+      ]
+    },
+    {
+      "id": "SolidRate.translate",
+      "kind": "theorem",
+      "statement": "∀ {l : ℕ} (x : SolidRate.Cube l) (i : SolidRate.Axis) (k r : ℕ),\n  Function.update (SolidRate.val x) i k + Pi.single i r = Function.update (SolidRate.val x) i (k + r)",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.Pt",
+        "SolidRate.val"
+      ]
+    },
+    {
+      "id": "SolidRate.trim_tail",
+      "kind": "theorem",
+      "statement": "∀ {N s : ℕ},\n  0 < N →\n    0 < s →\n      ∀ {Z : Finset SolidRate.Shape},\n        Z.Nonempty →\n          (∀ I ∈ Z, SolidRate.Valid I) →\n            (∀ I ∈ Z, #I ≤ N ^ 4) →\n              ∃ Y,\n                Y.Nonempty ∧\n                  Y ⊆ Z ∧ SolidRate.agreeBeyond (s ^ 3 * N) Y ∧ Real.log ↑(#Z) ≤ Real.log ↑(#Y) + 1728 * ↑N ^ 3 / ↑s",
+      "deps": [
+        "SolidRate.Four",
+        "SolidRate.Index",
+        "SolidRate.Pair",
+        "SolidRate.Perm",
+        "SolidRate.Quad",
+        "SolidRate.Shape",
+        "SolidRate.Valid",
+        "SolidRate.agreeBeyond",
+        "SolidRate.fits",
+        "SolidRate.heavy_class",
+        "SolidRate.log_card_mul",
+        "SolidRate.rays",
+        "SolidRate.rec_equal",
+        "SolidRate.record",
+        "SolidRate.slab_entropy"
+      ]
+    },
+    {
+      "id": "SolidRate.unstable_cost",
+      "kind": "theorem",
+      "statement": "∀ {P : Type} [inst : Fintype P] [Nonempty P] {u : SolidRate.Slope} {v : P → SolidRate.Slope},\n  (∀ (i : Fin 3), 0 ≤ u i) →\n    (∀ (p : P) (i : Fin 3), 0 ≤ v p i) →\n      (∀ (i : Fin 3), (univ.expect fun p => v p i) = u i) →\n        ∀ {U γ : ℝ},\n          0 < U →\n            0 < γ →\n              ∀ [inst_2 : Decidable (SolidRate.Stable U γ u v)],\n                (if SolidRate.Stable U γ u v then 0 else 1) ≤\n                  (∑ i, u i) / U + SolidRate.loss u v / SolidRate.penalty P U γ",
+      "deps": [
+        "SolidRate.Slope",
+        "SolidRate.Stable",
+        "SolidRate.bad_defect",
+        "SolidRate.defect",
+        "SolidRate.defect_nonneg",
+        "SolidRate.loss",
+        "SolidRate.penalty",
+        "SolidRate.penalty_pos"
+      ]
+    },
+    {
+      "id": "SolidRate.val",
+      "kind": "def",
+      "statement": "{m : ℕ} → SolidRate.Cube m → SolidRate.Pt",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.Pt"
+      ]
+    },
+    {
+      "id": "SolidRate.val_block",
+      "kind": "theorem",
+      "statement": "∀ {m T L : ℕ} (q : SolidRate.Cube m) (i : SolidRate.Cube T) (u : SolidRate.Cube L),\n  SolidRate.val (SolidRate.block q i u) = (T * L) • SolidRate.val q + (L • SolidRate.val i + SolidRate.val u)",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.Pt",
+        "SolidRate.block",
+        "SolidRate.grid",
+        "SolidRate.val",
+        "SolidRate.val_grid"
+      ]
+    },
+    {
+      "id": "SolidRate.val_grid",
+      "kind": "theorem",
+      "statement": "∀ {m n : ℕ} (x : SolidRate.Cube m) (y : SolidRate.Cube n),\n  SolidRate.val ((SolidRate.grid m n) (x, y)) = n • SolidRate.val x + SolidRate.val y",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.Pt",
+        "SolidRate.grid",
+        "SolidRate.val"
+      ]
+    },
+    {
+      "id": "SolidRate.val_gridTo",
+      "kind": "theorem",
+      "statement": "∀ {m n c : ℕ} (h : c = m * n) (x : SolidRate.Cube m) (y : SolidRate.Cube n),\n  SolidRate.val ((SolidRate.gridTo m n c h) (x, y)) = n • SolidRate.val x + SolidRate.val y",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.Pt",
+        "SolidRate.gridTo",
+        "SolidRate.val",
+        "SolidRate.val_grid"
+      ]
+    },
+    {
+      "id": "SolidRate.val_inj",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {x y : SolidRate.Cube n}, SolidRate.val x = SolidRate.val y → x = y",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.Pt",
+        "SolidRate.val"
+      ]
+    },
+    {
+      "id": "SolidRate.val_update",
+      "kind": "theorem",
+      "statement": "∀ {l : ℕ} (x : SolidRate.Cube l) (i : SolidRate.Axis) (k : Fin l),\n  SolidRate.val (Function.update x i k) = Function.update (SolidRate.val x) i ↑k",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.Pt",
+        "SolidRate.val"
+      ]
+    },
+    {
+      "id": "SolidRate.wall",
+      "kind": "def",
+      "statement": "(R : ℕ) → SolidRate.Axis → Fin R → Finset (SolidRate.Cube R)",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube"
+      ]
+    },
+    {
+      "id": "SolidRate.wall_size",
+      "kind": "theorem",
+      "statement": "∀ {R : ℕ} [NeZero R] (i : SolidRate.Axis) (a : Fin R), #(SolidRate.wall R i a) = R ^ 2",
+      "deps": [
+        "SolidRate.Axis",
+        "SolidRate.Cube",
+        "SolidRate.axis_mean",
+        "SolidRate.card_cube",
+        "SolidRate.wall"
+      ]
+    }
+  ],
+  "premises": [
+    "Add",
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCancelMonoid.toAddRightCancelMonoid",
+    "AddCommGroup.toAddCancelCommMonoid",
+    "AddCommGroup.toAddCommMonoid",
+    "AddCommGroup.toAddGroup",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommGroupWithOne.toAddGroupWithOne",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid.toAddCommSemigroup",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddCommMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.addLeftReflectLE_of_addLeftMono",
+    "AddGroup.existsAddOfLE",
+    "AddGroup.toAddCancelMonoid",
+    "AddGroup.toSubNegMonoid",
+    "AddGroup.toSubtractionMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddGroupWithOne.toIntCast",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoid.toNSMul",
+    "AddMonoidWithOne",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddRightCancelMonoid.toAddRightCancelSemigroup",
+    "AddRightCancelSemigroup.toIsRightCancelAdd",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "Algebra.toModule",
+    "Algebra.to_smulCommClass",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Antitone",
+    "Asymptotics.IsLittleO.tendsto_div_nhds_zero",
+    "Bool",
+    "Bool.false",
+    "Bool.true",
+    "BoundedGENhdsClass.of_closedIicTopology",
+    "CharP.cast_eq_zero",
+    "CharP.ofCharZero",
+    "CharZero",
+    "Classical.byContradiction",
+    "Classical.propDecidable",
+    "CommGroupWithZero",
+    "CommGroupWithZero.toDivisionCommMonoid",
+    "CommGroupWithZero.toGroupWithZero",
+    "CommMagma.toMul",
+    "CommMonoid.toMonoid",
+    "CommRing.toNonAssocCommRing",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemiring.toCommMonoid",
+    "CommSemiring.toNonUnitalCommSemiring",
+    "CommSemiring.toSemiring",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "Continuous",
+    "Continuous.comp'",
+    "Continuous.const_add",
+    "Continuous.const_mul",
+    "Continuous.fun_pow",
+    "Continuous.prodMk",
+    "Continuous.tendsto",
+    "ContinuousAt",
+    "ContinuousAt.tendsto",
+    "Convex",
+    "DFunLike.coe",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.casesOn",
+    "Decidable.decide",
+    "Distrib.leftDistribClass",
+    "Distrib.rightDistribClass",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DistribMulAction.toMulAction",
+    "DistribSMul.toSMulZeroClass",
+    "DivInvMonoid.toDiv",
+    "DivInvMonoid.toInv",
+    "DivInvMonoid.toMonoid",
+    "DivInvOneMonoid.toInvOneClass",
+    "DivisionCommMonoid.toDivisionMonoid",
+    "DivisionMonoid.toDivInvMonoid",
+    "DivisionMonoid.toDivInvOneMonoid",
+    "DivisionRing.toDivInvMonoid",
+    "DivisionRing.toDivisionSemiring",
+    "DivisionRing.toRatAlgebra",
+    "DivisionRing.toRing",
+    "DivisionSemiring.toGroupWithZero",
+    "DivisionSemiring.toNNRatAlgebra",
+    "DivisionSemiring.toSemiring",
+    "EmbeddingLike.apply_eq_iff_eq._simp_1",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.ge",
+    "Eq.le",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Equiv",
+    "Equiv.Perm",
+    "Equiv.Perm.instOne",
+    "Equiv.arrowProdEquivProdArrow",
+    "Equiv.instEquivLike",
+    "Equiv.instFintype",
+    "Equiv.mk",
+    "Equiv.piCongrRight",
+    "Equiv.prodCongr",
+    "Equiv.prod_comp",
+    "Equiv.refl",
+    "Equiv.sum_comp",
+    "Equiv.surjective",
+    "Equiv.swap",
+    "Equiv.swap_apply_left",
+    "Equiv.swap_apply_right",
+    "Equiv.symm",
+    "Equiv.symm_apply_apply",
+    "Equiv.trans",
+    "EquivLike.toEmbeddingLike",
+    "EquivLike.toFunLike",
+    "EuclideanDomain.toMulDivCancelClass",
+    "Even.pow_nonneg",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Field.toCommRing",
+    "Field.toDivisionRing",
+    "Field.toEuclideanDomain",
+    "Field.toSemifield",
+    "Filter",
+    "Filter.Eventually",
+    "Filter.Eventually.and",
+    "Filter.Eventually.exists",
+    "Filter.Eventually.mono",
+    "Filter.Eventually.of_forall",
+    "Filter.EventuallyEq",
+    "Filter.IsBoundedUnder",
+    "Filter.IsCoboundedUnder",
+    "Filter.Tendsto",
+    "Filter.Tendsto.add",
+    "Filter.Tendsto.comp",
+    "Filter.Tendsto.congr",
+    "Filter.Tendsto.congr'",
+    "Filter.Tendsto.const_div_atTop",
+    "Filter.Tendsto.const_mul",
+    "Filter.Tendsto.const_mul_atTop",
+    "Filter.Tendsto.eventually",
+    "Filter.Tendsto.isBoundedUnder_ge",
+    "Filter.Tendsto.liminf_eq",
+    "Filter.Tendsto.mono_left",
+    "Filter.Tendsto.mul",
+    "Filter.Tendsto.mul_const",
+    "Filter.Tendsto.pow",
+    "Filter.Tendsto.sub",
+    "Filter.atTop",
+    "Filter.atTop_neBot",
+    "Filter.eventually_atTop",
+    "Filter.eventually_ge_atTop",
+    "Filter.eventually_gt_atTop",
+    "Filter.eventually_lt_of_lt_liminf",
+    "Filter.isBoundedUnder_of_eventually_ge",
+    "Filter.isCoboundedUnder_ge_of_eventually_le",
+    "Filter.liminf",
+    "Filter.liminf_le_liminf",
+    "Filter.mp_mem",
+    "Filter.tendsto_atTop",
+    "Filter.tendsto_pow_atTop",
+    "Filter.univ_mem'",
+    "Fin",
+    "Fin.cases",
+    "Fin.cons",
+    "Fin.cons_le_cons",
+    "Fin.cons_succ",
+    "Fin.cons_zero",
+    "Fin.decLe",
+    "Fin.ext",
+    "Fin.fintype",
+    "Fin.instCommMonoid",
+    "Fin.instInhabited",
+    "Fin.instNeZeroHAddNatOfNat_mathlib_1",
+    "Fin.instNonUnitalCommRing",
+    "Fin.instOfNat",
+    "Fin.instPartialOrder",
+    "Fin.isEmpty'",
+    "Fin.isLt",
+    "Fin.mk",
+    "Fin.mk.congr_simp",
+    "Fin.prod_univ_succ",
+    "Fin.succ",
+    "Fin.sum_univ_eq_sum_range",
+    "Fin.val",
+    "Fin.zero_le",
+    "Finset",
+    "Finset.Iic",
+    "Finset.Nonempty",
+    "Finset.Nonempty.card_pos",
+    "Finset.Subset.rfl",
+    "Finset.Subset.trans",
+    "Finset.Subtype.fintype",
+    "Finset.abs_sum_le_sum_abs",
+    "Finset.attach",
+    "Finset.biUnion",
+    "Finset.card",
+    "Finset.card_biUnion_le",
+    "Finset.card_empty",
+    "Finset.card_filter_le",
+    "Finset.card_image_le",
+    "Finset.card_image_of_injOn",
+    "Finset.card_image_of_injective",
+    "Finset.card_insert_of_notMem",
+    "Finset.card_le_card",
+    "Finset.card_le_card_of_injOn",
+    "Finset.card_pos",
+    "Finset.card_product",
+    "Finset.card_range",
+    "Finset.card_union_le",
+    "Finset.card_univ",
+    "Finset.coe_empty",
+    "Finset.coe_filter",
+    "Finset.decidableEq",
+    "Finset.decidableMem",
+    "Finset.erase",
+    "Finset.erase_insert",
+    "Finset.exists_max_image",
+    "Finset.expect",
+    "Finset.expect_add_distrib",
+    "Finset.expect_congr",
+    "Finset.expect_div",
+    "Finset.expect_le",
+    "Finset.expect_le_expect",
+    "Finset.expect_nonneg",
+    "Finset.expect_product",
+    "Finset.expect_sub_distrib",
+    "Finset.expect_sum_comm",
+    "Finset.ext",
+    "Finset.filter",
+    "Finset.filter_subset",
+    "Finset.filter_true_of_mem",
+    "Finset.fintype",
+    "Finset.image",
+    "Finset.image_injective",
+    "Finset.image_nonempty",
+    "Finset.instEmptyCollection",
+    "Finset.instInsert",
+    "Finset.instPartialOrder",
+    "Finset.instSProd",
+    "Finset.instSetLike",
+    "Finset.instUnion",
+    "Finset.le_expect",
+    "Finset.mem_Iic",
+    "Finset.mem_biUnion",
+    "Finset.mem_filter",
+    "Finset.mem_filter._simp_1",
+    "Finset.mem_image",
+    "Finset.mem_image_of_mem",
+    "Finset.mem_insert",
+    "Finset.mem_insert_self",
+    "Finset.mem_product._simp_1",
+    "Finset.mem_range",
+    "Finset.mem_union._simp_1",
+    "Finset.mem_univ",
+    "Finset.mem_univ._simp_1",
+    "Finset.mul_expect",
+    "Finset.mul_sum",
+    "Finset.nonempty_range_add_one",
+    "Finset.nonempty_range_iff",
+    "Finset.nonempty_range_iff._simp_1",
+    "Finset.prod",
+    "Finset.prod_congr",
+    "Finset.prod_const",
+    "Finset.prod_le_prod",
+    "Finset.prod_pos",
+    "Finset.prod_pow_eq_pow_sum",
+    "Finset.prod_univ_sum",
+    "Finset.range",
+    "Finset.single_le_sum",
+    "Finset.subset_univ",
+    "Finset.sum",
+    "Finset.sum_add_distrib",
+    "Finset.sum_attach",
+    "Finset.sum_boole",
+    "Finset.sum_card_fiberwise_eq_card_filter",
+    "Finset.sum_congr",
+    "Finset.sum_const",
+    "Finset.sum_const_zero",
+    "Finset.sum_eq_single",
+    "Finset.sum_image",
+    "Finset.sum_ite_eq'",
+    "Finset.sum_le_sum",
+    "Finset.sum_le_sum_of_subset",
+    "Finset.sum_le_sum_of_subset_of_nonneg",
+    "Finset.sum_lt_sum",
+    "Finset.sum_lt_sum_of_nonempty",
+    "Finset.sum_nonneg",
+    "Finset.sum_pos",
+    "Finset.sum_product",
+    "Finset.sum_range_sub",
+    "Finset.sum_range_sub'",
+    "Finset.sum_range_succ",
+    "Finset.sum_sub_distrib",
+    "Finset.univ",
+    "Finset.univ_nonempty",
+    "Finset.univ_product_univ",
+    "Fintype",
+    "Fintype.card",
+    "Fintype.card_coe",
+    "Fintype.card_fin",
+    "Fintype.card_fun",
+    "Fintype.card_mul_expect",
+    "Fintype.card_pi",
+    "Fintype.card_pos",
+    "Fintype.card_prod",
+    "Fintype.complete",
+    "Fintype.decidablePiFintype",
+    "Fintype.elems",
+    "Fintype.expect_const",
+    "Fintype.expect_eq_sum_div_card",
+    "Fintype.expect_equiv",
+    "Fintype.mem_piFinset",
+    "Fintype.piFinset",
+    "Fintype.prod_empty",
+    "Fintype.sum_prod_type",
+    "FloorRing.toFloorSemiring",
+    "FloorSemiring.instCharZero",
+    "Function.Injective",
+    "Function.Injective.comp",
+    "Function.Injective.injOn",
+    "Function.comp",
+    "Function.update",
+    "Function.update_congr",
+    "Function.update_eq_self",
+    "Function.update_idem",
+    "Function.update_of_ne",
+    "Function.update_self",
+    "GE.ge",
+    "GT.gt",
+    "GroupWithZero",
+    "GroupWithZero.toDivInvMonoid",
+    "GroupWithZero.toDivisionMonoid",
+    "GroupWithZero.toMonoidWithZero",
+    "GroupWithZero.toNontrivial",
+    "HAdd.hAdd",
+    "HDiv",
+    "HDiv.hDiv",
+    "HEq",
+    "HEq.refl",
+    "HMul",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSMul.hSMul",
+    "HSub.hSub",
+    "HasDistribNeg.toInvolutiveNeg",
+    "HasSolidNorm.orderClosedTopology",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.rfl",
+    "Insert.insert",
+    "Int",
+    "Int.add_one_le_iff",
+    "Int.add_one_le_of_lt",
+    "Int.cast",
+    "Int.cast_abs._simp_1",
+    "Int.cast_add",
+    "Int.cast_add._simp_1",
+    "Int.cast_le._simp_1",
+    "Int.cast_mul",
+    "Int.cast_natCast",
+    "Int.cast_ofNat",
+    "Int.cast_sub._simp_1",
+    "Int.decLe",
+    "Int.decLt",
+    "Int.floor",
+    "Int.floor_le",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddCommMonoid",
+    "Int.instAddCommSemigroup",
+    "Int.instAddGroup",
+    "Int.instAddLeftMono",
+    "Int.instAddMonoid",
+    "Int.instCharZero",
+    "Int.instCommRing",
+    "Int.instCommSemiring",
+    "Int.instConditionallyCompleteLinearOrder",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instIsOrderedAddMonoid",
+    "Int.instIsStrictOrderedRing",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instLinearOrder",
+    "Int.instMax",
+    "Int.instMul",
+    "Int.instNegInt",
+    "Int.instNontrivial",
+    "Int.instRing",
+    "Int.instSemiring",
+    "Int.instStarOrderedRing",
+    "Int.instStarRing",
+    "Int.instSub",
+    "Int.instZeroLEOneClass",
+    "Int.lt_floor_add_one",
+    "Int.lt_mul_ediv_self_add",
+    "Int.max_def",
+    "Int.mul",
+    "Int.mul_ediv_self_le",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.ofNat_inj",
+    "Int.ofNat_le",
+    "Int.ofNat_le._simp_2",
+    "Int.ofNat_lt",
+    "Int.ofNat_lt._simp_2",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "Int.toNat",
+    "Int.toNat_eq_max",
+    "Int.toNat_of_nonneg",
+    "Inv.inv",
+    "InvImage",
+    "InvOneClass.toInv",
+    "InvOneClass.toOne",
+    "InvolutiveNeg.toNeg",
+    "IsCancelMulZero.toIsLeftCancelMulZero",
+    "IsEmpty.forall_iff._simp_1",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsLeftCancelAdd.addLeftStrictMono_of_addLeftMono",
+    "IsLowerSet",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsOrderedCancelAddMonoid.toAddLeftReflectLE",
+    "IsOrderedCancelAddMonoid.toIsOrderedAddMonoid",
+    "IsOrderedModule.toPosSMulMono",
+    "IsOrderedRing.toMulPosMono",
+    "IsOrderedRing.toPosMulMono",
+    "IsOrderedRing.toZeroLEOneClass",
+    "IsRightCancelAdd",
+    "IsRightCancelAdd.addRightReflectLE_of_addRightReflectLT",
+    "IsRightCancelAdd.addRightStrictMono_of_addRightMono",
+    "IsScalarTower.nnrat",
+    "IsScalarTower.right",
+    "IsSemitopologicalRing.toIsSemitopologicalSemiring",
+    "IsSemitopologicalSemiring.toContinuousAdd",
+    "IsSemitopologicalSemiring.toSeparatelyContinuousMul",
+    "IsStrictOrderedRing.toIsOrderedCancelAddMonoid",
+    "IsStrictOrderedRing.toIsOrderedRing",
+    "IsStrictOrderedRing.toMulPosStrictMono",
+    "IsStrictOrderedRing.toPosMulStrictMono",
+    "IsStrictOrderedRing.toZeroLEOneClass",
+    "IsTopologicalAddGroup.to_continuousSub",
+    "IsTopologicalRing.toIsSemitopologicalRing",
+    "IsTopologicalRing.toIsTopologicalSemiring",
+    "IsTopologicalSemiring.toContinuousMul",
+    "LE.le",
+    "LE.le.eq_or_lt",
+    "LE.le.trans",
+    "LE.le.trans_eq",
+    "LE.le.trans_lt",
+    "LT.lt",
+    "LT.lt.le",
+    "LT.lt.ne'",
+    "LT.lt.not_ge",
+    "LT.lt.trans",
+    "LT.lt.trans_eq",
+    "LT.lt.trans_le",
+    "Lattice.toSemilatticeInf",
+    "Lattice.toSemilatticeSup",
+    "Lean.Data.AC.Context.eq_of_norm",
+    "Lean.Data.AC.Context.mk",
+    "Lean.Data.AC.Expr.op",
+    "Lean.Data.AC.Expr.var",
+    "Lean.Data.AC.Variable",
+    "Lean.Data.AC.Variable.mk",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.and_or_not_and_not_of_iff",
+    "Lean.Omega.Decidable.or_not_not_of_not_and",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.lt_of_not_le",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.ite_disjunction",
+    "Lean.Omega.tidy_sat",
+    "LinearOrder.toMin",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "LinearOrderedCommMonoidWithZero.toPosMulStrictMono",
+    "LinearOrderedSemiField.toDenselyOrdered",
+    "List",
+    "List.Mem",
+    "List.Mem.casesOn",
+    "List.Mem.head",
+    "List.Mem.tail",
+    "List.cons",
+    "List.cons.noConfusion",
+    "List.ctorIdx",
+    "List.decidableBAll",
+    "List.finRange",
+    "List.nil",
+    "LocallyFiniteOrder.toLocallyFiniteOrderBot",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_isRat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNNRat.den_nz",
+    "Mathlib.Meta.NormNum.IsNNRat.of_raw",
+    "Mathlib.Meta.NormNum.IsNNRat.to_eq",
+    "Mathlib.Meta.NormNum.IsNNRat.to_isNat",
+    "Mathlib.Meta.NormNum.IsNNRat.to_isRat",
+    "Mathlib.Meta.NormNum.IsNNRat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.raw_refl",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_isNNRat",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit0",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit1",
+    "Mathlib.Meta.NormNum.IsNatPowT.run",
+    "Mathlib.Meta.NormNum.IsRat.den_nz",
+    "Mathlib.Meta.NormNum.IsRat.of_raw",
+    "Mathlib.Meta.NormNum.IsRat.to_isInt",
+    "Mathlib.Meta.NormNum.IsRat.to_isNNRat",
+    "Mathlib.Meta.NormNum.IsRat.to_raw_eq",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne'",
+    "Mathlib.Meta.NormNum.instAtLeastTwo",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isNNRat_add",
+    "Mathlib.Meta.NormNum.isNNRat_div",
+    "Mathlib.Meta.NormNum.isNNRat_eq_true",
+    "Mathlib.Meta.NormNum.isNNRat_inv_pos",
+    "Mathlib.Meta.NormNum.isNNRat_lt_true",
+    "Mathlib.Meta.NormNum.isNNRat_mul",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_eq_false",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_le_true",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_natCast",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.NormNum.isNat_pow",
+    "Mathlib.Meta.NormNum.isRat_add",
+    "Mathlib.Meta.NormNum.isRat_le_true",
+    "Mathlib.Meta.NormNum.isRat_mul",
+    "Mathlib.Meta.NormNum.isRat_neg",
+    "Mathlib.Meta.NormNum.isRat_sub",
+    "Mathlib.Meta.NormNum.one_natPow",
+    "Mathlib.Meta.Positivity.div_nonneg_of_nonneg_of_pos",
+    "Mathlib.Meta.Positivity.nat_ceil_pos",
+    "Mathlib.Meta.Positivity.pos_of_isNat",
+    "Mathlib.Tactic.CancelDenoms.add_subst",
+    "Mathlib.Tactic.CancelDenoms.derive_trans",
+    "Mathlib.Tactic.CancelDenoms.div_subst",
+    "Mathlib.Tactic.CancelDenoms.mul_subst",
+    "Mathlib.Tactic.CancelDenoms.neg_subst",
+    "Mathlib.Tactic.CancelDenoms.pow_subst",
+    "Mathlib.Tactic.CancelDenoms.sub_subst",
+    "Mathlib.Tactic.FieldSimp.NF.atom_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.cons",
+    "Mathlib.Tactic.FieldSimp.NF.cons_eq_div_of_eq_div",
+    "Mathlib.Tactic.FieldSimp.NF.cons_ne_zero",
+    "Mathlib.Tactic.FieldSimp.NF.cons_pos",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval₁",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval₂",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval₃",
+    "Mathlib.Tactic.FieldSimp.NF.eval",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_mul_eval",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_mul_eval_cons_neg",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_of_pow_eq_zero",
+    "Mathlib.Tactic.FieldSimp.NF.eval_mul_eval_cons",
+    "Mathlib.Tactic.FieldSimp.NF.eval_mul_eval_cons_zero",
+    "Mathlib.Tactic.FieldSimp.NF.inv_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₁",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₂",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₃",
+    "Mathlib.Tactic.FieldSimp.NF.one_div_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.one_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.pow_eq_eval",
+    "Mathlib.Tactic.FieldSimp.eq_div_of_eq_one_of_subst",
+    "Mathlib.Tactic.FieldSimp.eq_eq_cancel_eq",
+    "Mathlib.Tactic.FieldSimp.eq_mul_of_eq_eq_eq_mul",
+    "Mathlib.Tactic.FieldSimp.le_eq_cancel_le",
+    "Mathlib.Tactic.FieldSimp.subst_add",
+    "Mathlib.Tactic.FieldSimp.subst_sub",
+    "Mathlib.Tactic.FieldSimp.zpow'",
+    "Mathlib.Tactic.FieldSimp.zpow'_ofNat",
+    "Mathlib.Tactic.FieldSimp.zpow'_one",
+    "Mathlib.Tactic.Linarith.add_lt_of_le_of_neg",
+    "Mathlib.Tactic.Linarith.add_lt_of_neg_of_le",
+    "Mathlib.Tactic.Linarith.add_neg",
+    "Mathlib.Tactic.Linarith.add_nonpos",
+    "Mathlib.Tactic.Linarith.le_of_eq_of_le",
+    "Mathlib.Tactic.Linarith.le_of_le_of_eq",
+    "Mathlib.Tactic.Linarith.lt_irrefl",
+    "Mathlib.Tactic.Linarith.lt_of_lt_of_eq",
+    "Mathlib.Tactic.Linarith.mul_eq",
+    "Mathlib.Tactic.Linarith.mul_neg",
+    "Mathlib.Tactic.Linarith.mul_nonpos",
+    "Mathlib.Tactic.Linarith.natCast_nonneg",
+    "Mathlib.Tactic.Linarith.sub_neg_of_lt",
+    "Mathlib.Tactic.Linarith.sub_nonpos_of_le",
+    "Mathlib.Tactic.Linarith.without_one_mul",
+    "Mathlib.Tactic.Linarith.zero_lt_one",
+    "Mathlib.Tactic.Push.not_and_eq",
+    "Mathlib.Tactic.Push.not_exists._simp_1",
+    "Mathlib.Tactic.Push.not_forall_eq",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.atom_pf'",
+    "Mathlib.Tactic.Ring.Common.coeff_one",
+    "Mathlib.Tactic.Ring.Common.div_congr",
+    "Mathlib.Tactic.Ring.Common.div_pf",
+    "Mathlib.Tactic.Ring.Common.inv_mul",
+    "Mathlib.Tactic.Ring.Common.inv_single",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_bit0",
+    "Mathlib.Tactic.Ring.Common.pow_bit1",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_nat",
+    "Mathlib.Tactic.Ring.Common.pow_one",
+    "Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Matrix.vecCons",
+    "Matrix.vecEmpty",
+    "Max.max",
+    "Membership.mem",
+    "Min.min",
+    "Module.toDistribMulAction",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "Monoid.toSemigroup",
+    "MonoidWithZero.toMonoid",
+    "MonoidWithZero.toMulZeroOneClass",
+    "Monotone",
+    "Mul",
+    "MulAction.toSemigroupAction",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulPosReflectLE.toMulPosReflectLT",
+    "MulPosStrictMono.toMulPosReflectLE",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toMul",
+    "MulZeroClass.toZero",
+    "MulZeroClass.zero_mul",
+    "MulZeroOneClass.toMulOneClass",
+    "MulZeroOneClass.toMulZeroClass",
+    "NNRat",
+    "NNRat.instSemifield",
+    "NNRat.rawCast",
+    "NPow.toPow",
+    "NSMul.toSMul",
+    "Nat",
+    "Nat.AtLeastTwo",
+    "Nat.abs_cast",
+    "Nat.add_eq_zero_iff._simp_1",
+    "Nat.add_le_add_left",
+    "Nat.add_le_add_right",
+    "Nat.add_left_cancel",
+    "Nat.add_left_cancel_iff._simp_1",
+    "Nat.add_mul_div_left",
+    "Nat.add_sub_of_le",
+    "Nat.ble",
+    "Nat.card_Iic",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_add._simp_1",
+    "Nat.cast_eq_zero._simp_1",
+    "Nat.cast_inj._simp_1",
+    "Nat.cast_le",
+    "Nat.cast_le._simp_1",
+    "Nat.cast_lt._simp_1",
+    "Nat.cast_mul",
+    "Nat.cast_mul._simp_1",
+    "Nat.cast_nonneg",
+    "Nat.cast_nonneg'",
+    "Nat.cast_nonneg._simp_1",
+    "Nat.cast_ofNat",
+    "Nat.cast_one",
+    "Nat.cast_pos",
+    "Nat.cast_pos'",
+    "Nat.cast_pow",
+    "Nat.cast_pow._simp_1",
+    "Nat.cast_sub",
+    "Nat.cast_sum",
+    "Nat.cast_sum._simp_1",
+    "Nat.cast_zero",
+    "Nat.ceil",
+    "Nat.ceil_lt_add_one",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableExistsFin",
+    "Nat.decidableExistsLT",
+    "Nat.div_eq_of_lt",
+    "Nat.div_le_div_right",
+    "Nat.div_le_self",
+    "Nat.div_lt_iff_lt_mul",
+    "Nat.div_mul_le_self",
+    "Nat.floor",
+    "Nat.floor_div_natCast",
+    "Nat.floor_le",
+    "Nat.floor_natCast",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAddSemigroup",
+    "Nat.instAssociativeHAdd",
+    "Nat.instAssociativeHMul",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCanonicallyOrderedAdd",
+    "Nat.instCommMonoid",
+    "Nat.instCommSemiring",
+    "Nat.instCommutativeHAdd",
+    "Nat.instCommutativeHMul",
+    "Nat.instDistrib",
+    "Nat.instDiv",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instIsOrderedCancelAddMonoid",
+    "Nat.instIsStrictOrderedRing",
+    "Nat.instLattice",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instLocallyFiniteOrder",
+    "Nat.instMonoid",
+    "Nat.instMonoidWithZero",
+    "Nat.instMulOneClass",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroHPow",
+    "Nat.instNeZeroSucc",
+    "Nat.instNoMaxOrder",
+    "Nat.instNonAssocSemiring",
+    "Nat.instNonUnitalNonAssocSemiring",
+    "Nat.instNontrivial",
+    "Nat.instOne",
+    "Nat.instOrderBot",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemigroup",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.instTransLe",
+    "Nat.instZeroLEOneClass",
+    "Nat.le_add_left",
+    "Nat.le_add_right",
+    "Nat.le_ceil",
+    "Nat.le_div_iff_mul_le",
+    "Nat.le_mul_of_pos_left",
+    "Nat.le_mul_of_pos_right",
+    "Nat.le_of_add_le_add_left",
+    "Nat.le_of_lt",
+    "Nat.le_of_lt_succ",
+    "Nat.le_of_not_lt",
+    "Nat.le_refl",
+    "Nat.le_succ",
+    "Nat.lt_of_mul_lt_mul_left",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.lt_succ_of_le",
+    "Nat.lt_succ_self",
+    "Nat.mul",
+    "Nat.mul_div_le",
+    "Nat.mul_le_mul",
+    "Nat.mul_le_mul_left",
+    "Nat.mul_le_mul_right",
+    "Nat.mul_pos",
+    "Nat.mul_succ",
+    "Nat.pos_of_ne_zero",
+    "Nat.pow_le_pow_left",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.sub_add_cancel",
+    "Nat.sub_le",
+    "Nat.succ",
+    "Nat.succ_le_succ",
+    "Nat.zero_le",
+    "Ne",
+    "Ne.symm",
+    "NeZero",
+    "NeZero.charZero_one",
+    "NeZero.mk",
+    "NeZero.one",
+    "NeZero.out",
+    "NeZero.pos",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocCommRing.toNonAssocRing",
+    "NonAssocRing.toAddCommGroupWithOne",
+    "NonAssocRing.toNonUnitalNonAssocRing",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalCommRing.toNonUnitalCommSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalCommSemiring.toNonUnitalNonAssocCommSemiring",
+    "NonUnitalCommSemiring.toNonUnitalSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocCommSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocCommSemiring.toCommMagma",
+    "NonUnitalNonAssocRing.toAddCommGroup",
+    "NonUnitalNonAssocRing.toHasDistribNeg",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toAddCommMonoid",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "NonUnitalNonAssocSemiring.toDistribSMul",
+    "NonUnitalNonAssocSemiring.toMulZeroClass",
+    "NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing",
+    "NonUnitalSeminormedRing.toSeminormedAddCommGroup",
+    "NonUnitalSemiring.toNonUnitalNonAssocSemiring",
+    "Nonempty",
+    "Nonempty.casesOn",
+    "Nonempty.intro",
+    "NormMulClass.toNoZeroDivisors",
+    "NormedAlgebra.toNormedSpace",
+    "NormedCommRing.toNormedRing",
+    "NormedCommRing.toSeminormedCommRing",
+    "NormedDivisionRing.toDivisionRing",
+    "NormedDivisionRing.toNormMulClass",
+    "NormedDivisionRing.toNormedRing",
+    "NormedField.toNormedDivisionRing",
+    "NormedRing.toSeminormedRing",
+    "NormedSpace.toModule",
+    "Not",
+    "Not.intro",
+    "OMA.S_oeis_a395261.selfConvolution",
+    "OMA.S_oeis_a395261.solidPartitions",
+    "OfNat.ofNat",
+    "One.toOfNat1",
+    "Option",
+    "Option.casesOn",
+    "Option.instDecidableEq",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "Or.resolve_left",
+    "OrderDual",
+    "OrderDual.instLinearOrder",
+    "OrderDual.toDual",
+    "PLift",
+    "PLift.up",
+    "PSigma",
+    "PSigma.casesOn",
+    "PSigma.mk",
+    "PartialOrder",
+    "PartialOrder.toPreorder",
+    "Pi.addCommSemigroup",
+    "Pi.addMonoid",
+    "Pi.addSemigroup",
+    "Pi.addZeroClass",
+    "Pi.card_Iic",
+    "Pi.distribSMul",
+    "Pi.hasLe",
+    "Pi.instAdd",
+    "Pi.instFintype",
+    "Pi.instIsLeftCancelAdd",
+    "Pi.instLocallyFiniteOrderBot",
+    "Pi.instNonempty",
+    "Pi.instZero",
+    "Pi.nonAssocSemiring",
+    "Pi.partialOrder",
+    "Pi.preorder",
+    "Pi.single",
+    "Pi.single_eq_of_ne",
+    "Pi.single_eq_same",
+    "Pi.single_zero",
+    "Pi.smulZeroClass",
+    "PosMulReflectLE.toPosMulReflectLT",
+    "PosMulReflectLT",
+    "PosMulStrictMono.toPosMulMono",
+    "PosMulStrictMono.toPosMulReflectLE",
+    "PosSMulMono.nnrat_of_rat",
+    "Preorder",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.casesOn",
+    "Prod.ext",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.mk.eta",
+    "Prod.snd",
+    "PseudoMetricSpace.toUniformSpace",
+    "RCLike.toNormedAlgebra",
+    "Rat",
+    "Rat.commSemiring",
+    "Rat.instCharZero",
+    "Rat.instField",
+    "Rat.instNormedField",
+    "Rat.instPartialOrder",
+    "Rat.instPreorder",
+    "Rat.instStarOrderedRing",
+    "Rat.instStarRing",
+    "Rat.monoid",
+    "Rat.rawCast",
+    "Rat.semiring",
+    "Real",
+    "Real.commRing",
+    "Real.concaveOn_rpow",
+    "Real.continuousAt_rpow_const",
+    "Real.decidableLE",
+    "Real.decidableLT",
+    "Real.div_rpow",
+    "Real.exp",
+    "Real.exp_lt_one_iff",
+    "Real.exp_pos",
+    "Real.instAdd",
+    "Real.instAddCommGroup",
+    "Real.instAddCommMonoid",
+    "Real.instAddCommSemigroup",
+    "Real.instAddGroup",
+    "Real.instAddLeftCancelSemigroup",
+    "Real.instAddMonoid",
+    "Real.instArchimedean",
+    "Real.instCommMonoid",
+    "Real.instCommMonoidWithZero",
+    "Real.instCommSemiring",
+    "Real.instConditionallyCompleteLinearOrder",
+    "Real.instDivInvMonoid",
+    "Real.instDivisionRing",
+    "Real.instField",
+    "Real.instFloorRing",
+    "Real.instIntCast",
+    "Real.instInv",
+    "Real.instIsOrderedAddMonoid",
+    "Real.instIsOrderedCancelAddMonoid",
+    "Real.instIsOrderedRing",
+    "Real.instIsStrictOrderedRing",
+    "Real.instLE",
+    "Real.instLT",
+    "Real.instMax",
+    "Real.instMin",
+    "Real.instMonoid",
+    "Real.instMonoidWithZero",
+    "Real.instMul",
+    "Real.instNatCast",
+    "Real.instNeg",
+    "Real.instNontrivial",
+    "Real.instOne",
+    "Real.instPow",
+    "Real.instPreorder",
+    "Real.instRCLike",
+    "Real.instRing",
+    "Real.instSemigroup",
+    "Real.instStarOrderedRing",
+    "Real.instSub",
+    "Real.instZero",
+    "Real.instZeroLEOneClass",
+    "Real.lattice",
+    "Real.le_exp_of_log_le",
+    "Real.linearOrder",
+    "Real.log",
+    "Real.log_exp",
+    "Real.log_inv",
+    "Real.log_le_log",
+    "Real.log_le_sub_one_of_pos",
+    "Real.log_mul",
+    "Real.log_natCast_nonneg",
+    "Real.log_nonneg",
+    "Real.log_nonpos",
+    "Real.log_pos",
+    "Real.log_pow",
+    "Real.normedAddCommGroup",
+    "Real.normedCommRing",
+    "Real.normedField",
+    "Real.one_rpow",
+    "Real.partialOrder",
+    "Real.pseudoMetricSpace",
+    "Real.rpow_mul_natCast",
+    "Real.rpow_nonneg",
+    "Real.rpow_one",
+    "Real.rpow_pos_of_pos",
+    "Real.rpow_sub",
+    "Real.semiring",
+    "Right.add_pos_of_nonneg_of_pos",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "SMulZeroClass.toSMul",
+    "SProd.sprod",
+    "Semifield.toCommGroupWithZero",
+    "Semifield.toDivisionSemiring",
+    "Semigroup.toMul",
+    "SemigroupAction.toSMul",
+    "SemilatticeInf.toMin",
+    "SemilatticeInf.toPartialOrder",
+    "SemilatticeSup.toMax",
+    "SemilatticeSup.toPartialOrder",
+    "SeminormedAddCommGroup.toAddCommGroup",
+    "SeminormedCommRing.toNonUnitalSeminormedCommRing",
+    "SeminormedCommRing.toSeminormedRing",
+    "SeminormedRing.toPseudoMetricSpace",
+    "Semiring",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toMonoid",
+    "Semiring.toMonoidWithZero",
+    "Semiring.toNonAssocSemiring",
+    "Set",
+    "Set.Ici",
+    "Set.InjOn",
+    "Set.Ioi",
+    "Set.ext",
+    "Set.instEmptyCollection",
+    "Set.instMembership",
+    "Set.mem_empty_iff_false._simp_1",
+    "Set.ncard",
+    "Set.ncard_coe_finset",
+    "Set.ofPred",
+    "SetLike.coe",
+    "SetLike.instMembership",
+    "Sigma",
+    "Sigma.fst",
+    "Sigma.instDecidableEqSigma",
+    "Sigma.instFintype",
+    "Sigma.mk",
+    "Sigma.snd",
+    "StarAddMonoid.toStarModuleRat",
+    "StarOrderedRing.toExistsAddOfLE",
+    "StarOrderedRing.toIsOrderedRing",
+    "StarRing.toStarAddMonoid",
+    "Std.Commutative",
+    "Std.IdempotentOp",
+    "Std.LawfulIdentity",
+    "Std.le_refl._simp_1",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubNegZeroMonoid.toSubNegMonoid",
+    "SubtractionCommMonoid.toAddCommMonoid",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Subtype",
+    "Subtype.ext",
+    "Subtype.mk",
+    "Subtype.property",
+    "Subtype.val",
+    "Trans.trans",
+    "True",
+    "True.intro",
+    "Tuple.monotone_sort",
+    "Tuple.sort",
+    "UniformSpace.toTopologicalSpace",
+    "Union.union",
+    "Unit",
+    "Unit.unit",
+    "WellFounded.Nat.fix",
+    "Zero",
+    "Zero.ofOfNat0",
+    "Zero.toOfNat0",
+    "abs",
+    "abs_le",
+    "abs_lt",
+    "abs_mul",
+    "abs_neg",
+    "abs_nonneg",
+    "abs_of_nonpos",
+    "abs_zero",
+    "addRightReflectLE_of_addLeftReflectLE",
+    "add_assoc",
+    "add_comm",
+    "add_div",
+    "add_le_add",
+    "add_le_add_left",
+    "add_le_add_right",
+    "add_left_cancel",
+    "add_left_inj",
+    "add_mul",
+    "add_nonneg",
+    "add_pos'",
+    "add_pos_of_pos_of_nonneg",
+    "add_right_comm",
+    "add_right_inj._simp_1",
+    "add_zero",
+    "and_false",
+    "and_iff_left",
+    "and_true",
+    "binderNameHint",
+    "cast",
+    "congr",
+    "congrArg",
+    "congrArg₂",
+    "congrFun",
+    "congrFun'",
+    "congr_arg",
+    "congr_arg₂",
+    "continuous_add",
+    "continuous_id'",
+    "contravariant_lt_of_covariant_le",
+    "contravariant_swap_add_of_contravariant_add",
+    "covariant_swap_add_of_covariant_add",
+    "dite",
+    "div_eq_mul_inv",
+    "div_le_div_iff_of_pos_right",
+    "div_le_div_of_nonneg_left",
+    "div_le_div_of_nonneg_right",
+    "div_le_div₀",
+    "div_le_iff₀",
+    "div_left_inj'",
+    "div_lt_iff₀",
+    "div_lt_one",
+    "div_mul_eq_mul_div",
+    "div_nonneg",
+    "div_one",
+    "div_pos",
+    "div_pow",
+    "div_self",
+    "eq_false",
+    "eq_false_of_decide",
+    "eq_of_heq",
+    "eq_self",
+    "eq_true",
+    "even_two_mul",
+    "eventually_mem_nhdsWithin",
+    "exists_nat_gt",
+    "finCongr",
+    "finProdFinEquiv",
+    "forall_congr",
+    "funext",
+    "ge_iff_le._simp_1",
+    "geom_sum_mul_neg",
+    "gt_iff_lt._simp_1",
+    "gt_mem_nhds",
+    "id",
+    "if_false",
+    "if_neg",
+    "if_pos",
+    "iff_self",
+    "implies_congr",
+    "inf_le_right._simp_1",
+    "inferInstance",
+    "instAddNat",
+    "instArchimedeanNat",
+    "instClosedIicTopology",
+    "instCommSemiringNNRat",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqFin",
+    "instDecidableEqNat",
+    "instDecidableEqProd",
+    "instDecidableFalse",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instFintypeOption",
+    "instFintypeProd",
+    "instHAdd",
+    "instHDiv",
+    "instHMul",
+    "instHPow",
+    "instHSMul",
+    "instHSub",
+    "instHasSolidNormReal",
+    "instInhabitedNat",
+    "instIsBotZeroClass",
+    "instIsCancelMulZero",
+    "instIsDirectedOrder",
+    "instIsEmptyFalse",
+    "instIsLeftCancelAddOfAddLeftReflectLE",
+    "instIsOrderedModule",
+    "instIsRightCancelAddOfAddRightReflectLE",
+    "instIsTopologicalAddGroupReal",
+    "instIsTopologicalRingReal",
+    "instLEFin",
+    "instLENat",
+    "instLTNat",
+    "instLatticeInt",
+    "instMinNat",
+    "instMulActionNatOfAddMonoid",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instNatPowNat",
+    "instNeZeroNatHAdd_1",
+    "instNeZeroNatHMul",
+    "instNoMaxOrderOfNontrivial",
+    "instNoTopOrderOfNoMaxOrder",
+    "instNonemptyOfInhabited",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instOrderTopologyReal",
+    "instPowNat",
+    "instReflLe",
+    "instSMulOfMul",
+    "instSeparatelyContinuousAddOfContinuousAdd",
+    "instStarRingReal",
+    "instSubNat",
+    "instTopologicalSpaceProd",
+    "instTransEq",
+    "instTransEq_1",
+    "instTransLE",
+    "inv_mul_eq_div",
+    "inv_pow",
+    "isLittleO_log_rpow_atTop",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "ite_not",
+    "le_abs_self",
+    "le_add_iff_nonneg_left._simp_1",
+    "le_add_iff_nonneg_right._simp_1",
+    "le_add_of_nonneg_left",
+    "le_add_of_nonneg_right",
+    "le_antisymm",
+    "le_div_iff₀",
+    "le_mul_of_one_le_left",
+    "le_of_le_of_eq",
+    "le_of_lt",
+    "le_of_not_gt",
+    "le_refl",
+    "le_rfl",
+    "le_self_pow₀",
+    "le_total",
+    "le_trans",
+    "lt_add_of_pos_right",
+    "lt_asymm",
+    "lt_irrefl",
+    "lt_min",
+    "lt_min_iff",
+    "lt_of_le_of_lt",
+    "lt_of_lt_of_le",
+    "lt_of_not_ge",
+    "lt_self_iff_false",
+    "lt_self_iff_false._simp_1",
+    "lt_trans",
+    "max_lt_iff",
+    "min_eq_left",
+    "min_le_left",
+    "min_le_min_right",
+    "min_le_right",
+    "monotone_nat_of_le_succ",
+    "mul_add",
+    "mul_assoc",
+    "mul_comm",
+    "mul_div_assoc",
+    "mul_div_cancel_right₀",
+    "mul_div_cancel₀",
+    "mul_eq_zero._simp_1",
+    "mul_le_mul",
+    "mul_le_mul_iff_left₀",
+    "mul_le_mul_iff_right₀",
+    "mul_le_mul_of_nonneg_left",
+    "mul_le_mul_of_nonneg_right",
+    "mul_le_mul_of_nonpos_right",
+    "mul_nonneg",
+    "mul_nonneg_of_nonpos_of_nonpos",
+    "mul_one",
+    "mul_pos",
+    "mul_pow",
+    "mul_sub",
+    "ne_of_gt",
+    "neg_eq_zero",
+    "neg_neg",
+    "neg_neg_of_pos",
+    "neg_nonneg",
+    "nhds",
+    "nhdsGT_neBot",
+    "nhdsWithin",
+    "nhdsWithin_le_nhds",
+    "noConfusion_of_Nat",
+    "normedAlgebraRat",
+    "not_false_eq_true",
+    "not_le._simp_1",
+    "not_lt._simp_1",
+    "not_or._simp_1",
+    "not_true_eq_false",
+    "nsmul_eq_mul",
+    "nsmul_zero",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_div",
+    "one_le_div",
+    "one_mul",
+    "one_ne_zero",
+    "one_ne_zero._simp_1",
+    "one_pow",
+    "pow_add",
+    "pow_le_pow_left₀",
+    "pow_le_pow_of_le_one",
+    "pow_nonneg",
+    "pow_pos",
+    "pow_succ",
+    "pow_succ'",
+    "propext",
+    "rfl",
+    "smul_add",
+    "smul_eq_mul",
+    "smul_smul",
+    "smul_zero",
+    "sq",
+    "sq_abs",
+    "sq_nonneg",
+    "sub_add_eq_add_sub",
+    "sub_div",
+    "sub_eq_zero_of_eq",
+    "sub_le_iff_le_add'",
+    "sub_le_self",
+    "sub_le_sub_left",
+    "sub_nonneg",
+    "sub_nonpos",
+    "sub_pos",
+    "sub_self",
+    "sub_sub",
+    "sub_zero",
+    "tendsto_const_nhds",
+    "tendsto_natCast_atTop_atTop",
+    "tendsto_nat_ceil_atTop",
+    "tendsto_nat_ceil_mul_div_atTop",
+    "tendsto_nat_floor_atTop",
+    "tendsto_nat_floor_mul_div_atTop",
+    "tendsto_of_tendsto_of_tendsto_of_le_of_le'",
+    "tendsto_order",
+    "tendsto_rpow_atTop",
+    "true_and",
+    "tsub_le_iff_right._simp_1",
+    "tsub_self",
+    "tsub_zero",
+    "zero_add",
+    "zero_div",
+    "zero_le",
+    "zero_le._simp_1",
+    "zero_lt_one",
+    "zero_ne_one._simp_1"
+  ]
+}

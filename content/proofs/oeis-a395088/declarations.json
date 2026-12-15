@@ -1,0 +1,131 @@
+{
+  "proofId": "oeis-a395088",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "O.d",
+      "kind": "theorem",
+      "statement": "∀ (u : List Bool), expand (expand u) ++ [false, true, true] = predicted u",
+      "deps": [
+        "O.e"
+      ]
+    },
+    {
+      "id": "O.e",
+      "kind": "theorem",
+      "statement": "∀ (u v : List Bool), expand (u ++ v) = expand u ++ expand v",
+      "deps": []
+    },
+    {
+      "id": "O.g",
+      "kind": "theorem",
+      "statement": "∀ (t : ℕ), ∃ c cs, stage (t + 1) = stage t ++ c :: cs",
+      "deps": [
+        "O.e"
+      ]
+    },
+    {
+      "id": "O.p",
+      "kind": "theorem",
+      "statement": "∀ {u : List Bool}, LimitPrefix u → LimitPrefix (predicted u)",
+      "deps": [
+        "O.d",
+        "O.e",
+        "O.y"
+      ]
+    },
+    {
+      "id": "O.s",
+      "kind": "theorem",
+      "statement": "(∀ (n : ℕ), ∃ u, u.length = n ∧ LimitPrefix u) ∧ ∀ (u : List Bool), LimitPrefix u → LimitPrefix (predicted u)",
+      "deps": [
+        "O.p",
+        "O.y"
+      ]
+    },
+    {
+      "id": "O.y",
+      "kind": "theorem",
+      "statement": "∀ {u : List Bool}, LimitPrefix u → ∃ b, LimitPrefix (u ++ [b])",
+      "deps": [
+        "O.g"
+      ]
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "(∀ (n : ℕ), ∃ u, u.length = n ∧ LimitPrefix u) ∧ ∀ (u : List Bool), LimitPrefix u → LimitPrefix (predicted u)",
+      "deps": [
+        "O.s"
+      ]
+    }
+  ],
+  "premises": [
+    "AddMonoid.toAddZeroClass",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "Bool",
+    "Bool.casesOn",
+    "Bool.false",
+    "Bool.false_eq_true",
+    "Bool.true",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "HAdd.hAdd",
+    "HAppend.hAppend",
+    "List",
+    "List.IsPrefix",
+    "List.append",
+    "List.append_assoc",
+    "List.append_nil",
+    "List.casesOn",
+    "List.cons",
+    "List.flatMap",
+    "List.flatMap_append",
+    "List.flatMap_cons",
+    "List.flatMap_nil",
+    "List.flatten",
+    "List.instAppend",
+    "List.length",
+    "List.length_append",
+    "List.map",
+    "List.nil",
+    "List.rec",
+    "Nat",
+    "Nat.add_left_cancel_iff._simp_1",
+    "Nat.instAddMonoid",
+    "Nat.recAux",
+    "OMA.S_oeis_a395088.LimitPrefix",
+    "OMA.S_oeis_a395088.expand",
+    "OMA.S_oeis_a395088.predicted",
+    "OMA.S_oeis_a395088.stage",
+    "OfNat.ofNat",
+    "True",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "eq_self",
+    "id",
+    "instAddNat",
+    "instDecidableEqBool",
+    "instHAdd",
+    "instHAppendOfAppend",
+    "instOfNatNat",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "of_eq_true",
+    "rfl",
+    "zero_add"
+  ]
+}
