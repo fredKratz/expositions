@@ -1,0 +1,3642 @@
+{
+  "proofId": "oeis-a397683",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "A397683CRT.HasEvenPair",
+      "kind": "def",
+      "statement": "ℕ → Prop",
+      "deps": []
+    },
+    {
+      "id": "A397683CRT.HasPair",
+      "kind": "def",
+      "statement": "ℕ → Prop",
+      "deps": []
+    },
+    {
+      "id": "A397683CRT.PrimePowerInput",
+      "kind": "def",
+      "statement": "Prop",
+      "deps": [
+        "A397683CRT.HasEvenPair"
+      ]
+    },
+    {
+      "id": "A397683CRT.characterization_of_primePowerInput",
+      "kind": "theorem",
+      "statement": "A397683CRT.PrimePowerInput →\n  (∀ (k : ℕ), 1 ≤ k → OMA.S_oeis_a397683.f (3 ^ k) = 0) →\n    (∀ (k : ℕ), 1 ≤ k → OMA.S_oeis_a397683.f (7 ^ k) = 0) →\n      ∀ (m : ℕ), Odd m → (OMA.S_oeis_a397683.f m = 0 ↔ ∃ k, 1 ≤ k ∧ (m = 3 ^ k ∨ m = 7 ^ k))",
+      "deps": [
+        "A397683CRT.PrimePowerInput",
+        "A397683CRT.global_f_ne_zero"
+      ]
+    },
+    {
+      "id": "A397683CRT.equal_order_of_square",
+      "kind": "theorem",
+      "statement": "∀ {M : Type u_1} [inst : Monoid M] {x y : M},\n  2 ∣ orderOf x → 2 ∣ orderOf y → orderOf (x ^ 2) = orderOf (y ^ 2) → orderOf x = orderOf y",
+      "deps": []
+    },
+    {
+      "id": "A397683CRT.extend",
+      "kind": "theorem",
+      "statement": "∀ {a b : ℕ},\n  1 < a →\n    Odd b →\n      a.Coprime b →\n        ∀ (v : ZMod a),\n          IsUnit v → IsUnit (v + 1) → orderOf v = orderOf (v + 1) → 2 ∣ orderOf v → A397683CRT.HasPair (a * b)",
+      "deps": [
+        "A397683CRT.HasPair",
+        "A397683CRT.equal_order_of_square"
+      ]
+    },
+    {
+      "id": "A397683CRT.f_ne_zero_of_hasPair",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ}, 1 < m → A397683CRT.HasPair m → OMA.S_oeis_a397683.f m ≠ 0",
+      "deps": [
+        "A397683CRT.HasPair"
+      ]
+    },
+    {
+      "id": "A397683CRT.global_exists",
+      "kind": "theorem",
+      "statement": "A397683CRT.PrimePowerInput → ∀ (m : ℕ), Odd m → 1 < m → (¬∃ k, 1 ≤ k ∧ (m = 3 ^ k ∨ m = 7 ^ k)) → A397683CRT.HasPair m",
+      "deps": [
+        "A397683CRT.HasPair",
+        "A397683CRT.PrimePowerInput",
+        "A397683CRT.global_of_good_prime",
+        "A397683CRT.multiple21",
+        "A397683CRT.prime_power_of_one_prime"
+      ]
+    },
+    {
+      "id": "A397683CRT.global_f_ne_zero",
+      "kind": "theorem",
+      "statement": "A397683CRT.PrimePowerInput →\n  ∀ (m : ℕ), Odd m → 1 < m → (¬∃ k, 1 ≤ k ∧ (m = 3 ^ k ∨ m = 7 ^ k)) → OMA.S_oeis_a397683.f m ≠ 0",
+      "deps": [
+        "A397683CRT.PrimePowerInput",
+        "A397683CRT.f_ne_zero_of_hasPair",
+        "A397683CRT.global_exists"
+      ]
+    },
+    {
+      "id": "A397683CRT.global_of_good_prime",
+      "kind": "theorem",
+      "statement": "A397683CRT.PrimePowerInput → ∀ (m : ℕ), Odd m → ∀ (r : ℕ), Nat.Prime r → r ∣ m → r ≠ 3 → r ≠ 7 → A397683CRT.HasPair m",
+      "deps": [
+        "A397683CRT.HasEvenPair",
+        "A397683CRT.HasPair",
+        "A397683CRT.PrimePowerInput",
+        "A397683CRT.extend"
+      ]
+    },
+    {
+      "id": "A397683CRT.mixed_exists",
+      "kind": "theorem",
+      "statement": "∀ (a b : ℕ), 1 ≤ a → 1 ≤ b → A397683CRT.HasPair (3 ^ a * 7 ^ b)",
+      "deps": [
+        "A397683CRT.HasPair",
+        "A397683CRT.multiple21"
+      ]
+    },
+    {
+      "id": "A397683CRT.multiple21",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), Odd m → 21 ∣ m → A397683CRT.HasPair m",
+      "deps": [
+        "A397683CRT.HasPair",
+        "A397683CRT.equal_order_of_square"
+      ]
+    },
+    {
+      "id": "A397683CRT.obstruction3",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), 1 ≤ k → OMA.S_oeis_a397683.f (3 ^ k) = 0",
+      "deps": []
+    },
+    {
+      "id": "A397683CRT.obstruction7",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), 1 ≤ k → OMA.S_oeis_a397683.f (7 ^ k) = 0",
+      "deps": [
+        "OMA.S397683H4.cast_mod",
+        "OMA.S397683H4.down",
+        "OMA.S397683H4.not_dvd_mul",
+        "OMA.S397683H4.pow_mod6",
+        "OMA.S397683H4.up"
+      ]
+    },
+    {
+      "id": "A397683CRT.prime_power_of_one_prime",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), 1 < m → (¬∃ p q, Nat.Prime p ∧ Nat.Prime q ∧ p ≠ q ∧ p ∣ m ∧ q ∣ m) → ∃ p a, Nat.Prime p ∧ 1 ≤ a ∧ m = p ^ a",
+      "deps": []
+    },
+    {
+      "id": "A397683Characters.character_norm_at_unit",
+      "kind": "theorem",
+      "statement": "∀ {M : Type u_1} [inst : CommMonoid M] [Fintype Mˣ] (χ : MulChar M ℂ) (x : Mˣ), ‖χ ↑x‖ = 1",
+      "deps": []
+    },
+    {
+      "id": "A397683Characters.consecutive_character_sum",
+      "kind": "theorem",
+      "statement": "∀ {F : Type u_1} {R : Type u_2} [inst : CommRing F] [inst_1 : Fintype F] [inst_2 : CommRing R] (χ ψ : MulChar F R),\n  ∑ x, χ x * ψ (x + 1) = χ (-1) * jacobiSum χ ψ",
+      "deps": []
+    },
+    {
+      "id": "A397683Characters.consecutive_character_sum_norm_le",
+      "kind": "theorem",
+      "statement": "∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] (χ ψ : MulChar F ℂ),\n  χ ≠ 1 ∨ ψ ≠ 1 → ‖∑ x, χ x * ψ (x + 1)‖ ≤ √↑(Fintype.card F)",
+      "deps": [
+        "A397683Characters.character_norm_at_unit",
+        "A397683Characters.consecutive_character_sum",
+        "A397683Characters.jacobiSum_norm_le"
+      ]
+    },
+    {
+      "id": "A397683Characters.consecutive_principal_sum",
+      "kind": "theorem",
+      "statement": "∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F], ∑ x, 1 x * 1 (x + 1) = ↑(Fintype.card F) - 2",
+      "deps": [
+        "A397683Characters.consecutive_character_sum"
+      ]
+    },
+    {
+      "id": "A397683Characters.jacobiSum_norm",
+      "kind": "theorem",
+      "statement": "∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] (χ ψ : MulChar F ℂ),\n  χ ≠ 1 → ψ ≠ 1 → χ * ψ ≠ 1 → ‖jacobiSum χ ψ‖ = √↑(Fintype.card F)",
+      "deps": [
+        "A397683Characters.jacobiSum_normSq"
+      ]
+    },
+    {
+      "id": "A397683Characters.jacobiSum_normSq",
+      "kind": "theorem",
+      "statement": "∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] (χ ψ : MulChar F ℂ),\n  χ ≠ 1 → ψ ≠ 1 → χ * ψ ≠ 1 → Complex.normSq (jacobiSum χ ψ) = ↑(Fintype.card F)",
+      "deps": [
+        "A397683Characters.star_jacobiSum"
+      ]
+    },
+    {
+      "id": "A397683Characters.jacobiSum_norm_le",
+      "kind": "theorem",
+      "statement": "∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] (χ ψ : MulChar F ℂ),\n  χ ≠ 1 ∨ ψ ≠ 1 → ‖jacobiSum χ ψ‖ ≤ √↑(Fintype.card F)",
+      "deps": [
+        "A397683Characters.character_norm_at_unit",
+        "A397683Characters.jacobiSum_norm"
+      ]
+    },
+    {
+      "id": "A397683Characters.star_jacobiSum",
+      "kind": "theorem",
+      "statement": "∀ {F : Type u_1} [inst : CommRing F] [inst_1 : Fintype F] (χ ψ : MulChar F ℂ), star (jacobiSum χ ψ) = jacobiSum χ⁻¹ ψ⁻¹",
+      "deps": []
+    },
+    {
+      "id": "A397683Characters.weighted_consecutive_expansion",
+      "kind": "theorem",
+      "statement": "∀ {F : Type u_1} {ι : Type u_2} {κ : Type u_3} [inst : CommRing F] [inst_1 : Fintype F] [inst_2 : Fintype ι]\n  [inst_3 : Fintype κ] (χ : ι → MulChar F ℂ) (ψ : κ → MulChar F ℂ) (a : ι → ℂ) (b : κ → ℂ),\n  ∑ x, (∑ i, a i * (χ i) x) * ∑ j, b j * (ψ j) (x + 1) = ∑ i, ∑ j, a i * b j * ((χ i) (-1) * jacobiSum (χ i) (ψ j))",
+      "deps": [
+        "A397683Characters.consecutive_character_sum"
+      ]
+    },
+    {
+      "id": "A397683Characters.weighted_off_principal_bound",
+      "kind": "theorem",
+      "statement": "∀ {F : Type u_1} {ι : Type u_2} [inst : Field F] [inst_1 : Fintype F] (s : Finset ι) (χ ψ : ι → MulChar F ℂ)\n  (a : ι → ℂ),\n  (∀ i ∈ s, χ i ≠ 1 ∨ ψ i ≠ 1) → ‖∑ i ∈ s, a i * ∑ x, (χ i) x * (ψ i) (x + 1)‖ ≤ (∑ i ∈ s, ‖a i‖) * √↑(Fintype.card F)",
+      "deps": [
+        "A397683Characters.consecutive_character_sum_norm_le"
+      ]
+    },
+    {
+      "id": "A397683Counts.EFree",
+      "kind": "def",
+      "statement": "{F : Type u_1} → {ι : Type u_2} → [inst : Field F] → (ι → MulChar F ℂ) → F → Prop",
+      "deps": []
+    },
+    {
+      "id": "A397683Counts.coprime_order_prod",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} {G : Type u_2} [inst : CommGroup G] (s : Finset ι) (f : ι → G) (t : ℕ),\n  (∀ i ∈ s, (orderOf (f i)).Coprime t) → (orderOf (∏ i ∈ s, f i)).Coprime t",
+      "deps": []
+    },
+    {
+      "id": "A397683Counts.correlation",
+      "kind": "def",
+      "statement": "{F : Type u_1} →\n  {ι : Type u_2} →\n    {κ : Type u_3} →\n      [inst : CommRing F] →\n        [Fintype F] → [Fintype ι] → [Fintype κ] → (ι → MulChar F ℂ) → (κ → MulChar F ℂ) → (ι → ℝ) → (κ → ℝ) → ℂ",
+      "deps": [
+        "A397683Counts.series"
+      ]
+    },
+    {
+      "id": "A397683Counts.correlation_bound",
+      "kind": "theorem",
+      "statement": "∀ {F : Type u_1} {ι : Type u_2} {κ : Type u_3} [inst : Field F] [inst_1 : Fintype F] [inst_2 : Fintype ι]\n  [inst_3 : Fintype κ] (χ : ι → MulChar F ℂ) (ψ : κ → MulChar F ℂ) (a : ι → ℝ) (b : κ → ℝ),\n  (∀ (i : ι) (j : κ), χ i ≠ 1 ∨ ψ j ≠ 1) →\n    ‖A397683Counts.correlation χ ψ a b‖ ≤ ((∑ i, |a i|) * ∑ j, |b j|) * √↑(Fintype.card F)",
+      "deps": [
+        "A397683Characters.weighted_off_principal_bound",
+        "A397683Counts.correlation",
+        "A397683Counts.correlation_expansion"
+      ]
+    },
+    {
+      "id": "A397683Counts.correlation_error",
+      "kind": "theorem",
+      "statement": "∀ {F : Type u_1} {ι : Type u_2} {κ : Type u_3} [inst : Field F] [inst_1 : Fintype F] [inst_2 : Fintype ι]\n  [inst_3 : Fintype κ] (χ : ι → MulChar F ℂ) (ψ : κ → MulChar F ℂ) (a : ι → ℝ) (b : κ → ℝ) (i₀ : ι) (j₀ : κ),\n  χ i₀ = 1 →\n    ψ j₀ = 1 →\n      (∀ (i : ι), i ≠ i₀ → χ i ≠ 1) →\n        (∀ (j : κ), j ≠ j₀ → ψ j ≠ 1) →\n          ‖A397683Counts.correlation χ ψ a b - ↑(a i₀ * b j₀) * (↑(Fintype.card F) - 2)‖ ≤\n            ((∑ i, |a i|) * ∑ j, |b j| - |a i₀ * b j₀|) * √↑(Fintype.card F)",
+      "deps": [
+        "A397683Characters.consecutive_principal_sum",
+        "A397683Characters.weighted_off_principal_bound",
+        "A397683Counts.correlation",
+        "A397683Counts.correlation_expansion"
+      ]
+    },
+    {
+      "id": "A397683Counts.correlation_expansion",
+      "kind": "theorem",
+      "statement": "∀ {F : Type u_1} {ι : Type u_2} {κ : Type u_3} [inst : CommRing F] [inst_1 : Fintype F] [inst_2 : Fintype ι]\n  [inst_3 : Fintype κ] (χ : ι → MulChar F ℂ) (ψ : κ → MulChar F ℂ) (a : ι → ℝ) (b : κ → ℝ),\n  A397683Counts.correlation χ ψ a b = ∑ z, ↑(a z.1 * b z.2) * ∑ x, (χ z.1) x * (ψ z.2) (x + 1)",
+      "deps": [
+        "A397683Characters.consecutive_character_sum",
+        "A397683Characters.weighted_consecutive_expansion",
+        "A397683Counts.correlation",
+        "A397683Counts.series"
+      ]
+    },
+    {
+      "id": "A397683Counts.eFreeDecidable",
+      "kind": "def",
+      "statement": "{F : Type u_1} →\n  {ι : Type u_2} → [inst : Field F] → (χ : ι → MulChar F ℂ) → (x : F) → Decidable (A397683Counts.EFree χ x)",
+      "deps": [
+        "A397683Counts.EFree"
+      ]
+    },
+    {
+      "id": "A397683Counts.leftCorrelation",
+      "kind": "def",
+      "statement": "{F : Type u_1} →\n  {ι : Type u_2} →\n    {κ : Type u_3} →\n      [inst : CommRing F] →\n        [Fintype F] →\n          [Fintype ι] → [Fintype κ] → (ι → MulChar F ℂ) → (κ → MulChar F ℂ) → (ι → ℝ) → (κ → ℝ) → MulChar F ℂ → ℕ → ℂ",
+      "deps": [
+        "A397683Counts.localSeries",
+        "A397683Counts.series"
+      ]
+    },
+    {
+      "id": "A397683Counts.leftCorrelation_error",
+      "kind": "theorem",
+      "statement": "∀ {F : Type u_1} {ι : Type u_2} {κ : Type u_3} [inst : Field F] [inst_1 : Fintype F] [inst_2 : Fintype ι]\n  [inst_3 : Fintype κ] (χ : ι → MulChar F ℂ) (ψ : κ → MulChar F ℂ) (a : ι → ℝ) (b : κ → ℝ) (η : MulChar F ℂ) (r : ℕ),\n  Nat.Prime r →\n    orderOf η = r →\n      (∀ (i : ι), (orderOf (χ i)).Coprime r) →\n        ‖A397683Counts.leftCorrelation χ ψ a b η r - ↑(A397683Tensor.theta r) * A397683Counts.correlation χ ψ a b‖ ≤\n          ((∑ i, |a i|) * ∑ j, |b j|) * A397683Tensor.theta r * √↑(Fintype.card F)",
+      "deps": [
+        "A397683Counts.correlation",
+        "A397683Counts.correlation_bound",
+        "A397683Counts.leftCorrelation",
+        "A397683Counts.leftCorrelation_split",
+        "A397683Counts.local_nonprincipal_l1",
+        "A397683Counts.mul_prime_power_ne_one",
+        "A397683Tensor.theta"
+      ]
+    },
+    {
+      "id": "A397683Counts.leftCorrelation_split",
+      "kind": "theorem",
+      "statement": "∀ {F : Type u_1} {ι : Type u_2} {κ : Type u_3} [inst : CommRing F] [inst_1 : Fintype F] [inst_2 : Fintype ι]\n  [inst_3 : Fintype κ] (χ : ι → MulChar F ℂ) (ψ : κ → MulChar F ℂ) (a : ι → ℝ) (b : κ → ℝ) (η : MulChar F ℂ) (r : ℕ),\n  A397683Counts.leftCorrelation χ ψ a b η r =\n    ↑(A397683Tensor.theta r) * A397683Counts.correlation χ ψ a b +\n      A397683Counts.correlation (fun z => χ z.1 * η ^ (↑z.2 + 1)) ψ (fun z => a z.1 * -(1 / ↑r)) b",
+      "deps": [
+        "A397683Counts.correlation",
+        "A397683Counts.leftCorrelation",
+        "A397683Counts.localSeries",
+        "A397683Counts.localSeries_split",
+        "A397683Counts.series",
+        "A397683Counts.series_mul_principal",
+        "A397683Counts.series_product",
+        "A397683Tensor.theta"
+      ]
+    },
+    {
+      "id": "A397683Counts.leftPairCount",
+      "kind": "def",
+      "statement": "{F : Type u_1} → {ι : Type u_2} → [inst : Field F] → [Fintype F] → (ι → MulChar F ℂ) → MulChar F ℂ → ℕ",
+      "deps": [
+        "A397683Counts.EFree",
+        "A397683Counts.eFreeDecidable"
+      ]
+    },
+    {
+      "id": "A397683Counts.leftPairCount_eq_correlation",
+      "kind": "theorem",
+      "statement": "∀ {F : Type u_1} {ι : Type u_2} [inst : Field F] [inst_1 : Fintype F] [inst_2 : Fintype ι] [inst_3 : DecidableEq ι]\n  (r : ι → ℕ) (χ : ι → MulChar F ℂ),\n  (∀ (i : ι), 1 ≤ r i) →\n    (∀ (i : ι), χ i ^ r i = 1) →\n      ∀ (η : MulChar F ℂ) (t : ℕ),\n        1 ≤ t →\n          η ^ t = 1 →\n            ↑(A397683Counts.leftPairCount χ η) =\n              A397683Counts.leftCorrelation (A397683Counts.tensorChars r χ) (A397683Counts.tensorChars r χ)\n                (A397683Tensor.tensorCoefficient r) (A397683Tensor.tensorCoefficient r) η t",
+      "deps": [
+        "A397683Counts.EFree",
+        "A397683Counts.eFreeDecidable",
+        "A397683Counts.leftCorrelation",
+        "A397683Counts.leftPairCount",
+        "A397683Counts.localSeries",
+        "A397683Counts.localSeries_value",
+        "A397683Counts.series",
+        "A397683Counts.tensorChars",
+        "A397683Counts.tensor_series_value",
+        "A397683Tensor.tensorCoefficient"
+      ]
+    },
+    {
+      "id": "A397683Counts.leftPairCount_error",
+      "kind": "theorem",
+      "statement": "∀ {F : Type u_1} {ι : Type u_2} [inst : Field F] [inst_1 : Fintype F] [inst_2 : Fintype ι] [DecidableEq ι] (r : ι → ℕ)\n  (χ : ι → MulChar F ℂ),\n  (∀ (i : ι), Nat.Prime (r i)) →\n    (∀ (i : ι), orderOf (χ i) = r i) →\n      ∀ (η : MulChar F ℂ) (t : ℕ),\n        Nat.Prime t →\n          orderOf η = t →\n            (∀ (i : ι), (r i).Coprime t) →\n              |↑(A397683Counts.leftPairCount χ η) - A397683Tensor.theta t * ↑(A397683Counts.pairCount χ χ)| ≤\n                (∏ i, A397683Tensor.theta (r i)) ^ 2 * A397683Tensor.theta t * (2 ^ Fintype.card ι) ^ 2 *\n                  √↑(Fintype.card F)",
+      "deps": [
+        "A397683Counts.correlation",
+        "A397683Counts.leftCorrelation",
+        "A397683Counts.leftCorrelation_error",
+        "A397683Counts.leftPairCount",
+        "A397683Counts.leftPairCount_eq_correlation",
+        "A397683Counts.pairCount",
+        "A397683Counts.pairCount_eq_correlation",
+        "A397683Counts.tensorChars",
+        "A397683Counts.tensor_order_coprime",
+        "A397683Tensor.tensorCoefficient",
+        "A397683Tensor.tensor_l1",
+        "A397683Tensor.theta"
+      ]
+    },
+    {
+      "id": "A397683Counts.localSeries",
+      "kind": "def",
+      "statement": "{F : Type u_1} → [inst : CommRing F] → MulChar F ℂ → ℕ → F → ℂ",
+      "deps": [
+        "A397683Counts.series",
+        "A397683Tensor.coefficient",
+        "A397683Tensor.localCharacter"
+      ]
+    },
+    {
+      "id": "A397683Counts.localSeries_split",
+      "kind": "theorem",
+      "statement": "∀ {F : Type u_1} [inst : CommRing F] (η : MulChar F ℂ) (r : ℕ) (x : F),\n  A397683Counts.localSeries η r x =\n    ↑(A397683Tensor.theta r) * 1 x + A397683Counts.series (fun j => η ^ (↑j + 1)) (fun x => -(1 / ↑r)) x",
+      "deps": [
+        "A397683Counts.localSeries",
+        "A397683Counts.series",
+        "A397683Tensor.coefficient",
+        "A397683Tensor.localCharacter",
+        "A397683Tensor.theta"
+      ]
+    },
+    {
+      "id": "A397683Counts.localSeries_value",
+      "kind": "theorem",
+      "statement": "∀ {F : Type u_1} [inst : Field F] (η : MulChar F ℂ) (r : ℕ),\n  1 ≤ r → η ^ r = 1 → ∀ (x : F), A397683Counts.localSeries η r x = if A397683Counts.EFree (fun x => η) x then 1 else 0",
+      "deps": [
+        "A397683Counts.EFree",
+        "A397683Counts.eFreeDecidable",
+        "A397683Counts.localSeries",
+        "A397683Tensor.coefficient",
+        "A397683Tensor.localCharacter",
+        "A397683Tensor.local_factor_value"
+      ]
+    },
+    {
+      "id": "A397683Counts.local_nonprincipal_l1",
+      "kind": "theorem",
+      "statement": "∀ (r : ℕ), 1 ≤ r → ∑ j, |(-(1 / ↑r))| = A397683Tensor.theta r",
+      "deps": [
+        "A397683Tensor.theta"
+      ]
+    },
+    {
+      "id": "A397683Counts.mul_prime_power_ne_one",
+      "kind": "theorem",
+      "statement": "∀ {F : Type u_1} [inst : CommRing F] (χ η : MulChar F ℂ) (r : ℕ),\n  Nat.Prime r → orderOf η = r → (orderOf χ).Coprime r → ∀ (j : Fin (r - 1)), χ * η ^ (↑j + 1) ≠ 1",
+      "deps": []
+    },
+    {
+      "id": "A397683Counts.pairCount",
+      "kind": "def",
+      "statement": "{F : Type u_1} →\n  {ι : Type u_2} → {κ : Type u_3} → [inst : Field F] → [Fintype F] → (ι → MulChar F ℂ) → (κ → MulChar F ℂ) → ℕ",
+      "deps": [
+        "A397683Counts.EFree",
+        "A397683Counts.eFreeDecidable"
+      ]
+    },
+    {
+      "id": "A397683Counts.pairCount_eq_correlation",
+      "kind": "theorem",
+      "statement": "∀ {F : Type u_1} {ι : Type u_2} {κ : Type u_3} [inst : Field F] [inst_1 : Fintype F] [inst_2 : Fintype ι]\n  [inst_3 : DecidableEq ι] [inst_4 : Fintype κ] [inst_5 : DecidableEq κ] (r : ι → ℕ) (χ : ι → MulChar F ℂ),\n  (∀ (i : ι), 1 ≤ r i) →\n    (∀ (i : ι), χ i ^ r i = 1) →\n      ∀ (s : κ → ℕ) (ψ : κ → MulChar F ℂ),\n        (∀ (j : κ), 1 ≤ s j) →\n          (∀ (j : κ), ψ j ^ s j = 1) →\n            ↑(A397683Counts.pairCount χ ψ) =\n              A397683Counts.correlation (A397683Counts.tensorChars r χ) (A397683Counts.tensorChars s ψ)\n                (A397683Tensor.tensorCoefficient r) (A397683Tensor.tensorCoefficient s)",
+      "deps": [
+        "A397683Counts.EFree",
+        "A397683Counts.correlation",
+        "A397683Counts.eFreeDecidable",
+        "A397683Counts.pairCount",
+        "A397683Counts.series",
+        "A397683Counts.tensorChars",
+        "A397683Counts.tensor_series_value",
+        "A397683Tensor.tensorCoefficient"
+      ]
+    },
+    {
+      "id": "A397683Counts.pairCount_error",
+      "kind": "theorem",
+      "statement": "∀ {F : Type u_1} {ι : Type u_2} [inst : Field F] [inst_1 : Fintype F] [inst_2 : Fintype ι] [DecidableEq ι] (r : ι → ℕ)\n  (χ : ι → MulChar F ℂ),\n  (∀ (i : ι), Nat.Prime (r i)) →\n    (∀ (i : ι), orderOf (χ i) = r i) →\n      (∀ (i j : ι), i ≠ j → (r i).Coprime (r j)) →\n        ‖↑(A397683Counts.pairCount χ χ) - ↑((∏ i, A397683Tensor.theta (r i)) ^ 2) * (↑(Fintype.card F) - 2)‖ ≤\n          (∏ i, A397683Tensor.theta (r i)) ^ 2 * ((2 ^ Fintype.card ι) ^ 2 - 1) * √↑(Fintype.card F)",
+      "deps": [
+        "A397683Counts.correlation",
+        "A397683Counts.correlation_error",
+        "A397683Counts.pairCount",
+        "A397683Counts.pairCount_eq_correlation",
+        "A397683Counts.tensorChars",
+        "A397683Tensor.localCharacter",
+        "A397683Tensor.tensorCoefficient",
+        "A397683Tensor.tensor_character_eq_one_iff",
+        "A397683Tensor.tensor_l1",
+        "A397683Tensor.tensor_principal",
+        "A397683Tensor.theta",
+        "A397683Tensor.theta_nonneg"
+      ]
+    },
+    {
+      "id": "A397683Counts.pairCount_lower",
+      "kind": "theorem",
+      "statement": "∀ {F : Type u_1} {ι : Type u_2} [inst : Field F] [inst_1 : Fintype F] [inst_2 : Fintype ι] [DecidableEq ι] (r : ι → ℕ)\n  (χ : ι → MulChar F ℂ),\n  (∀ (i : ι), Nat.Prime (r i)) →\n    (∀ (i : ι), orderOf (χ i) = r i) →\n      (∀ (i j : ι), i ≠ j → (r i).Coprime (r j)) →\n        (∏ i, A397683Tensor.theta (r i)) ^ 2 *\n            (↑(Fintype.card F) - 2 - ((2 ^ Fintype.card ι) ^ 2 - 1) * √↑(Fintype.card F)) ≤\n          ↑(A397683Counts.pairCount χ χ)",
+      "deps": [
+        "A397683Counts.pairCount",
+        "A397683Counts.pairCount_error",
+        "A397683Tensor.theta"
+      ]
+    },
+    {
+      "id": "A397683Counts.rightCorrelation",
+      "kind": "def",
+      "statement": "{F : Type u_1} →\n  {ι : Type u_2} →\n    {κ : Type u_3} →\n      [inst : CommRing F] →\n        [Fintype F] →\n          [Fintype ι] → [Fintype κ] → (ι → MulChar F ℂ) → (κ → MulChar F ℂ) → (ι → ℝ) → (κ → ℝ) → MulChar F ℂ → ℕ → ℂ",
+      "deps": [
+        "A397683Counts.localSeries",
+        "A397683Counts.series"
+      ]
+    },
+    {
+      "id": "A397683Counts.rightCorrelation_error",
+      "kind": "theorem",
+      "statement": "∀ {F : Type u_1} {ι : Type u_2} {κ : Type u_3} [inst : Field F] [inst_1 : Fintype F] [inst_2 : Fintype ι]\n  [inst_3 : Fintype κ] (χ : ι → MulChar F ℂ) (ψ : κ → MulChar F ℂ) (a : ι → ℝ) (b : κ → ℝ) (η : MulChar F ℂ) (r : ℕ),\n  Nat.Prime r →\n    orderOf η = r →\n      (∀ (j : κ), (orderOf (ψ j)).Coprime r) →\n        ‖A397683Counts.rightCorrelation χ ψ a b η r - ↑(A397683Tensor.theta r) * A397683Counts.correlation χ ψ a b‖ ≤\n          ((∑ i, |a i|) * ∑ j, |b j|) * A397683Tensor.theta r * √↑(Fintype.card F)",
+      "deps": [
+        "A397683Counts.correlation",
+        "A397683Counts.correlation_bound",
+        "A397683Counts.local_nonprincipal_l1",
+        "A397683Counts.mul_prime_power_ne_one",
+        "A397683Counts.rightCorrelation",
+        "A397683Counts.rightCorrelation_split",
+        "A397683Tensor.theta"
+      ]
+    },
+    {
+      "id": "A397683Counts.rightCorrelation_split",
+      "kind": "theorem",
+      "statement": "∀ {F : Type u_1} {ι : Type u_2} {κ : Type u_3} [inst : CommRing F] [inst_1 : Fintype F] [inst_2 : Fintype ι]\n  [inst_3 : Fintype κ] (χ : ι → MulChar F ℂ) (ψ : κ → MulChar F ℂ) (a : ι → ℝ) (b : κ → ℝ) (η : MulChar F ℂ) (r : ℕ),\n  A397683Counts.rightCorrelation χ ψ a b η r =\n    ↑(A397683Tensor.theta r) * A397683Counts.correlation χ ψ a b +\n      A397683Counts.correlation χ (fun z => ψ z.1 * η ^ (↑z.2 + 1)) a fun z => b z.1 * -(1 / ↑r)",
+      "deps": [
+        "A397683Counts.correlation",
+        "A397683Counts.localSeries",
+        "A397683Counts.localSeries_split",
+        "A397683Counts.rightCorrelation",
+        "A397683Counts.series",
+        "A397683Counts.series_mul_principal",
+        "A397683Counts.series_product",
+        "A397683Tensor.theta"
+      ]
+    },
+    {
+      "id": "A397683Counts.rightPairCount",
+      "kind": "def",
+      "statement": "{F : Type u_1} → {ι : Type u_2} → [inst : Field F] → [Fintype F] → (ι → MulChar F ℂ) → MulChar F ℂ → ℕ",
+      "deps": [
+        "A397683Counts.EFree",
+        "A397683Counts.eFreeDecidable"
+      ]
+    },
+    {
+      "id": "A397683Counts.rightPairCount_eq_correlation",
+      "kind": "theorem",
+      "statement": "∀ {F : Type u_1} {ι : Type u_2} [inst : Field F] [inst_1 : Fintype F] [inst_2 : Fintype ι] [inst_3 : DecidableEq ι]\n  (r : ι → ℕ) (χ : ι → MulChar F ℂ),\n  (∀ (i : ι), 1 ≤ r i) →\n    (∀ (i : ι), χ i ^ r i = 1) →\n      ∀ (η : MulChar F ℂ) (t : ℕ),\n        1 ≤ t →\n          η ^ t = 1 →\n            ↑(A397683Counts.rightPairCount χ η) =\n              A397683Counts.rightCorrelation (A397683Counts.tensorChars r χ) (A397683Counts.tensorChars r χ)\n                (A397683Tensor.tensorCoefficient r) (A397683Tensor.tensorCoefficient r) η t",
+      "deps": [
+        "A397683Counts.EFree",
+        "A397683Counts.eFreeDecidable",
+        "A397683Counts.localSeries",
+        "A397683Counts.localSeries_value",
+        "A397683Counts.rightCorrelation",
+        "A397683Counts.rightPairCount",
+        "A397683Counts.series",
+        "A397683Counts.tensorChars",
+        "A397683Counts.tensor_series_value",
+        "A397683Tensor.tensorCoefficient"
+      ]
+    },
+    {
+      "id": "A397683Counts.rightPairCount_error",
+      "kind": "theorem",
+      "statement": "∀ {F : Type u_1} {ι : Type u_2} [inst : Field F] [inst_1 : Fintype F] [inst_2 : Fintype ι] [DecidableEq ι] (r : ι → ℕ)\n  (χ : ι → MulChar F ℂ),\n  (∀ (i : ι), Nat.Prime (r i)) →\n    (∀ (i : ι), orderOf (χ i) = r i) →\n      ∀ (η : MulChar F ℂ) (t : ℕ),\n        Nat.Prime t →\n          orderOf η = t →\n            (∀ (i : ι), (r i).Coprime t) →\n              |↑(A397683Counts.rightPairCount χ η) - A397683Tensor.theta t * ↑(A397683Counts.pairCount χ χ)| ≤\n                (∏ i, A397683Tensor.theta (r i)) ^ 2 * A397683Tensor.theta t * (2 ^ Fintype.card ι) ^ 2 *\n                  √↑(Fintype.card F)",
+      "deps": [
+        "A397683Counts.correlation",
+        "A397683Counts.pairCount",
+        "A397683Counts.pairCount_eq_correlation",
+        "A397683Counts.rightCorrelation",
+        "A397683Counts.rightCorrelation_error",
+        "A397683Counts.rightPairCount",
+        "A397683Counts.rightPairCount_eq_correlation",
+        "A397683Counts.tensorChars",
+        "A397683Counts.tensor_order_coprime",
+        "A397683Tensor.tensorCoefficient",
+        "A397683Tensor.tensor_l1",
+        "A397683Tensor.theta"
+      ]
+    },
+    {
+      "id": "A397683Counts.series",
+      "kind": "def",
+      "statement": "{F : Type u_1} → {ι : Type u_2} → [inst : CommRing F] → [Fintype ι] → (ι → MulChar F ℂ) → (ι → ℝ) → F → ℂ",
+      "deps": []
+    },
+    {
+      "id": "A397683Counts.series_mul_principal",
+      "kind": "theorem",
+      "statement": "∀ {F : Type u_1} {ι : Type u_2} [inst : CommRing F] [inst_1 : Fintype ι] (χ : ι → MulChar F ℂ) (a : ι → ℝ) (x : F),\n  A397683Counts.series χ a x * 1 x = A397683Counts.series χ a x",
+      "deps": [
+        "A397683Counts.series"
+      ]
+    },
+    {
+      "id": "A397683Counts.series_product",
+      "kind": "theorem",
+      "statement": "∀ {F : Type u_1} {ι : Type u_2} {κ : Type u_3} [inst : CommRing F] [inst_1 : Fintype ι] [inst_2 : Fintype κ]\n  (χ : ι → MulChar F ℂ) (ψ : κ → MulChar F ℂ) (a : ι → ℝ) (b : κ → ℝ) (x : F),\n  A397683Counts.series χ a x * A397683Counts.series ψ b x =\n    A397683Counts.series (fun z => χ z.1 * ψ z.2) (fun z => a z.1 * b z.2) x",
+      "deps": [
+        "A397683Counts.series"
+      ]
+    },
+    {
+      "id": "A397683Counts.tensorChars",
+      "kind": "def",
+      "statement": "{F : Type u_1} →\n  {ι : Type u_2} →\n    [inst : CommRing F] →\n      [Fintype ι] → (r : ι → ℕ) → (ι → MulChar F ℂ) → ((i : ι) → Option (Fin (r i - 1))) → MulChar F ℂ",
+      "deps": [
+        "A397683Tensor.localCharacter"
+      ]
+    },
+    {
+      "id": "A397683Counts.tensor_order_coprime",
+      "kind": "theorem",
+      "statement": "∀ {F : Type u_1} {ι : Type u_2} [inst : CommRing F] [inst_1 : Fintype ι] (r : ι → ℕ) (χ : ι → MulChar F ℂ),\n  (∀ (i : ι), orderOf (χ i) = r i) →\n    ∀ (t : ℕ),\n      (∀ (i : ι), (r i).Coprime t) →\n        ∀ (j : (i : ι) → Option (Fin (r i - 1))), (orderOf (A397683Counts.tensorChars r χ j)).Coprime t",
+      "deps": [
+        "A397683Counts.coprime_order_prod",
+        "A397683Counts.tensorChars",
+        "A397683Tensor.localCharacter",
+        "A397683Tensor.localCharacter_order_dvd"
+      ]
+    },
+    {
+      "id": "A397683Counts.tensor_series_value",
+      "kind": "theorem",
+      "statement": "∀ {F : Type u_1} {ι : Type u_2} [inst : Field F] [inst_1 : Fintype ι] [inst_2 : DecidableEq ι] (r : ι → ℕ)\n  (χ : ι → MulChar F ℂ),\n  (∀ (i : ι), 1 ≤ r i) →\n    (∀ (i : ι), χ i ^ r i = 1) →\n      ∀ (x : F),\n        A397683Counts.series (A397683Counts.tensorChars r χ) (A397683Tensor.tensorCoefficient r) x =\n          if A397683Counts.EFree χ x then 1 else 0",
+      "deps": [
+        "A397683Counts.EFree",
+        "A397683Counts.eFreeDecidable",
+        "A397683Counts.series",
+        "A397683Counts.tensorChars",
+        "A397683Tensor.localCharacter",
+        "A397683Tensor.tensorCoefficient",
+        "A397683Tensor.tensor_at_zero",
+        "A397683Tensor.tensor_indicator"
+      ]
+    },
+    {
+      "id": "A397683FastFactors.factorCert",
+      "kind": "def",
+      "statement": "ℕ → List ℕ → Bool",
+      "deps": [
+        "A397683FastFactors.fastPrime",
+        "A397683FastFactors.listProd"
+      ]
+    },
+    {
+      "id": "A397683FastFactors.factorCert_covers",
+      "kind": "theorem",
+      "statement": "∀ {n q : ℕ} {factors : List ℕ}, A397683FastFactors.factorCert n factors = true → Nat.Prime q → q ∣ n → q ∈ factors",
+      "deps": [
+        "A397683FastFactors.factorCert",
+        "A397683FastFactors.fastPrime",
+        "A397683FastFactors.fastPrime_sound",
+        "A397683FastFactors.listProd",
+        "A397683FastFactors.listProd_eq",
+        "A397683FastFactors.prime_dvd_product_mem"
+      ]
+    },
+    {
+      "id": "A397683FastFactors.fastPrime",
+      "kind": "def",
+      "statement": "ℕ → Bool",
+      "deps": [
+        "A397683FastFactors.oddTrial"
+      ]
+    },
+    {
+      "id": "A397683FastFactors.fastPrime_sound",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ}, A397683FastFactors.fastPrime n = true → Nat.Prime n",
+      "deps": [
+        "A397683FastFactors.fastPrime",
+        "A397683FastFactors.oddTrial",
+        "A397683FastFactors.oddTrial_sound"
+      ]
+    },
+    {
+      "id": "A397683FastFactors.listProd",
+      "kind": "def",
+      "statement": "List ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "A397683FastFactors.listProd_eq",
+      "kind": "theorem",
+      "statement": "∀ (l : List ℕ), A397683FastFactors.listProd l = l.prod",
+      "deps": [
+        "A397683FastFactors.listProd"
+      ]
+    },
+    {
+      "id": "A397683FastFactors.oddTrial",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → Bool",
+      "deps": []
+    },
+    {
+      "id": "A397683FastFactors.oddTrial_sound",
+      "kind": "theorem",
+      "statement": "∀ {n d fuel : ℕ}, A397683FastFactors.oddTrial n d fuel = true → ∀ j < fuel, (d + 2 * j) ^ 2 ≤ n → ¬d + 2 * j ∣ n",
+      "deps": [
+        "A397683FastFactors.oddTrial"
+      ]
+    },
+    {
+      "id": "A397683FastFactors.prime_dvd_product_mem",
+      "kind": "theorem",
+      "statement": "∀ {q : ℕ}, Nat.Prime q → ∀ (factors : List ℕ), (∀ r ∈ factors, Nat.Prime r) → q ∣ factors.prod → q ∈ factors",
+      "deps": []
+    },
+    {
+      "id": "A397683Finish.BoundedPrimitivePairs",
+      "kind": "def",
+      "statement": "Prop",
+      "deps": []
+    },
+    {
+      "id": "A397683Finish.LargePrimitivePairs",
+      "kind": "def",
+      "statement": "Prop",
+      "deps": []
+    },
+    {
+      "id": "A397683Finish.primeInput",
+      "kind": "theorem",
+      "statement": "A397683Finish.BoundedPrimitivePairs → A397683Finish.LargePrimitivePairs → A397683PrimePowerLift.PrimeInput",
+      "deps": [
+        "A397683Finish.BoundedPrimitivePairs",
+        "A397683Finish.LargePrimitivePairs",
+        "A397683GoodPrimes.assemble_prime_pair",
+        "A397683PrimePowerLift.PrimeInput"
+      ]
+    },
+    {
+      "id": "A397683GoodPrimes.QuarterPair.pair",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ}, Nat.Prime p → p % 4 = 1 → ∃ x, x ≠ 0 ∧ x + 1 ≠ 0 ∧ 4 ∣ orderOf x ∧ orderOf x = orderOf (x + 1)",
+      "deps": []
+    },
+    {
+      "id": "A397683GoodPrimes.SmallPrimePairs.cert",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 170),\n  Nat.Prime ↑i →\n    ↑i ≠ 2 →\n      ↑i ≠ 3 →\n        ↑i ≠ 7 →\n          match A397683GoodPrimes.SmallPrimePairs.witness ↑i with\n          | (x, d) =>\n            1 ≤ x ∧\n              x + 1 < ↑i ∧\n                0 < d ∧\n                  (↑x ^ d = 1 ∧ ∀ (j : Fin d), 0 < ↑j → ↑x ^ ↑j ≠ 1) ∧\n                    ↑(x + 1) ^ d = 1 ∧ ∀ (j : Fin d), 0 < ↑j → ↑(x + 1) ^ ↑j ≠ 1",
+      "deps": [
+        "A397683GoodPrimes.SmallPrimePairs.witness"
+      ]
+    },
+    {
+      "id": "A397683GoodPrimes.SmallPrimePairs.small",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ},\n  Nat.Prime p →\n    p < 170 → p ≠ 2 → p ≠ 3 → p ≠ 7 → ∃ x d, 1 ≤ x ∧ x + 1 < p ∧ d ≠ 0 ∧ orderOf ↑x = d ∧ orderOf ↑(x + 1) = d",
+      "deps": [
+        "A397683GoodPrimes.SmallPrimePairs.cert",
+        "A397683GoodPrimes.SmallPrimePairs.witness"
+      ]
+    },
+    {
+      "id": "A397683GoodPrimes.SmallPrimePairs.witness",
+      "kind": "def",
+      "statement": "ℕ → ℕ × ℕ",
+      "deps": []
+    },
+    {
+      "id": "A397683GoodPrimes.assemble_prime_pair",
+      "kind": "theorem",
+      "statement": "(∀ (p : ℕ),\n    Nat.Prime p →\n      Odd p →\n        170 ≤ p → p % 20 = 3 ∨ p % 20 = 7 → ∃ x, x ≠ 0 ∧ x + 1 ≠ 0 ∧ orderOf x = orderOf (x + 1) ∧ 2 ∣ orderOf x) →\n  ∀ {p : ℕ},\n    Nat.Prime p → Odd p → p ≠ 3 → p ≠ 7 → ∃ x, IsUnit x ∧ IsUnit (x + 1) ∧ orderOf x = orderOf (x + 1) ∧ 2 ∣ orderOf x",
+      "deps": [
+        "A397683GoodPrimes.even_pair_units",
+        "A397683GoodPrimes.outside_even_pair",
+        "A397683GoodPrimes.small_even_pair"
+      ]
+    },
+    {
+      "id": "A397683GoodPrimes.even_pair_units",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ},\n  Nat.Prime p →\n    (∃ x, x ≠ 0 ∧ x + 1 ≠ 0 ∧ orderOf x = orderOf (x + 1) ∧ 2 ∣ orderOf x) →\n      ∃ x, IsUnit x ∧ IsUnit (x + 1) ∧ orderOf x = orderOf (x + 1) ∧ 2 ∣ orderOf x",
+      "deps": []
+    },
+    {
+      "id": "A397683GoodPrimes.evenize",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ},\n  Nat.Prime p →\n    p ≠ 2 →\n      ∀ (x : ZMod p),\n        x ≠ 0 →\n          x + 1 ≠ 0 → orderOf x = orderOf (x + 1) → ∃ y, y ≠ 0 ∧ y + 1 ≠ 0 ∧ orderOf y = orderOf (y + 1) ∧ 2 ∣ orderOf y",
+      "deps": [
+        "A397683GoodPrimes.odd_order_neg"
+      ]
+    },
+    {
+      "id": "A397683GoodPrimes.odd_order_neg",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ}, Nat.Prime p → p ≠ 2 → ∀ (x : ZMod p), Odd (orderOf x) → orderOf (-x) = 2 * orderOf x",
+      "deps": []
+    },
+    {
+      "id": "A397683GoodPrimes.outside_even_pair",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ},\n  Nat.Prime p →\n    p ≠ 2 → Odd p → ¬(p % 20 = 3 ∨ p % 20 = 7) → ∃ x, x ≠ 0 ∧ x + 1 ≠ 0 ∧ orderOf x = orderOf (x + 1) ∧ 2 ∣ orderOf x",
+      "deps": [
+        "A397683GoodPrimes.QuarterPair.pair",
+        "A397683GoodPrimes.evenize",
+        "A397683GoodPrimes.reciprocalRootPrime",
+        "A397683GoodPrimes.reciprocal_pair"
+      ]
+    },
+    {
+      "id": "A397683GoodPrimes.reciprocalRootPrime",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ}, Nat.Prime p → p ≠ 2 → p % 5 = 1 ∨ p % 5 = 4 → ∃ x, x * (x + 1) = 1",
+      "deps": []
+    },
+    {
+      "id": "A397683GoodPrimes.reciprocal_pair",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ}, Nat.Prime p → ∀ (x : ZMod p), x * (x + 1) = 1 → x ≠ 0 ∧ x + 1 ≠ 0 ∧ orderOf x = orderOf (x + 1)",
+      "deps": []
+    },
+    {
+      "id": "A397683GoodPrimes.small_even_pair",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ},\n  Nat.Prime p → p ≠ 2 → p ≠ 3 → p ≠ 7 → p < 170 → ∃ x, x ≠ 0 ∧ x + 1 ≠ 0 ∧ orderOf x = orderOf (x + 1) ∧ 2 ∣ orderOf x",
+      "deps": [
+        "A397683GoodPrimes.SmallPrimePairs.small",
+        "A397683GoodPrimes.evenize"
+      ]
+    },
+    {
+      "id": "A397683LargePrime.coreTheta",
+      "kind": "def",
+      "statement": "Finset ℕ → ℝ",
+      "deps": [
+        "A397683Tensor.theta"
+      ]
+    },
+    {
+      "id": "A397683LargePrime.coreTheta_pos",
+      "kind": "theorem",
+      "statement": "∀ (core : Finset ℕ), (∀ r ∈ core, Nat.Prime r) → 0 < A397683LargePrime.coreTheta core",
+      "deps": [
+        "A397683LargePrime.coreTheta",
+        "A397683LargePrime.theta_pos",
+        "A397683Tensor.theta"
+      ]
+    },
+    {
+      "id": "A397683LargePrime.core_count_eq_pairCount",
+      "kind": "theorem",
+      "statement": "∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] (core : Finset ℕ) (χ : ℕ → MulChar F ℂ),\n  (A397683Sieve.coreSet A397683LargePrime.pairUniverse core (A397683LargePrime.freeCondition χ)).card =\n    A397683Counts.pairCount (fun r => χ ↑r) fun r => χ ↑r",
+      "deps": [
+        "A397683Counts.EFree",
+        "A397683Counts.eFreeDecidable",
+        "A397683Counts.pairCount",
+        "A397683LargePrime.freeCondition",
+        "A397683LargePrime.pairUniverse",
+        "A397683Sieve.coreSet"
+      ]
+    },
+    {
+      "id": "A397683LargePrime.core_lower",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ) [inst : Fact (Nat.Prime p)],\n  Nat.Prime p →\n    ∀ (χ : MulChar (ZMod p) ℂ),\n      orderOf χ = p - 1 →\n        ∀ core ⊆ (p - 1).primeFactors,\n          A397683LargePrime.coreTheta core ^ 2 * (↑p - 2 - (4 ^ core.card - 1) * √↑p) ≤\n            ↑(A397683Sieve.coreSet A397683LargePrime.pairUniverse core\n                  (A397683LargePrime.freeCondition fun r => χ ^ ((p - 1) / r))).card",
+      "deps": [
+        "A397683Counts.pairCount",
+        "A397683Counts.pairCount_lower",
+        "A397683LargePrime.coreTheta",
+        "A397683LargePrime.core_count_eq_pairCount",
+        "A397683LargePrime.freeCondition",
+        "A397683LargePrime.pairUniverse",
+        "A397683LargePrime.prime_component_order",
+        "A397683Sieve.coreSet",
+        "A397683Tensor.theta"
+      ]
+    },
+    {
+      "id": "A397683LargePrime.exists_full_character",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Nat.Prime p → ∃ χ, orderOf χ = p - 1",
+      "deps": []
+    },
+    {
+      "id": "A397683LargePrime.freeCondition",
+      "kind": "def",
+      "statement": "{F : Type u_1} → [inst : CommRing F] → (ℕ → MulChar F ℂ) → ℕ → Bool → F → Prop",
+      "deps": []
+    },
+    {
+      "id": "A397683LargePrime.large_prime",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ),\n  Nat.Prime p →\n    260000 ≤ p → p % 20 = 3 ∨ p % 20 = 7 → ∃ x, x ≠ 0 ∧ x + 1 ≠ 0 ∧ orderOf x = p - 1 ∧ orderOf (x + 1) = p - 1",
+      "deps": [
+        "A397683LargePrime.core_lower",
+        "A397683LargePrime.exists_full_character",
+        "A397683LargePrime.passing_error",
+        "A397683LargePrime.primitive_pair_of_sieve_estimates",
+        "A397683LargePrime.sieve_delta_eq",
+        "A397683Sieve.delta",
+        "A397683Tensor.theta",
+        "A397683Threshold.factorCore",
+        "A397683Threshold.factorCore_disjoint_factorTail",
+        "A397683Threshold.factorCore_subset",
+        "A397683Threshold.factorCore_union_factorTail",
+        "A397683Threshold.factorTail",
+        "A397683Threshold.factorTail_subset",
+        "A397683Threshold.primeFactors_real_eligible"
+      ]
+    },
+    {
+      "id": "A397683LargePrime.pairUniverse",
+      "kind": "def",
+      "statement": "{F : Type u_1} → [Zero F] → [One F] → [Add F] → [Fintype F] → Finset F",
+      "deps": []
+    },
+    {
+      "id": "A397683LargePrime.pass_count_eq_left",
+      "kind": "theorem",
+      "statement": "∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F] (core : Finset ℕ) (χ : ℕ → MulChar F ℂ)\n  (r : ℕ),\n  (A397683Sieve.coreSet A397683LargePrime.pairUniverse core (A397683LargePrime.freeCondition χ) \\\n        A397683Sieve.tailBad\n          (A397683Sieve.coreSet A397683LargePrime.pairUniverse core (A397683LargePrime.freeCondition χ))\n          (A397683LargePrime.freeCondition χ) r false).card =\n    A397683Counts.leftPairCount (fun i => χ ↑i) (χ r)",
+      "deps": [
+        "A397683Counts.EFree",
+        "A397683Counts.eFreeDecidable",
+        "A397683Counts.leftPairCount",
+        "A397683LargePrime.freeCondition",
+        "A397683LargePrime.pairUniverse",
+        "A397683Sieve.coreSet",
+        "A397683Sieve.tailBad"
+      ]
+    },
+    {
+      "id": "A397683LargePrime.pass_count_eq_right",
+      "kind": "theorem",
+      "statement": "∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F] (core : Finset ℕ) (χ : ℕ → MulChar F ℂ)\n  (r : ℕ),\n  (A397683Sieve.coreSet A397683LargePrime.pairUniverse core (A397683LargePrime.freeCondition χ) \\\n        A397683Sieve.tailBad\n          (A397683Sieve.coreSet A397683LargePrime.pairUniverse core (A397683LargePrime.freeCondition χ))\n          (A397683LargePrime.freeCondition χ) r true).card =\n    A397683Counts.rightPairCount (fun i => χ ↑i) (χ r)",
+      "deps": [
+        "A397683Counts.EFree",
+        "A397683Counts.eFreeDecidable",
+        "A397683Counts.rightPairCount",
+        "A397683LargePrime.freeCondition",
+        "A397683LargePrime.pairUniverse",
+        "A397683Sieve.coreSet",
+        "A397683Sieve.tailBad"
+      ]
+    },
+    {
+      "id": "A397683LargePrime.passing_error",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ) [inst : Fact (Nat.Prime p)],\n  Nat.Prime p →\n    ∀ (χ : MulChar (ZMod p) ℂ),\n      orderOf χ = p - 1 →\n        ∀ (core tail : Finset ℕ),\n          core ⊆ (p - 1).primeFactors →\n            tail ⊆ (p - 1).primeFactors →\n              Disjoint core tail →\n                ∀ r ∈ tail,\n                  ∀ (side : Bool),\n                    |↑(A397683Sieve.coreSet A397683LargePrime.pairUniverse core\n                                  (A397683LargePrime.freeCondition fun r => χ ^ ((p - 1) / r)) \\\n                                A397683Sieve.tailBad\n                                  (A397683Sieve.coreSet A397683LargePrime.pairUniverse core\n                                    (A397683LargePrime.freeCondition fun r => χ ^ ((p - 1) / r)))\n                                  (A397683LargePrime.freeCondition fun r => χ ^ ((p - 1) / r)) r side).card -\n                          A397683Tensor.theta r *\n                            ↑(A397683Sieve.coreSet A397683LargePrime.pairUniverse core\n                                  (A397683LargePrime.freeCondition fun r => χ ^ ((p - 1) / r))).card| ≤\n                      A397683LargePrime.coreTheta core ^ 2 * A397683Tensor.theta r * 4 ^ core.card * √↑p",
+      "deps": [
+        "A397683Counts.leftPairCount",
+        "A397683Counts.leftPairCount_error",
+        "A397683Counts.pairCount",
+        "A397683Counts.rightPairCount",
+        "A397683Counts.rightPairCount_error",
+        "A397683LargePrime.coreTheta",
+        "A397683LargePrime.core_count_eq_pairCount",
+        "A397683LargePrime.freeCondition",
+        "A397683LargePrime.pairUniverse",
+        "A397683LargePrime.pass_count_eq_left",
+        "A397683LargePrime.pass_count_eq_right",
+        "A397683LargePrime.prime_component_order",
+        "A397683Sieve.coreSet",
+        "A397683Sieve.tailBad",
+        "A397683Tensor.theta"
+      ]
+    },
+    {
+      "id": "A397683LargePrime.prime_component_order",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ),\n  Nat.Prime p →\n    ∀ (χ : MulChar (ZMod p) ℂ), orderOf χ = p - 1 → ∀ r ∈ (p - 1).primeFactors, orderOf (χ ^ ((p - 1) / r)) = r",
+      "deps": []
+    },
+    {
+      "id": "A397683LargePrime.primitive_order_of_free",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ),\n  Nat.Prime p →\n    ∀ (χ : MulChar (ZMod p) ℂ) (x : ZMod p),\n      x ≠ 0 → (∀ r ∈ (p - 1).primeFactors, (χ ^ ((p - 1) / r)) x ≠ 1) → orderOf x = p - 1",
+      "deps": []
+    },
+    {
+      "id": "A397683LargePrime.primitive_pair_of_sieve_estimates",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ) [inst : Fact (Nat.Prime p)],\n  Nat.Prime p →\n    ∀ (χ : MulChar (ZMod p) ℂ) (core tail : Finset ℕ),\n      core ⊆ (p - 1).primeFactors →\n        tail ⊆ (p - 1).primeFactors →\n          core ∪ tail = (p - 1).primeFactors →\n            0 < A397683Sieve.delta tail A397683Tensor.theta →\n              A397683LargePrime.coreTheta core ^ 2 * (↑p - 2 - (4 ^ core.card - 1) * √↑p) ≤\n                  ↑(A397683Sieve.coreSet A397683LargePrime.pairUniverse core\n                        (A397683LargePrime.freeCondition fun r => χ ^ ((p - 1) / r))).card →\n                (∀ r ∈ tail,\n                    ∀ (side : Bool),\n                      |↑(A397683Sieve.coreSet A397683LargePrime.pairUniverse core\n                                    (A397683LargePrime.freeCondition fun r => χ ^ ((p - 1) / r)) \\\n                                  A397683Sieve.tailBad\n                                    (A397683Sieve.coreSet A397683LargePrime.pairUniverse core\n                                      (A397683LargePrime.freeCondition fun r => χ ^ ((p - 1) / r)))\n                                    (A397683LargePrime.freeCondition fun r => χ ^ ((p - 1) / r)) r side).card -\n                            A397683Tensor.theta r *\n                              ↑(A397683Sieve.coreSet A397683LargePrime.pairUniverse core\n                                    (A397683LargePrime.freeCondition fun r => χ ^ ((p - 1) / r))).card| ≤\n                        A397683LargePrime.coreTheta core ^ 2 * A397683Tensor.theta r * 4 ^ core.card * √↑p) →\n                  (4 ^ core.card * (1 + 2 * ↑tail.card / A397683Sieve.delta tail A397683Tensor.theta) + 2) ^ 2 < ↑p →\n                    ∃ x, x ≠ 0 ∧ x + 1 ≠ 0 ∧ orderOf x = p - 1 ∧ orderOf (x + 1) = p - 1",
+      "deps": [
+        "A397683LargePrime.coreTheta",
+        "A397683LargePrime.coreTheta_pos",
+        "A397683LargePrime.freeCondition",
+        "A397683LargePrime.pairUniverse",
+        "A397683LargePrime.primitive_order_of_free",
+        "A397683LargePrime.theta_le_one",
+        "A397683Sieve.coreSet",
+        "A397683Sieve.delta",
+        "A397683Sieve.exists_core_tail_of_direct_threshold",
+        "A397683Sieve.tailBad",
+        "A397683Tensor.theta"
+      ]
+    },
+    {
+      "id": "A397683LargePrime.sieve_delta_eq",
+      "kind": "theorem",
+      "statement": "∀ (tail : Finset ℕ),\n  (∀ r ∈ tail, Nat.Prime r) → A397683Sieve.delta tail A397683Tensor.theta = 1 - 2 * ∑ r ∈ tail, 1 / ↑r",
+      "deps": [
+        "A397683Sieve.delta",
+        "A397683Tensor.theta"
+      ]
+    },
+    {
+      "id": "A397683LargePrime.theta_le_one",
+      "kind": "theorem",
+      "statement": "∀ {r : ℕ}, Nat.Prime r → A397683Tensor.theta r ≤ 1",
+      "deps": [
+        "A397683Tensor.theta"
+      ]
+    },
+    {
+      "id": "A397683LargePrime.theta_pos",
+      "kind": "theorem",
+      "statement": "∀ {r : ℕ}, Nat.Prime r → 0 < A397683Tensor.theta r",
+      "deps": [
+        "A397683Tensor.theta"
+      ]
+    },
+    {
+      "id": "A397683PrimePowerLift.PrimeInput",
+      "kind": "def",
+      "statement": "Prop",
+      "deps": [
+        "A397683CRT.HasEvenPair"
+      ]
+    },
+    {
+      "id": "A397683PrimePowerLift.hasEvenPair_prime_power",
+      "kind": "theorem",
+      "statement": "∀ (p n : ℕ), Nat.Prime p → Odd p → 1 ≤ n → A397683CRT.HasEvenPair p → A397683CRT.HasEvenPair (p ^ n)",
+      "deps": [
+        "A397683CRT.HasEvenPair",
+        "A397683PrimePowerLift.main",
+        "A397683PrimePowerLift.primePowerOrderLift"
+      ]
+    },
+    {
+      "id": "A397683PrimePowerLift.lift_mod",
+      "kind": "theorem",
+      "statement": "∀ (p x k : ℤ) (n : ℕ), p ^ 2 ∣ (x + k * p) ^ n - x ^ n - p * (x ^ (n - 1) * ↑n * k)",
+      "deps": []
+    },
+    {
+      "id": "A397683PrimePowerLift.main",
+      "kind": "theorem",
+      "statement": "∀ (p x d : ℕ),\n  Nat.Prime p →\n    Odd p →\n      1 ≤ x →\n        x + 1 < p →\n          d ≠ 0 →\n            orderOf ↑x = d →\n              orderOf ↑(x + 1) = d →\n                ∃ y t u,\n                  1 ≤ y ∧ y < p ^ 2 ∧ y ≡ x [MOD p] ∧ y ^ d = 1 + p * t ∧ (y + 1) ^ d = 1 + p * u ∧ ¬↑p ∣ ↑t ∧ ¬↑p ∣ ↑u",
+      "deps": [
+        "A397683PrimePowerLift.lift_mod"
+      ]
+    },
+    {
+      "id": "A397683PrimePowerLift.primePowerInput_of_primeInput",
+      "kind": "theorem",
+      "statement": "A397683PrimePowerLift.PrimeInput → A397683CRT.PrimePowerInput",
+      "deps": [
+        "A397683CRT.PrimePowerInput",
+        "A397683PrimePowerLift.PrimeInput",
+        "A397683PrimePowerLift.hasEvenPair_prime_power"
+      ]
+    },
+    {
+      "id": "A397683PrimePowerLift.primePowerOrderLift",
+      "kind": "theorem",
+      "statement": "∀ {p x d t : ℕ},\n  Nat.Prime p → p ≠ 2 → d ≠ 0 → orderOf ↑x = d → x ^ d = 1 + p * t → ¬↑p ∣ ↑t → ∀ (n : ℕ), orderOf ↑x = d * p ^ n",
+      "deps": []
+    },
+    {
+      "id": "A397683Sieve.badUnion",
+      "kind": "def",
+      "statement": "{α : Type u_1} → {ι : Type u_2} → [DecidableEq α] → Finset ι → (ι → Bool → Finset α) → Finset α",
+      "deps": []
+    },
+    {
+      "id": "A397683Sieve.card_union_bound",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} {ι : Type u_2} [inst : DecidableEq α] (A : Finset α) (tail : Finset ι) (bad : ι → Bool → Finset α),\n  A.card ≤ (A397683Sieve.survivors A tail bad).card + ∑ r ∈ tail, ((bad r false).card + (bad r true).card)",
+      "deps": [
+        "A397683Sieve.badUnion",
+        "A397683Sieve.survivors"
+      ]
+    },
+    {
+      "id": "A397683Sieve.coreSet",
+      "kind": "def",
+      "statement": "{α : Type u_1} → {ι : Type u_2} → Finset α → Finset ι → (ι → Bool → α → Prop) → Finset α",
+      "deps": []
+    },
+    {
+      "id": "A397683Sieve.correction_bound",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} {ι : Type u_2} [inst : DecidableEq α] (A : Finset α) (tail : Finset ι) (bad : ι → Bool → Finset α)\n  (θ : ι → ℝ) (J : ι → Bool → ℝ),\n  (∀ r ∈ tail, ∀ (side : Bool), bad r side ⊆ A) →\n    (∀ r ∈ tail, ∀ (side : Bool), ↑(A \\ bad r side).card = θ r * ↑A.card + J r side) →\n      A397683Sieve.delta tail θ * ↑A.card - ∑ r ∈ tail, (|J r false| + |J r true|) ≤\n        ↑(A397683Sieve.survivors A tail bad).card",
+      "deps": [
+        "A397683Sieve.delta",
+        "A397683Sieve.passing_count_bound",
+        "A397683Sieve.survivors"
+      ]
+    },
+    {
+      "id": "A397683Sieve.delta",
+      "kind": "def",
+      "statement": "{ι : Type u_2} → Finset ι → (ι → ℝ) → ℝ",
+      "deps": []
+    },
+    {
+      "id": "A397683Sieve.delta_one_sub",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_2} (tail : Finset ι) (u : ι → ℝ), (A397683Sieve.delta tail fun r => 1 - u r) = 1 - 2 * ∑ r ∈ tail, u r",
+      "deps": [
+        "A397683Sieve.delta"
+      ]
+    },
+    {
+      "id": "A397683Sieve.direct_card_pos",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} {ι : Type u_2} [inst : DecidableEq α] (A : Finset α) (tail : Finset ι) (bad : ι → Bool → Finset α)\n  (θ : ι → ℝ) (θq : ℝ) (p k : ℕ),\n  (∀ r ∈ tail, ∀ (side : Bool), bad r side ⊆ A) →\n    (∀ r ∈ tail, θ r ≤ 1) →\n      0 < A397683Sieve.delta tail θ →\n        0 < θq →\n          θq ^ 2 * (↑p - 2 - (4 ^ k - 1) * √↑p) ≤ ↑A.card →\n            (∀ r ∈ tail, ∀ (side : Bool), |↑(A \\ bad r side).card - θ r * ↑A.card| ≤ θq ^ 2 * θ r * 4 ^ k * √↑p) →\n              (4 ^ k * (1 + 2 * ↑tail.card / A397683Sieve.delta tail θ) + 2) ^ 2 < ↑p →\n                0 < (A397683Sieve.survivors A tail bad).card",
+      "deps": [
+        "A397683Sieve.correction_bound",
+        "A397683Sieve.delta",
+        "A397683Sieve.survivors",
+        "A397683Sieve.threshold_scalar"
+      ]
+    },
+    {
+      "id": "A397683Sieve.exists_core_tail_of_direct_threshold",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} {ι : Type u_2} [inst : DecidableEq α] [inst_1 : DecidableEq ι] (U : Finset α) (core tail : Finset ι)\n  (free : ι → Bool → α → Prop) (θ : ι → ℝ) (θq : ℝ) (p k : ℕ),\n  (∀ r ∈ tail, θ r ≤ 1) →\n    0 < A397683Sieve.delta tail θ →\n      0 < θq →\n        θq ^ 2 * (↑p - 2 - (4 ^ k - 1) * √↑p) ≤ ↑(A397683Sieve.coreSet U core free).card →\n          (∀ r ∈ tail,\n              ∀ (side : Bool),\n                |↑(A397683Sieve.coreSet U core free \\\n                            A397683Sieve.tailBad (A397683Sieve.coreSet U core free) free r side).card -\n                      θ r * ↑(A397683Sieve.coreSet U core free).card| ≤\n                  θq ^ 2 * θ r * 4 ^ k * √↑p) →\n            (4 ^ k * (1 + 2 * ↑tail.card / A397683Sieve.delta tail θ) + 2) ^ 2 < ↑p →\n              ∃ x ∈ U, ∀ r ∈ core ∪ tail, ∀ (side : Bool), free r side x",
+      "deps": [
+        "A397683Sieve.coreSet",
+        "A397683Sieve.delta",
+        "A397683Sieve.direct_card_pos",
+        "A397683Sieve.mem_core_survivors_iff",
+        "A397683Sieve.survivors",
+        "A397683Sieve.tailBad",
+        "A397683Sieve.tailBad_subset"
+      ]
+    },
+    {
+      "id": "A397683Sieve.exists_core_tail_of_lower_bound",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} {ι : Type u_2} [inst : DecidableEq α] [inst_1 : DecidableEq ι] (U : Finset α) (core tail : Finset ι)\n  (free : ι → Bool → α → Prop) (L : ℝ),\n  0 < L →\n    L ≤\n        ↑(A397683Sieve.survivors (A397683Sieve.coreSet U core free) tail\n              (A397683Sieve.tailBad (A397683Sieve.coreSet U core free) free)).card →\n      ∃ x ∈ U, ∀ r ∈ core ∪ tail, ∀ (side : Bool), free r side x",
+      "deps": [
+        "A397683Sieve.coreSet",
+        "A397683Sieve.mem_core_survivors_iff",
+        "A397683Sieve.survivors",
+        "A397683Sieve.tailBad"
+      ]
+    },
+    {
+      "id": "A397683Sieve.exists_survivor_of_lower_bound",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} {ι : Type u_2} [inst : DecidableEq α] (A : Finset α) (tail : Finset ι) (bad : ι → Bool → Finset α)\n  (L : ℝ), 0 < L → L ≤ ↑(A397683Sieve.survivors A tail bad).card → ∃ x ∈ A, ∀ r ∈ tail, ∀ (side : Bool), x ∉ bad r side",
+      "deps": [
+        "A397683Sieve.mem_survivors",
+        "A397683Sieve.survivors"
+      ]
+    },
+    {
+      "id": "A397683Sieve.mem_core_survivors_iff",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} {ι : Type u_2} [inst : DecidableEq α] [inst_1 : DecidableEq ι] (U : Finset α) (core tail : Finset ι)\n  (free : ι → Bool → α → Prop) (x : α),\n  x ∈\n      A397683Sieve.survivors (A397683Sieve.coreSet U core free) tail\n        (A397683Sieve.tailBad (A397683Sieve.coreSet U core free) free) ↔\n    x ∈ U ∧ ∀ r ∈ core ∪ tail, ∀ (side : Bool), free r side x",
+      "deps": [
+        "A397683Sieve.coreSet",
+        "A397683Sieve.mem_survivors",
+        "A397683Sieve.survivors",
+        "A397683Sieve.tailBad"
+      ]
+    },
+    {
+      "id": "A397683Sieve.mem_survivors",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} {ι : Type u_2} [inst : DecidableEq α] {A : Finset α} {tail : Finset ι} {bad : ι → Bool → Finset α}\n  {x : α}, x ∈ A397683Sieve.survivors A tail bad ↔ x ∈ A ∧ ∀ r ∈ tail, ∀ (side : Bool), x ∉ bad r side",
+      "deps": [
+        "A397683Sieve.survivors"
+      ]
+    },
+    {
+      "id": "A397683Sieve.passing_count_bound",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} {ι : Type u_2} [inst : DecidableEq α] (A : Finset α) (tail : Finset ι) (bad : ι → Bool → Finset α),\n  (∀ r ∈ tail, ∀ (side : Bool), bad r side ⊆ A) →\n    ∑ r ∈ tail, (↑(A \\ bad r false).card + ↑(A \\ bad r true).card) - (2 * ↑tail.card - 1) * ↑A.card ≤\n      ↑(A397683Sieve.survivors A tail bad).card",
+      "deps": [
+        "A397683Sieve.real_union_bound",
+        "A397683Sieve.survivors"
+      ]
+    },
+    {
+      "id": "A397683Sieve.real_union_bound",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} {ι : Type u_2} [inst : DecidableEq α] (A : Finset α) (tail : Finset ι) (bad : ι → Bool → Finset α),\n  ↑A.card - ∑ r ∈ tail, (↑(bad r false).card + ↑(bad r true).card) ≤ ↑(A397683Sieve.survivors A tail bad).card",
+      "deps": [
+        "A397683Sieve.card_union_bound",
+        "A397683Sieve.survivors"
+      ]
+    },
+    {
+      "id": "A397683Sieve.survivors",
+      "kind": "def",
+      "statement": "{α : Type u_1} → {ι : Type u_2} → [DecidableEq α] → Finset α → Finset ι → (ι → Bool → Finset α) → Finset α",
+      "deps": [
+        "A397683Sieve.badUnion"
+      ]
+    },
+    {
+      "id": "A397683Sieve.tailBad",
+      "kind": "def",
+      "statement": "{α : Type u_1} → {ι : Type u_2} → Finset α → (ι → Bool → α → Prop) → ι → Bool → Finset α",
+      "deps": []
+    },
+    {
+      "id": "A397683Sieve.tailBad_subset",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} {ι : Type u_2} (A : Finset α) (free : ι → Bool → α → Prop) (r : ι) (side : Bool),\n  A397683Sieve.tailBad A free r side ⊆ A",
+      "deps": [
+        "A397683Sieve.tailBad"
+      ]
+    },
+    {
+      "id": "A397683Sieve.threshold_scalar",
+      "kind": "theorem",
+      "statement": "∀ (p W s δ : ℝ),\n  0 ≤ p →\n    0 ≤ W → 0 ≤ s → 0 < δ → (W * (1 + 2 * s / δ) + 2) ^ 2 < p → 0 < δ * (p - 2) - δ * (W - 1) * √p - 2 * s * W * √p",
+      "deps": []
+    },
+    {
+      "id": "A397683Tensor.coefficient",
+      "kind": "def",
+      "statement": "(r : ℕ) → Option (Fin (r - 1)) → ℝ",
+      "deps": [
+        "A397683Tensor.theta"
+      ]
+    },
+    {
+      "id": "A397683Tensor.coefficient_l1",
+      "kind": "theorem",
+      "statement": "∀ (r : ℕ), 1 ≤ r → ∑ j, |A397683Tensor.coefficient r j| = 2 * A397683Tensor.theta r",
+      "deps": [
+        "A397683Tensor.coefficient",
+        "A397683Tensor.theta",
+        "A397683Tensor.theta_nonneg"
+      ]
+    },
+    {
+      "id": "A397683Tensor.coefficient_none",
+      "kind": "theorem",
+      "statement": "∀ (r : ℕ), A397683Tensor.coefficient r none = A397683Tensor.theta r",
+      "deps": [
+        "A397683Tensor.coefficient",
+        "A397683Tensor.theta"
+      ]
+    },
+    {
+      "id": "A397683Tensor.coefficient_some",
+      "kind": "theorem",
+      "statement": "∀ (r : ℕ) (j : Fin (r - 1)), A397683Tensor.coefficient r (some j) = -(1 / ↑r)",
+      "deps": [
+        "A397683Tensor.coefficient"
+      ]
+    },
+    {
+      "id": "A397683Tensor.coprime_product_eq_one_iff",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} {G : Type u_2} [inst : CommGroup G] (s : Finset ι) (f : ι → G),\n  (∀ i ∈ s, ∀ j ∈ s, i ≠ j → (orderOf (f i)).Coprime (orderOf (f j))) → (∏ i ∈ s, f i = 1 ↔ ∀ i ∈ s, f i = 1)",
+      "deps": [
+        "A397683Tensor.orderOf_prod_of_pairwise_coprime"
+      ]
+    },
+    {
+      "id": "A397683Tensor.localCharacter",
+      "kind": "def",
+      "statement": "{M : Type u_1} → [inst : CommMonoid M] → MulChar M ℂ → (r : ℕ) → Option (Fin (r - 1)) → MulChar M ℂ",
+      "deps": []
+    },
+    {
+      "id": "A397683Tensor.localCharacter_eq_one_iff",
+      "kind": "theorem",
+      "statement": "∀ {M : Type u_1} [inst : CommMonoid M] (χ : MulChar M ℂ) (r : ℕ),\n  Nat.Prime r → orderOf χ = r → ∀ (j : Option (Fin (r - 1))), A397683Tensor.localCharacter χ r j = 1 ↔ j = none",
+      "deps": [
+        "A397683Tensor.localCharacter"
+      ]
+    },
+    {
+      "id": "A397683Tensor.localCharacter_order_dvd",
+      "kind": "theorem",
+      "statement": "∀ {M : Type u_1} [inst : CommMonoid M] (χ : MulChar M ℂ) (r : ℕ),\n  orderOf χ = r → ∀ (j : Option (Fin (r - 1))), orderOf (A397683Tensor.localCharacter χ r j) ∣ r",
+      "deps": [
+        "A397683Tensor.localCharacter"
+      ]
+    },
+    {
+      "id": "A397683Tensor.local_factor_value",
+      "kind": "theorem",
+      "statement": "∀ {M : Type u_1} [inst : CommMonoid M] (χ : MulChar M ℂ) (r : ℕ),\n  1 ≤ r →\n    χ ^ r = 1 →\n      ∀ (x : Mˣ),\n        ∑ j, ↑(A397683Tensor.coefficient r j) * (A397683Tensor.localCharacter χ r j) ↑x = if χ ↑x = 1 then 0 else 1",
+      "deps": [
+        "A397683Tensor.coefficient",
+        "A397683Tensor.localCharacter",
+        "A397683Tensor.theta"
+      ]
+    },
+    {
+      "id": "A397683Tensor.orderOf_prod_of_pairwise_coprime",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} {G : Type u_2} [inst : CommGroup G] (s : Finset ι) (f : ι → G),\n  (∀ i ∈ s, ∀ j ∈ s, i ≠ j → (orderOf (f i)).Coprime (orderOf (f j))) → orderOf (∏ i ∈ s, f i) = ∏ i ∈ s, orderOf (f i)",
+      "deps": []
+    },
+    {
+      "id": "A397683Tensor.tensorCoefficient",
+      "kind": "def",
+      "statement": "{ι : Type u_1} → [Fintype ι] → (r : ι → ℕ) → ((i : ι) → Option (Fin (r i - 1))) → ℝ",
+      "deps": [
+        "A397683Tensor.coefficient"
+      ]
+    },
+    {
+      "id": "A397683Tensor.tensor_at_zero",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} {F : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Field F] (r : ι → ℕ)\n  (χ : ι → MulChar F ℂ),\n  ∑ j, ↑(A397683Tensor.tensorCoefficient r j) * (∏ i, A397683Tensor.localCharacter (χ i) (r i) (j i)) 0 = 0",
+      "deps": [
+        "A397683Tensor.localCharacter",
+        "A397683Tensor.tensorCoefficient"
+      ]
+    },
+    {
+      "id": "A397683Tensor.tensor_character_eq_one_iff",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} {M : Type u_2} [inst : Fintype ι] [inst_1 : CommMonoid M] (r : ι → ℕ) (χ : ι → MulChar M ℂ),\n  (∀ (i : ι), Nat.Prime (r i)) →\n    (∀ (i : ι), orderOf (χ i) = r i) →\n      (∀ (i j : ι), i ≠ j → (r i).Coprime (r j)) →\n        ∀ (j : (i : ι) → Option (Fin (r i - 1))),\n          ∏ i, A397683Tensor.localCharacter (χ i) (r i) (j i) = 1 ↔ ∀ (i : ι), j i = none",
+      "deps": [
+        "A397683Tensor.coprime_product_eq_one_iff",
+        "A397683Tensor.localCharacter",
+        "A397683Tensor.localCharacter_eq_one_iff",
+        "A397683Tensor.localCharacter_order_dvd"
+      ]
+    },
+    {
+      "id": "A397683Tensor.tensor_expansion",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} {M : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : CommMonoid M] (r : ι → ℕ)\n  (χ : ι → MulChar M ℂ) (x : Mˣ),\n  ∏ i, ∑ j, ↑(A397683Tensor.coefficient (r i) j) * (A397683Tensor.localCharacter (χ i) (r i) j) ↑x =\n    ∑ j, ↑(A397683Tensor.tensorCoefficient r j) * (∏ i, A397683Tensor.localCharacter (χ i) (r i) (j i)) ↑x",
+      "deps": [
+        "A397683Tensor.coefficient",
+        "A397683Tensor.localCharacter",
+        "A397683Tensor.tensorCoefficient"
+      ]
+    },
+    {
+      "id": "A397683Tensor.tensor_indicator",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} {M : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : CommMonoid M] (r : ι → ℕ)\n  (χ : ι → MulChar M ℂ),\n  (∀ (i : ι), 1 ≤ r i) →\n    (∀ (i : ι), χ i ^ r i = 1) →\n      ∀ (x : Mˣ),\n        ∑ j, ↑(A397683Tensor.tensorCoefficient r j) * (∏ i, A397683Tensor.localCharacter (χ i) (r i) (j i)) ↑x =\n          if ∀ (i : ι), (χ i) ↑x ≠ 1 then 1 else 0",
+      "deps": [
+        "A397683Tensor.coefficient",
+        "A397683Tensor.localCharacter",
+        "A397683Tensor.local_factor_value",
+        "A397683Tensor.tensorCoefficient",
+        "A397683Tensor.tensor_expansion"
+      ]
+    },
+    {
+      "id": "A397683Tensor.tensor_l1",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (r : ι → ℕ),\n  (∀ (i : ι), 1 ≤ r i) →\n    ∑ j, |A397683Tensor.tensorCoefficient r j| = (∏ i, A397683Tensor.theta (r i)) * 2 ^ Fintype.card ι",
+      "deps": [
+        "A397683Tensor.coefficient",
+        "A397683Tensor.coefficient_l1",
+        "A397683Tensor.tensorCoefficient",
+        "A397683Tensor.theta"
+      ]
+    },
+    {
+      "id": "A397683Tensor.tensor_principal",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] (r : ι → ℕ),\n  (A397683Tensor.tensorCoefficient r fun x => none) = ∏ i, A397683Tensor.theta (r i)",
+      "deps": [
+        "A397683Tensor.tensorCoefficient",
+        "A397683Tensor.theta"
+      ]
+    },
+    {
+      "id": "A397683Tensor.theta",
+      "kind": "def",
+      "statement": "ℕ → ℝ",
+      "deps": []
+    },
+    {
+      "id": "A397683Tensor.theta_nonneg",
+      "kind": "theorem",
+      "statement": "∀ {r : ℕ}, 1 ≤ r → 0 ≤ A397683Tensor.theta r",
+      "deps": [
+        "A397683Tensor.theta"
+      ]
+    },
+    {
+      "id": "A397683Threshold.bound",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "A397683Threshold.coordinate_lower",
+      "kind": "theorem",
+      "statement": "∀ {w : ℕ} (q : ℕ → ℕ),\n  (∀ i < w, Nat.Prime (q i)) →\n    (∀ i < w, q i ≠ 5) →\n      (∀ (i j : ℕ), i < j → j < w → q i < q j) → ∀ i < w, i < 14 → A397683Threshold.primeFloor i ≤ q i",
+      "deps": [
+        "A397683Threshold.floor_le47",
+        "A397683Threshold.primeFloor",
+        "A397683Threshold.prime_gap"
+      ]
+    },
+    {
+      "id": "A397683Threshold.core",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "A397683Threshold.delta",
+      "kind": "def",
+      "statement": "ℕ → (ℕ → ℕ) → ℚ",
+      "deps": [
+        "A397683Threshold.core"
+      ]
+    },
+    {
+      "id": "A397683Threshold.delta_mono",
+      "kind": "theorem",
+      "statement": "∀ {w : ℕ},\n  w ≤ 13 →\n    ∀ (q : ℕ → ℕ),\n      (∀ i < w, A397683Threshold.primeFloor i ≤ q i) →\n        A397683Threshold.delta w A397683Threshold.primeFloor ≤ A397683Threshold.delta w q",
+      "deps": [
+        "A397683Threshold.core",
+        "A397683Threshold.delta",
+        "A397683Threshold.floor_pos",
+        "A397683Threshold.primeFloor"
+      ]
+    },
+    {
+      "id": "A397683Threshold.eligible",
+      "kind": "theorem",
+      "statement": "∀ {w p : ℕ},\n  1 ≤ w →\n    260000 ≤ p →\n      ∀ (q : ℕ → ℕ),\n        (∀ i < w, Nat.Prime (q i)) →\n          (∀ i < w, q i ≠ 5) →\n            (∀ (i j : ℕ), i < j → j < w → q i < q j) →\n              ∏ i ∈ Finset.range w, q i < p →\n                ∃ k ≤ w,\n                  have d := 1 - 2 * ∑ i ∈ Finset.range w, if k ≤ i then 1 / ↑(q i) else 0;\n                  0 < d ∧ (4 ^ k * (1 + 2 * ↑(w - k) / d) + 2) ^ 2 < ↑p",
+      "deps": [
+        "A397683Threshold.coordinate_lower",
+        "A397683Threshold.core",
+        "A397683Threshold.delta",
+        "A397683Threshold.large_eligible",
+        "A397683Threshold.medium_eligible",
+        "A397683Threshold.primeFloor",
+        "A397683Threshold.sieveSquare",
+        "A397683Threshold.small_eligible"
+      ]
+    },
+    {
+      "id": "A397683Threshold.eligible_of_residue",
+      "kind": "theorem",
+      "statement": "∀ {w p : ℕ},\n  1 ≤ w →\n    260000 ≤ p →\n      p % 20 = 3 ∨ p % 20 = 7 →\n        ∀ (q : ℕ → ℕ),\n          (∀ i < w, Nat.Prime (q i)) →\n            (∀ i < w, q i ∣ p - 1) →\n              (∀ (i j : ℕ), i < j → j < w → q i < q j) →\n                ∏ i ∈ Finset.range w, q i < p →\n                  ∃ k ≤ w,\n                    have d := 1 - 2 * ∑ i ∈ Finset.range w, if k ≤ i then 1 / ↑(q i) else 0;\n                    0 < d ∧ (4 ^ k * (1 + 2 * ↑(w - k) / d) + 2) ^ 2 < ↑p",
+      "deps": [
+        "A397683Threshold.eligible",
+        "A397683Threshold.five_excluded"
+      ]
+    },
+    {
+      "id": "A397683Threshold.factorCore",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Finset ℕ",
+      "deps": [
+        "A397683Threshold.sortedFactors"
+      ]
+    },
+    {
+      "id": "A397683Threshold.factorCore_card",
+      "kind": "theorem",
+      "statement": "∀ (N k : ℕ), k ≤ N.primeFactors.card → (A397683Threshold.factorCore N k).card = k",
+      "deps": [
+        "A397683Threshold.factorCore",
+        "A397683Threshold.sortedFactors",
+        "A397683Threshold.sortedFactors_inj"
+      ]
+    },
+    {
+      "id": "A397683Threshold.factorCore_disjoint_factorTail",
+      "kind": "theorem",
+      "statement": "∀ (N k : ℕ), k ≤ N.primeFactors.card → Disjoint (A397683Threshold.factorCore N k) (A397683Threshold.factorTail N k)",
+      "deps": [
+        "A397683Threshold.factorCore",
+        "A397683Threshold.factorTail",
+        "A397683Threshold.sortedFactors",
+        "A397683Threshold.sortedFactors_inj"
+      ]
+    },
+    {
+      "id": "A397683Threshold.factorCore_prime",
+      "kind": "theorem",
+      "statement": "∀ (N k q : ℕ), k ≤ N.primeFactors.card → q ∈ A397683Threshold.factorCore N k → Nat.Prime q",
+      "deps": [
+        "A397683Threshold.factorCore",
+        "A397683Threshold.factorCore_subset"
+      ]
+    },
+    {
+      "id": "A397683Threshold.factorCore_subset",
+      "kind": "theorem",
+      "statement": "∀ (N k : ℕ), k ≤ N.primeFactors.card → A397683Threshold.factorCore N k ⊆ N.primeFactors",
+      "deps": [
+        "A397683Threshold.factorCore",
+        "A397683Threshold.sortedFactors",
+        "A397683Threshold.sortedFactors_mem"
+      ]
+    },
+    {
+      "id": "A397683Threshold.factorCore_union_factorTail",
+      "kind": "theorem",
+      "statement": "∀ (N k : ℕ),\n  k ≤ N.primeFactors.card → A397683Threshold.factorCore N k ∪ A397683Threshold.factorTail N k = N.primeFactors",
+      "deps": [
+        "A397683Threshold.factorCore",
+        "A397683Threshold.factorCore_subset",
+        "A397683Threshold.factorTail",
+        "A397683Threshold.factorTail_subset",
+        "A397683Threshold.sortedFactors"
+      ]
+    },
+    {
+      "id": "A397683Threshold.factorTail",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Finset ℕ",
+      "deps": [
+        "A397683Threshold.sortedFactors"
+      ]
+    },
+    {
+      "id": "A397683Threshold.factorTail_card",
+      "kind": "theorem",
+      "statement": "∀ (N k : ℕ), (A397683Threshold.factorTail N k).card = N.primeFactors.card - k",
+      "deps": [
+        "A397683Threshold.factorTail",
+        "A397683Threshold.sortedFactors",
+        "A397683Threshold.sortedFactors_inj"
+      ]
+    },
+    {
+      "id": "A397683Threshold.factorTail_delta_real",
+      "kind": "theorem",
+      "statement": "∀ (N k : ℕ),\n  ↑(1 - 2 * ∑ i ∈ Finset.range N.primeFactors.card, if k ≤ i then 1 / ↑(A397683Threshold.sortedFactors N i) else 0) =\n    1 - 2 * ∑ q ∈ A397683Threshold.factorTail N k, 1 / ↑q",
+      "deps": [
+        "A397683Threshold.factorTail",
+        "A397683Threshold.factorTail_sum",
+        "A397683Threshold.sortedFactors"
+      ]
+    },
+    {
+      "id": "A397683Threshold.factorTail_prime",
+      "kind": "theorem",
+      "statement": "∀ (N k q : ℕ), q ∈ A397683Threshold.factorTail N k → Nat.Prime q",
+      "deps": [
+        "A397683Threshold.factorTail",
+        "A397683Threshold.factorTail_subset"
+      ]
+    },
+    {
+      "id": "A397683Threshold.factorTail_subset",
+      "kind": "theorem",
+      "statement": "∀ (N k : ℕ), A397683Threshold.factorTail N k ⊆ N.primeFactors",
+      "deps": [
+        "A397683Threshold.factorTail",
+        "A397683Threshold.sortedFactors",
+        "A397683Threshold.sortedFactors_mem"
+      ]
+    },
+    {
+      "id": "A397683Threshold.factorTail_sum",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : AddCommMonoid R] (N k : ℕ) (f : ℕ → R),\n  ∑ q ∈ A397683Threshold.factorTail N k, f q =\n    ∑ i ∈ Finset.range N.primeFactors.card, if k ≤ i then f (A397683Threshold.sortedFactors N i) else 0",
+      "deps": [
+        "A397683Threshold.factorTail",
+        "A397683Threshold.sortedFactors",
+        "A397683Threshold.sortedFactors_inj"
+      ]
+    },
+    {
+      "id": "A397683Threshold.five_excluded",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ}, p % 20 = 3 ∨ p % 20 = 7 → ¬5 ∣ p - 1",
+      "deps": []
+    },
+    {
+      "id": "A397683Threshold.floor_le47",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 14), A397683Threshold.primeFloor ↑i ≤ 47",
+      "deps": [
+        "A397683Threshold.primeFloor"
+      ]
+    },
+    {
+      "id": "A397683Threshold.floor_pos",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 14), 0 < A397683Threshold.primeFloor ↑i",
+      "deps": [
+        "A397683Threshold.primeFloor"
+      ]
+    },
+    {
+      "id": "A397683Threshold.fourteen_product",
+      "kind": "theorem",
+      "statement": "3 * 16 ^ 14 ≤ 2 * ∏ i ∈ Finset.range 14, A397683Threshold.primeFloor i",
+      "deps": [
+        "A397683Threshold.primeFloor"
+      ]
+    },
+    {
+      "id": "A397683Threshold.large_eligible",
+      "kind": "theorem",
+      "statement": "∀ {w p : ℕ},\n  14 ≤ w →\n    ∀ (q : ℕ → ℕ),\n      (∀ i < w, Nat.Prime (q i)) →\n        (∀ i < w, q i ≠ 5) →\n          (∀ (i j : ℕ), i < j → j < w → q i < q j) → ∏ i ∈ Finset.range w, q i < p → (4 ^ w + 2) ^ 2 < p",
+      "deps": [
+        "A397683Threshold.coordinate_lower",
+        "A397683Threshold.large_product",
+        "A397683Threshold.primeFloor"
+      ]
+    },
+    {
+      "id": "A397683Threshold.large_product",
+      "kind": "theorem",
+      "statement": "∀ {w : ℕ},\n  14 ≤ w →\n    ∀ (q : ℕ → ℕ),\n      (∀ i < 14, A397683Threshold.primeFloor i ≤ q i) →\n        (∀ (i : ℕ), 14 ≤ i → i < w → 16 ≤ q i) → (4 ^ w + 2) ^ 2 < ∏ i ∈ Finset.range w, q i",
+      "deps": [
+        "A397683Threshold.fourteen_product",
+        "A397683Threshold.primeFloor",
+        "A397683Threshold.unsieved_square"
+      ]
+    },
+    {
+      "id": "A397683Threshold.medium_eligible",
+      "kind": "theorem",
+      "statement": "∀ {w p : ℕ},\n  7 ≤ w →\n    w ≤ 13 →\n      ∀ (q : ℕ → ℕ),\n        (∀ i < w, A397683Threshold.primeFloor i ≤ q i) →\n          ∏ i ∈ Finset.range w, q i < p →\n            0 < A397683Threshold.delta w q ∧ A397683Threshold.sieveSquare w (A397683Threshold.delta w q) < ↑p",
+      "deps": [
+        "A397683Threshold.bound",
+        "A397683Threshold.delta",
+        "A397683Threshold.primeFloor",
+        "A397683Threshold.sieveSquare",
+        "A397683Threshold.sieve_bound",
+        "A397683Threshold.table"
+      ]
+    },
+    {
+      "id": "A397683Threshold.primeFactors_eligible",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ),\n  260000 ≤ p →\n    p % 20 = 3 ∨ p % 20 = 7 →\n      ∃ k ≤ (p - 1).primeFactors.card,\n        have w := (p - 1).primeFactors.card;\n        have d := 1 - 2 * ∑ i ∈ Finset.range w, if k ≤ i then 1 / ↑(A397683Threshold.sortedFactors (p - 1) i) else 0;\n        0 < d ∧ (4 ^ k * (1 + 2 * ↑(w - k) / d) + 2) ^ 2 < ↑p",
+      "deps": [
+        "A397683Threshold.eligible_of_residue",
+        "A397683Threshold.prod_sortedFactors",
+        "A397683Threshold.sortedFactors",
+        "A397683Threshold.sortedFactors_mem",
+        "A397683Threshold.sortedFactors_strict"
+      ]
+    },
+    {
+      "id": "A397683Threshold.primeFactors_real_eligible",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ),\n  260000 ≤ p →\n    p % 20 = 3 ∨ p % 20 = 7 →\n      ∃ k ≤ (p - 1).primeFactors.card,\n        have d := 1 - 2 * ∑ q ∈ A397683Threshold.factorTail (p - 1) k, 1 / ↑q;\n        0 < d ∧\n          (4 ^ (A397683Threshold.factorCore (p - 1) k).card *\n                  (1 + 2 * ↑(A397683Threshold.factorTail (p - 1) k).card / d) +\n                2) ^\n              2 <\n            ↑p",
+      "deps": [
+        "A397683Threshold.factorCore",
+        "A397683Threshold.factorCore_card",
+        "A397683Threshold.factorTail",
+        "A397683Threshold.factorTail_card",
+        "A397683Threshold.factorTail_delta_real",
+        "A397683Threshold.primeFactors_eligible",
+        "A397683Threshold.sortedFactors"
+      ]
+    },
+    {
+      "id": "A397683Threshold.primeFloor",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "A397683Threshold.prime_gap",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 13) (n : Fin 48),\n  A397683Threshold.primeFloor ↑i < ↑n → ↑n < A397683Threshold.primeFloor (↑i + 1) → ¬Nat.Prime ↑n ∨ ↑n = 5",
+      "deps": [
+        "A397683Threshold.primeFloor"
+      ]
+    },
+    {
+      "id": "A397683Threshold.prod_sortedFactors",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), ∏ i ∈ Finset.range n.primeFactors.card, A397683Threshold.sortedFactors n i = ∏ q ∈ n.primeFactors, q",
+      "deps": [
+        "A397683Threshold.sortedFactors",
+        "A397683Threshold.sortedFactors_mem"
+      ]
+    },
+    {
+      "id": "A397683Threshold.sieveSquare",
+      "kind": "def",
+      "statement": "ℕ → ℚ → ℚ",
+      "deps": [
+        "A397683Threshold.core"
+      ]
+    },
+    {
+      "id": "A397683Threshold.sieve_bound",
+      "kind": "theorem",
+      "statement": "∀ {w : ℕ},\n  1 ≤ w →\n    w ≤ 13 →\n      ∀ (q : ℕ → ℕ),\n        (∀ i < w, A397683Threshold.primeFloor i ≤ q i) →\n          0 < A397683Threshold.delta w q ∧\n            A397683Threshold.sieveSquare w (A397683Threshold.delta w q) ≤ ↑(A397683Threshold.bound w)",
+      "deps": [
+        "A397683Threshold.bound",
+        "A397683Threshold.core",
+        "A397683Threshold.delta",
+        "A397683Threshold.delta_mono",
+        "A397683Threshold.primeFloor",
+        "A397683Threshold.sieveSquare",
+        "A397683Threshold.table"
+      ]
+    },
+    {
+      "id": "A397683Threshold.small_eligible",
+      "kind": "theorem",
+      "statement": "∀ {w p : ℕ},\n  1 ≤ w →\n    w ≤ 6 →\n      260000 ≤ p →\n        ∀ (q : ℕ → ℕ),\n          (∀ i < w, A397683Threshold.primeFloor i ≤ q i) →\n            0 < A397683Threshold.delta w q ∧ A397683Threshold.sieveSquare w (A397683Threshold.delta w q) < ↑p",
+      "deps": [
+        "A397683Threshold.bound",
+        "A397683Threshold.delta",
+        "A397683Threshold.primeFloor",
+        "A397683Threshold.sieveSquare",
+        "A397683Threshold.sieve_bound",
+        "A397683Threshold.table"
+      ]
+    },
+    {
+      "id": "A397683Threshold.sortedFactors",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "A397683Threshold.sortedFactors_inj",
+      "kind": "theorem",
+      "statement": "∀ {N i j : ℕ},\n  i < N.primeFactors.card →\n    j < N.primeFactors.card → A397683Threshold.sortedFactors N i = A397683Threshold.sortedFactors N j → i = j",
+      "deps": [
+        "A397683Threshold.sortedFactors",
+        "A397683Threshold.sortedFactors_strict"
+      ]
+    },
+    {
+      "id": "A397683Threshold.sortedFactors_mem",
+      "kind": "theorem",
+      "statement": "∀ (n i : ℕ), i < n.primeFactors.card → A397683Threshold.sortedFactors n i ∈ n.primeFactors",
+      "deps": [
+        "A397683Threshold.sortedFactors"
+      ]
+    },
+    {
+      "id": "A397683Threshold.sortedFactors_strict",
+      "kind": "theorem",
+      "statement": "∀ (n i j : ℕ), i < j → j < n.primeFactors.card → A397683Threshold.sortedFactors n i < A397683Threshold.sortedFactors n j",
+      "deps": [
+        "A397683Threshold.sortedFactors"
+      ]
+    },
+    {
+      "id": "A397683Threshold.table",
+      "kind": "theorem",
+      "statement": "∀ (w : Fin 14),\n  1 ≤ ↑w →\n    0 < A397683Threshold.delta (↑w) A397683Threshold.primeFloor ∧\n      A397683Threshold.sieveSquare (↑w) (A397683Threshold.delta (↑w) A397683Threshold.primeFloor) ≤\n          ↑(A397683Threshold.bound ↑w) ∧\n        (↑w ≤ 6 → A397683Threshold.bound ↑w < 260000) ∧\n          (7 ≤ ↑w → A397683Threshold.bound ↑w < ∏ i ∈ Finset.range ↑w, A397683Threshold.primeFloor i)",
+      "deps": [
+        "A397683Threshold.bound",
+        "A397683Threshold.core",
+        "A397683Threshold.delta",
+        "A397683Threshold.primeFloor",
+        "A397683Threshold.sieveSquare"
+      ]
+    },
+    {
+      "id": "A397683Threshold.unsieved_square",
+      "kind": "theorem",
+      "statement": "∀ {w : ℕ}, 2 ≤ w → 2 * (4 ^ w + 2) ^ 2 < 3 * 16 ^ w",
+      "deps": []
+    },
+    {
+      "id": "ConsecutiveOrder.checkCand",
+      "kind": "def",
+      "statement": "List ℕ → ℕ → Bool",
+      "deps": [
+        "ConsecutiveOrder.dedupSorted",
+        "ConsecutiveOrder.divAll",
+        "ConsecutiveOrder.factorMult",
+        "ConsecutiveOrder.findOddDiv",
+        "ConsecutiveOrder.findPairX",
+        "ConsecutiveOrder.pairTest"
+      ]
+    },
+    {
+      "id": "ConsecutiveOrder.checkCand_sound",
+      "kind": "theorem",
+      "statement": "∀ {ps : List ℕ} {p : ℕ},\n  ConsecutiveOrder.checkCand ps p = true →\n    Nat.Prime p → 170 ≤ p → p < 260000 → ∃ x, 1 ≤ x ∧ x + 1 < p ∧ orderOf ↑x = p - 1 ∧ orderOf ↑(x + 1) = p - 1",
+      "deps": [
+        "A397683FastFactors.factorCert",
+        "ConsecutiveOrder.checkCand",
+        "ConsecutiveOrder.dedupSorted",
+        "ConsecutiveOrder.divAll",
+        "ConsecutiveOrder.factorMult",
+        "ConsecutiveOrder.findOddDiv",
+        "ConsecutiveOrder.findPairX",
+        "ConsecutiveOrder.orderTest",
+        "ConsecutiveOrder.orderTest_sound",
+        "ConsecutiveOrder.pairTest"
+      ]
+    },
+    {
+      "id": "ConsecutiveOrder.checkRange",
+      "kind": "def",
+      "statement": "List ℕ → ℕ → ℕ → Bool",
+      "deps": [
+        "ConsecutiveOrder.checkCand"
+      ]
+    },
+    {
+      "id": "ConsecutiveOrder.checkRange_sound",
+      "kind": "theorem",
+      "statement": "∀ {ps : List ℕ} {d k0 : ℕ},\n  ConsecutiveOrder.checkRange ps d k0 = true →\n    ∀ (k : ℕ),\n      k0 ≤ k →\n        k < k0 + 2 ^ d →\n          ConsecutiveOrder.checkCand ps (20 * k + 3) = true ∧ ConsecutiveOrder.checkCand ps (20 * k + 7) = true",
+      "deps": [
+        "ConsecutiveOrder.checkCand",
+        "ConsecutiveOrder.checkRange"
+      ]
+    },
+    {
+      "id": "ConsecutiveOrder.dedupSorted",
+      "kind": "def",
+      "statement": "List ℕ → List ℕ",
+      "deps": []
+    },
+    {
+      "id": "ConsecutiveOrder.divAll",
+      "kind": "def",
+      "statement": "ℕ → ℕ → List ℕ → ℕ → ℕ × List ℕ",
+      "deps": []
+    },
+    {
+      "id": "ConsecutiveOrder.factorMult",
+      "kind": "def",
+      "statement": "ℕ → List ℕ → List ℕ → List ℕ",
+      "deps": [
+        "ConsecutiveOrder.divAll"
+      ]
+    },
+    {
+      "id": "ConsecutiveOrder.findOddDiv",
+      "kind": "def",
+      "statement": "ℕ → List ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "ConsecutiveOrder.findPairX",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → List ℕ → Bool → ℕ → ℕ",
+      "deps": [
+        "ConsecutiveOrder.isPrimFast"
+      ]
+    },
+    {
+      "id": "ConsecutiveOrder.finite_primitive_pair",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ},\n  Nat.Prime p →\n    170 ≤ p →\n      p % 20 = 3 ∨ p % 20 = 7 → p < 260000 → ∃ x, 1 ≤ x ∧ x + 1 < p ∧ orderOf ↑x = p - 1 ∧ orderOf ↑(x + 1) = p - 1",
+      "deps": [
+        "ConsecutiveOrder.checkCand",
+        "ConsecutiveOrder.checkCand_sound",
+        "ConsecutiveOrder.checkRange_sound",
+        "ConsecutiveOrder.oddPrimes509",
+        "ConsecutiveOrder.range_ok_0",
+        "ConsecutiveOrder.range_ok_1",
+        "ConsecutiveOrder.range_ok_10",
+        "ConsecutiveOrder.range_ok_11",
+        "ConsecutiveOrder.range_ok_12",
+        "ConsecutiveOrder.range_ok_2",
+        "ConsecutiveOrder.range_ok_3",
+        "ConsecutiveOrder.range_ok_4",
+        "ConsecutiveOrder.range_ok_5",
+        "ConsecutiveOrder.range_ok_6",
+        "ConsecutiveOrder.range_ok_7",
+        "ConsecutiveOrder.range_ok_8",
+        "ConsecutiveOrder.range_ok_9"
+      ]
+    },
+    {
+      "id": "ConsecutiveOrder.isPrimFast",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → List ℕ → Bool",
+      "deps": [
+        "ConsecutiveOrder.modPowAux"
+      ]
+    },
+    {
+      "id": "ConsecutiveOrder.isPrime509",
+      "kind": "def",
+      "statement": "ℕ → Bool",
+      "deps": [
+        "ConsecutiveOrder.isPrime509.go"
+      ]
+    },
+    {
+      "id": "ConsecutiveOrder.isPrime509.go",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → Bool",
+      "deps": []
+    },
+    {
+      "id": "ConsecutiveOrder.modPowAux",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "ConsecutiveOrder.modPowAux_cast",
+      "kind": "theorem",
+      "statement": "∀ (p f b e acc : ℕ), e < 2 ^ f → ↑(ConsecutiveOrder.modPowAux p b e acc f) = ↑acc * ↑b ^ e",
+      "deps": [
+        "ConsecutiveOrder.modPowAux"
+      ]
+    },
+    {
+      "id": "ConsecutiveOrder.modPowAux_eq_one",
+      "kind": "theorem",
+      "statement": "∀ {p x f n : ℕ}, 1 < p → n < 2 ^ f → (ConsecutiveOrder.modPowAux p x n 1 f = 1 ↔ ↑x ^ n = 1)",
+      "deps": [
+        "ConsecutiveOrder.modPowAux",
+        "ConsecutiveOrder.modPowAux_cast",
+        "ConsecutiveOrder.modPowAux_lt"
+      ]
+    },
+    {
+      "id": "ConsecutiveOrder.modPowAux_lt",
+      "kind": "theorem",
+      "statement": "∀ {p b e acc f : ℕ}, 0 < p → acc < p → ConsecutiveOrder.modPowAux p b e acc f < p",
+      "deps": [
+        "ConsecutiveOrder.modPowAux"
+      ]
+    },
+    {
+      "id": "ConsecutiveOrder.oddPrimes509",
+      "kind": "def",
+      "statement": "List ℕ",
+      "deps": [
+        "ConsecutiveOrder.isPrime509"
+      ]
+    },
+    {
+      "id": "ConsecutiveOrder.orderTest",
+      "kind": "def",
+      "statement": "ℕ → ℕ → List ℕ → Bool",
+      "deps": [
+        "ConsecutiveOrder.modPowAux"
+      ]
+    },
+    {
+      "id": "ConsecutiveOrder.orderTest_sound",
+      "kind": "theorem",
+      "statement": "∀ {p x : ℕ} {factors : List ℕ},\n  1 < p →\n    p ≤ 260000 →\n      A397683FastFactors.factorCert (p - 1) factors = true →\n        ConsecutiveOrder.orderTest p x factors = true → orderOf ↑x = p - 1",
+      "deps": [
+        "A397683FastFactors.factorCert",
+        "A397683FastFactors.factorCert_covers",
+        "ConsecutiveOrder.modPowAux",
+        "ConsecutiveOrder.modPowAux_eq_one",
+        "ConsecutiveOrder.orderTest",
+        "ConsecutiveOrder.order_eq_of_factor_tests"
+      ]
+    },
+    {
+      "id": "ConsecutiveOrder.order_eq_of_factor_tests",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} [inst : Monoid G] {x : G} {n : ℕ},\n  0 < n → x ^ n = 1 → (∀ q ∈ n.primeFactors, x ^ (n / q) ≠ 1) → orderOf x = n",
+      "deps": []
+    },
+    {
+      "id": "ConsecutiveOrder.pairTest",
+      "kind": "def",
+      "statement": "ℕ → ℕ → List ℕ → Bool",
+      "deps": [
+        "A397683FastFactors.factorCert",
+        "ConsecutiveOrder.orderTest"
+      ]
+    },
+    {
+      "id": "ConsecutiveOrder.range_ok_0",
+      "kind": "theorem",
+      "statement": "ConsecutiveOrder.checkRange ConsecutiveOrder.oddPrimes509 10 0 = true",
+      "deps": [
+        "ConsecutiveOrder.checkRange",
+        "ConsecutiveOrder.oddPrimes509"
+      ]
+    },
+    {
+      "id": "ConsecutiveOrder.range_ok_1",
+      "kind": "theorem",
+      "statement": "ConsecutiveOrder.checkRange ConsecutiveOrder.oddPrimes509 10 1024 = true",
+      "deps": [
+        "ConsecutiveOrder.checkRange",
+        "ConsecutiveOrder.oddPrimes509"
+      ]
+    },
+    {
+      "id": "ConsecutiveOrder.range_ok_10",
+      "kind": "theorem",
+      "statement": "ConsecutiveOrder.checkRange ConsecutiveOrder.oddPrimes509 10 10240 = true",
+      "deps": [
+        "ConsecutiveOrder.checkRange",
+        "ConsecutiveOrder.oddPrimes509"
+      ]
+    },
+    {
+      "id": "ConsecutiveOrder.range_ok_11",
+      "kind": "theorem",
+      "statement": "ConsecutiveOrder.checkRange ConsecutiveOrder.oddPrimes509 10 11264 = true",
+      "deps": [
+        "ConsecutiveOrder.checkRange",
+        "ConsecutiveOrder.oddPrimes509"
+      ]
+    },
+    {
+      "id": "ConsecutiveOrder.range_ok_12",
+      "kind": "theorem",
+      "statement": "ConsecutiveOrder.checkRange ConsecutiveOrder.oddPrimes509 10 12288 = true",
+      "deps": [
+        "ConsecutiveOrder.checkRange",
+        "ConsecutiveOrder.oddPrimes509"
+      ]
+    },
+    {
+      "id": "ConsecutiveOrder.range_ok_2",
+      "kind": "theorem",
+      "statement": "ConsecutiveOrder.checkRange ConsecutiveOrder.oddPrimes509 10 2048 = true",
+      "deps": [
+        "ConsecutiveOrder.checkRange",
+        "ConsecutiveOrder.oddPrimes509"
+      ]
+    },
+    {
+      "id": "ConsecutiveOrder.range_ok_3",
+      "kind": "theorem",
+      "statement": "ConsecutiveOrder.checkRange ConsecutiveOrder.oddPrimes509 10 3072 = true",
+      "deps": [
+        "ConsecutiveOrder.checkRange",
+        "ConsecutiveOrder.oddPrimes509"
+      ]
+    },
+    {
+      "id": "ConsecutiveOrder.range_ok_4",
+      "kind": "theorem",
+      "statement": "ConsecutiveOrder.checkRange ConsecutiveOrder.oddPrimes509 10 4096 = true",
+      "deps": [
+        "ConsecutiveOrder.checkRange",
+        "ConsecutiveOrder.oddPrimes509"
+      ]
+    },
+    {
+      "id": "ConsecutiveOrder.range_ok_5",
+      "kind": "theorem",
+      "statement": "ConsecutiveOrder.checkRange ConsecutiveOrder.oddPrimes509 10 5120 = true",
+      "deps": [
+        "ConsecutiveOrder.checkRange",
+        "ConsecutiveOrder.oddPrimes509"
+      ]
+    },
+    {
+      "id": "ConsecutiveOrder.range_ok_6",
+      "kind": "theorem",
+      "statement": "ConsecutiveOrder.checkRange ConsecutiveOrder.oddPrimes509 10 6144 = true",
+      "deps": [
+        "ConsecutiveOrder.checkRange",
+        "ConsecutiveOrder.oddPrimes509"
+      ]
+    },
+    {
+      "id": "ConsecutiveOrder.range_ok_7",
+      "kind": "theorem",
+      "statement": "ConsecutiveOrder.checkRange ConsecutiveOrder.oddPrimes509 10 7168 = true",
+      "deps": [
+        "ConsecutiveOrder.checkRange",
+        "ConsecutiveOrder.oddPrimes509"
+      ]
+    },
+    {
+      "id": "ConsecutiveOrder.range_ok_8",
+      "kind": "theorem",
+      "statement": "ConsecutiveOrder.checkRange ConsecutiveOrder.oddPrimes509 10 8192 = true",
+      "deps": [
+        "ConsecutiveOrder.checkRange",
+        "ConsecutiveOrder.oddPrimes509"
+      ]
+    },
+    {
+      "id": "ConsecutiveOrder.range_ok_9",
+      "kind": "theorem",
+      "statement": "ConsecutiveOrder.checkRange ConsecutiveOrder.oddPrimes509 10 9216 = true",
+      "deps": [
+        "ConsecutiveOrder.checkRange",
+        "ConsecutiveOrder.oddPrimes509"
+      ]
+    },
+    {
+      "id": "OMA.S397683H4.cast_mod",
+      "kind": "theorem",
+      "statement": "∀ (z : ℕ), ↑z = ↑(z % 7)",
+      "deps": []
+    },
+    {
+      "id": "OMA.S397683H4.down",
+      "kind": "theorem",
+      "statement": "∀ (z d k : ℕ), 1 ≤ k → ↑z ^ d = 1 → ↑z ^ d = 1",
+      "deps": []
+    },
+    {
+      "id": "OMA.S397683H4.lte7",
+      "kind": "theorem",
+      "statement": "∀ (a : ℤ), 7 ∣ a - 1 → ∀ (i : ℕ), 7 ^ (i + 1) ∣ a ^ 7 ^ i - 1",
+      "deps": []
+    },
+    {
+      "id": "OMA.S397683H4.not_dvd_mul",
+      "kind": "theorem",
+      "statement": "∀ (q o k : ℕ), Nat.Prime q → q ≠ 7 → ¬q ∣ o → ¬q ∣ o * 7 ^ (k - 1)",
+      "deps": []
+    },
+    {
+      "id": "OMA.S397683H4.pow_mod6",
+      "kind": "theorem",
+      "statement": "∀ (a : ZMod 7), a ≠ 0 → ∀ (d : ℕ), a ^ d = a ^ (d % 6)",
+      "deps": []
+    },
+    {
+      "id": "OMA.S397683H4.up",
+      "kind": "theorem",
+      "statement": "∀ (z o k : ℕ), 1 ≤ k → ↑z ^ o = 1 → ↑z ^ (o * 7 ^ (k - 1)) = 1",
+      "deps": [
+        "OMA.S397683H4.lte7"
+      ]
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), Odd m → (OMA.S_oeis_a397683.f m = 0 ↔ ∃ k, 1 ≤ k ∧ (m = 3 ^ k ∨ m = 7 ^ k))",
+      "deps": [
+        "A397683CRT.characterization_of_primePowerInput",
+        "A397683CRT.obstruction3",
+        "A397683CRT.obstruction7",
+        "A397683Finish.primeInput",
+        "A397683LargePrime.large_prime",
+        "A397683PrimePowerLift.primePowerInput_of_primeInput",
+        "ConsecutiveOrder.finite_primitive_pair"
+      ]
+    }
+  ],
+  "premises": [
+    "Add",
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCancelMonoid.toAddRightCancelMonoid",
+    "AddCommGroup.toAddCancelCommMonoid",
+    "AddCommGroup.toAddCommMonoid",
+    "AddCommGroup.toAddGroup",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommGroupWithOne.toAddGroupWithOne",
+    "AddCommMagma.toAdd",
+    "AddCommMagma.to_isCommutative",
+    "AddCommMonoid",
+    "AddCommMonoid.toAddCommSemigroup",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddCommMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.toAddCancelMonoid",
+    "AddGroup.toSubNegMonoid",
+    "AddGroup.toSubtractionMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddGroupWithOne.toIntCast",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoid.toNSMul",
+    "AddMonoidHomClass.toAddHomClass",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddRightCancelMonoid.toAddRightCancelSemigroup",
+    "AddRightCancelSemigroup.toIsRightCancelAdd",
+    "AddSemigroup.toAdd",
+    "AddSemigroup.to_isAssociative",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.and",
+    "Bool.and_eq_true_iff",
+    "Bool.casesOn",
+    "Bool.ctorIdx",
+    "Bool.false",
+    "Bool.false_eq_true",
+    "Bool.forall_bool._simp_1",
+    "Bool.instDecidableForallOfDecidablePred",
+    "Bool.not",
+    "Bool.or",
+    "Bool.rec",
+    "Bool.true",
+    "CStarAlgebra.toNormedRing",
+    "CharP.cast_eq_zero",
+    "CharP.cast_eq_zero_iff",
+    "CharP.ofCharZero",
+    "CharP.ringChar_ne_zero_of_finite",
+    "Classical.byContradiction",
+    "Classical.not_not",
+    "Classical.not_not._simp_2",
+    "Classical.propDecidable",
+    "CommCStarAlgebra.toCStarAlgebra",
+    "CommCStarAlgebra.toNormedCommRing",
+    "CommGroup",
+    "CommGroup.toCommMonoid",
+    "CommGroup.toDivisionCommMonoid",
+    "CommGroup.toGroup",
+    "CommGroupWithZero",
+    "CommGroupWithZero.toCommMonoidWithZero",
+    "CommGroupWithZero.toDivisionCommMonoid",
+    "CommGroupWithZero.toGroupWithZero",
+    "CommMagma.toMul",
+    "CommMagma.to_isCommutative",
+    "CommMonoid",
+    "CommMonoid.toCommSemigroup",
+    "CommMonoid.toMonoid",
+    "CommMonoidWithZero.toMonoidWithZero",
+    "CommRing",
+    "CommRing.toCommMonoid",
+    "CommRing.toCommSemiring",
+    "CommRing.toNonAssocCommRing",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemigroup.toCommMagma",
+    "CommSemiring.toCommMonoid",
+    "CommSemiring.toCommMonoidWithZero",
+    "CommSemiring.toNonUnitalCommSemiring",
+    "CommSemiring.toSemiring",
+    "Commute.all",
+    "Commute.orderOf_mul_dvd_mul_orderOf",
+    "Commute.orderOf_mul_eq_mul_orderOf_of_coprime",
+    "Complex",
+    "Complex.I",
+    "Complex.abs_re_le_norm",
+    "Complex.addCommGroup",
+    "Complex.addGroupWithOne",
+    "Complex.commRing",
+    "Complex.exp",
+    "Complex.instAdd",
+    "Complex.instAddCommMonoid",
+    "Complex.instCharZero",
+    "Complex.instCommSemiring",
+    "Complex.instDecidableEq",
+    "Complex.instDivInvMonoid",
+    "Complex.instField",
+    "Complex.instMul",
+    "Complex.instNatCast",
+    "Complex.instNeg",
+    "Complex.instNonUnitalCommRing",
+    "Complex.instNorm",
+    "Complex.instNormedField",
+    "Complex.instOne",
+    "Complex.instRing",
+    "Complex.instSemiring",
+    "Complex.instStarRing",
+    "Complex.instSub",
+    "Complex.instZero",
+    "Complex.isPrimitiveRoot_exp",
+    "Complex.mul_conj",
+    "Complex.normSq",
+    "Complex.norm_def",
+    "Complex.norm_eq_one_of_pow_eq_one",
+    "Complex.norm_real",
+    "Complex.ofReal",
+    "Complex.ofRealHom",
+    "Complex.ofReal_div",
+    "Complex.ofReal_inj._simp_1",
+    "Complex.ofReal_mul",
+    "Complex.ofReal_neg",
+    "Complex.ofReal_pow",
+    "Complex.ofReal_prod",
+    "Complex.ofReal_re",
+    "Complex.ofReal_sub",
+    "Complex.re",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "DFunLike.coe",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "Decidable.not_not._simp_1",
+    "Decidable.not_or_of_imp",
+    "DecidableEq",
+    "DecidablePred",
+    "Disjoint",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DivInvMonoid.toDiv",
+    "DivInvMonoid.toInv",
+    "DivInvMonoid.toMonoid",
+    "DivInvOneMonoid.toDivInvMonoid",
+    "DivInvOneMonoid.toInvOneClass",
+    "DivisionCommMonoid.toDivisionMonoid",
+    "DivisionMonoid.toDivInvOneMonoid",
+    "DivisionRing.isSimpleRing",
+    "DivisionRing.toDivInvMonoid",
+    "DivisionRing.toDivisionSemiring",
+    "DivisionRing.toRatCast",
+    "DivisionRing.toRing",
+    "DivisionSemiring.toGroupWithZero",
+    "DivisionSemiring.toSemiring",
+    "Dvd.dvd",
+    "Dvd.dvd.mul_right",
+    "Dvd.dvd.trans",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.casesOn",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.ndrec_symm",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Equiv",
+    "Equiv.instEquivLike",
+    "Equiv.neg",
+    "Equiv.sum_comp",
+    "EquivLike.toFunLike",
+    "Even",
+    "Even.neg_pow",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "Fact",
+    "Fact.mk",
+    "False",
+    "False.elim",
+    "Field",
+    "Field.henselian",
+    "Field.toCommRing",
+    "Field.toDivisionRing",
+    "Field.toSemifield",
+    "Fin",
+    "Fin.casesOn",
+    "Fin.fintype",
+    "Fin.instPartialOrder",
+    "Fin.isLt",
+    "Fin.mk",
+    "Fin.val",
+    "Finite.of_fintype",
+    "Finset",
+    "Finset.Ico",
+    "Finset.Nonempty",
+    "Finset.Subset.antisymm",
+    "Finset.Subtype.fintype",
+    "Finset.abs_prod",
+    "Finset.biUnion",
+    "Finset.card",
+    "Finset.card_biUnion_le",
+    "Finset.card_eq_sum_ones",
+    "Finset.card_eq_zero",
+    "Finset.card_image_iff",
+    "Finset.card_le_card_sdiff_add_card",
+    "Finset.card_pos",
+    "Finset.card_range",
+    "Finset.card_sdiff_add_card_eq_card",
+    "Finset.card_union_le",
+    "Finset.decidableDforallFinset",
+    "Finset.disjoint_left",
+    "Finset.dvd_prod_of_mem",
+    "Finset.erase",
+    "Finset.ext",
+    "Finset.filter",
+    "Finset.filter.congr_simp",
+    "Finset.filter_congr",
+    "Finset.filter_eq_empty_iff",
+    "Finset.filter_subset",
+    "Finset.image",
+    "Finset.induction_on",
+    "Finset.instEmptyCollection",
+    "Finset.instInsert",
+    "Finset.instOrderBot",
+    "Finset.instPartialOrder",
+    "Finset.instSDiff",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.instUnion",
+    "Finset.mem_Ico",
+    "Finset.mem_biUnion",
+    "Finset.mem_erase",
+    "Finset.mem_filter",
+    "Finset.mem_filter._simp_1",
+    "Finset.mem_image",
+    "Finset.mem_insert_of_mem",
+    "Finset.mem_insert_self",
+    "Finset.mem_range",
+    "Finset.mem_sdiff",
+    "Finset.mem_sdiff._simp_1",
+    "Finset.mem_union",
+    "Finset.mem_union_left",
+    "Finset.mem_union_right",
+    "Finset.mem_univ",
+    "Finset.mem_univ._simp_1",
+    "Finset.mul_sum",
+    "Finset.orderEmbOfFin",
+    "Finset.orderEmbOfFin_mem",
+    "Finset.orderIsoOfFin",
+    "Finset.prod",
+    "Finset.prod_bij",
+    "Finset.prod_congr",
+    "Finset.prod_const",
+    "Finset.prod_const_one",
+    "Finset.prod_eq_one",
+    "Finset.prod_eq_zero",
+    "Finset.prod_insert",
+    "Finset.prod_le_prod'",
+    "Finset.prod_mul_distrib",
+    "Finset.prod_natCast",
+    "Finset.prod_nonneg",
+    "Finset.prod_pos",
+    "Finset.prod_range_add",
+    "Finset.prod_range_succ",
+    "Finset.prod_singleton",
+    "Finset.range",
+    "Finset.sum",
+    "Finset.sum_add_distrib",
+    "Finset.sum_comm",
+    "Finset.sum_congr",
+    "Finset.sum_const",
+    "Finset.sum_const_zero",
+    "Finset.sum_eq_zero",
+    "Finset.sum_erase_eq_sub",
+    "Finset.sum_filter",
+    "Finset.sum_image",
+    "Finset.sum_le_sum",
+    "Finset.sum_mul",
+    "Finset.sum_neg_distrib",
+    "Finset.sum_range",
+    "Finset.sum_range_succ",
+    "Finset.sum_range_succ'",
+    "Finset.sum_singleton",
+    "Finset.sum_sub_distrib",
+    "Finset.union_subset",
+    "Finset.univ",
+    "Finsupp",
+    "Finsupp.instFunLike",
+    "Fintype",
+    "Fintype.card",
+    "Fintype.card_coe",
+    "Fintype.card_fin",
+    "Fintype.card_ne_zero",
+    "Fintype.decidableForallFintype",
+    "Fintype.prod_sum",
+    "Fintype.sum_option",
+    "Fintype.sum_prod_type",
+    "FloorRing.toFloorSemiring",
+    "FloorSemiring.instCharZero",
+    "FunLike.toDecidableEq",
+    "GT.gt",
+    "GetElem?.getElem?",
+    "Group.toDivInvMonoid",
+    "Group.toDivisionMonoid",
+    "GroupWithZero",
+    "GroupWithZero.toDivInvMonoid",
+    "GroupWithZero.toDivisionMonoid",
+    "GroupWithZero.toMonoidWithZero",
+    "GroupWithZero.toNontrivial",
+    "HAdd.hAdd",
+    "HAnd.hAnd",
+    "HDiv.hDiv",
+    "HEq",
+    "HEq.refl",
+    "HMod.hMod",
+    "HMul",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSMul.hSMul",
+    "HShiftLeft.hShiftLeft",
+    "HShiftRight.hShiftRight",
+    "HSub",
+    "HSub.hSub",
+    "HasDistribNeg",
+    "HasDistribNeg.toInvolutiveNeg",
+    "HenselianLocalRing.toIsLocalRing",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.not",
+    "Iff.of_eq",
+    "Insert.insert",
+    "Int",
+    "Int.add_one_le_iff",
+    "Int.add_one_le_of_lt",
+    "Int.cast",
+    "Int.cast_add",
+    "Int.cast_add._simp_1",
+    "Int.cast_mul",
+    "Int.cast_mul._simp_1",
+    "Int.cast_natCast",
+    "Int.cast_one",
+    "Int.cast_pow",
+    "Int.cast_sub",
+    "Int.cast_subNatNat._simp_1",
+    "Int.decLt",
+    "Int.decidableDvd",
+    "Int.emod_def",
+    "Int.emod_pos_of_not_dvd",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddCommSemigroup",
+    "Int.instAddGroup",
+    "Int.instAddLeftMono",
+    "Int.instAddMonoid",
+    "Int.instCharZero",
+    "Int.instCommRing",
+    "Int.instCommSemiring",
+    "Int.instConditionallyCompleteLinearOrder",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instDvd",
+    "Int.instIsCancelMulZero",
+    "Int.instIsOrderedAddMonoid",
+    "Int.instIsStrictOrderedRing",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instLinearOrder",
+    "Int.instMod",
+    "Int.instMonoid",
+    "Int.instMul",
+    "Int.instNatPow",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSemigroup",
+    "Int.instSemiring",
+    "Int.instStarOrderedRing",
+    "Int.instStarRing",
+    "Int.instSub",
+    "Int.lt_mul_ediv_self_add",
+    "Int.lt_or_gt_of_ne",
+    "Int.mul_ediv_self_le",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_emod",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.ofNat_le._simp_2",
+    "Int.ofNat_lt._simp_2",
+    "Int.rawCast",
+    "Int.subNatNat",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "Inv.inv",
+    "InvOneClass.toInv",
+    "InvOneClass.toOne",
+    "InvolutiveNeg.toNeg",
+    "InvolutiveStar.toStar",
+    "IsAddCommutative.is_comm",
+    "IsCancelMulZero.toIsLeftCancelMulZero",
+    "IsCancelMulZero.toIsRightCancelMulZero",
+    "IsDomain.of_isSimpleRing",
+    "IsDomain.toIsCancelMulZero",
+    "IsDomain.to_noZeroDivisors",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsLocalRing.toNontrivial",
+    "IsMulCommutative.is_comm",
+    "IsOfFinOrder",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsOrderedRing.toMulPosMono",
+    "IsOrderedRing.toPosMulMono",
+    "IsPrimitiveRoot",
+    "IsPrincipalIdealRing.of_isSimpleRing",
+    "IsRegularLocalRing.instOfIsLocalRingOfIsDomainOfIsPrincipalIdealRing",
+    "IsRegularLocalRing.toIsLocalRing",
+    "IsRightCancelAdd.addRightReflectLE_of_addRightReflectLT",
+    "IsRightCancelAdd.addRightStrictMono_of_addRightMono",
+    "IsSquare",
+    "IsStrictOrderedRing.toMulPosStrictMono",
+    "IsStrictOrderedRing.toPosMulStrictMono",
+    "IsStrictOrderedRing.toZeroLEOneClass",
+    "IsUnit",
+    "IsUnit.isOfFinOrder",
+    "IsUnit.map",
+    "IsUnit.ne_zero",
+    "IsUnit.neg",
+    "LE",
+    "LE.le",
+    "LE.le.trans",
+    "LE.le.trans_lt",
+    "LT.lt",
+    "LT.lt.le",
+    "LT.lt.ne'",
+    "LT.lt.trans",
+    "LT.lt.trans_le",
+    "Lattice.toSemilatticeInf",
+    "Lean.Data.AC.Context.eq_of_norm",
+    "Lean.Data.AC.Context.mk",
+    "Lean.Data.AC.Expr.op",
+    "Lean.Data.AC.Expr.var",
+    "Lean.Data.AC.Variable",
+    "Lean.Data.AC.Variable.mk",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.length",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.and_not_or_not_and_of_not_iff",
+    "Lean.Omega.Decidable.or_not_not_of_not_and",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_mul_nonneg",
+    "Lean.Omega.Int.ofNat_pow",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.and_not_not_of_not_or",
+    "Lean.Omega.bmod_div_term",
+    "Lean.Omega.bmod_sat",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "LinearOrderedCommMonoidWithZero.toPosMulStrictMono",
+    "List",
+    "List.all",
+    "List.all_eq_true",
+    "List.below",
+    "List.brecOn",
+    "List.casesOn",
+    "List.cons",
+    "List.decidableBAll",
+    "List.filter",
+    "List.getD",
+    "List.getD_cons_zero",
+    "List.getD_eq_getElem?_getD",
+    "List.instGetElem?NatLtLength",
+    "List.instLawfulGetElemNatLtLength",
+    "List.instMembership",
+    "List.length",
+    "List.mem_cons",
+    "List.mem_cons._simp_1",
+    "List.nil",
+    "List.prod",
+    "List.range",
+    "List.rec",
+    "List.reverse",
+    "LocallyFiniteOrder",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNNRat.to_eq",
+    "Mathlib.Meta.NormNum.IsNNRat.to_isNat",
+    "Mathlib.Meta.NormNum.IsNNRat.to_isRat",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.raw_refl",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_isNNRat",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit0",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit1",
+    "Mathlib.Meta.NormNum.IsNatPowT.run",
+    "Mathlib.Meta.NormNum.IsNatPowT.trans",
+    "Mathlib.Meta.NormNum.IsRat.to_isNNRat",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne'",
+    "Mathlib.Meta.NormNum.instAtLeastTwo",
+    "Mathlib.Meta.NormNum.intPow_negOfNat_bit0",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isInt_pow",
+    "Mathlib.Meta.NormNum.isNNRat_add",
+    "Mathlib.Meta.NormNum.isNNRat_div",
+    "Mathlib.Meta.NormNum.isNNRat_inv_pos",
+    "Mathlib.Meta.NormNum.isNNRat_mul",
+    "Mathlib.Meta.NormNum.isNNRat_pow",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_dvd_false",
+    "Mathlib.Meta.NormNum.isNat_eq_false",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_le_false",
+    "Mathlib.Meta.NormNum.isNat_le_true",
+    "Mathlib.Meta.NormNum.isNat_lt_false",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_minFac_2",
+    "Mathlib.Meta.NormNum.isNat_minFac_4",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_natCast",
+    "Mathlib.Meta.NormNum.isNat_natMod",
+    "Mathlib.Meta.NormNum.isNat_natSub",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.NormNum.isNat_pow",
+    "Mathlib.Meta.NormNum.isNat_prime_2",
+    "Mathlib.Meta.NormNum.isRat_le_true",
+    "Mathlib.Meta.NormNum.isRat_sub",
+    "Mathlib.Meta.NormNum.minFacHelper_0",
+    "Mathlib.Meta.NormNum.natPow_one",
+    "Mathlib.Meta.NormNum.one_natPow",
+    "Mathlib.Meta.Positivity.div_nonneg_of_nonneg_of_pos",
+    "Mathlib.Meta.Positivity.pos_of_isNat",
+    "Mathlib.Tactic.CancelDenoms.mul_subst",
+    "Mathlib.Tactic.CancelDenoms.sub_subst",
+    "Mathlib.Tactic.FieldSimp.NF.atom_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.cons",
+    "Mathlib.Tactic.FieldSimp.NF.cons_eq_div_of_eq_div",
+    "Mathlib.Tactic.FieldSimp.NF.cons_ne_zero",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval₁",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval₃",
+    "Mathlib.Tactic.FieldSimp.NF.eval",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_mul_eval",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_mul_eval_cons_neg",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_of_pow_eq_zero",
+    "Mathlib.Tactic.FieldSimp.NF.eval_mul_eval_cons",
+    "Mathlib.Tactic.FieldSimp.NF.eval_mul_eval_cons_zero",
+    "Mathlib.Tactic.FieldSimp.NF.inv_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₁",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₂",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₃",
+    "Mathlib.Tactic.FieldSimp.NF.one_div_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.one_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.pow_eq_eval",
+    "Mathlib.Tactic.FieldSimp.eq_div_of_eq_one_of_subst",
+    "Mathlib.Tactic.FieldSimp.eq_eq_cancel_eq",
+    "Mathlib.Tactic.FieldSimp.eq_mul_of_eq_eq_eq_mul",
+    "Mathlib.Tactic.FieldSimp.subst_add",
+    "Mathlib.Tactic.FieldSimp.subst_sub",
+    "Mathlib.Tactic.FieldSimp.zpow'",
+    "Mathlib.Tactic.FieldSimp.zpow'_ofNat",
+    "Mathlib.Tactic.FieldSimp.zpow'_one",
+    "Mathlib.Tactic.IntervalCases.of_le_left",
+    "Mathlib.Tactic.IntervalCases.of_lt_left",
+    "Mathlib.Tactic.IntervalCases.of_lt_right",
+    "Mathlib.Tactic.Linarith.add_lt_of_le_of_neg",
+    "Mathlib.Tactic.Linarith.add_lt_of_neg_of_le",
+    "Mathlib.Tactic.Linarith.add_neg",
+    "Mathlib.Tactic.Linarith.add_nonpos",
+    "Mathlib.Tactic.Linarith.eq_of_eq_of_eq",
+    "Mathlib.Tactic.Linarith.eq_of_not_lt_of_not_gt",
+    "Mathlib.Tactic.Linarith.lt_irrefl",
+    "Mathlib.Tactic.Linarith.lt_of_eq_of_lt",
+    "Mathlib.Tactic.Linarith.lt_of_lt_of_eq",
+    "Mathlib.Tactic.Linarith.mul_neg",
+    "Mathlib.Tactic.Linarith.mul_nonpos",
+    "Mathlib.Tactic.Linarith.natCast_nonneg",
+    "Mathlib.Tactic.Linarith.sub_neg_of_lt",
+    "Mathlib.Tactic.Linarith.sub_nonpos_of_le",
+    "Mathlib.Tactic.Linarith.without_one_mul",
+    "Mathlib.Tactic.Linarith.zero_lt_one",
+    "Mathlib.Tactic.LinearCombination.add_eq_eq",
+    "Mathlib.Tactic.LinearCombination.eq_of_eq",
+    "Mathlib.Tactic.LinearCombination.eq_rearrange",
+    "Mathlib.Tactic.LinearCombination.mul_const_eq",
+    "Mathlib.Tactic.Push.not_and_eq",
+    "Mathlib.Tactic.Push.not_exists._simp_1",
+    "Mathlib.Tactic.Push.not_forall_eq",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.coeff_one",
+    "Mathlib.Tactic.Ring.Common.div_congr",
+    "Mathlib.Tactic.Ring.Common.div_pf",
+    "Mathlib.Tactic.Ring.Common.inv_congr",
+    "Mathlib.Tactic.Ring.Common.inv_mul",
+    "Mathlib.Tactic.Ring.Common.inv_single",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_atom",
+    "Mathlib.Tactic.Ring.Common.pow_bit0",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_nat",
+    "Mathlib.Tactic.Ring.Common.pow_one",
+    "Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat",
+    "Mathlib.Tactic.Ring.Common.pow_prod_atom",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.toProd_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Mathlib.Tactic.RingNF.mul_assoc_rev",
+    "Mathlib.Tactic.RingNF.nat_rawCast_1",
+    "Membership.mem",
+    "Monoid",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "Monoid.toSemigroup",
+    "MonoidHom",
+    "MonoidHom.instFunLike",
+    "MonoidHom.instMonoidHomClass",
+    "MonoidHom.mk",
+    "MonoidHomClass.toMonoidHom",
+    "MonoidHomClass.toMulHomClass",
+    "MonoidHomClass.toOneHomClass",
+    "MonoidWithZero.toMonoid",
+    "MonoidWithZero.toMulZeroOneClass",
+    "MonoidWithZeroHom",
+    "MonoidWithZeroHom.funLike",
+    "MonoidWithZeroHomClass.toMonoidHomClass",
+    "Mul",
+    "MulChar",
+    "MulChar.commGroup",
+    "MulChar.exists_mulChar_orderOf",
+    "MulChar.hasInv",
+    "MulChar.hasMul",
+    "MulChar.hasOne",
+    "MulChar.instFunLike",
+    "MulChar.instMulCharClass",
+    "MulChar.map_nonunit",
+    "MulChar.map_one",
+    "MulChar.mul_apply",
+    "MulChar.one_apply",
+    "MulChar.one_apply_coe",
+    "MulChar.pow_apply_coe",
+    "MulChar.pow_card_eq_one",
+    "MulChar.star_apply'",
+    "MulCharClass.toMonoidHomClass",
+    "MulEquiv",
+    "MulEquiv.instEquivLike",
+    "MulEquiv.orderOf_eq",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulPosReflectLE.toMulPosReflectLT",
+    "MulPosStrictMono.toMulPosReflectLE",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toMul",
+    "MulZeroClass.toZero",
+    "MulZeroClass.zero_mul",
+    "MulZeroOneClass.toMulOneClass",
+    "MulZeroOneClass.toMulZeroClass",
+    "NPow.toPow",
+    "NSMul.toSMul",
+    "Nat",
+    "Nat.AtLeastTwo",
+    "Nat.Coprime",
+    "Nat.Coprime.mul_dvd_of_dvd_of_dvd",
+    "Nat.Coprime.of_dvd",
+    "Nat.Coprime.of_dvd_left",
+    "Nat.Coprime.orderOf_pow",
+    "Nat.Coprime.pow_left",
+    "Nat.Coprime.pow_right",
+    "Nat.Coprime.symm",
+    "Nat.ModEq",
+    "Nat.Prime",
+    "Nat.Prime.coprime_iff_not_dvd",
+    "Nat.Prime.dvd_mul",
+    "Nat.Prime.dvd_of_dvd_pow",
+    "Nat.Prime.eq_two_or_odd",
+    "Nat.Prime.factorization_pos_of_dvd",
+    "Nat.Prime.ne_one",
+    "Nat.Prime.ne_zero",
+    "Nat.Prime.not_dvd_one",
+    "Nat.Prime.odd_of_ne_two",
+    "Nat.Prime.one_lt",
+    "Nat.Prime.one_lt'",
+    "Nat.Prime.pos",
+    "Nat.Prime.pow_dvd_iff_le_factorization",
+    "Nat.Prime.two_le",
+    "Nat.add",
+    "Nat.add_assoc",
+    "Nat.add_mul_mod_self_right",
+    "Nat.add_sub_of_le",
+    "Nat.and_one_is_mod",
+    "Nat.below",
+    "Nat.beq",
+    "Nat.beq_eq",
+    "Nat.ble",
+    "Nat.ble_eq_true_of_le",
+    "Nat.brecOn",
+    "Nat.brecOn.eq",
+    "Nat.brecOn.go",
+    "Nat.card_Ico",
+    "Nat.casesAuxOn",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_add._simp_1",
+    "Nat.cast_add_one",
+    "Nat.cast_inj._simp_1",
+    "Nat.cast_le._simp_1",
+    "Nat.cast_lt._simp_1",
+    "Nat.cast_mul",
+    "Nat.cast_mul._simp_1",
+    "Nat.cast_nonneg",
+    "Nat.cast_nonneg'",
+    "Nat.cast_one",
+    "Nat.cast_pow",
+    "Nat.cast_pow._simp_1",
+    "Nat.cast_sub",
+    "Nat.cast_sum",
+    "Nat.cast_sum._simp_1",
+    "Nat.cast_zero",
+    "Nat.coprime_add_self_left._simp_1",
+    "Nat.coprime_comm",
+    "Nat.coprime_iff_gcd_eq_one",
+    "Nat.coprime_mul_iff_left",
+    "Nat.coprime_mul_left_add_right._simp_1",
+    "Nat.coprime_one_left_eq_true",
+    "Nat.coprime_one_right_eq_true",
+    "Nat.coprime_ordCompl",
+    "Nat.coprime_primes",
+    "Nat.coprime_prod_right_iff",
+    "Nat.coprime_self_add_right._simp_1",
+    "Nat.coprime_two_left._simp_1",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableExistsLE",
+    "Nat.decidableForallFin",
+    "Nat.decidablePrime",
+    "Nat.decidable_dvd",
+    "Nat.div",
+    "Nat.div_dvd_of_dvd",
+    "Nat.div_le_self",
+    "Nat.div_pos",
+    "Nat.dvd_antisymm",
+    "Nat.dvd_gcd",
+    "Nat.dvd_lcm_left",
+    "Nat.dvd_of_mem_primeFactors",
+    "Nat.dvd_of_mod_eq_zero",
+    "Nat.emod_pos_of_not_dvd",
+    "Nat.eq_of_beq_eq_true",
+    "Nat.eq_one_of_dvd_one",
+    "Nat.exists_prime_and_dvd",
+    "Nat.fact_prime_three",
+    "Nat.fact_prime_two",
+    "Nat.factorization",
+    "Nat.gcd",
+    "Nat.gcd_self",
+    "Nat.gcd_zero_left",
+    "Nat.ge_of_not_lt",
+    "Nat.gt_of_not_le",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAndOp",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCanonicallyOrderedAdd",
+    "Nat.instCharZero",
+    "Nat.instCommMonoid",
+    "Nat.instCommSemigroup",
+    "Nat.instCommSemiring",
+    "Nat.instDecidableCoprime",
+    "Nat.instDecidablePredEven",
+    "Nat.instDecidablePredOdd",
+    "Nat.instDiv",
+    "Nat.instDvd",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instLocallyFiniteOrder",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMonoidWithZero",
+    "Nat.instMulLeftMono",
+    "Nat.instMulOneClass",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNoMaxOrder",
+    "Nat.instNontrivial",
+    "Nat.instOne",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemigroup",
+    "Nat.instSemiring",
+    "Nat.instShiftLeft",
+    "Nat.instShiftRight",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.instSuccAddOrder",
+    "Nat.instZeroLEOneClass",
+    "Nat.land",
+    "Nat.lcm",
+    "Nat.le_of_ble_eq_true",
+    "Nat.le_of_dvd",
+    "Nat.le_of_not_gt",
+    "Nat.le_of_not_lt",
+    "Nat.lt_add_one._simp_1",
+    "Nat.lt_of_not_le",
+    "Nat.lt_of_succ_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.mem_primeFactors",
+    "Nat.minFac",
+    "Nat.minFac_dvd",
+    "Nat.minFac_prime",
+    "Nat.minFac_sq_le_self",
+    "Nat.mod",
+    "Nat.mod_eq_of_lt",
+    "Nat.mod_eq_zero_of_dvd",
+    "Nat.mod_lt",
+    "Nat.mod_mod_of_dvd",
+    "Nat.mul",
+    "Nat.mul_comm",
+    "Nat.mul_div_cancel",
+    "Nat.mul_div_cancel'",
+    "Nat.mul_dvd_mul",
+    "Nat.mul_le_mul",
+    "Nat.mul_le_mul_left",
+    "Nat.mul_le_mul_right",
+    "Nat.mul_two",
+    "Nat.ne_of_gt",
+    "Nat.ne_zero_of_lt",
+    "Nat.nonempty_primeFactors",
+    "Nat.not_dvd_of_pos_of_lt",
+    "Nat.not_even_iff_odd",
+    "Nat.not_lt",
+    "Nat.odd_iff",
+    "Nat.odd_mul",
+    "Nat.ofNat_pos._simp_1",
+    "Nat.one_le_iff_ne_zero",
+    "Nat.one_le_pow",
+    "Nat.one_lt_ofNat._simp_1",
+    "Nat.one_ne_zero",
+    "Nat.ordProj_mul_ordCompl_eq_self",
+    "Nat.pow",
+    "Nat.pow_le_pow_right",
+    "Nat.primeFactors",
+    "Nat.prime_def_lt",
+    "Nat.prime_dvd_prime_iff_eq",
+    "Nat.prime_of_mem_primeFactors",
+    "Nat.prime_two",
+    "Nat.prod_primeFactors_dvd",
+    "Nat.rawCast",
+    "Nat.rec",
+    "Nat.recAux",
+    "Nat.shiftLeft",
+    "Nat.shiftLeft_eq",
+    "Nat.shiftRight",
+    "Nat.shiftRight_eq_div_pow",
+    "Nat.sub",
+    "Nat.sub_add_cancel",
+    "Nat.sub_self",
+    "Nat.succ",
+    "Nat.succ_le_of_lt",
+    "Nat.succ_ne_zero",
+    "Nat.succ_pos",
+    "Nat.zero_le",
+    "Ne",
+    "Ne.eq_1",
+    "Ne.symm",
+    "NeZero",
+    "NeZero.charZero_one",
+    "NeZero.mk",
+    "NeZero.of_gt'",
+    "NeZero.one",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocCommRing.toNonAssocRing",
+    "NonAssocRing.toAddCommGroupWithOne",
+    "NonAssocRing.toNonAssocSemiring",
+    "NonAssocRing.toNonUnitalNonAssocRing",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toMulZeroOneClass",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalCommRing.toNonUnitalCommSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalCommSemiring.toNonUnitalNonAssocCommSemiring",
+    "NonUnitalCommSemiring.toNonUnitalSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocCommSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocCommSemiring.toCommMagma",
+    "NonUnitalNonAssocRing.toHasDistribNeg",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toAddCommMonoid",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing",
+    "NonUnitalSeminormedRing.toSeminormedAddCommGroup",
+    "NonUnitalSemiring.toSemigroupWithZero",
+    "Nonempty",
+    "Nontrivial.to_nonempty",
+    "Norm.norm",
+    "NormMulClass.toNoZeroDivisors",
+    "NormOneClass.norm_one",
+    "NormedCommRing.toSeminormedCommRing",
+    "NormedDivisionRing.toNormMulClass",
+    "NormedDivisionRing.to_normOneClass",
+    "NormedField.toNormedDivisionRing",
+    "Not",
+    "Not.intro",
+    "OMA.S_oeis_a397683.f",
+    "Odd",
+    "Odd._proof_1",
+    "Odd.mul",
+    "Odd.neg_one_pow",
+    "Odd.of_dvd_nat",
+    "Odd.pow",
+    "OfNat.ofNat",
+    "OfNat.ofNat_ne_zero._simp_1",
+    "One",
+    "One.toOfNat1",
+    "OneHom.mk",
+    "Option",
+    "Option.casesOn",
+    "Option.ctorIdx",
+    "Option.getD",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "Or.resolve_left",
+    "Or.resolve_right",
+    "Order.lt_add_one_iff._simp_1",
+    "Order.lt_one_iff._simp_1",
+    "Order.lt_two_iff._simp_1",
+    "OrderEmbedding",
+    "OrderEmbedding.strictMono",
+    "OrderIso",
+    "OrderIso.apply_symm_apply",
+    "OrderIso.symm",
+    "PLift",
+    "PLift.up",
+    "PProd",
+    "PUnit",
+    "PartialOrder.toPreorder",
+    "Pi.instFintype",
+    "PosMulReflectLE.toPosMulReflectLT",
+    "PosMulStrictMono.toPosMulReflectLE",
+    "Preorder",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.casesOn",
+    "Prod.ext",
+    "Prod.fst",
+    "Prod.instAdd",
+    "Prod.instMonoid",
+    "Prod.instMul",
+    "Prod.instNonAssocSemiring",
+    "Prod.instOne",
+    "Prod.isUnit_iff",
+    "Prod.mk",
+    "Prod.orderOf_mk",
+    "Prod.snd",
+    "Rat",
+    "Rat.addCommGroup",
+    "Rat.addCommMonoid",
+    "Rat.addCommSemigroup",
+    "Rat.addMonoid",
+    "Rat.cast",
+    "Rat.cast_add._simp_1",
+    "Rat.cast_div",
+    "Rat.cast_div._simp_1",
+    "Rat.cast_lt_natCast._simp_1",
+    "Rat.cast_mul",
+    "Rat.cast_mul._simp_1",
+    "Rat.cast_natCast",
+    "Rat.cast_ofNat",
+    "Rat.cast_one",
+    "Rat.cast_pow",
+    "Rat.cast_pow._simp_1",
+    "Rat.cast_sub",
+    "Rat.cast_sum",
+    "Rat.cast_zero",
+    "Rat.commGroupWithZero",
+    "Rat.commRing",
+    "Rat.commSemiring",
+    "Rat.instAdd",
+    "Rat.instAddLeftMono",
+    "Rat.instCharZero",
+    "Rat.instDiv",
+    "Rat.instDivisionRing",
+    "Rat.instField",
+    "Rat.instIsStrictOrderedRing",
+    "Rat.instLE",
+    "Rat.instLT",
+    "Rat.instMul",
+    "Rat.instNatCast",
+    "Rat.instOfNat",
+    "Rat.instPartialOrder",
+    "Rat.instPosMulMono",
+    "Rat.instPowNat",
+    "Rat.instPreorder",
+    "Rat.instStarOrderedRing",
+    "Rat.instStarRing",
+    "Rat.instSub",
+    "Rat.instZeroLEOneClass",
+    "Rat.linearOrder",
+    "Rat.monoid",
+    "Rat.natCast_lt_cast._simp_1",
+    "Rat.nontrivial",
+    "Rat.semiring",
+    "Real",
+    "Real.commRing",
+    "Real.instAdd",
+    "Real.instAddCommGroup",
+    "Real.instAddCommMonoid",
+    "Real.instAddCommSemigroup",
+    "Real.instAddGroup",
+    "Real.instAddLeftCancelSemigroup",
+    "Real.instAddMonoid",
+    "Real.instCommMonoid",
+    "Real.instCommMonoidWithZero",
+    "Real.instCommSemiring",
+    "Real.instDivInvMonoid",
+    "Real.instDivisionRing",
+    "Real.instField",
+    "Real.instFloorRing",
+    "Real.instIsOrderedAddMonoid",
+    "Real.instIsOrderedRing",
+    "Real.instIsStrictOrderedRing",
+    "Real.instLE",
+    "Real.instLT",
+    "Real.instMonoid",
+    "Real.instMonoidWithZero",
+    "Real.instMul",
+    "Real.instNatCast",
+    "Real.instNeg",
+    "Real.instNontrivial",
+    "Real.instOne",
+    "Real.instPreorder",
+    "Real.instRatCast",
+    "Real.instRing",
+    "Real.instStarOrderedRing",
+    "Real.instSub",
+    "Real.instZero",
+    "Real.instZeroLEOneClass",
+    "Real.lattice",
+    "Real.linearOrder",
+    "Real.norm",
+    "Real.norm_eq_abs",
+    "Real.partialOrder",
+    "Real.pi",
+    "Real.semiring",
+    "Real.sq_sqrt",
+    "Real.sqrt",
+    "Real.sqrt_le_sqrt",
+    "Real.sqrt_nonneg",
+    "Real.sqrt_one",
+    "RelEmbedding.injective",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "RingEquiv",
+    "RingEquiv.apply_symm_apply",
+    "RingEquiv.instEquivLike",
+    "RingEquiv.instRingEquivClass",
+    "RingEquiv.symm",
+    "RingEquiv.symm_apply_apply",
+    "RingEquiv.toMonoidHom",
+    "RingEquiv.toMulEquiv",
+    "RingEquivClass.toRingHomClass",
+    "RingHom",
+    "RingHom.instFunLike",
+    "RingHom.instRingHomClass",
+    "RingHom.toMonoidHom",
+    "RingHomClass.toAddMonoidHomClass",
+    "RingHomClass.toMonoidWithZeroHomClass",
+    "RingHomClass.toRingHom",
+    "SDiff.sdiff",
+    "Semifield.toCommGroupWithZero",
+    "Semifield.toCommSemiring",
+    "Semifield.toDivisionSemiring",
+    "Semigroup.toMul",
+    "Semigroup.to_isAssociative",
+    "SemigroupWithZero.toSemigroup",
+    "SemilatticeInf.toPartialOrder",
+    "SeminormedAddCommGroup.toAddCommGroup",
+    "SeminormedAddCommGroup.toNorm",
+    "SeminormedAddCommGroup.toSeminormedAddGroup",
+    "SeminormedAddGroup.toAddGroup",
+    "SeminormedAddGroup.toNorm",
+    "SeminormedCommRing.toNonUnitalSeminormedCommRing",
+    "Semiring",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toMonoid",
+    "Semiring.toMonoidWithZero",
+    "Semiring.toNonAssocSemiring",
+    "Semiring.toNonUnitalSemiring",
+    "Set",
+    "Set.InjOn",
+    "Set.instMembership",
+    "SetLike.coe",
+    "SetLike.instMembership",
+    "Singleton.singleton",
+    "Star.star",
+    "StarAddMonoid.toInvolutiveStar",
+    "StarMul.star_mul",
+    "StarMul.toInvolutiveStar",
+    "StarOrderedRing.toExistsAddOfLE",
+    "StarOrderedRing.toIsOrderedRing",
+    "StarRing.toStarAddMonoid",
+    "StarRing.toStarMul",
+    "Std.Commutative",
+    "Std.IdempotentOp",
+    "Std.LawfulIdentity",
+    "Std.le_refl._simp_1",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toNeg",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubtractionCommMonoid.toAddCommMonoid",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Subtype",
+    "Subtype.ext",
+    "Subtype.forall._simp_1",
+    "Subtype.instDecidableEq",
+    "Subtype.instLE",
+    "Subtype.mk",
+    "Subtype.property",
+    "Subtype.val",
+    "Trans.trans",
+    "True",
+    "True.intro",
+    "Union.union",
+    "Unit",
+    "Unit.unit",
+    "Units",
+    "Units.instGroup",
+    "Units.instInhabited",
+    "Units.instInv",
+    "Units.instMonoid",
+    "Units.instNeg",
+    "Units.instOne",
+    "Units.mk",
+    "Units.mk0",
+    "Units.val",
+    "ZMod",
+    "ZMod.card",
+    "ZMod.castHom",
+    "ZMod.charP",
+    "ZMod.chineseRemainder",
+    "ZMod.commRing",
+    "ZMod.decidableEq",
+    "ZMod.exists_sq_eq_neg_one_iff",
+    "ZMod.exists_sq_eq_prime_iff_of_mod_four_eq_one",
+    "ZMod.fintype",
+    "ZMod.instField",
+    "ZMod.instFiniteZModUnits",
+    "ZMod.instInv",
+    "ZMod.instIsDomain",
+    "ZMod.intCast_zmod_eq_zero_iff_dvd",
+    "ZMod.isUnit_iff_coprime",
+    "ZMod.natCast_eq_natCast_iff",
+    "ZMod.natCast_eq_zero_iff",
+    "ZMod.natCast_mod",
+    "ZMod.natCast_self",
+    "ZMod.natCast_zmod_val",
+    "ZMod.nontrivial",
+    "ZMod.orderOf_dvd_card_sub_one",
+    "ZMod.orderOf_one_add_mul_prime",
+    "ZMod.pow_card_sub_one_eq_one",
+    "ZMod.val",
+    "ZMod.val_lt",
+    "ZMod.val_natCast_of_lt",
+    "ZMod.val_one_eq_one_mod",
+    "Zero",
+    "Zero.toOfNat0",
+    "abs",
+    "abs_div",
+    "abs_le",
+    "abs_mul",
+    "abs_neg",
+    "abs_of_nonneg",
+    "abs_one",
+    "absurd",
+    "addRightReflectLE_of_addLeftReflectLE",
+    "add_comm",
+    "add_le_add",
+    "add_pos'",
+    "add_pos_of_pos_of_nonneg",
+    "add_sub_cancel_left",
+    "add_zero",
+    "and_false",
+    "and_imp._simp_1",
+    "and_self",
+    "and_true",
+    "apply_ite",
+    "binderNameHint",
+    "cast",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "congr_arg",
+    "congr_arg₂",
+    "contravariant_lt_of_covariant_le",
+    "contravariant_swap_add_of_contravariant_add",
+    "covariant_swap_add_of_covariant_add",
+    "dif_pos",
+    "dite",
+    "div_le_div_of_nonneg_left",
+    "div_le_one",
+    "div_nonneg",
+    "div_one",
+    "div_pos",
+    "div_pos_iff_of_pos_left._simp_1",
+    "div_self",
+    "dvd_mul_left",
+    "dvd_mul_right",
+    "dvd_pow_self",
+    "dvd_refl",
+    "dvd_refl._simp_1",
+    "dvd_sub_pow_of_dvd_sub",
+    "dvd_trans",
+    "eq_false",
+    "eq_false'",
+    "eq_inv_of_mul_eq_one_right",
+    "eq_neg_of_add_eq_zero_left",
+    "eq_of_heq",
+    "eq_self",
+    "eq_true",
+    "even_iff_two_dvd",
+    "false_and",
+    "forall_and",
+    "forall_congr",
+    "forall_const",
+    "forall_prop_decidable",
+    "funext",
+    "geom_sum_mul",
+    "getElem?_pos",
+    "id",
+    "if_false",
+    "if_neg",
+    "if_pos",
+    "if_true",
+    "iff_false",
+    "iff_self",
+    "imp_self._simp_1",
+    "implies_congr",
+    "inferInstance",
+    "instAddNat",
+    "instCommCStarAlgebraComplex",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqNat",
+    "instDecidableEqProd",
+    "instDecidableFalse",
+    "instDecidableForall",
+    "instDecidableIff",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDecidableTrue",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instFiniteUnits",
+    "instFintypeOption",
+    "instFintypeProd",
+    "instFintypeUnitsOfDecidableEq",
+    "instFunLikeOrderEmbedding",
+    "instFunLikeOrderIso",
+    "instHAdd",
+    "instHAndOfAndOp",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSMul",
+    "instHShiftLeftOfShiftLeft",
+    "instHShiftRightOfShiftRight",
+    "instHSub",
+    "instInhabitedTrue",
+    "instIsCancelMulZero",
+    "instIsRightCancelAddOfAddRightReflectLE",
+    "instLEFin",
+    "instLENat",
+    "instLTNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instNatPowNat",
+    "instNeZeroNatHAdd_1",
+    "instNonemptyOfInhabited",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instPowNat",
+    "instReflLe",
+    "instStarRingReal",
+    "instSubNat",
+    "instTransEq",
+    "instTransEq_1",
+    "instTransLE",
+    "inv_ne_zero",
+    "isReduced_of_noZeroDivisors",
+    "isUnit_iff_ne_zero",
+    "isUnit_neg_one",
+    "ite",
+    "ite.congr_simp",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "ite_self",
+    "jacobiSum",
+    "jacobiSum.eq_1",
+    "jacobiSum_comm",
+    "jacobiSum_mul_jacobiSum_inv",
+    "jacobiSum_nontrivial_inv",
+    "jacobiSum_one_nontrivial",
+    "jacobiSum_one_one",
+    "le_antisymm",
+    "le_of_le_of_eq",
+    "le_of_lt",
+    "le_of_not_gt",
+    "le_refl",
+    "le_rfl",
+    "le_trans",
+    "lt_of_le_of_lt",
+    "lt_of_lt_of_le",
+    "lt_of_not_ge",
+    "lt_or_gt_of_ne",
+    "lt_trans",
+    "map_add",
+    "map_mul",
+    "map_natCast",
+    "map_one",
+    "map_pow",
+    "map_prod",
+    "mul_assoc",
+    "mul_comm",
+    "mul_eq_zero",
+    "mul_ite",
+    "mul_le_mul_of_nonneg_left",
+    "mul_le_mul_of_nonneg_right",
+    "mul_left_cancel₀",
+    "mul_ne_zero",
+    "mul_neg",
+    "mul_nonneg",
+    "mul_nonneg_of_nonpos_of_nonpos",
+    "mul_one",
+    "mul_pos",
+    "mul_pow",
+    "mul_right_cancel₀",
+    "ne_eq",
+    "ne_of_gt",
+    "ne_of_lt",
+    "ne_of_mem_of_not_mem",
+    "neg_abs_le",
+    "neg_eq_neg_one_mul",
+    "neg_eq_zero",
+    "neg_ne_zero",
+    "neg_neg",
+    "neg_neg_of_pos",
+    "neg_one_mul",
+    "neg_one_pow_eq_one_iff_even",
+    "neg_sq",
+    "noConfusion_of_Nat",
+    "norm_mul",
+    "norm_neg",
+    "norm_nonneg",
+    "norm_sum_le",
+    "not_and._simp_1",
+    "not_false",
+    "not_false_eq_true",
+    "not_isUnit_zero",
+    "not_lt._simp_1",
+    "not_not_intro",
+    "not_or._simp_1",
+    "not_true_eq_false",
+    "nsmul_eq_mul",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_div",
+    "one_div_le_one_div_of_le",
+    "one_div_mul_cancel",
+    "one_dvd",
+    "one_lt_pow₀",
+    "one_mul",
+    "one_ne_zero",
+    "one_ne_zero._simp_1",
+    "one_pow",
+    "or_false",
+    "or_self",
+    "or_true",
+    "orderOf",
+    "orderOf_dvd_iff_pow_eq_one",
+    "orderOf_dvd_of_pow_eq_one",
+    "orderOf_eq_iff",
+    "orderOf_eq_of_pow_and_pow_div_prime",
+    "orderOf_eq_one_iff",
+    "orderOf_eq_prime",
+    "orderOf_eq_prime_pow",
+    "orderOf_inv",
+    "orderOf_map_dvd",
+    "orderOf_neg_one",
+    "orderOf_one",
+    "orderOf_pos_iff",
+    "orderOf_pow_dvd",
+    "orderOf_pow_of_dvd",
+    "orderOf_pow_orderOf_div",
+    "orderOf_units",
+    "outParam",
+    "pow_add",
+    "pow_eq_pow_mod",
+    "pow_le_pow_left₀",
+    "pow_mul",
+    "pow_ne_zero",
+    "pow_one",
+    "pow_orderOf_eq_one",
+    "pow_pos",
+    "pow_succ",
+    "pow_succ'",
+    "pow_two",
+    "pow_zero",
+    "propext",
+    "rfl",
+    "ringChar",
+    "ringChar.eq",
+    "ringChar.eq_zero",
+    "semigroupDvd",
+    "sq",
+    "sq_dvd_add_pow_sub_sub",
+    "sq_pos_of_pos",
+    "star_sum",
+    "sub_add_cancel",
+    "sub_div",
+    "sub_eq_add_neg",
+    "sub_eq_zero",
+    "sub_eq_zero_of_eq",
+    "sub_ne_zero",
+    "sub_nonneg",
+    "sub_pos",
+    "sub_self",
+    "sub_zero",
+    "true_and",
+    "true_or",
+    "tsub_self",
+    "zero_add",
+    "zero_div",
+    "zero_eq_neg._simp_1",
+    "zero_lt_one._simp_1",
+    "zero_ne_one",
+    "zero_ne_one._simp_1",
+    "zero_pow"
+  ]
+}
