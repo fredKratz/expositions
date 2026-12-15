@@ -1,0 +1,493 @@
+{
+  "proofId": "oeis-a361337",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.A361337Proof.allBelow",
+      "kind": "def",
+      "statement": "(ℕ → Bool) → ℕ → Bool",
+      "deps": []
+    },
+    {
+      "id": "OMA.A361337Proof.allBelow_shift",
+      "kind": "theorem",
+      "statement": "∀ {f : ℕ → Bool} {lo len : ℕ},\n  OMA.A361337Proof.allBelow (fun i => f (lo + i)) len = true → ∀ (m : ℕ), lo ≤ m → m < lo + len → f m = true",
+      "deps": [
+        "OMA.A361337Proof.allBelow",
+        "OMA.A361337Proof.allBelow_spec"
+      ]
+    },
+    {
+      "id": "OMA.A361337Proof.allBelow_spec",
+      "kind": "theorem",
+      "statement": "∀ {f : ℕ → Bool} {n : ℕ}, OMA.A361337Proof.allBelow f n = true → ∀ m < n, f m = true",
+      "deps": [
+        "OMA.A361337Proof.allBelow"
+      ]
+    },
+    {
+      "id": "OMA.A361337Proof.anySplit",
+      "kind": "def",
+      "statement": "(ℕ → Bool) → ℕ → Bool",
+      "deps": [
+        "OMA.A361337Proof.legal",
+        "OMA.A361337Proof.prodAt"
+      ]
+    },
+    {
+      "id": "OMA.A361337Proof.anySplit_iff",
+      "kind": "theorem",
+      "statement": "∀ (f : ℕ → Bool) {N : ℕ},\n  N < 100000 → (OMA.A361337Proof.anySplit f N = true ↔ ∃ P, OMA.S_oeis_a361337.SplitProd N P ∧ f P = true)",
+      "deps": [
+        "OMA.A361337Proof.anySplit",
+        "OMA.A361337Proof.legal",
+        "OMA.A361337Proof.legal_le",
+        "OMA.A361337Proof.prodAt",
+        "OMA.A361337Proof.splitProd_iff_legal"
+      ]
+    },
+    {
+      "id": "OMA.A361337Proof.cnt_nm",
+      "kind": "theorem",
+      "statement": "Nat.count (fun N => OMA.A361337Proof.tbl.testBit N = false) 3112 = 219",
+      "deps": [
+        "OMA.A361337Proof.tbl"
+      ]
+    },
+    {
+      "id": "OMA.A361337Proof.count_compl",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ → Prop) [inst : DecidablePred p] (n : ℕ), Nat.count p n + Nat.count (fun x => ¬p x) n = n",
+      "deps": []
+    },
+    {
+      "id": "OMA.A361337Proof.count_congr_lt",
+      "kind": "theorem",
+      "statement": "∀ {p q : ℕ → Prop} [inst : DecidablePred p] [inst_1 : DecidablePred q] (n : ℕ),\n  (∀ m < n, p m ↔ q m) → Nat.count p n = Nat.count q n",
+      "deps": []
+    },
+    {
+      "id": "OMA.A361337Proof.count_eq",
+      "kind": "theorem",
+      "statement": "∀ [inst : DecidablePred OMA.S_oeis_a361337.Reaches0], Nat.count OMA.S_oeis_a361337.Reaches0 3112 = 2893",
+      "deps": [
+        "OMA.A361337Proof.cnt_nm",
+        "OMA.A361337Proof.count_compl",
+        "OMA.A361337Proof.count_congr_lt",
+        "OMA.A361337Proof.table_ok",
+        "OMA.A361337Proof.tbl"
+      ]
+    },
+    {
+      "id": "OMA.A361337Proof.fixOK",
+      "kind": "def",
+      "statement": "ℕ → Bool",
+      "deps": [
+        "OMA.A361337Proof.anySplit",
+        "OMA.A361337Proof.tbl"
+      ]
+    },
+    {
+      "id": "OMA.A361337Proof.fix_check",
+      "kind": "theorem",
+      "statement": "OMA.A361337Proof.allBelow OMA.A361337Proof.fixOK 3112 = true",
+      "deps": [
+        "OMA.A361337Proof.allBelow",
+        "OMA.A361337Proof.fixOK"
+      ]
+    },
+    {
+      "id": "OMA.A361337Proof.good",
+      "kind": "def",
+      "statement": "ℕ → Bool",
+      "deps": [
+        "OMA.A361337Proof.tbl"
+      ]
+    },
+    {
+      "id": "OMA.A361337Proof.legal",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Bool",
+      "deps": []
+    },
+    {
+      "id": "OMA.A361337Proof.legal_le",
+      "kind": "theorem",
+      "statement": "∀ {N j : ℕ}, N < 100000 → OMA.A361337Proof.legal N j = true → j ≤ 4",
+      "deps": [
+        "OMA.A361337Proof.legal"
+      ]
+    },
+    {
+      "id": "OMA.A361337Proof.prodAt",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.A361337Proof.reaches0_iff",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ), OMA.S_oeis_a361337.Reaches0 N ↔ N = 0 ∨ ∃ P, OMA.S_oeis_a361337.SplitProd N P ∧ OMA.S_oeis_a361337.Reaches0 P",
+      "deps": []
+    },
+    {
+      "id": "OMA.A361337Proof.splitProd_iff_legal",
+      "kind": "theorem",
+      "statement": "∀ {N P : ℕ},\n  OMA.S_oeis_a361337.SplitProd N P ↔ ∃ j, 1 ≤ j ∧ OMA.A361337Proof.legal N j = true ∧ P = OMA.A361337Proof.prodAt N j",
+      "deps": [
+        "OMA.A361337Proof.legal",
+        "OMA.A361337Proof.prodAt"
+      ]
+    },
+    {
+      "id": "OMA.A361337Proof.splitProd_lt",
+      "kind": "theorem",
+      "statement": "∀ {N P : ℕ}, OMA.S_oeis_a361337.SplitProd N P → P < N",
+      "deps": []
+    },
+    {
+      "id": "OMA.A361337Proof.table_ok",
+      "kind": "theorem",
+      "statement": "∀ N < 3112, OMA.A361337Proof.tbl.testBit N = true ↔ OMA.S_oeis_a361337.Reaches0 N",
+      "deps": [
+        "OMA.A361337Proof.allBelow_spec",
+        "OMA.A361337Proof.anySplit",
+        "OMA.A361337Proof.anySplit_iff",
+        "OMA.A361337Proof.fixOK",
+        "OMA.A361337Proof.fix_check",
+        "OMA.A361337Proof.reaches0_iff",
+        "OMA.A361337Proof.splitProd_lt",
+        "OMA.A361337Proof.tbl"
+      ]
+    },
+    {
+      "id": "OMA.A361337Proof.tail0",
+      "kind": "theorem",
+      "statement": "OMA.A361337Proof.allBelow (fun i => OMA.A361337Proof.tailOK (3112 + i)) 7002 = true",
+      "deps": [
+        "OMA.A361337Proof.allBelow",
+        "OMA.A361337Proof.tailOK"
+      ]
+    },
+    {
+      "id": "OMA.A361337Proof.tail1",
+      "kind": "theorem",
+      "statement": "OMA.A361337Proof.allBelow (fun i => OMA.A361337Proof.tailOK (10114 + i)) 7002 = true",
+      "deps": [
+        "OMA.A361337Proof.allBelow",
+        "OMA.A361337Proof.tailOK"
+      ]
+    },
+    {
+      "id": "OMA.A361337Proof.tail2",
+      "kind": "theorem",
+      "statement": "OMA.A361337Proof.allBelow (fun i => OMA.A361337Proof.tailOK (17116 + i)) 7002 = true",
+      "deps": [
+        "OMA.A361337Proof.allBelow",
+        "OMA.A361337Proof.tailOK"
+      ]
+    },
+    {
+      "id": "OMA.A361337Proof.tail3",
+      "kind": "theorem",
+      "statement": "OMA.A361337Proof.allBelow (fun i => OMA.A361337Proof.tailOK (24118 + i)) 7002 = true",
+      "deps": [
+        "OMA.A361337Proof.allBelow",
+        "OMA.A361337Proof.tailOK"
+      ]
+    },
+    {
+      "id": "OMA.A361337Proof.tailOK",
+      "kind": "def",
+      "statement": "ℕ → Bool",
+      "deps": [
+        "OMA.A361337Proof.anySplit",
+        "OMA.A361337Proof.good"
+      ]
+    },
+    {
+      "id": "OMA.A361337Proof.tail_check",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ), 3112 ≤ N → N < 31120 → OMA.A361337Proof.tailOK N = true",
+      "deps": [
+        "OMA.A361337Proof.allBelow_shift",
+        "OMA.A361337Proof.tail0",
+        "OMA.A361337Proof.tail1",
+        "OMA.A361337Proof.tail2",
+        "OMA.A361337Proof.tail3",
+        "OMA.A361337Proof.tailOK"
+      ]
+    },
+    {
+      "id": "OMA.A361337Proof.tail_ok",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ), 3112 ≤ N → OMA.S_oeis_a361337.Reaches0 N",
+      "deps": [
+        "OMA.A361337Proof.anySplit",
+        "OMA.A361337Proof.anySplit_iff",
+        "OMA.A361337Proof.good",
+        "OMA.A361337Proof.reaches0_iff",
+        "OMA.A361337Proof.splitProd_lt",
+        "OMA.A361337Proof.table_ok",
+        "OMA.A361337Proof.tailOK",
+        "OMA.A361337Proof.tail_check",
+        "OMA.A361337Proof.tbl"
+      ]
+    },
+    {
+      "id": "OMA.A361337Proof.tbl",
+      "kind": "def",
+      "statement": "ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), OMA.S_oeis_a361337.a (2894 + k) = 3112 + k",
+      "deps": [
+        "OMA.A361337Proof.count_eq",
+        "OMA.A361337Proof.tail_ok"
+      ]
+    }
+  ],
+  "premises": [
+    "AddMonoid.toAddZeroClass",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.and",
+    "Bool.and_eq_true",
+    "Bool.and_self",
+    "Bool.false",
+    "Bool.not_eq_true",
+    "Bool.or",
+    "Bool.or_eq_true",
+    "Bool.or_true",
+    "Bool.true",
+    "Bool.true_or",
+    "Classical.not_not",
+    "Classical.propDecidable",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "DecidablePred",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "GT.gt",
+    "HAdd.hAdd",
+    "HDiv.hDiv",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSub.hSub",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.rfl",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.decLt",
+    "Int.emod_def",
+    "Int.instAdd",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instMod",
+    "Int.instMul",
+    "Int.instNatPow",
+    "Int.instNegInt",
+    "Int.instSub",
+    "Int.lt_mul_ediv_self_add",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_emod",
+    "Int.natCast_nonneg",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "IsStrictOrderedRing.toPosMulStrictMono",
+    "IsStrictOrderedRing.toZeroLEOneClass",
+    "LE.le",
+    "LT.lt",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_pow",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "List.cons",
+    "List.decidableBAll",
+    "List.nil",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit0",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit1",
+    "Mathlib.Meta.NormNum.IsNatPowT.run",
+    "Mathlib.Meta.NormNum.IsNatPowT.trans",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_le_true",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.NormNum.isNat_pow",
+    "Mathlib.Meta.Positivity.pos_of_isNat",
+    "Mathlib.Tactic.IntervalCases.of_le_left",
+    "Mathlib.Tactic.IntervalCases.of_le_right",
+    "Monoid.toNPow",
+    "NPow.toPow",
+    "Nat",
+    "Nat.below",
+    "Nat.ble",
+    "Nat.brecOn",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.count",
+    "Nat.count_add",
+    "Nat.count_of_forall",
+    "Nat.count_succ",
+    "Nat.count_zero",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.div_mul_le_self",
+    "Nat.div_pos",
+    "Nat.ge_of_not_lt",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instCharZero",
+    "Nat.instCommSemiring",
+    "Nat.instDiv",
+    "Nat.instIsStrictOrderedRing",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instNontrivial",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.instTransLe",
+    "Nat.instTransLtLe",
+    "Nat.le_of_not_lt",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.mod_lt",
+    "Nat.mul_le_mul_left",
+    "Nat.mul_lt_mul_of_pos_left",
+    "Nat.mul_one",
+    "Nat.mul_zero",
+    "Nat.nth",
+    "Nat.nth_count",
+    "Nat.one_le_iff_ne_zero",
+    "Nat.pow",
+    "Nat.pow_le_pow_right",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.strong_induction_on",
+    "Nat.succ",
+    "Nat.testBit",
+    "Ne",
+    "Neg.neg",
+    "Not",
+    "OMA.S_oeis_a361337.Reaches0",
+    "OMA.S_oeis_a361337.SplitProd",
+    "OMA.S_oeis_a361337.a",
+    "OfNat.ofNat",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "Relation.ReflTransGen.cases_head_iff",
+    "Relation.ReflTransGen.refl",
+    "Semiring.toMonoidWithZero",
+    "StarOrderedRing.toIsOrderedRing",
+    "Trans.trans",
+    "True",
+    "Unit",
+    "Unit.unit",
+    "absurd",
+    "add_zero",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "decide_eq_true_eq",
+    "dite",
+    "eq_self",
+    "funext",
+    "id",
+    "if_neg",
+    "if_pos",
+    "instAddNat",
+    "instDecidableEqBool",
+    "instDecidableEqNat",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instHAdd",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSub",
+    "instLENat",
+    "instLTNat",
+    "instMulNat",
+    "instNatCastInt",
+    "instNatPowNat",
+    "instOfNat",
+    "instOfNatNat",
+    "instPowNat",
+    "instSubNat",
+    "instTransEq_1",
+    "ite",
+    "le_antisymm",
+    "le_of_le_of_eq",
+    "le_refl",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "or_congr",
+    "pow_one",
+    "pow_pos",
+    "propext",
+    "rfl"
+  ]
+}
