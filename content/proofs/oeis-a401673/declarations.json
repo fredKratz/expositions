@@ -1,0 +1,1442 @@
+{
+  "proofId": "oeis-a401673",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "(∀ (n : ℕ), OMA.S_oeis_a401673.diagonalCount n = 1) ∧\n  ∀ (n : ℕ), 1 ≤ n → OMA.S_oeis_a401673.nearCount n = n ^ 2 * (n + 1)",
+      "deps": [
+        "OpenMath.A401673.diagonalCount_one",
+        "OpenMath.A401673.nearCount_formula"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.CrossRow",
+      "kind": "def",
+      "statement": "ℕ → Type",
+      "deps": []
+    },
+    {
+      "id": "OpenMath.A401673.OrderedPair",
+      "kind": "def",
+      "statement": "ℕ → Type",
+      "deps": []
+    },
+    {
+      "id": "OpenMath.A401673.RowMatching",
+      "kind": "def",
+      "statement": "ℕ → Type",
+      "deps": []
+    },
+    {
+      "id": "OpenMath.A401673.StrictPair",
+      "kind": "def",
+      "statement": "ℕ → Type",
+      "deps": []
+    },
+    {
+      "id": "OpenMath.A401673.TwoFixedRow",
+      "kind": "def",
+      "statement": "ℕ → Type",
+      "deps": [
+        "OpenMath.A401673.RowMatching",
+        "OpenMath.A401673.fixedColumns"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.TwoFixedRows",
+      "kind": "def",
+      "statement": "ℕ → Type",
+      "deps": [
+        "OpenMath.A401673.RowMatching",
+        "OpenMath.A401673.fixedEntries"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.TwoOrdinaryVertical",
+      "kind": "def",
+      "statement": "ℕ → Type",
+      "deps": [
+        "OpenMath.A401673.CrossRow"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.adjacent_permutation",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (f : Fin (2 * n) → Fin (2 * n)),\n  Function.Injective f →\n    (∀ (v : Fin (2 * n)), (↑(f v)).dist ↑v = 1) →\n      ∀ (j : ℕ) (hj : j < n),\n        f (OpenMath.A401673.evenRow hj) = OpenMath.A401673.oddRow hj ∧\n          f (OpenMath.A401673.oddRow hj) = OpenMath.A401673.evenRow hj",
+      "deps": [
+        "OpenMath.A401673.evenRow",
+        "OpenMath.A401673.oddRow"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.asVertical",
+      "kind": "def",
+      "statement": "{n : ℕ} → (m : OMA.S_oeis_a401673.TwoOrdinary n) → OpenMath.A401673.rowsCross m → OpenMath.A401673.TwoOrdinaryVertical n",
+      "deps": [
+        "OpenMath.A401673.CrossRow",
+        "OpenMath.A401673.TwoOrdinaryVertical",
+        "OpenMath.A401673.rowsCross"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.asVertical.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (m m_1 : OMA.S_oeis_a401673.TwoOrdinary n) (e_m : m = m_1) (hr : OpenMath.A401673.rowsCross m),\n  OpenMath.A401673.asVertical m hr = OpenMath.A401673.asVertical m_1 ⋯",
+      "deps": [
+        "OpenMath.A401673.TwoOrdinaryVertical",
+        "OpenMath.A401673.asVertical",
+        "OpenMath.A401673.rowsCross"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.assemble",
+      "kind": "def",
+      "statement": "{n : ℕ} → (Fin n → OpenMath.A401673.RowMatching n) → OpenMath.A401673.CrossRow n",
+      "deps": [
+        "OpenMath.A401673.CrossRow",
+        "OpenMath.A401673.RowMatching",
+        "OpenMath.A401673.flip",
+        "OpenMath.A401673.flip_involutive",
+        "OpenMath.A401673.flip_step",
+        "OpenMath.A401673.rowIndex",
+        "OpenMath.A401673.rowIndex_flip"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.assemble_extract",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (m : OpenMath.A401673.CrossRow n), OpenMath.A401673.assemble (OpenMath.A401673.extract m) = m",
+      "deps": [
+        "OpenMath.A401673.CrossRow",
+        "OpenMath.A401673.assemble",
+        "OpenMath.A401673.cross_row_pair",
+        "OpenMath.A401673.evenRow",
+        "OpenMath.A401673.extract",
+        "OpenMath.A401673.flip",
+        "OpenMath.A401673.flip_even",
+        "OpenMath.A401673.flip_odd",
+        "OpenMath.A401673.oddRow",
+        "OpenMath.A401673.pair_coordinate",
+        "OpenMath.A401673.rowIndex",
+        "OpenMath.A401673.rowIndex_even",
+        "OpenMath.A401673.rowIndex_odd"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.balance_horizontal",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (mate : OMA.S_oeis_a401673.Cell n → OMA.S_oeis_a401673.Cell n),\n  Function.Involutive mate →\n    (∀ (u : OMA.S_oeis_a401673.Cell n), (↑(mate u).1).dist ↑u.1 ≤ 1) →\n      (Finset.filter (OMA.S_oeis_a401673.isHorizontal mate) (OpenMath.A401673.rowColour n 0)).card =\n        (Finset.filter (OMA.S_oeis_a401673.isHorizontal mate) (OpenMath.A401673.rowColour n 1)).card",
+      "deps": [
+        "OpenMath.A401673.equal_row_colour",
+        "OpenMath.A401673.flip_parity",
+        "OpenMath.A401673.isHorizontal_mate",
+        "OpenMath.A401673.rowColour"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.canonical",
+      "kind": "def",
+      "statement": "(n : ℕ) → OMA.S_oeis_a401673.AllDiagonal n",
+      "deps": [
+        "OpenMath.A401673.flip",
+        "OpenMath.A401673.flip_involutive",
+        "OpenMath.A401673.flip_step"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.columnsCross",
+      "kind": "def",
+      "statement": "{n : ℕ} → OMA.S_oeis_a401673.TwoOrdinary n → Prop",
+      "deps": []
+    },
+    {
+      "id": "OpenMath.A401673.cross_row_pair",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (m : OpenMath.A401673.CrossRow n) (j : Fin n),\n  (∀ (c : Fin (2 * n)), (↑m (OpenMath.A401673.evenRow ⋯, c)).1 = OpenMath.A401673.oddRow ⋯) ∧\n    ∀ (c : Fin (2 * n)), (↑m (OpenMath.A401673.oddRow ⋯, c)).1 = OpenMath.A401673.evenRow ⋯",
+      "deps": [
+        "OpenMath.A401673.CrossRow",
+        "OpenMath.A401673.evenRow",
+        "OpenMath.A401673.oddRow",
+        "OpenMath.A401673.partners_share_row_pair"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.default_empty",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OpenMath.A401673.fixedColumns ↑(OpenMath.A401673.transpositionsOnly n) = ∅",
+      "deps": [
+        "OpenMath.A401673.fixedColumns",
+        "OpenMath.A401673.flip",
+        "OpenMath.A401673.flip_step",
+        "OpenMath.A401673.transpositionsOnly"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.diagonalCount_one",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.S_oeis_a401673.diagonalCount n = 1",
+      "deps": [
+        "OpenMath.A401673.pure_count"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.disorient",
+      "kind": "def",
+      "statement": "{n : ℕ} →\n  OpenMath.A401673.TwoOrdinaryVertical n ⊕ OpenMath.A401673.TwoOrdinaryVertical n → OMA.S_oeis_a401673.TwoOrdinary n",
+      "deps": [
+        "OpenMath.A401673.TwoOrdinaryVertical",
+        "OpenMath.A401673.ofVertical",
+        "OpenMath.A401673.transpose"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.eq_canonical",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (mate : OMA.S_oeis_a401673.AllDiagonal n), mate = OpenMath.A401673.canonical n",
+      "deps": [
+        "OpenMath.A401673.canonical",
+        "OpenMath.A401673.evenRow",
+        "OpenMath.A401673.fixed_row",
+        "OpenMath.A401673.flip",
+        "OpenMath.A401673.flip_even",
+        "OpenMath.A401673.flip_odd",
+        "OpenMath.A401673.oddRow",
+        "OpenMath.A401673.pair_coordinate",
+        "OpenMath.A401673.partners_share_row_pair"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.eq_default_of_empty",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (f : OpenMath.A401673.RowMatching n),\n  OpenMath.A401673.fixedColumns ↑f = ∅ → f = OpenMath.A401673.transpositionsOnly n",
+      "deps": [
+        "OpenMath.A401673.RowMatching",
+        "OpenMath.A401673.default_empty",
+        "OpenMath.A401673.fixedColumns",
+        "OpenMath.A401673.row_matching_ext",
+        "OpenMath.A401673.transpositionsOnly"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.equal_row_colour",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), (OpenMath.A401673.rowColour n 0).card = (OpenMath.A401673.rowColour n 1).card",
+      "deps": [
+        "OpenMath.A401673.flip",
+        "OpenMath.A401673.flip_involutive",
+        "OpenMath.A401673.flip_parity",
+        "OpenMath.A401673.flip_step",
+        "OpenMath.A401673.rowColour"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.evenRow",
+      "kind": "def",
+      "statement": "{n j : ℕ} → j < n → Fin (2 * n)",
+      "deps": []
+    },
+    {
+      "id": "OpenMath.A401673.evenRow.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {n j j_1 : ℕ} (e_j : j = j_1) (hj : j < n), OpenMath.A401673.evenRow hj = OpenMath.A401673.evenRow ⋯",
+      "deps": [
+        "OpenMath.A401673.evenRow"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.extract",
+      "kind": "def",
+      "statement": "{n : ℕ} → OpenMath.A401673.CrossRow n → Fin n → OpenMath.A401673.RowMatching n",
+      "deps": [
+        "OpenMath.A401673.CrossRow",
+        "OpenMath.A401673.RowMatching",
+        "OpenMath.A401673.cross_row_pair",
+        "OpenMath.A401673.evenRow",
+        "OpenMath.A401673.near_permutation_involutive",
+        "OpenMath.A401673.oddRow"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.extract_assemble",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (rows : Fin n → OpenMath.A401673.RowMatching n),\n  OpenMath.A401673.extract (OpenMath.A401673.assemble rows) = rows",
+      "deps": [
+        "OpenMath.A401673.RowMatching",
+        "OpenMath.A401673.assemble",
+        "OpenMath.A401673.evenRow",
+        "OpenMath.A401673.extract",
+        "OpenMath.A401673.rowIndex",
+        "OpenMath.A401673.rowIndex_even"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.fixedColumns",
+      "kind": "def",
+      "statement": "{w : ℕ} → (Fin w → Fin w) → Finset (Fin w)",
+      "deps": []
+    },
+    {
+      "id": "OpenMath.A401673.fixedEntries",
+      "kind": "def",
+      "statement": "{n : ℕ} → (Fin n → OpenMath.A401673.RowMatching n) → Finset (Fin n × Fin (2 * n))",
+      "deps": [
+        "OpenMath.A401673.RowMatching"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.fixed_parity",
+      "kind": "theorem",
+      "statement": "∀ {w : ℕ} (f : Fin w → Fin w), Function.Involutive f → (OpenMath.A401673.fixedColumns f).card % 2 = w % 2",
+      "deps": [
+        "OpenMath.A401673.fixedColumns"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.fixed_row",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (mate : OMA.S_oeis_a401673.AllDiagonal n) (r s : Fin (2 * n)),\n  (∀ (c : Fin (2 * n)), (↑mate (r, c)).1 = s) → ∀ (c : Fin (2 * n)), (↑mate (r, c)).2 = OpenMath.A401673.flip c",
+      "deps": [
+        "OpenMath.A401673.adjacent_permutation",
+        "OpenMath.A401673.evenRow",
+        "OpenMath.A401673.flip",
+        "OpenMath.A401673.flip_even",
+        "OpenMath.A401673.flip_odd",
+        "OpenMath.A401673.oddRow",
+        "OpenMath.A401673.pair_coordinate"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.flip",
+      "kind": "def",
+      "statement": "{n : ℕ} → Fin (2 * n) → Fin (2 * n)",
+      "deps": []
+    },
+    {
+      "id": "OpenMath.A401673.flip_even",
+      "kind": "theorem",
+      "statement": "∀ {n j : ℕ} (hj : j < n), OpenMath.A401673.flip (OpenMath.A401673.evenRow hj) = OpenMath.A401673.oddRow hj",
+      "deps": [
+        "OpenMath.A401673.evenRow",
+        "OpenMath.A401673.flip",
+        "OpenMath.A401673.oddRow"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.flip_involutive",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ}, Function.Involutive OpenMath.A401673.flip",
+      "deps": [
+        "OpenMath.A401673.evenRow",
+        "OpenMath.A401673.flip",
+        "OpenMath.A401673.flip_even",
+        "OpenMath.A401673.flip_odd",
+        "OpenMath.A401673.oddRow",
+        "OpenMath.A401673.pair_coordinate"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.flip_odd",
+      "kind": "theorem",
+      "statement": "∀ {n j : ℕ} (hj : j < n), OpenMath.A401673.flip (OpenMath.A401673.oddRow hj) = OpenMath.A401673.evenRow hj",
+      "deps": [
+        "OpenMath.A401673.evenRow",
+        "OpenMath.A401673.flip",
+        "OpenMath.A401673.oddRow"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.flip_parity",
+      "kind": "theorem",
+      "statement": "∀ {a b : ℕ}, a.dist b = 1 → (b % 2 = 0 ↔ a % 2 = 1)",
+      "deps": []
+    },
+    {
+      "id": "OpenMath.A401673.flip_step",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (u : Fin (2 * n)), (↑(OpenMath.A401673.flip u)).dist ↑u = 1",
+      "deps": [
+        "OpenMath.A401673.evenRow",
+        "OpenMath.A401673.flip",
+        "OpenMath.A401673.flip_even",
+        "OpenMath.A401673.flip_odd",
+        "OpenMath.A401673.oddRow",
+        "OpenMath.A401673.pair_coordinate"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.from_vertical_back",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (m : OpenMath.A401673.TwoOrdinaryVertical n),\n  OpenMath.A401673.asVertical (OpenMath.A401673.ofVertical m) ⋯ = m",
+      "deps": [
+        "OpenMath.A401673.CrossRow",
+        "OpenMath.A401673.TwoOrdinaryVertical",
+        "OpenMath.A401673.asVertical",
+        "OpenMath.A401673.ofVertical",
+        "OpenMath.A401673.rows_of_vertical"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.horizontal_not_singleton",
+      "kind": "theorem",
+      "statement": "∀ {n i : ℕ} (mate : OMA.S_oeis_a401673.Cell n → OMA.S_oeis_a401673.Cell n),\n  Function.Involutive mate →\n    (∀ (u : OMA.S_oeis_a401673.Cell n), mate u ≠ u) →\n      (Finset.filter (OMA.S_oeis_a401673.isHorizontal mate) (OpenMath.A401673.rowColour n i)).card ≠ 1",
+      "deps": [
+        "OpenMath.A401673.isHorizontal_mate",
+        "OpenMath.A401673.rowColour"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.isHorizontal_mate",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {mate : OMA.S_oeis_a401673.Cell n → OMA.S_oeis_a401673.Cell n},\n  Function.Involutive mate →\n    ∀ (u : OMA.S_oeis_a401673.Cell n),\n      OMA.S_oeis_a401673.isHorizontal mate (mate u) ↔ OMA.S_oeis_a401673.isHorizontal mate u",
+      "deps": []
+    },
+    {
+      "id": "OpenMath.A401673.mem_fixedEntries",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {rows : Fin n → OpenMath.A401673.RowMatching n} (j : Fin n) (c : Fin (2 * n)),\n  (j, c) ∈ OpenMath.A401673.fixedEntries rows ↔ c ∈ OpenMath.A401673.fixedColumns ↑(rows j)",
+      "deps": [
+        "OpenMath.A401673.RowMatching",
+        "OpenMath.A401673.fixedColumns",
+        "OpenMath.A401673.fixedEntries"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.moveWithFixed",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OpenMath.A401673.move_bound",
+      "kind": "theorem",
+      "statement": "∀ {n a b v : ℕ}, b < 2 * n → v < 2 * n → OpenMath.A401673.moveWithFixed a b v < 2 * n",
+      "deps": [
+        "OpenMath.A401673.moveWithFixed"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.move_dist",
+      "kind": "theorem",
+      "statement": "∀ {a b v : ℕ}, (OpenMath.A401673.moveWithFixed a b v).dist v ≤ 1",
+      "deps": [
+        "OpenMath.A401673.moveWithFixed"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.move_fixed",
+      "kind": "theorem",
+      "statement": "∀ {a b v : ℕ}, OpenMath.A401673.moveWithFixed a b v = v ↔ v = a ∨ v = b",
+      "deps": [
+        "OpenMath.A401673.moveWithFixed"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.move_inverse",
+      "kind": "theorem",
+      "statement": "∀ {a b v : ℕ},\n  a % 2 = 0 → b % 2 = 1 → a < b → OpenMath.A401673.moveWithFixed a b (OpenMath.A401673.moveWithFixed a b v) = v",
+      "deps": [
+        "OpenMath.A401673.moveWithFixed"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.nearCount_formula",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.S_oeis_a401673.nearCount n = n ^ 2 * (n + 1)",
+      "deps": [
+        "OpenMath.A401673.CrossRow",
+        "OpenMath.A401673.OrderedPair",
+        "OpenMath.A401673.RowMatching",
+        "OpenMath.A401673.TwoFixedRow",
+        "OpenMath.A401673.TwoFixedRows",
+        "OpenMath.A401673.TwoOrdinaryVertical",
+        "OpenMath.A401673.fixedColumns",
+        "OpenMath.A401673.fixedEntries",
+        "OpenMath.A401673.ordered_pair_count",
+        "OpenMath.A401673.orientationEquiv",
+        "OpenMath.A401673.selectedRowsEquiv",
+        "OpenMath.A401673.twoFixedEquiv",
+        "OpenMath.A401673.verticalWithTwoEquiv"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.near_permutation_involutive",
+      "kind": "theorem",
+      "statement": "∀ {w : ℕ} (f : Fin w → Fin w), Function.Injective f → (∀ (v : Fin w), (↑(f v)).dist ↑v ≤ 1) → Function.Involutive f",
+      "deps": []
+    },
+    {
+      "id": "OpenMath.A401673.not_both_axes",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (m : OMA.S_oeis_a401673.TwoOrdinary n), OpenMath.A401673.rowsCross m → OpenMath.A401673.columnsCross m → False",
+      "deps": [
+        "OpenMath.A401673.columnsCross",
+        "OpenMath.A401673.rowsCross"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.oddRow",
+      "kind": "def",
+      "statement": "{n j : ℕ} → j < n → Fin (2 * n)",
+      "deps": []
+    },
+    {
+      "id": "OpenMath.A401673.oddRow.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {n j j_1 : ℕ} (e_j : j = j_1) (hj : j < n), OpenMath.A401673.oddRow hj = OpenMath.A401673.oddRow ⋯",
+      "deps": [
+        "OpenMath.A401673.oddRow"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.ofVertical",
+      "kind": "def",
+      "statement": "{n : ℕ} → OpenMath.A401673.TwoOrdinaryVertical n → OMA.S_oeis_a401673.TwoOrdinary n",
+      "deps": [
+        "OpenMath.A401673.CrossRow",
+        "OpenMath.A401673.TwoOrdinaryVertical"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.orderEquiv",
+      "kind": "def",
+      "statement": "(n : ℕ) → OpenMath.A401673.OrderedPair n ≃ OpenMath.A401673.StrictPair (n + 1)",
+      "deps": [
+        "OpenMath.A401673.OrderedPair",
+        "OpenMath.A401673.StrictPair"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.ordered_pair_count",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), Fintype.card (OpenMath.A401673.OrderedPair n) = (n + 1).choose 2",
+      "deps": [
+        "OpenMath.A401673.OrderedPair",
+        "OpenMath.A401673.StrictPair",
+        "OpenMath.A401673.orderEquiv"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.ordinary_assemble",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (rows : Fin n → OpenMath.A401673.RowMatching n),\n  (OMA.S_oeis_a401673.ordinaryCells ↑(OpenMath.A401673.assemble rows)).card =\n    2 * (OpenMath.A401673.fixedEntries rows).card",
+      "deps": [
+        "OpenMath.A401673.RowMatching",
+        "OpenMath.A401673.assemble",
+        "OpenMath.A401673.fixedEntries",
+        "OpenMath.A401673.flip",
+        "OpenMath.A401673.flip_step",
+        "OpenMath.A401673.rowCoordinates",
+        "OpenMath.A401673.rowIndex"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.orient",
+      "kind": "def",
+      "statement": "{n : ℕ} →\n  OMA.S_oeis_a401673.TwoOrdinary n → OpenMath.A401673.TwoOrdinaryVertical n ⊕ OpenMath.A401673.TwoOrdinaryVertical n",
+      "deps": [
+        "OpenMath.A401673.TwoOrdinaryVertical",
+        "OpenMath.A401673.asVertical",
+        "OpenMath.A401673.columnsCross",
+        "OpenMath.A401673.rowsCross",
+        "OpenMath.A401673.transpose",
+        "OpenMath.A401673.transpose_rows",
+        "OpenMath.A401673.two_ordinary_uniform"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.orientationEquiv",
+      "kind": "def",
+      "statement": "(n : ℕ) →\n  OMA.S_oeis_a401673.TwoOrdinary n ≃ OpenMath.A401673.TwoOrdinaryVertical n ⊕ OpenMath.A401673.TwoOrdinaryVertical n",
+      "deps": [
+        "OpenMath.A401673.CrossRow",
+        "OpenMath.A401673.TwoOrdinaryVertical",
+        "OpenMath.A401673.asVertical",
+        "OpenMath.A401673.columnsCross",
+        "OpenMath.A401673.disorient",
+        "OpenMath.A401673.from_vertical_back",
+        "OpenMath.A401673.not_both_axes",
+        "OpenMath.A401673.ofVertical",
+        "OpenMath.A401673.orient",
+        "OpenMath.A401673.rowsCross",
+        "OpenMath.A401673.rows_of_vertical",
+        "OpenMath.A401673.to_vertical_back",
+        "OpenMath.A401673.transpose",
+        "OpenMath.A401673.transpose_columns",
+        "OpenMath.A401673.transpose_involutive",
+        "OpenMath.A401673.transpose_rows",
+        "OpenMath.A401673.two_ordinary_uniform"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.pairRow",
+      "kind": "def",
+      "statement": "{n : ℕ} → OpenMath.A401673.OrderedPair n → OpenMath.A401673.TwoFixedRow n",
+      "deps": [
+        "OpenMath.A401673.OrderedPair",
+        "OpenMath.A401673.RowMatching",
+        "OpenMath.A401673.TwoFixedRow",
+        "OpenMath.A401673.evenRow",
+        "OpenMath.A401673.fixedColumns",
+        "OpenMath.A401673.oddRow",
+        "OpenMath.A401673.withFixedPair",
+        "OpenMath.A401673.withFixedPair_columns"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.pairRow_columns",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (p : OpenMath.A401673.OrderedPair n),\n  OpenMath.A401673.fixedColumns ↑↑(OpenMath.A401673.pairRow p) = {OpenMath.A401673.evenRow ⋯, OpenMath.A401673.oddRow ⋯}",
+      "deps": [
+        "OpenMath.A401673.OrderedPair",
+        "OpenMath.A401673.RowMatching",
+        "OpenMath.A401673.evenRow",
+        "OpenMath.A401673.fixedColumns",
+        "OpenMath.A401673.oddRow",
+        "OpenMath.A401673.pairRow",
+        "OpenMath.A401673.withFixedPair_columns"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.pairRow_injective",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ}, Function.Injective OpenMath.A401673.pairRow",
+      "deps": [
+        "OpenMath.A401673.OrderedPair",
+        "OpenMath.A401673.RowMatching",
+        "OpenMath.A401673.TwoFixedRow",
+        "OpenMath.A401673.evenRow",
+        "OpenMath.A401673.fixedColumns",
+        "OpenMath.A401673.oddRow",
+        "OpenMath.A401673.pairRow",
+        "OpenMath.A401673.pairRow_columns"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.pairRow_surjective",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ}, Function.Surjective OpenMath.A401673.pairRow",
+      "deps": [
+        "OpenMath.A401673.OrderedPair",
+        "OpenMath.A401673.RowMatching",
+        "OpenMath.A401673.TwoFixedRow",
+        "OpenMath.A401673.evenRow",
+        "OpenMath.A401673.fixedColumns",
+        "OpenMath.A401673.oddRow",
+        "OpenMath.A401673.pairRow",
+        "OpenMath.A401673.pairRow_columns",
+        "OpenMath.A401673.row_matching_ext",
+        "OpenMath.A401673.sorted_fixed_columns",
+        "OpenMath.A401673.two_fixed_columns_parity"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.pair_coordinate",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (u : Fin (2 * n)), ∃ j, ∃ (hj : j < n), u = OpenMath.A401673.evenRow hj ∨ u = OpenMath.A401673.oddRow hj",
+      "deps": [
+        "OpenMath.A401673.evenRow",
+        "OpenMath.A401673.oddRow"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.partners_share_row_pair",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (mate : OMA.S_oeis_a401673.Cell n → OMA.S_oeis_a401673.Cell n),\n  Function.Involutive mate →\n    (∀ (v : OMA.S_oeis_a401673.Cell n), (↑(mate v).1).dist ↑v.1 = 1) →\n      ∀ (j : ℕ) (hj : j < n),\n        (∀ (c : Fin (2 * n)), (mate (OpenMath.A401673.evenRow hj, c)).1 = OpenMath.A401673.oddRow hj) ∧\n          ∀ (c : Fin (2 * n)), (mate (OpenMath.A401673.oddRow hj, c)).1 = OpenMath.A401673.evenRow hj",
+      "deps": [
+        "OpenMath.A401673.evenRow",
+        "OpenMath.A401673.oddRow"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.prefixMate",
+      "kind": "def",
+      "statement": "{w : ℕ} →\n  (f : Fin w → Fin w) →\n    (v : Fin w) → f v = v → Function.Injective f → (∀ (u : Fin w), (↑(f u)).dist ↑u ≤ 1) → Fin ↑v → Fin ↑v",
+      "deps": []
+    },
+    {
+      "id": "OpenMath.A401673.prefix_fixed_iff",
+      "kind": "theorem",
+      "statement": "∀ {w : ℕ} (f : Fin w → Fin w) (v : Fin w) (hv : f v = v) (hinv : Function.Involutive f)\n  (hstep : ∀ (u : Fin w), (↑(f u)).dist ↑u ≤ 1) (u : Fin ↑v),\n  OpenMath.A401673.prefixMate f v hv ⋯ hstep u = u ↔ f ⟨↑u, ⋯⟩ = ⟨↑u, ⋯⟩",
+      "deps": [
+        "OpenMath.A401673.prefixMate"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.prefix_involutive",
+      "kind": "theorem",
+      "statement": "∀ {w : ℕ} (f : Fin w → Fin w) (v : Fin w) (hv : f v = v) (hinv : Function.Involutive f)\n  (hstep : ∀ (u : Fin w), (↑(f u)).dist ↑u ≤ 1), Function.Involutive (OpenMath.A401673.prefixMate f v hv ⋯ hstep)",
+      "deps": [
+        "OpenMath.A401673.prefixMate"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.pure_count",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), Nonempty (Unique (OMA.S_oeis_a401673.AllDiagonal n))",
+      "deps": [
+        "OpenMath.A401673.canonical",
+        "OpenMath.A401673.eq_canonical"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.rowColour",
+      "kind": "def",
+      "statement": "(n : ℕ) → ℕ → Finset (OMA.S_oeis_a401673.Cell n)",
+      "deps": []
+    },
+    {
+      "id": "OpenMath.A401673.rowCoordinates",
+      "kind": "def",
+      "statement": "(n : ℕ) → OMA.S_oeis_a401673.Cell n ≃ Fin 2 × Fin n × Fin (2 * n)",
+      "deps": [
+        "OpenMath.A401673.rowIndex"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.rowIndex",
+      "kind": "def",
+      "statement": "{n : ℕ} → Fin (2 * n) → Fin n",
+      "deps": []
+    },
+    {
+      "id": "OpenMath.A401673.rowIndex_even",
+      "kind": "theorem",
+      "statement": "∀ {n j : ℕ} (hj : j < n), OpenMath.A401673.rowIndex (OpenMath.A401673.evenRow hj) = ⟨j, hj⟩",
+      "deps": [
+        "OpenMath.A401673.evenRow",
+        "OpenMath.A401673.rowIndex"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.rowIndex_flip",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (r : Fin (2 * n)), OpenMath.A401673.rowIndex (OpenMath.A401673.flip r) = OpenMath.A401673.rowIndex r",
+      "deps": [
+        "OpenMath.A401673.evenRow",
+        "OpenMath.A401673.flip",
+        "OpenMath.A401673.flip_even",
+        "OpenMath.A401673.flip_odd",
+        "OpenMath.A401673.oddRow",
+        "OpenMath.A401673.pair_coordinate",
+        "OpenMath.A401673.rowIndex",
+        "OpenMath.A401673.rowIndex_even",
+        "OpenMath.A401673.rowIndex_odd"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.rowIndex_odd",
+      "kind": "theorem",
+      "statement": "∀ {n j : ℕ} (hj : j < n), OpenMath.A401673.rowIndex (OpenMath.A401673.oddRow hj) = ⟨j, hj⟩",
+      "deps": [
+        "OpenMath.A401673.oddRow",
+        "OpenMath.A401673.rowIndex"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.row_matching_ext",
+      "kind": "theorem",
+      "statement": "∀ {w : ℕ} (f g : Fin w → Fin w),\n  Function.Involutive f →\n    Function.Involutive g →\n      (∀ (u : Fin w), (↑(f u)).dist ↑u ≤ 1) →\n        (∀ (u : Fin w), (↑(g u)).dist ↑u ≤ 1) → (∀ (u : Fin w), f u = u ↔ g u = u) → f = g",
+      "deps": []
+    },
+    {
+      "id": "OpenMath.A401673.rowsCross",
+      "kind": "def",
+      "statement": "{n : ℕ} → OMA.S_oeis_a401673.TwoOrdinary n → Prop",
+      "deps": []
+    },
+    {
+      "id": "OpenMath.A401673.rows_of_vertical",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (m : OpenMath.A401673.TwoOrdinaryVertical n), OpenMath.A401673.rowsCross (OpenMath.A401673.ofVertical m)",
+      "deps": [
+        "OpenMath.A401673.CrossRow",
+        "OpenMath.A401673.TwoOrdinaryVertical",
+        "OpenMath.A401673.ofVertical",
+        "OpenMath.A401673.rowsCross"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.selectFunction",
+      "kind": "def",
+      "statement": "{n : ℕ} → Fin n × OpenMath.A401673.TwoFixedRow n → Fin n → OpenMath.A401673.RowMatching n",
+      "deps": [
+        "OpenMath.A401673.RowMatching",
+        "OpenMath.A401673.TwoFixedRow",
+        "OpenMath.A401673.fixedColumns",
+        "OpenMath.A401673.transpositionsOnly"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.selectRows",
+      "kind": "def",
+      "statement": "{n : ℕ} → Fin n × OpenMath.A401673.TwoFixedRow n → OpenMath.A401673.TwoFixedRows n",
+      "deps": [
+        "OpenMath.A401673.RowMatching",
+        "OpenMath.A401673.TwoFixedRow",
+        "OpenMath.A401673.TwoFixedRows",
+        "OpenMath.A401673.fixedColumns",
+        "OpenMath.A401673.fixedEntries",
+        "OpenMath.A401673.selectFunction",
+        "OpenMath.A401673.selected_entries"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.select_injective",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ}, Function.Injective OpenMath.A401673.selectRows",
+      "deps": [
+        "OpenMath.A401673.RowMatching",
+        "OpenMath.A401673.TwoFixedRow",
+        "OpenMath.A401673.TwoFixedRows",
+        "OpenMath.A401673.default_empty",
+        "OpenMath.A401673.fixedColumns",
+        "OpenMath.A401673.fixedEntries",
+        "OpenMath.A401673.selectFunction",
+        "OpenMath.A401673.selectRows",
+        "OpenMath.A401673.transpositionsOnly"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.select_surjective",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ}, Function.Surjective OpenMath.A401673.selectRows",
+      "deps": [
+        "OpenMath.A401673.RowMatching",
+        "OpenMath.A401673.TwoFixedRow",
+        "OpenMath.A401673.TwoFixedRows",
+        "OpenMath.A401673.eq_default_of_empty",
+        "OpenMath.A401673.fixedColumns",
+        "OpenMath.A401673.fixedEntries",
+        "OpenMath.A401673.fixed_parity",
+        "OpenMath.A401673.mem_fixedEntries",
+        "OpenMath.A401673.selectRows",
+        "OpenMath.A401673.transpositionsOnly"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.selectedRowsEquiv",
+      "kind": "def",
+      "statement": "(n : ℕ) → Fin n × OpenMath.A401673.TwoFixedRow n ≃ OpenMath.A401673.TwoFixedRows n",
+      "deps": [
+        "OpenMath.A401673.TwoFixedRow",
+        "OpenMath.A401673.TwoFixedRows",
+        "OpenMath.A401673.selectRows",
+        "OpenMath.A401673.select_injective",
+        "OpenMath.A401673.select_surjective"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.selected_entries",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (p : Fin n × OpenMath.A401673.TwoFixedRow n),\n  OpenMath.A401673.fixedEntries (OpenMath.A401673.selectFunction p) = {p.1} ×ˢ OpenMath.A401673.fixedColumns ↑↑p.2",
+      "deps": [
+        "OpenMath.A401673.RowMatching",
+        "OpenMath.A401673.TwoFixedRow",
+        "OpenMath.A401673.default_empty",
+        "OpenMath.A401673.fixedColumns",
+        "OpenMath.A401673.fixedEntries",
+        "OpenMath.A401673.mem_fixedEntries",
+        "OpenMath.A401673.selectFunction",
+        "OpenMath.A401673.transpositionsOnly"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.sorted_fixed_columns",
+      "kind": "theorem",
+      "statement": "∀ {w : ℕ} (f : Fin w → Fin w),\n  (OpenMath.A401673.fixedColumns f).card = 2 → ∃ a b, ↑a < ↑b ∧ OpenMath.A401673.fixedColumns f = {a, b}",
+      "deps": [
+        "OpenMath.A401673.fixedColumns"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.to_vertical_back",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (m : OMA.S_oeis_a401673.TwoOrdinary n) (hr : OpenMath.A401673.rowsCross m),\n  OpenMath.A401673.ofVertical (OpenMath.A401673.asVertical m hr) = m",
+      "deps": [
+        "OpenMath.A401673.asVertical",
+        "OpenMath.A401673.ofVertical",
+        "OpenMath.A401673.rowsCross"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.transpose",
+      "kind": "def",
+      "statement": "{n : ℕ} → OMA.S_oeis_a401673.TwoOrdinary n → OMA.S_oeis_a401673.TwoOrdinary n",
+      "deps": [
+        "OpenMath.A401673.transposeMate",
+        "OpenMath.A401673.transpose_cells"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.transposeMate",
+      "kind": "def",
+      "statement": "{n : ℕ} →\n  (OMA.S_oeis_a401673.Cell n → OMA.S_oeis_a401673.Cell n) → OMA.S_oeis_a401673.Cell n → OMA.S_oeis_a401673.Cell n",
+      "deps": []
+    },
+    {
+      "id": "OpenMath.A401673.transpose_cells",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (m : OMA.S_oeis_a401673.Cell n → OMA.S_oeis_a401673.Cell n),\n  (OMA.S_oeis_a401673.ordinaryCells (OpenMath.A401673.transposeMate m)).card = (OMA.S_oeis_a401673.ordinaryCells m).card",
+      "deps": [
+        "OpenMath.A401673.transposeMate"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.transpose_columns",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (m : OMA.S_oeis_a401673.TwoOrdinary n),\n  OpenMath.A401673.columnsCross (OpenMath.A401673.transpose m) ↔ OpenMath.A401673.rowsCross m",
+      "deps": [
+        "OpenMath.A401673.columnsCross",
+        "OpenMath.A401673.rowsCross",
+        "OpenMath.A401673.transpose",
+        "OpenMath.A401673.transpose_involutive",
+        "OpenMath.A401673.transpose_rows"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.transpose_involutive",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (m : OMA.S_oeis_a401673.TwoOrdinary n), OpenMath.A401673.transpose (OpenMath.A401673.transpose m) = m",
+      "deps": [
+        "OpenMath.A401673.transpose",
+        "OpenMath.A401673.transposeMate"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.transpose_rows",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (m : OMA.S_oeis_a401673.TwoOrdinary n),\n  OpenMath.A401673.rowsCross (OpenMath.A401673.transpose m) ↔ OpenMath.A401673.columnsCross m",
+      "deps": [
+        "OpenMath.A401673.columnsCross",
+        "OpenMath.A401673.rowsCross",
+        "OpenMath.A401673.transpose"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.transpositionsOnly",
+      "kind": "def",
+      "statement": "(n : ℕ) → OpenMath.A401673.RowMatching n",
+      "deps": [
+        "OpenMath.A401673.RowMatching",
+        "OpenMath.A401673.flip",
+        "OpenMath.A401673.flip_involutive",
+        "OpenMath.A401673.flip_step"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.twoFixedEquiv",
+      "kind": "def",
+      "statement": "(n : ℕ) → OpenMath.A401673.OrderedPair n ≃ OpenMath.A401673.TwoFixedRow n",
+      "deps": [
+        "OpenMath.A401673.OrderedPair",
+        "OpenMath.A401673.TwoFixedRow",
+        "OpenMath.A401673.pairRow",
+        "OpenMath.A401673.pairRow_injective",
+        "OpenMath.A401673.pairRow_surjective"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.two_fixed_columns_parity",
+      "kind": "theorem",
+      "statement": "∀ {w : ℕ} (f : Fin w → Fin w),\n  Function.Involutive f →\n    (∀ (u : Fin w), (↑(f u)).dist ↑u ≤ 1) →\n      ∀ (a b : Fin w), ↑a < ↑b → OpenMath.A401673.fixedColumns f = {a, b} → ↑a % 2 = 0 ∧ ↑b % 2 = 1",
+      "deps": [
+        "OpenMath.A401673.fixedColumns",
+        "OpenMath.A401673.fixed_parity",
+        "OpenMath.A401673.prefixMate",
+        "OpenMath.A401673.prefix_fixed_iff",
+        "OpenMath.A401673.prefix_involutive"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.two_ordinary_uniform",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (mate : OMA.S_oeis_a401673.Cell n → OMA.S_oeis_a401673.Cell n),\n  Function.Involutive mate →\n    (∀ (u : OMA.S_oeis_a401673.Cell n), mate u ≠ u) →\n      (∀ (u : OMA.S_oeis_a401673.Cell n), (↑(mate u).1).dist ↑u.1 ≤ 1) →\n        (∀ (u : OMA.S_oeis_a401673.Cell n), (↑(mate u).2).dist ↑u.2 ≤ 1) →\n          (OMA.S_oeis_a401673.ordinaryCells mate).card = 4 →\n            (∀ (u : OMA.S_oeis_a401673.Cell n), (↑(mate u).1).dist ↑u.1 = 1) ∨\n              ∀ (u : OMA.S_oeis_a401673.Cell n), (↑(mate u).2).dist ↑u.2 = 1",
+      "deps": [
+        "OpenMath.A401673.balance_horizontal",
+        "OpenMath.A401673.horizontal_not_singleton",
+        "OpenMath.A401673.rowColour"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.verticalEquiv",
+      "kind": "def",
+      "statement": "(n : ℕ) → OpenMath.A401673.CrossRow n ≃ (Fin n → OpenMath.A401673.RowMatching n)",
+      "deps": [
+        "OpenMath.A401673.CrossRow",
+        "OpenMath.A401673.RowMatching",
+        "OpenMath.A401673.assemble",
+        "OpenMath.A401673.assemble_extract",
+        "OpenMath.A401673.extract",
+        "OpenMath.A401673.extract_assemble"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.verticalWithTwoEquiv",
+      "kind": "def",
+      "statement": "(n : ℕ) → OpenMath.A401673.TwoOrdinaryVertical n ≃ OpenMath.A401673.TwoFixedRows n",
+      "deps": [
+        "OpenMath.A401673.CrossRow",
+        "OpenMath.A401673.RowMatching",
+        "OpenMath.A401673.TwoFixedRows",
+        "OpenMath.A401673.TwoOrdinaryVertical",
+        "OpenMath.A401673.assemble",
+        "OpenMath.A401673.assemble_extract",
+        "OpenMath.A401673.extract",
+        "OpenMath.A401673.extract_assemble",
+        "OpenMath.A401673.fixedEntries",
+        "OpenMath.A401673.ordinary_assemble"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.withFixedPair",
+      "kind": "def",
+      "statement": "{n : ℕ} → (a b : Fin (2 * n)) → ↑a % 2 = 0 → ↑b % 2 = 1 → ↑a < ↑b → OpenMath.A401673.RowMatching n",
+      "deps": [
+        "OpenMath.A401673.RowMatching",
+        "OpenMath.A401673.moveWithFixed",
+        "OpenMath.A401673.move_bound",
+        "OpenMath.A401673.move_dist",
+        "OpenMath.A401673.move_inverse"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.withFixedPair.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (a a_1 : Fin (2 * n)) (e_a : a = a_1) (b b_1 : Fin (2 * n)) (e_b : b = b_1) (ha : ↑a % 2 = 0)\n  (hb : ↑b % 2 = 1) (hab : ↑a < ↑b),\n  OpenMath.A401673.withFixedPair a b ha hb hab = OpenMath.A401673.withFixedPair a_1 b_1 ⋯ ⋯ ⋯",
+      "deps": [
+        "OpenMath.A401673.RowMatching",
+        "OpenMath.A401673.withFixedPair"
+      ]
+    },
+    {
+      "id": "OpenMath.A401673.withFixedPair_columns",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (a b : Fin (2 * n)) (ha : ↑a % 2 = 0) (hb : ↑b % 2 = 1) (hab : ↑a < ↑b),\n  OpenMath.A401673.fixedColumns ↑(OpenMath.A401673.withFixedPair a b ha hb hab) = {a, b}",
+      "deps": [
+        "OpenMath.A401673.fixedColumns",
+        "OpenMath.A401673.move_fixed",
+        "OpenMath.A401673.withFixedPair"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.true",
+    "Classical.propDecidable",
+    "CommSemiring.toSemiring",
+    "DFunLike.coe",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.casesOn",
+    "Decidable.decide",
+    "Decidable.of_not_not",
+    "DecidableEq",
+    "DecidablePred",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "Dvd.dvd",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.le",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Equiv",
+    "Equiv.instEquivLike",
+    "Equiv.mk",
+    "Equiv.ofBijective",
+    "Equiv.prodComm",
+    "EquivLike.toFunLike",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Fin",
+    "Fin.decLe",
+    "Fin.decLt",
+    "Fin.ext",
+    "Fin.ext_iff",
+    "Fin.fintype",
+    "Fin.instLinearOrder",
+    "Fin.isLt",
+    "Fin.mk",
+    "Fin.val",
+    "Fin.val_add_one_le_of_lt",
+    "Fin.val_congr",
+    "Fin.val_le_of_le",
+    "Finite.injective_iff_surjective",
+    "Finite.of_fintype",
+    "Finset",
+    "Finset.card",
+    "Finset.card_empty",
+    "Finset.card_eq_one",
+    "Finset.card_eq_two",
+    "Finset.card_eq_zero",
+    "Finset.card_equiv",
+    "Finset.card_filter_add_card_filter_not",
+    "Finset.card_le_card",
+    "Finset.card_product",
+    "Finset.card_product_filter_lt",
+    "Finset.card_singleton",
+    "Finset.card_univ",
+    "Finset.eq_empty_iff_forall_notMem",
+    "Finset.eq_of_subset_of_card_le",
+    "Finset.ext",
+    "Finset.filter",
+    "Finset.filter_congr",
+    "Finset.instEmptyCollection",
+    "Finset.instInsert",
+    "Finset.instPartialOrder",
+    "Finset.instSProd",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.map",
+    "Finset.mem_filter",
+    "Finset.mem_filter._simp_1",
+    "Finset.mem_insert",
+    "Finset.mem_insert._simp_1",
+    "Finset.mem_map._simp_1",
+    "Finset.mem_map_mk._simp_1",
+    "Finset.mem_product",
+    "Finset.mem_singleton",
+    "Finset.mem_singleton._simp_1",
+    "Finset.mem_univ",
+    "Finset.mem_univ._simp_1",
+    "Finset.notMem_empty",
+    "Finset.notMem_empty._simp_1",
+    "Finset.pair_comm",
+    "Finset.singleton_product",
+    "Finset.univ",
+    "Fintype",
+    "Fintype.card",
+    "Fintype.card_congr",
+    "Fintype.card_fin",
+    "Fintype.card_prod",
+    "Fintype.card_subtype",
+    "Fintype.card_sum",
+    "Fintype.card_unique",
+    "Fintype.ofFinite",
+    "Function.Embedding",
+    "Function.Embedding.mk",
+    "Function.Injective",
+    "Function.Involutive",
+    "Function.Involutive.injective",
+    "Function.Surjective",
+    "Function.instFunLikeEmbedding",
+    "GT.gt",
+    "HAdd.hAdd",
+    "HDiv.hDiv",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSub.hSub",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.of_eq",
+    "Iff.rfl",
+    "Iff.symm",
+    "Inhabited.mk",
+    "Insert.insert",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.decLt",
+    "Int.emod_def",
+    "Int.instAdd",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instMod",
+    "Int.instMul",
+    "Int.instNegInt",
+    "Int.instSub",
+    "Int.lt_mul_ediv_self_add",
+    "Int.mul_ediv_self_le",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_emod",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "LE.le",
+    "LT.lt",
+    "LT.lt.trans",
+    "Lattice.toSemilatticeInf",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.and_not_or_not_and_of_not_iff",
+    "Lean.Omega.Decidable.or_not_not_of_not_and",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.ofNat_sub_sub",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.and_not_not_of_not_or",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "LinearOrder.toDecidableLT",
+    "LinearOrder.toPartialOrder",
+    "List.cons",
+    "List.decidableBAll",
+    "List.nil",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Membership.mem",
+    "Monoid.toNPow",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.toZero",
+    "NPow.toPow",
+    "Nat",
+    "Nat.add_left_cancel_iff._simp_1",
+    "Nat.add_sub_cancel",
+    "Nat.cast",
+    "Nat.choose",
+    "Nat.choose_two_right",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableForallFin",
+    "Nat.decidable_dvd",
+    "Nat.dist",
+    "Nat.dist_self",
+    "Nat.div_mul_cancel",
+    "Nat.emod_pos_of_not_dvd",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instCommSemigroup",
+    "Nat.instCommSemiring",
+    "Nat.instDiv",
+    "Nat.instDvd",
+    "Nat.instLinearOrder",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMulOneClass",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemigroup",
+    "Nat.le_of_not_lt",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.lt_succ_of_le",
+    "Nat.lt_succ_self",
+    "Nat.mul_mod_right",
+    "Nat.rawCast",
+    "Nat.strong_induction_on",
+    "Nat.succ",
+    "Nat.succ_lt_succ",
+    "Ne",
+    "Ne.symm",
+    "Neg.neg",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "Nonempty",
+    "Nonempty.intro",
+    "Nonempty.some",
+    "Not",
+    "OMA.S_oeis_a401673.AllDiagonal",
+    "OMA.S_oeis_a401673.Cell",
+    "OMA.S_oeis_a401673.TwoOrdinary",
+    "OMA.S_oeis_a401673.diagonalCount",
+    "OMA.S_oeis_a401673.instDecidablePredCellIsHorizontal",
+    "OMA.S_oeis_a401673.instDecidablePredCellIsVertical",
+    "OMA.S_oeis_a401673.isHorizontal",
+    "OMA.S_oeis_a401673.isVertical",
+    "OMA.S_oeis_a401673.nearCount",
+    "OMA.S_oeis_a401673.nearCount._proof_1",
+    "OMA.S_oeis_a401673.ordinaryCells",
+    "OfNat.ofNat",
+    "One.toOfNat1",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "Or.resolve_left",
+    "PartialOrder.toPreorder",
+    "Pi.instFintype",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.casesOn",
+    "Prod.ext",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.mk.injEq",
+    "Prod.mk_right_injective",
+    "Prod.snd",
+    "Prod.swap",
+    "Prod.swap_swap",
+    "SProd.sprod",
+    "SemilatticeInf.toPartialOrder",
+    "Semiring.toMonoid",
+    "Semiring.toNonAssocSemiring",
+    "SetLike.instMembership",
+    "Singleton.singleton",
+    "Subtype",
+    "Subtype.ext",
+    "Subtype.finite",
+    "Subtype.fintype",
+    "Subtype.mk",
+    "Subtype.property",
+    "Subtype.val",
+    "Sum",
+    "Sum.casesOn",
+    "Sum.inl",
+    "Sum.inr",
+    "Trans.trans",
+    "True",
+    "Unique",
+    "Unique.mk",
+    "Zero.toOfNat0",
+    "and_comm",
+    "and_congr_left",
+    "and_false",
+    "congr",
+    "congrArg",
+    "congrFun",
+    "congrFun'",
+    "dif_neg",
+    "dif_pos",
+    "dite",
+    "dvd_mul_of_dvd_left",
+    "dvd_mul_of_dvd_right",
+    "eq_comm",
+    "eq_false",
+    "eq_self",
+    "eq_true",
+    "exists_false._simp_1",
+    "false_and",
+    "false_or",
+    "funext",
+    "id",
+    "if_neg",
+    "if_pos",
+    "iff_self",
+    "instAddNat",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqFin",
+    "instDecidableEqNat",
+    "instDecidableEqProd",
+    "instDecidableIff",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instFintypeProd",
+    "instFintypeSum",
+    "instHAdd",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSub",
+    "instLEFin",
+    "instLENat",
+    "instLTFin",
+    "instLTNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instNatCastInt",
+    "instOfNat",
+    "instOfNatNat",
+    "instSubNat",
+    "instTransEq",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "le_of_le_of_eq",
+    "lt_or_eq_of_le",
+    "lt_or_gt_of_ne",
+    "lt_trichotomy",
+    "not_lt._simp_1",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_mul",
+    "or_comm",
+    "or_true",
+    "propext",
+    "rfl",
+    "true_and",
+    "true_or"
+  ]
+}

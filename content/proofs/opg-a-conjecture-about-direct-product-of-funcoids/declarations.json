@@ -1,0 +1,387 @@
+{
+  "proofId": "opg-a-conjecture-about-direct-product-of-funcoids",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.S_opg_a_conjecture_about_direct_product_of_funcoids.Pointfree.mk.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {X : Type u_1} {Y : Type u_2} {overX : X → X → Prop} {overY : Y → Y → Prop} (forward forward_1 : X → Y)\n  (e_forward : forward = forward_1) (reverse reverse_1 : Y → X) (e_reverse : reverse = reverse_1)\n  (compatible : ∀ (x : X) (y : Y), overY (forward x) y ↔ overX x (reverse y)),\n  { forward := forward, reverse := reverse, compatible := compatible } =\n    { forward := forward_1, reverse := reverse_1, compatible := ⋯ }",
+      "deps": []
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "∀ (A : Type u_1) (B : Type u_2) (C : Type u_3) (f : Funcoid A B) (g : Funcoid A C),\n  Monovalued f →\n    Entire f →\n      Monovalued g →\n        Entire g →\n          ∃ d,\n            ∀ (x : Filter A) (r : Funcoid B C),\n              Below (d.forward x) r ↔\n                ∀ (u : Ultrafilter A),\n                  ↑u ≤ x → ∀ (y : Filter B), productAction (f.forward ↑u) (g.forward ↑u) y ≤ r.forward y",
+      "deps": [
+        "PortonDirectProductProof.below_iff",
+        "PortonDirectProductProof.closed_graph",
+        "PortonDirectProductProof.graph",
+        "PortonDirectProductProof.has_image",
+        "PortonDirectProductProof.in_join",
+        "PortonDirectProductProof.joinAtoms",
+        "PortonDirectProductProof.map_continuous",
+        "PortonDirectProductProof.meets_iff",
+        "PortonDirectProductProof.ov_iff",
+        "PortonDirectProductProof.rect_below",
+        "PortonDirectProductProof.rectangle",
+        "PortonDirectProductProof.spanAt",
+        "PortonDirectProductProof.span_at_points"
+      ]
+    },
+    {
+      "id": "PortonDirectProductProof.atom_left",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} (u : Ultrafilter A) (x : Filter A), Overlap (↑u) x ↔ ↑u ≤ x",
+      "deps": []
+    },
+    {
+      "id": "PortonDirectProductProof.atom_pair",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} {B : Type u_2} (f : Funcoid A B) (u : Ultrafilter A) (v : Ultrafilter B),\n  ↑v ≤ f.forward ↑u ↔ ↑u ≤ f.reverse ↑v",
+      "deps": [
+        "PortonDirectProductProof.atom_left",
+        "PortonDirectProductProof.atom_right"
+      ]
+    },
+    {
+      "id": "PortonDirectProductProof.atom_right",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} (x : Filter A) (u : Ultrafilter A), Overlap x ↑u ↔ ↑u ≤ x",
+      "deps": [
+        "PortonDirectProductProof.atom_left",
+        "PortonDirectProductProof.ov_comm"
+      ]
+    },
+    {
+      "id": "PortonDirectProductProof.atomsOf",
+      "kind": "def",
+      "statement": "{A : Type u_1} → Filter A → Set (Ultrafilter A)",
+      "deps": []
+    },
+    {
+      "id": "PortonDirectProductProof.below_iff",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} {B : Type u_2} (f g : Funcoid A B),\n  Below f g ↔ ∀ (u : Ultrafilter A) (v : Ultrafilter B), ↑v ≤ f.forward ↑u → ↑v ≤ g.forward ↑u",
+      "deps": [
+        "PortonDirectProductProof.image_atom"
+      ]
+    },
+    {
+      "id": "PortonDirectProductProof.closed_atoms",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} (x : Filter A), IsClosed (atomsOf x)",
+      "deps": [
+        "PortonDirectProductProof.atomsOf"
+      ]
+    },
+    {
+      "id": "PortonDirectProductProof.closed_graph",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} {B : Type u_2} (f : Funcoid A B), IsClosed (graph f)",
+      "deps": [
+        "PortonDirectProductProof.atom_left",
+        "PortonDirectProductProof.atomsOf",
+        "PortonDirectProductProof.closed_atoms",
+        "PortonDirectProductProof.graph",
+        "PortonDirectProductProof.ov_iff"
+      ]
+    },
+    {
+      "id": "PortonDirectProductProof.forward_mono",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} {B : Type u_2} (f : Funcoid A B), Monotone f.forward",
+      "deps": [
+        "PortonDirectProductProof.image_atom"
+      ]
+    },
+    {
+      "id": "PortonDirectProductProof.graph",
+      "kind": "def",
+      "statement": "{A : Type u_1} → {B : Type u_2} → Funcoid A B → Set (Ultrafilter A × Ultrafilter B)",
+      "deps": []
+    },
+    {
+      "id": "PortonDirectProductProof.has_image",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} {B : Type u_2} (f : Funcoid A B),\n  Monovalued f → Entire f → ∀ (u : Ultrafilter A), ∃ v, f.forward ↑u = ↑v",
+      "deps": [
+        "PortonDirectProductProof.atom_left",
+        "PortonDirectProductProof.atom_pair",
+        "PortonDirectProductProof.forward_mono",
+        "PortonDirectProductProof.ov_iff"
+      ]
+    },
+    {
+      "id": "PortonDirectProductProof.image_atom",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} {B : Type u_2} (f : Funcoid A B) (x : Filter A) (v : Ultrafilter B),\n  ↑v ≤ f.forward x ↔ ∃ u, ↑u ≤ x ∧ ↑v ≤ f.forward ↑u",
+      "deps": [
+        "PortonDirectProductProof.atom_pair",
+        "PortonDirectProductProof.atom_right",
+        "PortonDirectProductProof.ov_iff"
+      ]
+    },
+    {
+      "id": "PortonDirectProductProof.in_join",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} (S : Set (Ultrafilter A)), IsClosed S → ∀ (u : Ultrafilter A), ↑u ≤ joinAtoms S ↔ u ∈ S",
+      "deps": [
+        "PortonDirectProductProof.joinAtoms"
+      ]
+    },
+    {
+      "id": "PortonDirectProductProof.joinAtoms",
+      "kind": "def",
+      "statement": "{A : Type u_1} → Set (Ultrafilter A) → Filter A",
+      "deps": []
+    },
+    {
+      "id": "PortonDirectProductProof.map_continuous",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} {B : Type u_2} (f : Funcoid A B) (h : Ultrafilter A → Ultrafilter B),\n  (∀ (u : Ultrafilter A), f.forward ↑u = ↑(h u)) → Continuous h",
+      "deps": [
+        "PortonDirectProductProof.atom_left",
+        "PortonDirectProductProof.atomsOf",
+        "PortonDirectProductProof.closed_atoms",
+        "PortonDirectProductProof.in_join",
+        "PortonDirectProductProof.joinAtoms"
+      ]
+    },
+    {
+      "id": "PortonDirectProductProof.meets_iff",
+      "kind": "theorem",
+      "statement": "∀ {B : Type u_2} {C : Type u_3} (f g : Funcoid B C), MeetNonzero f g ↔ ∃ v w, (v, w) ∈ graph f ∧ (v, w) ∈ graph g",
+      "deps": [
+        "PortonDirectProductProof.atom_left",
+        "PortonDirectProductProof.graph",
+        "PortonDirectProductProof.image_atom",
+        "PortonDirectProductProof.rect_below",
+        "PortonDirectProductProof.rectangle"
+      ]
+    },
+    {
+      "id": "PortonDirectProductProof.ov_comm",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} (x y : Filter A), Overlap x y ↔ Overlap y x",
+      "deps": []
+    },
+    {
+      "id": "PortonDirectProductProof.ov_iff",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} (x y : Filter A), Overlap x y ↔ ∃ u, ↑u ≤ x ∧ ↑u ≤ y",
+      "deps": []
+    },
+    {
+      "id": "PortonDirectProductProof.rect_below",
+      "kind": "theorem",
+      "statement": "∀ {B : Type u_2} {C : Type u_3} (v : Ultrafilter B) (w : Ultrafilter C) (r : Funcoid B C),\n  Below (rectangle ↑v ↑w) r ↔ (v, w) ∈ graph r",
+      "deps": [
+        "PortonDirectProductProof.atom_left",
+        "PortonDirectProductProof.atom_right",
+        "PortonDirectProductProof.forward_mono",
+        "PortonDirectProductProof.graph",
+        "PortonDirectProductProof.rectangle"
+      ]
+    },
+    {
+      "id": "PortonDirectProductProof.rectangle",
+      "kind": "def",
+      "statement": "{B : Type u_2} → {C : Type u_3} → Filter B → Filter C → Funcoid B C",
+      "deps": []
+    },
+    {
+      "id": "PortonDirectProductProof.spanAt",
+      "kind": "def",
+      "statement": "{A : Type u_1} → {B : Type u_2} → {C : Type u_3} → Funcoid A B → Funcoid A C → Filter A → Funcoid B C",
+      "deps": [
+        "PortonDirectProductProof.ov_comm"
+      ]
+    },
+    {
+      "id": "PortonDirectProductProof.span_at_points",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} {B : Type u_2} {C : Type u_3} (f : Funcoid A B) (g : Funcoid A C) (h : Ultrafilter A → Ultrafilter B)\n  (k : Ultrafilter A → Ultrafilter C),\n  (∀ (u : Ultrafilter A), f.forward ↑u = ↑(h u)) →\n    (∀ (u : Ultrafilter A), g.forward ↑u = ↑(k u)) →\n      ∀ (x : Filter A) (v : Ultrafilter B) (w : Ultrafilter C),\n        (v, w) ∈ graph (spanAt f g x) ↔ ∃ u, ↑u ≤ x ∧ v = h u ∧ w = k u",
+      "deps": [
+        "PortonDirectProductProof.graph",
+        "PortonDirectProductProof.spanAt",
+        "PortonDirectProductProof.span_graph"
+      ]
+    },
+    {
+      "id": "PortonDirectProductProof.span_graph",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} {B : Type u_2} {C : Type u_3} (f : Funcoid A B) (g : Funcoid A C) (x : Filter A) (v : Ultrafilter B)\n  (w : Ultrafilter C), (v, w) ∈ graph (spanAt f g x) ↔ ∃ u, ↑u ≤ x ∧ (u, v) ∈ graph f ∧ (u, w) ∈ graph g",
+      "deps": [
+        "PortonDirectProductProof.atom_pair",
+        "PortonDirectProductProof.graph",
+        "PortonDirectProductProof.image_atom",
+        "PortonDirectProductProof.spanAt"
+      ]
+    }
+  ],
+  "premises": [
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "Bot.bot",
+    "BoundedOrder.toOrderBot",
+    "Classical.choose",
+    "Classical.choose_spec",
+    "Classical.propDecidable",
+    "Compl.compl",
+    "CompleteLattice.toBoundedOrder",
+    "CompleteLattice.toConditionallyCompleteLattice",
+    "ConditionallyCompleteLattice.toLattice",
+    "Continuous",
+    "Continuous.prodMk",
+    "Decidable.byContradiction",
+    "Decidable.not_not._simp_1",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "Filter",
+    "Filter.NeBot",
+    "Filter.exists_ultrafilter_iff",
+    "Filter.instBot",
+    "Filter.instCompleteLatticeFilter",
+    "Filter.instInf",
+    "Filter.instMembership",
+    "Filter.instPartialOrder",
+    "Filter.instSupSet",
+    "Filter.le_iff_ultrafilter",
+    "Filter.le_principal_iff",
+    "Filter.neBot_iff",
+    "Filter.principal",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.rfl",
+    "Iff.symm",
+    "Iff.trans",
+    "IsClosed",
+    "IsClosed.isOpen_compl",
+    "IsClosed.preimage",
+    "IsClosed.union",
+    "IsOpen",
+    "IsOpen.isClosed_compl",
+    "LE.le",
+    "LE.le.trans",
+    "Lattice.toSemilatticeInf",
+    "Membership.mem",
+    "Min.min",
+    "Monotone",
+    "Ne",
+    "Not",
+    "OMA.S_opg_a_conjecture_about_direct_product_of_funcoids.Below",
+    "OMA.S_opg_a_conjecture_about_direct_product_of_funcoids.Entire",
+    "OMA.S_opg_a_conjecture_about_direct_product_of_funcoids.Funcoid",
+    "OMA.S_opg_a_conjecture_about_direct_product_of_funcoids.MeetNonzero",
+    "OMA.S_opg_a_conjecture_about_direct_product_of_funcoids.Monovalued",
+    "OMA.S_opg_a_conjecture_about_direct_product_of_funcoids.Overlap",
+    "OMA.S_opg_a_conjecture_about_direct_product_of_funcoids.Pointfree",
+    "OMA.S_opg_a_conjecture_about_direct_product_of_funcoids.Pointfree.compatible",
+    "OMA.S_opg_a_conjecture_about_direct_product_of_funcoids.Pointfree.forward",
+    "OMA.S_opg_a_conjecture_about_direct_product_of_funcoids.Pointfree.mk",
+    "OMA.S_opg_a_conjecture_about_direct_product_of_funcoids.Pointfree.reverse",
+    "OMA.S_opg_a_conjecture_about_direct_product_of_funcoids.productAction",
+    "Or",
+    "Or.inl",
+    "Or.inr",
+    "Or.resolve_left",
+    "OrderBot.toBot",
+    "PartialOrder.toPreorder",
+    "Preorder.toLE",
+    "Prod",
+    "Prod.casesOn",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.snd",
+    "SemilatticeInf",
+    "SemilatticeInf.toMin",
+    "SemilatticeInf.toPartialOrder",
+    "Set",
+    "Set.ext",
+    "Set.iInter",
+    "Set.instCompl",
+    "Set.instLE",
+    "Set.instMembership",
+    "Set.instUnion",
+    "Set.mem_compl_iff",
+    "Set.mem_iInter",
+    "Set.mem_preimage",
+    "Set.mem_union",
+    "Set.ofPred",
+    "Set.preimage",
+    "TopologicalSpace.IsTopologicalBasis.isOpen_iff",
+    "Trans.trans",
+    "True",
+    "Ultrafilter",
+    "Ultrafilter.coe_le_coe",
+    "Ultrafilter.compl_mem_iff_notMem",
+    "Ultrafilter.inf_neBot_iff",
+    "Ultrafilter.instMembershipSet",
+    "Ultrafilter.neBot",
+    "Ultrafilter.toFilter",
+    "Ultrafilter.topologicalSpace",
+    "Union.union",
+    "and_assoc",
+    "bot_le._simp_1",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "continuous_fst",
+    "continuous_iff_isClosed",
+    "continuous_snd",
+    "dite",
+    "eq_false",
+    "eq_self",
+    "eq_true",
+    "forall_congr",
+    "funext",
+    "ge_iff_le._simp_1",
+    "iSup",
+    "iSup_le",
+    "id",
+    "if_false",
+    "if_true",
+    "iff_self",
+    "inf_comm",
+    "inf_of_le_left",
+    "inf_of_le_right",
+    "inf_right_comm",
+    "instDecidableFalse",
+    "instDecidableTrue",
+    "instTopologicalSpaceProd",
+    "instTransIff",
+    "isClosed_iInter",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "le_antisymm",
+    "le_iSup_of_le",
+    "le_inf_iff",
+    "le_rfl",
+    "not_false_eq_true",
+    "not_not_intro",
+    "not_true_eq_false",
+    "of_eq_true",
+    "propext",
+    "rfl",
+    "ultrafilterBasis",
+    "ultrafilterBasis_is_basis",
+    "ultrafilter_isClosed_basic",
+    "ultrafilter_isOpen_basic"
+  ]
+}
