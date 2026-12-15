@@ -1,0 +1,688 @@
+{
+  "proofId": "oeis-a368096",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.A368096Proof.A_step",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), OMA.S_oeis_a368096.A101881 (k + 2) = OMA.S_oeis_a368096.A101881 k + k / 2 + 3",
+      "deps": []
+    },
+    {
+      "id": "OMA.A368096Proof.Good",
+      "kind": "def",
+      "statement": "(n : ℕ) → Finset (Finset (Fin n) × Finset (Fin n))",
+      "deps": []
+    },
+    {
+      "id": "OMA.A368096Proof.Q",
+      "kind": "def",
+      "statement": "ℕ → Finset (ℕ × ℕ × ℕ)",
+      "deps": []
+    },
+    {
+      "id": "OMA.A368096Proof.Q_card",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ),\n  #(OMA.A368096Proof.Q (m + 2)) = OMA.S_oeis_a368096.A101881 m ∧\n    #(OMA.A368096Proof.Q (m + 3)) = OMA.S_oeis_a368096.A101881 (m + 1)",
+      "deps": [
+        "OMA.A368096Proof.A_step",
+        "OMA.A368096Proof.Q",
+        "OMA.A368096Proof.Q_card_step",
+        "OMA.A368096Proof.Q_three",
+        "OMA.A368096Proof.Q_two"
+      ]
+    },
+    {
+      "id": "OMA.A368096Proof.Q_card_step",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), 1 ≤ n → #(OMA.A368096Proof.Q (n + 2)) = #(OMA.A368096Proof.Q n) + (n + 2) / 2 + 1",
+      "deps": [
+        "OMA.A368096Proof.Q",
+        "OMA.A368096Proof.Q_filter",
+        "OMA.A368096Proof.Q_filter_not"
+      ]
+    },
+    {
+      "id": "OMA.A368096Proof.Q_filter",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  1 ≤ n →\n    {t ∈ OMA.A368096Proof.Q (n + 2) | t.1 = 0 ∨ t.1 = 1 ∧ t.2.1 = 0} =\n      insert (1, 0, n) (image (fun a => (0, a, n + 2 - a)) (Icc 1 ((n + 2) / 2)))",
+      "deps": [
+        "OMA.A368096Proof.Q",
+        "OMA.A368096Proof.mem_Q"
+      ]
+    },
+    {
+      "id": "OMA.A368096Proof.Q_filter_not",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  {t ∈ OMA.A368096Proof.Q (n + 2) | ¬(t.1 = 0 ∨ t.1 = 1 ∧ t.2.1 = 0)} =\n    image (fun t => (t.1 + 1, t.2.1, t.2.2)) (OMA.A368096Proof.Q n)",
+      "deps": [
+        "OMA.A368096Proof.Q",
+        "OMA.A368096Proof.mem_Q"
+      ]
+    },
+    {
+      "id": "OMA.A368096Proof.Q_three",
+      "kind": "theorem",
+      "statement": "OMA.A368096Proof.Q 3 = {(0, 1, 2), (1, 0, 1)}",
+      "deps": [
+        "OMA.A368096Proof.Q",
+        "OMA.A368096Proof.mem_Q"
+      ]
+    },
+    {
+      "id": "OMA.A368096Proof.Q_two",
+      "kind": "theorem",
+      "statement": "OMA.A368096Proof.Q 2 = {(0, 1, 1)}",
+      "deps": [
+        "OMA.A368096Proof.Q",
+        "OMA.A368096Proof.mem_Q"
+      ]
+    },
+    {
+      "id": "OMA.A368096Proof.T_two_eq",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.S_oeis_a368096.T n 2 = #(image OMA.A368096Proof.rsz (OMA.A368096Proof.Good n))",
+      "deps": [
+        "OMA.A368096Proof.Good",
+        "OMA.A368096Proof.card_image_congr",
+        "OMA.A368096Proof.orb_eq_of_rsz",
+        "OMA.A368096Proof.pr",
+        "OMA.A368096Proof.rsz",
+        "OMA.A368096Proof.rsz_eq_of_orb",
+        "OMA.A368096Proof.sys_eq"
+      ]
+    },
+    {
+      "id": "OMA.A368096Proof.act",
+      "kind": "def",
+      "statement": "{n : ℕ} → Equiv.Perm (Fin n) → Finset (Finset (Fin n)) → Finset (Finset (Fin n))",
+      "deps": []
+    },
+    {
+      "id": "OMA.A368096Proof.act_pr",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (σ : Equiv.Perm (Fin n)) (A B : Finset (Fin n)),\n  OMA.A368096Proof.act σ {A, B} = {map (Equiv.toEmbedding σ) A, map (Equiv.toEmbedding σ) B}",
+      "deps": [
+        "OMA.A368096Proof.act"
+      ]
+    },
+    {
+      "id": "OMA.A368096Proof.act_refl",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (S : Finset (Finset (Fin n))), OMA.A368096Proof.act (Equiv.refl (Fin n)) S = S",
+      "deps": [
+        "OMA.A368096Proof.act"
+      ]
+    },
+    {
+      "id": "OMA.A368096Proof.act_trans",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (σ τ : Equiv.Perm (Fin n)) (S : Finset (Finset (Fin n))),\n  OMA.A368096Proof.act τ (OMA.A368096Proof.act σ S) = OMA.A368096Proof.act (Equiv.trans σ τ) S",
+      "deps": [
+        "OMA.A368096Proof.act"
+      ]
+    },
+    {
+      "id": "OMA.A368096Proof.card_Iv",
+      "kind": "theorem",
+      "statement": "∀ (n lo hi : ℕ), hi ≤ n → #{x | lo ≤ ↑x ∧ ↑x < hi} = hi - lo",
+      "deps": []
+    },
+    {
+      "id": "OMA.A368096Proof.card_image_congr",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3} [inst : DecidableEq β] [inst_1 : DecidableEq γ] (X : Finset α)\n  (f : α → β) (g : α → γ), (∀ x ∈ X, ∀ y ∈ X, f x = f y ↔ g x = g y) → #(image f X) = #(image g X)",
+      "deps": []
+    },
+    {
+      "id": "OMA.A368096Proof.exists_perm_of_rsz",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {A B A' B' : Finset (Fin n)},\n  OMA.A368096Proof.rsz (A, B) = OMA.A368096Proof.rsz (A', B') →\n    ∃ σ, map (Equiv.toEmbedding σ) A = A' ∧ map (Equiv.toEmbedding σ) B = B'",
+      "deps": [
+        "OMA.A368096Proof.fib_ff",
+        "OMA.A368096Proof.fib_ft",
+        "OMA.A368096Proof.fib_tf",
+        "OMA.A368096Proof.fib_tt",
+        "OMA.A368096Proof.lab",
+        "OMA.A368096Proof.lab_eq_iff",
+        "OMA.A368096Proof.rsz"
+      ]
+    },
+    {
+      "id": "OMA.A368096Proof.fib_ff",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (A B : Finset (Fin n)), Fintype.card { x // OMA.A368096Proof.lab A B x = (false, false) } = #(A ∪ B)ᶜ",
+      "deps": [
+        "OMA.A368096Proof.lab"
+      ]
+    },
+    {
+      "id": "OMA.A368096Proof.fib_ft",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (A B : Finset (Fin n)), Fintype.card { x // OMA.A368096Proof.lab A B x = (false, true) } = #(B \\ A)",
+      "deps": [
+        "OMA.A368096Proof.lab"
+      ]
+    },
+    {
+      "id": "OMA.A368096Proof.fib_tf",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (A B : Finset (Fin n)), Fintype.card { x // OMA.A368096Proof.lab A B x = (true, false) } = #(A \\ B)",
+      "deps": [
+        "OMA.A368096Proof.lab"
+      ]
+    },
+    {
+      "id": "OMA.A368096Proof.fib_tt",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (A B : Finset (Fin n)), Fintype.card { x // OMA.A368096Proof.lab A B x = (true, true) } = #(A ∩ B)",
+      "deps": [
+        "OMA.A368096Proof.lab"
+      ]
+    },
+    {
+      "id": "OMA.A368096Proof.iff_of_decide",
+      "kind": "theorem",
+      "statement": "∀ {p q : Prop} [inst : Decidable p] [inst_1 : Decidable q], decide p = decide q → (p ↔ q)",
+      "deps": []
+    },
+    {
+      "id": "OMA.A368096Proof.image_rsz",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), image OMA.A368096Proof.rsz (OMA.A368096Proof.Good n) = OMA.A368096Proof.Q n",
+      "deps": [
+        "OMA.A368096Proof.Good",
+        "OMA.A368096Proof.Q",
+        "OMA.A368096Proof.mem_Q",
+        "OMA.A368096Proof.realize",
+        "OMA.A368096Proof.rsz"
+      ]
+    },
+    {
+      "id": "OMA.A368096Proof.lab",
+      "kind": "def",
+      "statement": "{n : ℕ} → Finset (Fin n) → Finset (Fin n) → Fin n → Bool × Bool",
+      "deps": []
+    },
+    {
+      "id": "OMA.A368096Proof.lab_eq_iff",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {A B A' B' : Finset (Fin n)} {x y : Fin n},\n  OMA.A368096Proof.lab A' B' y = OMA.A368096Proof.lab A B x → (y ∈ A' ↔ x ∈ A) ∧ (y ∈ B' ↔ x ∈ B)",
+      "deps": [
+        "OMA.A368096Proof.iff_of_decide",
+        "OMA.A368096Proof.lab"
+      ]
+    },
+    {
+      "id": "OMA.A368096Proof.main_proof",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), 2 ≤ n → OMA.S_oeis_a368096.T n 2 = OMA.S_oeis_a368096.A101881 (n - 2)",
+      "deps": [
+        "OMA.A368096Proof.Good",
+        "OMA.A368096Proof.Q",
+        "OMA.A368096Proof.Q_card",
+        "OMA.A368096Proof.T_two_eq",
+        "OMA.A368096Proof.image_rsz",
+        "OMA.A368096Proof.rsz"
+      ]
+    },
+    {
+      "id": "OMA.A368096Proof.mem_Q",
+      "kind": "theorem",
+      "statement": "∀ (n c a b : ℕ), (c, a, b) ∈ OMA.A368096Proof.Q n ↔ a ≤ b ∧ a + b + 2 * c = n ∧ 1 ≤ a + c ∧ 1 ≤ a + b",
+      "deps": [
+        "OMA.A368096Proof.Q"
+      ]
+    },
+    {
+      "id": "OMA.A368096Proof.mem_orb",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (S X : Finset (Finset (Fin n))), X ∈ OMA.S_oeis_a368096.orb n S ↔ ∃ σ, OMA.A368096Proof.act σ S = X",
+      "deps": [
+        "OMA.A368096Proof.act"
+      ]
+    },
+    {
+      "id": "OMA.A368096Proof.orb_eq_iff",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (S S' : Finset (Finset (Fin n))),\n  OMA.S_oeis_a368096.orb n S = OMA.S_oeis_a368096.orb n S' ↔ ∃ σ, OMA.A368096Proof.act σ S = S'",
+      "deps": [
+        "OMA.A368096Proof.act",
+        "OMA.A368096Proof.act_refl",
+        "OMA.A368096Proof.mem_orb",
+        "OMA.A368096Proof.orb_eq_of_act"
+      ]
+    },
+    {
+      "id": "OMA.A368096Proof.orb_eq_of_act",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (σ : Equiv.Perm (Fin n)) (S : Finset (Finset (Fin n))),\n  OMA.S_oeis_a368096.orb n (OMA.A368096Proof.act σ S) = OMA.S_oeis_a368096.orb n S",
+      "deps": [
+        "OMA.A368096Proof.act",
+        "OMA.A368096Proof.act_trans",
+        "OMA.A368096Proof.mem_orb"
+      ]
+    },
+    {
+      "id": "OMA.A368096Proof.orb_eq_of_rsz",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {p q : Finset (Fin n) × Finset (Fin n)},\n  OMA.A368096Proof.rsz p = OMA.A368096Proof.rsz q →\n    OMA.S_oeis_a368096.orb n (OMA.A368096Proof.pr p) = OMA.S_oeis_a368096.orb n (OMA.A368096Proof.pr q)",
+      "deps": [
+        "OMA.A368096Proof.act",
+        "OMA.A368096Proof.act_pr",
+        "OMA.A368096Proof.exists_perm_of_rsz",
+        "OMA.A368096Proof.orb_eq_iff",
+        "OMA.A368096Proof.pr",
+        "OMA.A368096Proof.rsz"
+      ]
+    },
+    {
+      "id": "OMA.A368096Proof.pr",
+      "kind": "def",
+      "statement": "{n : ℕ} → Finset (Fin n) × Finset (Fin n) → Finset (Finset (Fin n))",
+      "deps": []
+    },
+    {
+      "id": "OMA.A368096Proof.realize",
+      "kind": "theorem",
+      "statement": "∀ (n c a b : ℕ),\n  a ≤ b →\n    a + b + 2 * c = n →\n      1 ≤ a + c →\n        1 ≤ a + b →\n          ∃ A B, (A.Nonempty ∧ B.Nonempty ∧ A ≠ B ∧ #A + #B = n ∧ #A ≤ #B) ∧ OMA.A368096Proof.rsz (A, B) = (c, a, b)",
+      "deps": [
+        "OMA.A368096Proof.card_Iv",
+        "OMA.A368096Proof.rsz"
+      ]
+    },
+    {
+      "id": "OMA.A368096Proof.rsz",
+      "kind": "def",
+      "statement": "{n : ℕ} → Finset (Fin n) × Finset (Fin n) → ℕ × ℕ × ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.A368096Proof.rsz_eq_of_orb",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {p q : Finset (Fin n) × Finset (Fin n)},\n  p ∈ OMA.A368096Proof.Good n →\n    q ∈ OMA.A368096Proof.Good n →\n      OMA.S_oeis_a368096.orb n (OMA.A368096Proof.pr p) = OMA.S_oeis_a368096.orb n (OMA.A368096Proof.pr q) →\n        OMA.A368096Proof.rsz p = OMA.A368096Proof.rsz q",
+      "deps": [
+        "OMA.A368096Proof.Good",
+        "OMA.A368096Proof.act",
+        "OMA.A368096Proof.act_pr",
+        "OMA.A368096Proof.orb_eq_iff",
+        "OMA.A368096Proof.pr",
+        "OMA.A368096Proof.rsz",
+        "OMA.A368096Proof.rsz_map"
+      ]
+    },
+    {
+      "id": "OMA.A368096Proof.rsz_map",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (σ : Equiv.Perm (Fin n)) (A B : Finset (Fin n)),\n  OMA.A368096Proof.rsz (map (Equiv.toEmbedding σ) A, map (Equiv.toEmbedding σ) B) = OMA.A368096Proof.rsz (A, B)",
+      "deps": [
+        "OMA.A368096Proof.rsz"
+      ]
+    },
+    {
+      "id": "OMA.A368096Proof.sys_eq",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), filter (OMA.S_oeis_a368096.IsSys n 2) univ = image OMA.A368096Proof.pr (OMA.A368096Proof.Good n)",
+      "deps": [
+        "OMA.A368096Proof.Good",
+        "OMA.A368096Proof.pr"
+      ]
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), 2 ≤ n → OMA.S_oeis_a368096.T n 2 = OMA.S_oeis_a368096.A101881 (n - 2)",
+      "deps": [
+        "OMA.A368096Proof.main_proof"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCommMonoid.toAddMonoid",
+    "AddMonoid.toAddZeroClass",
+    "AddZero.toAdd",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.casesOn",
+    "Bool.false",
+    "Bool.false_eq_true",
+    "Bool.true",
+    "Bool.true_eq_false",
+    "BooleanAlgebra.toCompl",
+    "Classical.propDecidable",
+    "Compl.compl",
+    "DFunLike.coe",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "Decidable.decide.congr_simp",
+    "Decidable.of_not_not",
+    "DecidableEq",
+    "DecidablePred",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Equiv",
+    "Equiv.Perm",
+    "Equiv.apply_symm_apply",
+    "Equiv.instEquivLike",
+    "Equiv.instFintype",
+    "Equiv.ofFiberEquiv",
+    "Equiv.ofFiberEquiv_map",
+    "Equiv.refl",
+    "Equiv.refl_trans",
+    "Equiv.self_trans_symm",
+    "Equiv.symm",
+    "Equiv.toEmbedding",
+    "Equiv.trans",
+    "Equiv.trans_assoc",
+    "EquivLike.toFunLike",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Fin",
+    "Fin.fintype",
+    "Fin.mk",
+    "Fin.val",
+    "Fin.valEmbedding",
+    "Fin.valEmbedding_apply",
+    "Finset",
+    "Finset.Icc",
+    "Finset.Ico",
+    "Finset.Nonempty",
+    "Finset.Subset.antisymm",
+    "Finset.booleanAlgebra",
+    "Finset.card",
+    "Finset.card_compl",
+    "Finset.card_empty",
+    "Finset.card_eq_two",
+    "Finset.card_eq_zero",
+    "Finset.card_filter_add_card_filter_not",
+    "Finset.card_image_of_injOn",
+    "Finset.card_image_of_injective",
+    "Finset.card_insert_of_notMem",
+    "Finset.card_map",
+    "Finset.card_pair",
+    "Finset.card_pos",
+    "Finset.card_sdiff_add_card_inter",
+    "Finset.card_union_add_card_inter",
+    "Finset.compl_union",
+    "Finset.decidableEq",
+    "Finset.decidableMem",
+    "Finset.decidableNonempty",
+    "Finset.ext",
+    "Finset.filter",
+    "Finset.filter.congr_simp",
+    "Finset.filter_congr",
+    "Finset.fintype",
+    "Finset.image",
+    "Finset.image_id'",
+    "Finset.image_image",
+    "Finset.image_insert",
+    "Finset.image_singleton",
+    "Finset.instEmptyCollection",
+    "Finset.instInsert",
+    "Finset.instInter",
+    "Finset.instPartialOrder",
+    "Finset.instSDiff",
+    "Finset.instSProd",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.instUnion",
+    "Finset.inter_comm",
+    "Finset.map",
+    "Finset.map_inter",
+    "Finset.map_map",
+    "Finset.map_refl",
+    "Finset.map_sdiff",
+    "Finset.mem_Icc",
+    "Finset.mem_Ico",
+    "Finset.mem_coe",
+    "Finset.mem_compl._simp_1",
+    "Finset.mem_filter",
+    "Finset.mem_filter._simp_1",
+    "Finset.mem_image",
+    "Finset.mem_insert",
+    "Finset.mem_insert._simp_1",
+    "Finset.mem_insert_of_mem",
+    "Finset.mem_insert_self",
+    "Finset.mem_inter",
+    "Finset.mem_inter._simp_1",
+    "Finset.mem_map",
+    "Finset.mem_map_equiv",
+    "Finset.mem_product",
+    "Finset.mem_range",
+    "Finset.mem_sdiff",
+    "Finset.mem_sdiff._simp_1",
+    "Finset.mem_singleton",
+    "Finset.mem_singleton._simp_1",
+    "Finset.mem_singleton_self",
+    "Finset.mem_univ",
+    "Finset.mem_univ._simp_1",
+    "Finset.pair_comm",
+    "Finset.range",
+    "Finset.sdiff_eq_empty_iff_subset",
+    "Finset.sdiff_self",
+    "Finset.sum",
+    "Finset.sum_pair",
+    "Finset.univ",
+    "Fintype",
+    "Fintype.card",
+    "Fintype.card_subtype",
+    "Fintype.decidableForallFintype",
+    "Fintype.equivOfCardEq",
+    "Function.Embedding",
+    "Function.Embedding.refl",
+    "Function.Embedding.trans",
+    "Function.Injective",
+    "Function.comp",
+    "Function.instFunLikeEmbedding",
+    "GT.gt",
+    "HAdd.hAdd",
+    "HDiv.hDiv",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HSub.hSub",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.of_eq",
+    "Iff.symm",
+    "Insert.insert",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.decLt",
+    "Int.emod_def",
+    "Int.instAdd",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instMod",
+    "Int.instMul",
+    "Int.instNegInt",
+    "Int.instSub",
+    "Int.lt_mul_ediv_self_add",
+    "Int.mul_ediv_self_le",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_emod",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "Inter.inter",
+    "LE.le",
+    "LT.lt",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.or_not_not_of_not_and",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_mul_nonneg",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.and_not_not_of_not_or",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "LinearOrder.toPartialOrder",
+    "List.cons",
+    "List.decidableBAll",
+    "List.nil",
+    "LocallyFiniteOrder",
+    "Membership.mem",
+    "Nat",
+    "Nat.add_sub_cancel",
+    "Nat.card_Icc",
+    "Nat.card_Ico",
+    "Nat.cast",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.instAddCommMonoid",
+    "Nat.instDiv",
+    "Nat.instLinearOrder",
+    "Nat.instLocallyFiniteOrder",
+    "Nat.instMod",
+    "Nat.instPreorder",
+    "Nat.le_of_not_lt",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.recAux",
+    "Ne",
+    "Ne.symm",
+    "Neg.neg",
+    "Not",
+    "OMA.S_oeis_a368096.A101881",
+    "OMA.S_oeis_a368096.IsSys",
+    "OMA.S_oeis_a368096.T",
+    "OMA.S_oeis_a368096.orb",
+    "OMA.S_oeis_a368096.st",
+    "OfNat.ofNat",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "PartialOrder.toPreorder",
+    "Preorder",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.casesOn",
+    "Prod.exists",
+    "Prod.ext",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.mk.injEq",
+    "Prod.snd",
+    "SDiff.sdiff",
+    "SProd.sprod",
+    "Set",
+    "Set.InjOn",
+    "Set.instMembership",
+    "SetLike.coe",
+    "SetLike.instMembership",
+    "Singleton.singleton",
+    "Subtype",
+    "Subtype.fintype",
+    "True",
+    "Union.union",
+    "absurd",
+    "congr",
+    "congrArg",
+    "congrFun",
+    "congrFun'",
+    "decide_eq_false_iff_not._simp_1",
+    "decide_eq_true_eq",
+    "decide_false",
+    "decide_true",
+    "dite",
+    "eq_false",
+    "eq_self",
+    "eq_true",
+    "forall_prop_decidable",
+    "funext",
+    "id",
+    "iff_self",
+    "instAddNat",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqFin",
+    "instDecidableEqNat",
+    "instDecidableEqProd",
+    "instDecidableFalse",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDecidableTrue",
+    "instFintypeProd",
+    "instHAdd",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHSub",
+    "instLENat",
+    "instLTNat",
+    "instMulNat",
+    "instNatCastInt",
+    "instOfNat",
+    "instOfNatNat",
+    "instSubNat",
+    "le_of_le_of_eq",
+    "le_total",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "or_true",
+    "propext",
+    "rfl",
+    "true_and",
+    "true_or"
+  ]
+}
