@@ -1,0 +1,1041 @@
+{
+  "proofId": "oeis-a363265",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "ModalPartitions.Block",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "ModalPartitions.Certified",
+      "kind": "def",
+      "statement": "Bool → List ℕ → List ℕ → Prop",
+      "deps": [
+        "ModalPartitions.Block",
+        "ModalPartitions.Family",
+        "ModalPartitions.Mode",
+        "ModalPartitions.Sturdy",
+        "ModalPartitions.packet"
+      ]
+    },
+    {
+      "id": "ModalPartitions.Family",
+      "kind": "def",
+      "statement": "Type",
+      "deps": [
+        "ModalPartitions.Block"
+      ]
+    },
+    {
+      "id": "ModalPartitions.Mode",
+      "kind": "def",
+      "statement": "{α : Type} → [DecidableEq α] → Multiset α → Prop",
+      "deps": []
+    },
+    {
+      "id": "ModalPartitions.Mode.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {α : Type} {inst : DecidableEq α} [inst_1 : DecidableEq α] (s s_1 : Multiset α),\n  s = s_1 → ModalPartitions.Mode s = ModalPartitions.Mode s_1",
+      "deps": [
+        "ModalPartitions.Mode"
+      ]
+    },
+    {
+      "id": "ModalPartitions.Proper",
+      "kind": "def",
+      "statement": "ModalPartitions.Family → Prop",
+      "deps": [
+        "ModalPartitions.Block",
+        "ModalPartitions.Family"
+      ]
+    },
+    {
+      "id": "ModalPartitions.Strong",
+      "kind": "def",
+      "statement": "ModalPartitions.Family → Prop",
+      "deps": [
+        "ModalPartitions.Block",
+        "ModalPartitions.Family"
+      ]
+    },
+    {
+      "id": "ModalPartitions.Sturdy",
+      "kind": "def",
+      "statement": "ModalPartitions.Family → Prop",
+      "deps": [
+        "ModalPartitions.Block",
+        "ModalPartitions.Family",
+        "ModalPartitions.Strong"
+      ]
+    },
+    {
+      "id": "ModalPartitions.a_card",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ}, n ≠ 0 → OMA.S_oeis_a363265.a n = (ModalPartitions.valid n.primeFactorsList).card",
+      "deps": [
+        "ModalPartitions.Block",
+        "ModalPartitions.Family",
+        "ModalPartitions.Mode",
+        "ModalPartitions.Proper",
+        "ModalPartitions.atoms",
+        "ModalPartitions.atoms_factors",
+        "ModalPartitions.atoms_prod",
+        "ModalPartitions.finish_atoms",
+        "ModalPartitions.mode_map",
+        "ModalPartitions.prod_blocks",
+        "ModalPartitions.sum_mem",
+        "ModalPartitions.valid",
+        "ModalPartitions.valid_spec"
+      ]
+    },
+    {
+      "id": "ModalPartitions.atoms",
+      "kind": "def",
+      "statement": "ℕ → ModalPartitions.Block",
+      "deps": [
+        "ModalPartitions.Block"
+      ]
+    },
+    {
+      "id": "ModalPartitions.atoms_factors",
+      "kind": "theorem",
+      "statement": "∀ (f : Multiset ℕ), (∀ x ∈ f, 1 < x) → (Multiset.map ModalPartitions.atoms f).sum = ModalPartitions.atoms f.prod",
+      "deps": [
+        "ModalPartitions.Block",
+        "ModalPartitions.atoms",
+        "ModalPartitions.atoms_mul"
+      ]
+    },
+    {
+      "id": "ModalPartitions.atoms_mul",
+      "kind": "theorem",
+      "statement": "∀ {a b : ℕ}, a ≠ 0 → b ≠ 0 → ModalPartitions.atoms (a * b) = ModalPartitions.atoms a + ModalPartitions.atoms b",
+      "deps": [
+        "ModalPartitions.Block",
+        "ModalPartitions.atoms"
+      ]
+    },
+    {
+      "id": "ModalPartitions.atoms_prod",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ}, n ≠ 0 → Multiset.prod (ModalPartitions.atoms n) = n",
+      "deps": [
+        "ModalPartitions.atoms"
+      ]
+    },
+    {
+      "id": "ModalPartitions.audited6",
+      "kind": "theorem",
+      "statement": "∀ r ∈ ModalPartitions.table6, ModalPartitions.Certified false r.1 r.2",
+      "deps": [
+        "ModalPartitions.Certified",
+        "ModalPartitions.instDecidableCertified",
+        "ModalPartitions.table6"
+      ]
+    },
+    {
+      "id": "ModalPartitions.audited7",
+      "kind": "theorem",
+      "statement": "∀ r ∈ ModalPartitions.table7, ModalPartitions.Certified true r.1 r.2",
+      "deps": [
+        "ModalPartitions.Certified",
+        "ModalPartitions.instDecidableCertified",
+        "ModalPartitions.table7"
+      ]
+    },
+    {
+      "id": "ModalPartitions.below_seven",
+      "kind": "theorem",
+      "statement": "∀ (k : Fin 6), ∀ c ∈ ModalPartitions.codes ↑k, c.Nodup ∨ (ModalPartitions.valid c).card ≠ 9",
+      "deps": [
+        "ModalPartitions.Block",
+        "ModalPartitions.codes",
+        "ModalPartitions.valid"
+      ]
+    },
+    {
+      "id": "ModalPartitions.canonical",
+      "kind": "theorem",
+      "statement": "∀ (s : List ℕ), List.Pairwise (fun x1 x2 => x1 ≤ x2) s → ∃ c ∈ ModalPartitions.codes s.length, ∃ e, List.map (⇑e) c = s",
+      "deps": [
+        "ModalPartitions.code_bound",
+        "ModalPartitions.codes"
+      ]
+    },
+    {
+      "id": "ModalPartitions.cert_bound",
+      "kind": "theorem",
+      "statement": "∀ {t : Bool} {l keys : List ℕ},\n  ModalPartitions.Certified t l keys →\n    10 ≤ (if t = true then ModalPartitions.sturdy l else ModalPartitions.valid l).card",
+      "deps": [
+        "ModalPartitions.Block",
+        "ModalPartitions.Certified",
+        "ModalPartitions.Family",
+        "ModalPartitions.Mode",
+        "ModalPartitions.Proper",
+        "ModalPartitions.Sturdy",
+        "ModalPartitions.instDecidableSturdy",
+        "ModalPartitions.packet",
+        "ModalPartitions.sturdy",
+        "ModalPartitions.valid",
+        "ModalPartitions.valid_spec"
+      ]
+    },
+    {
+      "id": "ModalPartitions.code_bound",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} {c : List ℕ}, c ∈ ModalPartitions.codes k → ∀ x ∈ c, x ≤ k",
+      "deps": [
+        "ModalPartitions.codes"
+      ]
+    },
+    {
+      "id": "ModalPartitions.codes",
+      "kind": "def",
+      "statement": "ℕ → Finset (List ℕ)",
+      "deps": []
+    },
+    {
+      "id": "ModalPartitions.extend",
+      "kind": "def",
+      "statement": "ℕ → ModalPartitions.Family → Finset ModalPartitions.Family",
+      "deps": [
+        "ModalPartitions.Block",
+        "ModalPartitions.Family"
+      ]
+    },
+    {
+      "id": "ModalPartitions.finish_atoms",
+      "kind": "theorem",
+      "statement": "∀ {b : ModalPartitions.Block}, (∀ p ∈ b, Nat.Prime p) → ModalPartitions.atoms (Multiset.prod b) = b",
+      "deps": [
+        "ModalPartitions.Block",
+        "ModalPartitions.atoms"
+      ]
+    },
+    {
+      "id": "ModalPartitions.has_repeat",
+      "kind": "theorem",
+      "statement": "∀ {w : ModalPartitions.Block}, ¬Multiset.Nodup w → ∃ p r, w = p ::ₘ p ::ₘ r",
+      "deps": [
+        "ModalPartitions.Block"
+      ]
+    },
+    {
+      "id": "ModalPartitions.instDecidableCertified",
+      "kind": "def",
+      "statement": "(t : Bool) → (l keys : List ℕ) → Decidable (ModalPartitions.Certified t l keys)",
+      "deps": [
+        "ModalPartitions.Block",
+        "ModalPartitions.Certified",
+        "ModalPartitions.Family",
+        "ModalPartitions.Mode",
+        "ModalPartitions.Sturdy",
+        "ModalPartitions.instDecidableMode",
+        "ModalPartitions.instDecidableSturdy",
+        "ModalPartitions.packet"
+      ]
+    },
+    {
+      "id": "ModalPartitions.instDecidableMode",
+      "kind": "def",
+      "statement": "{α : Type} → [inst : DecidableEq α] → (s : Multiset α) → Decidable (ModalPartitions.Mode s)",
+      "deps": [
+        "ModalPartitions.Mode"
+      ]
+    },
+    {
+      "id": "ModalPartitions.instDecidableStrong",
+      "kind": "def",
+      "statement": "(g : ModalPartitions.Family) → Decidable (ModalPartitions.Strong g)",
+      "deps": [
+        "ModalPartitions.Block",
+        "ModalPartitions.Family",
+        "ModalPartitions.Strong"
+      ]
+    },
+    {
+      "id": "ModalPartitions.instDecidableSturdy",
+      "kind": "def",
+      "statement": "(g : ModalPartitions.Family) → Decidable (ModalPartitions.Sturdy g)",
+      "deps": [
+        "ModalPartitions.Block",
+        "ModalPartitions.Family",
+        "ModalPartitions.Strong",
+        "ModalPartitions.Sturdy",
+        "ModalPartitions.instDecidableStrong"
+      ]
+    },
+    {
+      "id": "ModalPartitions.lift_count",
+      "kind": "theorem",
+      "statement": "∀ (l m : List ℕ) (z : ModalPartitions.Block),\n  ↑l + z = ↑m → (ModalPartitions.sturdy l).card ≤ (ModalPartitions.valid m).card",
+      "deps": [
+        "ModalPartitions.Block",
+        "ModalPartitions.Family",
+        "ModalPartitions.Mode",
+        "ModalPartitions.Proper",
+        "ModalPartitions.Strong",
+        "ModalPartitions.Sturdy",
+        "ModalPartitions.instDecidableSturdy",
+        "ModalPartitions.strong_fresh",
+        "ModalPartitions.sturdy",
+        "ModalPartitions.valid",
+        "ModalPartitions.valid_spec"
+      ]
+    },
+    {
+      "id": "ModalPartitions.lookup6",
+      "kind": "theorem",
+      "statement": "∀ c ∈ ModalPartitions.codes 6, c.Nodup ∨ c = [1, 1, 1, 1, 1, 1] ∨ ∃ row ∈ ModalPartitions.table6, row.1 = c",
+      "deps": [
+        "ModalPartitions.codes",
+        "ModalPartitions.table6"
+      ]
+    },
+    {
+      "id": "ModalPartitions.lookup7",
+      "kind": "theorem",
+      "statement": "∀ c ∈ ModalPartitions.codes 7, c.Nodup ∨ ∃ row ∈ ModalPartitions.table7, row.1 = c",
+      "deps": [
+        "ModalPartitions.codes",
+        "ModalPartitions.table7"
+      ]
+    },
+    {
+      "id": "ModalPartitions.mode_map",
+      "kind": "theorem",
+      "statement": "∀ {α β : Type} [inst : DecidableEq α] [inst_1 : DecidableEq β] (s : Multiset α) (f : α → β),\n  Set.InjOn f {x | x ∈ s} → (ModalPartitions.Mode (Multiset.map f s) ↔ ModalPartitions.Mode s)",
+      "deps": [
+        "ModalPartitions.Mode"
+      ]
+    },
+    {
+      "id": "ModalPartitions.nodup_low",
+      "kind": "theorem",
+      "statement": "∀ {l : List ℕ}, l.Nodup → (ModalPartitions.valid l).card ≤ 1",
+      "deps": [
+        "ModalPartitions.Block",
+        "ModalPartitions.Family",
+        "ModalPartitions.Mode",
+        "ModalPartitions.Proper",
+        "ModalPartitions.valid",
+        "ModalPartitions.valid_spec"
+      ]
+    },
+    {
+      "id": "ModalPartitions.packet",
+      "kind": "def",
+      "statement": "List ℕ → ℕ → ModalPartitions.Family",
+      "deps": [
+        "ModalPartitions.Block",
+        "ModalPartitions.Family"
+      ]
+    },
+    {
+      "id": "ModalPartitions.parts",
+      "kind": "def",
+      "statement": "List ℕ → Finset ModalPartitions.Family",
+      "deps": [
+        "ModalPartitions.Block",
+        "ModalPartitions.Family",
+        "ModalPartitions.extend"
+      ]
+    },
+    {
+      "id": "ModalPartitions.parts_spec",
+      "kind": "theorem",
+      "statement": "∀ (l : List ℕ) (g : ModalPartitions.Family),\n  g ∈ ModalPartitions.parts l ↔ ModalPartitions.Proper g ∧ Multiset.sum g = ↑l",
+      "deps": [
+        "ModalPartitions.Block",
+        "ModalPartitions.Family",
+        "ModalPartitions.Proper",
+        "ModalPartitions.extend",
+        "ModalPartitions.parts",
+        "ModalPartitions.sum_mem"
+      ]
+    },
+    {
+      "id": "ModalPartitions.prod_blocks",
+      "kind": "theorem",
+      "statement": "∀ (g : ModalPartitions.Family), (Multiset.map Multiset.prod g).prod = Multiset.prod (Multiset.sum g)",
+      "deps": [
+        "ModalPartitions.Block",
+        "ModalPartitions.Family"
+      ]
+    },
+    {
+      "id": "ModalPartitions.recode",
+      "kind": "def",
+      "statement": "Equiv.Perm ℕ → ModalPartitions.Family → Multiset (Multiset ℕ)",
+      "deps": [
+        "ModalPartitions.Family"
+      ]
+    },
+    {
+      "id": "ModalPartitions.recode_card",
+      "kind": "theorem",
+      "statement": "∀ (e : Equiv.Perm ℕ) {l m : List ℕ},\n  Multiset.map ⇑e ↑l = ↑m → (ModalPartitions.valid l).card = (ModalPartitions.valid m).card",
+      "deps": [
+        "ModalPartitions.Block",
+        "ModalPartitions.Family",
+        "ModalPartitions.recode",
+        "ModalPartitions.recode_rev",
+        "ModalPartitions.recode_valid",
+        "ModalPartitions.valid"
+      ]
+    },
+    {
+      "id": "ModalPartitions.recode_rev",
+      "kind": "theorem",
+      "statement": "∀ (e : Equiv.Perm ℕ) (g : ModalPartitions.Family),\n  ModalPartitions.recode (Equiv.symm e) (ModalPartitions.recode e g) = g",
+      "deps": [
+        "ModalPartitions.Block",
+        "ModalPartitions.Family",
+        "ModalPartitions.recode"
+      ]
+    },
+    {
+      "id": "ModalPartitions.recode_sum",
+      "kind": "theorem",
+      "statement": "∀ (e : Equiv.Perm ℕ) (g : ModalPartitions.Family), (ModalPartitions.recode e g).sum = Multiset.map (⇑e) (Multiset.sum g)",
+      "deps": [
+        "ModalPartitions.Block",
+        "ModalPartitions.Family",
+        "ModalPartitions.recode"
+      ]
+    },
+    {
+      "id": "ModalPartitions.recode_valid",
+      "kind": "theorem",
+      "statement": "∀ (e : Equiv.Perm ℕ) {l m : List ℕ},\n  Multiset.map ⇑e ↑l = ↑m →\n    ∀ {g : ModalPartitions.Family}, g ∈ ModalPartitions.valid l → ModalPartitions.recode e g ∈ ModalPartitions.valid m",
+      "deps": [
+        "ModalPartitions.Block",
+        "ModalPartitions.Family",
+        "ModalPartitions.Mode",
+        "ModalPartitions.Proper",
+        "ModalPartitions.mode_map",
+        "ModalPartitions.recode",
+        "ModalPartitions.recode_sum",
+        "ModalPartitions.valid",
+        "ModalPartitions.valid_spec"
+      ]
+    },
+    {
+      "id": "ModalPartitions.seven_core",
+      "kind": "theorem",
+      "statement": "∀ {w : ModalPartitions.Block},\n  7 ≤ Multiset.card w → ¬Multiset.Nodup w → ∃ u z, u + z = w ∧ Multiset.card u = 7 ∧ ¬Multiset.Nodup u",
+      "deps": [
+        "ModalPartitions.Block",
+        "ModalPartitions.has_repeat"
+      ]
+    },
+    {
+      "id": "ModalPartitions.small_all",
+      "kind": "theorem",
+      "statement": "∀ (c : List ℕ) (k : Fin 7), c ∈ ModalPartitions.codes ↑k → (ModalPartitions.valid c).card ≠ 9",
+      "deps": [
+        "ModalPartitions.Block",
+        "ModalPartitions.audited6",
+        "ModalPartitions.below_seven",
+        "ModalPartitions.cert_bound",
+        "ModalPartitions.codes",
+        "ModalPartitions.lookup6",
+        "ModalPartitions.nodup_low",
+        "ModalPartitions.table6",
+        "ModalPartitions.valid"
+      ]
+    },
+    {
+      "id": "ModalPartitions.solve_degree",
+      "kind": "theorem",
+      "statement": "∀ (l : List ℕ), (ModalPartitions.valid l).card ≠ 9",
+      "deps": [
+        "ModalPartitions.Block",
+        "ModalPartitions.Family",
+        "ModalPartitions.canonical",
+        "ModalPartitions.codes",
+        "ModalPartitions.lift_count",
+        "ModalPartitions.nodup_low",
+        "ModalPartitions.recode_card",
+        "ModalPartitions.seven_core",
+        "ModalPartitions.small_all",
+        "ModalPartitions.sturdy",
+        "ModalPartitions.sturdy_all",
+        "ModalPartitions.valid"
+      ]
+    },
+    {
+      "id": "ModalPartitions.strong_fresh",
+      "kind": "theorem",
+      "statement": "∀ {g : ModalPartitions.Family},\n  ModalPartitions.Strong g → ∀ {b : ModalPartitions.Block}, b ∉ g → ModalPartitions.Mode (b ::ₘ g)",
+      "deps": [
+        "ModalPartitions.Block",
+        "ModalPartitions.Family",
+        "ModalPartitions.Mode",
+        "ModalPartitions.Strong"
+      ]
+    },
+    {
+      "id": "ModalPartitions.sturdy",
+      "kind": "def",
+      "statement": "List ℕ → Finset ModalPartitions.Family",
+      "deps": [
+        "ModalPartitions.Family",
+        "ModalPartitions.Sturdy",
+        "ModalPartitions.instDecidableSturdy",
+        "ModalPartitions.valid"
+      ]
+    },
+    {
+      "id": "ModalPartitions.sturdy_all",
+      "kind": "theorem",
+      "statement": "∀ c ∈ ModalPartitions.codes 7, ¬c.Nodup → 10 ≤ (ModalPartitions.sturdy c).card",
+      "deps": [
+        "ModalPartitions.Family",
+        "ModalPartitions.audited7",
+        "ModalPartitions.cert_bound",
+        "ModalPartitions.codes",
+        "ModalPartitions.lookup7",
+        "ModalPartitions.sturdy",
+        "ModalPartitions.table7"
+      ]
+    },
+    {
+      "id": "ModalPartitions.sum_mem",
+      "kind": "theorem",
+      "statement": "∀ (g : ModalPartitions.Family) (x : ℕ), x ∈ Multiset.sum g ↔ ∃ b ∈ g, x ∈ b",
+      "deps": [
+        "ModalPartitions.Block",
+        "ModalPartitions.Family"
+      ]
+    },
+    {
+      "id": "ModalPartitions.table6",
+      "kind": "def",
+      "statement": "List (List ℕ × List ℕ)",
+      "deps": []
+    },
+    {
+      "id": "ModalPartitions.table7",
+      "kind": "def",
+      "statement": "List (List ℕ × List ℕ)",
+      "deps": []
+    },
+    {
+      "id": "ModalPartitions.valid",
+      "kind": "def",
+      "statement": "List ℕ → Finset (Multiset ModalPartitions.Block)",
+      "deps": [
+        "ModalPartitions.Block",
+        "ModalPartitions.Mode",
+        "ModalPartitions.instDecidableMode",
+        "ModalPartitions.parts"
+      ]
+    },
+    {
+      "id": "ModalPartitions.valid_spec",
+      "kind": "theorem",
+      "statement": "∀ (l : List ℕ) (g : ModalPartitions.Family),\n  g ∈ ModalPartitions.valid l ↔ (ModalPartitions.Proper g ∧ Multiset.sum g = ↑l) ∧ ModalPartitions.Mode g",
+      "deps": [
+        "ModalPartitions.Block",
+        "ModalPartitions.Family",
+        "ModalPartitions.Mode",
+        "ModalPartitions.Proper",
+        "ModalPartitions.instDecidableMode",
+        "ModalPartitions.parts",
+        "ModalPartitions.parts_spec",
+        "ModalPartitions.valid"
+      ]
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), 1 ≤ n → OMA.S_oeis_a363265.a n ≠ 9",
+      "deps": [
+        "ModalPartitions.Block",
+        "ModalPartitions.a_card",
+        "ModalPartitions.solve_degree",
+        "ModalPartitions.valid"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelCommMonoid.toAddCommMonoid",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid.toAddCommSemigroup",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddMonoid.toAddZeroClass",
+    "AddUnits",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "BEq.beq",
+    "Bool",
+    "Bool.casesOn",
+    "Bool.false",
+    "Bool.true",
+    "CanonicallyOrderedCommMonoid.toUniqueAddUnits",
+    "Classical.choose",
+    "Classical.choose_spec",
+    "CommMonoid.toMonoid",
+    "CommMonoidWithZero.toCommMonoid",
+    "DFunLike.coe",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "DecidableEq",
+    "EmbeddingLike.apply_eq_iff_eq._simp_1",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Equiv",
+    "Equiv.Perm",
+    "Equiv.apply_symm_apply",
+    "Equiv.injective",
+    "Equiv.instEquivLike",
+    "Equiv.refl",
+    "Equiv.swap",
+    "Equiv.swap_apply_left",
+    "Equiv.swap_apply_of_ne_of_ne",
+    "Equiv.symm",
+    "Equiv.symm_apply_apply",
+    "Equiv.trans",
+    "EquivLike.toEmbeddingLike",
+    "EquivLike.toFunLike",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Fin",
+    "Fin.isLt",
+    "Fin.mk",
+    "Fin.val",
+    "Finset",
+    "Finset.attach",
+    "Finset.biUnion",
+    "Finset.card",
+    "Finset.card_attach",
+    "Finset.card_le_card",
+    "Finset.card_le_card_of_injOn",
+    "Finset.card_le_one",
+    "Finset.decidableDforallFinset",
+    "Finset.decidableExistsAndFinsetCoe",
+    "Finset.filter",
+    "Finset.image",
+    "Finset.instInsert",
+    "Finset.instPartialOrder",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.mem_biUnion",
+    "Finset.mem_filter",
+    "Finset.mem_filter._simp_1",
+    "Finset.mem_image",
+    "Finset.mem_insert",
+    "Finset.mem_insert._simp_1",
+    "Finset.mem_insert_of_mem",
+    "Finset.mem_insert_self",
+    "Finset.mem_singleton",
+    "Finset.mem_singleton._simp_1",
+    "Function.Injective",
+    "Function.Injective.injOn",
+    "Function.comp",
+    "GT.gt",
+    "HAdd.hAdd",
+    "HAppend.hAppend",
+    "HDiv.hDiv",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSub.hSub",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Insert.insert",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.instAdd",
+    "Int.instLEInt",
+    "Int.instNegInt",
+    "Int.instSub",
+    "Int.natCast_add",
+    "Int.natCast_nonneg",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "IsEmpty.forall_iff._simp_1",
+    "IsOrderedCancelAddMonoid.toIsOrderedAddMonoid",
+    "IsStrictOrderedRing.noZeroDivisors",
+    "LE.le",
+    "LE.le.trans",
+    "LE.total",
+    "LT.lt",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.and_not_not_of_not_or",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "List",
+    "List.Nodup",
+    "List.Nodup.map",
+    "List.Pairwise",
+    "List.Perm",
+    "List.below",
+    "List.brecOn",
+    "List.casesOn",
+    "List.cons",
+    "List.cons.injEq",
+    "List.ctorIdx",
+    "List.decidableBAll",
+    "List.decidableBEx",
+    "List.drop",
+    "List.exists_cons_of_ne_nil",
+    "List.filter",
+    "List.head?",
+    "List.headD",
+    "List.headD_eq_head?_getD",
+    "List.instAppend",
+    "List.instDecidableMemOfLawfulBEq",
+    "List.instMembership",
+    "List.isSetoid",
+    "List.length",
+    "List.length_map",
+    "List.length_take",
+    "List.map",
+    "List.map_congr_left",
+    "List.map_cons",
+    "List.map_id_fun'",
+    "List.map_nil",
+    "List.mem_cons",
+    "List.mem_cons._simp_1",
+    "List.mem_map",
+    "List.mem_map._simp_1",
+    "List.mem_toFinset",
+    "List.nil",
+    "List.nil_eq._simp_1",
+    "List.nodupDecidable",
+    "List.not_mem_nil._simp_1",
+    "List.pairwise_cons",
+    "List.prod",
+    "List.range",
+    "List.rec",
+    "List.take",
+    "List.take_append_drop",
+    "List.toFinset",
+    "List.toFinset_card_of_nodup",
+    "List.zipIdx",
+    "Mathlib.Tactic.Push.not_forall_eq",
+    "Membership.mem",
+    "Min.min",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.toZero",
+    "Multiset",
+    "Multiset.Nodup",
+    "Multiset.add_zero",
+    "Multiset.card",
+    "Multiset.card_add",
+    "Multiset.card_cons",
+    "Multiset.card_eq_zero._simp_1",
+    "Multiset.card_map",
+    "Multiset.card_pos",
+    "Multiset.coe_add",
+    "Multiset.coe_eq_coe",
+    "Multiset.coe_eq_coe._simp_1",
+    "Multiset.cons",
+    "Multiset.cons_add",
+    "Multiset.cons_erase",
+    "Multiset.cons_inj_right",
+    "Multiset.cons_inj_right._simp_1",
+    "Multiset.cons_ne_zero._simp_1",
+    "Multiset.count",
+    "Multiset.count.congr_simp",
+    "Multiset.count_add",
+    "Multiset.count_cons_of_ne",
+    "Multiset.count_cons_self",
+    "Multiset.count_eq_one_of_mem",
+    "Multiset.count_eq_zero",
+    "Multiset.count_map_eq_count",
+    "Multiset.count_pos",
+    "Multiset.decidableEq",
+    "Multiset.erase",
+    "Multiset.erase_cons_head",
+    "Multiset.exists_cons_of_mem",
+    "Multiset.exists_mem_of_ne_zero",
+    "Multiset.induction_on",
+    "Multiset.instAdd",
+    "Multiset.instAddCancelCommMonoid",
+    "Multiset.instAddLeftReflectLE",
+    "Multiset.instCanonicallyOrderedAdd",
+    "Multiset.instIsOrderedCancelAddMonoid",
+    "Multiset.instMembership",
+    "Multiset.instMonad",
+    "Multiset.instPartialOrder",
+    "Multiset.instSingleton",
+    "Multiset.instZero",
+    "Multiset.length_sort",
+    "Multiset.map",
+    "Multiset.map_add",
+    "Multiset.map_congr",
+    "Multiset.map_cons",
+    "Multiset.map_id",
+    "Multiset.map_id'",
+    "Multiset.map_injective",
+    "Multiset.map_map",
+    "Multiset.mem_add._simp_1",
+    "Multiset.mem_coe._simp_1",
+    "Multiset.mem_cons",
+    "Multiset.mem_cons._simp_1",
+    "Multiset.mem_cons_of_mem",
+    "Multiset.mem_cons_self",
+    "Multiset.mem_map",
+    "Multiset.mem_of_mem_erase",
+    "Multiset.mem_singleton._simp_1",
+    "Multiset.mem_toFinset",
+    "Multiset.mem_toFinset._simp_1",
+    "Multiset.nodup_cons._simp_1",
+    "Multiset.nodup_iff_count_le_one",
+    "Multiset.nodup_singleton._simp_1",
+    "Multiset.notMem_zero._simp_1",
+    "Multiset.ofList",
+    "Multiset.pairwise_sort",
+    "Multiset.prod",
+    "Multiset.prod_add",
+    "Multiset.prod_cons",
+    "Multiset.prod_ne_zero",
+    "Multiset.singleton_inj._simp_1",
+    "Multiset.singleton_ne_zero._simp_1",
+    "Multiset.sort",
+    "Multiset.sort_eq",
+    "Multiset.sum",
+    "Multiset.sum_cons",
+    "Multiset.sum_eq_zero_iff",
+    "Multiset.sum_singleton",
+    "Multiset.toFinset",
+    "Multiset.toFinset_cons",
+    "Multiset.zero_add",
+    "NPow.toPow",
+    "Nat",
+    "Nat.Prime",
+    "Nat.Simproc.le_add_ge",
+    "Nat.below",
+    "Nat.brecOn",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableForallFin",
+    "Nat.instAddMonoid",
+    "Nat.instAntisymmLe",
+    "Nat.instCommMonoid",
+    "Nat.instCommMonoidWithZero",
+    "Nat.instDiv",
+    "Nat.instIsStrictOrderedRing",
+    "Nat.instLawfulBEq",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMulZeroClass",
+    "Nat.instNonUnitalSemiring",
+    "Nat.instNontrivial",
+    "Nat.instOne",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.le_of_not_gt",
+    "Nat.le_of_not_lt",
+    "Nat.le_succ_of_le",
+    "Nat.lt_irrefl",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.min_eq_left",
+    "Nat.not_lt_zero",
+    "Nat.perm_primeFactorsList_mul",
+    "Nat.primeFactorsList",
+    "Nat.primeFactorsList_one",
+    "Nat.primeFactorsList_unique",
+    "Nat.primeFactorsList_zero",
+    "Nat.prime_of_mem_primeFactorsList",
+    "Nat.prod_primeFactorsList",
+    "Nat.recAux",
+    "Nat.succ",
+    "Ne",
+    "Ne.symm",
+    "Neg.neg",
+    "Not",
+    "OMA.S_oeis_a363265.IsUniqueModeFactorization",
+    "OMA.S_oeis_a363265.a",
+    "OfNat.ofNat",
+    "One.toOfNat1",
+    "Option.getD",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.resolve_left",
+    "PartialOrder.toPreorder",
+    "Pi.instSubsingleton",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.snd",
+    "Quotient.inductionOn",
+    "Quotient.mk",
+    "Set",
+    "Set.InjOn",
+    "Set.InjOn.ncard_image",
+    "Set.ext",
+    "Set.image",
+    "Set.instMembership",
+    "Set.ncard",
+    "Set.ncard_coe_finset",
+    "Set.ofPred",
+    "SetLike.coe",
+    "SetLike.instMembership",
+    "Singleton.singleton",
+    "StarOrderedRing.toExistsAddOfLE",
+    "Std.le_refl._simp_1",
+    "Subsingleton.elim",
+    "Subtype",
+    "Subtype.ext",
+    "Subtype.property",
+    "Subtype.val",
+    "True",
+    "Unique.instSubsingleton",
+    "Unit",
+    "Unit.unit",
+    "Zero.toOfNat0",
+    "addRightReflectLE_of_addLeftReflectLE",
+    "add_eq_zero",
+    "add_right_cancel",
+    "add_right_comm",
+    "add_right_inj._simp_1",
+    "and_self",
+    "and_true",
+    "congr",
+    "congrArg",
+    "congrFun",
+    "congrFun'",
+    "decidable_of_iff",
+    "dite",
+    "eq_false'",
+    "eq_self",
+    "eq_true",
+    "exists_const._simp_1",
+    "exists_eq_left._simp_1",
+    "exists_eq_or_imp._simp_1",
+    "exists_eq_right._simp_1",
+    "false_and",
+    "forall_congr",
+    "forall_eq._simp_1",
+    "forall_eq_or_imp._simp_1",
+    "forall_prop_decidable",
+    "funext",
+    "ge_iff_le._simp_1",
+    "gt_iff_lt._simp_1",
+    "id",
+    "iff_self",
+    "imp_self._simp_1",
+    "implies_congr",
+    "implies_true",
+    "inferInstance",
+    "instAddNat",
+    "instBEqOfDecidableEq",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqList",
+    "instDecidableEqNat",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instHAdd",
+    "instHAppendOfAppend",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSub",
+    "instInhabitedNat",
+    "instIsEmptyFalse",
+    "instIsLeftCancelAddOfAddLeftReflectLE",
+    "instIsRightCancelAddOfAddRightReflectLE",
+    "instIsTransLe",
+    "instLENat",
+    "instLTNat",
+    "instMinNat",
+    "instMulNat",
+    "instNatCastInt",
+    "instNonemptyOfInhabited",
+    "instNonemptyOfMonad",
+    "instOfNat",
+    "instOfNatNat",
+    "instReflLe",
+    "instSubNat",
+    "instSubsingletonDecidable",
+    "ite",
+    "le_antisymm",
+    "le_of_le_of_eq",
+    "lt_self_iff_false._simp_1",
+    "noConfusion_of_Nat",
+    "nonpos_iff_eq_zero._simp_1",
+    "not_false_eq_true",
+    "not_le._simp_1",
+    "not_lt._simp_1",
+    "not_true_eq_false",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "or_true",
+    "propext",
+    "rfl",
+    "true_and",
+    "true_or",
+    "zero_add"
+  ]
+}
