@@ -1,0 +1,26 @@
+{
+  "id": "oeis-a224160",
+  "upstream": {
+    "repo": "lefttosolve2/open-math-agents",
+    "commit": "89fe928c656baccc1228fd3b61f80392bf179aed"
+  },
+  "proofPath": "proofs/oeis-a224160.lean",
+  "statementPath": "statements/oeis-a224160.lean",
+  "verdict": {
+    "status": "confirmed",
+    "pr": 35767,
+    "reviewed": "2026-12-15",
+    "evidence": [
+      "https://oeis.org/A224160"
+    ],
+    "note": "A224160 counts 4 X n 0..1 arrays whose rows and diagonals are unimodal and whose antidiagonals are nondecreasing. The open items are Colin Barker's 2018 conjectures: the generating function x*(16 - 36x - ... + 9x^12)/(1 - x)^9, and the order-9 recurrence (1 - x)^9 for n > 13. The Lean statement defines a(n) as the number of lists of n columns (Fin 4 → Fin 2) satisfying the stated conditions: every row unimodal, x(i, j+1) <= x(i+1, j) between consecutive columns, and every diagonal starting in the first column or the top row unimodal. It states both conjectures as one conjunction, with the generating function written as the series of a(n+1) times (1 - X)^9. I implemented the same reading independently as a column-by-column transfer count in Python. It reproduces all 30 terms in the OEIS b-file range shown (16, 108, 281, ..., 23830246), and (1 - x)^9 times the series gives exactly the stated numerator followed by zeros up to n = 30. Hartley's 'Empirical' degree-8 polynomial for n > 4 is not stated separately, but it follows from the generating function, since the numerator has degree 13 and the denominator (1 - x)^9. The proof builds a 488-state automaton (three-phase automata for the four rows plus a three-column history for the diagonals and antidiagonals) and proves that accepted runs are exactly the arrays satisfying the predicate. It then uses kernel-checked count vectors (decide +kernel) to establish the ninth finite-difference identity, extends it by linear induction, and derives the generating function from the 13 initial values. The proof contains no sorry, axiom or native_decide. The Epoch AI OEIS Open results repository has no accepted entry for A224160, and Fried's OEIS papers (arXiv 2410.07237, 2607.24832) do not mention it. This is a routine transfer-matrix verification. No earlier proof found as of this review; corrections welcome."
+  },
+  "license": "Apache-2.0",
+  "fields": [
+    "Number Theory"
+  ],
+  "attention": {
+    "fame": 8,
+    "source": "OEIS conjectures (not formalized)"
+  }
+}
