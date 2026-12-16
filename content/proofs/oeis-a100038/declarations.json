@@ -1,0 +1,1089 @@
+{
+  "proofId": "oeis-a100038",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.A100038Proof.C_all",
+      "kind": "theorem",
+      "statement": "∀ (t : ℕ),\n  1 ≤ t →\n    ∀ (y : ℕ),\n      1 ≤ y →\n        y ≠ OMA.A100038Proof.f t →\n          OMA.A100038Proof.f (t + 1) < y ∧ y < OMA.A100038Proof.f t ∨\n              OMA.A100038Proof.f t < OMA.A100038Proof.f (t + 1) ∧ y < OMA.A100038Proof.f (t + 1) →\n            OMA.A100038Proof.T (OMA.A100038Proof.f t) y < t",
+      "deps": [
+        "OMA.A100038Proof.Cblk",
+        "OMA.A100038Proof.L_dec",
+        "OMA.A100038Proof.P",
+        "OMA.A100038Proof.T",
+        "OMA.A100038Proof.f",
+        "OMA.A100038Proof.f4",
+        "OMA.A100038Proof.f_blk",
+        "OMA.A100038Proof.f_blk'",
+        "OMA.A100038Proof.f_small",
+        "OMA.A100038Proof.g"
+      ]
+    },
+    {
+      "id": "OMA.A100038Proof.Cblk",
+      "kind": "theorem",
+      "statement": "∀ (k r y : ℕ),\n  1 ≤ k →\n    r ≤ 4 * k + 2 →\n      1 ≤ y →\n        y ≠ OMA.A100038Proof.g k r →\n          OMA.A100038Proof.g k (r + 1) < y ∧ y < OMA.A100038Proof.g k r ∨\n              OMA.A100038Proof.g k r < OMA.A100038Proof.g k (r + 1) ∧ y < OMA.A100038Proof.g k (r + 1) →\n            OMA.A100038Proof.T (OMA.A100038Proof.g k r) y < OMA.A100038Proof.P k + r",
+      "deps": [
+        "OMA.A100038Proof.O",
+        "OMA.A100038Proof.P",
+        "OMA.A100038Proof.P_mono",
+        "OMA.A100038Proof.T",
+        "OMA.A100038Proof.T_block",
+        "OMA.A100038Proof.T_bound",
+        "OMA.A100038Proof.g",
+        "OMA.A100038Proof.g_le",
+        "OMA.A100038Proof.g_pair",
+        "OMA.A100038Proof.g_pos"
+      ]
+    },
+    {
+      "id": "OMA.A100038Proof.L",
+      "kind": "def",
+      "statement": "ℕ → List ℕ",
+      "deps": [
+        "OMA.A100038Proof.f"
+      ]
+    },
+    {
+      "id": "OMA.A100038Proof.L_dec",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), 4 ≤ m → ∃ k r, 1 ≤ k ∧ r ≤ 4 * k + 2 ∧ m = OMA.A100038Proof.P k + r",
+      "deps": [
+        "OMA.A100038Proof.P",
+        "OMA.A100038Proof.P_ge",
+        "OMA.A100038Proof.P_one",
+        "OMA.A100038Proof.P_succ",
+        "OMA.A100038Proof.blk"
+      ]
+    },
+    {
+      "id": "OMA.A100038Proof.L_e",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ),\n  1 ≤ m →\n    OMA.A100038Proof.T (OMA.A100038Proof.f m) (OMA.A100038Proof.f (m + 1)) = m ∧\n      OMA.A100038Proof.f m ≠ OMA.A100038Proof.f (m + 1) ∧ 1 ≤ OMA.A100038Proof.f m ∧ 1 ≤ OMA.A100038Proof.f (m + 1)",
+      "deps": [
+        "OMA.A100038Proof.L_dec",
+        "OMA.A100038Proof.P",
+        "OMA.A100038Proof.T",
+        "OMA.A100038Proof.e_blk",
+        "OMA.A100038Proof.f",
+        "OMA.A100038Proof.f4",
+        "OMA.A100038Proof.f_blk",
+        "OMA.A100038Proof.f_blk'",
+        "OMA.A100038Proof.f_small",
+        "OMA.A100038Proof.g"
+      ]
+    },
+    {
+      "id": "OMA.A100038Proof.L_inv",
+      "kind": "theorem",
+      "statement": "∀ (x y : ℕ),\n  x ≠ y →\n    1 ≤ x →\n      1 ≤ y →\n        1 ≤ OMA.A100038Proof.T x y ∧\n          (OMA.A100038Proof.f (OMA.A100038Proof.T x y) = x ∧ OMA.A100038Proof.f (OMA.A100038Proof.T x y + 1) = y ∨\n            OMA.A100038Proof.f (OMA.A100038Proof.T x y) = y ∧ OMA.A100038Proof.f (OMA.A100038Proof.T x y + 1) = x)",
+      "deps": [
+        "OMA.A100038Proof.L_inv_lt",
+        "OMA.A100038Proof.T",
+        "OMA.A100038Proof.T_symm",
+        "OMA.A100038Proof.f"
+      ]
+    },
+    {
+      "id": "OMA.A100038Proof.L_inv_lt",
+      "kind": "theorem",
+      "statement": "∀ (x y : ℕ),\n  1 ≤ x →\n    x < y →\n      1 ≤ OMA.A100038Proof.T x y ∧\n        (OMA.A100038Proof.f (OMA.A100038Proof.T x y) = x ∧ OMA.A100038Proof.f (OMA.A100038Proof.T x y + 1) = y ∨\n          OMA.A100038Proof.f (OMA.A100038Proof.T x y) = y ∧ OMA.A100038Proof.f (OMA.A100038Proof.T x y + 1) = x)",
+      "deps": [
+        "OMA.A100038Proof.O",
+        "OMA.A100038Proof.O_le",
+        "OMA.A100038Proof.P",
+        "OMA.A100038Proof.P_ge",
+        "OMA.A100038Proof.T",
+        "OMA.A100038Proof.T12",
+        "OMA.A100038Proof.T13",
+        "OMA.A100038Proof.T23",
+        "OMA.A100038Proof.T_block",
+        "OMA.A100038Proof.f",
+        "OMA.A100038Proof.f1",
+        "OMA.A100038Proof.f2",
+        "OMA.A100038Proof.f3",
+        "OMA.A100038Proof.f4",
+        "OMA.A100038Proof.f_blk",
+        "OMA.A100038Proof.g",
+        "OMA.A100038Proof.g_pair"
+      ]
+    },
+    {
+      "id": "OMA.A100038Proof.L_last",
+      "kind": "theorem",
+      "statement": "∀ (t : ℕ), (OMA.A100038Proof.L (t + 1)).getLastD 0 = OMA.A100038Proof.f (t + 1)",
+      "deps": [
+        "OMA.A100038Proof.L",
+        "OMA.A100038Proof.L_succ",
+        "OMA.A100038Proof.f"
+      ]
+    },
+    {
+      "id": "OMA.A100038Proof.L_step",
+      "kind": "theorem",
+      "statement": "∀ (t : ℕ), 1 ≤ t → OMA.S_oeis_a100038.nextTerm (OMA.A100038Proof.L t) = OMA.A100038Proof.f (t + 1)",
+      "deps": [
+        "OMA.A100038Proof.C_all",
+        "OMA.A100038Proof.L",
+        "OMA.A100038Proof.L_e",
+        "OMA.A100038Proof.L_last",
+        "OMA.A100038Proof.L_used",
+        "OMA.A100038Proof.T",
+        "OMA.A100038Proof.f",
+        "OMA.A100038Proof.nextTerm_eq"
+      ]
+    },
+    {
+      "id": "OMA.A100038Proof.L_succ",
+      "kind": "theorem",
+      "statement": "∀ (t : ℕ), OMA.A100038Proof.L (t + 1) = OMA.A100038Proof.L t ++ [OMA.A100038Proof.f (t + 1)]",
+      "deps": [
+        "OMA.A100038Proof.L",
+        "OMA.A100038Proof.f"
+      ]
+    },
+    {
+      "id": "OMA.A100038Proof.L_used",
+      "kind": "theorem",
+      "statement": "∀ (t x y : ℕ), OMA.S_oeis_a100038.IsAdj (OMA.A100038Proof.L t) x y ↔ x ≠ y ∧ 1 ≤ x ∧ 1 ≤ y ∧ OMA.A100038Proof.T x y < t",
+      "deps": [
+        "OMA.A100038Proof.L",
+        "OMA.A100038Proof.L_e",
+        "OMA.A100038Proof.L_inv",
+        "OMA.A100038Proof.T",
+        "OMA.A100038Proof.T_symm",
+        "OMA.A100038Proof.f",
+        "OMA.A100038Proof.getL"
+      ]
+    },
+    {
+      "id": "OMA.A100038Proof.O",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.A100038Proof.O_le",
+      "kind": "theorem",
+      "statement": "∀ (k lo hi : ℕ), 1 ≤ k → 1 ≤ lo → lo < hi → hi = 2 * k + 2 ∨ hi = 2 * k + 3 → OMA.A100038Proof.O k lo hi ≤ 4 * k + 2",
+      "deps": [
+        "OMA.A100038Proof.O"
+      ]
+    },
+    {
+      "id": "OMA.A100038Proof.P",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.A100038Proof.P_ge",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), k + 1 ≤ OMA.A100038Proof.P k",
+      "deps": [
+        "OMA.A100038Proof.P"
+      ]
+    },
+    {
+      "id": "OMA.A100038Proof.P_ge4",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ}, 1 ≤ k → 4 ≤ OMA.A100038Proof.P k",
+      "deps": [
+        "OMA.A100038Proof.P",
+        "OMA.A100038Proof.P_mono",
+        "OMA.A100038Proof.P_one"
+      ]
+    },
+    {
+      "id": "OMA.A100038Proof.P_lt",
+      "kind": "theorem",
+      "statement": "∀ {a c : ℕ}, a < c → OMA.A100038Proof.P a + 4 * a + 3 ≤ OMA.A100038Proof.P c",
+      "deps": [
+        "OMA.A100038Proof.P",
+        "OMA.A100038Proof.P_mono",
+        "OMA.A100038Proof.P_succ"
+      ]
+    },
+    {
+      "id": "OMA.A100038Proof.P_mono",
+      "kind": "theorem",
+      "statement": "∀ {a c : ℕ}, a ≤ c → OMA.A100038Proof.P a ≤ OMA.A100038Proof.P c",
+      "deps": [
+        "OMA.A100038Proof.P"
+      ]
+    },
+    {
+      "id": "OMA.A100038Proof.P_one",
+      "kind": "theorem",
+      "statement": "OMA.A100038Proof.P 1 = 4",
+      "deps": [
+        "OMA.A100038Proof.P"
+      ]
+    },
+    {
+      "id": "OMA.A100038Proof.P_succ",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), OMA.A100038Proof.P (k + 1) = OMA.A100038Proof.P k + 4 * k + 3",
+      "deps": [
+        "OMA.A100038Proof.P"
+      ]
+    },
+    {
+      "id": "OMA.A100038Proof.T",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": [
+        "OMA.A100038Proof.O",
+        "OMA.A100038Proof.P"
+      ]
+    },
+    {
+      "id": "OMA.A100038Proof.T12",
+      "kind": "theorem",
+      "statement": "OMA.A100038Proof.T 1 2 = 1",
+      "deps": [
+        "OMA.A100038Proof.T"
+      ]
+    },
+    {
+      "id": "OMA.A100038Proof.T13",
+      "kind": "theorem",
+      "statement": "OMA.A100038Proof.T 1 3 = 3",
+      "deps": [
+        "OMA.A100038Proof.T"
+      ]
+    },
+    {
+      "id": "OMA.A100038Proof.T23",
+      "kind": "theorem",
+      "statement": "OMA.A100038Proof.T 2 3 = 2",
+      "deps": [
+        "OMA.A100038Proof.T"
+      ]
+    },
+    {
+      "id": "OMA.A100038Proof.T_block",
+      "kind": "theorem",
+      "statement": "∀ (k x y : ℕ),\n  1 ≤ k →\n    max x y = 2 * k + 2 ∨ max x y = 2 * k + 3 →\n      OMA.A100038Proof.T x y = OMA.A100038Proof.P k + OMA.A100038Proof.O k (min x y) (max x y)",
+      "deps": [
+        "OMA.A100038Proof.O",
+        "OMA.A100038Proof.P",
+        "OMA.A100038Proof.T"
+      ]
+    },
+    {
+      "id": "OMA.A100038Proof.T_bound",
+      "kind": "theorem",
+      "statement": "∀ (x y : ℕ),\n  x ≠ y →\n    1 ≤ x → 1 ≤ y → 1 ≤ OMA.A100038Proof.T x y ∧ OMA.A100038Proof.T x y < OMA.A100038Proof.P ((max x y - 2) / 2 + 1)",
+      "deps": [
+        "OMA.A100038Proof.O",
+        "OMA.A100038Proof.O_le",
+        "OMA.A100038Proof.P",
+        "OMA.A100038Proof.P_ge",
+        "OMA.A100038Proof.P_one",
+        "OMA.A100038Proof.P_succ",
+        "OMA.A100038Proof.T",
+        "OMA.A100038Proof.T_block"
+      ]
+    },
+    {
+      "id": "OMA.A100038Proof.T_symm",
+      "kind": "theorem",
+      "statement": "∀ (x y : ℕ), OMA.A100038Proof.T x y = OMA.A100038Proof.T y x",
+      "deps": [
+        "OMA.A100038Proof.O",
+        "OMA.A100038Proof.P",
+        "OMA.A100038Proof.T"
+      ]
+    },
+    {
+      "id": "OMA.A100038Proof.b_blk",
+      "kind": "theorem",
+      "statement": "∀ (k r : ℕ), 1 ≤ k → r ≤ 4 * k + 3 → OMA.S_oeis_a100038.b (OMA.A100038Proof.P k + r) = OMA.A100038Proof.g k r",
+      "deps": [
+        "OMA.A100038Proof.P",
+        "OMA.A100038Proof.P_ge",
+        "OMA.A100038Proof.b_eq",
+        "OMA.A100038Proof.f",
+        "OMA.A100038Proof.f_blk",
+        "OMA.A100038Proof.g"
+      ]
+    },
+    {
+      "id": "OMA.A100038Proof.b_eq",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), 1 ≤ n → OMA.S_oeis_a100038.b n = OMA.A100038Proof.f n",
+      "deps": [
+        "OMA.A100038Proof.L",
+        "OMA.A100038Proof.L_last",
+        "OMA.A100038Proof.f",
+        "OMA.A100038Proof.pre_eq"
+      ]
+    },
+    {
+      "id": "OMA.A100038Proof.b_zero",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a100038.b 0 = 0",
+      "deps": [
+        "OMA.A100038Proof.L",
+        "OMA.A100038Proof.pre_eq"
+      ]
+    },
+    {
+      "id": "OMA.A100038Proof.blk",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "OMA.A100038Proof.P"
+      ]
+    },
+    {
+      "id": "OMA.A100038Proof.blk_eq",
+      "kind": "theorem",
+      "statement": "∀ (k r : ℕ), r ≤ 4 * k + 2 → OMA.A100038Proof.blk (OMA.A100038Proof.P k + r) = k",
+      "deps": [
+        "OMA.A100038Proof.P",
+        "OMA.A100038Proof.P_ge",
+        "OMA.A100038Proof.P_lt",
+        "OMA.A100038Proof.blk"
+      ]
+    },
+    {
+      "id": "OMA.A100038Proof.e_blk",
+      "kind": "theorem",
+      "statement": "∀ (k r : ℕ),\n  1 ≤ k →\n    r ≤ 4 * k + 2 →\n      OMA.A100038Proof.T (OMA.A100038Proof.g k r) (OMA.A100038Proof.g k (r + 1)) = OMA.A100038Proof.P k + r ∧\n        OMA.A100038Proof.g k r ≠ OMA.A100038Proof.g k (r + 1) ∧\n          1 ≤ OMA.A100038Proof.g k r ∧ 1 ≤ OMA.A100038Proof.g k (r + 1)",
+      "deps": [
+        "OMA.A100038Proof.O",
+        "OMA.A100038Proof.P",
+        "OMA.A100038Proof.T",
+        "OMA.A100038Proof.T_block",
+        "OMA.A100038Proof.g",
+        "OMA.A100038Proof.g_pair"
+      ]
+    },
+    {
+      "id": "OMA.A100038Proof.f",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "OMA.A100038Proof.P",
+        "OMA.A100038Proof.blk",
+        "OMA.A100038Proof.g"
+      ]
+    },
+    {
+      "id": "OMA.A100038Proof.f1",
+      "kind": "theorem",
+      "statement": "OMA.A100038Proof.f 1 = 1",
+      "deps": [
+        "OMA.A100038Proof.f",
+        "OMA.A100038Proof.f_small"
+      ]
+    },
+    {
+      "id": "OMA.A100038Proof.f2",
+      "kind": "theorem",
+      "statement": "OMA.A100038Proof.f 2 = 2",
+      "deps": [
+        "OMA.A100038Proof.f",
+        "OMA.A100038Proof.f_small"
+      ]
+    },
+    {
+      "id": "OMA.A100038Proof.f3",
+      "kind": "theorem",
+      "statement": "OMA.A100038Proof.f 3 = 3",
+      "deps": [
+        "OMA.A100038Proof.f",
+        "OMA.A100038Proof.f_small"
+      ]
+    },
+    {
+      "id": "OMA.A100038Proof.f4",
+      "kind": "theorem",
+      "statement": "OMA.A100038Proof.f 4 = 1",
+      "deps": [
+        "OMA.A100038Proof.P",
+        "OMA.A100038Proof.P_one",
+        "OMA.A100038Proof.f",
+        "OMA.A100038Proof.f_blk",
+        "OMA.A100038Proof.g"
+      ]
+    },
+    {
+      "id": "OMA.A100038Proof.f_blk",
+      "kind": "theorem",
+      "statement": "∀ (k r : ℕ), 1 ≤ k → r ≤ 4 * k + 3 → OMA.A100038Proof.f (OMA.A100038Proof.P k + r) = OMA.A100038Proof.g k r",
+      "deps": [
+        "OMA.A100038Proof.P",
+        "OMA.A100038Proof.P_ge4",
+        "OMA.A100038Proof.P_succ",
+        "OMA.A100038Proof.blk",
+        "OMA.A100038Proof.blk_eq",
+        "OMA.A100038Proof.f",
+        "OMA.A100038Proof.g",
+        "OMA.A100038Proof.g_end"
+      ]
+    },
+    {
+      "id": "OMA.A100038Proof.f_blk'",
+      "kind": "theorem",
+      "statement": "∀ (k r : ℕ), 1 ≤ k → r ≤ 4 * k + 2 → OMA.A100038Proof.f (OMA.A100038Proof.P k + r + 1) = OMA.A100038Proof.g k (r + 1)",
+      "deps": [
+        "OMA.A100038Proof.P",
+        "OMA.A100038Proof.f",
+        "OMA.A100038Proof.f_blk",
+        "OMA.A100038Proof.g"
+      ]
+    },
+    {
+      "id": "OMA.A100038Proof.f_small",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ}, m ≤ 3 → OMA.A100038Proof.f m = m",
+      "deps": [
+        "OMA.A100038Proof.P",
+        "OMA.A100038Proof.blk",
+        "OMA.A100038Proof.f",
+        "OMA.A100038Proof.g"
+      ]
+    },
+    {
+      "id": "OMA.A100038Proof.g",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.A100038Proof.g0",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), OMA.A100038Proof.g k 0 = 1",
+      "deps": [
+        "OMA.A100038Proof.g"
+      ]
+    },
+    {
+      "id": "OMA.A100038Proof.g1",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), OMA.A100038Proof.g k 1 = 2 * k + 2",
+      "deps": [
+        "OMA.A100038Proof.g"
+      ]
+    },
+    {
+      "id": "OMA.A100038Proof.g2",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), OMA.A100038Proof.g k 2 = 2 * k + 1",
+      "deps": [
+        "OMA.A100038Proof.g"
+      ]
+    },
+    {
+      "id": "OMA.A100038Proof.g3",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), OMA.A100038Proof.g k 3 = 2 * k + 3",
+      "deps": [
+        "OMA.A100038Proof.g"
+      ]
+    },
+    {
+      "id": "OMA.A100038Proof.g4",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), OMA.A100038Proof.g k 4 = 2 * k + 2",
+      "deps": [
+        "OMA.A100038Proof.g"
+      ]
+    },
+    {
+      "id": "OMA.A100038Proof.gA",
+      "kind": "theorem",
+      "statement": "∀ (k r : ℕ), 4 ≤ r → r % 4 = 0 → OMA.A100038Proof.g k r = 2 * k + 2",
+      "deps": [
+        "OMA.A100038Proof.g"
+      ]
+    },
+    {
+      "id": "OMA.A100038Proof.gB",
+      "kind": "theorem",
+      "statement": "∀ (k r : ℕ), 4 ≤ r → r % 4 = 2 → OMA.A100038Proof.g k r = 2 * k + 3",
+      "deps": [
+        "OMA.A100038Proof.g"
+      ]
+    },
+    {
+      "id": "OMA.A100038Proof.gV",
+      "kind": "theorem",
+      "statement": "∀ (k r : ℕ), 5 ≤ r → r % 2 = 1 → OMA.A100038Proof.g k r = 2 * k + 1 - (r - 3) / 2",
+      "deps": [
+        "OMA.A100038Proof.g"
+      ]
+    },
+    {
+      "id": "OMA.A100038Proof.g_end",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), 1 ≤ k → OMA.A100038Proof.g k (4 * k + 3) = 1",
+      "deps": [
+        "OMA.A100038Proof.g"
+      ]
+    },
+    {
+      "id": "OMA.A100038Proof.g_le",
+      "kind": "theorem",
+      "statement": "∀ (k r : ℕ), OMA.A100038Proof.g k r ≤ 2 * k + 3",
+      "deps": [
+        "OMA.A100038Proof.g"
+      ]
+    },
+    {
+      "id": "OMA.A100038Proof.g_occ",
+      "kind": "theorem",
+      "statement": "∀ (k r v : ℕ), r ≤ 4 * k + 3 → 2 ≤ v → v ≤ 2 * k → (OMA.A100038Proof.g k r = v ↔ r = 4 * k + 5 - 2 * v)",
+      "deps": [
+        "OMA.A100038Proof.g"
+      ]
+    },
+    {
+      "id": "OMA.A100038Proof.g_one",
+      "kind": "theorem",
+      "statement": "∀ (k r : ℕ), 1 ≤ k → r ≤ 4 * k + 2 → OMA.A100038Proof.g k r = 1 → r = 0",
+      "deps": [
+        "OMA.A100038Proof.g",
+        "OMA.A100038Proof.g1",
+        "OMA.A100038Proof.g2",
+        "OMA.A100038Proof.g3",
+        "OMA.A100038Proof.gA",
+        "OMA.A100038Proof.gB",
+        "OMA.A100038Proof.gV"
+      ]
+    },
+    {
+      "id": "OMA.A100038Proof.g_pair",
+      "kind": "theorem",
+      "statement": "∀ (k r : ℕ),\n  1 ≤ k →\n    r ≤ 4 * k + 2 →\n      r = 0 ∧ OMA.A100038Proof.g k r = 1 ∧ OMA.A100038Proof.g k (r + 1) = 2 * k + 2 ∨\n        r = 1 ∧ OMA.A100038Proof.g k r = 2 * k + 2 ∧ OMA.A100038Proof.g k (r + 1) = 2 * k + 1 ∨\n          r = 2 ∧ OMA.A100038Proof.g k r = 2 * k + 1 ∧ OMA.A100038Proof.g k (r + 1) = 2 * k + 3 ∨\n            r = 3 ∧ OMA.A100038Proof.g k r = 2 * k + 3 ∧ OMA.A100038Proof.g k (r + 1) = 2 * k + 2 ∨\n              (4 ≤ r ∧ r % 4 = 0) ∧\n                  OMA.A100038Proof.g k r = 2 * k + 2 ∧ OMA.A100038Proof.g k (r + 1) = 2 * k + 1 - (r - 2) / 2 ∨\n                (4 ≤ r ∧ r % 4 = 2) ∧\n                    OMA.A100038Proof.g k r = 2 * k + 3 ∧ OMA.A100038Proof.g k (r + 1) = 2 * k + 1 - (r - 2) / 2 ∨\n                  (5 ≤ r ∧ r % 4 = 1) ∧\n                      OMA.A100038Proof.g k r = 2 * k + 1 - (r - 3) / 2 ∧ OMA.A100038Proof.g k (r + 1) = 2 * k + 3 ∨\n                    (5 ≤ r ∧ r % 4 = 3) ∧\n                      OMA.A100038Proof.g k r = 2 * k + 1 - (r - 3) / 2 ∧ OMA.A100038Proof.g k (r + 1) = 2 * k + 2",
+      "deps": [
+        "OMA.A100038Proof.g",
+        "OMA.A100038Proof.g0",
+        "OMA.A100038Proof.g1",
+        "OMA.A100038Proof.g2",
+        "OMA.A100038Proof.g3",
+        "OMA.A100038Proof.g4",
+        "OMA.A100038Proof.gA",
+        "OMA.A100038Proof.gB",
+        "OMA.A100038Proof.gV"
+      ]
+    },
+    {
+      "id": "OMA.A100038Proof.g_pos",
+      "kind": "theorem",
+      "statement": "∀ (k r : ℕ), r ≤ 4 * k + 3 → 1 ≤ OMA.A100038Proof.g k r",
+      "deps": [
+        "OMA.A100038Proof.g"
+      ]
+    },
+    {
+      "id": "OMA.A100038Proof.getL",
+      "kind": "theorem",
+      "statement": "∀ (t i x : ℕ), (OMA.A100038Proof.L t)[i]? = some x ↔ i < t ∧ OMA.A100038Proof.f (i + 1) = x",
+      "deps": [
+        "OMA.A100038Proof.L",
+        "OMA.A100038Proof.f"
+      ]
+    },
+    {
+      "id": "OMA.A100038Proof.nextTerm_eq",
+      "kind": "theorem",
+      "statement": "∀ (l : List ℕ) (x w : ℕ),\n  l.getLastD 0 = x →\n    1 ≤ w →\n      w ≠ x →\n        ¬OMA.S_oeis_a100038.IsAdj l x w →\n          (∀ (y : ℕ), 1 ≤ y → y ≠ x → w < y ∧ y < x ∨ x < w ∧ y < w → OMA.S_oeis_a100038.IsAdj l x y) →\n            OMA.S_oeis_a100038.nextTerm l = w",
+      "deps": []
+    },
+    {
+      "id": "OMA.A100038Proof.next_occ",
+      "kind": "theorem",
+      "statement": "∀ (p q v : ℕ),\n  p < q →\n    OMA.S_oeis_a100038.b q = v →\n      (∀ (m : ℕ), p < m → m < q → OMA.S_oeis_a100038.b m ≠ v) → sInf {m | p < m ∧ OMA.S_oeis_a100038.b m = v} = q",
+      "deps": []
+    },
+    {
+      "id": "OMA.A100038Proof.ones",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), OMA.S_oeis_a100038.b m = 1 ↔ ∃ k, m = OMA.A100038Proof.P k",
+      "deps": [
+        "OMA.A100038Proof.L_dec",
+        "OMA.A100038Proof.P",
+        "OMA.A100038Proof.b_blk",
+        "OMA.A100038Proof.b_eq",
+        "OMA.A100038Proof.b_zero",
+        "OMA.A100038Proof.f",
+        "OMA.A100038Proof.f1",
+        "OMA.A100038Proof.f_blk",
+        "OMA.A100038Proof.f_small",
+        "OMA.A100038Proof.g",
+        "OMA.A100038Proof.g_one"
+      ]
+    },
+    {
+      "id": "OMA.A100038Proof.pre_eq",
+      "kind": "theorem",
+      "statement": "∀ (t : ℕ), OMA.S_oeis_a100038.pre t = OMA.A100038Proof.L t",
+      "deps": [
+        "OMA.A100038Proof.L",
+        "OMA.A100038Proof.L_step",
+        "OMA.A100038Proof.L_succ",
+        "OMA.A100038Proof.f",
+        "OMA.A100038Proof.f1"
+      ]
+    },
+    {
+      "id": "OMA.A100038Proof.s1_eq",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a100038.s 1 = 11",
+      "deps": [
+        "OMA.A100038Proof.P",
+        "OMA.A100038Proof.P_mono",
+        "OMA.A100038Proof.ones"
+      ]
+    },
+    {
+      "id": "OMA.A100038Proof.s_formula",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.S_oeis_a100038.s (n + 1) = 2 * (n + 1) ^ 2 + 3 * (n + 1) + 6",
+      "deps": [
+        "OMA.A100038Proof.P",
+        "OMA.A100038Proof.P_succ",
+        "OMA.A100038Proof.b_blk",
+        "OMA.A100038Proof.g",
+        "OMA.A100038Proof.g_occ",
+        "OMA.A100038Proof.next_occ",
+        "OMA.A100038Proof.s1_eq",
+        "OMA.A100038Proof.s_succ"
+      ]
+    },
+    {
+      "id": "OMA.A100038Proof.s_succ",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), 1 ≤ n → OMA.S_oeis_a100038.s (n + 1) = sInf {m | OMA.S_oeis_a100038.s n < m ∧ OMA.S_oeis_a100038.b m = n + 1}",
+      "deps": []
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), 1 ≤ n → OMA.S_oeis_a100038.s n = 2 * n ^ 2 + 3 * n + 6",
+      "deps": [
+        "OMA.A100038Proof.s_formula"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddSemigroup.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.false",
+    "Bool.true",
+    "Classical.byContradiction",
+    "Classical.propDecidable",
+    "CommSemiring.toSemiring",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompleteLinearOrderBot.toConditionallyCompleteLinearOrder",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderInf",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderInf.toPartialOrder",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "DecidableEq",
+    "DecidablePred",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.choose",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Finset",
+    "Finset.card",
+    "Finset.ext",
+    "Finset.filter",
+    "Finset.instInsert",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.mem_filter",
+    "Finset.mem_insert",
+    "Finset.mem_range",
+    "Finset.mem_singleton",
+    "Finset.range",
+    "GE.ge",
+    "GT.gt",
+    "GetElem?.getElem?",
+    "HAdd.hAdd",
+    "HAppend.hAppend",
+    "HDiv.hDiv",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSub.hSub",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "InfSet.sInf",
+    "Insert.insert",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.decLe",
+    "Int.decLt",
+    "Int.emod_def",
+    "Int.instAdd",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instMax",
+    "Int.instMin",
+    "Int.instMod",
+    "Int.instMul",
+    "Int.instNegInt",
+    "Int.instSub",
+    "Int.lt_mul_ediv_self_add",
+    "Int.max_def",
+    "Int.min_def",
+    "Int.mul_ediv_self_le",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_emod",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "IsGreatest.csSup_eq",
+    "IsLeast.csInf_eq",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "LE.le",
+    "LT.lt",
+    "LT.lt.le",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.and_not_or_not_and_of_not_iff",
+    "Lean.Omega.Decidable.or_not_not_of_not_and",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.lt_of_not_le",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_max",
+    "Lean.Omega.Int.ofNat_min",
+    "Lean.Omega.Int.ofNat_mul_nonneg",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.and_not_not_of_not_or",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.ite_disjunction",
+    "Lean.Omega.tidy_sat",
+    "LinearOrder.toMax",
+    "LinearOrder.toMin",
+    "List",
+    "List.cons",
+    "List.decidableBAll",
+    "List.getElem?_eq_none",
+    "List.getElem?_map",
+    "List.getElem?_range",
+    "List.getLastD",
+    "List.getLastD_concat",
+    "List.instAppend",
+    "List.instGetElem?NatLtLength",
+    "List.length",
+    "List.length_range",
+    "List.map",
+    "List.map_append",
+    "List.map_nil",
+    "List.nil",
+    "List.range",
+    "List.range_succ",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_le_true",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.NormNum.isNat_pow",
+    "Mathlib.Meta.NormNum.one_natPow",
+    "Mathlib.Tactic.IntervalCases.of_le_left",
+    "Mathlib.Tactic.IntervalCases.of_le_right",
+    "Mathlib.Tactic.IntervalCases.of_lt_left",
+    "Mathlib.Tactic.IntervalCases.of_lt_right",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.coeff_one",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_bit0",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_nat",
+    "Mathlib.Tactic.Ring.Common.pow_one",
+    "Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Max.max",
+    "Membership.mem",
+    "Min.min",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MonoidWithZero.toMulZeroOneClass",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toZero",
+    "MulZeroOneClass.toMulZeroClass",
+    "NPow.toPow",
+    "Nat",
+    "Nat.add_assoc",
+    "Nat.add_left_cancel_iff._simp_1",
+    "Nat.add_zero",
+    "Nat.below",
+    "Nat.brecOn",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.count",
+    "Nat.count_eq_card_filter_range",
+    "Nat.ctorIdx",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.eq_zero_or_pos",
+    "Nat.findGreatest",
+    "Nat.findGreatest_eq_iff",
+    "Nat.findGreatest_spec",
+    "Nat.ge_of_not_lt",
+    "Nat.gt_of_not_le",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCanonicallyOrderedAdd",
+    "Nat.instCharZero",
+    "Nat.instCommSemigroup",
+    "Nat.instCommSemiring",
+    "Nat.instConditionallyCompleteLinearOrderBot",
+    "Nat.instDiv",
+    "Nat.instInfSet",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instLinearOrder",
+    "Nat.instMax",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMonoidWithZero",
+    "Nat.instMulLeftMono",
+    "Nat.instMulOneClass",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instOne",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.instSupSet",
+    "Nat.instZeroLEOneClass",
+    "Nat.le_findGreatest",
+    "Nat.le_of_not_lt",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_ge",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.mod_self",
+    "Nat.nth",
+    "Nat.nth_count",
+    "Nat.one_le_ofNat._simp_1",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.succ",
+    "Nat.succ_ne_self._simp_1",
+    "Nat.zero_le",
+    "Ne",
+    "Ne.symm",
+    "Neg.neg",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "Not",
+    "OMA.S_oeis_a100038.IsAdj",
+    "OMA.S_oeis_a100038.b",
+    "OMA.S_oeis_a100038.nextTerm",
+    "OMA.S_oeis_a100038.pre",
+    "OMA.S_oeis_a100038.s",
+    "OfNat.ofNat",
+    "OfNat.ofNat_ne_one._simp_1",
+    "OfNat.ofNat_ne_zero._simp_1",
+    "OfNat.one_ne_ofNat._simp_1",
+    "One.toOfNat1",
+    "Option",
+    "Option.ctorIdx",
+    "Option.map",
+    "Option.none",
+    "Option.some",
+    "Option.some.injEq",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "Or.symm",
+    "PartialOrder.toPreorder",
+    "Preorder.toLE",
+    "Semiring.toMonoid",
+    "Semiring.toNonAssocSemiring",
+    "Set",
+    "Set.instMembership",
+    "Set.ofPred",
+    "SetLike.instMembership",
+    "Singleton.singleton",
+    "StarOrderedRing.toIsOrderedRing",
+    "Std.le_refl._simp_1",
+    "SupSet.sSup",
+    "True",
+    "Unit",
+    "Unit.unit",
+    "Zero.toOfNat0",
+    "add_le_add",
+    "add_zero",
+    "and_self",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "covariant_swap_add_of_covariant_add",
+    "covariant_swap_mul_of_covariant_mul",
+    "dite",
+    "eq_false",
+    "eq_false'",
+    "eq_false_of_decide",
+    "eq_self",
+    "eq_true",
+    "false_and",
+    "id",
+    "if_neg",
+    "if_pos",
+    "iff_self",
+    "instAddNat",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqNat",
+    "instDecidableFalse",
+    "instDecidableIff",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDistribOfSemiring",
+    "instHAdd",
+    "instHAppendOfAppend",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSub",
+    "instLENat",
+    "instLTNat",
+    "instMinNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instNatCastInt",
+    "instOfNat",
+    "instOfNatNat",
+    "instReflLe",
+    "instSubNat",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "le_antisymm",
+    "le_of_le_of_eq",
+    "le_refl",
+    "le_rfl",
+    "lowerBounds",
+    "max_comm",
+    "max_eq_right",
+    "min_comm",
+    "min_eq_left",
+    "mul_le_mul'",
+    "mul_one",
+    "noConfusion_of_Nat",
+    "not_false_eq_true",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_ne_zero._simp_1",
+    "one_pow",
+    "or_false",
+    "or_true",
+    "pow_le_pow_left'",
+    "propext",
+    "rfl",
+    "true_and",
+    "tsub_self",
+    "upperBounds",
+    "zero_add",
+    "zero_pow"
+  ]
+}
