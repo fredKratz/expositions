@@ -1,0 +1,2436 @@
+{
+  "proofId": "oeis-a054727",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "A054727.acyclic_iff_fibers",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {I : Type u_2} (label : V → I) {G : SimpleGraph V},\n  (∀ ⦃u v : V⦄, G.Adj u v → label u = label v) →\n    (G.IsAcyclic ↔ ∀ (i : I), (SimpleGraph.induce {v | label v = i} G).IsAcyclic)",
+      "deps": [
+        "A054727.walk_label"
+      ]
+    },
+    {
+      "id": "A054727.fiberForestsEquiv",
+      "kind": "def",
+      "statement": "{V : Type u_1} →\n  {I : Type u_2} →\n    (label : V → I) →\n      { G // G.IsAcyclic ∧ ∀ ⦃u v : V⦄, G.Adj u v → label u = label v } ≃ ((i : I) → { G // G.IsAcyclic })",
+      "deps": [
+        "A054727.acyclic_iff_fibers",
+        "A054727.fiberGraphsEquiv",
+        "A054727.glueFibers",
+        "A054727.induce_glueFibers"
+      ]
+    },
+    {
+      "id": "A054727.fiberGraphsEquiv",
+      "kind": "def",
+      "statement": "{V : Type u_1} →\n  {I : Type u_2} →\n    (label : V → I) → { G // ∀ ⦃u v : V⦄, G.Adj u v → label u = label v } ≃ ((i : I) → SimpleGraph { v // label v = i })",
+      "deps": [
+        "A054727.glueFibers",
+        "A054727.induce_glueFibers"
+      ]
+    },
+    {
+      "id": "A054727.glueFibers",
+      "kind": "def",
+      "statement": "{V : Type u_1} → {I : Type u_2} → (label : V → I) → ((i : I) → SimpleGraph { v // label v = i }) → SimpleGraph V",
+      "deps": []
+    },
+    {
+      "id": "A054727.induce_glueFibers",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {I : Type u_2} (label : V → I) (H : (i : I) → SimpleGraph { v // label v = i }) (i : I),\n  SimpleGraph.induce {v | label v = i} (A054727.glueFibers label H) = H i",
+      "deps": [
+        "A054727.glueFibers"
+      ]
+    },
+    {
+      "id": "A054727.walk_label",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {I : Type u_2} (label : V → I) {G : SimpleGraph V},\n  (∀ ⦃u v : V⦄, G.Adj u v → label u = label v) → ∀ {u v : V} (p : G.Walk u v), label u = label v",
+      "deps": []
+    },
+    {
+      "id": "A054727H2.Branches",
+      "kind": "def",
+      "statement": "ℕ → Type",
+      "deps": [
+        "A054727H2.Tree"
+      ]
+    },
+    {
+      "id": "A054727H2.Tree",
+      "kind": "def",
+      "statement": "ℕ → Type",
+      "deps": []
+    },
+    {
+      "id": "A054727H2.assemble",
+      "kind": "def",
+      "statement": "{n : ℕ} → A054727H2.Branches n → A054727H2.Tree (n + 1)",
+      "deps": [
+        "A054727H2.Branches",
+        "A054727H2.Tree",
+        "A054727H2.glue",
+        "A054727H2.glue_nonCrossing",
+        "A054727H2.glue_tree"
+      ]
+    },
+    {
+      "id": "A054727H2.assemble_injective",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), Function.Injective A054727H2.assemble",
+      "deps": [
+        "A054727H2.Branches",
+        "A054727H2.Tree",
+        "A054727H2.assemble",
+        "A054727H2.comap_left",
+        "A054727H2.comap_middle",
+        "A054727H2.comap_right",
+        "A054727H2.glue",
+        "A054727H2.left",
+        "A054727H2.middle",
+        "A054727H2.pack",
+        "A054727H2.pack_all",
+        "A054727H2.right",
+        "A054727H2.sizes_eq"
+      ]
+    },
+    {
+      "id": "A054727H2.bridge_data",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (G : A054727H2.Tree (n + 1)),\n  ∃ k,\n    (↑G).Adj 0 k ∧\n      (∀ (w : Fin (n + 1 + 1)), (↑G).Adj 0 w → w ≤ k) ∧\n        ¬((↑G).deleteEdges {s(0, k)}).Reachable 0 k ∧\n          ∀ (w : Fin (n + 1 + 1)),\n            ((↑G).deleteEdges {s(0, k)}).Reachable 0 w ∨ ((↑G).deleteEdges {s(0, k)}).Reachable k w",
+      "deps": [
+        "A054727H2.Tree"
+      ]
+    },
+    {
+      "id": "A054727H2.classified_after_erase",
+      "kind": "theorem",
+      "statement": "∀ {n a b c : ℕ} (G : SimpleGraph (Fin (n + 2))) (hs : a + b + c = n),\n  OMA.S_oeis_a054727.NonCrossing G →\n    G.Adj 0 (A054727H2.pivot hs) →\n      (∀ (w : Fin (n + 2)), (G.deleteEdges {s(0, A054727H2.pivot hs)}).Reachable 0 w ↔ ↑w ≤ a) →\n        ∀ {u v : Fin (n + 2)},\n          u < v → G.Adj u v → ↑v ≤ a ∨ a + 1 ≤ ↑u ∧ ↑v ≤ a + b + 1 ∨ a + b + 1 ≤ ↑u ∨ u = 0 ∧ v = A054727H2.pivot hs",
+      "deps": [
+        "A054727H2.pivot"
+      ]
+    },
+    {
+      "id": "A054727H2.comap_left",
+      "kind": "theorem",
+      "statement": "∀ {n a b c : ℕ} (hs : a + b + c = n) (A : A054727H2.Tree a) (B : A054727H2.Tree b) (C : A054727H2.Tree c),\n  SimpleGraph.comap (⇑(A054727H2.left hs)) (A054727H2.glue hs ↑A ↑B ↑C) = ↑A",
+      "deps": [
+        "A054727H2.Tree",
+        "A054727H2.eq_of_adj_lt",
+        "A054727H2.glue",
+        "A054727H2.glue_cases",
+        "A054727H2.left",
+        "A054727H2.left_val",
+        "A054727H2.middle",
+        "A054727H2.pivot",
+        "A054727H2.right"
+      ]
+    },
+    {
+      "id": "A054727H2.comap_middle",
+      "kind": "theorem",
+      "statement": "∀ {n a b c : ℕ} (hs : a + b + c = n) (A : A054727H2.Tree a) (B : A054727H2.Tree b) (C : A054727H2.Tree c),\n  SimpleGraph.comap (⇑(A054727H2.middle hs)) (A054727H2.glue hs ↑A ↑B ↑C) = ↑B",
+      "deps": [
+        "A054727H2.Tree",
+        "A054727H2.eq_of_adj_lt",
+        "A054727H2.glue",
+        "A054727H2.glue_cases",
+        "A054727H2.left",
+        "A054727H2.middle",
+        "A054727H2.pivot",
+        "A054727H2.right"
+      ]
+    },
+    {
+      "id": "A054727H2.comap_right",
+      "kind": "theorem",
+      "statement": "∀ {n a b c : ℕ} (hs : a + b + c = n) (A : A054727H2.Tree a) (B : A054727H2.Tree b) (C : A054727H2.Tree c),\n  SimpleGraph.comap (⇑(A054727H2.right hs)) (A054727H2.glue hs ↑A ↑B ↑C) = ↑C",
+      "deps": [
+        "A054727H2.Tree",
+        "A054727H2.eq_of_adj_lt",
+        "A054727H2.glue",
+        "A054727H2.glue_cases",
+        "A054727H2.left",
+        "A054727H2.middle",
+        "A054727H2.pivot",
+        "A054727H2.right"
+      ]
+    },
+    {
+      "id": "A054727H2.connected_of_retract",
+      "kind": "theorem",
+      "statement": "∀ {U : Type u_1} {V : Type u_2} {G : SimpleGraph U} {H : SimpleGraph V},\n  G.Connected →\n    ∀ (f : U → V) (g : V → U),\n      (∀ (v : V), f (g v) = v) → (∀ {u v : U}, G.Adj u v → f u = f v ∨ H.Adj (f u) (f v)) → H.Connected",
+      "deps": []
+    },
+    {
+      "id": "A054727H2.cut_trees",
+      "kind": "theorem",
+      "statement": "∀ {n a b c : ℕ} (G : A054727H2.Tree (n + 1)) (hs : a + b + c = n),\n  ↑G =\n      A054727H2.glue hs (SimpleGraph.comap ⇑(A054727H2.left hs) ↑G) (SimpleGraph.comap ⇑(A054727H2.middle hs) ↑G)\n        (SimpleGraph.comap ⇑(A054727H2.right hs) ↑G) →\n    ∃ A B C, ↑G = A054727H2.glue hs ↑A ↑B ↑C",
+      "deps": [
+        "A054727H2.Tree",
+        "A054727H2.glue",
+        "A054727H2.left",
+        "A054727H2.middle",
+        "A054727H2.nonCrossing_comap",
+        "A054727H2.retract_glue_conn",
+        "A054727H2.right",
+        "A054727H2.shift",
+        "A054727H2.shift_mono"
+      ]
+    },
+    {
+      "id": "A054727H2.edge_count_map_le",
+      "kind": "theorem",
+      "statement": "∀ {U : Type u_1} {V : Type u_2} [Finite U] [Finite V] (e : U ↪ V) (G : SimpleGraph U),\n  (SimpleGraph.map (⇑e) G).edgeSet.ncard = G.edgeSet.ncard",
+      "deps": []
+    },
+    {
+      "id": "A054727H2.eq_of_adj_lt",
+      "kind": "theorem",
+      "statement": "∀ {N : ℕ} {G H : SimpleGraph (Fin N)}, (∀ (u v : Fin N), u < v → (G.Adj u v ↔ H.Adj u v)) → G = H",
+      "deps": []
+    },
+    {
+      "id": "A054727H2.eraseBridge",
+      "kind": "def",
+      "statement": "{m : ℕ} → SimpleGraph (Fin (m + 2)) → Fin (m + 2) → SimpleGraph (Fin (m + 2))",
+      "deps": []
+    },
+    {
+      "id": "A054727H2.eraseBridge_root_side",
+      "kind": "theorem",
+      "statement": "∀ {n a b c : ℕ} (hs : a + b + c = n) (A : A054727H2.Tree a) (B : A054727H2.Tree b) (C : A054727H2.Tree c)\n  (w : Fin (n + 2)), (A054727H2.eraseBridge (A054727H2.glue hs ↑A ↑B ↑C) (A054727H2.pivot hs)).Reachable 0 w ↔ ↑w ≤ a",
+      "deps": [
+        "A054727H2.Tree",
+        "A054727H2.eraseBridge",
+        "A054727H2.glue",
+        "A054727H2.glue_cases",
+        "A054727H2.in_map_reachable",
+        "A054727H2.left",
+        "A054727H2.middle",
+        "A054727H2.pivot",
+        "A054727H2.right"
+      ]
+    },
+    {
+      "id": "A054727H2.glue",
+      "kind": "def",
+      "statement": "{n a b c : ℕ} →\n  a + b + c = n →\n    SimpleGraph (Fin (a + 1)) → SimpleGraph (Fin (b + 1)) → SimpleGraph (Fin (c + 1)) → SimpleGraph (Fin (n + 2))",
+      "deps": [
+        "A054727H2.left",
+        "A054727H2.middle",
+        "A054727H2.pivot",
+        "A054727H2.right"
+      ]
+    },
+    {
+      "id": "A054727H2.glue.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {n a b c : ℕ} (hs : a + b + c = n) (A A_1 : SimpleGraph (Fin (a + 1))),\n  A = A_1 →\n    ∀ (B B_1 : SimpleGraph (Fin (b + 1))),\n      B = B_1 → ∀ (C C_1 : SimpleGraph (Fin (c + 1))), C = C_1 → A054727H2.glue hs A B C = A054727H2.glue hs A_1 B_1 C_1",
+      "deps": [
+        "A054727H2.glue"
+      ]
+    },
+    {
+      "id": "A054727H2.glue_cases",
+      "kind": "theorem",
+      "statement": "∀ {n a b c : ℕ} (hs : a + b + c = n) (A : A054727H2.Tree a) (B : A054727H2.Tree b) (C : A054727H2.Tree c)\n  {x y : Fin (n + 2)},\n  x < y →\n    (A054727H2.glue hs ↑A ↑B ↑C).Adj x y →\n      (∃ u v, ↑x = ↑u ∧ ↑y = ↑v ∧ (↑A).Adj u v) ∨\n        (∃ u v, ↑x = a + 1 + ↑u ∧ ↑y = a + 1 + ↑v ∧ (↑B).Adj u v) ∨\n          (∃ u v, ↑x = a + b + 1 + ↑u ∧ ↑y = a + b + 1 + ↑v ∧ (↑C).Adj u v) ∨ ↑x = 0 ∧ ↑y = a + b + 1",
+      "deps": [
+        "A054727H2.Tree",
+        "A054727H2.glue",
+        "A054727H2.pivot",
+        "A054727H2.shift",
+        "A054727H2.shift_adj"
+      ]
+    },
+    {
+      "id": "A054727H2.glue_connected",
+      "kind": "theorem",
+      "statement": "∀ {n a b c : ℕ} (hs : a + b + c = n) (A : A054727H2.Tree a) (B : A054727H2.Tree b) (C : A054727H2.Tree c),\n  (A054727H2.glue hs ↑A ↑B ↑C).Connected",
+      "deps": [
+        "A054727H2.Tree",
+        "A054727H2.glue",
+        "A054727H2.in_map_reachable",
+        "A054727H2.left",
+        "A054727H2.middle",
+        "A054727H2.pivot",
+        "A054727H2.right"
+      ]
+    },
+    {
+      "id": "A054727H2.glue_nonCrossing",
+      "kind": "theorem",
+      "statement": "∀ {n a b c : ℕ} (hs : a + b + c = n) (A : A054727H2.Tree a) (B : A054727H2.Tree b) (C : A054727H2.Tree c),\n  OMA.S_oeis_a054727.NonCrossing (A054727H2.glue hs ↑A ↑B ↑C)",
+      "deps": [
+        "A054727H2.Tree",
+        "A054727H2.glue",
+        "A054727H2.glue_cases"
+      ]
+    },
+    {
+      "id": "A054727H2.glue_tree",
+      "kind": "theorem",
+      "statement": "∀ {n a b c : ℕ} (hs : a + b + c = n) (A : A054727H2.Tree a) (B : A054727H2.Tree b) (C : A054727H2.Tree c),\n  (A054727H2.glue hs ↑A ↑B ↑C).IsTree",
+      "deps": [
+        "A054727H2.Tree",
+        "A054727H2.edge_count_map_le",
+        "A054727H2.glue",
+        "A054727H2.glue_connected",
+        "A054727H2.left",
+        "A054727H2.middle",
+        "A054727H2.pivot",
+        "A054727H2.right"
+      ]
+    },
+    {
+      "id": "A054727H2.in_map_reachable",
+      "kind": "theorem",
+      "statement": "∀ {U : Type u_1} {V : Type u_2} {G : SimpleGraph U} {F : SimpleGraph V} (e : U ↪ V),\n  SimpleGraph.map (⇑e) G ≤ F → G.Connected → ∀ (u v : U), F.Reachable (e u) (e v)",
+      "deps": []
+    },
+    {
+      "id": "A054727H2.left",
+      "kind": "def",
+      "statement": "{n a b c : ℕ} → a + b + c = n → Fin (a + 1) ↪ Fin (n + 2)",
+      "deps": [
+        "A054727H2.shift"
+      ]
+    },
+    {
+      "id": "A054727H2.left.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {n a b b_1 : ℕ} (e_b : b = b_1) {c c_1 : ℕ} (e_c : c = c_1) (hs : a + b + c = n), A054727H2.left hs = A054727H2.left ⋯",
+      "deps": [
+        "A054727H2.left"
+      ]
+    },
+    {
+      "id": "A054727H2.left_val",
+      "kind": "theorem",
+      "statement": "∀ {n a b c : ℕ} (hs : a + b + c = n) (v : Fin (a + 1)), ↑((A054727H2.left hs) v) = ↑v",
+      "deps": [
+        "A054727H2.left"
+      ]
+    },
+    {
+      "id": "A054727H2.middle",
+      "kind": "def",
+      "statement": "{n a b c : ℕ} → a + b + c = n → Fin (b + 1) ↪ Fin (n + 2)",
+      "deps": [
+        "A054727H2.shift"
+      ]
+    },
+    {
+      "id": "A054727H2.middle.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {n a a_1 : ℕ} (e_a : a = a_1) {b c c_1 : ℕ} (e_c : c = c_1) (hs : a + b + c = n),\n  A054727H2.middle hs = A054727H2.middle ⋯",
+      "deps": [
+        "A054727H2.middle"
+      ]
+    },
+    {
+      "id": "A054727H2.middle_val",
+      "kind": "theorem",
+      "statement": "∀ {n a b c : ℕ} (hs : a + b + c = n) (v : Fin (b + 1)), ↑((A054727H2.middle hs) v) = a + 1 + ↑v",
+      "deps": [
+        "A054727H2.middle"
+      ]
+    },
+    {
+      "id": "A054727H2.nonCrossing_comap",
+      "kind": "theorem",
+      "statement": "∀ {N m : ℕ} {G : SimpleGraph (Fin N)},\n  OMA.S_oeis_a054727.NonCrossing G →\n    ∀ (e : Fin m ↪ Fin N), StrictMono ⇑e → OMA.S_oeis_a054727.NonCrossing (SimpleGraph.comap (⇑e) G)",
+      "deps": []
+    },
+    {
+      "id": "A054727H2.pack",
+      "kind": "def",
+      "statement": "{n a b c : ℕ} → a + b + c = n → A054727H2.Tree a → A054727H2.Tree b → A054727H2.Tree c → A054727H2.Branches n",
+      "deps": [
+        "A054727H2.Branches",
+        "A054727H2.Tree"
+      ]
+    },
+    {
+      "id": "A054727H2.pack_all",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (x : A054727H2.Branches n), ∃ a b c, ∃ (hs : a + b + c = n), ∃ A B C, x = A054727H2.pack hs A B C",
+      "deps": [
+        "A054727H2.Branches",
+        "A054727H2.Tree",
+        "A054727H2.pack"
+      ]
+    },
+    {
+      "id": "A054727H2.pivot",
+      "kind": "def",
+      "statement": "{n a b c : ℕ} → a + b + c = n → Fin (n + 2)",
+      "deps": []
+    },
+    {
+      "id": "A054727H2.pivot.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {n a a_1 : ℕ} (e_a : a = a_1) {b b_1 : ℕ} (e_b : b = b_1) {c c_1 : ℕ} (e_c : c = c_1) (hs : a + b + c = n),\n  A054727H2.pivot hs = A054727H2.pivot ⋯",
+      "deps": [
+        "A054727H2.pivot"
+      ]
+    },
+    {
+      "id": "A054727H2.pivot_adj",
+      "kind": "theorem",
+      "statement": "∀ {n a b c : ℕ} (hs : a + b + c = n) (A : A054727H2.Tree a) (B : A054727H2.Tree b) (C : A054727H2.Tree c),\n  (A054727H2.glue hs ↑A ↑B ↑C).Adj 0 (A054727H2.pivot hs)",
+      "deps": [
+        "A054727H2.Tree",
+        "A054727H2.glue",
+        "A054727H2.left",
+        "A054727H2.middle",
+        "A054727H2.pivot",
+        "A054727H2.right"
+      ]
+    },
+    {
+      "id": "A054727H2.pivot_greatest",
+      "kind": "theorem",
+      "statement": "∀ {n a b c : ℕ} (hs : a + b + c = n) (A : A054727H2.Tree a) (B : A054727H2.Tree b) (C : A054727H2.Tree c)\n  {w : Fin (n + 2)}, (A054727H2.glue hs ↑A ↑B ↑C).Adj 0 w → w ≤ A054727H2.pivot hs",
+      "deps": [
+        "A054727H2.Tree",
+        "A054727H2.glue",
+        "A054727H2.glue_cases",
+        "A054727H2.pivot"
+      ]
+    },
+    {
+      "id": "A054727H2.projL",
+      "kind": "def",
+      "statement": "{n a b c : ℕ} → a + b + c = n → Fin (n + 2) → Fin (a + 1)",
+      "deps": []
+    },
+    {
+      "id": "A054727H2.projL.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {n a b b_1 : ℕ} (e_b : b = b_1) {c c_1 : ℕ} (e_c : c = c_1) (hs : a + b + c = n) (v v_1 : Fin (n + 2)),\n  v = v_1 → A054727H2.projL hs v = A054727H2.projL ⋯ v_1",
+      "deps": [
+        "A054727H2.projL"
+      ]
+    },
+    {
+      "id": "A054727H2.projL_l",
+      "kind": "theorem",
+      "statement": "∀ {n a b c : ℕ} (hs : a + b + c = n) (u : Fin (a + 1)), A054727H2.projL hs ((A054727H2.left hs) u) = u",
+      "deps": [
+        "A054727H2.left",
+        "A054727H2.projL"
+      ]
+    },
+    {
+      "id": "A054727H2.projL_m",
+      "kind": "theorem",
+      "statement": "∀ {n a b c : ℕ} (hs : a + b + c = n) (u : Fin (b + 1)), A054727H2.projL hs ((A054727H2.middle hs) u) = 0",
+      "deps": [
+        "A054727H2.middle",
+        "A054727H2.projL"
+      ]
+    },
+    {
+      "id": "A054727H2.projL_r",
+      "kind": "theorem",
+      "statement": "∀ {n a b c : ℕ} (hs : a + b + c = n) (u : Fin (c + 1)), A054727H2.projL hs ((A054727H2.right hs) u) = 0",
+      "deps": [
+        "A054727H2.projL",
+        "A054727H2.right"
+      ]
+    },
+    {
+      "id": "A054727H2.projM",
+      "kind": "def",
+      "statement": "{n a b c : ℕ} → a + b + c = n → Fin (n + 2) → Fin (b + 1)",
+      "deps": []
+    },
+    {
+      "id": "A054727H2.projM.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {n a a_1 : ℕ} (e_a : a = a_1) {b c c_1 : ℕ} (e_c : c = c_1) (hs : a + b + c = n) (v v_1 : Fin (n + 2)),\n  v = v_1 → A054727H2.projM hs v = A054727H2.projM ⋯ v_1",
+      "deps": [
+        "A054727H2.projM"
+      ]
+    },
+    {
+      "id": "A054727H2.projM_l",
+      "kind": "theorem",
+      "statement": "∀ {n a b c : ℕ} (hs : a + b + c = n) (u : Fin (a + 1)), A054727H2.projM hs ((A054727H2.left hs) u) = Fin.last b",
+      "deps": [
+        "A054727H2.left",
+        "A054727H2.projM"
+      ]
+    },
+    {
+      "id": "A054727H2.projM_m",
+      "kind": "theorem",
+      "statement": "∀ {n a b c : ℕ} (hs : a + b + c = n) (u : Fin (b + 1)), A054727H2.projM hs ((A054727H2.middle hs) u) = u",
+      "deps": [
+        "A054727H2.middle",
+        "A054727H2.projM"
+      ]
+    },
+    {
+      "id": "A054727H2.projM_r",
+      "kind": "theorem",
+      "statement": "∀ {n a b c : ℕ} (hs : a + b + c = n) (u : Fin (c + 1)), A054727H2.projM hs ((A054727H2.right hs) u) = Fin.last b",
+      "deps": [
+        "A054727H2.projM",
+        "A054727H2.right"
+      ]
+    },
+    {
+      "id": "A054727H2.projR",
+      "kind": "def",
+      "statement": "{n a b c : ℕ} → a + b + c = n → Fin (n + 2) → Fin (c + 1)",
+      "deps": []
+    },
+    {
+      "id": "A054727H2.projR.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {n a a_1 : ℕ} (e_a : a = a_1) {b b_1 : ℕ} (e_b : b = b_1) {c : ℕ} (hs : a + b + c = n) (v v_1 : Fin (n + 2)),\n  v = v_1 → A054727H2.projR hs v = A054727H2.projR ⋯ v_1",
+      "deps": [
+        "A054727H2.projR"
+      ]
+    },
+    {
+      "id": "A054727H2.projR_l",
+      "kind": "theorem",
+      "statement": "∀ {n a b c : ℕ} (hs : a + b + c = n) (u : Fin (a + 1)), A054727H2.projR hs ((A054727H2.left hs) u) = 0",
+      "deps": [
+        "A054727H2.left",
+        "A054727H2.projR"
+      ]
+    },
+    {
+      "id": "A054727H2.projR_m",
+      "kind": "theorem",
+      "statement": "∀ {n a b c : ℕ} (hs : a + b + c = n) (u : Fin (b + 1)), A054727H2.projR hs ((A054727H2.middle hs) u) = 0",
+      "deps": [
+        "A054727H2.middle",
+        "A054727H2.projR"
+      ]
+    },
+    {
+      "id": "A054727H2.projR_r",
+      "kind": "theorem",
+      "statement": "∀ {n a b c : ℕ} (hs : a + b + c = n) (u : Fin (c + 1)), A054727H2.projR hs ((A054727H2.right hs) u) = u",
+      "deps": [
+        "A054727H2.projR",
+        "A054727H2.right"
+      ]
+    },
+    {
+      "id": "A054727H2.rawCut_of_edges",
+      "kind": "theorem",
+      "statement": "∀ {n a b c : ℕ} (G : SimpleGraph (Fin (n + 2))) (hs : a + b + c = n),\n  G.Adj 0 (A054727H2.pivot hs) →\n    (∀ {u v : Fin (n + 2)},\n        u < v → G.Adj u v → ↑v ≤ a ∨ a + 1 ≤ ↑u ∧ ↑v ≤ a + b + 1 ∨ a + b + 1 ≤ ↑u ∨ u = 0 ∧ v = A054727H2.pivot hs) →\n      G =\n        A054727H2.glue hs (SimpleGraph.comap (⇑(A054727H2.left hs)) G) (SimpleGraph.comap (⇑(A054727H2.middle hs)) G)\n          (SimpleGraph.comap (⇑(A054727H2.right hs)) G)",
+      "deps": [
+        "A054727H2.glue",
+        "A054727H2.left",
+        "A054727H2.middle",
+        "A054727H2.pivot",
+        "A054727H2.right"
+      ]
+    },
+    {
+      "id": "A054727H2.retract_glue_conn",
+      "kind": "theorem",
+      "statement": "∀ {n a b c : ℕ} (hs : a + b + c = n) (A : SimpleGraph (Fin (a + 1))) (B : SimpleGraph (Fin (b + 1)))\n  (C : SimpleGraph (Fin (c + 1))), (A054727H2.glue hs A B C).Connected → A.Connected ∧ B.Connected ∧ C.Connected",
+      "deps": [
+        "A054727H2.connected_of_retract",
+        "A054727H2.glue",
+        "A054727H2.left",
+        "A054727H2.middle",
+        "A054727H2.pivot",
+        "A054727H2.projL",
+        "A054727H2.projL_l",
+        "A054727H2.projL_m",
+        "A054727H2.projL_r",
+        "A054727H2.projM",
+        "A054727H2.projM_l",
+        "A054727H2.projM_m",
+        "A054727H2.projM_r",
+        "A054727H2.projR",
+        "A054727H2.projR_l",
+        "A054727H2.projR_m",
+        "A054727H2.projR_r",
+        "A054727H2.right"
+      ]
+    },
+    {
+      "id": "A054727H2.right",
+      "kind": "def",
+      "statement": "{n a b c : ℕ} → a + b + c = n → Fin (c + 1) ↪ Fin (n + 2)",
+      "deps": [
+        "A054727H2.shift"
+      ]
+    },
+    {
+      "id": "A054727H2.right.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {n a a_1 : ℕ} (e_a : a = a_1) {b b_1 : ℕ} (e_b : b = b_1) {c : ℕ} (hs : a + b + c = n),\n  A054727H2.right hs = A054727H2.right ⋯",
+      "deps": [
+        "A054727H2.right"
+      ]
+    },
+    {
+      "id": "A054727H2.right_val",
+      "kind": "theorem",
+      "statement": "∀ {n a b c : ℕ} (hs : a + b + c = n) (v : Fin (c + 1)), ↑((A054727H2.right hs) v) = a + b + 1 + ↑v",
+      "deps": [
+        "A054727H2.right"
+      ]
+    },
+    {
+      "id": "A054727H2.root_component_prefix",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (G R : SimpleGraph (Fin (n + 2))) (k : Fin (n + 2)),\n  OMA.S_oeis_a054727.NonCrossing G →\n    R ≤ G →\n      G.Adj 0 k →\n        (∀ (v : Fin (n + 2)), G.Adj 0 v → v ≤ k) →\n          ¬R.Reachable 0 k →\n            (∀ (v : Fin (n + 2)), R.Reachable 0 v ∨ R.Reachable k v) →\n              ∃ a < ↑k, ∀ (v : Fin (n + 2)), R.Reachable 0 v ↔ ↑v ≤ a",
+      "deps": [
+        "OMA.A054727ForestGaps.SameCut",
+        "OMA.A054727ForestGaps.first_component_reachable_same_gap"
+      ]
+    },
+    {
+      "id": "A054727H2.shift",
+      "kind": "def",
+      "statement": "{m N : ℕ} → (s : ℕ) → s + m ≤ N → Fin m ↪ Fin N",
+      "deps": []
+    },
+    {
+      "id": "A054727H2.shift.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {m N : ℕ} (s s_1 : ℕ) (e_s : s = s_1) (hs : s + m ≤ N), A054727H2.shift s hs = A054727H2.shift s_1 ⋯",
+      "deps": [
+        "A054727H2.shift"
+      ]
+    },
+    {
+      "id": "A054727H2.shift_adj",
+      "kind": "theorem",
+      "statement": "∀ {m N d : ℕ} (h : d + m ≤ N) (G : SimpleGraph (Fin m)) (x y : Fin N),\n  (SimpleGraph.map (⇑(A054727H2.shift d h)) G).Adj x y ↔ ∃ u v, ↑x = d + ↑u ∧ ↑y = d + ↑v ∧ G.Adj u v",
+      "deps": [
+        "A054727H2.shift"
+      ]
+    },
+    {
+      "id": "A054727H2.shift_mono",
+      "kind": "theorem",
+      "statement": "∀ {m N s : ℕ} (h : s + m ≤ N), StrictMono ⇑(A054727H2.shift s h)",
+      "deps": [
+        "A054727H2.shift"
+      ]
+    },
+    {
+      "id": "A054727H2.sizes_eq",
+      "kind": "theorem",
+      "statement": "∀ {n a b c a' b' c' : ℕ} (hs : a + b + c = n) (ht : a' + b' + c' = n) (A : A054727H2.Tree a) (B : A054727H2.Tree b)\n  (C : A054727H2.Tree c) (D : A054727H2.Tree a') (E : A054727H2.Tree b') (F : A054727H2.Tree c'),\n  A054727H2.glue hs ↑A ↑B ↑C = A054727H2.glue ht ↑D ↑E ↑F → a = a' ∧ b = b' ∧ c = c'",
+      "deps": [
+        "A054727H2.Tree",
+        "A054727H2.eraseBridge",
+        "A054727H2.eraseBridge_root_side",
+        "A054727H2.glue",
+        "A054727H2.pivot",
+        "A054727H2.pivot_adj",
+        "A054727H2.pivot_greatest"
+      ]
+    },
+    {
+      "id": "A054727H2.sizes_of_prefix",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (G : A054727H2.Tree (n + 1)) (k : Fin (n + 2)),\n  (↑G).Adj 0 k →\n    ∀ a < ↑k,\n      (∀ (w : Fin (n + 1 + 1)), ((↑G).deleteEdges {s(0, k)}).Reachable 0 w ↔ ↑w ≤ a) →\n        ∃ a b c,\n          ∃ (hs : a + b + c = n),\n            (↑G).Adj 0 (A054727H2.pivot hs) ∧\n              ∀ {u v : Fin (n + 2)},\n                u < v →\n                  (↑G).Adj u v → ↑v ≤ a ∨ a + 1 ≤ ↑u ∧ ↑v ≤ a + b + 1 ∨ a + b + 1 ≤ ↑u ∨ u = 0 ∧ v = A054727H2.pivot hs",
+      "deps": [
+        "A054727H2.Tree",
+        "A054727H2.classified_after_erase",
+        "A054727H2.pivot"
+      ]
+    },
+    {
+      "id": "A054727H2.splitEquiv",
+      "kind": "def",
+      "statement": "(∀ (n : ℕ) (G : A054727H2.Tree (n + 1)), ∃ a b c, ∃ (hs : a + b + c = n), ∃ A B C, ↑G = A054727H2.glue hs ↑A ↑B ↑C) →\n  (n : ℕ) → A054727H2.Tree (n + 1) ≃ A054727H2.Branches n",
+      "deps": [
+        "A054727H2.Branches",
+        "A054727H2.Tree",
+        "A054727H2.assemble",
+        "A054727H2.assemble_injective",
+        "A054727H2.glue",
+        "A054727H2.pack"
+      ]
+    },
+    {
+      "id": "A054727H2.tree_series",
+      "kind": "theorem",
+      "statement": "have T := PowerSeries.X * PowerSeries.mk fun n => ↑{G | G.IsTree ∧ OMA.S_oeis_a054727.NonCrossing G}.ncard;\nT ^ 3 - PowerSeries.X * T + PowerSeries.X ^ 2 = 0",
+      "deps": [
+        "A054727H2.Tree",
+        "A054727H2.bridge_data",
+        "A054727H2.pivot",
+        "A054727H2.root_component_prefix",
+        "A054727H2.sizes_of_prefix",
+        "A054727H2.tree_series_of_cut_edges"
+      ]
+    },
+    {
+      "id": "A054727H2.tree_series_of_cut_edges",
+      "kind": "theorem",
+      "statement": "(∀ (n : ℕ) (G : A054727H2.Tree (n + 1)),\n    ∃ a b c,\n      ∃ (hs : a + b + c = n),\n        (↑G).Adj 0 (A054727H2.pivot hs) ∧\n          ∀ {u v : Fin (n + 1 + 1)},\n            u < v →\n              (↑G).Adj u v → ↑v ≤ a ∨ a + 1 ≤ ↑u ∧ ↑v ≤ a + b + 1 ∨ a + b + 1 ≤ ↑u ∨ u = 0 ∧ v = A054727H2.pivot hs) →\n  have T := PowerSeries.X * PowerSeries.mk fun n => ↑{G | G.IsTree ∧ OMA.S_oeis_a054727.NonCrossing G}.ncard;\n  T ^ 3 - PowerSeries.X * T + PowerSeries.X ^ 2 = 0",
+      "deps": [
+        "A054727H2.Tree",
+        "A054727H2.cut_trees",
+        "A054727H2.glue",
+        "A054727H2.pivot",
+        "A054727H2.rawCut_of_edges",
+        "A054727H2.splitEquiv",
+        "A054727TreeBijection.tree_series_of_split"
+      ]
+    },
+    {
+      "id": "A054727TreeBijection.Branches",
+      "kind": "def",
+      "statement": "ℕ → Type",
+      "deps": [
+        "A054727TreeBijection.Tree"
+      ]
+    },
+    {
+      "id": "A054727TreeBijection.Tree",
+      "kind": "def",
+      "statement": "ℕ → Type",
+      "deps": []
+    },
+    {
+      "id": "A054727TreeBijection.singleton_count",
+      "kind": "theorem",
+      "statement": "Nat.card (A054727TreeBijection.Tree 0) = 1",
+      "deps": [
+        "A054727TreeBijection.Tree"
+      ]
+    },
+    {
+      "id": "A054727TreeBijection.tree_series_of_split",
+      "kind": "theorem",
+      "statement": "∀ (split : (n : ℕ) → A054727TreeBijection.Tree (n + 1) ≃ A054727TreeBijection.Branches n),\n  have T := PowerSeries.X * PowerSeries.mk fun n => ↑{G | G.IsTree ∧ OMA.S_oeis_a054727.NonCrossing G}.ncard;\n  T ^ 3 - PowerSeries.X * T + PowerSeries.X ^ 2 = 0",
+      "deps": [
+        "A054727TreeBijection.Branches",
+        "A054727TreeBijection.Tree",
+        "A054727TreeBijection.singleton_count"
+      ]
+    },
+    {
+      "id": "OMA.A054727ForestGaps.SameCut",
+      "kind": "def",
+      "statement": "{n : ℕ} → Set (Fin n) → Fin n → Fin n → Prop",
+      "deps": []
+    },
+    {
+      "id": "OMA.A054727ForestGaps.first_component_edge_partition",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {G : SimpleGraph (Fin (n + 1))},\n  OMA.S_oeis_a054727.NonCrossing G →\n    ∀ {u v : Fin (n + 1)},\n      G.Adj u v →\n        G.Reachable 0 u ∧ G.Reachable 0 v ∨\n          ¬G.Reachable 0 u ∧ ¬G.Reachable 0 v ∧ OMA.A054727ForestGaps.SameCut {w | G.Reachable 0 w} u v",
+      "deps": [
+        "OMA.A054727ForestGaps.SameCut",
+        "OMA.A054727ForestGaps.outside_edge_same_gap"
+      ]
+    },
+    {
+      "id": "OMA.A054727ForestGaps.first_component_outside_edge",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {G : SimpleGraph (Fin (n + 1))},\n  OMA.S_oeis_a054727.NonCrossing G →\n    ∀ {l r v : Fin (n + 1)}, l < r → G.Adj l r → ¬G.Reachable 0 l → G.Reachable 0 v → v < l ∨ r < v",
+      "deps": []
+    },
+    {
+      "id": "OMA.A054727ForestGaps.first_component_reachable_same_gap",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {G : SimpleGraph (Fin (n + 1))},\n  OMA.S_oeis_a054727.NonCrossing G →\n    ∀ {u v : Fin (n + 1)}, ¬G.Reachable 0 u → G.Reachable u v → OMA.A054727ForestGaps.SameCut {w | G.Reachable 0 w} u v",
+      "deps": [
+        "OMA.A054727ForestGaps.SameCut",
+        "OMA.A054727ForestGaps.outside_edge_same_gap"
+      ]
+    },
+    {
+      "id": "OMA.A054727ForestGaps.gapLabel",
+      "kind": "def",
+      "statement": "{n : ℕ} → (S : Finset (Fin (n + 1))) → 0 ∈ S → Fin (n + 1) → ↥S",
+      "deps": []
+    },
+    {
+      "id": "OMA.A054727ForestGaps.gapLabel.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (S : Finset (Fin (n + 1))) (h0 : 0 ∈ S) (u u_1 : Fin (n + 1)),\n  u = u_1 → OMA.A054727ForestGaps.gapLabel S h0 u = OMA.A054727ForestGaps.gapLabel S h0 u_1",
+      "deps": [
+        "OMA.A054727ForestGaps.gapLabel"
+      ]
+    },
+    {
+      "id": "OMA.A054727ForestGaps.gapLabel_le",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (S : Finset (Fin (n + 1))) (h0 : 0 ∈ S) (u : Fin (n + 1)), ↑(OMA.A054727ForestGaps.gapLabel S h0 u) ≤ u",
+      "deps": [
+        "OMA.A054727ForestGaps.gapLabel"
+      ]
+    },
+    {
+      "id": "OMA.A054727ForestGaps.le_gapLabel_iff",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (S : Finset (Fin (n + 1))) (h0 : 0 ∈ S) (u : Fin (n + 1)) (w : ↥S),\n  w ≤ OMA.A054727ForestGaps.gapLabel S h0 u ↔ ↑w ≤ u",
+      "deps": [
+        "OMA.A054727ForestGaps.gapLabel",
+        "OMA.A054727ForestGaps.gapLabel_le"
+      ]
+    },
+    {
+      "id": "OMA.A054727ForestGaps.nonCrossing_of_pieces",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {G : SimpleGraph (Fin n)} (S : Set (Fin n)),\n  (∀ {u v : Fin n}, G.Adj u v → u ∈ S ∧ v ∈ S ∨ u ∉ S ∧ v ∉ S ∧ OMA.A054727ForestGaps.SameCut S u v) →\n    (∀ {a b c d : Fin n}, a ∈ S → b ∈ S → c ∈ S → d ∈ S → a < c → c < b → b < d → G.Adj a b → G.Adj c d → False) →\n      (∀ {a b c d : Fin n},\n          a ∉ S →\n            b ∉ S →\n              c ∉ S →\n                d ∉ S → OMA.A054727ForestGaps.SameCut S a c → a < c → c < b → b < d → G.Adj a b → G.Adj c d → False) →\n        OMA.S_oeis_a054727.NonCrossing G",
+      "deps": [
+        "OMA.A054727ForestGaps.SameCut",
+        "OMA.A054727ForestGaps.sameCut_of_between"
+      ]
+    },
+    {
+      "id": "OMA.A054727ForestGaps.outside_edge_same_gap",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {G : SimpleGraph (Fin (n + 1))},\n  OMA.S_oeis_a054727.NonCrossing G →\n    ∀ {u v : Fin (n + 1)}, G.Adj u v → ¬G.Reachable 0 u → ∀ (w : Fin (n + 1)), G.Reachable 0 w → (w ≤ u ↔ w ≤ v)",
+      "deps": [
+        "OMA.A054727ForestGaps.first_component_outside_edge"
+      ]
+    },
+    {
+      "id": "OMA.A054727ForestGaps.sameCut_iff_gapLabel_eq",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (S : Finset (Fin (n + 1))) (h0 : 0 ∈ S) (u v : Fin (n + 1)),\n  OMA.A054727ForestGaps.SameCut (↑S) u v ↔ OMA.A054727ForestGaps.gapLabel S h0 u = OMA.A054727ForestGaps.gapLabel S h0 v",
+      "deps": [
+        "OMA.A054727ForestGaps.SameCut",
+        "OMA.A054727ForestGaps.gapLabel",
+        "OMA.A054727ForestGaps.gapLabel_le",
+        "OMA.A054727ForestGaps.le_gapLabel_iff"
+      ]
+    },
+    {
+      "id": "OMA.A054727ForestGaps.sameCut_of_between",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {S : Set (Fin n)} {a b c : Fin n},\n  OMA.A054727ForestGaps.SameCut S a b → a ≤ c → c ≤ b → OMA.A054727ForestGaps.SameCut S a c",
+      "deps": [
+        "OMA.A054727ForestGaps.SameCut"
+      ]
+    },
+    {
+      "id": "OMA.A054727Recurrence.H1",
+      "kind": "def",
+      "statement": "Prop",
+      "deps": []
+    },
+    {
+      "id": "OMA.A054727Recurrence.H2",
+      "kind": "def",
+      "statement": "Prop",
+      "deps": []
+    },
+    {
+      "id": "OMA.A054727Recurrence.coeff_euler",
+      "kind": "theorem",
+      "statement": "∀ (Y : PowerSeries ℚ) (n : ℕ),\n  (PowerSeries.coeff n) (PowerSeries.X * (PowerSeries.derivative ℚ) Y) = ↑n * (PowerSeries.coeff n) Y",
+      "deps": []
+    },
+    {
+      "id": "OMA.A054727Recurrence.coeff_num",
+      "kind": "theorem",
+      "statement": "∀ (k n : ℕ) [inst : k.AtLeastTwo], (PowerSeries.coeff n) (OfNat.ofNat k) = if n = 0 then OfNat.ofNat k else 0",
+      "deps": []
+    },
+    {
+      "id": "OMA.A054727Recurrence.coeff_num_mul",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) [inst : k.AtLeastTwo] (Y : PowerSeries ℚ) (n : ℕ),\n  (PowerSeries.coeff n) (OfNat.ofNat k * Y) = OfNat.ofNat k * (PowerSeries.coeff n) Y",
+      "deps": []
+    },
+    {
+      "id": "OMA.A054727Recurrence.cubic_euler",
+      "kind": "theorem",
+      "statement": "∀ (Y : PowerSeries ℚ),\n  PowerSeries.X * Y ^ 3 + (PowerSeries.X ^ 2 - PowerSeries.X) * Y ^ 2 + (2 * PowerSeries.X - 1) * Y + 1 = 0 →\n    have F := 1 + PowerSeries.X * Y;\n    have E := fun Z => PowerSeries.X * (PowerSeries.derivative ℚ) Z;\n    -148 * E (E (E F)) + 542 * E (E F) - 554 * E F + 160 * F +\n            PowerSeries.X ^ 1 * (1184 * E (E (E F)) - 2560 * E (E F) + 1418 * E F - 168 * F) +\n          PowerSeries.X ^ 2 * (296 * E (E (E F)) - 196 * E (E F) - 294 * E F + 54 * F) +\n        PowerSeries.X ^ 3 * (-185 * E (E (E F)) - 155 * E (E F) + 710 * E F + 680 * F) =\n      160 - 168 * PowerSeries.X",
+      "deps": [
+        "OMA.A054727Recurrence.cubic_ode"
+      ]
+    },
+    {
+      "id": "OMA.A054727Recurrence.cubic_ode",
+      "kind": "theorem",
+      "statement": "∀ (Y : PowerSeries ℚ),\n  PowerSeries.X * Y ^ 3 + (PowerSeries.X ^ 2 - PowerSeries.X) * Y ^ 2 + (2 * PowerSeries.X - 1) * Y + 1 = 0 →\n    (1050 * PowerSeries.X ^ 2 - 140 * PowerSeries.X - 126) * Y +\n                (-1050 * PowerSeries.X ^ 3 + 1190 * PowerSeries.X ^ 2 + 2026 * PowerSeries.X + 36) *\n                  (PowerSeries.derivative ℚ) Y +\n              (-1265 * PowerSeries.X ^ 4 + 1580 * PowerSeries.X ^ 3 + 4544 * PowerSeries.X ^ 2 - 346 * PowerSeries.X) *\n                (PowerSeries.derivative ℚ) ((PowerSeries.derivative ℚ) Y) +\n            -37 * PowerSeries.X ^ 2 * (5 * PowerSeries.X ^ 3 - 8 * PowerSeries.X ^ 2 - 32 * PowerSeries.X + 4) *\n              (PowerSeries.derivative ℚ) ((PowerSeries.derivative ℚ) ((PowerSeries.derivative ℚ) Y)) +\n          54 +\n        680 * PowerSeries.X =\n      0",
+      "deps": [
+        "OMA.A054727Recurrence.jet_identity"
+      ]
+    },
+    {
+      "id": "OMA.A054727Recurrence.cubic_recurrence",
+      "kind": "theorem",
+      "statement": "∀ (Y : PowerSeries ℚ),\n  PowerSeries.X * Y ^ 3 + (PowerSeries.X ^ 2 - PowerSeries.X) * Y ^ 2 + (2 * PowerSeries.X - 1) * Y + 1 = 0 →\n    ∀ (n : ℕ),\n      4 ≤ n →\n        have F := 1 + PowerSeries.X * Y;\n        -2 * (37 * ↑n - 80) * (↑n - 1) * (2 * ↑n - 1) * (PowerSeries.coeff n) F +\n                2 * (592 * ↑n ^ 3 - 3056 * ↑n ^ 2 + 5045 * ↑n - 2665) * (PowerSeries.coeff (n - 1)) F +\n              2 * (148 * ↑n ^ 3 - 986 * ↑n ^ 2 + 2021 * ↑n - 1255) * (PowerSeries.coeff (n - 2)) F -\n            5 * (↑n - 5) * (↑n - 2) * (37 * ↑n - 43) * (PowerSeries.coeff (n - 3)) F =\n          0",
+      "deps": [
+        "OMA.A054727Recurrence.coeff_euler",
+        "OMA.A054727Recurrence.coeff_num",
+        "OMA.A054727Recurrence.coeff_num_mul",
+        "OMA.A054727Recurrence.cubic_euler"
+      ]
+    },
+    {
+      "id": "OMA.A054727Recurrence.forest_cubic",
+      "kind": "theorem",
+      "statement": "∀ (Y T : PowerSeries ℚ),\n  T ^ 3 - PowerSeries.X * T + PowerSeries.X ^ 2 = 0 →\n    1 + PowerSeries.X * Y = 1 + PowerSeries.subst (PowerSeries.X * (1 + PowerSeries.X * Y)) T →\n      PowerSeries.X * Y ^ 3 + (PowerSeries.X ^ 2 - PowerSeries.X) * Y ^ 2 + (2 * PowerSeries.X - 1) * Y + 1 = 0",
+      "deps": []
+    },
+    {
+      "id": "OMA.A054727Recurrence.jet_identity",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] (p b c d e f g h y u v w r0 r1 r2 r3 k : R),\n  p * u + b = 0 →\n    p * v + c * u ^ 2 + 2 * d * u + e = 0 →\n      p * w + 3 * (c * u + d) * v + f * u ^ 3 + 3 * g * u ^ 2 + 3 * h * u = 0 →\n        p ^ 5 * (r0 * y + r1 * u + r2 * v + r3 * w + k) =\n          (r0 * y + k) * p ^ 5 - r1 * b * p ^ 4 - r2 * p ^ 2 * (c * b ^ 2 - 2 * d * b * p + e * p ^ 2) +\n            r3 *\n              (3 * (d * p - c * b) * (c * b ^ 2 - 2 * d * b * p + e * p ^ 2) + f * b ^ 3 * p - 3 * g * b ^ 2 * p ^ 2 +\n                3 * h * b * p ^ 3)",
+      "deps": []
+    },
+    {
+      "id": "OMA.A054727Recurrence.main",
+      "kind": "theorem",
+      "statement": "OMA.A054727Recurrence.H1 →\n  OMA.A054727Recurrence.H2 →\n    ∀ (n : ℕ),\n      4 ≤ n →\n        -2 * (37 * ↑n - 80) * (↑n - 1) * (2 * ↑n - 1) * OMA.S_oeis_a054727.a n +\n                2 * (592 * ↑n ^ 3 - 3056 * ↑n ^ 2 + 5045 * ↑n - 2665) * OMA.S_oeis_a054727.a (n - 1) +\n              2 * (148 * ↑n ^ 3 - 986 * ↑n ^ 2 + 2021 * ↑n - 1255) * OMA.S_oeis_a054727.a (n - 2) -\n            5 * (↑n - 5) * (↑n - 2) * (37 * ↑n - 43) * OMA.S_oeis_a054727.a (n - 3) =\n          0",
+      "deps": [
+        "OMA.A054727Recurrence.H1",
+        "OMA.A054727Recurrence.H2",
+        "OMA.A054727Recurrence.cubic_recurrence",
+        "OMA.A054727Recurrence.forest_cubic"
+      ]
+    },
+    {
+      "id": "OMA.H1Blocks.embedding_mem_roots",
+      "kind": "theorem",
+      "statement": "∀ {N : ℕ} (c : Composition N) (i : Fin c.length) (j : Fin (c.blocksFun i)),\n  (c.embedding i) j ∈ OMA.H1Blocks.roots c ↔ ↑j = 0",
+      "deps": [
+        "OMA.H1Blocks.index_start",
+        "OMA.H1Blocks.roots",
+        "OMA.H1Blocks.start",
+        "OMA.H1Blocks.startEquiv"
+      ]
+    },
+    {
+      "id": "OMA.H1Blocks.gapLabel_eq",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (c : Composition (n + 1)) (v : Fin (n + 1)),\n  OMA.A054727ForestGaps.gapLabel (OMA.H1Blocks.roots c) ⋯ v = (OMA.H1Blocks.startEquiv c) (c.index v)",
+      "deps": [
+        "OMA.A054727ForestGaps.gapLabel",
+        "OMA.A054727ForestGaps.gapLabel_le",
+        "OMA.A054727ForestGaps.le_gapLabel_iff",
+        "OMA.H1Blocks.index_start",
+        "OMA.H1Blocks.roots",
+        "OMA.H1Blocks.roots_zero",
+        "OMA.H1Blocks.start",
+        "OMA.H1Blocks.startEquiv",
+        "OMA.H1Blocks.start_le_iff"
+      ]
+    },
+    {
+      "id": "OMA.H1Blocks.gap_card",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (c : Composition (n + 1)) (i : Fin c.length),\n  {v |\n        v ∉ OMA.H1Blocks.roots c ∧\n          OMA.A054727ForestGaps.gapLabel (OMA.H1Blocks.roots c) ⋯ v = (OMA.H1Blocks.startEquiv c) i}.card =\n    c.blocksFun i - 1",
+      "deps": [
+        "OMA.A054727ForestGaps.gapLabel",
+        "OMA.H1Blocks.embedding_mem_roots",
+        "OMA.H1Blocks.gapLabel_eq",
+        "OMA.H1Blocks.roots",
+        "OMA.H1Blocks.roots_zero",
+        "OMA.H1Blocks.startEquiv"
+      ]
+    },
+    {
+      "id": "OMA.H1Blocks.index_start",
+      "kind": "theorem",
+      "statement": "∀ {N : ℕ} (c : Composition N) (i : Fin c.length), c.index (OMA.H1Blocks.start c i) = i",
+      "deps": [
+        "OMA.H1Blocks.start"
+      ]
+    },
+    {
+      "id": "OMA.H1Blocks.mem_roots_iff",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (c : Composition n) (v : Fin n), v ∈ OMA.H1Blocks.roots c ↔ v.castSucc ∈ c.boundaries",
+      "deps": [
+        "OMA.H1Blocks.roots",
+        "OMA.H1Blocks.start",
+        "OMA.H1Blocks.start_val"
+      ]
+    },
+    {
+      "id": "OMA.H1Blocks.rootSetsEquiv",
+      "kind": "def",
+      "statement": "(n : ℕ) → Composition (n + 1) ≃ { S // 0 ∈ S }",
+      "deps": [
+        "OMA.H1Blocks.mem_roots_iff",
+        "OMA.H1Blocks.roots",
+        "OMA.H1Blocks.roots_zero"
+      ]
+    },
+    {
+      "id": "OMA.H1Blocks.roots",
+      "kind": "def",
+      "statement": "{N : ℕ} → Composition N → Finset (Fin N)",
+      "deps": [
+        "OMA.H1Blocks.start"
+      ]
+    },
+    {
+      "id": "OMA.H1Blocks.roots_card",
+      "kind": "theorem",
+      "statement": "∀ {N : ℕ} (c : Composition N), (OMA.H1Blocks.roots c).card = c.length",
+      "deps": [
+        "OMA.H1Blocks.roots",
+        "OMA.H1Blocks.start",
+        "OMA.H1Blocks.start_inj"
+      ]
+    },
+    {
+      "id": "OMA.H1Blocks.roots_zero",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (c : Composition (n + 1)), 0 ∈ OMA.H1Blocks.roots c",
+      "deps": [
+        "OMA.H1Blocks.roots",
+        "OMA.H1Blocks.start",
+        "OMA.H1Blocks.start_val"
+      ]
+    },
+    {
+      "id": "OMA.H1Blocks.start",
+      "kind": "def",
+      "statement": "{N : ℕ} → (c : Composition N) → Fin c.length → Fin N",
+      "deps": []
+    },
+    {
+      "id": "OMA.H1Blocks.startEquiv",
+      "kind": "def",
+      "statement": "{N : ℕ} → (c : Composition N) → Fin c.length ≃ ↥(OMA.H1Blocks.roots c)",
+      "deps": [
+        "OMA.H1Blocks.index_start",
+        "OMA.H1Blocks.roots",
+        "OMA.H1Blocks.start"
+      ]
+    },
+    {
+      "id": "OMA.H1Blocks.start_inj",
+      "kind": "theorem",
+      "statement": "∀ {N : ℕ} (c : Composition N), Function.Injective (OMA.H1Blocks.start c)",
+      "deps": [
+        "OMA.H1Blocks.index_start",
+        "OMA.H1Blocks.start"
+      ]
+    },
+    {
+      "id": "OMA.H1Blocks.start_le_iff",
+      "kind": "theorem",
+      "statement": "∀ {N : ℕ} (c : Composition N) (i : Fin c.length) (v : Fin N), OMA.H1Blocks.start c i ≤ v ↔ i ≤ c.index v",
+      "deps": [
+        "OMA.H1Blocks.start",
+        "OMA.H1Blocks.start_val"
+      ]
+    },
+    {
+      "id": "OMA.H1Blocks.start_val",
+      "kind": "theorem",
+      "statement": "∀ {N : ℕ} (c : Composition N) (i : Fin c.length), ↑(OMA.H1Blocks.start c i) = c.sizeUpTo ↑i",
+      "deps": [
+        "OMA.H1Blocks.start"
+      ]
+    },
+    {
+      "id": "OMA.H1Enumeration.coeff_pow_comps",
+      "kind": "theorem",
+      "statement": "∀ (U : PowerSeries ℚ),\n  (PowerSeries.coeff 0) U = 0 →\n    ∀ (k n : ℕ),\n      (PowerSeries.coeff n) (U ^ k) = ∑ c with c.length = k, (List.map (fun d => (PowerSeries.coeff d) U) c.blocks).prod",
+      "deps": [
+        "OMA.H1Enumeration.profileComp"
+      ]
+    },
+    {
+      "id": "OMA.H1Enumeration.coeff_subst_comps",
+      "kind": "theorem",
+      "statement": "∀ (T U : PowerSeries ℚ),\n  (PowerSeries.coeff 0) U = 0 →\n    ∀ (n : ℕ),\n      (PowerSeries.coeff n) (PowerSeries.subst U T) =\n        ∑ c, (PowerSeries.coeff c.length) T * (List.map (fun d => (PowerSeries.coeff d) U) c.blocks).prod",
+      "deps": [
+        "OMA.H1Enumeration.coeff_pow_comps"
+      ]
+    },
+    {
+      "id": "OMA.H1Enumeration.profileComp",
+      "kind": "def",
+      "statement": "{k n : ℕ} → (p : Fin k →₀ ℕ) → ∑ i, p i = n → (∀ (i : Fin k), 0 < p i) → Composition n",
+      "deps": []
+    },
+    {
+      "id": "OMA.H1Fixed.Fiber",
+      "kind": "def",
+      "statement": "{n : ℕ} → (S : Finset (Fin (n + 1))) → 0 ∈ S → Option ↥S → Type",
+      "deps": [
+        "OMA.H1Fixed.region"
+      ]
+    },
+    {
+      "id": "OMA.H1Fixed.FixedForest",
+      "kind": "def",
+      "statement": "{n : ℕ} → OMA.H1Fixed.RootSet n → Type",
+      "deps": [
+        "OMA.H1Fixed.RootSet"
+      ]
+    },
+    {
+      "id": "OMA.H1Fixed.Forest",
+      "kind": "def",
+      "statement": "ℕ → Type",
+      "deps": []
+    },
+    {
+      "id": "OMA.H1Fixed.Good",
+      "kind": "def",
+      "statement": "{n : ℕ} → {S : Finset (Fin (n + 1))} → {h0 : 0 ∈ S} → (i : Option ↥S) → SimpleGraph (OMA.H1Fixed.Fiber S h0 i) → Prop",
+      "deps": [
+        "OMA.H1Fixed.Fiber",
+        "OMA.H1Fixed.NC",
+        "OMA.H1Fixed.region"
+      ]
+    },
+    {
+      "id": "OMA.H1Fixed.NC",
+      "kind": "def",
+      "statement": "{V : Type u_1} → [LT V] → SimpleGraph V → Prop",
+      "deps": []
+    },
+    {
+      "id": "OMA.H1Fixed.RootSet",
+      "kind": "def",
+      "statement": "ℕ → Type",
+      "deps": []
+    },
+    {
+      "id": "OMA.H1Fixed.Tree",
+      "kind": "def",
+      "statement": "ℕ → Type",
+      "deps": []
+    },
+    {
+      "id": "OMA.H1Fixed.edges_in_regions",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (S : Finset (Fin (n + 1))) (h0 : 0 ∈ S) {G : SimpleGraph (Fin (n + 1))},\n  OMA.S_oeis_a054727.NonCrossing G →\n    (∀ (v : Fin (n + 1)), G.Reachable 0 v ↔ v ∈ S) →\n      ∀ ⦃u v : Fin (n + 1)⦄, G.Adj u v → OMA.H1Fixed.region S h0 u = OMA.H1Fixed.region S h0 v",
+      "deps": [
+        "OMA.A054727ForestGaps.SameCut",
+        "OMA.A054727ForestGaps.first_component_edge_partition",
+        "OMA.A054727ForestGaps.gapLabel",
+        "OMA.A054727ForestGaps.sameCut_iff_gapLabel_eq",
+        "OMA.H1Fixed.region"
+      ]
+    },
+    {
+      "id": "OMA.H1Fixed.fixedEquiv",
+      "kind": "def",
+      "statement": "{n : ℕ} →\n  (S : Finset (Fin (n + 1))) →\n    (h0 : 0 ∈ S) →\n      { G // G.IsAcyclic ∧ OMA.S_oeis_a054727.NonCrossing G ∧ ∀ (v : Fin (n + 1)), G.Reachable 0 v ↔ v ∈ S } ≃\n        ((i : Option ↥S) → { H // OMA.H1Fixed.Good i H })",
+      "deps": [
+        "A054727.acyclic_iff_fibers",
+        "A054727.fiberGraphsEquiv",
+        "A054727.glueFibers",
+        "A054727.induce_glueFibers",
+        "OMA.H1Fixed.Fiber",
+        "OMA.H1Fixed.Good",
+        "OMA.H1Fixed.NC",
+        "OMA.H1Fixed.edges_in_regions",
+        "OMA.H1Fixed.local_good",
+        "OMA.H1Fixed.nonCrossing_fibers",
+        "OMA.H1Fixed.reachable_fibers",
+        "OMA.H1Fixed.region"
+      ]
+    },
+    {
+      "id": "OMA.H1Fixed.fixedNumberedEquiv",
+      "kind": "def",
+      "statement": "{n : ℕ} →\n  (S : Finset (Fin (n + 1))) →\n    (h0 : 0 ∈ S) →\n      { G // G.IsAcyclic ∧ OMA.S_oeis_a054727.NonCrossing G ∧ ∀ (v : Fin (n + 1)), G.Reachable 0 v ↔ v ∈ S } ≃\n        { T // T.IsTree ∧ OMA.S_oeis_a054727.NonCrossing T } ×\n          ((s : ↥S) → { G // G.IsAcyclic ∧ OMA.S_oeis_a054727.NonCrossing G })",
+      "deps": [
+        "OMA.H1Fixed.Fiber",
+        "OMA.H1Fixed.Good",
+        "OMA.H1Fixed.fixedEquiv",
+        "OMA.H1Fixed.gapEquiv",
+        "OMA.H1Fixed.gapSet",
+        "OMA.H1Fixed.rootEquiv"
+      ]
+    },
+    {
+      "id": "OMA.H1Fixed.forest_sum_sets",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  Nat.card (OMA.H1Fixed.Forest (n + 1)) =\n    ∑ S, Nat.card (OMA.H1Fixed.Tree (↑S).card) * ∏ s, Nat.card (OMA.H1Fixed.Forest (OMA.H1Fixed.gapSet ↑S ⋯ s).card)",
+      "deps": [
+        "OMA.H1Fixed.FixedForest",
+        "OMA.H1Fixed.Forest",
+        "OMA.H1Fixed.RootSet",
+        "OMA.H1Fixed.Tree",
+        "OMA.H1Fixed.fixedNumberedEquiv",
+        "OMA.H1Fixed.gapSet",
+        "OMA.H1Fixed.splitRoot"
+      ]
+    },
+    {
+      "id": "OMA.H1Fixed.gapEquiv",
+      "kind": "def",
+      "statement": "{n : ℕ} →\n  (S : Finset (Fin (n + 1))) →\n    (h0 : 0 ∈ S) →\n      (s : ↥S) → { G // OMA.H1Fixed.Good (some s) G } ≃ { G // G.IsAcyclic ∧ OMA.S_oeis_a054727.NonCrossing G }",
+      "deps": [
+        "OMA.H1Fixed.Fiber",
+        "OMA.H1Fixed.Good",
+        "OMA.H1Fixed.NC",
+        "OMA.H1Fixed.gapOrder",
+        "OMA.H1Fixed.gapSet",
+        "OMA.H1Fixed.nc_comap",
+        "OMA.H1Fixed.nc_iff",
+        "OMA.H1Fixed.region",
+        "OMA.H1Fixed.relabel"
+      ]
+    },
+    {
+      "id": "OMA.H1Fixed.gapOrder",
+      "kind": "def",
+      "statement": "{n : ℕ} →\n  (S : Finset (Fin (n + 1))) →\n    (h0 : 0 ∈ S) → (s : ↥S) → Fin (OMA.H1Fixed.gapSet S h0 s).card ≃o OMA.H1Fixed.Fiber S h0 (some s)",
+      "deps": [
+        "OMA.H1Fixed.Fiber",
+        "OMA.H1Fixed.gapSet",
+        "OMA.H1Fixed.region",
+        "OMA.H1Fixed.region_some"
+      ]
+    },
+    {
+      "id": "OMA.H1Fixed.gapSet",
+      "kind": "def",
+      "statement": "{n : ℕ} → (S : Finset (Fin (n + 1))) → 0 ∈ S → ↥S → Finset (Fin (n + 1))",
+      "deps": [
+        "OMA.A054727ForestGaps.gapLabel"
+      ]
+    },
+    {
+      "id": "OMA.H1Fixed.local_connected",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {S : Finset (Fin (n + 1))} {h0 : 0 ∈ S} {G : SimpleGraph (Fin (n + 1))},\n  (∀ (v : Fin (n + 1)), G.Reachable 0 v ↔ v ∈ S) →\n    (SimpleGraph.induce {v | OMA.H1Fixed.region S h0 v = none} G).Connected",
+      "deps": [
+        "OMA.H1Fixed.region",
+        "OMA.H1Fixed.region_none"
+      ]
+    },
+    {
+      "id": "OMA.H1Fixed.local_good",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {S : Finset (Fin (n + 1))} {h0 : 0 ∈ S} {G : SimpleGraph (Fin (n + 1))},\n  G.IsAcyclic →\n    OMA.S_oeis_a054727.NonCrossing G →\n      (∀ (v : Fin (n + 1)), G.Reachable 0 v ↔ v ∈ S) →\n        ∀ (i : Option ↥S), OMA.H1Fixed.Good i (SimpleGraph.induce {v | OMA.H1Fixed.region S h0 v = i} G)",
+      "deps": [
+        "OMA.H1Fixed.Fiber",
+        "OMA.H1Fixed.Good",
+        "OMA.H1Fixed.NC",
+        "OMA.H1Fixed.local_connected",
+        "OMA.H1Fixed.nc_iff",
+        "OMA.H1Fixed.region"
+      ]
+    },
+    {
+      "id": "OMA.H1Fixed.mem_rootSetOf",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (G : SimpleGraph (Fin (n + 1))) (v : Fin (n + 1)), v ∈ ↑(OMA.H1Fixed.rootSetOf G) ↔ G.Reachable 0 v",
+      "deps": [
+        "OMA.H1Fixed.rootSetOf"
+      ]
+    },
+    {
+      "id": "OMA.H1Fixed.nc_comap",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {W : Type u_2} [inst : LinearOrder V] [inst_1 : LinearOrder W] (e : V ≃o W) (G : SimpleGraph W),\n  OMA.H1Fixed.NC (SimpleGraph.comap (⇑e) G) ↔ OMA.H1Fixed.NC G",
+      "deps": [
+        "OMA.H1Fixed.NC"
+      ]
+    },
+    {
+      "id": "OMA.H1Fixed.nc_iff",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} (G : SimpleGraph (Fin m)), OMA.H1Fixed.NC G ↔ OMA.S_oeis_a054727.NonCrossing G",
+      "deps": [
+        "OMA.H1Fixed.NC"
+      ]
+    },
+    {
+      "id": "OMA.H1Fixed.nonCrossing_fibers",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {S : Finset (Fin (n + 1))} {h0 : 0 ∈ S} {G : SimpleGraph (Fin (n + 1))},\n  (∀ ⦃u v : Fin (n + 1)⦄, G.Adj u v → OMA.H1Fixed.region S h0 u = OMA.H1Fixed.region S h0 v) →\n    (∀ (i : Option ↥S), OMA.H1Fixed.Good i (SimpleGraph.induce {v | OMA.H1Fixed.region S h0 v = i} G)) →\n      OMA.S_oeis_a054727.NonCrossing G",
+      "deps": [
+        "OMA.A054727ForestGaps.SameCut",
+        "OMA.A054727ForestGaps.gapLabel",
+        "OMA.A054727ForestGaps.nonCrossing_of_pieces",
+        "OMA.A054727ForestGaps.sameCut_iff_gapLabel_eq",
+        "OMA.H1Fixed.Fiber",
+        "OMA.H1Fixed.Good",
+        "OMA.H1Fixed.NC",
+        "OMA.H1Fixed.region",
+        "OMA.H1Fixed.region_none"
+      ]
+    },
+    {
+      "id": "OMA.H1Fixed.reachable_fibers",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {S : Finset (Fin (n + 1))} {h0 : 0 ∈ S} {G : SimpleGraph (Fin (n + 1))},\n  (∀ ⦃u v : Fin (n + 1)⦄, G.Adj u v → OMA.H1Fixed.region S h0 u = OMA.H1Fixed.region S h0 v) →\n    (SimpleGraph.induce {v | OMA.H1Fixed.region S h0 v = none} G).Connected →\n      ∀ (v : Fin (n + 1)), G.Reachable 0 v ↔ v ∈ S",
+      "deps": [
+        "A054727.walk_label",
+        "OMA.H1Fixed.region",
+        "OMA.H1Fixed.region_none"
+      ]
+    },
+    {
+      "id": "OMA.H1Fixed.region",
+      "kind": "def",
+      "statement": "{n : ℕ} → (S : Finset (Fin (n + 1))) → 0 ∈ S → Fin (n + 1) → Option ↥S",
+      "deps": [
+        "OMA.A054727ForestGaps.gapLabel"
+      ]
+    },
+    {
+      "id": "OMA.H1Fixed.region_none",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (S : Finset (Fin (n + 1))) (h0 : 0 ∈ S) {v : Fin (n + 1)}, OMA.H1Fixed.region S h0 v = none ↔ v ∈ S",
+      "deps": [
+        "OMA.A054727ForestGaps.gapLabel",
+        "OMA.H1Fixed.region"
+      ]
+    },
+    {
+      "id": "OMA.H1Fixed.region_some",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (S : Finset (Fin (n + 1))) (h0 : 0 ∈ S) {v : Fin (n + 1)} {s : ↥S},\n  OMA.H1Fixed.region S h0 v = some s ↔ v ∈ OMA.H1Fixed.gapSet S h0 s",
+      "deps": [
+        "OMA.A054727ForestGaps.gapLabel",
+        "OMA.H1Fixed.gapSet",
+        "OMA.H1Fixed.region"
+      ]
+    },
+    {
+      "id": "OMA.H1Fixed.relabel",
+      "kind": "def",
+      "statement": "{V : Type u_1} → {W : Type u_2} → V ≃ W → SimpleGraph W ≃ SimpleGraph V",
+      "deps": []
+    },
+    {
+      "id": "OMA.H1Fixed.rootEquiv",
+      "kind": "def",
+      "statement": "{n : ℕ} →\n  (S : Finset (Fin (n + 1))) →\n    (h0 : 0 ∈ S) → { G // OMA.H1Fixed.Good none G } ≃ { G // G.IsTree ∧ OMA.S_oeis_a054727.NonCrossing G }",
+      "deps": [
+        "OMA.H1Fixed.Fiber",
+        "OMA.H1Fixed.Good",
+        "OMA.H1Fixed.NC",
+        "OMA.H1Fixed.nc_comap",
+        "OMA.H1Fixed.nc_iff",
+        "OMA.H1Fixed.region",
+        "OMA.H1Fixed.relabel",
+        "OMA.H1Fixed.rootOrder"
+      ]
+    },
+    {
+      "id": "OMA.H1Fixed.rootOrder",
+      "kind": "def",
+      "statement": "{n : ℕ} → (S : Finset (Fin (n + 1))) → (h0 : 0 ∈ S) → Fin S.card ≃o OMA.H1Fixed.Fiber S h0 none",
+      "deps": [
+        "OMA.H1Fixed.Fiber",
+        "OMA.H1Fixed.region",
+        "OMA.H1Fixed.region_none"
+      ]
+    },
+    {
+      "id": "OMA.H1Fixed.rootSetOf",
+      "kind": "def",
+      "statement": "{n : ℕ} → SimpleGraph (Fin (n + 1)) → OMA.H1Fixed.RootSet n",
+      "deps": [
+        "OMA.H1Fixed.RootSet"
+      ]
+    },
+    {
+      "id": "OMA.H1Fixed.splitRoot",
+      "kind": "def",
+      "statement": "(n : ℕ) → OMA.H1Fixed.Forest (n + 1) ≃ (S : OMA.H1Fixed.RootSet n) × OMA.H1Fixed.FixedForest S",
+      "deps": [
+        "OMA.H1Fixed.FixedForest",
+        "OMA.H1Fixed.Forest",
+        "OMA.H1Fixed.RootSet",
+        "OMA.H1Fixed.mem_rootSetOf",
+        "OMA.H1Fixed.rootSetOf"
+      ]
+    },
+    {
+      "id": "OMA.H1Series.F",
+      "kind": "def",
+      "statement": "PowerSeries ℚ",
+      "deps": []
+    },
+    {
+      "id": "OMA.H1Series.T",
+      "kind": "def",
+      "statement": "PowerSeries ℚ",
+      "deps": [
+        "OMA.H1Fixed.Tree"
+      ]
+    },
+    {
+      "id": "OMA.H1Series.coeff_F",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), (PowerSeries.coeff m) OMA.H1Series.F = ↑(Nat.card (OMA.H1Fixed.Forest m))",
+      "deps": [
+        "OMA.H1Fixed.Forest",
+        "OMA.H1Series.F",
+        "OMA.H1Series.forest_zero"
+      ]
+    },
+    {
+      "id": "OMA.H1Series.coeff_T",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), 0 < m → (PowerSeries.coeff m) OMA.H1Series.T = ↑(Nat.card (OMA.H1Fixed.Tree m))",
+      "deps": [
+        "OMA.H1Fixed.Tree",
+        "OMA.H1Series.T"
+      ]
+    },
+    {
+      "id": "OMA.H1Series.coeff_XF",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), 0 < m → (PowerSeries.coeff m) (PowerSeries.X * OMA.H1Series.F) = ↑(Nat.card (OMA.H1Fixed.Forest (m - 1)))",
+      "deps": [
+        "OMA.H1Fixed.Forest",
+        "OMA.H1Series.F",
+        "OMA.H1Series.coeff_F"
+      ]
+    },
+    {
+      "id": "OMA.H1Series.forest_comps",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  Nat.card (OMA.H1Fixed.Forest (n + 1)) =\n    ∑ c, Nat.card (OMA.H1Fixed.Tree c.length) * ∏ i, Nat.card (OMA.H1Fixed.Forest (c.blocksFun i - 1))",
+      "deps": [
+        "OMA.H1Blocks.gap_card",
+        "OMA.H1Blocks.rootSetsEquiv",
+        "OMA.H1Blocks.roots",
+        "OMA.H1Blocks.roots_card",
+        "OMA.H1Blocks.roots_zero",
+        "OMA.H1Blocks.startEquiv",
+        "OMA.H1Fixed.Forest",
+        "OMA.H1Fixed.RootSet",
+        "OMA.H1Fixed.Tree",
+        "OMA.H1Fixed.forest_sum_sets",
+        "OMA.H1Fixed.gapSet"
+      ]
+    },
+    {
+      "id": "OMA.H1Series.forest_series",
+      "kind": "theorem",
+      "statement": "OMA.H1Series.F = 1 + PowerSeries.subst (PowerSeries.X * OMA.H1Series.F) OMA.H1Series.T",
+      "deps": [
+        "OMA.H1Enumeration.coeff_subst_comps",
+        "OMA.H1Fixed.Forest",
+        "OMA.H1Fixed.Tree",
+        "OMA.H1Series.F",
+        "OMA.H1Series.T",
+        "OMA.H1Series.coeff_F",
+        "OMA.H1Series.coeff_T",
+        "OMA.H1Series.coeff_XF",
+        "OMA.H1Series.forest_comps"
+      ]
+    },
+    {
+      "id": "OMA.H1Series.forest_zero",
+      "kind": "theorem",
+      "statement": "Nat.card (OMA.H1Fixed.Forest 0) = 1",
+      "deps": [
+        "OMA.H1Fixed.Forest"
+      ]
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  4 ≤ n →\n    -2 * (37 * ↑n - 80) * (↑n - 1) * (2 * ↑n - 1) * OMA.S_oeis_a054727.a n +\n            2 * (592 * ↑n ^ 3 - 3056 * ↑n ^ 2 + 5045 * ↑n - 2665) * OMA.S_oeis_a054727.a (n - 1) +\n          2 * (148 * ↑n ^ 3 - 986 * ↑n ^ 2 + 2021 * ↑n - 1255) * OMA.S_oeis_a054727.a (n - 2) -\n        5 * (↑n - 5) * (↑n - 2) * (37 * ↑n - 43) * OMA.S_oeis_a054727.a (n - 3) =\n      0",
+      "deps": [
+        "A054727H2.tree_series",
+        "OMA.A054727Recurrence.main",
+        "OMA.H1Series.forest_series"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCancelMonoid.toAddRightCancelMonoid",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommGroupWithOne.toAddGroupWithOne",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid.toAddCommSemigroup",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddCommMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.toAddCancelMonoid",
+    "AddGroup.toSubNegMonoid",
+    "AddGroup.toSubtractionMonoid",
+    "AddGroupWithOne",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddGroupWithOne.toIntCast",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoidHomClass.toAddHomClass",
+    "AddMonoidHomClass.toZeroHomClass",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddRightCancelMonoid.toAddRightCancelSemigroup",
+    "AddRightCancelSemigroup.toIsRightCancelAdd",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "AlgHom",
+    "AlgHom.algHomClass",
+    "AlgHom.funLike",
+    "AlgHomClass.toRingHomClass",
+    "Algebra",
+    "Algebra.id",
+    "Algebra.toSMul",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.false",
+    "Bool.true",
+    "BooleanAlgebra.toBot",
+    "Bot.bot",
+    "CharP.cast_eq_zero",
+    "CharP.ofCharZero",
+    "Classical.byContradiction",
+    "Classical.not_forall",
+    "Classical.propDecidable",
+    "CommGroupWithZero.toCommMonoidWithZero",
+    "CommMonoid.toMonoid",
+    "CommMonoidWithZero.toMonoidWithZero",
+    "CommRing",
+    "CommRing.toCommSemiring",
+    "CommRing.toNonAssocCommRing",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemiring.toCommMonoid",
+    "CommSemiring.toSemiring",
+    "CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra",
+    "CompleteBooleanAlgebra.toBooleanAlgebra",
+    "CompleteBooleanAlgebra.toCompleteLattice",
+    "CompleteLattice.toConditionallyCompleteLattice",
+    "Composition",
+    "Composition.blocks",
+    "Composition.blocksFun",
+    "Composition.boundaries",
+    "Composition.boundary",
+    "Composition.boundary_last",
+    "Composition.embedding",
+    "Composition.embedding_comp_inv",
+    "Composition.ext",
+    "Composition.index",
+    "Composition.index_embedding",
+    "Composition.invEmbedding",
+    "Composition.length",
+    "Composition.length_le",
+    "Composition.length_pos_iff",
+    "Composition.lt_sizeUpTo_index_succ",
+    "Composition.mk",
+    "Composition.monotone_sizeUpTo",
+    "Composition.ofFn_blocksFun",
+    "Composition.one_le_blocksFun",
+    "Composition.sizeUpTo",
+    "Composition.sizeUpTo_index_le",
+    "Composition.sizeUpTo_zero",
+    "Composition.sum_blocksFun",
+    "Composition.toCompositionAsSet",
+    "CompositionAsSet",
+    "CompositionAsSet.boundaries",
+    "CompositionAsSet.ext",
+    "CompositionAsSet.getLast_mem",
+    "CompositionAsSet.mk",
+    "CompositionAsSet.toComposition",
+    "CompositionAsSet.toComposition_boundaries",
+    "ConditionallyCompleteLattice.toLattice",
+    "DFunLike.coe",
+    "DFunLike.ext'",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "DecidableEq",
+    "DecidablePred",
+    "Derivation",
+    "Derivation.instAddMonoidHomClass",
+    "Derivation.instFunLike",
+    "Derivation.leibniz",
+    "Derivation.map_natCast",
+    "Derivation.map_one_eq_zero",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DistribMulAction.toDistribSMul",
+    "DistribMulActionSemiHomClass.toAddMonoidHomClass",
+    "DistribSMul.toSMulZeroClass",
+    "DivisionRing.toRing",
+    "Eq",
+    "Eq.casesOn",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Equiv",
+    "Equiv.apply_eq_iff_eq",
+    "Equiv.injective",
+    "Equiv.instEquivLike",
+    "Equiv.invFun",
+    "Equiv.left_inv",
+    "Equiv.mk",
+    "Equiv.ofBijective",
+    "Equiv.piCongrRight",
+    "Equiv.piOptionEquivProd",
+    "Equiv.prodCongr",
+    "Equiv.prod_comp",
+    "Equiv.self_comp_symm",
+    "Equiv.subtypeEquiv",
+    "Equiv.sum_comp",
+    "Equiv.surjective",
+    "Equiv.symm",
+    "Equiv.symm_comp_self",
+    "Equiv.toFun",
+    "Equiv.trans",
+    "EquivLike.toFunLike",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Fin",
+    "Fin.castSucc",
+    "Fin.castSuccEmb",
+    "Fin.castSucc_inj._simp_1",
+    "Fin.castSucc_ne_last",
+    "Fin.castSucc_ne_last._simp_1",
+    "Fin.decLe",
+    "Fin.decLt",
+    "Fin.elim0",
+    "Fin.exists_castSucc_eq",
+    "Fin.ext",
+    "Fin.ext_iff",
+    "Fin.fintype",
+    "Fin.instInhabited",
+    "Fin.instLinearOrder",
+    "Fin.instNontrivial",
+    "Fin.instOfNat",
+    "Fin.instPartialOrder",
+    "Fin.isLt",
+    "Fin.last",
+    "Fin.lastCases",
+    "Fin.mk",
+    "Fin.mk.congr_simp",
+    "Fin.not_lt_zero",
+    "Fin.pos_iff_ne_zero",
+    "Fin.prod_ofFn",
+    "Fin.subsingleton_one",
+    "Fin.subsingleton_zero",
+    "Fin.succ",
+    "Fin.sum_ofFn",
+    "Fin.val",
+    "Fin.val_add_one_le_of_lt",
+    "Fin.val_congr",
+    "Fin.val_le_of_le",
+    "Fin.zero_le",
+    "Finite",
+    "Finite.instProd",
+    "Finite.of_fintype",
+    "Finset",
+    "Finset.HasAntidiagonal.antidiagonal",
+    "Finset.HasAntidiagonal.mem_antidiagonal",
+    "Finset.Nat.instHasAntidiagonal",
+    "Finset.Nonempty",
+    "Finset.Subtype.fintype",
+    "Finset.card",
+    "Finset.card_erase_of_mem",
+    "Finset.card_image_of_injective",
+    "Finset.decidableMem",
+    "Finset.erase",
+    "Finset.ext",
+    "Finset.filter",
+    "Finset.filter_congr",
+    "Finset.filter_subset",
+    "Finset.finsuppAntidiag",
+    "Finset.fintype",
+    "Finset.image",
+    "Finset.instInsert",
+    "Finset.instPartialOrder",
+    "Finset.instSetLike",
+    "Finset.le_max'",
+    "Finset.map",
+    "Finset.max'",
+    "Finset.max'_mem",
+    "Finset.mem_erase._simp_1",
+    "Finset.mem_filter",
+    "Finset.mem_filter._simp_1",
+    "Finset.mem_finsuppAntidiag",
+    "Finset.mem_image",
+    "Finset.mem_image_of_mem",
+    "Finset.mem_insert._simp_1",
+    "Finset.mem_insert_of_mem",
+    "Finset.mem_insert_self",
+    "Finset.mem_map",
+    "Finset.mem_map._simp_1",
+    "Finset.mem_range",
+    "Finset.mem_univ",
+    "Finset.mem_univ._simp_1",
+    "Finset.mul_sum",
+    "Finset.orderIsoOfFin",
+    "Finset.prod",
+    "Finset.prod_congr",
+    "Finset.prod_const",
+    "Finset.prod_eq_zero",
+    "Finset.prod_natCast",
+    "Finset.range",
+    "Finset.subset_univ",
+    "Finset.sum",
+    "Finset.sum_bij",
+    "Finset.sum_coe_sort",
+    "Finset.sum_congr",
+    "Finset.sum_eq_zero",
+    "Finset.sum_fiberwise_of_maps_to",
+    "Finset.sum_mul",
+    "Finset.sum_subset",
+    "Finset.univ",
+    "Finsupp",
+    "Finsupp.equivFunOnFinite",
+    "Finsupp.instFunLike",
+    "Finsupp.support",
+    "Fintype",
+    "Fintype.card",
+    "Fintype.card_congr",
+    "Fintype.card_fin",
+    "Fintype.card_prod",
+    "Fintype.card_sigma",
+    "Fintype.ofFinite",
+    "Function.Embedding",
+    "Function.Embedding.injective",
+    "Function.Embedding.mk",
+    "Function.Embedding.mk.congr_simp",
+    "Function.Embedding.subtype",
+    "Function.Embedding.sym2Map",
+    "Function.Injective",
+    "Function.Surjective",
+    "Function.comp",
+    "Function.instFunLikeEmbedding",
+    "Function.notMem_support",
+    "Function.support",
+    "GT.gt",
+    "HAdd.hAdd",
+    "HEq",
+    "HEq.refl",
+    "HMul",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSMul.hSMul",
+    "HSub.hSub",
+    "HasDistribNeg.toInvolutiveNeg",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.of_eq",
+    "Iff.rfl",
+    "Iff.symm",
+    "Iff.trans",
+    "Insert.insert",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.cast",
+    "Int.cast_add._simp_1",
+    "Int.cast_inj._simp_1",
+    "Int.cast_mul",
+    "Int.cast_mul._simp_1",
+    "Int.cast_natCast",
+    "Int.cast_negSucc._simp_1",
+    "Int.cast_ofNat",
+    "Int.cast_sub._simp_1",
+    "Int.cast_subNatNat._simp_1",
+    "Int.cast_zero",
+    "Int.instAdd",
+    "Int.instCharZero",
+    "Int.instCommRing",
+    "Int.instLEInt",
+    "Int.instMonoid",
+    "Int.instMul",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSemiring",
+    "Int.instSub",
+    "Int.natCast_add",
+    "Int.natCast_nonneg",
+    "Int.negOfNat",
+    "Int.negSucc",
+    "Int.ofNat",
+    "Int.rawCast",
+    "Int.subNatNat",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "InvolutiveNeg.toNeg",
+    "IsEmpty.forall_iff._simp_1",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "LE.le",
+    "LE.le.trans",
+    "LE.le.trans_eq",
+    "LT",
+    "LT.lt",
+    "LT.lt.le",
+    "LT.lt.ne",
+    "LT.lt.not_ge",
+    "LT.lt.trans",
+    "Lattice.toSemilatticeInf",
+    "Lattice.toSemilatticeSup",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.and_not_or_not_and_of_not_iff",
+    "Lean.Omega.Decidable.or_not_not_of_not_and",
+    "Lean.Omega.Fin.le_of_not_lt",
+    "Lean.Omega.Fin.lt_of_not_le",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "LinearMap",
+    "LinearMap.instFunLike",
+    "LinearMap.semilinearMapClass",
+    "LinearOrder",
+    "LinearOrder.toPartialOrder",
+    "List",
+    "List.cons",
+    "List.instMembership",
+    "List.length",
+    "List.length_ofFn",
+    "List.map",
+    "List.map_ofFn",
+    "List.mem_ofFn._simp_1",
+    "List.nil",
+    "List.ofFn",
+    "List.ofFn_inj",
+    "List.prod",
+    "List.sum",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.instAtLeastTwo",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_eq_false",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_natCast",
+    "Mathlib.Meta.NormNum.isNat_natSub",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Tactic.Contrapose.contrapose₁",
+    "Mathlib.Tactic.LinearCombination.add_eq_eq",
+    "Mathlib.Tactic.LinearCombination.eq_of_eq",
+    "Mathlib.Tactic.LinearCombination.eq_rearrange",
+    "Mathlib.Tactic.LinearCombination.mul_const_eq",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.coeff_one",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_bit0",
+    "Mathlib.Tactic.Ring.Common.pow_bit1",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_nat",
+    "Mathlib.Tactic.Ring.Common.pow_one",
+    "Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Max.max",
+    "Membership.mem",
+    "Module.toDistribMulAction",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MonoidWithZero.toMulZeroOneClass",
+    "MonoidWithZeroHomClass.toMonoidHomClass",
+    "MonoidWithZeroHomClass.toZeroHomClass",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toMul",
+    "MulZeroClass.toZero",
+    "MulZeroClass.zero_mul",
+    "MulZeroOneClass.toMulOneClass",
+    "MulZeroOneClass.toMulZeroClass",
+    "MvPowerSeries",
+    "MvPowerSeries.instAddCommGroup",
+    "MvPowerSeries.instAddCommMonoid",
+    "MvPowerSeries.instAddGroup",
+    "MvPowerSeries.instAddMonoid",
+    "MvPowerSeries.instAddMonoidWithOne",
+    "MvPowerSeries.instAlgebra",
+    "MvPowerSeries.instCommRing",
+    "MvPowerSeries.instCommSemiring",
+    "MvPowerSeries.instModule",
+    "MvPowerSeries.instMul",
+    "MvPowerSeries.instOne",
+    "MvPowerSeries.instSemiring",
+    "MvPowerSeries.instZero",
+    "NPow.toPow",
+    "Nat",
+    "Nat.AtLeastTwo",
+    "Nat.add_eq_zero_iff._simp_1",
+    "Nat.add_left_cancel",
+    "Nat.card",
+    "Nat.card_congr",
+    "Nat.card_eq_fintype_card",
+    "Nat.card_fin",
+    "Nat.card_pi",
+    "Nat.card_prod",
+    "Nat.card_sigma",
+    "Nat.card_unique",
+    "Nat.casesAuxOn",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_inj._simp_1",
+    "Nat.cast_mul",
+    "Nat.cast_mul._simp_1",
+    "Nat.cast_one",
+    "Nat.cast_pow._simp_1",
+    "Nat.cast_sub",
+    "Nat.cast_sum",
+    "Nat.cast_sum._simp_1",
+    "Nat.cast_zero",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableForallFin",
+    "Nat.exists_eq_succ_of_ne_zero",
+    "Nat.instAddCancelCommMonoid",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCharZero",
+    "Nat.instCommMonoid",
+    "Nat.instCommSemiring",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instLinearOrder",
+    "Nat.instMonoid",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instOne",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemigroup",
+    "Nat.le_of_not_lt",
+    "Nat.le_zero",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.lt_succ_of_le",
+    "Nat.ne_of_gt",
+    "Nat.rawCast",
+    "Nat.right_eq_add._simp_1",
+    "Nat.succ",
+    "Nat.succ_le_of_lt",
+    "Nat.succ_ne_zero",
+    "Nat.succ_pos",
+    "Nat.zero_add",
+    "Nat.zero_le",
+    "Ne",
+    "Ne.symm",
+    "NeZero",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocCommRing.toNonAssocRing",
+    "NonAssocRing.toAddCommGroupWithOne",
+    "NonAssocRing.toNonUnitalNonAssocRing",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toMulZeroOneClass",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocRing.toHasDistribNeg",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toAddCommMonoid",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "NonUnitalRingHomClass.toMulHomClass",
+    "Nonempty",
+    "Nonempty.casesOn",
+    "Nonempty.intro",
+    "Nonempty.map",
+    "NormMulClass.toNoZeroDivisors",
+    "NormedCommRing.toNormedRing",
+    "NormedDivisionRing.toNormMulClass",
+    "NormedField.toNormedCommRing",
+    "NormedField.toNormedDivisionRing",
+    "Not",
+    "OMA.S_oeis_a054727.NonCrossing",
+    "OMA.S_oeis_a054727.a",
+    "OfNat.ofNat",
+    "One.toOfNat1",
+    "Option",
+    "Option.ctorIdx",
+    "Option.none",
+    "Option.some",
+    "Option.some.injEq",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.imp",
+    "Or.inl",
+    "Or.inr",
+    "Or.resolve_left",
+    "OrderEmbedding",
+    "OrderIso",
+    "OrderIso.apply_symm_apply",
+    "OrderIso.setCongr",
+    "OrderIso.strictMono",
+    "OrderIso.symm",
+    "OrderIso.trans",
+    "PartialOrder.toPreorder",
+    "PowerSeries",
+    "PowerSeries.HasSubst",
+    "PowerSeries.HasSubst.of_constantCoeff_zero'",
+    "PowerSeries.X",
+    "PowerSeries.X_pow_mul_cancel",
+    "PowerSeries.coe_substAlgHom",
+    "PowerSeries.coeff",
+    "PowerSeries.coeff_C",
+    "PowerSeries.coeff_C_mul",
+    "PowerSeries.coeff_X",
+    "PowerSeries.coeff_X_pow_mul'",
+    "PowerSeries.coeff_derivative",
+    "PowerSeries.coeff_mk",
+    "PowerSeries.coeff_mul",
+    "PowerSeries.coeff_one",
+    "PowerSeries.coeff_prod",
+    "PowerSeries.coeff_subst'",
+    "PowerSeries.coeff_succ_X_mul",
+    "PowerSeries.coeff_zero_eq_constantCoeff",
+    "PowerSeries.coeff_zero_eq_constantCoeff_apply",
+    "PowerSeries.constantCoeff",
+    "PowerSeries.constantCoeff_X",
+    "PowerSeries.derivative",
+    "PowerSeries.derivative_X",
+    "PowerSeries.derivative_pow",
+    "PowerSeries.ext",
+    "PowerSeries.instNoZeroDivisors",
+    "PowerSeries.mk",
+    "PowerSeries.subst",
+    "PowerSeries.substAlgHom",
+    "PowerSeries.subst_X",
+    "PowerSeries.subst_add",
+    "PowerSeries.subst_mul",
+    "PowerSeries.subst_pow",
+    "PowerSeries.subst_sub",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.casesOn",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.snd",
+    "Quot.finite",
+    "Rat",
+    "Rat.addCommGroup",
+    "Rat.addCommMonoid",
+    "Rat.addCommSemigroup",
+    "Rat.addGroup",
+    "Rat.addLeftCancelSemigroup",
+    "Rat.addMonoid",
+    "Rat.commGroupWithZero",
+    "Rat.commMonoid",
+    "Rat.commRing",
+    "Rat.commSemiring",
+    "Rat.instAdd",
+    "Rat.instAddLeftMono",
+    "Rat.instCharZero",
+    "Rat.instDivisionRing",
+    "Rat.instIntCast",
+    "Rat.instMul",
+    "Rat.instNatCast",
+    "Rat.instNeg",
+    "Rat.instNormedField",
+    "Rat.instOfNat",
+    "Rat.instPartialOrder",
+    "Rat.instSub",
+    "Rat.linearOrder",
+    "Rat.monoid",
+    "Rat.natCast_eq_one_iff._simp_1",
+    "Rat.semiring",
+    "RelEmbedding",
+    "RelEmbedding.injective",
+    "RelEmbedding.instFunLike",
+    "RelEmbedding.toEmbedding",
+    "RelHom.instFunLike",
+    "RelHom.mk",
+    "RelIso.toEquiv",
+    "Relation.ReflTransGen",
+    "Relation.ReflTransGen.rec",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "RingHom",
+    "RingHom.id",
+    "RingHom.instFunLike",
+    "RingHom.instRingHomClass",
+    "RingHomClass.toAddMonoidHomClass",
+    "RingHomClass.toMonoidWithZeroHomClass",
+    "RingHomClass.toNonUnitalRingHomClass",
+    "SMulZeroClass.toSMul",
+    "Semigroup",
+    "Semigroup.toMul",
+    "SemilatticeInf.toPartialOrder",
+    "SemilatticeSup.toMax",
+    "SemilatticeSup.toPartialOrder",
+    "SemilinearMapClass.distribMulActionSemiHomClass",
+    "SemilinearMapClass.toAddHomClass",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toModule",
+    "Semiring.toMonoid",
+    "Semiring.toMonoidWithZero",
+    "Semiring.toNonAssocSemiring",
+    "Set",
+    "Set.Elem",
+    "Set.ext",
+    "Set.image",
+    "Set.instMembership",
+    "Set.instSingletonSet",
+    "Set.instUnion",
+    "Set.mem_singleton",
+    "Set.mem_singleton_iff",
+    "Set.ncard",
+    "Set.ncard_image_of_injective",
+    "Set.ncard_le_ncard",
+    "Set.ncard_singleton",
+    "Set.ncard_union_le",
+    "Set.ofPred",
+    "Set.toFinite",
+    "SetLike.coe",
+    "SetLike.instMembership",
+    "Sigma",
+    "Sigma.casesOn",
+    "Sigma.fst",
+    "Sigma.instFintype",
+    "Sigma.mk",
+    "Sigma.snd",
+    "SimpleGraph",
+    "SimpleGraph.Adj",
+    "SimpleGraph.Adj.ne",
+    "SimpleGraph.Adj.reachable",
+    "SimpleGraph.Adj.symm",
+    "SimpleGraph.Connected",
+    "SimpleGraph.Connected.card_vert_le_card_edgeSet_add_one",
+    "SimpleGraph.Connected.mk",
+    "SimpleGraph.Connected.nonempty",
+    "SimpleGraph.Connected.preconnected",
+    "SimpleGraph.Embedding.induce",
+    "SimpleGraph.Embedding.toHom",
+    "SimpleGraph.Hom",
+    "SimpleGraph.IsAcyclic",
+    "SimpleGraph.IsAcyclic.induce",
+    "SimpleGraph.IsAcyclic.of_comap",
+    "SimpleGraph.IsBridge",
+    "SimpleGraph.IsTree",
+    "SimpleGraph.IsTree.connected",
+    "SimpleGraph.IsTree.isAcyclic",
+    "SimpleGraph.IsTree.mk",
+    "SimpleGraph.IsTree.of_subsingleton",
+    "SimpleGraph.Iso.comap",
+    "SimpleGraph.Iso.isAcyclic_iff",
+    "SimpleGraph.Iso.isTree_iff",
+    "SimpleGraph.Preconnected.exists_adj_of_nontrivial",
+    "SimpleGraph.Reachable",
+    "SimpleGraph.Reachable.map",
+    "SimpleGraph.Reachable.rfl",
+    "SimpleGraph.Reachable.symm",
+    "SimpleGraph.Reachable.trans",
+    "SimpleGraph.Walk",
+    "SimpleGraph.Walk.IsCycle",
+    "SimpleGraph.Walk.IsCycle.of_map",
+    "SimpleGraph.Walk.end_mem_support",
+    "SimpleGraph.Walk.induce",
+    "SimpleGraph.Walk.map",
+    "SimpleGraph.Walk.map_induce",
+    "SimpleGraph.Walk.reachable",
+    "SimpleGraph.Walk.rec",
+    "SimpleGraph.Walk.start_mem_support",
+    "SimpleGraph.Walk.support",
+    "SimpleGraph.Walk.takeUntil",
+    "SimpleGraph.adj_comm",
+    "SimpleGraph.comap",
+    "SimpleGraph.comap_adj",
+    "SimpleGraph.comap_adj._simp_1",
+    "SimpleGraph.comap_id",
+    "SimpleGraph.completeAtomicBooleanAlgebra",
+    "SimpleGraph.connected_iff_exists_forall_reachable",
+    "SimpleGraph.deleteEdges",
+    "SimpleGraph.deleteEdges_adj",
+    "SimpleGraph.deleteEdges_le",
+    "SimpleGraph.edge",
+    "SimpleGraph.edgeSet",
+    "SimpleGraph.edgeSet_edge_subset",
+    "SimpleGraph.edgeSet_map",
+    "SimpleGraph.edgeSet_sup",
+    "SimpleGraph.edge_adj",
+    "SimpleGraph.ext",
+    "SimpleGraph.induce",
+    "SimpleGraph.instDecidableRelReachable",
+    "SimpleGraph.instFinite",
+    "SimpleGraph.instLE",
+    "SimpleGraph.instMax",
+    "SimpleGraph.irrefl._simp_1",
+    "SimpleGraph.isAcyclic_bot",
+    "SimpleGraph.isAcyclic_iff_forall_adj_isBridge",
+    "SimpleGraph.isTree_iff_connected_and_card",
+    "SimpleGraph.loopless",
+    "SimpleGraph.map",
+    "SimpleGraph.map_adj",
+    "SimpleGraph.map_adj_apply",
+    "SimpleGraph.mk",
+    "SimpleGraph.reachable_iff_reflTransGen",
+    "SimpleGraph.sup_adj",
+    "SimpleGraph.uniqueOfSubsingleton",
+    "Singleton.singleton",
+    "Std.Irrefl",
+    "Std.Irrefl.irrefl",
+    "Std.Irrefl.mk",
+    "Std.Symm",
+    "Std.Symm.mk",
+    "StrictMono",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toNeg",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "Subsingleton",
+    "Subsingleton.elim",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Subtype",
+    "Subtype.casesOn",
+    "Subtype.ext",
+    "Subtype.finite",
+    "Subtype.fintype",
+    "Subtype.instDecidableEq",
+    "Subtype.instLE",
+    "Subtype.instLT",
+    "Subtype.instLinearOrder",
+    "Subtype.mk",
+    "Subtype.partialOrder",
+    "Subtype.property",
+    "Subtype.val",
+    "Sym2",
+    "Sym2.Rel",
+    "Sym2.eq_iff",
+    "Sym2.instDecidableEq",
+    "Sym2.mk",
+    "Trans.trans",
+    "True",
+    "Union.union",
+    "Unique.instSubsingleton",
+    "Unit",
+    "Zero.ofOfNat0",
+    "Zero.toOfNat0",
+    "addRightReflectLE_of_addLeftReflectLE",
+    "add_assoc",
+    "add_tsub_cancel_right",
+    "add_zero",
+    "and_false",
+    "and_self",
+    "and_true",
+    "cast",
+    "compositionEquiv",
+    "compositionFintype",
+    "congr",
+    "congrArg",
+    "congrFun",
+    "congrFun'",
+    "contravariant_lt_of_covariant_le",
+    "dif_neg",
+    "dif_pos",
+    "dite",
+    "dite_cond_eq_false",
+    "dite_cond_eq_true",
+    "eq_false",
+    "eq_false'",
+    "eq_of_heq",
+    "eq_self",
+    "eq_true",
+    "exists_const._simp_1",
+    "exists_eq_right._simp_1",
+    "false_and",
+    "false_or",
+    "finsum",
+    "finsum_eq_sum_of_support_subset",
+    "forall_apply_eq_imp_iff._simp_1",
+    "forall_congr",
+    "forall_exists_index._simp_1",
+    "funext",
+    "id",
+    "if_false",
+    "if_neg",
+    "if_true",
+    "iff_self",
+    "implies_congr",
+    "inferInstance",
+    "instAddNat",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqFin",
+    "instDecidableEqNat",
+    "instDecidableEqRat",
+    "instDecidableFalse",
+    "instDecidableIff",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDecidableTrue",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instFintypeProd",
+    "instFintypeSimpleGraphOfDecidableEq",
+    "instFunLikeOrderEmbedding",
+    "instFunLikeOrderIso",
+    "instHAdd",
+    "instHMul",
+    "instHPow",
+    "instHSMul",
+    "instHSub",
+    "instIsEmptyFalse",
+    "instIsRightCancelAddOfAddRightReflectLE",
+    "instLEFin",
+    "instLENat",
+    "instLTFin",
+    "instLTNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instNeZeroNatHAdd_1",
+    "instNonemptyOfInhabited",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instSubNat",
+    "instSubsingletonSubtype_mathlib",
+    "instTransIff",
+    "isReduced_of_noZeroDivisors",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "le_antisymm",
+    "le_of_le_of_eq",
+    "le_refl",
+    "le_rfl",
+    "le_sup_left",
+    "le_sup_right",
+    "le_trans",
+    "lt_of_le_of_ne",
+    "lt_or_gt_of_ne",
+    "lt_trichotomy",
+    "map_add",
+    "map_mul",
+    "map_neg",
+    "map_pow",
+    "map_sub",
+    "map_zero",
+    "mt",
+    "mul_assoc",
+    "mul_eq_zero",
+    "mul_one",
+    "neg_eq_zero._simp_1",
+    "neg_mul",
+    "noConfusion_of_Nat",
+    "not_false_eq_true",
+    "not_le._simp_1",
+    "not_lt",
+    "not_lt._simp_1",
+    "not_lt_of_ge",
+    "not_or",
+    "not_or._simp_2",
+    "not_true_eq_false",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_ne_zero._simp_1",
+    "or_false",
+    "pow_ne_zero",
+    "pow_succ",
+    "propext",
+    "rfl",
+    "sq",
+    "sub_self",
+    "sub_zero",
+    "true_and",
+    "true_iff",
+    "true_or",
+    "zero_add",
+    "zero_pow",
+    "zero_sub"
+  ]
+}
