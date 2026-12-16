@@ -1,0 +1,27 @@
+{
+  "id": "oeis-a132616",
+  "upstream": {
+    "repo": "lefttosolve2/open-math-agents",
+    "commit": "13aec81bcfa563dd9349e04efb8b423c106ef72c"
+  },
+  "proofPath": "proofs/oeis-a132616.lean",
+  "statementPath": "statements/oeis-a132616.lean",
+  "verdict": {
+    "status": "confirmed",
+    "pr": 40664,
+    "reviewed": "2026-12-15",
+    "evidence": [
+      "https://oeis.org/A132616",
+      "https://oeis.org/A132615"
+    ],
+    "note": "A132616 is column 0 of Paul Hanna's triangle A132615, where row n+1 is row n of T^(2n-1) with a 1 appended; Benedict Irwin's 2016 conjecture describes a(n) by nested sums with upper bounds 1+2(n-2), i+2(n-3), ..., j+2, k. The Lean statement encodes T as a linear operator on vectors built row by row ('matrix', identity above the leading block, row n+1 = v_{n+1} + coordinate n of the (2n-1)-th iterate, with exponent 2*0-1 = 0 at n = 0, matching the docstring's remark that [1] is its own inverse), sets a(n) = T(n,0), and states a(n) = nested n 1, with nested reproducing exactly the displayed bounds (1+6, i+4, j+2, k for a(5)). My own Python construction of the triangle by matrix powers and of the nested sums both give 1, 1, 1, 6, 80, 1666, 47232, 1694704, 73552752, 3744491970, the entry's data. The proof is short: with G(k,m) = coordinate k of T^m e_0, it shows G(k+1, m) = Sum_{t<m} G(k, 2k-1+t) from lower-triangularity and inducts. No sorry, axiom or native_decide. The entry has no proof, the sequence is not in LeanOpenProblems-results or Adamczewski's OEIS Open (arXiv:2608.11941), and I found nothing else. No earlier proof found as of this review; corrections welcome."
+  },
+  "license": "Apache-2.0",
+  "fields": [
+    "Geometry"
+  ],
+  "attention": {
+    "fame": 24,
+    "source": "OEIS conjectures (not formalized)"
+  }
+}

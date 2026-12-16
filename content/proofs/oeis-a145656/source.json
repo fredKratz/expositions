@@ -1,0 +1,27 @@
+{
+  "id": "oeis-a145656",
+  "upstream": {
+    "repo": "lefttosolve2/open-math-agents",
+    "commit": "13aec81bcfa563dd9349e04efb8b423c106ef72c"
+  },
+  "proofPath": "proofs/oeis-a145656.lean",
+  "statementPath": "statements/oeis-a145656.lean",
+  "verdict": {
+    "status": "confirmed",
+    "pr": 41219,
+    "reviewed": "2026-12-15",
+    "evidence": [
+      "https://oeis.org/A145656",
+      "https://oeis.org/A068566"
+    ],
+    "note": "A145656 is the numerator of A[1,n](2) = Sum_{d=1..n-1} 2^(n-d)/d. The entry has two conjectures by Peter Bala: (2024) a(n) = numerator(2^n log 2 - 2^(n+1) Integral_0^1 x^(2n-1)/(1+x^2)^n dx), and (2025) a(n) is a multiple of A068566(n-1), the numerator of Sum_{k=1..n-1} 1/(k 2^k). The Lean statement defines both finite sums exactly (polynomialValue n and harmonicPart k, reindexed with d = i+1, matching the listed terms). It states (1) for every n >= 1 the real expression equals a rational whose reduced numerator equals that of polynomialValue n, and (2) for n >= 2, num(harmonicPart(n-1)) divides num(polynomialValue n). These are exactly the two conjectures. Both are easy: substituting u = x^2/(1+x^2) shows the integral equals (log 2 - harmonicPart(n-1))/2, so the expression is exactly 2^n harmonicPart(n-1) = polynomialValue n. Multiplying a reduced fraction N/D by 2^n gives a numerator N 2^n / gcd(2^n, D), which is a multiple of N. The proof carries out the calculus (moment recursion via an explicit antiderivative) and the divisibility, with no sorry or extra axioms. Routine short argument. Not in LeanOpenProblems-results or Adamczewski's OEIS Open list, and the entry records no proof. No earlier proof found as of this review; corrections welcome."
+  },
+  "license": "Apache-2.0",
+  "fields": [
+    "General Algebra"
+  ],
+  "attention": {
+    "fame": 24,
+    "source": "OEIS conjectures (not formalized)"
+  }
+}
