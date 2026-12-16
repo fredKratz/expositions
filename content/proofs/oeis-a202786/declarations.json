@@ -1,0 +1,3733 @@
+{
+  "proofId": "oeis-a202786",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.P_oeis_a202786.IsPoly",
+      "kind": "def",
+      "statement": "(k : ℕ) → ℕ → ((Fin k → ℕ) → ℚ) → Prop",
+      "deps": []
+    },
+    {
+      "id": "OMA.P_oeis_a202786.IsPoly.add",
+      "kind": "theorem",
+      "statement": "∀ {k d : ℕ} {f g : (Fin k → ℕ) → ℚ},\n  OMA.P_oeis_a202786.IsPoly k d f → OMA.P_oeis_a202786.IsPoly k d g → OMA.P_oeis_a202786.IsPoly k d fun x => f x + g x",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.IsPoly.comp_linear",
+      "kind": "theorem",
+      "statement": "∀ {k m d : ℕ} {f : (Fin m → ℕ) → ℚ},\n  OMA.P_oeis_a202786.IsPoly m d f →\n    ∀ (g : Fin m → (Fin k → ℕ) → ℕ),\n      (∀ (i : Fin m), OMA.P_oeis_a202786.IsPoly k 1 fun x => ↑(g i x)) →\n        OMA.P_oeis_a202786.IsPoly k d fun x => f fun i => g i x",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.eval_eval₂_C",
+        "OMA.P_oeis_a202786.totalDegree_eval₂_le_of_le_one"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.IsPoly.congr",
+      "kind": "theorem",
+      "statement": "∀ {k d : ℕ} {f g : (Fin k → ℕ) → ℚ},\n  OMA.P_oeis_a202786.IsPoly k d f → (∀ (x : Fin k → ℕ), f x = g x) → OMA.P_oeis_a202786.IsPoly k d g",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.IsPoly.const",
+      "kind": "theorem",
+      "statement": "∀ (k d : ℕ) (c : ℚ), OMA.P_oeis_a202786.IsPoly k d fun x => c",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.IsPoly.finset_sum",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} (s : Finset ι) {k d : ℕ} (f : ι → (Fin k → ℕ) → ℚ),\n  (∀ i ∈ s, OMA.P_oeis_a202786.IsPoly k d (f i)) → OMA.P_oeis_a202786.IsPoly k d fun x => ∑ i ∈ s, f i x",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.IsPoly.add",
+        "OMA.P_oeis_a202786.IsPoly.const"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.IsPoly.mono",
+      "kind": "theorem",
+      "statement": "∀ {k d₁ d₂ : ℕ} {f : (Fin k → ℕ) → ℚ}, OMA.P_oeis_a202786.IsPoly k d₁ f → d₁ ≤ d₂ → OMA.P_oeis_a202786.IsPoly k d₂ f",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.IsPoly.mul",
+      "kind": "theorem",
+      "statement": "∀ {k d₁ d₂ : ℕ} {f g : (Fin k → ℕ) → ℚ},\n  OMA.P_oeis_a202786.IsPoly k d₁ f →\n    OMA.P_oeis_a202786.IsPoly k d₂ g → OMA.P_oeis_a202786.IsPoly k (d₁ + d₂) fun x => f x * g x",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.IsPoly.neg",
+      "kind": "theorem",
+      "statement": "∀ {k d : ℕ} {f : (Fin k → ℕ) → ℚ}, OMA.P_oeis_a202786.IsPoly k d f → OMA.P_oeis_a202786.IsPoly k d fun x => -f x",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.IsPoly.smul",
+      "kind": "theorem",
+      "statement": "∀ {k d : ℕ} (c : ℚ) {f : (Fin k → ℕ) → ℚ},\n  OMA.P_oeis_a202786.IsPoly k d f → OMA.P_oeis_a202786.IsPoly k d fun x => c * f x",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.IsPoly.sub",
+      "kind": "theorem",
+      "statement": "∀ {k d : ℕ} {f g : (Fin k → ℕ) → ℚ},\n  OMA.P_oeis_a202786.IsPoly k d f → OMA.P_oeis_a202786.IsPoly k d g → OMA.P_oeis_a202786.IsPoly k d fun x => f x - g x",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.IsPoly.sum_Icc",
+      "kind": "theorem",
+      "statement": "∀ {k d : ℕ} {f : (Fin (k + 1) → ℕ) → ℚ},\n  OMA.P_oeis_a202786.IsPoly (k + 1) d f →\n    ∀ (L U : (Fin k → ℕ) → ℕ),\n      (OMA.P_oeis_a202786.IsPoly k 1 fun x => ↑(L x)) →\n        (OMA.P_oeis_a202786.IsPoly k 1 fun x => ↑(U x)) →\n          (∀ (x : Fin k → ℕ), L x ≤ U x + 1) →\n            OMA.P_oeis_a202786.IsPoly k (d + 1) fun x => ∑ t ∈ Finset.Icc (L x) (U x), f (Fin.cons t x)",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.IsPoly.add",
+        "OMA.P_oeis_a202786.IsPoly.comp_linear",
+        "OMA.P_oeis_a202786.IsPoly.congr",
+        "OMA.P_oeis_a202786.IsPoly.const",
+        "OMA.P_oeis_a202786.IsPoly.sub",
+        "OMA.P_oeis_a202786.IsPoly.sum_range",
+        "OMA.P_oeis_a202786.IsPoly.var"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.IsPoly.sum_range",
+      "kind": "theorem",
+      "statement": "∀ {k d : ℕ} {f : (Fin (k + 1) → ℕ) → ℚ},\n  OMA.P_oeis_a202786.IsPoly (k + 1) d f →\n    ∀ (M : (Fin k → ℕ) → ℕ),\n      (OMA.P_oeis_a202786.IsPoly k 1 fun x => ↑(M x)) →\n        OMA.P_oeis_a202786.IsPoly k (d + 1) fun x => ∑ t ∈ Finset.range (M x), f (Fin.cons t x)",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.IsPoly.congr",
+        "OMA.P_oeis_a202786.IsPoly.finset_sum",
+        "OMA.P_oeis_a202786.IsPoly.mono",
+        "OMA.P_oeis_a202786.IsPoly.mul",
+        "OMA.P_oeis_a202786.exists_faulhaber"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.IsPoly.var",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (i : Fin k), OMA.P_oeis_a202786.IsPoly k 1 fun x => ↑(x i)",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.IsPoly1_eq_of_eq_on_range",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ} {f g : ℕ → ℚ},\n  (OMA.P_oeis_a202786.IsPoly 1 d fun x => f (x 0)) →\n    (OMA.P_oeis_a202786.IsPoly 1 d fun x => g (x 0)) → (∀ n ≤ d, f n = g n) → ∀ (n : ℕ), f n = g n",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.IsPoly.sub"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.IsPoly2_eq_of_eq_on_square",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ} {f g : ℕ → ℕ → ℚ},\n  (OMA.P_oeis_a202786.IsPoly 2 d fun x => f (x 0) (x 1)) →\n    (OMA.P_oeis_a202786.IsPoly 2 d fun x => g (x 0) (x 1)) →\n      (∀ a ≤ d, ∀ b ≤ d, f a b = g a b) → ∀ (a b : ℕ), f a b = g a b",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.IsPoly.comp_linear",
+        "OMA.P_oeis_a202786.IsPoly.const",
+        "OMA.P_oeis_a202786.IsPoly.var",
+        "OMA.P_oeis_a202786.IsPoly1_eq_of_eq_on_range"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.IsPoly2_eq_of_eq_on_tri",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ} {f g : ℕ → ℕ → ℚ},\n  (OMA.P_oeis_a202786.IsPoly 2 d fun x => f (x 0) (x 1)) →\n    (OMA.P_oeis_a202786.IsPoly 2 d fun x => g (x 0) (x 1)) →\n      (∀ (a b : ℕ), a + b ≤ d → f a b = g a b) → ∀ (a b : ℕ), f a b = g a b",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.IsPoly.sub",
+        "OMA.P_oeis_a202786.eval_eval₂_C",
+        "OMA.P_oeis_a202786.totalDegree_eval₂_le_of_le_one"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.IsPolyOn",
+      "kind": "def",
+      "statement": "(k : ℕ) → ℕ → ((Fin k → ℕ) → Prop) → ((Fin k → ℕ) → ℚ) → Prop",
+      "deps": []
+    },
+    {
+      "id": "OMA.P_oeis_a202786.IsPolyOn.sum_Icc",
+      "kind": "theorem",
+      "statement": "∀ {k d : ℕ} {P : (Fin k → ℕ) → Prop} {f : (Fin (k + 1) → ℕ) → ℚ} (L U : (Fin k → ℕ) → ℕ),\n  OMA.P_oeis_a202786.IsPolyOn (k + 1) d\n      (fun y => (P fun i => y i.succ) ∧ (L fun i => y i.succ) ≤ y 0 ∧ y 0 ≤ U fun i => y i.succ) f →\n    (OMA.P_oeis_a202786.IsPolyOn k 1 P fun x => ↑(L x)) →\n      (OMA.P_oeis_a202786.IsPolyOn k 1 P fun x => ↑(U x)) →\n        (∀ (x : Fin k → ℕ), P x → L x ≤ U x + 1) →\n          OMA.P_oeis_a202786.IsPolyOn k (d + 1) P fun x => ∑ t ∈ Finset.Icc (L x) (U x), f (Fin.cons t x)",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPolyOn",
+        "OMA.P_oeis_a202786.eval_eval₂_C",
+        "OMA.P_oeis_a202786.exists_poly_sum_range",
+        "OMA.P_oeis_a202786.totalDegree_eval₂_le_of_le_one"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.N24",
+      "kind": "def",
+      "statement": "ℤ → ℤ → ℤ → ℤ → ℤ → ℤ",
+      "deps": [
+        "OMA.P_oeis_a202786.b3"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.N24Fast",
+      "kind": "def",
+      "statement": "ℤ → ℤ → ℤ → ℤ → ℤ → ℤ",
+      "deps": [
+        "OMA.P_oeis_a202786.b3"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.N24_eq_N24Fast",
+      "kind": "theorem",
+      "statement": "∀ (R0 d0 d1 d2 d3 : ℤ), OMA.P_oeis_a202786.N24 R0 d0 d1 d2 d3 = OMA.P_oeis_a202786.N24Fast R0 d0 d1 d2 d3",
+      "deps": [
+        "OMA.P_oeis_a202786.N24",
+        "OMA.P_oeis_a202786.N24Fast",
+        "OMA.P_oeis_a202786.b3"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.aExactNum",
+      "kind": "def",
+      "statement": "ℕ → ℤ",
+      "deps": [
+        "OMA.P_oeis_a202786.cExactNum",
+        "OMA.P_oeis_a202786.sumRangeInt"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.aExactNum_eq_rhsNum_small",
+      "kind": "theorem",
+      "statement": "∀ n ∈ Finset.range 25, OMA.P_oeis_a202786.aExactNum n = OMA.P_oeis_a202786.rhsNum n",
+      "deps": [
+        "OMA.P_oeis_a202786.aExactNum",
+        "OMA.P_oeis_a202786.rhsNum"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.a_eq_aExactNum",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), ↑(OMA.S_oeis_a202786.a n) = ↑(OMA.P_oeis_a202786.aExactNum n) / 1814400",
+      "deps": [
+        "OMA.P_oeis_a202786.aExactNum",
+        "OMA.P_oeis_a202786.a_eq_two_sum_sub_mid",
+        "OMA.P_oeis_a202786.cExactNum",
+        "OMA.P_oeis_a202786.c_count",
+        "OMA.P_oeis_a202786.c_count_eq_cExactNum",
+        "OMA.P_oeis_a202786.sumRangeInt",
+        "OMA.P_oeis_a202786.sumRangeInt_eq"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.a_eq_sum_c_count",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.S_oeis_a202786.a n = ∑ S ∈ Finset.range (4 * n + 1), OMA.P_oeis_a202786.c_count n S",
+      "deps": [
+        "OMA.P_oeis_a202786.c_count",
+        "OMA.P_oeis_a202786.finite_c_count"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.a_eq_two_sum_sub_mid",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  ↑(OMA.S_oeis_a202786.a n) =\n    2 * ∑ S ∈ Finset.range (2 * n + 1), ↑(OMA.P_oeis_a202786.c_count n S) - ↑(OMA.P_oeis_a202786.c_count n (2 * n))",
+      "deps": [
+        "OMA.P_oeis_a202786.a_eq_sum_c_count",
+        "OMA.P_oeis_a202786.c_count",
+        "OMA.P_oeis_a202786.c_count_symm"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.b3",
+      "kind": "def",
+      "statement": "ℤ → ℤ",
+      "deps": [
+        "OMA.P_oeis_a202786.p3"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.b3_eq_p3_of_ge_neg3",
+      "kind": "theorem",
+      "statement": "∀ {x : ℤ}, -3 ≤ x → OMA.P_oeis_a202786.b3 x = OMA.P_oeis_a202786.p3 x",
+      "deps": [
+        "OMA.P_oeis_a202786.b3",
+        "OMA.P_oeis_a202786.p3"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.box3Set",
+      "kind": "def",
+      "statement": "ℕ → ℕ → (ℕ → ℕ) → (ℕ → ℕ) → (ℕ → ℕ → ℕ) → (ℕ → ℕ → ℕ) → Finset (ℕ × ℕ × ℕ)",
+      "deps": []
+    },
+    {
+      "id": "OMA.P_oeis_a202786.cExactNum",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℤ",
+      "deps": [
+        "OMA.P_oeis_a202786.cSmoothNum",
+        "OMA.P_oeis_a202786.choose9Num",
+        "OMA.P_oeis_a202786.f0PolyInt"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.cSmoothNum",
+      "kind": "def",
+      "statement": "ℤ → ℤ → ℤ",
+      "deps": [
+        "OMA.P_oeis_a202786.f0PolyInt",
+        "OMA.P_oeis_a202786.f1PolyInt",
+        "OMA.P_oeis_a202786.f2BasePolyInt",
+        "OMA.P_oeis_a202786.f2SlopePolyInt",
+        "OMA.P_oeis_a202786.f3PolyInt"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.c_count",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.P_oeis_a202786.c_count_eq_cExactNum",
+      "kind": "theorem",
+      "statement": "∀ (n S : ℕ), S ≤ 2 * n → ↑(OMA.P_oeis_a202786.c_count n S) = ↑(OMA.P_oeis_a202786.cExactNum n S) / 1814400",
+      "deps": [
+        "OMA.P_oeis_a202786.cExactNum",
+        "OMA.P_oeis_a202786.cSmoothNum",
+        "OMA.P_oeis_a202786.c_count",
+        "OMA.P_oeis_a202786.c_count_le",
+        "OMA.P_oeis_a202786.c_count_mid_ie",
+        "OMA.P_oeis_a202786.choose9Num",
+        "OMA.P_oeis_a202786.choose9Num_eq",
+        "OMA.P_oeis_a202786.f0Fast",
+        "OMA.P_oeis_a202786.f0Fast_eq_poly",
+        "OMA.P_oeis_a202786.f0PolyInt",
+        "OMA.P_oeis_a202786.f1PolyInt",
+        "OMA.P_oeis_a202786.f2BasePolyInt",
+        "OMA.P_oeis_a202786.f2SlopePolyInt",
+        "OMA.P_oeis_a202786.f3PolyInt",
+        "OMA.P_oeis_a202786.matCount",
+        "OMA.P_oeis_a202786.matCount_f0_eq_f0Fast",
+        "OMA.P_oeis_a202786.matCount_f1_eq_poly",
+        "OMA.P_oeis_a202786.matCount_f2_eq_poly",
+        "OMA.P_oeis_a202786.matCount_f3_ge",
+        "OMA.P_oeis_a202786.matCount_f3_mid"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.c_count_le",
+      "kind": "theorem",
+      "statement": "∀ (n S : ℕ), S ≤ n → ↑(OMA.P_oeis_a202786.c_count n S) = ↑(OMA.P_oeis_a202786.f0PolyInt ↑S) / 11340",
+      "deps": [
+        "OMA.P_oeis_a202786.c_count",
+        "OMA.P_oeis_a202786.f0Fast",
+        "OMA.P_oeis_a202786.f0Fast_eq_poly",
+        "OMA.P_oeis_a202786.f0PolyInt",
+        "OMA.P_oeis_a202786.matCount",
+        "OMA.P_oeis_a202786.matCount_f0_eq_f0Fast"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.c_count_mid_ie",
+      "kind": "theorem",
+      "statement": "∀ (n S : ℕ),\n  n + 1 ≤ S →\n    S ≤ 2 * n →\n      ↑(OMA.P_oeis_a202786.c_count n S) =\n        ↑(OMA.P_oeis_a202786.matCount ![S, S, S, S] ![S, S, S, S]) -\n                16 * ↑(OMA.P_oeis_a202786.matCount ![S - n - 1, S, S, S] ![S - n - 1, S, S, S]) +\n              72 * ↑(OMA.P_oeis_a202786.matCount ![S - n - 1, S - n - 1, S, S] ![S - n - 1, S - n - 1, S, S]) -\n            96 *\n              ↑(OMA.P_oeis_a202786.matCount ![S - n - 1, S - n - 1, S - n - 1, S]\n                  ![S - n - 1, S - n - 1, S - n - 1, S]) +\n          24 *\n            ↑(OMA.P_oeis_a202786.matCount ![S - n - 1, S - n - 1, S - n - 1, S - n - 1]\n                ![S - n - 1, S - n - 1, S - n - 1, S - n - 1])",
+      "deps": [
+        "OMA.P_oeis_a202786.c_count",
+        "OMA.P_oeis_a202786.card_rooks_0",
+        "OMA.P_oeis_a202786.card_rooks_1",
+        "OMA.P_oeis_a202786.card_rooks_2",
+        "OMA.P_oeis_a202786.card_rooks_3",
+        "OMA.P_oeis_a202786.card_rooks_4",
+        "OMA.P_oeis_a202786.exists_perm_of_card",
+        "OMA.P_oeis_a202786.finite_matCount",
+        "OMA.P_oeis_a202786.instDecidablePredFinsetProdFinOfNatNatIsRook",
+        "OMA.P_oeis_a202786.isRook",
+        "OMA.P_oeis_a202786.matCount",
+        "OMA.P_oeis_a202786.matCount_perm",
+        "OMA.P_oeis_a202786.rkVec",
+        "OMA.P_oeis_a202786.rkVec_eq_0",
+        "OMA.P_oeis_a202786.rkVec_eq_1",
+        "OMA.P_oeis_a202786.rkVec_eq_2",
+        "OMA.P_oeis_a202786.rkVec_eq_3",
+        "OMA.P_oeis_a202786.rkVec_eq_4"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.c_count_symm",
+      "kind": "theorem",
+      "statement": "∀ (n S : ℕ), S ≤ 4 * n → OMA.P_oeis_a202786.c_count n (4 * n - S) = OMA.P_oeis_a202786.c_count n S",
+      "deps": [
+        "OMA.P_oeis_a202786.c_count"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.card_bounded_fin4",
+      "kind": "theorem",
+      "statement": "∀ (R0 : ℕ) (D : Fin 4 → ℕ),\n  ↑(Nat.card { u // (∀ (j : Fin 4), u j ≤ D j) ∧ ∑ j, u j = R0 }) =\n    OMA.P_oeis_a202786.N24 ↑R0 ↑(D 0) ↑(D 1) ↑(D 2) ↑(D 3)",
+      "deps": [
+        "OMA.P_oeis_a202786.N24",
+        "OMA.P_oeis_a202786.b3",
+        "OMA.P_oeis_a202786.card_fin4_sum_eq",
+        "OMA.P_oeis_a202786.p3",
+        "OMA.P_oeis_a202786.sum_neg_one_pow_powerset_int"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.card_fin4_sum_eq",
+      "kind": "theorem",
+      "statement": "∀ (t : ℕ), ↑(Nat.card { u // ∑ j, u j = t }) = OMA.P_oeis_a202786.p3 ↑t",
+      "deps": [
+        "OMA.P_oeis_a202786.p3"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.card_fin_sum_eq",
+      "kind": "theorem",
+      "statement": "∀ (m S : ℕ), {f ∈ Fintype.piFinset fun x => Finset.range (S + 1) | ∑ i, f i = S}.card = (S + m).choose m",
+      "deps": []
+    },
+    {
+      "id": "OMA.P_oeis_a202786.card_mat3_sum_lt",
+      "kind": "theorem",
+      "statement": "∀ (t : ℕ), Nat.card { Z // ∑ i, ∑ j, Z i j < t } = (t + 8).choose 9",
+      "deps": [
+        "OMA.P_oeis_a202786.card_fin_sum_eq"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.card_rooks_0",
+      "kind": "theorem",
+      "statement": "{T | OMA.P_oeis_a202786.isRook T ∧ T.card = 0}.card = 1",
+      "deps": [
+        "OMA.P_oeis_a202786.instDecidablePredFinsetProdFinOfNatNatIsRook",
+        "OMA.P_oeis_a202786.isRook"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.card_rooks_1",
+      "kind": "theorem",
+      "statement": "{T | OMA.P_oeis_a202786.isRook T ∧ T.card = 1}.card = 16",
+      "deps": [
+        "OMA.P_oeis_a202786.instDecidablePredFinsetProdFinOfNatNatIsRook",
+        "OMA.P_oeis_a202786.isRook"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.card_rooks_2",
+      "kind": "theorem",
+      "statement": "{T | OMA.P_oeis_a202786.isRook T ∧ T.card = 2}.card = 72",
+      "deps": [
+        "OMA.P_oeis_a202786.instDecidablePredFinsetProdFinOfNatNatIsRook",
+        "OMA.P_oeis_a202786.isRook"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.card_rooks_3",
+      "kind": "theorem",
+      "statement": "{T | OMA.P_oeis_a202786.isRook T ∧ T.card = 3}.card = 96",
+      "deps": [
+        "OMA.P_oeis_a202786.instDecidablePredFinsetProdFinOfNatNatIsRook",
+        "OMA.P_oeis_a202786.isRook"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.card_rooks_4",
+      "kind": "theorem",
+      "statement": "{T | OMA.P_oeis_a202786.isRook T ∧ T.card = 4}.card = 24",
+      "deps": [
+        "OMA.P_oeis_a202786.instDecidablePredFinsetProdFinOfNatNatIsRook",
+        "OMA.P_oeis_a202786.isRook"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.choose9Num",
+      "kind": "def",
+      "statement": "ℤ → ℤ",
+      "deps": []
+    },
+    {
+      "id": "OMA.P_oeis_a202786.choose9Num_eq",
+      "kind": "theorem",
+      "statement": "∀ (t : ℕ), ↑(OMA.P_oeis_a202786.choose9Num ↑t) = 1814400 * 96 * ↑((t + 8).choose 9)",
+      "deps": [
+        "OMA.P_oeis_a202786.choose9Num"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.eval_eval₂_C",
+      "kind": "theorem",
+      "statement": "∀ {σ : Type u_1} {τ : Type u_2} (q : σ → MvPolynomial τ ℚ) (v : τ → ℚ) (p : MvPolynomial σ ℚ),\n  (MvPolynomial.eval v) (MvPolynomial.eval₂ MvPolynomial.C q p) =\n    (MvPolynomial.eval fun i => (MvPolynomial.eval v) (q i)) p",
+      "deps": []
+    },
+    {
+      "id": "OMA.P_oeis_a202786.exists_faulhaber",
+      "kind": "theorem",
+      "statement": "∀ (r : ℕ), ∃ P, P.natDegree ≤ r + 1 ∧ ∀ (m : ℕ), ∑ t ∈ Finset.range m, ↑t ^ r = Polynomial.eval (↑m) P",
+      "deps": []
+    },
+    {
+      "id": "OMA.P_oeis_a202786.exists_perm_of_card",
+      "kind": "theorem",
+      "statement": "∀ (R : Finset (Fin 4)), ∃ σ, ∀ (i : Fin 4), σ i ∈ R ↔ ↑i < R.card",
+      "deps": []
+    },
+    {
+      "id": "OMA.P_oeis_a202786.exists_poly_sum_range",
+      "kind": "theorem",
+      "statement": "∀ {k d : ℕ} (p : MvPolynomial (Fin (k + 1)) ℚ),\n  p.totalDegree ≤ d →\n    ∀ (qM : MvPolynomial (Fin k) ℚ),\n      qM.totalDegree ≤ 1 →\n        ∃ r,\n          r.totalDegree ≤ d + 1 ∧\n            ∀ (x : Fin k → ℕ) (m : ℕ),\n              ↑m = (MvPolynomial.eval fun i => ↑(x i)) qM →\n                ∑ t ∈ Finset.range m, (MvPolynomial.eval fun i => ↑(Fin.cons t x i)) p =\n                  (MvPolynomial.eval fun i => ↑(x i)) r",
+      "deps": [
+        "OMA.P_oeis_a202786.exists_faulhaber"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.f0Box1",
+      "kind": "def",
+      "statement": "ℕ → Finset (ℕ × ℕ × ℕ)",
+      "deps": [
+        "OMA.P_oeis_a202786.box3Set"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.f0Box2",
+      "kind": "def",
+      "statement": "ℕ → Finset (ℕ × ℕ × ℕ)",
+      "deps": [
+        "OMA.P_oeis_a202786.box3Set"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.f0Box_disj",
+      "kind": "theorem",
+      "statement": "∀ (S : ℕ), Disjoint (OMA.P_oeis_a202786.f0Box1 S) (OMA.P_oeis_a202786.f0Box2 S)",
+      "deps": [
+        "OMA.P_oeis_a202786.box3Set",
+        "OMA.P_oeis_a202786.f0Box1",
+        "OMA.P_oeis_a202786.f0Box2",
+        "OMA.P_oeis_a202786.mem_box3Set"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.f0Dom",
+      "kind": "def",
+      "statement": "ℕ → Finset (ℕ × ℕ × ℕ)",
+      "deps": [
+        "OMA.P_oeis_a202786.f0Box1",
+        "OMA.P_oeis_a202786.f0Box2"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.f0Fast",
+      "kind": "def",
+      "statement": "ℕ → ℤ",
+      "deps": [
+        "OMA.P_oeis_a202786.f0Term",
+        "OMA.P_oeis_a202786.sumIccInt"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.f0Fast_eq_poly",
+      "kind": "theorem",
+      "statement": "∀ (S : ℕ), ↑(OMA.P_oeis_a202786.f0Fast S) = ↑(OMA.P_oeis_a202786.f0PolyInt ↑S) / 11340",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.IsPoly.add",
+        "OMA.P_oeis_a202786.IsPoly.congr",
+        "OMA.P_oeis_a202786.IsPoly.const",
+        "OMA.P_oeis_a202786.IsPoly.mono",
+        "OMA.P_oeis_a202786.IsPoly.mul",
+        "OMA.P_oeis_a202786.IsPoly.smul",
+        "OMA.P_oeis_a202786.IsPoly.var",
+        "OMA.P_oeis_a202786.IsPoly1_eq_of_eq_on_range",
+        "OMA.P_oeis_a202786.f0Fast",
+        "OMA.P_oeis_a202786.f0Fast_eq_poly_small",
+        "OMA.P_oeis_a202786.f0PolyInt",
+        "OMA.P_oeis_a202786.isPoly_f0Fast"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.f0Fast_eq_poly_small",
+      "kind": "theorem",
+      "statement": "∀ S ∈ Finset.range 10, 11340 * OMA.P_oeis_a202786.f0Fast S = OMA.P_oeis_a202786.f0PolyInt ↑S",
+      "deps": [
+        "OMA.P_oeis_a202786.f0Fast",
+        "OMA.P_oeis_a202786.f0PolyInt"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.f0Fast_eq_sum",
+      "kind": "theorem",
+      "statement": "∀ (S : ℕ), OMA.P_oeis_a202786.f0Fast S = ∑ p ∈ OMA.P_oeis_a202786.f0Dom S, OMA.P_oeis_a202786.f0Term S p.1 p.2.1 p.2.2",
+      "deps": [
+        "OMA.P_oeis_a202786.box3Set",
+        "OMA.P_oeis_a202786.f0Box1",
+        "OMA.P_oeis_a202786.f0Box2",
+        "OMA.P_oeis_a202786.f0Box_disj",
+        "OMA.P_oeis_a202786.f0Dom",
+        "OMA.P_oeis_a202786.f0Fast",
+        "OMA.P_oeis_a202786.f0Term",
+        "OMA.P_oeis_a202786.sumIccInt",
+        "OMA.P_oeis_a202786.sumIccInt_eq",
+        "OMA.P_oeis_a202786.sum_box3Set"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.f0PolyInt",
+      "kind": "def",
+      "statement": "ℤ → ℤ",
+      "deps": []
+    },
+    {
+      "id": "OMA.P_oeis_a202786.f0Term",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → ℤ",
+      "deps": [
+        "OMA.P_oeis_a202786.N24Fast"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.f0_perm_sum",
+      "kind": "theorem",
+      "statement": "∀ (S : ℕ) (σ : Equiv.Perm (Fin 4)) (g : (Fin 4 → ℕ) → ℚ),\n  ∑ p ∈ OMA.P_oeis_a202786.f0Dom S, g ![p.1, p.2.1, p.2.2, 2 * S - p.1 - p.2.1 - p.2.2] =\n    ∑ p ∈ OMA.P_oeis_a202786.f0Dom S, g fun j => ![p.1, p.2.1, p.2.2, 2 * S - p.1 - p.2.1 - p.2.2] (σ j)",
+      "deps": [
+        "OMA.P_oeis_a202786.f0Dom",
+        "OMA.P_oeis_a202786.mem_f0Dom"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.f1BotFast",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → ℕ → ℤ",
+      "deps": [
+        "OMA.P_oeis_a202786.p3"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.f1Bot_eq_N24Fast",
+      "kind": "theorem",
+      "statement": "∀ (A D a b c : ℕ),\n  (a, b, c) ∈ OMA.P_oeis_a202786.f1Dom A D →\n    OMA.P_oeis_a202786.N24Fast (2 * ↑A + ↑D) (↑A - ↑a) (2 * ↑A + ↑D - ↑b) (2 * ↑A + ↑D - ↑c) (↑a + ↑b + ↑c - ↑A) =\n      OMA.P_oeis_a202786.f1BotFast A D a b c",
+      "deps": [
+        "OMA.P_oeis_a202786.N24Fast",
+        "OMA.P_oeis_a202786.b3",
+        "OMA.P_oeis_a202786.b3_eq_p3_of_ge_neg3",
+        "OMA.P_oeis_a202786.f1BotFast",
+        "OMA.P_oeis_a202786.f1Dom",
+        "OMA.P_oeis_a202786.mem_f1Dom",
+        "OMA.P_oeis_a202786.p3"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.f1Box1",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Finset (ℕ × ℕ × ℕ)",
+      "deps": [
+        "OMA.P_oeis_a202786.box3Set"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.f1Box2",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Finset (ℕ × ℕ × ℕ)",
+      "deps": [
+        "OMA.P_oeis_a202786.box3Set"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.f1Box_disj",
+      "kind": "theorem",
+      "statement": "∀ (A D : ℕ), Disjoint (OMA.P_oeis_a202786.f1Box1 A D) (OMA.P_oeis_a202786.f1Box2 A D)",
+      "deps": [
+        "OMA.P_oeis_a202786.box3Set",
+        "OMA.P_oeis_a202786.f1Box1",
+        "OMA.P_oeis_a202786.f1Box2",
+        "OMA.P_oeis_a202786.mem_box3Set"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.f1Dom",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Finset (ℕ × ℕ × ℕ)",
+      "deps": [
+        "OMA.P_oeis_a202786.f1Box1",
+        "OMA.P_oeis_a202786.f1Box2"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.f1Fast",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℤ",
+      "deps": [
+        "OMA.P_oeis_a202786.f1BotFast",
+        "OMA.P_oeis_a202786.f1TopFast",
+        "OMA.P_oeis_a202786.sumIccInt"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.f1Fast_eq_poly_small",
+      "kind": "theorem",
+      "statement": "∀ A ∈ Finset.range 10,\n  ∀ D ∈ Finset.range (10 - A), 90720 * OMA.P_oeis_a202786.f1Fast A D = OMA.P_oeis_a202786.f1PolyInt ↑A ↑D",
+      "deps": [
+        "OMA.P_oeis_a202786.f1Fast",
+        "OMA.P_oeis_a202786.f1PolyInt"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.f1Fast_eq_sum",
+      "kind": "theorem",
+      "statement": "∀ (A D : ℕ),\n  OMA.P_oeis_a202786.f1Fast A D =\n    ∑ p ∈ OMA.P_oeis_a202786.f1Dom A D,\n      OMA.P_oeis_a202786.f1TopFast A D p.1 p.2.1 p.2.2 * OMA.P_oeis_a202786.f1BotFast A D p.1 p.2.1 p.2.2",
+      "deps": [
+        "OMA.P_oeis_a202786.box3Set",
+        "OMA.P_oeis_a202786.f1BotFast",
+        "OMA.P_oeis_a202786.f1Box1",
+        "OMA.P_oeis_a202786.f1Box2",
+        "OMA.P_oeis_a202786.f1Box_disj",
+        "OMA.P_oeis_a202786.f1Dom",
+        "OMA.P_oeis_a202786.f1Fast",
+        "OMA.P_oeis_a202786.f1TopFast",
+        "OMA.P_oeis_a202786.sumIccInt",
+        "OMA.P_oeis_a202786.sumIccInt_eq",
+        "OMA.P_oeis_a202786.sum_box3Set"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.f1PolyInt",
+      "kind": "def",
+      "statement": "ℤ → ℤ → ℤ",
+      "deps": []
+    },
+    {
+      "id": "OMA.P_oeis_a202786.f1TopFast",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → ℕ → ℤ",
+      "deps": [
+        "OMA.P_oeis_a202786.p3"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.f1TopFast_swap_bc",
+      "kind": "theorem",
+      "statement": "∀ (A D a b c : ℕ), ↑(OMA.P_oeis_a202786.f1TopFast A D a c b) = ↑(OMA.P_oeis_a202786.f1TopFast A D a b c)",
+      "deps": [
+        "OMA.P_oeis_a202786.f1TopFast",
+        "OMA.P_oeis_a202786.p3"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.f1TopFast_swap_cd",
+      "kind": "theorem",
+      "statement": "∀ (A D a b c : ℕ),\n  (a, b, c) ∈ OMA.P_oeis_a202786.f1Dom A D →\n    ↑(OMA.P_oeis_a202786.f1TopFast A D a b (3 * A + D - a - b - c)) = ↑(OMA.P_oeis_a202786.f1TopFast A D a b c)",
+      "deps": [
+        "OMA.P_oeis_a202786.f1Dom",
+        "OMA.P_oeis_a202786.f1TopFast",
+        "OMA.P_oeis_a202786.mem_f1Dom",
+        "OMA.P_oeis_a202786.p3"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.f1Top_eq_N24Fast",
+      "kind": "theorem",
+      "statement": "∀ (A D a b c : ℕ),\n  (a, b, c) ∈ OMA.P_oeis_a202786.f1Dom A D →\n    OMA.P_oeis_a202786.N24Fast (↑A) (↑a) (↑b) (↑c) (3 * ↑A + ↑D - ↑a - ↑b - ↑c) = OMA.P_oeis_a202786.f1TopFast A D a b c",
+      "deps": [
+        "OMA.P_oeis_a202786.N24Fast",
+        "OMA.P_oeis_a202786.b3",
+        "OMA.P_oeis_a202786.b3_eq_p3_of_ge_neg3",
+        "OMA.P_oeis_a202786.f1Dom",
+        "OMA.P_oeis_a202786.f1TopFast",
+        "OMA.P_oeis_a202786.mem_f1Dom",
+        "OMA.P_oeis_a202786.p3"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.f1_swap_bc",
+      "kind": "theorem",
+      "statement": "∀ (A D : ℕ) (g : ℕ → ℕ → ℕ → ℚ),\n  ∑ p ∈ OMA.P_oeis_a202786.f1Dom A D, g p.1 p.2.1 p.2.2 = ∑ p ∈ OMA.P_oeis_a202786.f1Dom A D, g p.1 p.2.2 p.2.1",
+      "deps": [
+        "OMA.P_oeis_a202786.f1Dom",
+        "OMA.P_oeis_a202786.mem_f1Dom"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.f1_swap_cd",
+      "kind": "theorem",
+      "statement": "∀ (A D : ℕ) (g : ℕ → ℕ → ℕ → ℚ),\n  ∑ p ∈ OMA.P_oeis_a202786.f1Dom A D, g p.1 p.2.1 p.2.2 =\n    ∑ p ∈ OMA.P_oeis_a202786.f1Dom A D, g p.1 p.2.1 (3 * A + D - p.1 - p.2.1 - p.2.2)",
+      "deps": [
+        "OMA.P_oeis_a202786.f1Dom",
+        "OMA.P_oeis_a202786.mem_f1Dom"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.f2BaseFast",
+      "kind": "def",
+      "statement": "ℕ → ℤ",
+      "deps": [
+        "OMA.P_oeis_a202786.f2Bot",
+        "OMA.P_oeis_a202786.f2Top",
+        "OMA.P_oeis_a202786.sumIccInt"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.f2BaseFast_eq_poly",
+      "kind": "theorem",
+      "statement": "∀ (A : ℕ), ↑(OMA.P_oeis_a202786.f2BaseFast A) = ↑(OMA.P_oeis_a202786.f2BasePolyInt ↑A) / 5040",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.IsPoly.add",
+        "OMA.P_oeis_a202786.IsPoly.congr",
+        "OMA.P_oeis_a202786.IsPoly.const",
+        "OMA.P_oeis_a202786.IsPoly.mono",
+        "OMA.P_oeis_a202786.IsPoly.mul",
+        "OMA.P_oeis_a202786.IsPoly.smul",
+        "OMA.P_oeis_a202786.IsPoly.var",
+        "OMA.P_oeis_a202786.IsPoly1_eq_of_eq_on_range",
+        "OMA.P_oeis_a202786.f2BaseFast",
+        "OMA.P_oeis_a202786.f2BaseFast_eq_poly_small",
+        "OMA.P_oeis_a202786.f2BasePolyInt",
+        "OMA.P_oeis_a202786.isPoly_f2BaseFast"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.f2BaseFast_eq_poly_small",
+      "kind": "theorem",
+      "statement": "∀ A ∈ Finset.range 10, 5040 * OMA.P_oeis_a202786.f2BaseFast A = OMA.P_oeis_a202786.f2BasePolyInt ↑A",
+      "deps": [
+        "OMA.P_oeis_a202786.f2BaseFast",
+        "OMA.P_oeis_a202786.f2BasePolyInt"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.f2BaseFast_eq_sum",
+      "kind": "theorem",
+      "statement": "∀ (A : ℕ),\n  OMA.P_oeis_a202786.f2BaseFast A =\n    ∑ p ∈ OMA.P_oeis_a202786.f2Dom A,\n      OMA.P_oeis_a202786.f2Top A p.1 p.2.1 p.2.2 * OMA.P_oeis_a202786.f2Bot A 0 p.1 p.2.1 p.2.2",
+      "deps": [
+        "OMA.P_oeis_a202786.box3Set",
+        "OMA.P_oeis_a202786.f2BaseFast",
+        "OMA.P_oeis_a202786.f2Bot",
+        "OMA.P_oeis_a202786.f2Dom",
+        "OMA.P_oeis_a202786.f2Top",
+        "OMA.P_oeis_a202786.sumIccInt",
+        "OMA.P_oeis_a202786.sumIccInt_eq",
+        "OMA.P_oeis_a202786.sum_box3Set"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.f2BasePolyInt",
+      "kind": "def",
+      "statement": "ℤ → ℤ",
+      "deps": []
+    },
+    {
+      "id": "OMA.P_oeis_a202786.f2Bot",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → ℕ → ℤ",
+      "deps": [
+        "OMA.P_oeis_a202786.N24Fast"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.f2Bot_eq_exp",
+      "kind": "theorem",
+      "statement": "∀ (A D a b c : ℕ),\n  (a, b, c) ∈ OMA.P_oeis_a202786.f2Dom A →\n    ↑(OMA.P_oeis_a202786.f2Bot A D a b c) =\n      (((↑(OMA.P_oeis_a202786.p3 (2 * ↑A + ↑D)) - ↑(OMA.P_oeis_a202786.p3 (↑A + ↑D + ↑a - 1)) -\n                      ↑(OMA.P_oeis_a202786.p3 (↑A + ↑D + ↑b - 1)) -\n                    ↑(OMA.P_oeis_a202786.p3 (↑c - 1)) -\n                  ↑(OMA.P_oeis_a202786.p3 (2 * ↑A - ↑a - ↑b - ↑c - 1)) +\n                ↑(OMA.P_oeis_a202786.p3 (↑D + ↑a + ↑b - 2)) +\n              if A ≤ a + c then ↑(OMA.P_oeis_a202786.p3 (↑a + ↑c - ↑A - 2)) else 0) +\n            if b + c ≤ A then ↑(OMA.P_oeis_a202786.p3 (↑A - 2 - ↑b - ↑c)) else 0) +\n          if A ≤ b + c then ↑(OMA.P_oeis_a202786.p3 (↑b + ↑c - ↑A - 2)) else 0) +\n        if a + c ≤ A then ↑(OMA.P_oeis_a202786.p3 (↑A - 2 - ↑a - ↑c)) else 0",
+      "deps": [
+        "OMA.P_oeis_a202786.N24Fast",
+        "OMA.P_oeis_a202786.b3",
+        "OMA.P_oeis_a202786.b3_eq_p3_of_ge_neg3",
+        "OMA.P_oeis_a202786.f2Bot",
+        "OMA.P_oeis_a202786.f2Dom",
+        "OMA.P_oeis_a202786.mem_f2Dom",
+        "OMA.P_oeis_a202786.p3"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.f2Bot_linear",
+      "kind": "theorem",
+      "statement": "∀ (A D a b c : ℕ),\n  (a, b, c) ∈ OMA.P_oeis_a202786.f2Dom A →\n    ↑(OMA.P_oeis_a202786.f2Bot A D a b c) = ↑(OMA.P_oeis_a202786.f2Bot A 0 a b c) + ↑D * ((↑A - ↑a + 1) * (↑A - ↑b + 1))",
+      "deps": [
+        "OMA.P_oeis_a202786.f2Bot",
+        "OMA.P_oeis_a202786.f2Bot_eq_exp",
+        "OMA.P_oeis_a202786.f2Dom",
+        "OMA.P_oeis_a202786.p3",
+        "OMA.P_oeis_a202786.p3_eq_rat"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.f2Dom",
+      "kind": "def",
+      "statement": "ℕ → Finset (ℕ × ℕ × ℕ)",
+      "deps": [
+        "OMA.P_oeis_a202786.box3Set"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.f2SlopeFast",
+      "kind": "def",
+      "statement": "ℕ → ℤ",
+      "deps": [
+        "OMA.P_oeis_a202786.f2Top",
+        "OMA.P_oeis_a202786.sumIccInt"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.f2SlopeFast_eq_poly",
+      "kind": "theorem",
+      "statement": "∀ (A : ℕ), ↑(OMA.P_oeis_a202786.f2SlopeFast A) = ↑(OMA.P_oeis_a202786.f2SlopePolyInt ↑A) / 5040",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.IsPoly.add",
+        "OMA.P_oeis_a202786.IsPoly.congr",
+        "OMA.P_oeis_a202786.IsPoly.const",
+        "OMA.P_oeis_a202786.IsPoly.mono",
+        "OMA.P_oeis_a202786.IsPoly.mul",
+        "OMA.P_oeis_a202786.IsPoly.smul",
+        "OMA.P_oeis_a202786.IsPoly.var",
+        "OMA.P_oeis_a202786.IsPoly1_eq_of_eq_on_range",
+        "OMA.P_oeis_a202786.f2SlopeFast",
+        "OMA.P_oeis_a202786.f2SlopeFast_eq_poly_small",
+        "OMA.P_oeis_a202786.f2SlopePolyInt",
+        "OMA.P_oeis_a202786.isPoly_f2SlopeFast"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.f2SlopeFast_eq_poly_small",
+      "kind": "theorem",
+      "statement": "∀ A ∈ Finset.range 10, 5040 * OMA.P_oeis_a202786.f2SlopeFast A = OMA.P_oeis_a202786.f2SlopePolyInt ↑A",
+      "deps": [
+        "OMA.P_oeis_a202786.f2SlopeFast",
+        "OMA.P_oeis_a202786.f2SlopePolyInt"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.f2SlopeFast_eq_sum",
+      "kind": "theorem",
+      "statement": "∀ (A : ℕ),\n  OMA.P_oeis_a202786.f2SlopeFast A =\n    ∑ p ∈ OMA.P_oeis_a202786.f2Dom A, OMA.P_oeis_a202786.f2Top A p.1 p.2.1 p.2.2 * ((↑A - ↑p.1 + 1) * (↑A - ↑p.2.1 + 1))",
+      "deps": [
+        "OMA.P_oeis_a202786.box3Set",
+        "OMA.P_oeis_a202786.f2Dom",
+        "OMA.P_oeis_a202786.f2SlopeFast",
+        "OMA.P_oeis_a202786.f2Top",
+        "OMA.P_oeis_a202786.sumIccInt",
+        "OMA.P_oeis_a202786.sumIccInt_eq",
+        "OMA.P_oeis_a202786.sum_box3Set"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.f2SlopePolyInt",
+      "kind": "def",
+      "statement": "ℤ → ℤ",
+      "deps": []
+    },
+    {
+      "id": "OMA.P_oeis_a202786.f2Top",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → ℤ",
+      "deps": [
+        "OMA.P_oeis_a202786.N24Fast"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.f2Top_eq_exp",
+      "kind": "theorem",
+      "statement": "∀ (A a b c : ℕ),\n  (a, b, c) ∈ OMA.P_oeis_a202786.f2Dom A →\n    ↑(OMA.P_oeis_a202786.f2Top A a b c) =\n      (((((((((↑(OMA.P_oeis_a202786.p3 ↑A) - ↑(OMA.P_oeis_a202786.p3 (↑A - 1 - ↑a)) -\n                            ↑(OMA.P_oeis_a202786.p3 (↑A - 1 - ↑b)) -\n                          if c ≤ A then ↑(OMA.P_oeis_a202786.p3 (↑A - 1 - ↑c)) else 0) -\n                        if A ≤ a + b + c then ↑(OMA.P_oeis_a202786.p3 (↑a + ↑b + ↑c - ↑A - 1)) else 0) +\n                      if a + b ≤ A then ↑(OMA.P_oeis_a202786.p3 (↑A - 2 - ↑a - ↑b)) else 0) +\n                    if A ≤ a + b then ↑(OMA.P_oeis_a202786.p3 (↑a + ↑b - ↑A - 2)) else 0) +\n                  if a + c ≤ A then ↑(OMA.P_oeis_a202786.p3 (↑A - 2 - ↑a - ↑c)) else 0) +\n                if A ≤ b + c then ↑(OMA.P_oeis_a202786.p3 (↑b + ↑c - ↑A - 2)) else 0) +\n              if b + c ≤ A then ↑(OMA.P_oeis_a202786.p3 (↑A - 2 - ↑b - ↑c)) else 0) +\n            if A ≤ a + c then ↑(OMA.P_oeis_a202786.p3 (↑a + ↑c - ↑A - 2)) else 0) -\n          if a + b + c ≤ A then ↑(OMA.P_oeis_a202786.p3 (↑A - 3 - ↑a - ↑b - ↑c)) else 0) -\n        if A ≤ c then ↑(OMA.P_oeis_a202786.p3 (↑c - ↑A - 3)) else 0",
+      "deps": [
+        "OMA.P_oeis_a202786.N24Fast",
+        "OMA.P_oeis_a202786.b3",
+        "OMA.P_oeis_a202786.b3_eq_p3_of_ge_neg3",
+        "OMA.P_oeis_a202786.f2Dom",
+        "OMA.P_oeis_a202786.f2Top",
+        "OMA.P_oeis_a202786.mem_f2Dom",
+        "OMA.P_oeis_a202786.p3"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.f2_swap_ab",
+      "kind": "theorem",
+      "statement": "∀ (A : ℕ) (g : ℕ → ℕ → ℕ → ℚ),\n  ∑ p ∈ OMA.P_oeis_a202786.f2Dom A, g p.1 p.2.1 p.2.2 = ∑ p ∈ OMA.P_oeis_a202786.f2Dom A, g p.2.1 p.1 p.2.2",
+      "deps": [
+        "OMA.P_oeis_a202786.f2Dom",
+        "OMA.P_oeis_a202786.mem_f2Dom"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.f2_swap_cd",
+      "kind": "theorem",
+      "statement": "∀ (A : ℕ) (g : ℕ → ℕ → ℕ → ℚ),\n  ∑ p ∈ OMA.P_oeis_a202786.f2Dom A, g p.1 p.2.1 p.2.2 =\n    ∑ p ∈ OMA.P_oeis_a202786.f2Dom A, g p.1 p.2.1 (2 * A - p.1 - p.2.1 - p.2.2)",
+      "deps": [
+        "OMA.P_oeis_a202786.f2Dom",
+        "OMA.P_oeis_a202786.mem_f2Dom"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.f3Box1",
+      "kind": "def",
+      "statement": "ℕ → Finset (ℕ × ℕ × ℕ)",
+      "deps": [
+        "OMA.P_oeis_a202786.box3Set"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.f3Box2",
+      "kind": "def",
+      "statement": "ℕ → Finset (ℕ × ℕ × ℕ)",
+      "deps": [
+        "OMA.P_oeis_a202786.box3Set"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.f3Box_disj",
+      "kind": "theorem",
+      "statement": "∀ (A : ℕ), Disjoint (OMA.P_oeis_a202786.f3Box1 A) (OMA.P_oeis_a202786.f3Box2 A)",
+      "deps": [
+        "OMA.P_oeis_a202786.box3Set",
+        "OMA.P_oeis_a202786.f3Box1",
+        "OMA.P_oeis_a202786.f3Box2",
+        "OMA.P_oeis_a202786.mem_box3Set"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.f3Dom",
+      "kind": "def",
+      "statement": "ℕ → Finset (ℕ × ℕ × ℕ)",
+      "deps": [
+        "OMA.P_oeis_a202786.f3Box1",
+        "OMA.P_oeis_a202786.f3Box2"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.f3Fast",
+      "kind": "def",
+      "statement": "ℕ → ℤ",
+      "deps": [
+        "OMA.P_oeis_a202786.f3Term",
+        "OMA.P_oeis_a202786.sumIccInt"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.f3Fast_eq_poly",
+      "kind": "theorem",
+      "statement": "∀ (A : ℕ), ↑(OMA.P_oeis_a202786.f3Fast A) = ↑(OMA.P_oeis_a202786.f3PolyInt ↑A) / 60480",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.IsPoly.add",
+        "OMA.P_oeis_a202786.IsPoly.congr",
+        "OMA.P_oeis_a202786.IsPoly.const",
+        "OMA.P_oeis_a202786.IsPoly.mono",
+        "OMA.P_oeis_a202786.IsPoly.mul",
+        "OMA.P_oeis_a202786.IsPoly.smul",
+        "OMA.P_oeis_a202786.IsPoly.var",
+        "OMA.P_oeis_a202786.IsPoly1_eq_of_eq_on_range",
+        "OMA.P_oeis_a202786.f3Fast",
+        "OMA.P_oeis_a202786.f3Fast_eq_poly_small",
+        "OMA.P_oeis_a202786.f3PolyInt",
+        "OMA.P_oeis_a202786.isPoly_f3Fast"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.f3Fast_eq_poly_small",
+      "kind": "theorem",
+      "statement": "∀ A ∈ Finset.range 10, 60480 * OMA.P_oeis_a202786.f3Fast A = OMA.P_oeis_a202786.f3PolyInt ↑A",
+      "deps": [
+        "OMA.P_oeis_a202786.f3Fast",
+        "OMA.P_oeis_a202786.f3PolyInt"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.f3Fast_eq_sum",
+      "kind": "theorem",
+      "statement": "∀ (A : ℕ), OMA.P_oeis_a202786.f3Fast A = ∑ p ∈ OMA.P_oeis_a202786.f3Dom A, OMA.P_oeis_a202786.f3Term A p.1 p.2.1 p.2.2",
+      "deps": [
+        "OMA.P_oeis_a202786.box3Set",
+        "OMA.P_oeis_a202786.f3Box1",
+        "OMA.P_oeis_a202786.f3Box2",
+        "OMA.P_oeis_a202786.f3Box_disj",
+        "OMA.P_oeis_a202786.f3Dom",
+        "OMA.P_oeis_a202786.f3Fast",
+        "OMA.P_oeis_a202786.f3Term",
+        "OMA.P_oeis_a202786.sumIccInt",
+        "OMA.P_oeis_a202786.sumIccInt_eq",
+        "OMA.P_oeis_a202786.sum_box3Set"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.f3PolyInt",
+      "kind": "def",
+      "statement": "ℤ → ℤ",
+      "deps": []
+    },
+    {
+      "id": "OMA.P_oeis_a202786.f3Term",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → ℤ",
+      "deps": [
+        "OMA.P_oeis_a202786.N24Fast"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.f3_perm_sum",
+      "kind": "theorem",
+      "statement": "∀ (A : ℕ) (σ : Equiv.Perm (Fin 3)) (g : (Fin 3 → ℕ) → ℚ),\n  ∑ p ∈ OMA.P_oeis_a202786.f3Dom A, g ![p.1, p.2.1, p.2.2] =\n    ∑ p ∈ OMA.P_oeis_a202786.f3Dom A, g fun j => ![p.1, p.2.1, p.2.2] (σ j)",
+      "deps": [
+        "OMA.P_oeis_a202786.f3Dom",
+        "OMA.P_oeis_a202786.mem_f3Dom"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.finite_c_count",
+      "kind": "theorem",
+      "statement": "∀ (n S : ℕ),\n  Finite { M // (∀ (i j : Fin 4), M i j ≤ n) ∧ (∀ (i : Fin 4), ∑ j, M i j = S) ∧ ∀ (j : Fin 4), ∑ i, M i j = S }",
+      "deps": []
+    },
+    {
+      "id": "OMA.P_oeis_a202786.finite_matCount",
+      "kind": "theorem",
+      "statement": "∀ (r c : Fin 4 → ℕ), Finite { M // (∀ (i : Fin 4), ∑ j, M i j = r i) ∧ ∀ (j : Fin 4), ∑ i, M i j = c j }",
+      "deps": []
+    },
+    {
+      "id": "OMA.P_oeis_a202786.finset_fin4_univ_eq",
+      "kind": "theorem",
+      "statement": "Finset.univ =\n  {∅, {0}, {1}, {2}, {3}, {0, 1}, {0, 2}, {0, 3}, {1, 2}, {1, 3}, {2, 3}, {0, 1, 2}, {0, 1, 3}, {0, 2, 3}, {1, 2, 3},\n    {0, 1, 2, 3}}",
+      "deps": []
+    },
+    {
+      "id": "OMA.P_oeis_a202786.instDecidablePredFinsetProdFinOfNatNatIsRook",
+      "kind": "def",
+      "statement": "DecidablePred OMA.P_oeis_a202786.isRook",
+      "deps": [
+        "OMA.P_oeis_a202786.isRook"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.isPoly2_cSmoothNum",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a202786.IsPoly 2 9 fun x => ↑(OMA.P_oeis_a202786.cSmoothNum ↑(x 0) ↑(x 1))",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.IsPoly.add",
+        "OMA.P_oeis_a202786.IsPoly.congr",
+        "OMA.P_oeis_a202786.IsPoly.const",
+        "OMA.P_oeis_a202786.IsPoly.mono",
+        "OMA.P_oeis_a202786.IsPoly.mul",
+        "OMA.P_oeis_a202786.IsPoly.smul",
+        "OMA.P_oeis_a202786.IsPoly.sub",
+        "OMA.P_oeis_a202786.cSmoothNum",
+        "OMA.P_oeis_a202786.f0PolyInt",
+        "OMA.P_oeis_a202786.f1PolyInt",
+        "OMA.P_oeis_a202786.f2BasePolyInt",
+        "OMA.P_oeis_a202786.f2SlopePolyInt",
+        "OMA.P_oeis_a202786.f3PolyInt",
+        "OMA.P_oeis_a202786.isPoly2_f0",
+        "OMA.P_oeis_a202786.isPoly2_f1PolyInt_of_lin",
+        "OMA.P_oeis_a202786.isPoly_lin2"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.isPoly2_choose9Num",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a202786.IsPoly 2 9 fun x => ↑(OMA.P_oeis_a202786.choose9Num (2 * ↑(x 1) - 3 * ↑(x 0) - 3))",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.IsPoly.add",
+        "OMA.P_oeis_a202786.IsPoly.congr",
+        "OMA.P_oeis_a202786.IsPoly.const",
+        "OMA.P_oeis_a202786.IsPoly.mul",
+        "OMA.P_oeis_a202786.IsPoly.smul",
+        "OMA.P_oeis_a202786.choose9Num",
+        "OMA.P_oeis_a202786.isPoly_lin2"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.isPoly2_f0",
+      "kind": "theorem",
+      "statement": "∀ (c0 c1 c2 : ℤ),\n  OMA.P_oeis_a202786.IsPoly 2 9 fun x => ↑(OMA.P_oeis_a202786.f0PolyInt (c0 + c1 * ↑(x 0) + c2 * ↑(x 1)))",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.IsPoly.add",
+        "OMA.P_oeis_a202786.IsPoly.congr",
+        "OMA.P_oeis_a202786.IsPoly.const",
+        "OMA.P_oeis_a202786.IsPoly.mono",
+        "OMA.P_oeis_a202786.IsPoly.mul",
+        "OMA.P_oeis_a202786.IsPoly.smul",
+        "OMA.P_oeis_a202786.f0PolyInt",
+        "OMA.P_oeis_a202786.isPoly_lin2"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.isPoly2_f1PolyInt_of_lin",
+      "kind": "theorem",
+      "statement": "∀ (fA fD : (Fin 2 → ℕ) → ℤ),\n  (OMA.P_oeis_a202786.IsPoly 2 1 fun x => ↑(fA x)) →\n    (OMA.P_oeis_a202786.IsPoly 2 1 fun x => ↑(fD x)) →\n      OMA.P_oeis_a202786.IsPoly 2 9 fun x => ↑(OMA.P_oeis_a202786.f1PolyInt (fA x) (fD x))",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.IsPoly.add",
+        "OMA.P_oeis_a202786.IsPoly.congr",
+        "OMA.P_oeis_a202786.IsPoly.const",
+        "OMA.P_oeis_a202786.IsPoly.mono",
+        "OMA.P_oeis_a202786.IsPoly.mul",
+        "OMA.P_oeis_a202786.IsPoly.smul",
+        "OMA.P_oeis_a202786.f1PolyInt"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.isPolyOn_lin",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} {P : (Fin k → ℕ) → Prop} (f : (Fin k → ℕ) → ℕ) (g : (Fin k → ℕ) → ℚ),\n  OMA.P_oeis_a202786.IsPoly k 1 g →\n    (∀ (x : Fin k → ℕ), P x → ↑(f x) = g x) → OMA.P_oeis_a202786.IsPolyOn k 1 P fun x => ↑(f x)",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.IsPolyOn"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.isPoly_aExactNum_linear",
+      "kind": "theorem",
+      "statement": "∀ (r sp_c : ℕ),\n  r = 3 ∧ sp_c = 7 ∨ r = 4 ∧ sp_c = 8 →\n    OMA.P_oeis_a202786.IsPoly 1 10 fun x => ↑(OMA.P_oeis_a202786.aExactNum (2 * x 0 + r))",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.IsPoly.add",
+        "OMA.P_oeis_a202786.IsPoly.comp_linear",
+        "OMA.P_oeis_a202786.IsPoly.congr",
+        "OMA.P_oeis_a202786.IsPoly.mono",
+        "OMA.P_oeis_a202786.IsPoly.smul",
+        "OMA.P_oeis_a202786.IsPoly.sub",
+        "OMA.P_oeis_a202786.IsPolyOn",
+        "OMA.P_oeis_a202786.IsPolyOn.sum_Icc",
+        "OMA.P_oeis_a202786.aExactNum",
+        "OMA.P_oeis_a202786.cExactNum",
+        "OMA.P_oeis_a202786.cSmoothNum",
+        "OMA.P_oeis_a202786.choose9Num",
+        "OMA.P_oeis_a202786.f0PolyInt",
+        "OMA.P_oeis_a202786.isPoly2_cSmoothNum",
+        "OMA.P_oeis_a202786.isPoly2_choose9Num",
+        "OMA.P_oeis_a202786.isPoly2_f0",
+        "OMA.P_oeis_a202786.isPolyOn_lin",
+        "OMA.P_oeis_a202786.isPoly_lin1",
+        "OMA.P_oeis_a202786.isPoly_lin2",
+        "OMA.P_oeis_a202786.sumRangeInt",
+        "OMA.P_oeis_a202786.sumRangeInt_eq"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.isPoly_box3_1",
+      "kind": "theorem",
+      "statement": "∀ (L0 U0 : ℕ → ℕ) (L1 U1 : ℕ → ℕ → ℕ) (L2 U2 : ℕ → ℕ → ℕ → ℕ) {g : ℕ → ℕ → ℕ → ℕ → ℚ},\n  (OMA.P_oeis_a202786.IsPolyOn 1 1 (fun x => True) fun x => ↑(L0 (x 0))) →\n    (OMA.P_oeis_a202786.IsPolyOn 1 1 (fun x => True) fun x => ↑(U0 (x 0))) →\n      (∀ (A : ℕ), L0 A ≤ U0 A + 1) →\n        (OMA.P_oeis_a202786.IsPolyOn 2 1 (fun y => L0 (y 1) ≤ y 0 ∧ y 0 ≤ U0 (y 1)) fun y => ↑(L1 (y 1) (y 0))) →\n          (OMA.P_oeis_a202786.IsPolyOn 2 1 (fun y => L0 (y 1) ≤ y 0 ∧ y 0 ≤ U0 (y 1)) fun y => ↑(U1 (y 1) (y 0))) →\n            (∀ (A a : ℕ), L0 A ≤ a → a ≤ U0 A → L1 A a ≤ U1 A a + 1) →\n              (OMA.P_oeis_a202786.IsPolyOn 3 1\n                  (fun y => L0 (y 2) ≤ y 1 ∧ y 1 ≤ U0 (y 2) ∧ L1 (y 2) (y 1) ≤ y 0 ∧ y 0 ≤ U1 (y 2) (y 1)) fun y =>\n                  ↑(L2 (y 2) (y 1) (y 0))) →\n                (OMA.P_oeis_a202786.IsPolyOn 3 1\n                    (fun y => L0 (y 2) ≤ y 1 ∧ y 1 ≤ U0 (y 2) ∧ L1 (y 2) (y 1) ≤ y 0 ∧ y 0 ≤ U1 (y 2) (y 1)) fun y =>\n                    ↑(U2 (y 2) (y 1) (y 0))) →\n                  (∀ (A a b : ℕ), L0 A ≤ a → a ≤ U0 A → L1 A a ≤ b → b ≤ U1 A a → L2 A a b ≤ U2 A a b + 1) →\n                    (OMA.P_oeis_a202786.IsPoly 4 6 fun y => g (y 0) (y 1) (y 2) (y 3)) →\n                      OMA.P_oeis_a202786.IsPoly 1 9 fun x =>\n                        ∑\n                          p ∈\n                            OMA.P_oeis_a202786.box3Set (L0 (x 0)) (U0 (x 0)) (L1 (x 0)) (U1 (x 0)) (L2 (x 0))\n                              (U2 (x 0)),\n                          g (x 0) p.1 p.2.1 p.2.2",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.IsPoly.comp_linear",
+        "OMA.P_oeis_a202786.IsPoly.var",
+        "OMA.P_oeis_a202786.IsPolyOn",
+        "OMA.P_oeis_a202786.IsPolyOn.sum_Icc",
+        "OMA.P_oeis_a202786.box3Set",
+        "OMA.P_oeis_a202786.sum_box3Set"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.isPoly_box3_2",
+      "kind": "theorem",
+      "statement": "∀ (L0 U0 : ℕ → ℕ → ℕ) (L1 U1 : ℕ → ℕ → ℕ → ℕ) (L2 U2 : ℕ → ℕ → ℕ → ℕ → ℕ) {g : ℕ → ℕ → ℕ → ℕ → ℕ → ℚ},\n  (OMA.P_oeis_a202786.IsPolyOn 2 1 (fun x => True) fun x => ↑(L0 (x 0) (x 1))) →\n    (OMA.P_oeis_a202786.IsPolyOn 2 1 (fun x => True) fun x => ↑(U0 (x 0) (x 1))) →\n      (∀ (A D : ℕ), L0 A D ≤ U0 A D + 1) →\n        (OMA.P_oeis_a202786.IsPolyOn 3 1 (fun y => L0 (y 1) (y 2) ≤ y 0 ∧ y 0 ≤ U0 (y 1) (y 2)) fun y =>\n            ↑(L1 (y 1) (y 2) (y 0))) →\n          (OMA.P_oeis_a202786.IsPolyOn 3 1 (fun y => L0 (y 1) (y 2) ≤ y 0 ∧ y 0 ≤ U0 (y 1) (y 2)) fun y =>\n              ↑(U1 (y 1) (y 2) (y 0))) →\n            (∀ (A D a : ℕ), L0 A D ≤ a → a ≤ U0 A D → L1 A D a ≤ U1 A D a + 1) →\n              (OMA.P_oeis_a202786.IsPolyOn 4 1\n                  (fun y =>\n                    L0 (y 2) (y 3) ≤ y 1 ∧\n                      y 1 ≤ U0 (y 2) (y 3) ∧ L1 (y 2) (y 3) (y 1) ≤ y 0 ∧ y 0 ≤ U1 (y 2) (y 3) (y 1))\n                  fun y => ↑(L2 (y 2) (y 3) (y 1) (y 0))) →\n                (OMA.P_oeis_a202786.IsPolyOn 4 1\n                    (fun y =>\n                      L0 (y 2) (y 3) ≤ y 1 ∧\n                        y 1 ≤ U0 (y 2) (y 3) ∧ L1 (y 2) (y 3) (y 1) ≤ y 0 ∧ y 0 ≤ U1 (y 2) (y 3) (y 1))\n                    fun y => ↑(U2 (y 2) (y 3) (y 1) (y 0))) →\n                  (∀ (A D a b : ℕ),\n                      L0 A D ≤ a → a ≤ U0 A D → L1 A D a ≤ b → b ≤ U1 A D a → L2 A D a b ≤ U2 A D a b + 1) →\n                    (OMA.P_oeis_a202786.IsPoly 5 6 fun y => g (y 0) (y 1) (y 2) (y 3) (y 4)) →\n                      OMA.P_oeis_a202786.IsPoly 2 9 fun x =>\n                        ∑\n                          p ∈\n                            OMA.P_oeis_a202786.box3Set (L0 (x 0) (x 1)) (U0 (x 0) (x 1)) (L1 (x 0) (x 1))\n                              (U1 (x 0) (x 1)) (L2 (x 0) (x 1)) (U2 (x 0) (x 1)),\n                          g (x 0) (x 1) p.1 p.2.1 p.2.2",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.IsPoly.comp_linear",
+        "OMA.P_oeis_a202786.IsPoly.var",
+        "OMA.P_oeis_a202786.IsPolyOn",
+        "OMA.P_oeis_a202786.IsPolyOn.sum_Icc",
+        "OMA.P_oeis_a202786.box3Set",
+        "OMA.P_oeis_a202786.sum_box3Set"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.isPoly_f0Fast",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a202786.IsPoly 1 9 fun x => ↑(OMA.P_oeis_a202786.f0Fast (x 0))",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.IsPoly.add",
+        "OMA.P_oeis_a202786.IsPoly.congr",
+        "OMA.P_oeis_a202786.IsPoly.mul",
+        "OMA.P_oeis_a202786.IsPoly.smul",
+        "OMA.P_oeis_a202786.IsPoly.sub",
+        "OMA.P_oeis_a202786.N24Fast",
+        "OMA.P_oeis_a202786.b3",
+        "OMA.P_oeis_a202786.b3_eq_p3_of_ge_neg3",
+        "OMA.P_oeis_a202786.f0Dom",
+        "OMA.P_oeis_a202786.f0Fast",
+        "OMA.P_oeis_a202786.f0Fast_eq_sum",
+        "OMA.P_oeis_a202786.f0Term",
+        "OMA.P_oeis_a202786.f0_perm_sum",
+        "OMA.P_oeis_a202786.isPoly_f0_ab_le",
+        "OMA.P_oeis_a202786.isPoly_f0_ab_le_ac_ge",
+        "OMA.P_oeis_a202786.isPoly_f0_base",
+        "OMA.P_oeis_a202786.isPoly_p3_4",
+        "OMA.P_oeis_a202786.mem_f0Dom",
+        "OMA.P_oeis_a202786.p3"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.isPoly_f0_ab_le",
+      "kind": "theorem",
+      "statement": "∀ {g : ℕ → ℕ → ℕ → ℕ → ℚ},\n  (OMA.P_oeis_a202786.IsPoly 4 6 fun x => g (x 0) (x 1) (x 2) (x 3)) →\n    OMA.P_oeis_a202786.IsPoly 1 9 fun x =>\n      ∑ p ∈ OMA.P_oeis_a202786.f0Dom (x 0) with p.1 + p.2.1 ≤ x 0, g (x 0) p.1 p.2.1 p.2.2",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.box3Set",
+        "OMA.P_oeis_a202786.f0Box1",
+        "OMA.P_oeis_a202786.f0Dom",
+        "OMA.P_oeis_a202786.isPolyOn_lin",
+        "OMA.P_oeis_a202786.isPoly_box3_1",
+        "OMA.P_oeis_a202786.isPoly_lin1",
+        "OMA.P_oeis_a202786.isPoly_lin2",
+        "OMA.P_oeis_a202786.isPoly_lin3",
+        "OMA.P_oeis_a202786.mem_box3Set",
+        "OMA.P_oeis_a202786.mem_f0Dom"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.isPoly_f0_ab_le_ac_ge",
+      "kind": "theorem",
+      "statement": "∀ {g : ℕ → ℕ → ℕ → ℕ → ℚ},\n  (OMA.P_oeis_a202786.IsPoly 4 6 fun x => g (x 0) (x 1) (x 2) (x 3)) →\n    OMA.P_oeis_a202786.IsPoly 1 9 fun x =>\n      ∑ p ∈ OMA.P_oeis_a202786.f0Dom (x 0) with p.1 + p.2.1 ≤ x 0 ∧ x 0 ≤ p.1 + p.2.2, g (x 0) p.1 p.2.1 p.2.2",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.box3Set",
+        "OMA.P_oeis_a202786.f0Dom",
+        "OMA.P_oeis_a202786.isPolyOn_lin",
+        "OMA.P_oeis_a202786.isPoly_box3_1",
+        "OMA.P_oeis_a202786.isPoly_lin1",
+        "OMA.P_oeis_a202786.isPoly_lin2",
+        "OMA.P_oeis_a202786.isPoly_lin3",
+        "OMA.P_oeis_a202786.mem_box3Set",
+        "OMA.P_oeis_a202786.mem_f0Dom"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.isPoly_f0_base",
+      "kind": "theorem",
+      "statement": "∀ {g : ℕ → ℕ → ℕ → ℕ → ℚ},\n  (OMA.P_oeis_a202786.IsPoly 4 6 fun x => g (x 0) (x 1) (x 2) (x 3)) →\n    OMA.P_oeis_a202786.IsPoly 1 9 fun x => ∑ p ∈ OMA.P_oeis_a202786.f0Dom (x 0), g (x 0) p.1 p.2.1 p.2.2",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.IsPoly.add",
+        "OMA.P_oeis_a202786.IsPoly.congr",
+        "OMA.P_oeis_a202786.f0Box1",
+        "OMA.P_oeis_a202786.f0Box2",
+        "OMA.P_oeis_a202786.f0Box_disj",
+        "OMA.P_oeis_a202786.f0Dom",
+        "OMA.P_oeis_a202786.isPolyOn_lin",
+        "OMA.P_oeis_a202786.isPoly_box3_1",
+        "OMA.P_oeis_a202786.isPoly_lin1",
+        "OMA.P_oeis_a202786.isPoly_lin2",
+        "OMA.P_oeis_a202786.isPoly_lin3"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.isPoly_f1Fast",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a202786.IsPoly 2 9 fun x => ↑(OMA.P_oeis_a202786.f1Fast (x 0) (x 1))",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.IsPoly.add",
+        "OMA.P_oeis_a202786.IsPoly.congr",
+        "OMA.P_oeis_a202786.IsPoly.mul",
+        "OMA.P_oeis_a202786.IsPoly.smul",
+        "OMA.P_oeis_a202786.IsPoly.sub",
+        "OMA.P_oeis_a202786.f1BotFast",
+        "OMA.P_oeis_a202786.f1Dom",
+        "OMA.P_oeis_a202786.f1Fast",
+        "OMA.P_oeis_a202786.f1Fast_eq_sum",
+        "OMA.P_oeis_a202786.f1TopFast",
+        "OMA.P_oeis_a202786.f1TopFast_swap_bc",
+        "OMA.P_oeis_a202786.f1TopFast_swap_cd",
+        "OMA.P_oeis_a202786.f1_swap_bc",
+        "OMA.P_oeis_a202786.f1_swap_cd",
+        "OMA.P_oeis_a202786.isPoly_f1_ab_ge",
+        "OMA.P_oeis_a202786.isPoly_f1_ab_le",
+        "OMA.P_oeis_a202786.isPoly_f1_ab_le_ac_ge",
+        "OMA.P_oeis_a202786.isPoly_f1_ab_le_ac_le",
+        "OMA.P_oeis_a202786.isPoly_f1_b_le",
+        "OMA.P_oeis_a202786.isPoly_f1_b_le_ab_ge",
+        "OMA.P_oeis_a202786.isPoly_f1_b_le_ac_ge",
+        "OMA.P_oeis_a202786.isPoly_f1_b_le_ac_le",
+        "OMA.P_oeis_a202786.isPoly_f1_base",
+        "OMA.P_oeis_a202786.isPoly_f1_bc_le",
+        "OMA.P_oeis_a202786.isPoly_f1_bc_le_ab_ge",
+        "OMA.P_oeis_a202786.isPoly_f1_bc_le_ab_le",
+        "OMA.P_oeis_a202786.isPoly_p3_5",
+        "OMA.P_oeis_a202786.mem_f1Dom",
+        "OMA.P_oeis_a202786.p3"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.isPoly_f1_ab_ge",
+      "kind": "theorem",
+      "statement": "∀ {g : ℕ → ℕ → ℕ → ℕ → ℕ → ℚ},\n  (OMA.P_oeis_a202786.IsPoly 5 6 fun x => g (x 0) (x 1) (x 2) (x 3) (x 4)) →\n    OMA.P_oeis_a202786.IsPoly 2 9 fun x =>\n      ∑ p ∈ OMA.P_oeis_a202786.f1Dom (x 0) (x 1) with x 0 ≤ p.1 + p.2.1, g (x 0) (x 1) p.1 p.2.1 p.2.2",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.box3Set",
+        "OMA.P_oeis_a202786.f1Dom",
+        "OMA.P_oeis_a202786.isPolyOn_lin",
+        "OMA.P_oeis_a202786.isPoly_box3_2",
+        "OMA.P_oeis_a202786.isPoly_lin2",
+        "OMA.P_oeis_a202786.isPoly_lin3",
+        "OMA.P_oeis_a202786.isPoly_lin4",
+        "OMA.P_oeis_a202786.mem_box3Set",
+        "OMA.P_oeis_a202786.mem_f1Dom"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.isPoly_f1_ab_le",
+      "kind": "theorem",
+      "statement": "∀ {g : ℕ → ℕ → ℕ → ℕ → ℕ → ℚ},\n  (OMA.P_oeis_a202786.IsPoly 5 6 fun x => g (x 0) (x 1) (x 2) (x 3) (x 4)) →\n    OMA.P_oeis_a202786.IsPoly 2 9 fun x =>\n      ∑ p ∈ OMA.P_oeis_a202786.f1Dom (x 0) (x 1) with p.1 + p.2.1 ≤ x 0, g (x 0) (x 1) p.1 p.2.1 p.2.2",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.box3Set",
+        "OMA.P_oeis_a202786.f1Box1",
+        "OMA.P_oeis_a202786.f1Dom",
+        "OMA.P_oeis_a202786.isPolyOn_lin",
+        "OMA.P_oeis_a202786.isPoly_box3_2",
+        "OMA.P_oeis_a202786.isPoly_lin2",
+        "OMA.P_oeis_a202786.isPoly_lin3",
+        "OMA.P_oeis_a202786.isPoly_lin4",
+        "OMA.P_oeis_a202786.mem_box3Set",
+        "OMA.P_oeis_a202786.mem_f1Dom"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.isPoly_f1_ab_le_ac_ge",
+      "kind": "theorem",
+      "statement": "∀ {g : ℕ → ℕ → ℕ → ℕ → ℕ → ℚ},\n  (OMA.P_oeis_a202786.IsPoly 5 6 fun x => g (x 0) (x 1) (x 2) (x 3) (x 4)) →\n    OMA.P_oeis_a202786.IsPoly 2 9 fun x =>\n      ∑ p ∈ OMA.P_oeis_a202786.f1Dom (x 0) (x 1) with p.1 + p.2.1 ≤ x 0 ∧ x 0 ≤ p.1 + p.2.2,\n        g (x 0) (x 1) p.1 p.2.1 p.2.2",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.box3Set",
+        "OMA.P_oeis_a202786.f1Dom",
+        "OMA.P_oeis_a202786.isPolyOn_lin",
+        "OMA.P_oeis_a202786.isPoly_box3_2",
+        "OMA.P_oeis_a202786.isPoly_lin2",
+        "OMA.P_oeis_a202786.isPoly_lin3",
+        "OMA.P_oeis_a202786.isPoly_lin4",
+        "OMA.P_oeis_a202786.mem_box3Set",
+        "OMA.P_oeis_a202786.mem_f1Dom"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.isPoly_f1_ab_le_ac_le",
+      "kind": "theorem",
+      "statement": "∀ {g : ℕ → ℕ → ℕ → ℕ → ℕ → ℚ},\n  (OMA.P_oeis_a202786.IsPoly 5 6 fun x => g (x 0) (x 1) (x 2) (x 3) (x 4)) →\n    OMA.P_oeis_a202786.IsPoly 2 9 fun x =>\n      ∑ p ∈ OMA.P_oeis_a202786.f1Dom (x 0) (x 1) with p.1 + p.2.1 ≤ x 0 ∧ p.1 + p.2.2 ≤ x 0,\n        g (x 0) (x 1) p.1 p.2.1 p.2.2",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.box3Set",
+        "OMA.P_oeis_a202786.f1Dom",
+        "OMA.P_oeis_a202786.isPolyOn_lin",
+        "OMA.P_oeis_a202786.isPoly_box3_2",
+        "OMA.P_oeis_a202786.isPoly_lin2",
+        "OMA.P_oeis_a202786.isPoly_lin3",
+        "OMA.P_oeis_a202786.isPoly_lin4",
+        "OMA.P_oeis_a202786.mem_box3Set",
+        "OMA.P_oeis_a202786.mem_f1Dom"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.isPoly_f1_b_le",
+      "kind": "theorem",
+      "statement": "∀ {g : ℕ → ℕ → ℕ → ℕ → ℕ → ℚ},\n  (OMA.P_oeis_a202786.IsPoly 5 6 fun x => g (x 0) (x 1) (x 2) (x 3) (x 4)) →\n    OMA.P_oeis_a202786.IsPoly 2 9 fun x =>\n      ∑ p ∈ OMA.P_oeis_a202786.f1Dom (x 0) (x 1) with p.2.1 ≤ x 0, g (x 0) (x 1) p.1 p.2.1 p.2.2",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.IsPoly.add",
+        "OMA.P_oeis_a202786.IsPoly.congr",
+        "OMA.P_oeis_a202786.box3Set",
+        "OMA.P_oeis_a202786.f1Box1",
+        "OMA.P_oeis_a202786.f1Dom",
+        "OMA.P_oeis_a202786.isPolyOn_lin",
+        "OMA.P_oeis_a202786.isPoly_box3_2",
+        "OMA.P_oeis_a202786.isPoly_f1_ab_le",
+        "OMA.P_oeis_a202786.isPoly_lin2",
+        "OMA.P_oeis_a202786.isPoly_lin3",
+        "OMA.P_oeis_a202786.isPoly_lin4",
+        "OMA.P_oeis_a202786.mem_box3Set",
+        "OMA.P_oeis_a202786.mem_f1Dom"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.isPoly_f1_b_le_ab_ge",
+      "kind": "theorem",
+      "statement": "∀ {g : ℕ → ℕ → ℕ → ℕ → ℕ → ℚ},\n  (OMA.P_oeis_a202786.IsPoly 5 6 fun x => g (x 0) (x 1) (x 2) (x 3) (x 4)) →\n    OMA.P_oeis_a202786.IsPoly 2 9 fun x =>\n      ∑ p ∈ OMA.P_oeis_a202786.f1Dom (x 0) (x 1) with p.2.1 ≤ x 0 ∧ x 0 ≤ p.1 + p.2.1, g (x 0) (x 1) p.1 p.2.1 p.2.2",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.box3Set",
+        "OMA.P_oeis_a202786.f1Dom",
+        "OMA.P_oeis_a202786.isPolyOn_lin",
+        "OMA.P_oeis_a202786.isPoly_box3_2",
+        "OMA.P_oeis_a202786.isPoly_lin2",
+        "OMA.P_oeis_a202786.isPoly_lin3",
+        "OMA.P_oeis_a202786.isPoly_lin4",
+        "OMA.P_oeis_a202786.mem_box3Set",
+        "OMA.P_oeis_a202786.mem_f1Dom"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.isPoly_f1_b_le_ac_ge",
+      "kind": "theorem",
+      "statement": "∀ {g : ℕ → ℕ → ℕ → ℕ → ℕ → ℚ},\n  (OMA.P_oeis_a202786.IsPoly 5 6 fun x => g (x 0) (x 1) (x 2) (x 3) (x 4)) →\n    OMA.P_oeis_a202786.IsPoly 2 9 fun x =>\n      ∑ p ∈ OMA.P_oeis_a202786.f1Dom (x 0) (x 1) with p.2.1 ≤ x 0 ∧ x 0 ≤ p.1 + p.2.2, g (x 0) (x 1) p.1 p.2.1 p.2.2",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.IsPoly.add",
+        "OMA.P_oeis_a202786.IsPoly.congr",
+        "OMA.P_oeis_a202786.box3Set",
+        "OMA.P_oeis_a202786.f1Dom",
+        "OMA.P_oeis_a202786.isPolyOn_lin",
+        "OMA.P_oeis_a202786.isPoly_box3_2",
+        "OMA.P_oeis_a202786.isPoly_f1_ab_le_ac_ge",
+        "OMA.P_oeis_a202786.isPoly_lin2",
+        "OMA.P_oeis_a202786.isPoly_lin3",
+        "OMA.P_oeis_a202786.isPoly_lin4",
+        "OMA.P_oeis_a202786.mem_box3Set",
+        "OMA.P_oeis_a202786.mem_f1Dom"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.isPoly_f1_b_le_ac_le",
+      "kind": "theorem",
+      "statement": "∀ {g : ℕ → ℕ → ℕ → ℕ → ℕ → ℚ},\n  (OMA.P_oeis_a202786.IsPoly 5 6 fun x => g (x 0) (x 1) (x 2) (x 3) (x 4)) →\n    OMA.P_oeis_a202786.IsPoly 2 9 fun x =>\n      ∑ p ∈ OMA.P_oeis_a202786.f1Dom (x 0) (x 1) with p.2.1 ≤ x 0 ∧ p.1 + p.2.2 ≤ x 0, g (x 0) (x 1) p.1 p.2.1 p.2.2",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.IsPoly.add",
+        "OMA.P_oeis_a202786.IsPoly.congr",
+        "OMA.P_oeis_a202786.box3Set",
+        "OMA.P_oeis_a202786.f1Dom",
+        "OMA.P_oeis_a202786.isPolyOn_lin",
+        "OMA.P_oeis_a202786.isPoly_box3_2",
+        "OMA.P_oeis_a202786.isPoly_f1_ab_le_ac_le",
+        "OMA.P_oeis_a202786.isPoly_lin2",
+        "OMA.P_oeis_a202786.isPoly_lin3",
+        "OMA.P_oeis_a202786.isPoly_lin4",
+        "OMA.P_oeis_a202786.mem_box3Set",
+        "OMA.P_oeis_a202786.mem_f1Dom"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.isPoly_f1_base",
+      "kind": "theorem",
+      "statement": "∀ {g : ℕ → ℕ → ℕ → ℕ → ℕ → ℚ},\n  (OMA.P_oeis_a202786.IsPoly 5 6 fun x => g (x 0) (x 1) (x 2) (x 3) (x 4)) →\n    OMA.P_oeis_a202786.IsPoly 2 9 fun x => ∑ p ∈ OMA.P_oeis_a202786.f1Dom (x 0) (x 1), g (x 0) (x 1) p.1 p.2.1 p.2.2",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.IsPoly.add",
+        "OMA.P_oeis_a202786.IsPoly.congr",
+        "OMA.P_oeis_a202786.box3Set",
+        "OMA.P_oeis_a202786.f1Box1",
+        "OMA.P_oeis_a202786.f1Box2",
+        "OMA.P_oeis_a202786.f1Box_disj",
+        "OMA.P_oeis_a202786.f1Dom",
+        "OMA.P_oeis_a202786.isPolyOn_lin",
+        "OMA.P_oeis_a202786.isPoly_box3_2",
+        "OMA.P_oeis_a202786.isPoly_f1_ab_le",
+        "OMA.P_oeis_a202786.isPoly_lin2",
+        "OMA.P_oeis_a202786.isPoly_lin3",
+        "OMA.P_oeis_a202786.isPoly_lin4",
+        "OMA.P_oeis_a202786.mem_box3Set",
+        "OMA.P_oeis_a202786.mem_f1Dom"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.isPoly_f1_bc_le",
+      "kind": "theorem",
+      "statement": "∀ {g : ℕ → ℕ → ℕ → ℕ → ℕ → ℚ},\n  (OMA.P_oeis_a202786.IsPoly 5 6 fun x => g (x 0) (x 1) (x 2) (x 3) (x 4)) →\n    OMA.P_oeis_a202786.IsPoly 2 9 fun x =>\n      ∑ p ∈ OMA.P_oeis_a202786.f1Dom (x 0) (x 1) with p.2.1 + p.2.2 ≤ x 0, g (x 0) (x 1) p.1 p.2.1 p.2.2",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.IsPoly.add",
+        "OMA.P_oeis_a202786.IsPoly.congr",
+        "OMA.P_oeis_a202786.box3Set",
+        "OMA.P_oeis_a202786.f1Dom",
+        "OMA.P_oeis_a202786.isPolyOn_lin",
+        "OMA.P_oeis_a202786.isPoly_box3_2",
+        "OMA.P_oeis_a202786.isPoly_f1_bc_le_ab_le",
+        "OMA.P_oeis_a202786.isPoly_lin2",
+        "OMA.P_oeis_a202786.isPoly_lin3",
+        "OMA.P_oeis_a202786.isPoly_lin4",
+        "OMA.P_oeis_a202786.mem_box3Set",
+        "OMA.P_oeis_a202786.mem_f1Dom"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.isPoly_f1_bc_le_ab_ge",
+      "kind": "theorem",
+      "statement": "∀ {g : ℕ → ℕ → ℕ → ℕ → ℕ → ℚ},\n  (OMA.P_oeis_a202786.IsPoly 5 6 fun x => g (x 0) (x 1) (x 2) (x 3) (x 4)) →\n    OMA.P_oeis_a202786.IsPoly 2 9 fun x =>\n      ∑ p ∈ OMA.P_oeis_a202786.f1Dom (x 0) (x 1) with p.2.1 + p.2.2 ≤ x 0 ∧ x 0 ≤ p.1 + p.2.1,\n        g (x 0) (x 1) p.1 p.2.1 p.2.2",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.box3Set",
+        "OMA.P_oeis_a202786.f1Dom",
+        "OMA.P_oeis_a202786.isPolyOn_lin",
+        "OMA.P_oeis_a202786.isPoly_box3_2",
+        "OMA.P_oeis_a202786.isPoly_lin2",
+        "OMA.P_oeis_a202786.isPoly_lin3",
+        "OMA.P_oeis_a202786.isPoly_lin4",
+        "OMA.P_oeis_a202786.mem_box3Set",
+        "OMA.P_oeis_a202786.mem_f1Dom"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.isPoly_f1_bc_le_ab_le",
+      "kind": "theorem",
+      "statement": "∀ {g : ℕ → ℕ → ℕ → ℕ → ℕ → ℚ},\n  (OMA.P_oeis_a202786.IsPoly 5 6 fun x => g (x 0) (x 1) (x 2) (x 3) (x 4)) →\n    OMA.P_oeis_a202786.IsPoly 2 9 fun x =>\n      ∑ p ∈ OMA.P_oeis_a202786.f1Dom (x 0) (x 1) with p.2.1 + p.2.2 ≤ x 0 ∧ p.1 + p.2.1 ≤ x 0,\n        g (x 0) (x 1) p.1 p.2.1 p.2.2",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.box3Set",
+        "OMA.P_oeis_a202786.f1Dom",
+        "OMA.P_oeis_a202786.isPolyOn_lin",
+        "OMA.P_oeis_a202786.isPoly_box3_2",
+        "OMA.P_oeis_a202786.isPoly_lin2",
+        "OMA.P_oeis_a202786.isPoly_lin3",
+        "OMA.P_oeis_a202786.isPoly_lin4",
+        "OMA.P_oeis_a202786.mem_box3Set",
+        "OMA.P_oeis_a202786.mem_f1Dom"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.isPoly_f2BaseFast",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a202786.IsPoly 1 9 fun x => ↑(OMA.P_oeis_a202786.f2BaseFast (x 0))",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.IsPoly.add",
+        "OMA.P_oeis_a202786.IsPoly.congr",
+        "OMA.P_oeis_a202786.IsPoly.mul",
+        "OMA.P_oeis_a202786.IsPoly.smul",
+        "OMA.P_oeis_a202786.IsPoly.sub",
+        "OMA.P_oeis_a202786.f2BaseFast",
+        "OMA.P_oeis_a202786.f2BaseFast_eq_sum",
+        "OMA.P_oeis_a202786.f2Bot",
+        "OMA.P_oeis_a202786.f2Bot_eq_exp",
+        "OMA.P_oeis_a202786.f2Dom",
+        "OMA.P_oeis_a202786.f2Top",
+        "OMA.P_oeis_a202786.f2Top_eq_exp",
+        "OMA.P_oeis_a202786.f2_swap_ab",
+        "OMA.P_oeis_a202786.f2_swap_cd",
+        "OMA.P_oeis_a202786.isPoly_f2Top_mul_sym",
+        "OMA.P_oeis_a202786.isPoly_f2_ab_ge_ac_ge",
+        "OMA.P_oeis_a202786.isPoly_f2_ab_le_ac_ge",
+        "OMA.P_oeis_a202786.isPoly_f2_ac_ge",
+        "OMA.P_oeis_a202786.isPoly_f2_ac_ge_bc_ge",
+        "OMA.P_oeis_a202786.isPoly_f2_ac_ge_bc_le",
+        "OMA.P_oeis_a202786.isPoly_f2_c_ge",
+        "OMA.P_oeis_a202786.isPoly_f2_c_le_ac_ge",
+        "OMA.P_oeis_a202786.isPoly_p3_4",
+        "OMA.P_oeis_a202786.mem_f2Dom",
+        "OMA.P_oeis_a202786.p3"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.isPoly_f2SlopeFast",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a202786.IsPoly 1 9 fun x => ↑(OMA.P_oeis_a202786.f2SlopeFast (x 0))",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.IsPoly.congr",
+        "OMA.P_oeis_a202786.IsPoly.mono",
+        "OMA.P_oeis_a202786.IsPoly.mul",
+        "OMA.P_oeis_a202786.f2Dom",
+        "OMA.P_oeis_a202786.f2SlopeFast",
+        "OMA.P_oeis_a202786.f2SlopeFast_eq_sum",
+        "OMA.P_oeis_a202786.f2Top",
+        "OMA.P_oeis_a202786.isPoly_f2Top_mul_sym",
+        "OMA.P_oeis_a202786.isPoly_lin4"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.isPoly_f2Top_mul_sym",
+      "kind": "theorem",
+      "statement": "∀ (W : ℕ → ℕ → ℕ → ℕ → ℚ),\n  (OMA.P_oeis_a202786.IsPoly 4 3 fun x => W (x 0) (x 1) (x 2) (x 3)) →\n    (∀ (A a b c : ℕ), (a, b, c) ∈ OMA.P_oeis_a202786.f2Dom A → W A b a c = W A a b c) →\n      (∀ (A a b c : ℕ), (a, b, c) ∈ OMA.P_oeis_a202786.f2Dom A → W A a b (2 * A - a - b - c) = W A a b c) →\n        OMA.P_oeis_a202786.IsPoly 1 9 fun x =>\n          ∑ p ∈ OMA.P_oeis_a202786.f2Dom (x 0),\n            ↑(OMA.P_oeis_a202786.f2Top (x 0) p.1 p.2.1 p.2.2) * W (x 0) p.1 p.2.1 p.2.2",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.IsPoly.add",
+        "OMA.P_oeis_a202786.IsPoly.congr",
+        "OMA.P_oeis_a202786.IsPoly.mul",
+        "OMA.P_oeis_a202786.IsPoly.smul",
+        "OMA.P_oeis_a202786.IsPoly.sub",
+        "OMA.P_oeis_a202786.f2Dom",
+        "OMA.P_oeis_a202786.f2Top",
+        "OMA.P_oeis_a202786.f2Top_eq_exp",
+        "OMA.P_oeis_a202786.f2_swap_ab",
+        "OMA.P_oeis_a202786.f2_swap_cd",
+        "OMA.P_oeis_a202786.isPoly_f2_ab_ge",
+        "OMA.P_oeis_a202786.isPoly_f2_ab_le",
+        "OMA.P_oeis_a202786.isPoly_f2_abc_le",
+        "OMA.P_oeis_a202786.isPoly_f2_ac_le",
+        "OMA.P_oeis_a202786.isPoly_f2_base",
+        "OMA.P_oeis_a202786.isPoly_f2_c_le",
+        "OMA.P_oeis_a202786.isPoly_p3_4",
+        "OMA.P_oeis_a202786.mem_f2Dom",
+        "OMA.P_oeis_a202786.p3"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.isPoly_f2_ab_ge",
+      "kind": "theorem",
+      "statement": "∀ {g : ℕ → ℕ → ℕ → ℕ → ℚ},\n  (OMA.P_oeis_a202786.IsPoly 4 6 fun x => g (x 0) (x 1) (x 2) (x 3)) →\n    OMA.P_oeis_a202786.IsPoly 1 9 fun x =>\n      ∑ p ∈ OMA.P_oeis_a202786.f2Dom (x 0) with x 0 ≤ p.1 + p.2.1, g (x 0) p.1 p.2.1 p.2.2",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.f2Dom",
+        "OMA.P_oeis_a202786.f3Dom",
+        "OMA.P_oeis_a202786.isPoly_f3_ab_ge",
+        "OMA.P_oeis_a202786.mem_f2Dom",
+        "OMA.P_oeis_a202786.mem_f3Dom"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.isPoly_f2_ab_ge_ac_ge",
+      "kind": "theorem",
+      "statement": "∀ {g : ℕ → ℕ → ℕ → ℕ → ℚ},\n  (OMA.P_oeis_a202786.IsPoly 4 6 fun x => g (x 0) (x 1) (x 2) (x 3)) →\n    OMA.P_oeis_a202786.IsPoly 1 9 fun x =>\n      ∑ p ∈ OMA.P_oeis_a202786.f2Dom (x 0) with x 0 ≤ p.1 + p.2.1 ∧ x 0 ≤ p.1 + p.2.2, g (x 0) p.1 p.2.1 p.2.2",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.f2Dom",
+        "OMA.P_oeis_a202786.f3Dom",
+        "OMA.P_oeis_a202786.isPoly_f3_ab_ge_ac_ge",
+        "OMA.P_oeis_a202786.mem_f2Dom",
+        "OMA.P_oeis_a202786.mem_f3Dom"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.isPoly_f2_ab_le",
+      "kind": "theorem",
+      "statement": "∀ {g : ℕ → ℕ → ℕ → ℕ → ℚ},\n  (OMA.P_oeis_a202786.IsPoly 4 6 fun x => g (x 0) (x 1) (x 2) (x 3)) →\n    OMA.P_oeis_a202786.IsPoly 1 9 fun x =>\n      ∑ p ∈ OMA.P_oeis_a202786.f2Dom (x 0) with p.1 + p.2.1 ≤ x 0, g (x 0) p.1 p.2.1 p.2.2",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.box3Set",
+        "OMA.P_oeis_a202786.f2Dom",
+        "OMA.P_oeis_a202786.isPolyOn_lin",
+        "OMA.P_oeis_a202786.isPoly_box3_1",
+        "OMA.P_oeis_a202786.isPoly_lin1",
+        "OMA.P_oeis_a202786.isPoly_lin2",
+        "OMA.P_oeis_a202786.isPoly_lin3",
+        "OMA.P_oeis_a202786.mem_box3Set",
+        "OMA.P_oeis_a202786.mem_f2Dom"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.isPoly_f2_ab_le_ac_ge",
+      "kind": "theorem",
+      "statement": "∀ {g : ℕ → ℕ → ℕ → ℕ → ℚ},\n  (OMA.P_oeis_a202786.IsPoly 4 6 fun x => g (x 0) (x 1) (x 2) (x 3)) →\n    OMA.P_oeis_a202786.IsPoly 1 9 fun x =>\n      ∑ p ∈ OMA.P_oeis_a202786.f2Dom (x 0) with p.1 + p.2.1 ≤ x 0 ∧ x 0 ≤ p.1 + p.2.2, g (x 0) p.1 p.2.1 p.2.2",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.box3Set",
+        "OMA.P_oeis_a202786.f2Dom",
+        "OMA.P_oeis_a202786.isPolyOn_lin",
+        "OMA.P_oeis_a202786.isPoly_box3_1",
+        "OMA.P_oeis_a202786.isPoly_lin1",
+        "OMA.P_oeis_a202786.isPoly_lin2",
+        "OMA.P_oeis_a202786.isPoly_lin3",
+        "OMA.P_oeis_a202786.mem_box3Set",
+        "OMA.P_oeis_a202786.mem_f2Dom"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.isPoly_f2_abc_le",
+      "kind": "theorem",
+      "statement": "∀ {g : ℕ → ℕ → ℕ → ℕ → ℚ},\n  (OMA.P_oeis_a202786.IsPoly 4 6 fun x => g (x 0) (x 1) (x 2) (x 3)) →\n    OMA.P_oeis_a202786.IsPoly 1 9 fun x =>\n      ∑ p ∈ OMA.P_oeis_a202786.f2Dom (x 0) with p.1 + p.2.1 + p.2.2 ≤ x 0, g (x 0) p.1 p.2.1 p.2.2",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.f2Dom",
+        "OMA.P_oeis_a202786.f3Dom",
+        "OMA.P_oeis_a202786.isPoly_f3_abc_le",
+        "OMA.P_oeis_a202786.mem_f2Dom",
+        "OMA.P_oeis_a202786.mem_f3Dom"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.isPoly_f2_ac_ge",
+      "kind": "theorem",
+      "statement": "∀ {g : ℕ → ℕ → ℕ → ℕ → ℚ},\n  (OMA.P_oeis_a202786.IsPoly 4 6 fun x => g (x 0) (x 1) (x 2) (x 3)) →\n    OMA.P_oeis_a202786.IsPoly 1 9 fun x =>\n      ∑ p ∈ OMA.P_oeis_a202786.f2Dom (x 0) with x 0 ≤ p.1 + p.2.2, g (x 0) p.1 p.2.1 p.2.2",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.box3Set",
+        "OMA.P_oeis_a202786.f2Dom",
+        "OMA.P_oeis_a202786.isPolyOn_lin",
+        "OMA.P_oeis_a202786.isPoly_box3_1",
+        "OMA.P_oeis_a202786.isPoly_lin1",
+        "OMA.P_oeis_a202786.isPoly_lin2",
+        "OMA.P_oeis_a202786.isPoly_lin3",
+        "OMA.P_oeis_a202786.mem_box3Set",
+        "OMA.P_oeis_a202786.mem_f2Dom"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.isPoly_f2_ac_ge_bc_ge",
+      "kind": "theorem",
+      "statement": "∀ {g : ℕ → ℕ → ℕ → ℕ → ℚ},\n  (OMA.P_oeis_a202786.IsPoly 4 6 fun x => g (x 0) (x 1) (x 2) (x 3)) →\n    OMA.P_oeis_a202786.IsPoly 1 9 fun x =>\n      ∑ p ∈ OMA.P_oeis_a202786.f2Dom (x 0) with x 0 ≤ p.1 + p.2.2 ∧ x 0 ≤ p.2.1 + p.2.2, g (x 0) p.1 p.2.1 p.2.2",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.IsPoly.add",
+        "OMA.P_oeis_a202786.IsPoly.congr",
+        "OMA.P_oeis_a202786.box3Set",
+        "OMA.P_oeis_a202786.f2Dom",
+        "OMA.P_oeis_a202786.isPolyOn_lin",
+        "OMA.P_oeis_a202786.isPoly_box3_1",
+        "OMA.P_oeis_a202786.isPoly_lin1",
+        "OMA.P_oeis_a202786.isPoly_lin2",
+        "OMA.P_oeis_a202786.isPoly_lin3",
+        "OMA.P_oeis_a202786.mem_box3Set",
+        "OMA.P_oeis_a202786.mem_f2Dom"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.isPoly_f2_ac_ge_bc_le",
+      "kind": "theorem",
+      "statement": "∀ {g : ℕ → ℕ → ℕ → ℕ → ℚ},\n  (OMA.P_oeis_a202786.IsPoly 4 6 fun x => g (x 0) (x 1) (x 2) (x 3)) →\n    OMA.P_oeis_a202786.IsPoly 1 9 fun x =>\n      ∑ p ∈ OMA.P_oeis_a202786.f2Dom (x 0) with x 0 ≤ p.1 + p.2.2 ∧ p.2.1 + p.2.2 ≤ x 0, g (x 0) p.1 p.2.1 p.2.2",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.box3Set",
+        "OMA.P_oeis_a202786.f2Dom",
+        "OMA.P_oeis_a202786.isPolyOn_lin",
+        "OMA.P_oeis_a202786.isPoly_box3_1",
+        "OMA.P_oeis_a202786.isPoly_lin1",
+        "OMA.P_oeis_a202786.isPoly_lin2",
+        "OMA.P_oeis_a202786.isPoly_lin3",
+        "OMA.P_oeis_a202786.mem_box3Set",
+        "OMA.P_oeis_a202786.mem_f2Dom"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.isPoly_f2_ac_le",
+      "kind": "theorem",
+      "statement": "∀ {g : ℕ → ℕ → ℕ → ℕ → ℚ},\n  (OMA.P_oeis_a202786.IsPoly 4 6 fun x => g (x 0) (x 1) (x 2) (x 3)) →\n    OMA.P_oeis_a202786.IsPoly 1 9 fun x =>\n      ∑ p ∈ OMA.P_oeis_a202786.f2Dom (x 0) with p.1 + p.2.2 ≤ x 0, g (x 0) p.1 p.2.1 p.2.2",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.box3Set",
+        "OMA.P_oeis_a202786.f2Dom",
+        "OMA.P_oeis_a202786.isPolyOn_lin",
+        "OMA.P_oeis_a202786.isPoly_box3_1",
+        "OMA.P_oeis_a202786.isPoly_lin1",
+        "OMA.P_oeis_a202786.isPoly_lin2",
+        "OMA.P_oeis_a202786.isPoly_lin3",
+        "OMA.P_oeis_a202786.mem_box3Set",
+        "OMA.P_oeis_a202786.mem_f2Dom"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.isPoly_f2_base",
+      "kind": "theorem",
+      "statement": "∀ {g : ℕ → ℕ → ℕ → ℕ → ℚ},\n  (OMA.P_oeis_a202786.IsPoly 4 6 fun x => g (x 0) (x 1) (x 2) (x 3)) →\n    OMA.P_oeis_a202786.IsPoly 1 9 fun x => ∑ p ∈ OMA.P_oeis_a202786.f2Dom (x 0), g (x 0) p.1 p.2.1 p.2.2",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.f2Dom",
+        "OMA.P_oeis_a202786.isPolyOn_lin",
+        "OMA.P_oeis_a202786.isPoly_box3_1",
+        "OMA.P_oeis_a202786.isPoly_lin1",
+        "OMA.P_oeis_a202786.isPoly_lin2",
+        "OMA.P_oeis_a202786.isPoly_lin3"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.isPoly_f2_c_ge",
+      "kind": "theorem",
+      "statement": "∀ {g : ℕ → ℕ → ℕ → ℕ → ℚ},\n  (OMA.P_oeis_a202786.IsPoly 4 6 fun x => g (x 0) (x 1) (x 2) (x 3)) →\n    OMA.P_oeis_a202786.IsPoly 1 9 fun x =>\n      ∑ p ∈ OMA.P_oeis_a202786.f2Dom (x 0) with x 0 ≤ p.2.2, g (x 0) p.1 p.2.1 p.2.2",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.box3Set",
+        "OMA.P_oeis_a202786.f2Dom",
+        "OMA.P_oeis_a202786.isPolyOn_lin",
+        "OMA.P_oeis_a202786.isPoly_box3_1",
+        "OMA.P_oeis_a202786.isPoly_lin1",
+        "OMA.P_oeis_a202786.isPoly_lin2",
+        "OMA.P_oeis_a202786.isPoly_lin3",
+        "OMA.P_oeis_a202786.mem_box3Set",
+        "OMA.P_oeis_a202786.mem_f2Dom"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.isPoly_f2_c_le",
+      "kind": "theorem",
+      "statement": "∀ {g : ℕ → ℕ → ℕ → ℕ → ℚ},\n  (OMA.P_oeis_a202786.IsPoly 4 6 fun x => g (x 0) (x 1) (x 2) (x 3)) →\n    OMA.P_oeis_a202786.IsPoly 1 9 fun x =>\n      ∑ p ∈ OMA.P_oeis_a202786.f2Dom (x 0) with p.2.2 ≤ x 0, g (x 0) p.1 p.2.1 p.2.2",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.f2Dom",
+        "OMA.P_oeis_a202786.f3Dom",
+        "OMA.P_oeis_a202786.isPoly_f3_base",
+        "OMA.P_oeis_a202786.mem_f2Dom",
+        "OMA.P_oeis_a202786.mem_f3Dom"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.isPoly_f2_c_le_ac_ge",
+      "kind": "theorem",
+      "statement": "∀ {g : ℕ → ℕ → ℕ → ℕ → ℚ},\n  (OMA.P_oeis_a202786.IsPoly 4 6 fun x => g (x 0) (x 1) (x 2) (x 3)) →\n    OMA.P_oeis_a202786.IsPoly 1 9 fun x =>\n      ∑ p ∈ OMA.P_oeis_a202786.f2Dom (x 0) with p.2.2 ≤ x 0 ∧ x 0 ≤ p.1 + p.2.2, g (x 0) p.1 p.2.1 p.2.2",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.IsPoly.add",
+        "OMA.P_oeis_a202786.IsPoly.congr",
+        "OMA.P_oeis_a202786.box3Set",
+        "OMA.P_oeis_a202786.f2Dom",
+        "OMA.P_oeis_a202786.isPolyOn_lin",
+        "OMA.P_oeis_a202786.isPoly_box3_1",
+        "OMA.P_oeis_a202786.isPoly_lin1",
+        "OMA.P_oeis_a202786.isPoly_lin2",
+        "OMA.P_oeis_a202786.isPoly_lin3",
+        "OMA.P_oeis_a202786.mem_box3Set",
+        "OMA.P_oeis_a202786.mem_f2Dom"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.isPoly_f3Fast",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a202786.IsPoly 1 9 fun x => ↑(OMA.P_oeis_a202786.f3Fast (x 0))",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.IsPoly.add",
+        "OMA.P_oeis_a202786.IsPoly.congr",
+        "OMA.P_oeis_a202786.IsPoly.mul",
+        "OMA.P_oeis_a202786.IsPoly.smul",
+        "OMA.P_oeis_a202786.IsPoly.sub",
+        "OMA.P_oeis_a202786.N24Fast",
+        "OMA.P_oeis_a202786.b3",
+        "OMA.P_oeis_a202786.b3_eq_p3_of_ge_neg3",
+        "OMA.P_oeis_a202786.f0Dom",
+        "OMA.P_oeis_a202786.f3Dom",
+        "OMA.P_oeis_a202786.f3Fast",
+        "OMA.P_oeis_a202786.f3Fast_eq_sum",
+        "OMA.P_oeis_a202786.f3Term",
+        "OMA.P_oeis_a202786.f3_perm_sum",
+        "OMA.P_oeis_a202786.isPoly_f0_base",
+        "OMA.P_oeis_a202786.isPoly_f3_ab_ge",
+        "OMA.P_oeis_a202786.isPoly_f3_ab_ge_ac_ge",
+        "OMA.P_oeis_a202786.isPoly_f3_ab_ge_ac_le",
+        "OMA.P_oeis_a202786.isPoly_f3_ab_le",
+        "OMA.P_oeis_a202786.isPoly_f3_abc_le",
+        "OMA.P_oeis_a202786.isPoly_f3_base",
+        "OMA.P_oeis_a202786.isPoly_p3_4",
+        "OMA.P_oeis_a202786.mem_f0Dom",
+        "OMA.P_oeis_a202786.mem_f3Dom",
+        "OMA.P_oeis_a202786.p3"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.isPoly_f3_ab_ge",
+      "kind": "theorem",
+      "statement": "∀ {g : ℕ → ℕ → ℕ → ℕ → ℚ},\n  (OMA.P_oeis_a202786.IsPoly 4 6 fun x => g (x 0) (x 1) (x 2) (x 3)) →\n    OMA.P_oeis_a202786.IsPoly 1 9 fun x =>\n      ∑ p ∈ OMA.P_oeis_a202786.f3Dom (x 0) with x 0 ≤ p.1 + p.2.1, g (x 0) p.1 p.2.1 p.2.2",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.box3Set",
+        "OMA.P_oeis_a202786.f3Dom",
+        "OMA.P_oeis_a202786.isPolyOn_lin",
+        "OMA.P_oeis_a202786.isPoly_box3_1",
+        "OMA.P_oeis_a202786.isPoly_lin1",
+        "OMA.P_oeis_a202786.isPoly_lin2",
+        "OMA.P_oeis_a202786.isPoly_lin3",
+        "OMA.P_oeis_a202786.mem_box3Set",
+        "OMA.P_oeis_a202786.mem_f3Dom"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.isPoly_f3_ab_ge_ac_ge",
+      "kind": "theorem",
+      "statement": "∀ {g : ℕ → ℕ → ℕ → ℕ → ℚ},\n  (OMA.P_oeis_a202786.IsPoly 4 6 fun x => g (x 0) (x 1) (x 2) (x 3)) →\n    OMA.P_oeis_a202786.IsPoly 1 9 fun x =>\n      ∑ p ∈ OMA.P_oeis_a202786.f3Dom (x 0) with x 0 ≤ p.1 + p.2.1 ∧ x 0 ≤ p.1 + p.2.2, g (x 0) p.1 p.2.1 p.2.2",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.box3Set",
+        "OMA.P_oeis_a202786.f3Dom",
+        "OMA.P_oeis_a202786.isPolyOn_lin",
+        "OMA.P_oeis_a202786.isPoly_box3_1",
+        "OMA.P_oeis_a202786.isPoly_lin1",
+        "OMA.P_oeis_a202786.isPoly_lin2",
+        "OMA.P_oeis_a202786.isPoly_lin3",
+        "OMA.P_oeis_a202786.mem_box3Set",
+        "OMA.P_oeis_a202786.mem_f3Dom"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.isPoly_f3_ab_ge_ac_le",
+      "kind": "theorem",
+      "statement": "∀ {g : ℕ → ℕ → ℕ → ℕ → ℚ},\n  (OMA.P_oeis_a202786.IsPoly 4 6 fun x => g (x 0) (x 1) (x 2) (x 3)) →\n    OMA.P_oeis_a202786.IsPoly 1 9 fun x =>\n      ∑ p ∈ OMA.P_oeis_a202786.f3Dom (x 0) with x 0 ≤ p.1 + p.2.1 ∧ p.1 + p.2.2 ≤ x 0, g (x 0) p.1 p.2.1 p.2.2",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.box3Set",
+        "OMA.P_oeis_a202786.f3Dom",
+        "OMA.P_oeis_a202786.isPolyOn_lin",
+        "OMA.P_oeis_a202786.isPoly_box3_1",
+        "OMA.P_oeis_a202786.isPoly_lin1",
+        "OMA.P_oeis_a202786.isPoly_lin2",
+        "OMA.P_oeis_a202786.isPoly_lin3",
+        "OMA.P_oeis_a202786.mem_box3Set",
+        "OMA.P_oeis_a202786.mem_f3Dom"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.isPoly_f3_ab_le",
+      "kind": "theorem",
+      "statement": "∀ {g : ℕ → ℕ → ℕ → ℕ → ℚ},\n  (OMA.P_oeis_a202786.IsPoly 4 6 fun x => g (x 0) (x 1) (x 2) (x 3)) →\n    OMA.P_oeis_a202786.IsPoly 1 9 fun x =>\n      ∑ p ∈ OMA.P_oeis_a202786.f3Dom (x 0) with p.1 + p.2.1 ≤ x 0, g (x 0) p.1 p.2.1 p.2.2",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.box3Set",
+        "OMA.P_oeis_a202786.f3Box1",
+        "OMA.P_oeis_a202786.f3Dom",
+        "OMA.P_oeis_a202786.isPolyOn_lin",
+        "OMA.P_oeis_a202786.isPoly_box3_1",
+        "OMA.P_oeis_a202786.isPoly_lin1",
+        "OMA.P_oeis_a202786.isPoly_lin2",
+        "OMA.P_oeis_a202786.isPoly_lin3",
+        "OMA.P_oeis_a202786.mem_box3Set",
+        "OMA.P_oeis_a202786.mem_f3Dom"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.isPoly_f3_abc_le",
+      "kind": "theorem",
+      "statement": "∀ {g : ℕ → ℕ → ℕ → ℕ → ℚ},\n  (OMA.P_oeis_a202786.IsPoly 4 6 fun x => g (x 0) (x 1) (x 2) (x 3)) →\n    OMA.P_oeis_a202786.IsPoly 1 9 fun x =>\n      ∑ p ∈ OMA.P_oeis_a202786.f3Dom (x 0) with p.1 + p.2.1 + p.2.2 ≤ x 0, g (x 0) p.1 p.2.1 p.2.2",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.box3Set",
+        "OMA.P_oeis_a202786.f3Dom",
+        "OMA.P_oeis_a202786.isPolyOn_lin",
+        "OMA.P_oeis_a202786.isPoly_box3_1",
+        "OMA.P_oeis_a202786.isPoly_lin1",
+        "OMA.P_oeis_a202786.isPoly_lin2",
+        "OMA.P_oeis_a202786.isPoly_lin3",
+        "OMA.P_oeis_a202786.mem_box3Set",
+        "OMA.P_oeis_a202786.mem_f3Dom"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.isPoly_f3_base",
+      "kind": "theorem",
+      "statement": "∀ {g : ℕ → ℕ → ℕ → ℕ → ℚ},\n  (OMA.P_oeis_a202786.IsPoly 4 6 fun x => g (x 0) (x 1) (x 2) (x 3)) →\n    OMA.P_oeis_a202786.IsPoly 1 9 fun x => ∑ p ∈ OMA.P_oeis_a202786.f3Dom (x 0), g (x 0) p.1 p.2.1 p.2.2",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.IsPoly.add",
+        "OMA.P_oeis_a202786.IsPoly.congr",
+        "OMA.P_oeis_a202786.box3Set",
+        "OMA.P_oeis_a202786.f3Box1",
+        "OMA.P_oeis_a202786.f3Box2",
+        "OMA.P_oeis_a202786.f3Box_disj",
+        "OMA.P_oeis_a202786.f3Dom",
+        "OMA.P_oeis_a202786.isPolyOn_lin",
+        "OMA.P_oeis_a202786.isPoly_box3_1",
+        "OMA.P_oeis_a202786.isPoly_f3_ab_le",
+        "OMA.P_oeis_a202786.isPoly_lin1",
+        "OMA.P_oeis_a202786.isPoly_lin2",
+        "OMA.P_oeis_a202786.isPoly_lin3",
+        "OMA.P_oeis_a202786.mem_box3Set",
+        "OMA.P_oeis_a202786.mem_f3Dom"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.isPoly_lin1",
+      "kind": "theorem",
+      "statement": "∀ (c0 c1 : ℚ), OMA.P_oeis_a202786.IsPoly 1 1 fun x => c0 + c1 * ↑(x 0)",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.IsPoly.add",
+        "OMA.P_oeis_a202786.IsPoly.const",
+        "OMA.P_oeis_a202786.IsPoly.smul",
+        "OMA.P_oeis_a202786.IsPoly.var"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.isPoly_lin2",
+      "kind": "theorem",
+      "statement": "∀ (c0 c1 c2 : ℚ), OMA.P_oeis_a202786.IsPoly 2 1 fun x => c0 + c1 * ↑(x 0) + c2 * ↑(x 1)",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.IsPoly.add",
+        "OMA.P_oeis_a202786.IsPoly.const",
+        "OMA.P_oeis_a202786.IsPoly.smul",
+        "OMA.P_oeis_a202786.IsPoly.var"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.isPoly_lin3",
+      "kind": "theorem",
+      "statement": "∀ (c0 c1 c2 c3 : ℚ), OMA.P_oeis_a202786.IsPoly 3 1 fun x => c0 + c1 * ↑(x 0) + c2 * ↑(x 1) + c3 * ↑(x 2)",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.IsPoly.add",
+        "OMA.P_oeis_a202786.IsPoly.const",
+        "OMA.P_oeis_a202786.IsPoly.smul",
+        "OMA.P_oeis_a202786.IsPoly.var"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.isPoly_lin4",
+      "kind": "theorem",
+      "statement": "∀ (c0 c1 c2 c3 c4 : ℚ),\n  OMA.P_oeis_a202786.IsPoly 4 1 fun x => c0 + c1 * ↑(x 0) + c2 * ↑(x 1) + c3 * ↑(x 2) + c4 * ↑(x 3)",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.IsPoly.add",
+        "OMA.P_oeis_a202786.IsPoly.const",
+        "OMA.P_oeis_a202786.IsPoly.smul",
+        "OMA.P_oeis_a202786.IsPoly.var"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.isPoly_lin5",
+      "kind": "theorem",
+      "statement": "∀ (c0 c1 c2 c3 c4 c5 : ℚ),\n  OMA.P_oeis_a202786.IsPoly 5 1 fun x => c0 + c1 * ↑(x 0) + c2 * ↑(x 1) + c3 * ↑(x 2) + c4 * ↑(x 3) + c5 * ↑(x 4)",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.IsPoly.add",
+        "OMA.P_oeis_a202786.IsPoly.const",
+        "OMA.P_oeis_a202786.IsPoly.smul",
+        "OMA.P_oeis_a202786.IsPoly.var"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.isPoly_p3_4",
+      "kind": "theorem",
+      "statement": "∀ (c0 c1 c2 c3 c4 : ℤ),\n  OMA.P_oeis_a202786.IsPoly 4 3 fun x =>\n    ↑(OMA.P_oeis_a202786.p3 (c0 + c1 * ↑(x 0) + c2 * ↑(x 1) + c3 * ↑(x 2) + c4 * ↑(x 3)))",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.IsPoly.congr",
+        "OMA.P_oeis_a202786.isPoly_lin4",
+        "OMA.P_oeis_a202786.isPoly_p3_of_lin",
+        "OMA.P_oeis_a202786.p3"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.isPoly_p3_5",
+      "kind": "theorem",
+      "statement": "∀ (c0 c1 c2 c3 c4 c5 : ℤ),\n  OMA.P_oeis_a202786.IsPoly 5 3 fun x =>\n    ↑(OMA.P_oeis_a202786.p3 (c0 + c1 * ↑(x 0) + c2 * ↑(x 1) + c3 * ↑(x 2) + c4 * ↑(x 3) + c5 * ↑(x 4)))",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.IsPoly.congr",
+        "OMA.P_oeis_a202786.isPoly_lin5",
+        "OMA.P_oeis_a202786.isPoly_p3_of_lin",
+        "OMA.P_oeis_a202786.p3"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.isPoly_p3_of_lin",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} {e : (Fin k → ℕ) → ℤ},\n  (OMA.P_oeis_a202786.IsPoly k 1 fun x => ↑(e x)) →\n    OMA.P_oeis_a202786.IsPoly k 3 fun x => ↑(OMA.P_oeis_a202786.p3 (e x))",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.IsPoly.add",
+        "OMA.P_oeis_a202786.IsPoly.congr",
+        "OMA.P_oeis_a202786.IsPoly.const",
+        "OMA.P_oeis_a202786.IsPoly.mul",
+        "OMA.P_oeis_a202786.IsPoly.smul",
+        "OMA.P_oeis_a202786.p3",
+        "OMA.P_oeis_a202786.p3_eq_rat"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.isPoly_rhsNum_linear",
+      "kind": "theorem",
+      "statement": "∀ (r : ℕ), OMA.P_oeis_a202786.IsPoly 1 10 fun x => ↑(OMA.P_oeis_a202786.rhsNum (2 * x 0 + r))",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.IsPoly.add",
+        "OMA.P_oeis_a202786.IsPoly.congr",
+        "OMA.P_oeis_a202786.IsPoly.const",
+        "OMA.P_oeis_a202786.IsPoly.mono",
+        "OMA.P_oeis_a202786.IsPoly.mul",
+        "OMA.P_oeis_a202786.IsPoly.smul",
+        "OMA.P_oeis_a202786.isPoly_lin1",
+        "OMA.P_oeis_a202786.rhsNum"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.isRook",
+      "kind": "def",
+      "statement": "Finset (Fin 4 × Fin 4) → Prop",
+      "deps": []
+    },
+    {
+      "id": "OMA.P_oeis_a202786.main_proof",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  ↑(OMA.S_oeis_a202786.a n) =\n    (29 + 3 * (-1) ^ n) / 32 + 34 / 7 * ↑n + 7202 / 525 * ↑n ^ 2 + 4658 / 189 * ↑n ^ 3 + 118873 / 3780 * ↑n ^ 4 +\n                5321 / 180 * ↑n ^ 5 +\n              36827 / 1800 * ↑n ^ 6 +\n            1285 / 126 * ↑n ^ 7 +\n          17581 / 5040 * ↑n ^ 8 +\n        2789 / 3780 * ↑n ^ 9 +\n      2789 / 37800 * ↑n ^ 10",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly1_eq_of_eq_on_range",
+        "OMA.P_oeis_a202786.aExactNum",
+        "OMA.P_oeis_a202786.aExactNum_eq_rhsNum_small",
+        "OMA.P_oeis_a202786.a_eq_aExactNum",
+        "OMA.P_oeis_a202786.isPoly_aExactNum_linear",
+        "OMA.P_oeis_a202786.isPoly_rhsNum_linear",
+        "OMA.P_oeis_a202786.rhsNum",
+        "OMA.P_oeis_a202786.rhsNum_eq_rhs"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.matCount",
+      "kind": "def",
+      "statement": "(Fin 4 → ℕ) → (Fin 4 → ℕ) → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.P_oeis_a202786.matCount_eq_sum_N24",
+      "kind": "theorem",
+      "statement": "∀ (r c : Fin 4 → ℕ),\n  ∑ i, r i = ∑ j, c j →\n    ↑(OMA.P_oeis_a202786.matCount r c) =\n      ∑ d ∈ Fintype.piFinset fun j => Finset.range (c j + 1) with ∑ j, d j = r 0 + r 1,\n        OMA.P_oeis_a202786.N24 ↑(r 0) ↑(d 0) ↑(d 1) ↑(d 2) ↑(d 3) *\n          OMA.P_oeis_a202786.N24 ↑(r 2) ↑(c 0 - d 0) ↑(c 1 - d 1) ↑(c 2 - d 2) ↑(c 3 - d 3)",
+      "deps": [
+        "OMA.P_oeis_a202786.N24",
+        "OMA.P_oeis_a202786.card_bounded_fin4",
+        "OMA.P_oeis_a202786.matCount"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.matCount_f0_eq_f0Fast",
+      "kind": "theorem",
+      "statement": "∀ (S : ℕ), ↑(OMA.P_oeis_a202786.matCount ![S, S, S, S] ![S, S, S, S]) = OMA.P_oeis_a202786.f0Fast S",
+      "deps": [
+        "OMA.P_oeis_a202786.N24",
+        "OMA.P_oeis_a202786.N24Fast",
+        "OMA.P_oeis_a202786.N24_eq_N24Fast",
+        "OMA.P_oeis_a202786.f0Dom",
+        "OMA.P_oeis_a202786.f0Fast",
+        "OMA.P_oeis_a202786.f0Fast_eq_sum",
+        "OMA.P_oeis_a202786.f0Term",
+        "OMA.P_oeis_a202786.matCount",
+        "OMA.P_oeis_a202786.matCount_eq_sum_N24",
+        "OMA.P_oeis_a202786.mem_f0Dom"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.matCount_f1_eq_f1Fast",
+      "kind": "theorem",
+      "statement": "∀ (A D : ℕ),\n  ↑(OMA.P_oeis_a202786.matCount ![A, 2 * A + D, 2 * A + D, 2 * A + D] ![A, 2 * A + D, 2 * A + D, 2 * A + D]) =\n    OMA.P_oeis_a202786.f1Fast A D",
+      "deps": [
+        "OMA.P_oeis_a202786.N24",
+        "OMA.P_oeis_a202786.N24Fast",
+        "OMA.P_oeis_a202786.N24_eq_N24Fast",
+        "OMA.P_oeis_a202786.f1BotFast",
+        "OMA.P_oeis_a202786.f1Bot_eq_N24Fast",
+        "OMA.P_oeis_a202786.f1Dom",
+        "OMA.P_oeis_a202786.f1Fast",
+        "OMA.P_oeis_a202786.f1Fast_eq_sum",
+        "OMA.P_oeis_a202786.f1TopFast",
+        "OMA.P_oeis_a202786.f1Top_eq_N24Fast",
+        "OMA.P_oeis_a202786.matCount",
+        "OMA.P_oeis_a202786.matCount_eq_sum_N24",
+        "OMA.P_oeis_a202786.mem_f1Dom"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.matCount_f1_eq_poly",
+      "kind": "theorem",
+      "statement": "∀ (A D : ℕ),\n  ↑(OMA.P_oeis_a202786.matCount ![A, 2 * A + D, 2 * A + D, 2 * A + D] ![A, 2 * A + D, 2 * A + D, 2 * A + D]) =\n    ↑(OMA.P_oeis_a202786.f1PolyInt ↑A ↑D) / 90720",
+      "deps": [
+        "OMA.P_oeis_a202786.IsPoly",
+        "OMA.P_oeis_a202786.IsPoly.add",
+        "OMA.P_oeis_a202786.IsPoly.congr",
+        "OMA.P_oeis_a202786.IsPoly.const",
+        "OMA.P_oeis_a202786.IsPoly.mono",
+        "OMA.P_oeis_a202786.IsPoly.mul",
+        "OMA.P_oeis_a202786.IsPoly.smul",
+        "OMA.P_oeis_a202786.IsPoly.var",
+        "OMA.P_oeis_a202786.IsPoly2_eq_of_eq_on_tri",
+        "OMA.P_oeis_a202786.f1Fast",
+        "OMA.P_oeis_a202786.f1Fast_eq_poly_small",
+        "OMA.P_oeis_a202786.f1PolyInt",
+        "OMA.P_oeis_a202786.isPoly_f1Fast",
+        "OMA.P_oeis_a202786.matCount",
+        "OMA.P_oeis_a202786.matCount_f1_eq_f1Fast"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.matCount_f2_eq_linear",
+      "kind": "theorem",
+      "statement": "∀ (A D : ℕ),\n  ↑(OMA.P_oeis_a202786.matCount ![A, A, 2 * A + D, 2 * A + D] ![A, A, 2 * A + D, 2 * A + D]) =\n    ↑(OMA.P_oeis_a202786.f2BaseFast A) + ↑D * ↑(OMA.P_oeis_a202786.f2SlopeFast A)",
+      "deps": [
+        "OMA.P_oeis_a202786.N24",
+        "OMA.P_oeis_a202786.N24Fast",
+        "OMA.P_oeis_a202786.N24_eq_N24Fast",
+        "OMA.P_oeis_a202786.f2BaseFast",
+        "OMA.P_oeis_a202786.f2BaseFast_eq_sum",
+        "OMA.P_oeis_a202786.f2Bot",
+        "OMA.P_oeis_a202786.f2Bot_linear",
+        "OMA.P_oeis_a202786.f2Dom",
+        "OMA.P_oeis_a202786.f2SlopeFast",
+        "OMA.P_oeis_a202786.f2SlopeFast_eq_sum",
+        "OMA.P_oeis_a202786.f2Top",
+        "OMA.P_oeis_a202786.matCount",
+        "OMA.P_oeis_a202786.matCount_eq_sum_N24",
+        "OMA.P_oeis_a202786.mem_f2Dom"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.matCount_f2_eq_poly",
+      "kind": "theorem",
+      "statement": "∀ (A D : ℕ),\n  ↑(OMA.P_oeis_a202786.matCount ![A, A, 2 * A + D, 2 * A + D] ![A, A, 2 * A + D, 2 * A + D]) =\n    (↑(OMA.P_oeis_a202786.f2BasePolyInt ↑A) + ↑D * ↑(OMA.P_oeis_a202786.f2SlopePolyInt ↑A)) / 5040",
+      "deps": [
+        "OMA.P_oeis_a202786.f2BaseFast",
+        "OMA.P_oeis_a202786.f2BaseFast_eq_poly",
+        "OMA.P_oeis_a202786.f2BasePolyInt",
+        "OMA.P_oeis_a202786.f2SlopeFast",
+        "OMA.P_oeis_a202786.f2SlopeFast_eq_poly",
+        "OMA.P_oeis_a202786.f2SlopePolyInt",
+        "OMA.P_oeis_a202786.matCount",
+        "OMA.P_oeis_a202786.matCount_f2_eq_linear"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.matCount_f3_eq_Z3",
+      "kind": "theorem",
+      "statement": "∀ (A B : ℕ),\n  OMA.P_oeis_a202786.matCount ![A, A, A, B] ![A, A, A, B] =\n    Nat.card { Z // (∀ (i : Fin 3), ∑ j, Z i j ≤ A) ∧ (∀ (j : Fin 3), ∑ i, Z i j ≤ A) ∧ 3 * A ≤ B + ∑ i, ∑ j, Z i j }",
+      "deps": [
+        "OMA.P_oeis_a202786.matCount"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.matCount_f3_eq_f3Fast",
+      "kind": "theorem",
+      "statement": "∀ (A : ℕ), ↑(OMA.P_oeis_a202786.matCount ![A, A, A, 3 * A] ![A, A, A, 3 * A]) = OMA.P_oeis_a202786.f3Fast A",
+      "deps": [
+        "OMA.P_oeis_a202786.N24",
+        "OMA.P_oeis_a202786.N24Fast",
+        "OMA.P_oeis_a202786.N24_eq_N24Fast",
+        "OMA.P_oeis_a202786.f3Dom",
+        "OMA.P_oeis_a202786.f3Fast",
+        "OMA.P_oeis_a202786.f3Fast_eq_sum",
+        "OMA.P_oeis_a202786.f3Term",
+        "OMA.P_oeis_a202786.matCount",
+        "OMA.P_oeis_a202786.matCount_eq_sum_N24",
+        "OMA.P_oeis_a202786.mem_f3Dom"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.matCount_f3_ge",
+      "kind": "theorem",
+      "statement": "∀ (A B : ℕ),\n  3 * A ≤ B → ↑(OMA.P_oeis_a202786.matCount ![A, A, A, B] ![A, A, A, B]) = ↑(OMA.P_oeis_a202786.f3PolyInt ↑A) / 60480",
+      "deps": [
+        "OMA.P_oeis_a202786.f3Fast",
+        "OMA.P_oeis_a202786.f3Fast_eq_poly",
+        "OMA.P_oeis_a202786.f3PolyInt",
+        "OMA.P_oeis_a202786.matCount",
+        "OMA.P_oeis_a202786.matCount_f3_eq_Z3",
+        "OMA.P_oeis_a202786.matCount_f3_eq_f3Fast"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.matCount_f3_mid",
+      "kind": "theorem",
+      "statement": "∀ (A B : ℕ),\n  2 * A ≤ B →\n    B ≤ 3 * A →\n      ↑(OMA.P_oeis_a202786.matCount ![A, A, A, B] ![A, A, A, B]) =\n        ↑(OMA.P_oeis_a202786.f3PolyInt ↑A) / 60480 - ↑((3 * A - B + 8).choose 9)",
+      "deps": [
+        "OMA.P_oeis_a202786.card_mat3_sum_lt",
+        "OMA.P_oeis_a202786.f3Fast",
+        "OMA.P_oeis_a202786.f3Fast_eq_poly",
+        "OMA.P_oeis_a202786.f3PolyInt",
+        "OMA.P_oeis_a202786.matCount",
+        "OMA.P_oeis_a202786.matCount_f3_eq_Z3",
+        "OMA.P_oeis_a202786.matCount_f3_eq_f3Fast"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.matCount_perm",
+      "kind": "theorem",
+      "statement": "∀ (r c : Fin 4 → ℕ) (σ τ : Equiv.Perm (Fin 4)),\n  (OMA.P_oeis_a202786.matCount (fun i => r (σ i)) fun j => c (τ j)) = OMA.P_oeis_a202786.matCount r c",
+      "deps": [
+        "OMA.P_oeis_a202786.matCount"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.mem_box3Set",
+      "kind": "theorem",
+      "statement": "∀ {L0 U0 : ℕ} {L1 U1 : ℕ → ℕ} {L2 U2 : ℕ → ℕ → ℕ} {a b c : ℕ},\n  (a, b, c) ∈ OMA.P_oeis_a202786.box3Set L0 U0 L1 U1 L2 U2 ↔\n    L0 ≤ a ∧ a ≤ U0 ∧ L1 a ≤ b ∧ b ≤ U1 a ∧ L2 a b ≤ c ∧ c ≤ U2 a b",
+      "deps": [
+        "OMA.P_oeis_a202786.box3Set"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.mem_f0Dom",
+      "kind": "theorem",
+      "statement": "∀ {S a b c : ℕ}, (a, b, c) ∈ OMA.P_oeis_a202786.f0Dom S ↔ a ≤ S ∧ b ≤ S ∧ c ≤ S ∧ S ≤ a + b + c ∧ a + b + c ≤ 2 * S",
+      "deps": [
+        "OMA.P_oeis_a202786.box3Set",
+        "OMA.P_oeis_a202786.f0Dom",
+        "OMA.P_oeis_a202786.mem_box3Set"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.mem_f1Dom",
+      "kind": "theorem",
+      "statement": "∀ {A D a b c : ℕ},\n  (a, b, c) ∈ OMA.P_oeis_a202786.f1Dom A D ↔\n    a ≤ A ∧ b ≤ 2 * A + D ∧ c ≤ 2 * A + D ∧ A ≤ a + b + c ∧ a + b + c ≤ 3 * A + D",
+      "deps": [
+        "OMA.P_oeis_a202786.box3Set",
+        "OMA.P_oeis_a202786.f1Dom",
+        "OMA.P_oeis_a202786.mem_box3Set"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.mem_f2Dom",
+      "kind": "theorem",
+      "statement": "∀ {A a b c : ℕ}, (a, b, c) ∈ OMA.P_oeis_a202786.f2Dom A ↔ a ≤ A ∧ b ≤ A ∧ a + b + c ≤ 2 * A",
+      "deps": [
+        "OMA.P_oeis_a202786.box3Set",
+        "OMA.P_oeis_a202786.f2Dom",
+        "OMA.P_oeis_a202786.mem_box3Set"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.mem_f3Dom",
+      "kind": "theorem",
+      "statement": "∀ {A a b c : ℕ}, (a, b, c) ∈ OMA.P_oeis_a202786.f3Dom A ↔ a ≤ A ∧ b ≤ A ∧ c ≤ A ∧ a + b + c ≤ 2 * A",
+      "deps": [
+        "OMA.P_oeis_a202786.box3Set",
+        "OMA.P_oeis_a202786.f3Dom",
+        "OMA.P_oeis_a202786.mem_box3Set"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.p3",
+      "kind": "def",
+      "statement": "ℤ → ℤ",
+      "deps": []
+    },
+    {
+      "id": "OMA.P_oeis_a202786.p3_eq_rat",
+      "kind": "theorem",
+      "statement": "∀ (x : ℤ), ↑(OMA.P_oeis_a202786.p3 x) = (↑x + 1) * (↑x + 2) * (↑x + 3) / 6",
+      "deps": [
+        "OMA.P_oeis_a202786.p3"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.rhsNum",
+      "kind": "def",
+      "statement": "ℕ → ℤ",
+      "deps": []
+    },
+    {
+      "id": "OMA.P_oeis_a202786.rhsNum_eq_rhs",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  ↑(OMA.P_oeis_a202786.rhsNum n) / 1814400 =\n    (29 + 3 * (-1) ^ n) / 32 + 34 / 7 * ↑n + 7202 / 525 * ↑n ^ 2 + 4658 / 189 * ↑n ^ 3 + 118873 / 3780 * ↑n ^ 4 +\n                5321 / 180 * ↑n ^ 5 +\n              36827 / 1800 * ↑n ^ 6 +\n            1285 / 126 * ↑n ^ 7 +\n          17581 / 5040 * ↑n ^ 8 +\n        2789 / 3780 * ↑n ^ 9 +\n      2789 / 37800 * ↑n ^ 10",
+      "deps": [
+        "OMA.P_oeis_a202786.rhsNum"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.rkVec",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → Fin 4 → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.P_oeis_a202786.rkVec_eq_0",
+      "kind": "theorem",
+      "statement": "∀ (A S : ℕ), OMA.P_oeis_a202786.rkVec 0 A S = ![S, S, S, S]",
+      "deps": [
+        "OMA.P_oeis_a202786.rkVec"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.rkVec_eq_1",
+      "kind": "theorem",
+      "statement": "∀ (A S : ℕ), OMA.P_oeis_a202786.rkVec 1 A S = ![A, S, S, S]",
+      "deps": [
+        "OMA.P_oeis_a202786.rkVec"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.rkVec_eq_2",
+      "kind": "theorem",
+      "statement": "∀ (A S : ℕ), OMA.P_oeis_a202786.rkVec 2 A S = ![A, A, S, S]",
+      "deps": [
+        "OMA.P_oeis_a202786.rkVec"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.rkVec_eq_3",
+      "kind": "theorem",
+      "statement": "∀ (A S : ℕ), OMA.P_oeis_a202786.rkVec 3 A S = ![A, A, A, S]",
+      "deps": [
+        "OMA.P_oeis_a202786.rkVec"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.rkVec_eq_4",
+      "kind": "theorem",
+      "statement": "∀ (A S : ℕ), OMA.P_oeis_a202786.rkVec 4 A S = ![A, A, A, A]",
+      "deps": [
+        "OMA.P_oeis_a202786.rkVec"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.sumIccInt",
+      "kind": "def",
+      "statement": "ℕ → ℕ → (ℕ → ℤ) → ℤ",
+      "deps": [
+        "OMA.P_oeis_a202786.sumRangeInt"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.sumIccInt_eq",
+      "kind": "theorem",
+      "statement": "∀ (lo hi : ℕ) (f : ℕ → ℤ), OMA.P_oeis_a202786.sumIccInt lo hi f = ∑ i ∈ Finset.Icc lo hi, f i",
+      "deps": [
+        "OMA.P_oeis_a202786.sumIccInt",
+        "OMA.P_oeis_a202786.sumRangeInt",
+        "OMA.P_oeis_a202786.sumRangeInt_eq"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.sumRangeInt",
+      "kind": "def",
+      "statement": "ℕ → (ℕ → ℤ) → ℤ",
+      "deps": []
+    },
+    {
+      "id": "OMA.P_oeis_a202786.sumRangeInt_eq",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (f : ℕ → ℤ), OMA.P_oeis_a202786.sumRangeInt n f = ∑ i ∈ Finset.range n, f i",
+      "deps": [
+        "OMA.P_oeis_a202786.sumRangeInt"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.sum_box3Set",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : AddCommMonoid R] (L0 U0 : ℕ) (L1 U1 : ℕ → ℕ) (L2 U2 : ℕ → ℕ → ℕ) (g : ℕ → ℕ → ℕ → R),\n  ∑ p ∈ OMA.P_oeis_a202786.box3Set L0 U0 L1 U1 L2 U2, g p.1 p.2.1 p.2.2 =\n    ∑ a ∈ Finset.Icc L0 U0, ∑ b ∈ Finset.Icc (L1 a) (U1 a), ∑ c ∈ Finset.Icc (L2 a b) (U2 a b), g a b c",
+      "deps": [
+        "OMA.P_oeis_a202786.box3Set"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a202786.sum_neg_one_pow_powerset_int",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} [inst : DecidableEq α] (S : Finset α), ∑ Z ∈ S.powerset, (-1) ^ Z.card = if S = ∅ then 1 else 0",
+      "deps": []
+    },
+    {
+      "id": "OMA.P_oeis_a202786.totalDegree_eval₂_le_of_le_one",
+      "kind": "theorem",
+      "statement": "∀ {σ : Type u_1} {τ : Type u_2} [Fintype σ] (f : σ → MvPolynomial τ ℚ),\n  (∀ (i : σ), (f i).totalDegree ≤ 1) →\n    ∀ (p : MvPolynomial σ ℚ), (MvPolynomial.eval₂ MvPolynomial.C f p).totalDegree ≤ p.totalDegree",
+      "deps": []
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  ↑(OMA.S_oeis_a202786.a n) =\n    (29 + 3 * (-1) ^ n) / 32 + 34 / 7 * ↑n + 7202 / 525 * ↑n ^ 2 + 4658 / 189 * ↑n ^ 3 + 118873 / 3780 * ↑n ^ 4 +\n                5321 / 180 * ↑n ^ 5 +\n              36827 / 1800 * ↑n ^ 6 +\n            1285 / 126 * ↑n ^ 7 +\n          17581 / 5040 * ↑n ^ 8 +\n        2789 / 3780 * ↑n ^ 9 +\n      2789 / 37800 * ↑n ^ 10",
+      "deps": [
+        "OMA.P_oeis_a202786.main_proof"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCommGroup.toAddCancelCommMonoid",
+    "AddCommGroup.toAddGroup",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommGroupWithOne.toAddCommMonoidWithOne",
+    "AddCommGroupWithOne.toAddGroupWithOne",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddCommMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.toSubNegMonoid",
+    "AddGroup.toSubtractionMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddGroupWithOne.toIntCast",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoid.toNSMul",
+    "AddMonoidAlgebra.addCommGroup",
+    "AddMonoidAlgebra.algebra",
+    "AddMonoidAlgebra.commRing",
+    "AddMonoidAlgebra.commSemiring",
+    "AddMonoidAlgebra.instAddCommMonoid",
+    "AddMonoidAlgebra.instModule",
+    "AddMonoidAlgebra.instMul",
+    "AddMonoidAlgebra.nonAssocSemiring",
+    "AddMonoidAlgebra.nonUnitalNonAssocSemiring",
+    "AddMonoidAlgebra.ring",
+    "AddMonoidAlgebra.semiring",
+    "AddMonoidAlgebra.zero",
+    "AddMonoidHomClass.toAddHomClass",
+    "AddMonoidWithOne",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "AlgHom",
+    "AlgHom.algHomClass",
+    "AlgHom.funLike",
+    "AlgHom.instNonUnitalAlgHomClassOfAlgHomClass",
+    "Algebra.algebraMap",
+    "Algebra.id",
+    "Algebra.toModule",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.false",
+    "Bool.true",
+    "CharP.cast_eq_zero",
+    "CharP.ofCharZero",
+    "Classical.choose",
+    "Classical.choose_spec",
+    "Classical.not_imp._simp_2",
+    "Classical.not_not._simp_2",
+    "Classical.propDecidable",
+    "CommGroupWithZero",
+    "CommGroupWithZero.toCommMonoidWithZero",
+    "CommGroupWithZero.toDivisionCommMonoid",
+    "CommGroupWithZero.toGroupWithZero",
+    "CommMagma.toMul",
+    "CommMonoid.toMonoid",
+    "CommMonoidWithZero.toMonoidWithZero",
+    "CommRing.toCommMonoid",
+    "CommRing.toCommSemiring",
+    "CommRing.toNonAssocCommRing",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemiring",
+    "CommSemiring.toCommMonoid",
+    "CommSemiring.toSemiring",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "DFunLike",
+    "DFunLike.coe",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "DecidableEq",
+    "DecidablePred",
+    "Disjoint",
+    "Distrib.leftDistribClass",
+    "Distrib.rightDistribClass",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DivInvMonoid.toDiv",
+    "DivInvOneMonoid.toInvOneClass",
+    "DivisionCommMonoid.toDivisionMonoid",
+    "DivisionMonoid.toDivInvOneMonoid",
+    "DivisionRing.toDivInvMonoid",
+    "DivisionRing.toDivisionSemiring",
+    "DivisionRing.toRing",
+    "DivisionSemiring.toGroupWithZero",
+    "DivisionSemiring.toSemiring",
+    "Dvd.dvd",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.mpr_not",
+    "Eq.mpr_prop",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Equiv",
+    "Equiv.Perm",
+    "Equiv.apply_symm_apply",
+    "Equiv.ext",
+    "Equiv.injective",
+    "Equiv.instEquivLike",
+    "Equiv.instFintype",
+    "Equiv.mk",
+    "Equiv.ofBijective",
+    "Equiv.refl",
+    "Equiv.sum_comp",
+    "Equiv.swap",
+    "Equiv.swap_apply_left",
+    "Equiv.swap_apply_of_ne_of_ne",
+    "Equiv.swap_apply_right",
+    "Equiv.symm",
+    "Equiv.symm_apply_apply",
+    "Equiv.trans",
+    "EquivLike.toFunLike",
+    "Even",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.choose",
+    "Exists.choose_spec",
+    "Exists.intro",
+    "ExistsUnique",
+    "False",
+    "False.elim",
+    "Field.toCommRing",
+    "Field.toDivisionRing",
+    "Field.toSemifield",
+    "Fin",
+    "Fin.cases",
+    "Fin.casesOn",
+    "Fin.castSucc",
+    "Fin.cons",
+    "Fin.cons_succ",
+    "Fin.cons_zero",
+    "Fin.decLt",
+    "Fin.ext",
+    "Fin.fintype",
+    "Fin.instCommMonoid",
+    "Fin.instLinearOrder",
+    "Fin.instNeZeroHAddNatOfNat_mathlib_1",
+    "Fin.instNonUnitalCommRing",
+    "Fin.instOfNat",
+    "Fin.instPartialOrder",
+    "Fin.isLt",
+    "Fin.is_lt._simp_1",
+    "Fin.last",
+    "Fin.mk",
+    "Fin.prod_univ_succ",
+    "Fin.prod_univ_two",
+    "Fin.succ",
+    "Fin.sum_univ_castSucc",
+    "Fin.sum_univ_four",
+    "Fin.sum_univ_one",
+    "Fin.sum_univ_succ",
+    "Fin.sum_univ_three",
+    "Fin.sum_univ_two",
+    "Fin.val",
+    "Finite",
+    "Finite.injective_iff_bijective",
+    "Finite.instProd",
+    "Finite.of_fintype",
+    "Finite.of_injective",
+    "Finset",
+    "Finset.Icc",
+    "Finset.Icc_eq_empty",
+    "Finset.Subtype.fintype",
+    "Finset.add_sum_erase",
+    "Finset.attach",
+    "Finset.biUnion",
+    "Finset.card",
+    "Finset.card_biUnion",
+    "Finset.card_bij",
+    "Finset.card_eq_one",
+    "Finset.card_eq_two",
+    "Finset.card_eq_zero",
+    "Finset.card_erase_of_mem",
+    "Finset.card_image_of_injOn",
+    "Finset.card_image_of_injective",
+    "Finset.card_insert_of_notMem",
+    "Finset.card_le_card",
+    "Finset.card_le_univ",
+    "Finset.card_pair",
+    "Finset.card_range",
+    "Finset.card_sdiff",
+    "Finset.card_singleton",
+    "Finset.decidableDforallFinset",
+    "Finset.decidableEq",
+    "Finset.decidableMem",
+    "Finset.disjoint_left",
+    "Finset.eq_empty_iff_forall_notMem",
+    "Finset.eq_univ_of_card",
+    "Finset.erase",
+    "Finset.erase_insert",
+    "Finset.ext",
+    "Finset.filter",
+    "Finset.filter.congr_simp",
+    "Finset.filter_congr",
+    "Finset.filter_filter",
+    "Finset.fintype",
+    "Finset.fintypeCoeSort",
+    "Finset.image",
+    "Finset.induction",
+    "Finset.insert_ne_empty",
+    "Finset.instEmptyCollection",
+    "Finset.instInsert",
+    "Finset.instInter",
+    "Finset.instOrderBot",
+    "Finset.instPartialOrder",
+    "Finset.instSDiff",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.instUnion",
+    "Finset.inter_univ",
+    "Finset.mem_Icc",
+    "Finset.mem_biUnion",
+    "Finset.mem_erase",
+    "Finset.mem_erase._simp_1",
+    "Finset.mem_filter",
+    "Finset.mem_filter._simp_1",
+    "Finset.mem_image",
+    "Finset.mem_image._simp_1",
+    "Finset.mem_image_of_mem",
+    "Finset.mem_insert",
+    "Finset.mem_insert._simp_1",
+    "Finset.mem_insert_of_mem",
+    "Finset.mem_insert_self",
+    "Finset.mem_powerset",
+    "Finset.mem_range",
+    "Finset.mem_range._simp_1",
+    "Finset.mem_sdiff",
+    "Finset.mem_singleton",
+    "Finset.mem_singleton._simp_1",
+    "Finset.mem_union",
+    "Finset.mem_univ",
+    "Finset.mem_univ._simp_1",
+    "Finset.mul_sum",
+    "Finset.notMem_empty._simp_1",
+    "Finset.pair_comm",
+    "Finset.powerset",
+    "Finset.powerset_insert",
+    "Finset.powerset_univ",
+    "Finset.prod",
+    "Finset.prod_add",
+    "Finset.prod_congr",
+    "Finset.prod_const",
+    "Finset.prod_const_one",
+    "Finset.prod_eq_one",
+    "Finset.prod_eq_zero",
+    "Finset.range",
+    "Finset.single_le_sum",
+    "Finset.singleton_injective",
+    "Finset.subset_iff",
+    "Finset.subset_univ",
+    "Finset.sum",
+    "Finset.sum_add_distrib",
+    "Finset.sum_attach",
+    "Finset.sum_biUnion",
+    "Finset.sum_bij",
+    "Finset.sum_boole",
+    "Finset.sum_coe_sort",
+    "Finset.sum_comm",
+    "Finset.sum_congr",
+    "Finset.sum_const",
+    "Finset.sum_div",
+    "Finset.sum_empty",
+    "Finset.sum_eq_single",
+    "Finset.sum_fiberwise_of_maps_to",
+    "Finset.sum_filter",
+    "Finset.sum_image",
+    "Finset.sum_insert",
+    "Finset.sum_ite_mem",
+    "Finset.sum_le_sum",
+    "Finset.sum_le_sum_of_subset_of_nonneg",
+    "Finset.sum_le_univ_sum_of_nonneg",
+    "Finset.sum_neg_distrib",
+    "Finset.sum_pair",
+    "Finset.sum_range_succ",
+    "Finset.sum_range_succ'",
+    "Finset.sum_singleton",
+    "Finset.sum_sub_distrib",
+    "Finset.sum_union",
+    "Finset.sup",
+    "Finset.sup_le_iff",
+    "Finset.univ",
+    "Finset.univ_eq_attach",
+    "Finset.univ_inter",
+    "Finsupp",
+    "Finsupp.ext",
+    "Finsupp.instAdd",
+    "Finsupp.instAddCommMonoid",
+    "Finsupp.instAddMonoid",
+    "Finsupp.instAddZeroClass",
+    "Finsupp.instDecidableEq",
+    "Finsupp.instFunLike",
+    "Finsupp.instZero",
+    "Finsupp.single",
+    "Finsupp.single_eq_of_ne",
+    "Finsupp.single_eq_same",
+    "Finsupp.sum",
+    "Finsupp.sum_fintype",
+    "Finsupp.tsub",
+    "Fintype",
+    "Fintype.card",
+    "Fintype.card_coe",
+    "Fintype.card_eq_zero",
+    "Fintype.card_fin",
+    "Fintype.card_subtype",
+    "Fintype.complete",
+    "Fintype.decidableExistsFintype",
+    "Fintype.decidableForallFintype",
+    "Fintype.decidablePiFintype",
+    "Fintype.elems",
+    "Fintype.mem_piFinset",
+    "Fintype.mem_piFinset._simp_1",
+    "Fintype.ofFinite",
+    "Fintype.ofIsEmpty",
+    "Fintype.piFinset",
+    "Fintype.sum_prod_type",
+    "Function.Bijective",
+    "Function.Injective",
+    "Function.Injective.ne_iff",
+    "Function.onFun",
+    "GT.gt",
+    "GroupWithZero",
+    "GroupWithZero.toDivInvMonoid",
+    "GroupWithZero.toDivisionMonoid",
+    "GroupWithZero.toMonoidWithZero",
+    "GroupWithZero.toNontrivial",
+    "HAdd",
+    "HAdd.hAdd",
+    "HDiv",
+    "HDiv.hDiv",
+    "HEq",
+    "HEq.refl",
+    "HMod.hMod",
+    "HMul",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSMul.hSMul",
+    "HSub",
+    "HSub.hSub",
+    "HasDistribNeg.toInvolutiveNeg",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.of_eq",
+    "Iff.rfl",
+    "Infinite",
+    "Insert.insert",
+    "Int",
+    "Int.add_one_le_iff",
+    "Int.add_one_le_of_lt",
+    "Int.cast",
+    "Int.cast_add",
+    "Int.cast_add._simp_1",
+    "Int.cast_inj._simp_1",
+    "Int.cast_ite",
+    "Int.cast_mul",
+    "Int.cast_mul._simp_1",
+    "Int.cast_natCast",
+    "Int.cast_ofNat",
+    "Int.cast_one",
+    "Int.cast_pow",
+    "Int.cast_sub",
+    "Int.cast_sum",
+    "Int.cast_zero",
+    "Int.decLe",
+    "Int.decLt",
+    "Int.emod_def",
+    "Int.emod_lt_of_pos",
+    "Int.emod_nonneg",
+    "Int.even_or_odd",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddCommMonoid",
+    "Int.instAddCommSemigroup",
+    "Int.instAddGroup",
+    "Int.instAddLeftMono",
+    "Int.instAddMonoid",
+    "Int.instCharZero",
+    "Int.instCommRing",
+    "Int.instCommSemiring",
+    "Int.instConditionallyCompleteLinearOrder",
+    "Int.instDecidableEq",
+    "Int.instDistrib",
+    "Int.instDiv",
+    "Int.instDvd",
+    "Int.instIsOrderedAddMonoid",
+    "Int.instIsStrictOrderedRing",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instLinearOrder",
+    "Int.instMod",
+    "Int.instMonoid",
+    "Int.instMul",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSemiring",
+    "Int.instStarOrderedRing",
+    "Int.instStarRing",
+    "Int.instSub",
+    "Int.lt_mul_ediv_self_add",
+    "Int.lt_or_gt_of_ne",
+    "Int.mul",
+    "Int.mul_ediv_add_emod",
+    "Int.mul_ediv_cancel_left",
+    "Int.mul_ediv_self_le",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_emod",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.ofNat_inj._simp_2",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "IntCast",
+    "Inter.inter",
+    "Inv.inv",
+    "InvOneClass.toInv",
+    "InvOneClass.toOne",
+    "InvolutiveNeg.toNeg",
+    "IsCancelMulZero.toIsLeftCancelMulZero",
+    "IsEmpty",
+    "IsEmpty.mk",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "LE.le",
+    "LT.lt",
+    "Lattice.toSemilatticeInf",
+    "Lattice.toSemilatticeSup",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.and_not_or_not_and_of_not_iff",
+    "Lean.Omega.Decidable.or_not_not_of_not_and",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.le_of_not_lt",
+    "Lean.Omega.Int.lt_of_not_le",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_mul_nonneg",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.ofNat_sub_sub",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.and_not_not_of_not_or",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "LinearMap",
+    "LinearMap.instFunLike",
+    "LinearOrder",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "List",
+    "List.Mem",
+    "List.Mem.casesOn",
+    "List.Mem.head",
+    "List.Mem.tail",
+    "List.Nodup",
+    "List.cons",
+    "List.cons.noConfusion",
+    "List.ctorIdx",
+    "List.decidableBAll",
+    "List.finRange",
+    "List.map",
+    "List.map_cons",
+    "List.map_nil",
+    "List.nil",
+    "List.nodupDecidable",
+    "List.sum",
+    "List.sum_toFinset",
+    "List.toFinset",
+    "LocallyFiniteOrder",
+    "Mathlib.Meta.NormNum.IsInt.neg_to_eq",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_isRat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNNRat.den_nz",
+    "Mathlib.Meta.NormNum.IsNNRat.of_raw",
+    "Mathlib.Meta.NormNum.IsNNRat.to_isNat",
+    "Mathlib.Meta.NormNum.IsNNRat.to_isRat",
+    "Mathlib.Meta.NormNum.IsNNRat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.raw_refl",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_isNNRat",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit0",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit1",
+    "Mathlib.Meta.NormNum.IsNatPowT.run",
+    "Mathlib.Meta.NormNum.IsNatPowT.trans",
+    "Mathlib.Meta.NormNum.IsRat.den_nz",
+    "Mathlib.Meta.NormNum.IsRat.of_raw",
+    "Mathlib.Meta.NormNum.IsRat.to_isInt",
+    "Mathlib.Meta.NormNum.IsRat.to_isNNRat",
+    "Mathlib.Meta.NormNum.IsRat.to_raw_eq",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne'",
+    "Mathlib.Meta.NormNum.intPow_negOfNat_bit0",
+    "Mathlib.Meta.NormNum.intPow_negOfNat_bit1",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_ediv",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isInt_pow",
+    "Mathlib.Meta.NormNum.isNNRat_add",
+    "Mathlib.Meta.NormNum.isNNRat_div",
+    "Mathlib.Meta.NormNum.isNNRat_inv_pos",
+    "Mathlib.Meta.NormNum.isNNRat_mul",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_factorial",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_natCast",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.NormNum.isNat_pow",
+    "Mathlib.Meta.NormNum.isRat_add",
+    "Mathlib.Meta.NormNum.isRat_mul",
+    "Mathlib.Meta.NormNum.isRat_neg",
+    "Mathlib.Meta.NormNum.natPow_zero",
+    "Mathlib.Meta.NormNum.one_natPow",
+    "Mathlib.Meta.Positivity.pos_of_isNat",
+    "Mathlib.Tactic.CancelDenoms.add_subst",
+    "Mathlib.Tactic.CancelDenoms.div_subst",
+    "Mathlib.Tactic.CancelDenoms.mul_subst",
+    "Mathlib.Tactic.CancelDenoms.sub_subst",
+    "Mathlib.Tactic.FieldSimp.NF.atom_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.cons",
+    "Mathlib.Tactic.FieldSimp.NF.cons_eq_div_of_eq_div",
+    "Mathlib.Tactic.FieldSimp.NF.cons_ne_zero",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.eval",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_mul_eval",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_mul_eval_cons_neg",
+    "Mathlib.Tactic.FieldSimp.NF.eval_mul_eval_cons",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₁",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₃",
+    "Mathlib.Tactic.FieldSimp.NF.one_div_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.one_eq_eval",
+    "Mathlib.Tactic.FieldSimp.eq_div_of_eq_one_of_subst",
+    "Mathlib.Tactic.FieldSimp.eq_eq_cancel_eq",
+    "Mathlib.Tactic.FieldSimp.eq_mul_of_eq_eq_eq_mul",
+    "Mathlib.Tactic.FieldSimp.subst_add",
+    "Mathlib.Tactic.FieldSimp.subst_sub",
+    "Mathlib.Tactic.FieldSimp.zpow'",
+    "Mathlib.Tactic.FieldSimp.zpow'_one",
+    "Mathlib.Tactic.Linarith.add_lt_of_neg_of_le",
+    "Mathlib.Tactic.Linarith.eq_of_eq_of_eq",
+    "Mathlib.Tactic.Linarith.eq_of_not_lt_of_not_gt",
+    "Mathlib.Tactic.Linarith.lt_irrefl",
+    "Mathlib.Tactic.Linarith.lt_of_eq_of_lt",
+    "Mathlib.Tactic.Linarith.lt_of_lt_of_eq",
+    "Mathlib.Tactic.Linarith.mul_eq",
+    "Mathlib.Tactic.Linarith.mul_neg",
+    "Mathlib.Tactic.Linarith.sub_neg_of_lt",
+    "Mathlib.Tactic.Linarith.sub_nonpos_of_le",
+    "Mathlib.Tactic.Linarith.zero_lt_one",
+    "Mathlib.Tactic.LinearCombination.add_eq_eq",
+    "Mathlib.Tactic.LinearCombination.eq_of_eq",
+    "Mathlib.Tactic.LinearCombination.eq_rearrange",
+    "Mathlib.Tactic.LinearCombination.mul_const_eq",
+    "Mathlib.Tactic.Push.not_and_eq",
+    "Mathlib.Tactic.Push.not_forall_eq",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.atom_pf'",
+    "Mathlib.Tactic.Ring.Common.coeff_one",
+    "Mathlib.Tactic.Ring.Common.div_congr",
+    "Mathlib.Tactic.Ring.Common.div_pf",
+    "Mathlib.Tactic.Ring.Common.inv_single",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_bit0",
+    "Mathlib.Tactic.Ring.Common.pow_bit1",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_nat",
+    "Mathlib.Tactic.Ring.Common.pow_one",
+    "Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat",
+    "Mathlib.Tactic.Ring.Common.pow_prod_atom",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Mathlib.Tactic.RingNF.add_assoc_rev",
+    "Mathlib.Tactic.RingNF.add_neg",
+    "Mathlib.Tactic.RingNF.int_rawCast_neg",
+    "Mathlib.Tactic.RingNF.mul_assoc_rev",
+    "Mathlib.Tactic.RingNF.mul_neg",
+    "Mathlib.Tactic.RingNF.nat_rawCast_1",
+    "Matrix.cons_val_fin_one",
+    "Matrix.vecCons",
+    "Matrix.vecEmpty",
+    "Max.max",
+    "Membership.mem",
+    "Module.toDistribMulAction",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MonoidHom.id",
+    "MonoidHomClass.toOneHomClass",
+    "MonoidWithZero",
+    "MonoidWithZero.toMulZeroOneClass",
+    "MonoidWithZeroHomClass.toMonoidHomClass",
+    "MonoidWithZeroHomClass.toZeroHomClass",
+    "Mul",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toMul",
+    "MulZeroClass.toZero",
+    "MulZeroClass.zero_mul",
+    "MulZeroOneClass.toMulOneClass",
+    "MulZeroOneClass.toMulZeroClass",
+    "Multiset",
+    "Multiset.card",
+    "Multiset.instMembership",
+    "Multiset.mem_toFinset",
+    "Multiset.toFinset",
+    "Multiset.toFinset_card_le",
+    "MvPolynomial",
+    "MvPolynomial.C",
+    "MvPolynomial.X",
+    "MvPolynomial.X.eq_1",
+    "MvPolynomial.aeval",
+    "MvPolynomial.aeval_X",
+    "MvPolynomial.aeval_def",
+    "MvPolynomial.algHom_C",
+    "MvPolynomial.as_sum",
+    "MvPolynomial.coeff",
+    "MvPolynomial.coeff_C",
+    "MvPolynomial.eval",
+    "MvPolynomial.eval_C",
+    "MvPolynomial.eval_X",
+    "MvPolynomial.eval_eq'",
+    "MvPolynomial.eval₂",
+    "MvPolynomial.eval₂_C",
+    "MvPolynomial.eval₂_X",
+    "MvPolynomial.eval₂_add",
+    "MvPolynomial.eval₂_eq'",
+    "MvPolynomial.eval₂_mul",
+    "MvPolynomial.ext",
+    "MvPolynomial.induction_on",
+    "MvPolynomial.instModuleSelf",
+    "MvPolynomial.le_totalDegree",
+    "MvPolynomial.mem_support_iff",
+    "MvPolynomial.monomial",
+    "MvPolynomial.monomial_mul",
+    "MvPolynomial.support",
+    "MvPolynomial.totalDegree",
+    "MvPolynomial.totalDegree_C",
+    "MvPolynomial.totalDegree_X",
+    "MvPolynomial.totalDegree_add",
+    "MvPolynomial.totalDegree_finsetProd",
+    "MvPolynomial.totalDegree_finsetSum",
+    "MvPolynomial.totalDegree_monomial_le",
+    "MvPolynomial.totalDegree_mul",
+    "MvPolynomial.totalDegree_neg",
+    "MvPolynomial.totalDegree_pow",
+    "MvPolynomial.totalDegree_sub",
+    "NNRat.rawCast",
+    "NPow.toPow",
+    "NSMul.toSMul",
+    "Nat",
+    "Nat.Internal.elimOffset",
+    "Nat.add",
+    "Nat.add_comm",
+    "Nat.add_eq_zero_iff._simp_1",
+    "Nat.add_le_add",
+    "Nat.add_le_add_left",
+    "Nat.add_left_cancel_iff._simp_1",
+    "Nat.below",
+    "Nat.ble",
+    "Nat.brecOn",
+    "Nat.card",
+    "Nat.card_coe_set_eq",
+    "Nat.card_congr",
+    "Nat.card_eq_fintype_card",
+    "Nat.card_eq_zero",
+    "Nat.card_prod",
+    "Nat.card_sigma",
+    "Nat.card_sum",
+    "Nat.casesAuxOn",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_add._simp_1",
+    "Nat.cast_inj._simp_1",
+    "Nat.cast_injective",
+    "Nat.cast_mul",
+    "Nat.cast_mul._simp_1",
+    "Nat.cast_one",
+    "Nat.cast_pos'",
+    "Nat.cast_sub",
+    "Nat.cast_sum",
+    "Nat.cast_sum._simp_1",
+    "Nat.cast_zero",
+    "Nat.choose",
+    "Nat.choose_self",
+    "Nat.choose_succ_self_right",
+    "Nat.choose_succ_succ",
+    "Nat.choose_zero_right",
+    "Nat.ctorIdx",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableForallFin",
+    "Nat.descFactorial",
+    "Nat.descFactorial_eq_factorial_mul_choose",
+    "Nat.even_or_odd",
+    "Nat.factorial",
+    "Nat.instAddCancelCommMonoid",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCanonicallyOrderedAdd",
+    "Nat.instCommSemiring",
+    "Nat.instDistrib",
+    "Nat.instDiv",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instLattice",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instLocallyFiniteOrder",
+    "Nat.instMax",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMulOneClass",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNoMaxOrder",
+    "Nat.instNontrivial",
+    "Nat.instOne",
+    "Nat.instOrderBot",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.instSuccAddOrder",
+    "Nat.instTransLe",
+    "Nat.le",
+    "Nat.le.casesOn",
+    "Nat.le.refl",
+    "Nat.le.step",
+    "Nat.le_of_lt",
+    "Nat.le_of_not_lt",
+    "Nat.le_refl",
+    "Nat.le_succ",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.lt_succ_of_le",
+    "Nat.lt_succ_self",
+    "Nat.mod_succ",
+    "Nat.mod_succ_eq_iff_lt._simp_1",
+    "Nat.mul",
+    "Nat.mul_add_mod_self_left",
+    "Nat.mul_le_mul_left",
+    "Nat.not_lt_zero",
+    "Nat.pow",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.strong_induction_on",
+    "Nat.sub_add_cancel",
+    "Nat.sub_le",
+    "Nat.sub_sub_self",
+    "Nat.sub_zero",
+    "Nat.succ",
+    "Nat.zero",
+    "Nat.zero_le",
+    "NatCast",
+    "Ne",
+    "Ne.symm",
+    "NeZero.charZero_one",
+    "NeZero.one",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocCommRing.toNonAssocRing",
+    "NonAssocRing.toAddCommGroupWithOne",
+    "NonAssocRing.toNonUnitalNonAssocRing",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toMulZeroOneClass",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalAlgHomClass.instLinearMapClass",
+    "NonUnitalAlgSemiHomClass.toMulHomClass",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocCommSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocCommSemiring.toCommMagma",
+    "NonUnitalNonAssocRing.toAddCommGroup",
+    "NonUnitalNonAssocRing.toHasDistribNeg",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toAddCommMonoid",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "NonUnitalNonAssocSemiring.toMulZeroClass",
+    "NonUnitalRingHomClass.toMulHomClass",
+    "NormMulClass.toNoZeroDivisors",
+    "NormedCommRing.toNormedRing",
+    "NormedDivisionRing.toNormMulClass",
+    "NormedField.toNormedCommRing",
+    "NormedField.toNormedDivisionRing",
+    "Not",
+    "Not.intro",
+    "OMA.S_oeis_a202786.a",
+    "OMA.S_oeis_a202786.a._proof_1",
+    "Odd",
+    "Odd._proof_1",
+    "OfNat.ofNat",
+    "One.toOfNat1",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "Or.resolve_left",
+    "Order.lt_add_one_iff._simp_1",
+    "PartialOrder",
+    "PartialOrder.toPreorder",
+    "Pi.finite",
+    "Pi.instSub",
+    "Polynomial",
+    "Polynomial.C",
+    "Polynomial.IsRoot",
+    "Polynomial.IsRoot.def",
+    "Polynomial.X",
+    "Polynomial.aeval",
+    "Polynomial.aeval_def",
+    "Polynomial.aeval_monomial",
+    "Polynomial.algebraOfAlgebra",
+    "Polynomial.card_roots'",
+    "Polynomial.coeff",
+    "Polynomial.coeff_C_mul",
+    "Polynomial.coeff_X_pow",
+    "Polynomial.coeff_zero",
+    "Polynomial.commRing",
+    "Polynomial.commSemiring",
+    "Polynomial.eval",
+    "Polynomial.eval_C",
+    "Polynomial.eval_X",
+    "Polynomial.eval_add",
+    "Polynomial.eval_finsetSum",
+    "Polynomial.eval_monomial",
+    "Polynomial.eval_mul",
+    "Polynomial.eval_pow",
+    "Polynomial.eval_sub",
+    "Polynomial.eval_zero",
+    "Polynomial.eval₂",
+    "Polynomial.eval₂_eq_sum_range",
+    "Polynomial.finsetSum_coeff",
+    "Polynomial.induction_on'",
+    "Polynomial.instAdd",
+    "Polynomial.instDecidableEq",
+    "Polynomial.instMul",
+    "Polynomial.instSub",
+    "Polynomial.instZero",
+    "Polynomial.mem_roots",
+    "Polynomial.module",
+    "Polynomial.monomial",
+    "Polynomial.natDegree",
+    "Polynomial.natDegree_C",
+    "Polynomial.natDegree_X",
+    "Polynomial.natDegree_X_pow",
+    "Polynomial.natDegree_mul_le",
+    "Polynomial.natDegree_pow",
+    "Polynomial.natDegree_prod_le",
+    "Polynomial.natDegree_sub_le",
+    "Polynomial.natDegree_sum_le_of_forall_le",
+    "Polynomial.roots",
+    "Polynomial.semiring",
+    "Preorder",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.casesOn",
+    "Prod.ext",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.mk.inj",
+    "Prod.mk.injEq",
+    "Prod.snd",
+    "Rat",
+    "Rat.addCommGroup",
+    "Rat.addCommMonoid",
+    "Rat.addCommSemigroup",
+    "Rat.addGroup",
+    "Rat.addLeftCancelSemigroup",
+    "Rat.addMonoid",
+    "Rat.commGroupWithZero",
+    "Rat.commMonoid",
+    "Rat.commRing",
+    "Rat.commSemiring",
+    "Rat.instAdd",
+    "Rat.instAddLeftMono",
+    "Rat.instCharZero",
+    "Rat.instDiv",
+    "Rat.instDivisionRing",
+    "Rat.instField",
+    "Rat.instIntCast",
+    "Rat.instIsStrictOrderedRing",
+    "Rat.instMul",
+    "Rat.instNatCast",
+    "Rat.instNeg",
+    "Rat.instNormedField",
+    "Rat.instOfNat",
+    "Rat.instPartialOrder",
+    "Rat.instPowNat",
+    "Rat.instPreorder",
+    "Rat.instStarOrderedRing",
+    "Rat.instStarRing",
+    "Rat.instSub",
+    "Rat.instZeroLEOneClass",
+    "Rat.isDomain",
+    "Rat.linearOrder",
+    "Rat.monoid",
+    "Rat.nontrivial",
+    "Rat.rawCast",
+    "Rat.semiring",
+    "Right.add_pos_of_nonneg_of_pos",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "RingHom",
+    "RingHom.id",
+    "RingHom.instFunLike",
+    "RingHom.instRingHomClass",
+    "RingHomClass.toAddMonoidHomClass",
+    "RingHomClass.toMonoidWithZeroHomClass",
+    "RingHomClass.toNonUnitalRingHomClass",
+    "SDiff.sdiff",
+    "Semifield.toDivisionSemiring",
+    "SemilatticeInf.toPartialOrder",
+    "SemilatticeSup.toPartialOrder",
+    "SemilinearMapClass.toAddHomClass",
+    "Semiring",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toModule",
+    "Semiring.toMonoid",
+    "Semiring.toMonoidWithZero",
+    "Semiring.toNonAssocSemiring",
+    "Set",
+    "Set.Elem",
+    "Set.InjOn",
+    "Set.instMembership",
+    "Set.ncard",
+    "Set.ofPred",
+    "SetLike.coe",
+    "SetLike.instMembership",
+    "Sigma",
+    "Sigma.casesOn",
+    "Sigma.ext",
+    "Sigma.fst",
+    "Sigma.mk",
+    "Sigma.snd",
+    "Singleton.singleton",
+    "StarOrderedRing.toIsOrderedRing",
+    "Std.le_refl._simp_1",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toNeg",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubtractionCommMonoid.toAddCommMonoid",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Subtype",
+    "Subtype.casesOn",
+    "Subtype.ext",
+    "Subtype.fintype",
+    "Subtype.heq_iff_coe_eq",
+    "Subtype.mk",
+    "Subtype.prop",
+    "Subtype.property",
+    "Subtype.val",
+    "Sum",
+    "Sum.casesOn",
+    "Sum.inl",
+    "Sum.inr",
+    "Trans.trans",
+    "True",
+    "True.intro",
+    "Union.union",
+    "Zero",
+    "Zero.toOfNat0",
+    "absurd",
+    "addRightReflectLE_of_addLeftReflectLE",
+    "add_comm",
+    "add_mul",
+    "add_neg_cancel",
+    "add_pow",
+    "add_tsub_cancel_right",
+    "add_zero",
+    "and_false",
+    "and_self",
+    "and_true",
+    "cast",
+    "congr",
+    "congrArg",
+    "congrFun",
+    "congrFun'",
+    "congr_arg₂",
+    "contravariant_lt_of_covariant_le",
+    "covariant_swap_add_of_covariant_add",
+    "dif_neg",
+    "dif_pos",
+    "dite",
+    "dite_congr",
+    "div_one",
+    "eq_false",
+    "eq_false_of_decide",
+    "eq_of_heq",
+    "eq_self",
+    "eq_true",
+    "exists_eq_right._simp_1",
+    "exists_exists_and_eq_and._simp_1",
+    "false_and",
+    "forall_congr",
+    "forall_prop_decidable",
+    "funext",
+    "heq_of_eq",
+    "id",
+    "if_neg",
+    "if_pos",
+    "iff_self",
+    "implies_congr",
+    "inferInstance",
+    "instAddNat",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqFin",
+    "instDecidableEqNat",
+    "instDecidableEqProd",
+    "instDecidableEqRat",
+    "instDecidableIff",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDecidableTrue",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instFintypeProd",
+    "instHAdd",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSMul",
+    "instHSub",
+    "instIsBotZeroClass",
+    "instIsCancelMulZero",
+    "instIsRightCancelAddOfAddRightReflectLE",
+    "instLENat",
+    "instLTFin",
+    "instLTNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instNeZeroNatHAdd_1",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instReflLe",
+    "instSubNat",
+    "instTransEq",
+    "instTransEq_1",
+    "ite",
+    "ite.congr_simp",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "ite_mul",
+    "ite_not",
+    "le_of_eq",
+    "le_of_le_of_eq",
+    "le_refl",
+    "le_trans",
+    "lt_irrefl",
+    "lt_or_gt_of_ne",
+    "lt_trans",
+    "map_add",
+    "map_mul",
+    "map_neg",
+    "map_one",
+    "map_pow",
+    "map_prod",
+    "map_sub",
+    "map_sum",
+    "map_zero",
+    "max_le",
+    "mt",
+    "mul_add",
+    "mul_comm",
+    "mul_eq_zero",
+    "mul_ite",
+    "mul_neg",
+    "mul_one",
+    "ne_of_gt",
+    "ne_of_lt",
+    "neg_eq_zero",
+    "neg_mul",
+    "neg_neg_of_pos",
+    "noConfusion_of_Nat",
+    "not_false_eq_true",
+    "not_le._simp_1",
+    "not_lt",
+    "not_true_eq_false",
+    "nsmul_eq_mul",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_mul",
+    "one_ne_zero",
+    "one_ne_zero._simp_1",
+    "one_pow",
+    "or_self",
+    "or_true",
+    "pow_mul",
+    "pow_one",
+    "pow_succ",
+    "pow_zero",
+    "propext",
+    "rfl",
+    "sub_eq_zero_of_eq",
+    "sub_mul",
+    "sub_self",
+    "trivial",
+    "true_and",
+    "true_or",
+    "tsub_le_iff_right._simp_1",
+    "tsub_zero",
+    "zero_add",
+    "zero_le",
+    "zero_le._simp_1",
+    "zero_ne_one._simp_1",
+    "zero_pow"
+  ]
+}
