@@ -1,0 +1,30 @@
+{
+  "id": "oeis-a306242",
+  "upstream": {
+    "repo": "lefttosolve2/open-math-agents",
+    "commit": "c4fdeb32684f9319d290ba5ad1c37abbd9051758"
+  },
+  "proofPath": "proofs/oeis-a306242.lean",
+  "statementPath": "statements/oeis-a306242.lean",
+  "verdict": {
+    "status": "confirmed",
+    "pr": 32708,
+    "reviewed": "2026-12-15",
+    "evidence": [
+      "https://oeis.org/A306242",
+      "https://arxiv.org/abs/1701.05868",
+      "https://arxiv.org/abs/1503.03743",
+      "https://arxiv.org/abs/2001.05325",
+      "https://github.com/lefttosolve2/open-math-agents/pull/32708"
+    ],
+    "note": "OEIS A306242 counts representations n = x(3x+1) + y(3y-1) + z(3z+2) + w(3w-2) with x,y,z,w nonnegative integers and records Sun's conjecture (2019) that a(n) > 0 for all n >= 0, that a(n) = 1 only for n = 0, 1, 2, 3, 4, 9, 13, and that every n has such a representation with x or y even; the entry says it was checked up to 10^6. The Lean definition counts exactly these quadruples (the truncated natural subtractions matter only at y = 0 or w = 0, where the product is 0 anyway), and main states all three claims as a conjunction, with the exceptional list as an only-if; the converse direction is a finite fact visible in the data. The statement is faithful. My own Python count reproduces the data and finds a(n) <= 1 for n <= 20000 exactly at 0, 1, 2, 3, 4, 9, 13, with the parity version holding throughout. The proof proves the Legendre three-square theorem (Ankeny's Minkowski argument, ported from an earlier repository proof), and for n >= 2^17 applies it to 12n + 10 - s^2 for two positive s, using a mod-5 rotation and an inverse Hadamard transform to obtain two distinct representations with x or y even; below 2^17 it uses bitset checks proved by kernel rfl. There is no sorry, axiom or native_decide. Sun's earlier results (arXiv:1701.05868 Theorem 1.3, arXiv:1503.03743) cover versions with integer variables or three terms, and Krachun-Sun (arXiv:2001.05325) treats other pentagonal forms; none of them covers this nonnegative four-term form or the uniqueness and parity claims. No earlier proof found as of this review; corrections welcome."
+  },
+  "license": "Apache-2.0",
+  "fields": [
+    "Number Theory"
+  ],
+  "attention": {
+    "fame": 20,
+    "source": "OEIS conjectures (not formalized)"
+  }
+}

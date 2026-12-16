@@ -1,0 +1,29 @@
+{
+  "id": "oeis-a304322",
+  "upstream": {
+    "repo": "lefttosolve2/open-math-agents",
+    "commit": "c4fdeb32684f9319d290ba5ad1c37abbd9051758"
+  },
+  "proofPath": "proofs/oeis-a304322.lean",
+  "statementPath": "statements/oeis-a304322.lean",
+  "verdict": {
+    "status": "confirmed",
+    "pr": 40626,
+    "reviewed": "2026-12-15",
+    "evidence": [
+      "https://oeis.org/A304322",
+      "https://oeis.org/A304320",
+      "https://oeis.org/A107668",
+      "https://oeis.org/A107667"
+    ],
+    "note": "A304322 is defined by [x^n] exp(n^2 x)/A(x) = 0 for n > 0 (with a(0) = 1), and Paul Hanna's comment conjectures that all coefficients are integers (A304320 calls the integrality of the whole table 'striking'). The Lean main states that a normalized solution A in Q[[x]] (constant term 1, condition for every n > 0) exists and that every such solution has integer coefficients; uniqueness holds since the condition at n fixes the n-th coefficient of 1/A, so this is exactly the integrality conjecture. The second conjecture (A'(x)/A(x) counts connected 2-input automata, A006691) is about another sequence; the docstring says openly that it is left out, and integrality is the entry's main conjecture. The proof shows, for every row K >= 1 of A304320, that 1/A = 1 - sum c(i) x^i with natural numbers c(i), by counting words of Kn letters over n symbols read in blocks of K and stopped at the first block after which at most t distinct symbols have appeared (n^(Kn) = sum_t n(n-1)...(n-t+1) c(t) n^(K(n-t))), encoded as recursions and proved by induction; then A = (1 - sum c_i x^i)^(-1) is integral. No sorry, axiom or native_decide. Novelty: the entries still list integrality as conjectural. A107668 records that 1/A(x) = 1 - x B(x) with B the column 0 of Hanna's integer triangle A107667, and John Tromp (2024) reads B as a count of canonical 2-symbol Turing machine state graphs; either would give integrality, but both links are stated in the OEIS without proof (the A107667 matrix-diagonalization formula is likewise unproved there), and I found no published proof. The proof here establishes such a combinatorial interpretation. No sign in LeanOpenProblems-results or in Adamczewski's OEIS Open (arXiv:2608.11941). No earlier proof found as of this review; corrections welcome."
+  },
+  "license": "Apache-2.0",
+  "fields": [
+    "Number Theory"
+  ],
+  "attention": {
+    "fame": 8,
+    "source": "OEIS conjectures (not formalized)"
+  }
+}
