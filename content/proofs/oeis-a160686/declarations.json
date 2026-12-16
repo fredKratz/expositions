@@ -1,0 +1,1442 @@
+{
+  "proofId": "oeis-a160686",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "{n | 0 < n ∧ (Nat.fib n).divisors.card ∣ n} = {1, 2, 4, 8, 16, 32, 64}",
+      "deps": [
+        "OeisA160686Proof.card_divisors_fib_16",
+        "OeisA160686Proof.card_divisors_fib_32",
+        "OeisA160686Proof.card_divisors_fib_64",
+        "OeisA160686Proof.case_dvd_three_gt_three",
+        "OeisA160686Proof.case_not_dvd_three",
+        "OeisA160686Proof.case_power_of_two",
+        "OeisA160686Proof.case_three_mul_two_pow",
+        "OeisA160686Proof.exists_two_pow_mul_odd",
+        "OeisA160686Proof.not_dvd_of_two_pow_succ_dvd_odd_mul",
+        "OeisA160686Proof.small_three_mul_two_pow_false"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.card_divisors_fib_16",
+      "kind": "theorem",
+      "statement": "(Nat.fib 16).divisors.card = 8",
+      "deps": []
+    },
+    {
+      "id": "OeisA160686Proof.card_divisors_fib_32",
+      "kind": "theorem",
+      "statement": "(Nat.fib 32).divisors.card = 16",
+      "deps": [
+        "OeisA160686Proof.card_divisors_prime"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.card_divisors_fib_64",
+      "kind": "theorem",
+      "statement": "(Nat.fib 64).divisors.card = 64",
+      "deps": [
+        "OeisA160686Proof.card_divisors_prime"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.card_divisors_prime",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ}, Nat.Prime p → p.divisors.card = 2",
+      "deps": []
+    },
+    {
+      "id": "OeisA160686Proof.card_divisors_two_pow",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), (2 ^ k).divisors.card = k + 1",
+      "deps": []
+    },
+    {
+      "id": "OeisA160686Proof.case_dvd_three_gt_three",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ},\n  Odd m → 3 ∣ m → m ≠ 3 → ∀ (a : ℕ), ∃ e r, Nat.fib (2 ^ a * m) = 2 ^ e * r ∧ Odd r ∧ 2 ^ (a + 1) ∣ r.divisors.card",
+      "deps": [
+        "OeisA160686Proof.coprime_odd_parts_of_fib_lucas",
+        "OeisA160686Proof.even_card_divisors_of_not_isSquare",
+        "OeisA160686Proof.even_two_pow'",
+        "OeisA160686Proof.fib_mod_four_eq_two_of_odd_dvd_three",
+        "OeisA160686Proof.fib_ne_two_mul_sq_of_odd",
+        "OeisA160686Proof.fib_two_mul_eq",
+        "OeisA160686Proof.lucas",
+        "OeisA160686Proof.lucas_mod_eight_eq_four_of_odd_dvd_three",
+        "OeisA160686Proof.lucas_mod_four_eq_two_iff",
+        "OeisA160686Proof.lucas_ne_sq_of_odd",
+        "OeisA160686Proof.lucas_ne_two_mul_sq"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.case_not_dvd_three",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ}, Odd m → m ≠ 1 → ¬3 ∣ m → ∀ (a : ℕ), 2 ^ (a + 1) ∣ (Nat.fib (2 ^ a * m)).divisors.card",
+      "deps": [
+        "OeisA160686Proof.coprime_fib_lucas_of_not_dvd_three",
+        "OeisA160686Proof.even_card_divisors_of_not_isSquare",
+        "OeisA160686Proof.even_two_pow'",
+        "OeisA160686Proof.fib_ne_sq_of_odd",
+        "OeisA160686Proof.fib_two_mul_eq",
+        "OeisA160686Proof.lucas",
+        "OeisA160686Proof.lucas_even_not_isSquare",
+        "OeisA160686Proof.lucas_ne_sq_of_odd",
+        "OeisA160686Proof.lucas_pos",
+        "OeisA160686Proof.lucas_two_mul_odd_not_isSquare"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.case_power_of_two",
+      "kind": "theorem",
+      "statement": "∀ {a : ℕ}, 7 ≤ a → 2 ^ (a + 1) ∣ (Nat.fib (2 ^ a)).divisors.card",
+      "deps": [
+        "OeisA160686Proof.coprime_fib_lucas_of_not_dvd_three",
+        "OeisA160686Proof.even_card_divisors_of_not_isSquare",
+        "OeisA160686Proof.even_two_pow'",
+        "OeisA160686Proof.fib_two_mul_eq",
+        "OeisA160686Proof.lucas",
+        "OeisA160686Proof.lucas_even_not_isSquare",
+        "OeisA160686Proof.lucas_pos",
+        "OeisA160686Proof.two_pow_eight_dvd_card_divisors_fib_128"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.case_three_mul_two_pow",
+      "kind": "theorem",
+      "statement": "∀ {a : ℕ}, 5 ≤ a → ∃ e r, Nat.fib (2 ^ a * 3) = 2 ^ e * r ∧ Odd r ∧ 2 ^ (a + 1) ∣ r.divisors.card",
+      "deps": [
+        "OeisA160686Proof.card_divisors_prime",
+        "OeisA160686Proof.coprime_odd_parts_of_fib_lucas",
+        "OeisA160686Proof.even_card_divisors_of_not_isSquare",
+        "OeisA160686Proof.even_two_pow'",
+        "OeisA160686Proof.fib_two_mul_eq",
+        "OeisA160686Proof.lucas",
+        "OeisA160686Proof.lucas_mod_four_eq_two_iff",
+        "OeisA160686Proof.lucas_ne_two_mul_sq"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.cassini",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), ↑(Nat.fib (k + 2)) * ↑(Nat.fib k) - ↑(Nat.fib (k + 1)) ^ 2 = (-1) ^ (k + 1)",
+      "deps": []
+    },
+    {
+      "id": "OeisA160686Proof.coprime_fib_lucas_of_not_dvd_three",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ}, ¬3 ∣ n → (Nat.fib n).Coprime (lucas n)",
+      "deps": [
+        "OeisA160686Proof.fib_odd_of_not_dvd_three",
+        "OeisA160686Proof.gcd_fib_lucas_dvd_two",
+        "OeisA160686Proof.lucas"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.coprime_odd_parts_of_fib_lucas",
+      "kind": "theorem",
+      "statement": "∀ {k e r c l : ℕ}, Nat.fib k = 2 ^ e * r → lucas k = 2 ^ c * l → Odd r → r.Coprime l",
+      "deps": [
+        "OeisA160686Proof.gcd_fib_lucas_dvd_two",
+        "OeisA160686Proof.lucas"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.coprime_three_lucas_two_pow",
+      "kind": "theorem",
+      "statement": "∀ {t : ℕ}, 2 ≤ t → Nat.Coprime 3 (lucas (2 ^ t))",
+      "deps": [
+        "OeisA160686Proof.lucas",
+        "OeisA160686Proof.lucas_two_pow_mod_three"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.coprime_two_lucas_two_pow",
+      "kind": "theorem",
+      "statement": "∀ {t : ℕ}, 1 ≤ t → Nat.Coprime 2 (lucas (2 ^ t))",
+      "deps": [
+        "OeisA160686Proof.lucas",
+        "OeisA160686Proof.lucas_two_pow_mod_four"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.even_card_divisors_of_not_isSquare",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ}, n ≠ 0 → ¬IsSquare n → 2 ∣ n.divisors.card",
+      "deps": []
+    },
+    {
+      "id": "OeisA160686Proof.even_two_pow'",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ}, n ≠ 0 → Even (2 ^ n)",
+      "deps": []
+    },
+    {
+      "id": "OeisA160686Proof.exists_prime_dvd_mod_four_eq_three",
+      "kind": "theorem",
+      "statement": "∀ {M : ℕ}, M % 4 = 3 → ∃ p, Nat.Prime p ∧ p ∣ M ∧ p % 4 = 3",
+      "deps": [
+        "OeisA160686Proof.list_prod_mod_four_eq_one"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.exists_two_mul_two_pow_mul_odd_of_dvd_eight",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ}, d ≠ 0 → 8 ∣ d → ∃ t q, 2 ≤ t ∧ Odd q ∧ d = 2 * 2 ^ t * q",
+      "deps": [
+        "OeisA160686Proof.exists_two_pow_mul_odd"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.exists_two_mul_two_pow_mul_odd_of_dvd_four",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ}, d ≠ 0 → 4 ∣ d → ∃ t q, 1 ≤ t ∧ Odd q ∧ d = 2 * 2 ^ t * q",
+      "deps": [
+        "OeisA160686Proof.exists_two_pow_mul_odd"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.exists_two_pow_mul_odd",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), n ≠ 0 → ∃ a m, Odd m ∧ n = 2 ^ a * m",
+      "deps": []
+    },
+    {
+      "id": "OeisA160686Proof.fib_add_six_mod_four",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), Nat.fib (n + 6) % 4 = Nat.fib n % 4",
+      "deps": []
+    },
+    {
+      "id": "OeisA160686Proof.fib_add_two_mul",
+      "kind": "theorem",
+      "statement": "∀ (a k : ℕ), ↑(Nat.fib (a + 2 * k)) + (-1) ^ k * ↑(Nat.fib a) = ↑(Nat.fib (a + k)) * ↑(lucas k)",
+      "deps": [
+        "OeisA160686Proof.fib_two_mul_add_one_add",
+        "OeisA160686Proof.fib_two_mul_eq",
+        "OeisA160686Proof.lucas"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.fib_mod_four_eq",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), Nat.fib n % 4 = Nat.fib (n % 6) % 4",
+      "deps": [
+        "OeisA160686Proof.fib_add_six_mod_four"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.fib_mod_four_eq_two_of_odd_dvd_three",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ}, Odd n → 3 ∣ n → Nat.fib n % 4 = 2",
+      "deps": [
+        "OeisA160686Proof.fib_mod_four_eq"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.fib_ne_sq_of_odd",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ}, Odd m → m ≠ 1 → ¬IsSquare (Nat.fib m)",
+      "deps": [
+        "OeisA160686Proof.even_two_pow'",
+        "OeisA160686Proof.exists_two_mul_two_pow_mul_odd_of_dvd_four",
+        "OeisA160686Proof.lucas",
+        "OeisA160686Proof.lucas_dvd_fib_add_odd_mul",
+        "OeisA160686Proof.lucas_dvd_fib_odd_mul_sub_one",
+        "OeisA160686Proof.lucas_two_pow_mod_four",
+        "OeisA160686Proof.not_dvd_sq_add_sq_of_mod_four_eq_three"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.fib_ne_two_mul_sq_of_odd",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ}, Odd m → m ≠ 3 → ¬∃ x, Nat.fib m = 2 * x ^ 2",
+      "deps": [
+        "OeisA160686Proof.even_two_pow'",
+        "OeisA160686Proof.exists_two_mul_two_pow_mul_odd_of_dvd_four",
+        "OeisA160686Proof.lucas",
+        "OeisA160686Proof.lucas_dvd_fib_add_odd_mul",
+        "OeisA160686Proof.lucas_dvd_fib_odd_mul_sub_three",
+        "OeisA160686Proof.two_not_dvd_sq_add_sq"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.fib_odd_of_not_dvd_three",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ}, ¬3 ∣ n → Odd (Nat.fib n)",
+      "deps": [
+        "OeisA160686Proof.fib_mod_four_eq"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.fib_two_mul_add_one_add",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), ↑(Nat.fib (1 + 2 * k)) + (-1) ^ k = ↑(Nat.fib (1 + k)) * ↑(lucas k)",
+      "deps": [
+        "OeisA160686Proof.cassini",
+        "OeisA160686Proof.lucas",
+        "OeisA160686Proof.lucas_succ_eq_fib"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.fib_two_mul_eq",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), Nat.fib (2 * n) = Nat.fib n * lucas n",
+      "deps": [
+        "OeisA160686Proof.lucas",
+        "OeisA160686Proof.lucas_succ_eq_fib"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.four_dvd_card_divisors_lucas_64",
+      "kind": "theorem",
+      "statement": "4 ∣ (lucas 64).divisors.card",
+      "deps": [
+        "OeisA160686Proof.card_divisors_prime",
+        "OeisA160686Proof.even_card_divisors_of_not_isSquare",
+        "OeisA160686Proof.lucas"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.gcd_fib_lucas_dvd_two",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), (Nat.fib n).gcd (lucas n) ∣ 2",
+      "deps": [
+        "OeisA160686Proof.lucas",
+        "OeisA160686Proof.lucas_succ_eq_fib"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.list_prod_mod_four_eq_one",
+      "kind": "theorem",
+      "statement": "∀ (l : List ℕ), (∀ p ∈ l, p % 4 = 1) → l.prod % 4 = 1",
+      "deps": []
+    },
+    {
+      "id": "OeisA160686Proof.lucas",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OeisA160686Proof.lucas_add_eight_mod_three",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), lucas (n + 8) % 3 = lucas n % 3",
+      "deps": [
+        "OeisA160686Proof.lucas",
+        "OeisA160686Proof.lucas_add_two"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.lucas_add_twelve_mod_eight",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), lucas (n + 12) % 8 = lucas n % 8",
+      "deps": [
+        "OeisA160686Proof.lucas",
+        "OeisA160686Proof.lucas_add_two"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.lucas_add_two",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), lucas (n + 2) = lucas n + lucas (n + 1)",
+      "deps": [
+        "OeisA160686Proof.lucas"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.lucas_add_two_mul",
+      "kind": "theorem",
+      "statement": "∀ (a k : ℕ), ↑(lucas (a + 2 * k)) + (-1) ^ k * ↑(lucas a) = ↑(lucas (a + k)) * ↑(lucas k)",
+      "deps": [
+        "OeisA160686Proof.fib_add_two_mul",
+        "OeisA160686Proof.lucas",
+        "OeisA160686Proof.lucas_add_two",
+        "OeisA160686Proof.lucas_one",
+        "OeisA160686Proof.lucas_succ_eq_fib"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.lucas_dvd_fib_add_odd_mul",
+      "kind": "theorem",
+      "statement": "∀ {a k q : ℕ}, Even k → Odd q → ↑(lucas k) ∣ ↑(Nat.fib (a + 2 * k * q)) + ↑(Nat.fib a)",
+      "deps": [
+        "OeisA160686Proof.lucas",
+        "OeisA160686Proof.lucas_dvd_fib_add_two_mul",
+        "OeisA160686Proof.lucas_dvd_fib_sub_four_mul_mul"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.lucas_dvd_fib_add_two_mul",
+      "kind": "theorem",
+      "statement": "∀ {a k : ℕ}, Even k → ↑(lucas k) ∣ ↑(Nat.fib (a + 2 * k)) + ↑(Nat.fib a)",
+      "deps": [
+        "OeisA160686Proof.fib_add_two_mul",
+        "OeisA160686Proof.lucas"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.lucas_dvd_fib_odd_mul_sub_one",
+      "kind": "theorem",
+      "statement": "∀ {k q : ℕ}, Even k → 2 ≤ k → Odd q → ↑(lucas k) ∣ ↑(Nat.fib (2 * k * q - 1)) + 1",
+      "deps": [
+        "OeisA160686Proof.lucas",
+        "OeisA160686Proof.lucas_dvd_fib_sub_four_mul_mul",
+        "OeisA160686Proof.lucas_dvd_fib_two_mul_sub_one"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.lucas_dvd_fib_odd_mul_sub_three",
+      "kind": "theorem",
+      "statement": "∀ {k q : ℕ}, Even k → 2 ≤ k → Odd q → ↑(lucas k) ∣ ↑(Nat.fib (2 * k * q - 3)) + 2",
+      "deps": [
+        "OeisA160686Proof.lucas",
+        "OeisA160686Proof.lucas_dvd_fib_sub_four_mul_mul",
+        "OeisA160686Proof.lucas_dvd_fib_two_mul_sub_three"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.lucas_dvd_fib_sub_four_mul",
+      "kind": "theorem",
+      "statement": "∀ {a k : ℕ}, Even k → ↑(lucas k) ∣ ↑(Nat.fib (a + 4 * k)) - ↑(Nat.fib a)",
+      "deps": [
+        "OeisA160686Proof.lucas",
+        "OeisA160686Proof.lucas_dvd_fib_add_two_mul"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.lucas_dvd_fib_sub_four_mul_mul",
+      "kind": "theorem",
+      "statement": "∀ {a k : ℕ}, Even k → ∀ (t : ℕ), ↑(lucas k) ∣ ↑(Nat.fib (a + 4 * k * t)) - ↑(Nat.fib a)",
+      "deps": [
+        "OeisA160686Proof.lucas",
+        "OeisA160686Proof.lucas_dvd_fib_sub_four_mul"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.lucas_dvd_fib_two_mul_sub_one",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ}, Even k → 2 ≤ k → ↑(lucas k) ∣ ↑(Nat.fib (2 * k - 1)) + 1",
+      "deps": [
+        "OeisA160686Proof.fib_two_mul_eq",
+        "OeisA160686Proof.lucas",
+        "OeisA160686Proof.lucas_dvd_fib_add_two_mul"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.lucas_dvd_fib_two_mul_sub_three",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ}, Even k → 2 ≤ k → ↑(lucas k) ∣ ↑(Nat.fib (2 * k - 3)) + 2",
+      "deps": [
+        "OeisA160686Proof.fib_two_mul_eq",
+        "OeisA160686Proof.lucas",
+        "OeisA160686Proof.lucas_dvd_fib_two_mul_sub_one"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.lucas_dvd_lucas_add_odd_mul",
+      "kind": "theorem",
+      "statement": "∀ {a k q : ℕ}, Even k → Odd q → ↑(lucas k) ∣ ↑(lucas (a + 2 * k * q)) + ↑(lucas a)",
+      "deps": [
+        "OeisA160686Proof.lucas",
+        "OeisA160686Proof.lucas_dvd_lucas_add_two_mul",
+        "OeisA160686Proof.lucas_dvd_lucas_sub_four_mul_mul"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.lucas_dvd_lucas_add_two_mul",
+      "kind": "theorem",
+      "statement": "∀ {a k : ℕ}, Even k → ↑(lucas k) ∣ ↑(lucas (a + 2 * k)) + ↑(lucas a)",
+      "deps": [
+        "OeisA160686Proof.lucas",
+        "OeisA160686Proof.lucas_add_two_mul"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.lucas_dvd_lucas_odd_mul_sub_six",
+      "kind": "theorem",
+      "statement": "∀ {k q : ℕ}, Even k → 4 ≤ k → Odd q → ↑(lucas k) ∣ ↑(lucas (2 * k * q - 6)) + 18",
+      "deps": [
+        "OeisA160686Proof.lucas",
+        "OeisA160686Proof.lucas_dvd_lucas_sub_four_mul_mul",
+        "OeisA160686Proof.lucas_dvd_lucas_two_mul_sub_six"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.lucas_dvd_lucas_sub_four_mul",
+      "kind": "theorem",
+      "statement": "∀ {a k : ℕ}, Even k → ↑(lucas k) ∣ ↑(lucas (a + 4 * k)) - ↑(lucas a)",
+      "deps": [
+        "OeisA160686Proof.lucas",
+        "OeisA160686Proof.lucas_dvd_lucas_add_two_mul"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.lucas_dvd_lucas_sub_four_mul_mul",
+      "kind": "theorem",
+      "statement": "∀ {a k : ℕ}, Even k → ∀ (t : ℕ), ↑(lucas k) ∣ ↑(lucas (a + 4 * k * t)) - ↑(lucas a)",
+      "deps": [
+        "OeisA160686Proof.lucas",
+        "OeisA160686Proof.lucas_dvd_lucas_sub_four_mul"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.lucas_dvd_lucas_two_mul_sub_six",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ}, Even k → 4 ≤ k → ↑(lucas k) ∣ ↑(lucas (2 * k - 6)) + 18",
+      "deps": [
+        "OeisA160686Proof.lucas",
+        "OeisA160686Proof.lucas_add_two",
+        "OeisA160686Proof.lucas_dvd_lucas_add_two_mul",
+        "OeisA160686Proof.lucas_one"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.lucas_even_not_isSquare",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ}, Even k → ¬IsSquare (lucas (2 * k))",
+      "deps": [
+        "OeisA160686Proof.lucas",
+        "OeisA160686Proof.lucas_two_mul_of_even"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.lucas_mod_eight_eq",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), lucas n % 8 = lucas (n % 12) % 8",
+      "deps": [
+        "OeisA160686Proof.lucas",
+        "OeisA160686Proof.lucas_add_twelve_mod_eight"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.lucas_mod_eight_eq_four_of_odd_dvd_three",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ}, Odd n → 3 ∣ n → lucas n % 8 = 4",
+      "deps": [
+        "OeisA160686Proof.lucas",
+        "OeisA160686Proof.lucas_mod_eight_eq"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.lucas_mod_eight_ne_zero",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), lucas n % 8 ≠ 0",
+      "deps": [
+        "OeisA160686Proof.lucas",
+        "OeisA160686Proof.lucas_mod_eight_eq"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.lucas_mod_four_eq_two_iff",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), lucas n % 4 = 2 ↔ 6 ∣ n",
+      "deps": [
+        "OeisA160686Proof.lucas",
+        "OeisA160686Proof.lucas_mod_eight_eq"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.lucas_mod_three_eq",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), lucas n % 3 = lucas (n % 8) % 3",
+      "deps": [
+        "OeisA160686Proof.lucas",
+        "OeisA160686Proof.lucas_add_eight_mod_three"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.lucas_mod_three_eq_one_of_mod_eight_eq_four",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ}, n % 8 = 4 → lucas n % 3 = 1",
+      "deps": [
+        "OeisA160686Proof.lucas",
+        "OeisA160686Proof.lucas_mod_three_eq"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.lucas_ne_sq_of_odd",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ}, Odd m → m ≠ 1 → m ≠ 3 → ¬IsSquare (lucas m)",
+      "deps": [
+        "OeisA160686Proof.coprime_two_lucas_two_pow",
+        "OeisA160686Proof.even_two_pow'",
+        "OeisA160686Proof.exists_two_mul_two_pow_mul_odd_of_dvd_four",
+        "OeisA160686Proof.lucas",
+        "OeisA160686Proof.lucas_dvd_lucas_add_odd_mul",
+        "OeisA160686Proof.lucas_one",
+        "OeisA160686Proof.lucas_three",
+        "OeisA160686Proof.lucas_two_pow_mod_four",
+        "OeisA160686Proof.not_dvd_sq_add_sq_of_mod_four_eq_three"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.lucas_ne_two_mul_sq",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ}, 0 < n → Even n → n ≠ 6 → ¬∃ x, lucas n = 2 * x ^ 2",
+      "deps": [
+        "OeisA160686Proof.coprime_three_lucas_two_pow",
+        "OeisA160686Proof.even_two_pow'",
+        "OeisA160686Proof.exists_two_mul_two_pow_mul_odd_of_dvd_eight",
+        "OeisA160686Proof.lucas",
+        "OeisA160686Proof.lucas_dvd_lucas_add_odd_mul",
+        "OeisA160686Proof.lucas_dvd_lucas_odd_mul_sub_six",
+        "OeisA160686Proof.lucas_mod_eight_ne_zero",
+        "OeisA160686Proof.lucas_mod_four_eq_two_iff",
+        "OeisA160686Proof.lucas_mod_three_eq_one_of_mod_eight_eq_four",
+        "OeisA160686Proof.lucas_zero",
+        "OeisA160686Proof.two_not_dvd_sq_add_sq"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.lucas_odd_of_not_dvd_three",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ}, ¬3 ∣ n → Odd (lucas n)",
+      "deps": [
+        "OeisA160686Proof.lucas",
+        "OeisA160686Proof.lucas_mod_eight_eq"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.lucas_one",
+      "kind": "theorem",
+      "statement": "lucas 1 = 1",
+      "deps": [
+        "OeisA160686Proof.lucas"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.lucas_pos",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), 0 < lucas n",
+      "deps": [
+        "OeisA160686Proof.lucas",
+        "OeisA160686Proof.lucas_add_two"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.lucas_succ_eq_fib",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), lucas (n + 1) = 2 * Nat.fib n + Nat.fib (n + 1)",
+      "deps": [
+        "OeisA160686Proof.lucas",
+        "OeisA160686Proof.lucas_add_two"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.lucas_three",
+      "kind": "theorem",
+      "statement": "lucas 3 = 4",
+      "deps": [
+        "OeisA160686Proof.lucas"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.lucas_two",
+      "kind": "theorem",
+      "statement": "lucas 2 = 3",
+      "deps": [
+        "OeisA160686Proof.lucas"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.lucas_two_mul_odd_not_isSquare",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ}, Odd m → ¬3 ∣ m → ¬IsSquare (lucas (2 * m))",
+      "deps": [
+        "OeisA160686Proof.lucas",
+        "OeisA160686Proof.lucas_odd_of_not_dvd_three",
+        "OeisA160686Proof.lucas_two_mul_of_odd"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.lucas_two_mul_of_even",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ}, Even k → lucas (2 * k) + 2 = lucas k ^ 2",
+      "deps": [
+        "OeisA160686Proof.lucas",
+        "OeisA160686Proof.lucas_add_two_mul"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.lucas_two_mul_of_odd",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ}, Odd k → lucas (2 * k) = lucas k ^ 2 + 2",
+      "deps": [
+        "OeisA160686Proof.lucas",
+        "OeisA160686Proof.lucas_add_two_mul"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.lucas_two_pow_mod_four",
+      "kind": "theorem",
+      "statement": "∀ (t : ℕ), 1 ≤ t → lucas (2 ^ t) % 4 = 3",
+      "deps": [
+        "OeisA160686Proof.even_two_pow'",
+        "OeisA160686Proof.lucas",
+        "OeisA160686Proof.lucas_two_mul_of_even"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.lucas_two_pow_mod_three",
+      "kind": "theorem",
+      "statement": "∀ (t : ℕ), 3 ≤ t → lucas (2 ^ t) % 3 = 2",
+      "deps": [
+        "OeisA160686Proof.even_two_pow'",
+        "OeisA160686Proof.lucas",
+        "OeisA160686Proof.lucas_two_mul_of_even"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.lucas_zero",
+      "kind": "theorem",
+      "statement": "lucas 0 = 2",
+      "deps": [
+        "OeisA160686Proof.lucas"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.not_dvd_of_two_pow_succ_dvd_odd_mul",
+      "kind": "theorem",
+      "statement": "∀ {a m d : ℕ}, Odd m → 2 ^ (a + 1) ∣ d → d ∣ 2 ^ a * m → False",
+      "deps": []
+    },
+    {
+      "id": "OeisA160686Proof.not_dvd_sq_add_sq_of_mod_four_eq_three",
+      "kind": "theorem",
+      "statement": "∀ {M c : ℕ}, M % 4 = 3 → c.Coprime M → ∀ (x : ℤ), ¬↑M ∣ x ^ 2 + ↑c ^ 2",
+      "deps": [
+        "OeisA160686Proof.exists_prime_dvd_mod_four_eq_three"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.small_three_mul_two_pow_false",
+      "kind": "theorem",
+      "statement": "∀ a ≤ 4, ¬(Nat.fib (2 ^ a * 3)).divisors.card ∣ 2 ^ a * 3",
+      "deps": [
+        "OeisA160686Proof.card_divisors_prime",
+        "OeisA160686Proof.card_divisors_two_pow"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.two_not_dvd_sq_add_sq",
+      "kind": "theorem",
+      "statement": "∀ {t : ℕ}, 1 ≤ t → ∀ {c : ℕ}, c.Coprime (lucas (2 ^ t)) → ∀ {x : ℤ}, ↑(lucas (2 ^ t)) ∣ 2 * (x ^ 2 + ↑c ^ 2) → False",
+      "deps": [
+        "OeisA160686Proof.coprime_two_lucas_two_pow",
+        "OeisA160686Proof.lucas",
+        "OeisA160686Proof.lucas_two_pow_mod_four",
+        "OeisA160686Proof.not_dvd_sq_add_sq_of_mod_four_eq_three"
+      ]
+    },
+    {
+      "id": "OeisA160686Proof.two_pow_eight_dvd_card_divisors_fib_128",
+      "kind": "theorem",
+      "statement": "2 ^ 8 ∣ (Nat.fib 128).divisors.card",
+      "deps": [
+        "OeisA160686Proof.card_divisors_fib_64",
+        "OeisA160686Proof.coprime_fib_lucas_of_not_dvd_three",
+        "OeisA160686Proof.fib_two_mul_eq",
+        "OeisA160686Proof.four_dvd_card_divisors_lucas_64",
+        "OeisA160686Proof.lucas"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelMonoid.toAddRightCancelMonoid",
+    "AddCommGroup.toAddGroup",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommMagma.toAdd",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.toAddCancelMonoid",
+    "AddGroup.toSubNegMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddGroupWithOne.toIntCast",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddRightCancelMonoid.toAddRightCancelSemigroup",
+    "AddRightCancelSemigroup.toIsRightCancelAdd",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.false",
+    "Bool.true",
+    "CharP.cast_eq_zero",
+    "CharP.ofCharZero",
+    "Classical.byContradiction",
+    "CommGroupWithZero.toDivisionCommMonoid",
+    "CommMagma.toMul",
+    "CommMonoid.toMonoid",
+    "CommRing.toCommMonoid",
+    "CommRing.toCommSemiring",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemigroup.toCommMagma",
+    "CommSemiring.toNonUnitalCommSemiring",
+    "CommSemiring.toSemiring",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "DFunLike.coe",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "Distrib.leftDistribClass",
+    "Distrib.rightDistribClass",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DivInvMonoid.toInv",
+    "DivInvMonoid.toMonoid",
+    "DivInvOneMonoid.toInvOneClass",
+    "DivisionCommMonoid.toDivisionMonoid",
+    "DivisionMonoid.toDivInvMonoid",
+    "DivisionMonoid.toDivInvOneMonoid",
+    "DivisionRing.toRing",
+    "DivisionSemiring.toGroupWithZero",
+    "DivisionSemiring.toSemiring",
+    "Dvd",
+    "Dvd.dvd",
+    "Eq",
+    "Eq.casesOn",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Even",
+    "Even.mul_right",
+    "Even.neg_one_pow",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "Fact",
+    "Fact.mk",
+    "False",
+    "False.elim",
+    "Field.toDivisionRing",
+    "Field.toSemifield",
+    "Fin",
+    "Fin.mk",
+    "Fin.val",
+    "Finset",
+    "Finset.card",
+    "Finset.card_map",
+    "Finset.card_pair",
+    "Finset.card_range",
+    "Finset.dvd_prod_of_mem",
+    "Finset.instInsert",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.map",
+    "Finset.prod",
+    "Finset.prod_congr",
+    "Finset.prod_pow",
+    "Finset.range",
+    "Finsupp",
+    "Finsupp.instFunLike",
+    "Finsupp.prod",
+    "Function.Embedding.mk",
+    "Function.iterate_succ_apply'",
+    "GT.gt",
+    "GroupWithZero.toDivInvMonoid",
+    "GroupWithZero.toMonoidWithZero",
+    "HAdd.hAdd",
+    "HDiv.hDiv",
+    "HEq",
+    "HEq.refl",
+    "HMod",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HPow",
+    "HPow.hPow",
+    "HSub.hSub",
+    "HasDistribNeg.toInvolutiveNeg",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.rfl",
+    "Insert.insert",
+    "Int",
+    "Int.add_one_le_iff",
+    "Int.add_one_le_of_lt",
+    "Int.cast",
+    "Int.cast_add",
+    "Int.cast_natCast",
+    "Int.cast_pow",
+    "Int.decLt",
+    "Int.emod_def",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddCommSemigroup",
+    "Int.instAddGroup",
+    "Int.instAddLeftMono",
+    "Int.instAddMonoid",
+    "Int.instCharZero",
+    "Int.instCommRing",
+    "Int.instCommSemigroup",
+    "Int.instCommSemiring",
+    "Int.instConditionallyCompleteLinearOrder",
+    "Int.instDecidableEq",
+    "Int.instDistrib",
+    "Int.instDiv",
+    "Int.instDvd",
+    "Int.instIsOrderedAddMonoid",
+    "Int.instIsStrictOrderedRing",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instLinearOrder",
+    "Int.instMod",
+    "Int.instMonoid",
+    "Int.instMul",
+    "Int.instNatPow",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSemigroup",
+    "Int.instSemiring",
+    "Int.instStarOrderedRing",
+    "Int.instStarRing",
+    "Int.instSub",
+    "Int.lt_mul_ediv_self_add",
+    "Int.mul_ediv_self_le",
+    "Int.natCast_add",
+    "Int.natCast_dvd_natCast",
+    "Int.natCast_ediv",
+    "Int.natCast_emod",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.ofNat_dvd._simp_1",
+    "Int.ofNat_inj._simp_2",
+    "Int.ofNat_le._simp_2",
+    "Int.ofNat_lt._simp_2",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "Inv.inv",
+    "InvOneClass.toInv",
+    "InvolutiveNeg.toNeg",
+    "IsCoprime",
+    "IsCoprime.dvd_of_dvd_mul_left",
+    "IsDomain.to_noZeroDivisors",
+    "IsOrderedRing.toMulPosMono",
+    "IsRightCancelAdd.addRightReflectLE_of_addRightReflectLT",
+    "IsSquare",
+    "IsStrictOrderedRing.toPosMulStrictMono",
+    "IsStrictOrderedRing.toZeroLEOneClass",
+    "LE.le",
+    "LT.lt",
+    "LT.lt.ne'",
+    "Lattice.toSemilatticeInf",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.length",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_mul_nonneg",
+    "Lean.Omega.Int.ofNat_pow",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.and_not_not_of_not_or",
+    "Lean.Omega.bmod_div_term",
+    "Lean.Omega.bmod_sat",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "LinearOrderedCommMonoidWithZero.toPosMulStrictMono",
+    "List",
+    "List.below",
+    "List.brecOn",
+    "List.casesOn",
+    "List.cons",
+    "List.decidableBAll",
+    "List.instMembership",
+    "List.mem_cons._simp_1",
+    "List.nil",
+    "List.prod",
+    "List.prod_cons",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.raw_refl",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit0",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit1",
+    "Mathlib.Meta.NormNum.IsNatPowT.run",
+    "Mathlib.Meta.NormNum.IsNatPowT.trans",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_dvd_false",
+    "Mathlib.Meta.NormNum.isNat_dvd_true",
+    "Mathlib.Meta.NormNum.isNat_eq_false",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_fib",
+    "Mathlib.Meta.NormNum.isNat_gcd",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_minFac_4",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_natCast",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.NormNum.isNat_pow",
+    "Mathlib.Meta.NormNum.isNat_prime_2",
+    "Mathlib.Meta.NormNum.minFacHelper_0",
+    "Mathlib.Meta.NormNum.minFacHelper_2",
+    "Mathlib.Meta.NormNum.minFacHelper_3",
+    "Mathlib.Meta.NormNum.natPow_one",
+    "Mathlib.Meta.NormNum.natPow_zero",
+    "Mathlib.Meta.NormNum.nat_gcd_helper_1'",
+    "Mathlib.Meta.NormNum.nat_gcd_helper_2'",
+    "Mathlib.Meta.NormNum.not_prime_mul_of_ble",
+    "Mathlib.Meta.Positivity.pos_of_isNat",
+    "Mathlib.Tactic.IntervalCases.of_le_right",
+    "Mathlib.Tactic.IntervalCases.of_lt_right",
+    "Mathlib.Tactic.IntervalCases.of_not_le_left",
+    "Mathlib.Tactic.Linarith.add_lt_of_neg_of_le",
+    "Mathlib.Tactic.Linarith.eq_of_not_lt_of_not_gt",
+    "Mathlib.Tactic.Linarith.lt_irrefl",
+    "Mathlib.Tactic.Linarith.lt_of_lt_of_eq",
+    "Mathlib.Tactic.Linarith.mul_eq",
+    "Mathlib.Tactic.Linarith.mul_neg",
+    "Mathlib.Tactic.Linarith.mul_nonpos",
+    "Mathlib.Tactic.Linarith.mul_zero_eq",
+    "Mathlib.Tactic.Linarith.natCast_nonneg",
+    "Mathlib.Tactic.Linarith.sub_nonpos_of_le",
+    "Mathlib.Tactic.Linarith.zero_lt_one",
+    "Mathlib.Tactic.Push.not_and_eq",
+    "Mathlib.Tactic.Push.not_exists._simp_1",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.atom_pf'",
+    "Mathlib.Tactic.Ring.Common.coeff_one",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_bit0",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_nat",
+    "Mathlib.Tactic.Ring.Common.pow_one",
+    "Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat",
+    "Mathlib.Tactic.Ring.Common.pow_prod_atom",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Mathlib.Tactic.RingNF.add_assoc_rev",
+    "Mathlib.Tactic.RingNF.int_rawCast_neg",
+    "Mathlib.Tactic.RingNF.mul_assoc_rev",
+    "Mathlib.Tactic.RingNF.nat_rawCast_1",
+    "Membership.mem",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MonoidWithZero.toMonoid",
+    "MonoidWithZero.toMulZeroOneClass",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toMul",
+    "MulZeroClass.toZero",
+    "MulZeroClass.zero_mul",
+    "MulZeroOneClass.toMulOneClass",
+    "MulZeroOneClass.toMulZeroClass",
+    "NPow.toPow",
+    "Nat",
+    "Nat.Coprime",
+    "Nat.Coprime.card_divisors_mul",
+    "Nat.Coprime.eq_1",
+    "Nat.Coprime.gcd_eq_one",
+    "Nat.Coprime.gcd_mul_right_cancel_right",
+    "Nat.Coprime.isCoprime",
+    "Nat.Coprime.pow_left",
+    "Nat.Coprime.symm",
+    "Nat.Prime",
+    "Nat.Prime.coprime_iff_not_dvd",
+    "Nat.Prime.divisors",
+    "Nat.Prime.dvd_mul",
+    "Nat.Prime.dvd_of_dvd_pow",
+    "Nat.Prime.eq_two_or_odd",
+    "Nat.Prime.ne_one",
+    "Nat.Prime.not_dvd_one",
+    "Nat.Prime.two_le",
+    "Nat.add_left_cancel_iff._simp_1",
+    "Nat.add_sub_cancel",
+    "Nat.below",
+    "Nat.ble",
+    "Nat.brecOn",
+    "Nat.card_divisors",
+    "Nat.casesAuxOn",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_add._simp_1",
+    "Nat.cast_inj._simp_1",
+    "Nat.cast_mul",
+    "Nat.cast_mul._simp_1",
+    "Nat.cast_one",
+    "Nat.cast_pow",
+    "Nat.cast_pow._simp_1",
+    "Nat.cast_sub",
+    "Nat.cast_zero",
+    "Nat.coprime_one_left",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableForallFin",
+    "Nat.decidable_dvd",
+    "Nat.divisors",
+    "Nat.divisors_prime_pow",
+    "Nat.dvd_gcd",
+    "Nat.dvd_iff_mod_eq_zero",
+    "Nat.dvd_of_mem_primeFactorsList",
+    "Nat.dvd_of_mod_eq_zero",
+    "Nat.exists_eq_succ_of_ne_zero",
+    "Nat.factorization",
+    "Nat.fib",
+    "Nat.fib_add_two",
+    "Nat.fib_coprime_fib_succ",
+    "Nat.fib_one",
+    "Nat.fib_pos",
+    "Nat.fib_two",
+    "Nat.fib_two_mul_add_one",
+    "Nat.fib_two_mul_add_two",
+    "Nat.gcd",
+    "Nat.gcd_add_self_right",
+    "Nat.gcd_dvd_left",
+    "Nat.gcd_dvd_right",
+    "Nat.gcd_zero_left",
+    "Nat.ge_of_not_lt",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCharZero",
+    "Nat.instCommMonoid",
+    "Nat.instCommSemigroup",
+    "Nat.instCommSemiring",
+    "Nat.instDecidableCoprime",
+    "Nat.instDecidablePredEven",
+    "Nat.instDecidablePredOdd",
+    "Nat.instDistrib",
+    "Nat.instDiv",
+    "Nat.instDvd",
+    "Nat.instIsStrictOrderedRing",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMulOneClass",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNoMaxOrder",
+    "Nat.instNonAssocSemiring",
+    "Nat.instNontrivial",
+    "Nat.instOne",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemigroup",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.instSuccAddOrder",
+    "Nat.isCoprime_iff_coprime._simp_1",
+    "Nat.iterate",
+    "Nat.le_induction",
+    "Nat.le_of_dvd",
+    "Nat.le_of_not_lt",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.mod_eq_of_lt",
+    "Nat.mod_eq_zero_of_dvd",
+    "Nat.mod_lt",
+    "Nat.mod_mod_of_dvd",
+    "Nat.mod_succ",
+    "Nat.mul_dvd_mul_iff_left",
+    "Nat.mul_mod",
+    "Nat.not_even_iff_odd",
+    "Nat.not_odd_iff_even",
+    "Nat.odd_iff",
+    "Nat.pow",
+    "Nat.pow_le_pow_right",
+    "Nat.pow_right_injective",
+    "Nat.primeFactors",
+    "Nat.primeFactorsList",
+    "Nat.prime_of_mem_primeFactorsList",
+    "Nat.prime_two",
+    "Nat.prod_factorization_eq_prod_primeFactors",
+    "Nat.prod_factorization_pow_eq_self",
+    "Nat.prod_primeFactorsList",
+    "Nat.rawCast",
+    "Nat.strong_induction_on",
+    "Nat.succ",
+    "Nat.zero",
+    "Nat.zero_le",
+    "Ne",
+    "Ne.eq_1",
+    "Ne.symm",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalCommRing.toNonUnitalCommSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalCommRing.toNonUnitalRing",
+    "NonUnitalCommSemiring.toNonUnitalNonAssocCommSemiring",
+    "NonUnitalCommSemiring.toNonUnitalSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocCommSemiring.toCommMagma",
+    "NonUnitalNonAssocRing.toAddCommGroup",
+    "NonUnitalNonAssocRing.toHasDistribNeg",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "NonUnitalRing.toNonUnitalNonAssocRing",
+    "NonUnitalRing.toNonUnitalSemiring",
+    "NonUnitalSemiring.toSemigroupWithZero",
+    "Not",
+    "Not.intro",
+    "Odd",
+    "Odd._proof_1",
+    "Odd.mul",
+    "Odd.neg_one_pow",
+    "Odd.of_dvd_nat",
+    "OfNat.ofNat",
+    "One.toOfNat1",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Order.lt_one_iff._simp_1",
+    "Order.lt_two_iff._simp_1",
+    "PartialOrder.toPreorder",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.snd",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "Semifield.toCommGroupWithZero",
+    "Semifield.toDivisionSemiring",
+    "Semigroup.toMul",
+    "SemigroupWithZero.toSemigroup",
+    "SemilatticeInf.toPartialOrder",
+    "Semiring",
+    "Semiring.toMonoid",
+    "Semiring.toMonoidWithZero",
+    "Semiring.toNonAssocSemiring",
+    "Set",
+    "Set.ext",
+    "Set.instInsert",
+    "Set.instMembership",
+    "Set.instSingletonSet",
+    "Set.mem_insert_iff",
+    "Set.mem_singleton_iff",
+    "Set.ofPred",
+    "SetLike.instMembership",
+    "Singleton.singleton",
+    "StarOrderedRing.toExistsAddOfLE",
+    "StarOrderedRing.toIsOrderedRing",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toNeg",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Trans.trans",
+    "True",
+    "True.intro",
+    "Unit",
+    "Unit.unit",
+    "ZMod",
+    "ZMod.commRing",
+    "ZMod.exists_sq_eq_neg_one_iff",
+    "ZMod.instField",
+    "ZMod.instInv",
+    "ZMod.instIsDomain",
+    "ZMod.intCast_zmod_eq_zero_iff_dvd",
+    "ZMod.natCast_eq_zero_iff",
+    "Zero.toOfNat0",
+    "add_zero",
+    "binderNameHint",
+    "cast",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "contravariant_lt_of_covariant_le",
+    "contravariant_swap_add_of_contravariant_add",
+    "covariant_swap_add_of_covariant_add",
+    "dite",
+    "dvd_add",
+    "dvd_mul_of_dvd_right",
+    "dvd_mul_right",
+    "dvd_refl",
+    "dvd_refl._simp_1",
+    "dvd_sub",
+    "dvd_trans",
+    "dvd_zero._simp_1",
+    "eq_false",
+    "eq_neg_of_add_eq_zero_left",
+    "eq_of_heq",
+    "eq_self",
+    "eq_true",
+    "forall_congr",
+    "id",
+    "implies_congr",
+    "inferInstance",
+    "instAddNat",
+    "instDecidableEqBool",
+    "instDecidableEqNat",
+    "instDecidableIff",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instHAdd",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSub",
+    "instLENat",
+    "instLTNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instNatPowNat",
+    "instNeZeroNatHAdd_1",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instPowNat",
+    "instSubNat",
+    "instTransEq",
+    "inv_pow",
+    "isReduced_of_noZeroDivisors",
+    "le_antisymm",
+    "le_of_le_of_eq",
+    "le_of_not_gt",
+    "mul_assoc",
+    "mul_comm",
+    "mul_dvd_mul",
+    "mul_inv_cancel₀",
+    "mul_nonneg_of_nonpos_of_nonpos",
+    "mul_one",
+    "mul_pos",
+    "mul_pow",
+    "neg_eq_zero",
+    "neg_mul",
+    "neg_neg_of_pos",
+    "not_false",
+    "odd_one",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_mul",
+    "one_pow",
+    "or_false",
+    "or_self",
+    "or_true",
+    "pow_add",
+    "pow_mul",
+    "pow_ne_zero",
+    "pow_one",
+    "pow_pos",
+    "pow_succ",
+    "pow_succ'",
+    "pow_two",
+    "pow_zero",
+    "propext",
+    "rfl",
+    "semigroupDvd",
+    "sub_eq_zero_of_eq",
+    "sub_self",
+    "true_or",
+    "two_mul",
+    "zero_add",
+    "zero_le._simp_1",
+    "zero_sub"
+  ]
+}

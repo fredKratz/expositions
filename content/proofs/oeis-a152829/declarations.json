@@ -1,0 +1,2251 @@
+{
+  "proofId": "oeis-a152829",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "A152829.conic_card",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ) [inst : Fact (Nat.Prime p)], 2 < p → p - 2 ≤ {v | v.1 ^ 2 + v.2 ^ 2 = -1}.card",
+      "deps": [
+        "A152829.rotate",
+        "A152829.rotate_inj"
+      ]
+    },
+    {
+      "id": "A152829.rotate",
+      "kind": "def",
+      "statement": "{K : Type u_1} → [Field K] → K → K → K × K → K × K",
+      "deps": []
+    },
+    {
+      "id": "A152829.rotate_inj",
+      "kind": "theorem",
+      "statement": "∀ {K : Type u_1} [inst : Field K] {a b : K}, a ^ 2 + b ^ 2 = -1 → Function.Injective (A152829.rotate a b)",
+      "deps": [
+        "A152829.rotate"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a152829.CertTriple",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a152829.PrimeSphereBound",
+      "kind": "def",
+      "statement": "Prop",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a152829.SphereTriple",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a152829.ValidTriple",
+      "kind": "def",
+      "statement": "ℕ → OMA.S_oeis_a152829.SphereTriple → Prop",
+      "deps": [
+        "OMA.S_oeis_a152829.SphereTriple"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a152829.all_even",
+      "kind": "theorem",
+      "statement": "∀ {k a b c : ℕ}, a ^ 2 + b ^ 2 + c ^ 2 = (2 * k) ^ 2 → a % 2 = 0 ∧ b % 2 = 0 ∧ c % 2 = 0",
+      "deps": [
+        "OMA.S_oeis_a152829.sq_mod"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a152829.all_prime_sphere_bounds",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a152829.PrimeSphereBound",
+      "deps": [
+        "A152829.conic_card",
+        "OMA.S_oeis_a152829.PrimeSphereBound",
+        "OMA.S_oeis_a152829.sphereFiniteWitnesses",
+        "OMA.S_oeis_a152829.two_witness",
+        "SphereArithmetic.large",
+        "SphereConic.Four",
+        "SphereConic.filter_to_card",
+        "SphereConic.transfer",
+        "SphereDegenerate.two_zero",
+        "SphereDescent.lift_prime_norm",
+        "SphereFiber.Quad",
+        "SphereFiber.hopf",
+        "SphereFiber.norm",
+        "SphereFiber.small",
+        "SphereProjection.Quad",
+        "SphereProjection.Triple",
+        "SphereProjection.hopf",
+        "SphereProjection.norm",
+        "SphereProjection.reps",
+        "SphereProjection.twoZero",
+        "SphereProjection.upper"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a152829.base_counts",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a152829.r (0 ^ 2) = 0 ∧\n  OMA.S_oeis_a152829.r (1 ^ 2) = 0 ∧\n    OMA.S_oeis_a152829.r (3 ^ 2) = 1 ∧\n      OMA.S_oeis_a152829.r (5 ^ 2) = 0 ∧ OMA.S_oeis_a152829.r (7 ^ 2) = 1 ∧ OMA.S_oeis_a152829.r (13 ^ 2) = 1",
+      "deps": [
+        "OMA.S_oeis_a152829.SphereTriple",
+        "OMA.S_oeis_a152829.sphereTriples",
+        "OMA.S_oeis_a152829.sphere_r_card"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a152829.certAll",
+      "kind": "def",
+      "statement": "ℕ → List ℕ → Bool",
+      "deps": [
+        "OMA.S_oeis_a152829.certBlock"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a152829.certAllSound",
+      "kind": "theorem",
+      "statement": "∀ {k j : ℕ} {ws : List ℕ},\n  OMA.S_oeis_a152829.certAll k ws = true → j < ws.length * 32 → OMA.S_oeis_a152829.certExists (k + 2 * j)",
+      "deps": [
+        "OMA.S_oeis_a152829.certAll",
+        "OMA.S_oeis_a152829.certBlock",
+        "OMA.S_oeis_a152829.certBlockSound",
+        "OMA.S_oeis_a152829.certExists"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a152829.certBlock",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → Bool",
+      "deps": [
+        "OMA.S_oeis_a152829.certPair"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a152829.certBlockSound",
+      "kind": "theorem",
+      "statement": "∀ {k n w j : ℕ}, OMA.S_oeis_a152829.certBlock k n w = true → j < n → OMA.S_oeis_a152829.certExists (k + 2 * j)",
+      "deps": [
+        "OMA.S_oeis_a152829.CertTriple",
+        "OMA.S_oeis_a152829.certBlock",
+        "OMA.S_oeis_a152829.certExists",
+        "OMA.S_oeis_a152829.certPair",
+        "OMA.S_oeis_a152829.certTriple",
+        "OMA.S_oeis_a152829.certValid",
+        "OMA.S_oeis_a152829.instDecidableCertValid"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a152829.certExists",
+      "kind": "def",
+      "statement": "ℕ → Prop",
+      "deps": [
+        "OMA.S_oeis_a152829.CertTriple",
+        "OMA.S_oeis_a152829.certValid"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a152829.certPair",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Bool",
+      "deps": [
+        "OMA.S_oeis_a152829.CertTriple",
+        "OMA.S_oeis_a152829.certTriple",
+        "OMA.S_oeis_a152829.certValid",
+        "OMA.S_oeis_a152829.instDecidableCertValid"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a152829.certTriple",
+      "kind": "def",
+      "statement": "ℕ → OMA.S_oeis_a152829.CertTriple",
+      "deps": [
+        "OMA.S_oeis_a152829.CertTriple"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a152829.certValid",
+      "kind": "def",
+      "statement": "ℕ → OMA.S_oeis_a152829.CertTriple → Prop",
+      "deps": [
+        "OMA.S_oeis_a152829.CertTriple"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a152829.certVerified",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a152829.certAll 15 OMA.S_oeis_a152829.certWords = true",
+      "deps": [
+        "OMA.S_oeis_a152829.certAll",
+        "OMA.S_oeis_a152829.certWords"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a152829.certWords",
+      "kind": "def",
+      "statement": "List ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a152829.exception",
+      "kind": "def",
+      "statement": "ℕ → Prop",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a152829.family_eq",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ),\n  (∃ d e, (d = 3 ∨ d = 7 ∨ d = 13) ∧ k = d * 2 ^ e) ↔\n    (k = 3 ∨ k = 6 ∨ k = 7) ∨ ∃ c j, (c = 12 ∨ c = 13 ∨ c = 14) ∧ k = c * 2 ^ j",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a152829.instDecidableCertValid",
+      "kind": "def",
+      "statement": "(k : ℕ) → (t : OMA.S_oeis_a152829.CertTriple) → Decidable (OMA.S_oeis_a152829.certValid k t)",
+      "deps": [
+        "OMA.S_oeis_a152829.CertTriple",
+        "OMA.S_oeis_a152829.certValid"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a152829.instDecidableValidTriple",
+      "kind": "def",
+      "statement": "(k : ℕ) → (t : OMA.S_oeis_a152829.SphereTriple) → Decidable (OMA.S_oeis_a152829.ValidTriple k t)",
+      "deps": [
+        "OMA.S_oeis_a152829.SphereTriple",
+        "OMA.S_oeis_a152829.ValidTriple"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a152829.mem_sphere",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} {t : OMA.S_oeis_a152829.SphereTriple},\n  t ∈ OMA.S_oeis_a152829.sphereTriples k ↔ OMA.S_oeis_a152829.ValidTriple k t",
+      "deps": [
+        "OMA.S_oeis_a152829.SphereTriple",
+        "OMA.S_oeis_a152829.ValidTriple",
+        "OMA.S_oeis_a152829.sphereTriples",
+        "OMA.S_oeis_a152829.valid_bound"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a152829.scaleTriple",
+      "kind": "def",
+      "statement": "ℕ → OMA.S_oeis_a152829.SphereTriple → OMA.S_oeis_a152829.SphereTriple",
+      "deps": [
+        "OMA.S_oeis_a152829.SphereTriple"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a152829.scale_injective",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ}, 0 < d → Function.Injective (OMA.S_oeis_a152829.scaleTriple d)",
+      "deps": [
+        "OMA.S_oeis_a152829.SphereTriple",
+        "OMA.S_oeis_a152829.scaleTriple"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a152829.sphereFiniteWitnesses",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ),\n  Nat.Prime p →\n    Odd p →\n      p ≤ 4096 →\n        p ≠ 3 →\n          p ≠ 5 →\n            p ≠ 7 →\n              p ≠ 13 →\n                ∃ x y,\n                  (0 < x.1 ∧ x.1 ≤ x.2.1 ∧ x.2.1 ≤ x.2.2 ∧ x.1 ^ 2 + x.2.1 ^ 2 + x.2.2 ^ 2 = p ^ 2) ∧\n                    (0 < y.1 ∧ y.1 ≤ y.2.1 ∧ y.2.1 ≤ y.2.2 ∧ y.1 ^ 2 + y.2.1 ^ 2 + y.2.2 ^ 2 = p ^ 2) ∧ x ≠ y",
+      "deps": [
+        "OMA.S_oeis_a152829.CertTriple",
+        "OMA.S_oeis_a152829.certAllSound",
+        "OMA.S_oeis_a152829.certExists",
+        "OMA.S_oeis_a152829.certValid",
+        "OMA.S_oeis_a152829.certVerified",
+        "OMA.S_oeis_a152829.certWords",
+        "OMA.S_oeis_a152829.instDecidableCertValid"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a152829.sphereTriples",
+      "kind": "def",
+      "statement": "ℕ → Finset OMA.S_oeis_a152829.SphereTriple",
+      "deps": [
+        "OMA.S_oeis_a152829.SphereTriple"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a152829.sphere_classification",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a152829.PrimeSphereBound →\n  {k | OMA.S_oeis_a152829.r (k ^ 2) = 1 ∧ Odd k} = {3, 7, 13} ∧\n    {k | OMA.S_oeis_a152829.r (k ^ 2) = 1} = {3, 6, 7} ∪ {k | ∃ c j, (c = 12 ∨ c = 13 ∨ c = 14) ∧ k = c * 2 ^ j}",
+      "deps": [
+        "OMA.S_oeis_a152829.PrimeSphereBound",
+        "OMA.S_oeis_a152829.base_counts",
+        "OMA.S_oeis_a152829.family_eq",
+        "OMA.S_oeis_a152829.sphere_odd_classification",
+        "OMA.S_oeis_a152829.two_power_cancel"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a152829.sphere_odd_classification",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a152829.PrimeSphereBound → ∀ {k : ℕ}, Odd k → (OMA.S_oeis_a152829.r (k ^ 2) = 1 ↔ k = 3 ∨ k = 7 ∨ k = 13)",
+      "deps": [
+        "OMA.S_oeis_a152829.PrimeSphereBound",
+        "OMA.S_oeis_a152829.base_counts",
+        "OMA.S_oeis_a152829.exception",
+        "OMA.S_oeis_a152829.sphere_r_dvd",
+        "OMA.S_oeis_a152829.two_exception"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a152829.sphere_r_card",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), OMA.S_oeis_a152829.r (k ^ 2) = (OMA.S_oeis_a152829.sphereTriples k).card",
+      "deps": [
+        "OMA.S_oeis_a152829.SphereTriple",
+        "OMA.S_oeis_a152829.ValidTriple",
+        "OMA.S_oeis_a152829.mem_sphere",
+        "OMA.S_oeis_a152829.sphereTriples",
+        "OMA.S_oeis_a152829.valid_bound"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a152829.sphere_r_double",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), OMA.S_oeis_a152829.r ((2 * k) ^ 2) = OMA.S_oeis_a152829.r (k ^ 2)",
+      "deps": [
+        "OMA.S_oeis_a152829.SphereTriple",
+        "OMA.S_oeis_a152829.ValidTriple",
+        "OMA.S_oeis_a152829.all_even",
+        "OMA.S_oeis_a152829.mem_sphere",
+        "OMA.S_oeis_a152829.scaleTriple",
+        "OMA.S_oeis_a152829.scale_injective",
+        "OMA.S_oeis_a152829.sphereTriples",
+        "OMA.S_oeis_a152829.sphere_r_card",
+        "OMA.S_oeis_a152829.valid_scale"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a152829.sphere_r_dvd",
+      "kind": "theorem",
+      "statement": "∀ {a b : ℕ}, b ≠ 0 → a ∣ b → OMA.S_oeis_a152829.r (a ^ 2) ≤ OMA.S_oeis_a152829.r (b ^ 2)",
+      "deps": [
+        "OMA.S_oeis_a152829.sphere_r_mul"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a152829.sphere_r_mul",
+      "kind": "theorem",
+      "statement": "∀ {d k : ℕ}, 0 < d → OMA.S_oeis_a152829.r (k ^ 2) ≤ OMA.S_oeis_a152829.r ((d * k) ^ 2)",
+      "deps": [
+        "OMA.S_oeis_a152829.SphereTriple",
+        "OMA.S_oeis_a152829.ValidTriple",
+        "OMA.S_oeis_a152829.mem_sphere",
+        "OMA.S_oeis_a152829.scaleTriple",
+        "OMA.S_oeis_a152829.scale_injective",
+        "OMA.S_oeis_a152829.sphereTriples",
+        "OMA.S_oeis_a152829.sphere_r_card",
+        "OMA.S_oeis_a152829.valid_scale"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a152829.sq_mod",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), n ^ 2 % 4 = n % 2",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a152829.two_exception",
+      "kind": "theorem",
+      "statement": "∀ {p q : ℕ}, OMA.S_oeis_a152829.exception p → OMA.S_oeis_a152829.exception q → 2 ≤ OMA.S_oeis_a152829.r ((p * q) ^ 2)",
+      "deps": [
+        "OMA.S_oeis_a152829.SphereTriple",
+        "OMA.S_oeis_a152829.ValidTriple",
+        "OMA.S_oeis_a152829.exception",
+        "OMA.S_oeis_a152829.instDecidableValidTriple",
+        "OMA.S_oeis_a152829.two_witness"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a152829.two_power_cancel",
+      "kind": "theorem",
+      "statement": "∀ (d e : ℕ), OMA.S_oeis_a152829.r ((d * 2 ^ e) ^ 2) = OMA.S_oeis_a152829.r (d ^ 2)",
+      "deps": [
+        "OMA.S_oeis_a152829.sphere_r_double"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a152829.two_witness",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} (u v : OMA.S_oeis_a152829.SphereTriple),\n  OMA.S_oeis_a152829.ValidTriple k u → OMA.S_oeis_a152829.ValidTriple k v → u ≠ v → 2 ≤ OMA.S_oeis_a152829.r (k ^ 2)",
+      "deps": [
+        "OMA.S_oeis_a152829.SphereTriple",
+        "OMA.S_oeis_a152829.ValidTriple",
+        "OMA.S_oeis_a152829.mem_sphere",
+        "OMA.S_oeis_a152829.sphereTriples",
+        "OMA.S_oeis_a152829.sphere_r_card"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a152829.valid_bound",
+      "kind": "theorem",
+      "statement": "∀ {k a b c : ℕ}, a ^ 2 + b ^ 2 + c ^ 2 = k ^ 2 → c ≤ k",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a152829.valid_scale",
+      "kind": "theorem",
+      "statement": "∀ {d k : ℕ},\n  0 < d →\n    ∀ {t : OMA.S_oeis_a152829.SphereTriple},\n      OMA.S_oeis_a152829.ValidTriple k t → OMA.S_oeis_a152829.ValidTriple (d * k) (OMA.S_oeis_a152829.scaleTriple d t)",
+      "deps": [
+        "OMA.S_oeis_a152829.SphereTriple",
+        "OMA.S_oeis_a152829.ValidTriple",
+        "OMA.S_oeis_a152829.scaleTriple"
+      ]
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "{k | OMA.S_oeis_a152829.r (k ^ 2) = 1 ∧ Odd k} = {3, 7, 13} ∧\n  {k | OMA.S_oeis_a152829.r (k ^ 2) = 1} = {3, 6, 7} ∪ {k | ∃ c j, (c = 12 ∨ c = 13 ∨ c = 14) ∧ k = c * 2 ^ j}",
+      "deps": [
+        "OMA.S_oeis_a152829.all_prime_sphere_bounds",
+        "OMA.S_oeis_a152829.sphere_classification"
+      ]
+    },
+    {
+      "id": "SphereArithmetic.large",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), 4096 ≤ p → 192 + 12 * (2 * p.sqrt + 1) < p - 4",
+      "deps": []
+    },
+    {
+      "id": "SphereConic.Four",
+      "kind": "def",
+      "statement": "ℕ → Type",
+      "deps": []
+    },
+    {
+      "id": "SphereConic.Points",
+      "kind": "def",
+      "statement": "ℕ → Type",
+      "deps": []
+    },
+    {
+      "id": "SphereConic.denom_ne",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ},\n  Nat.Prime p →\n    ∀ {a b : ZMod p},\n      a ^ 2 + b ^ 2 = -1 →\n        ∀ {x y z w : ℤ},\n          x ^ 2 + y ^ 2 + z ^ 2 + w ^ 2 = ↑p → ↑x = a * ↑z - b * ↑w → ↑y = b * ↑z + a * ↑w → ↑z ^ 2 + ↑w ^ 2 ≠ 0",
+      "deps": []
+    },
+    {
+      "id": "SphereConic.filter_to_card",
+      "kind": "theorem",
+      "statement": "∀ {p N : ℕ} [inst : Fact (Nat.Prime p)], N ≤ {v | v.1 ^ 2 + v.2 ^ 2 = -1}.card → N ≤ Nat.card (SphereConic.Points p)",
+      "deps": [
+        "SphereConic.Points"
+      ]
+    },
+    {
+      "id": "SphereConic.four_finite",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Finite (SphereConic.Four p)",
+      "deps": [
+        "SphereConic.Four"
+      ]
+    },
+    {
+      "id": "SphereConic.transfer",
+      "kind": "theorem",
+      "statement": "∀ {p N : ℕ},\n  Nat.Prime p →\n    N ≤ Nat.card (SphereConic.Points p) →\n      (∀ (a b : ZMod p),\n          a ^ 2 + b ^ 2 = -1 →\n            ∃ x y z w, x ^ 2 + y ^ 2 + z ^ 2 + w ^ 2 = ↑p ∧ ↑x = a * ↑z - b * ↑w ∧ ↑y = b * ↑z + a * ↑w) →\n        N ≤ Nat.card (SphereConic.Four p)",
+      "deps": [
+        "SphereConic.Four",
+        "SphereConic.Points",
+        "SphereConic.denom_ne",
+        "SphereConic.four_finite"
+      ]
+    },
+    {
+      "id": "SphereDegenerate.det_zero",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ},\n  Nat.Prime p →\n    ∀ {x y z w : ℤ}, x ^ 2 + y ^ 2 + z ^ 2 + w ^ 2 = ↑p → y * z - x * w = 0 → SphereDegenerate.twoZero x y z w",
+      "deps": [
+        "SphereDegenerate.prime_factor",
+        "SphereDegenerate.sq_pair",
+        "SphereDegenerate.twoZero"
+      ]
+    },
+    {
+      "id": "SphereDegenerate.prime_factor",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ}, Nat.Prime p → ∀ {a b : ℤ}, 0 ≤ a → 0 ≤ b → a * b = ↑p → a = 1 ∨ b = 1",
+      "deps": []
+    },
+    {
+      "id": "SphereDegenerate.sq_pair",
+      "kind": "theorem",
+      "statement": "∀ {a b : ℤ}, a ^ 2 + b ^ 2 = 1 → a = 0 ∨ b = 0",
+      "deps": []
+    },
+    {
+      "id": "SphereDegenerate.twoZero",
+      "kind": "def",
+      "statement": "ℤ → ℤ → ℤ → ℤ → Prop",
+      "deps": []
+    },
+    {
+      "id": "SphereDegenerate.two_zero",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ},\n  Nat.Prime p →\n    ∀ {x y z w : ℤ},\n      x ^ 2 + y ^ 2 + z ^ 2 + w ^ 2 = ↑p →\n        x * z + y * w = 0 ∨ y * z - x * w = 0 →\n          x = 0 ∧ y = 0 ∨ x = 0 ∧ z = 0 ∨ x = 0 ∧ w = 0 ∨ y = 0 ∧ z = 0 ∨ y = 0 ∧ w = 0 ∨ z = 0 ∧ w = 0",
+      "deps": [
+        "SphereDegenerate.det_zero",
+        "SphereDegenerate.twoZero"
+      ]
+    },
+    {
+      "id": "SphereDescent.Quad",
+      "kind": "other",
+      "statement": "Type u_1 → Type u_1",
+      "deps": [
+        "SphereDescent.Quad.mk"
+      ]
+    },
+    {
+      "id": "SphereDescent.Quad.balanced",
+      "kind": "def",
+      "statement": "(n : ℕ) → SphereDescent.Quad (ZMod n) → SphereDescent.Quad ℤ",
+      "deps": [
+        "SphereDescent.Quad",
+        "SphereDescent.Quad.mk",
+        "SphereDescent.Quad.w",
+        "SphereDescent.Quad.x",
+        "SphereDescent.Quad.y",
+        "SphereDescent.Quad.z"
+      ]
+    },
+    {
+      "id": "SphereDescent.Quad.balanced_small",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} [NeZero n],\n  ¬2 ∣ n → ∀ (q : SphereDescent.Quad (ZMod n)) (k : ℕ), (SphereDescent.Quad.balanced n q).norm = ↑k * ↑n → k < n",
+      "deps": [
+        "SphereDescent.Quad",
+        "SphereDescent.Quad.balanced",
+        "SphereDescent.Quad.nNorm",
+        "SphereDescent.Quad.nNorm_cast",
+        "SphereDescent.Quad.norm",
+        "SphereDescent.Quad.w",
+        "SphereDescent.Quad.x",
+        "SphereDescent.Quad.y",
+        "SphereDescent.Quad.z"
+      ]
+    },
+    {
+      "id": "SphereDescent.Quad.cast",
+      "kind": "def",
+      "statement": "(n : ℕ) → SphereDescent.Quad ℤ → SphereDescent.Quad (ZMod n)",
+      "deps": [
+        "SphereDescent.Quad",
+        "SphereDescent.Quad.mk",
+        "SphereDescent.Quad.w",
+        "SphereDescent.Quad.x",
+        "SphereDescent.Quad.y",
+        "SphereDescent.Quad.z"
+      ]
+    },
+    {
+      "id": "SphereDescent.Quad.cast_balanced",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (q : SphereDescent.Quad (ZMod n)), SphereDescent.Quad.cast n (SphereDescent.Quad.balanced n q) = q",
+      "deps": [
+        "SphereDescent.Quad",
+        "SphereDescent.Quad.balanced",
+        "SphereDescent.Quad.cast",
+        "SphereDescent.Quad.mk",
+        "SphereDescent.Quad.w",
+        "SphereDescent.Quad.x",
+        "SphereDescent.Quad.y",
+        "SphereDescent.Quad.z"
+      ]
+    },
+    {
+      "id": "SphereDescent.Quad.cast_conj",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (q : SphereDescent.Quad ℤ), SphereDescent.Quad.cast n q.conj = (SphereDescent.Quad.cast n q).conj",
+      "deps": [
+        "SphereDescent.Quad",
+        "SphereDescent.Quad.cast",
+        "SphereDescent.Quad.conj",
+        "SphereDescent.Quad.mk",
+        "SphereDescent.Quad.w",
+        "SphereDescent.Quad.x",
+        "SphereDescent.Quad.y",
+        "SphereDescent.Quad.z"
+      ]
+    },
+    {
+      "id": "SphereDescent.Quad.cast_mul",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (u q : SphereDescent.Quad ℤ),\n  SphereDescent.Quad.cast n (u.mul q) = (SphereDescent.Quad.cast n u).mul (SphereDescent.Quad.cast n q)",
+      "deps": [
+        "SphereDescent.Quad",
+        "SphereDescent.Quad.cast",
+        "SphereDescent.Quad.mk",
+        "SphereDescent.Quad.mul",
+        "SphereDescent.Quad.w",
+        "SphereDescent.Quad.x",
+        "SphereDescent.Quad.y",
+        "SphereDescent.Quad.z"
+      ]
+    },
+    {
+      "id": "SphereDescent.Quad.cast_norm",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (q : SphereDescent.Quad ℤ), ↑q.norm = (SphereDescent.Quad.cast n q).norm",
+      "deps": [
+        "SphereDescent.Quad",
+        "SphereDescent.Quad.cast",
+        "SphereDescent.Quad.norm",
+        "SphereDescent.Quad.w",
+        "SphereDescent.Quad.x",
+        "SphereDescent.Quad.y",
+        "SphereDescent.Quad.z"
+      ]
+    },
+    {
+      "id": "SphereDescent.Quad.cast_scale",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (k : ℤ) (q : SphereDescent.Quad ℤ),\n  SphereDescent.Quad.cast n (SphereDescent.Quad.scale k q) = SphereDescent.Quad.scale (↑k) (SphereDescent.Quad.cast n q)",
+      "deps": [
+        "SphereDescent.Quad",
+        "SphereDescent.Quad.cast",
+        "SphereDescent.Quad.mk",
+        "SphereDescent.Quad.scale",
+        "SphereDescent.Quad.w",
+        "SphereDescent.Quad.x",
+        "SphereDescent.Quad.y",
+        "SphereDescent.Quad.z"
+      ]
+    },
+    {
+      "id": "SphereDescent.Quad.conj",
+      "kind": "def",
+      "statement": "{R : Type u_1} → [CommRing R] → SphereDescent.Quad R → SphereDescent.Quad R",
+      "deps": [
+        "SphereDescent.Quad",
+        "SphereDescent.Quad.mk",
+        "SphereDescent.Quad.w",
+        "SphereDescent.Quad.x",
+        "SphereDescent.Quad.y",
+        "SphereDescent.Quad.z"
+      ]
+    },
+    {
+      "id": "SphereDescent.Quad.conj_mul",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] (q : SphereDescent.Quad R), q.norm = 0 → q.conj.mul q = SphereDescent.Quad.zeroQ",
+      "deps": [
+        "SphereDescent.Quad",
+        "SphereDescent.Quad.conj",
+        "SphereDescent.Quad.mk",
+        "SphereDescent.Quad.mul",
+        "SphereDescent.Quad.norm",
+        "SphereDescent.Quad.w",
+        "SphereDescent.Quad.x",
+        "SphereDescent.Quad.y",
+        "SphereDescent.Quad.z",
+        "SphereDescent.Quad.zeroQ"
+      ]
+    },
+    {
+      "id": "SphereDescent.Quad.exists_even_unit",
+      "kind": "theorem",
+      "statement": "∀ (q : SphereDescent.Quad ℤ),\n  (SphereDescent.Quad.cast 2 q).norm = 0 →\n    ∃ u, u.norm = 2 ∧ SphereDescent.Quad.cast 2 (u.mul q) = SphereDescent.Quad.zeroQ",
+      "deps": [
+        "SphereDescent.Quad",
+        "SphereDescent.Quad.cast",
+        "SphereDescent.Quad.cast_mul",
+        "SphereDescent.Quad.mk",
+        "SphereDescent.Quad.mul",
+        "SphereDescent.Quad.norm",
+        "SphereDescent.Quad.unit2",
+        "SphereDescent.Quad.w",
+        "SphereDescent.Quad.x",
+        "SphereDescent.Quad.y",
+        "SphereDescent.Quad.z",
+        "SphereDescent.Quad.zeroQ",
+        "SphereDescent.instDecidableEqQuad"
+      ]
+    },
+    {
+      "id": "SphereDescent.Quad.exists_scale_of_cast_eq_zero",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (q : SphereDescent.Quad ℤ),\n  SphereDescent.Quad.cast n q = SphereDescent.Quad.zeroQ → ∃ v, q = SphereDescent.Quad.scale (↑n) v",
+      "deps": [
+        "SphereDescent.Quad",
+        "SphereDescent.Quad.cast",
+        "SphereDescent.Quad.mk",
+        "SphereDescent.Quad.scale",
+        "SphereDescent.Quad.w",
+        "SphereDescent.Quad.x",
+        "SphereDescent.Quad.y",
+        "SphereDescent.Quad.z",
+        "SphereDescent.Quad.zeroQ"
+      ]
+    },
+    {
+      "id": "SphereDescent.Quad.good",
+      "kind": "def",
+      "statement": "{R : Type u_1} → [CommRing R] → R → R → SphereDescent.Quad R → Prop",
+      "deps": [
+        "SphereDescent.Quad",
+        "SphereDescent.Quad.w",
+        "SphereDescent.Quad.x",
+        "SphereDescent.Quad.y",
+        "SphereDescent.Quad.z"
+      ]
+    },
+    {
+      "id": "SphereDescent.Quad.good_mul",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] (a b : R),\n  a ^ 2 + b ^ 2 = -1 →\n    ∀ (u q : SphereDescent.Quad R), SphereDescent.Quad.good a b q → SphereDescent.Quad.good a b (u.mul q)",
+      "deps": [
+        "SphereDescent.Quad",
+        "SphereDescent.Quad.good",
+        "SphereDescent.Quad.mul",
+        "SphereDescent.Quad.w",
+        "SphereDescent.Quad.x",
+        "SphereDescent.Quad.y",
+        "SphereDescent.Quad.z"
+      ]
+    },
+    {
+      "id": "SphereDescent.Quad.mk",
+      "kind": "other",
+      "statement": "{R : Type u_1} → R → R → R → R → SphereDescent.Quad R",
+      "deps": [
+        "SphereDescent.Quad"
+      ]
+    },
+    {
+      "id": "SphereDescent.Quad.mul",
+      "kind": "def",
+      "statement": "{R : Type u_1} → [CommRing R] → SphereDescent.Quad R → SphereDescent.Quad R → SphereDescent.Quad R",
+      "deps": [
+        "SphereDescent.Quad",
+        "SphereDescent.Quad.mk",
+        "SphereDescent.Quad.w",
+        "SphereDescent.Quad.x",
+        "SphereDescent.Quad.y",
+        "SphereDescent.Quad.z"
+      ]
+    },
+    {
+      "id": "SphereDescent.Quad.nNorm",
+      "kind": "def",
+      "statement": "SphereDescent.Quad ℤ → ℕ",
+      "deps": [
+        "SphereDescent.Quad",
+        "SphereDescent.Quad.w",
+        "SphereDescent.Quad.x",
+        "SphereDescent.Quad.y",
+        "SphereDescent.Quad.z"
+      ]
+    },
+    {
+      "id": "SphereDescent.Quad.nNorm_cast",
+      "kind": "theorem",
+      "statement": "∀ (q : SphereDescent.Quad ℤ), ↑q.nNorm = q.norm",
+      "deps": [
+        "SphereDescent.Quad",
+        "SphereDescent.Quad.nNorm",
+        "SphereDescent.Quad.norm",
+        "SphereDescent.Quad.w",
+        "SphereDescent.Quad.x",
+        "SphereDescent.Quad.y",
+        "SphereDescent.Quad.z"
+      ]
+    },
+    {
+      "id": "SphereDescent.Quad.norm",
+      "kind": "def",
+      "statement": "{R : Type u_1} → [CommRing R] → SphereDescent.Quad R → R",
+      "deps": [
+        "SphereDescent.Quad",
+        "SphereDescent.Quad.w",
+        "SphereDescent.Quad.x",
+        "SphereDescent.Quad.y",
+        "SphereDescent.Quad.z"
+      ]
+    },
+    {
+      "id": "SphereDescent.Quad.norm_conj",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] (q : SphereDescent.Quad R), q.conj.norm = q.norm",
+      "deps": [
+        "SphereDescent.Quad",
+        "SphereDescent.Quad.conj",
+        "SphereDescent.Quad.norm",
+        "SphereDescent.Quad.w",
+        "SphereDescent.Quad.x",
+        "SphereDescent.Quad.y",
+        "SphereDescent.Quad.z"
+      ]
+    },
+    {
+      "id": "SphereDescent.Quad.norm_mul",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] (u q : SphereDescent.Quad R), (u.mul q).norm = u.norm * q.norm",
+      "deps": [
+        "SphereDescent.Quad",
+        "SphereDescent.Quad.mul",
+        "SphereDescent.Quad.norm",
+        "SphereDescent.Quad.w",
+        "SphereDescent.Quad.x",
+        "SphereDescent.Quad.y",
+        "SphereDescent.Quad.z"
+      ]
+    },
+    {
+      "id": "SphereDescent.Quad.norm_scale",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] (k : R) (q : SphereDescent.Quad R),\n  (SphereDescent.Quad.scale k q).norm = k ^ 2 * q.norm",
+      "deps": [
+        "SphereDescent.Quad",
+        "SphereDescent.Quad.norm",
+        "SphereDescent.Quad.scale",
+        "SphereDescent.Quad.w",
+        "SphereDescent.Quad.x",
+        "SphereDescent.Quad.y",
+        "SphereDescent.Quad.z"
+      ]
+    },
+    {
+      "id": "SphereDescent.Quad.scale",
+      "kind": "def",
+      "statement": "{R : Type u_1} → [CommRing R] → R → SphereDescent.Quad R → SphereDescent.Quad R",
+      "deps": [
+        "SphereDescent.Quad",
+        "SphereDescent.Quad.mk",
+        "SphereDescent.Quad.w",
+        "SphereDescent.Quad.x",
+        "SphereDescent.Quad.y",
+        "SphereDescent.Quad.z"
+      ]
+    },
+    {
+      "id": "SphereDescent.Quad.unit2",
+      "kind": "def",
+      "statement": "Fin 3 → SphereDescent.Quad ℤ",
+      "deps": [
+        "SphereDescent.Quad",
+        "SphereDescent.Quad.mk"
+      ]
+    },
+    {
+      "id": "SphereDescent.Quad.w",
+      "kind": "def",
+      "statement": "{R : Type u_1} → SphereDescent.Quad R → R",
+      "deps": [
+        "SphereDescent.Quad"
+      ]
+    },
+    {
+      "id": "SphereDescent.Quad.x",
+      "kind": "def",
+      "statement": "{R : Type u_1} → SphereDescent.Quad R → R",
+      "deps": [
+        "SphereDescent.Quad"
+      ]
+    },
+    {
+      "id": "SphereDescent.Quad.y",
+      "kind": "def",
+      "statement": "{R : Type u_1} → SphereDescent.Quad R → R",
+      "deps": [
+        "SphereDescent.Quad"
+      ]
+    },
+    {
+      "id": "SphereDescent.Quad.z",
+      "kind": "def",
+      "statement": "{R : Type u_1} → SphereDescent.Quad R → R",
+      "deps": [
+        "SphereDescent.Quad"
+      ]
+    },
+    {
+      "id": "SphereDescent.Quad.zeroQ",
+      "kind": "def",
+      "statement": "{R : Type u_1} → [CommRing R] → SphereDescent.Quad R",
+      "deps": [
+        "SphereDescent.Quad",
+        "SphereDescent.Quad.mk"
+      ]
+    },
+    {
+      "id": "SphereDescent.descend",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ},\n  Nat.Prime p →\n    p ≠ 2 →\n      ∀ (a b : ZMod p),\n        a ^ 2 + b ^ 2 = -1 → ∀ (m : ℕ), 0 < m → m < p → SphereDescent.rep a b m → SphereDescent.rep a b 1",
+      "deps": [
+        "SphereDescent.Quad",
+        "SphereDescent.Quad.balanced",
+        "SphereDescent.Quad.balanced_small",
+        "SphereDescent.Quad.cast",
+        "SphereDescent.Quad.cast_balanced",
+        "SphereDescent.Quad.cast_conj",
+        "SphereDescent.Quad.cast_mul",
+        "SphereDescent.Quad.cast_norm",
+        "SphereDescent.Quad.conj",
+        "SphereDescent.Quad.conj_mul",
+        "SphereDescent.Quad.exists_even_unit",
+        "SphereDescent.Quad.exists_scale_of_cast_eq_zero",
+        "SphereDescent.Quad.good",
+        "SphereDescent.Quad.mk",
+        "SphereDescent.Quad.mul",
+        "SphereDescent.Quad.nNorm",
+        "SphereDescent.Quad.nNorm_cast",
+        "SphereDescent.Quad.norm",
+        "SphereDescent.Quad.norm_conj",
+        "SphereDescent.Quad.norm_scale",
+        "SphereDescent.Quad.scale",
+        "SphereDescent.Quad.w",
+        "SphereDescent.Quad.x",
+        "SphereDescent.Quad.y",
+        "SphereDescent.Quad.z",
+        "SphereDescent.Quad.zeroQ",
+        "SphereDescent.dvd_nNorm",
+        "SphereDescent.rep",
+        "SphereDescent.step",
+        "SphereDescent.zero_norm"
+      ]
+    },
+    {
+      "id": "SphereDescent.dvd_nNorm",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (q : SphereDescent.Quad ℤ), (SphereDescent.Quad.cast n q).norm = 0 → n ∣ q.nNorm",
+      "deps": [
+        "SphereDescent.Quad",
+        "SphereDescent.Quad.cast",
+        "SphereDescent.Quad.cast_norm",
+        "SphereDescent.Quad.nNorm",
+        "SphereDescent.Quad.nNorm_cast",
+        "SphereDescent.Quad.norm"
+      ]
+    },
+    {
+      "id": "SphereDescent.initial",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ}, Nat.Prime p → p ≠ 2 → ∀ (a b : ZMod p), a ^ 2 + b ^ 2 = -1 → ∃ m, 0 < m ∧ m < p ∧ SphereDescent.rep a b m",
+      "deps": [
+        "SphereDescent.Quad",
+        "SphereDescent.Quad.cast",
+        "SphereDescent.Quad.good",
+        "SphereDescent.Quad.mk",
+        "SphereDescent.Quad.nNorm",
+        "SphereDescent.Quad.nNorm_cast",
+        "SphereDescent.Quad.norm",
+        "SphereDescent.Quad.w",
+        "SphereDescent.Quad.x",
+        "SphereDescent.Quad.y",
+        "SphereDescent.Quad.z",
+        "SphereDescent.dvd_nNorm",
+        "SphereDescent.rep"
+      ]
+    },
+    {
+      "id": "SphereDescent.instDecidableEqQuad",
+      "kind": "def",
+      "statement": "{R : Type u_1} → [DecidableEq R] → DecidableEq (SphereDescent.Quad R)",
+      "deps": [
+        "SphereDescent.Quad",
+        "SphereDescent.instDecidableEqQuad.decEq"
+      ]
+    },
+    {
+      "id": "SphereDescent.instDecidableEqQuad.decEq",
+      "kind": "def",
+      "statement": "{R : Type u_1} → [DecidableEq R] → (x x_1 : SphereDescent.Quad R) → Decidable (x = x_1)",
+      "deps": [
+        "SphereDescent.Quad",
+        "SphereDescent.Quad.mk"
+      ]
+    },
+    {
+      "id": "SphereDescent.lift_prime_norm",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ},\n  Nat.Prime p →\n    p ≠ 2 →\n      ∀ (a b : ZMod p),\n        a ^ 2 + b ^ 2 = -1 → ∃ X Y Z W, X ^ 2 + Y ^ 2 + Z ^ 2 + W ^ 2 = ↑p ∧ ↑X = a * ↑Z - b * ↑W ∧ ↑Y = b * ↑Z + a * ↑W",
+      "deps": [
+        "SphereDescent.Quad",
+        "SphereDescent.Quad.cast",
+        "SphereDescent.Quad.good",
+        "SphereDescent.Quad.norm",
+        "SphereDescent.Quad.w",
+        "SphereDescent.Quad.x",
+        "SphereDescent.Quad.y",
+        "SphereDescent.Quad.z",
+        "SphereDescent.descend",
+        "SphereDescent.initial",
+        "SphereDescent.rep"
+      ]
+    },
+    {
+      "id": "SphereDescent.rep",
+      "kind": "def",
+      "statement": "{p : ℕ} → ZMod p → ZMod p → ℕ → Prop",
+      "deps": [
+        "SphereDescent.Quad",
+        "SphereDescent.Quad.cast",
+        "SphereDescent.Quad.good",
+        "SphereDescent.Quad.norm"
+      ]
+    },
+    {
+      "id": "SphereDescent.step",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ},\n  Nat.Prime p →\n    ∀ (a b : ZMod p),\n      a ^ 2 + b ^ 2 = -1 →\n        ∀ (k r : ℕ),\n          0 < k →\n            k < p →\n              ∀ (u q : SphereDescent.Quad ℤ),\n                SphereDescent.Quad.good a b (SphereDescent.Quad.cast p q) →\n                  SphereDescent.Quad.cast k (u.mul q) = SphereDescent.Quad.zeroQ →\n                    u.norm * q.norm = ↑k ^ 2 * (↑r * ↑p) → SphereDescent.rep a b r",
+      "deps": [
+        "SphereDescent.Quad",
+        "SphereDescent.Quad.cast",
+        "SphereDescent.Quad.cast_mul",
+        "SphereDescent.Quad.cast_scale",
+        "SphereDescent.Quad.exists_scale_of_cast_eq_zero",
+        "SphereDescent.Quad.good",
+        "SphereDescent.Quad.good_mul",
+        "SphereDescent.Quad.mul",
+        "SphereDescent.Quad.norm",
+        "SphereDescent.Quad.norm_mul",
+        "SphereDescent.Quad.norm_scale",
+        "SphereDescent.Quad.scale",
+        "SphereDescent.Quad.w",
+        "SphereDescent.Quad.x",
+        "SphereDescent.Quad.y",
+        "SphereDescent.Quad.z",
+        "SphereDescent.Quad.zeroQ",
+        "SphereDescent.rep"
+      ]
+    },
+    {
+      "id": "SphereDescent.zero_norm",
+      "kind": "theorem",
+      "statement": "∀ (q : SphereDescent.Quad ℤ), q.norm = 0 → q = SphereDescent.Quad.zeroQ",
+      "deps": [
+        "SphereDescent.Quad",
+        "SphereDescent.Quad.mk",
+        "SphereDescent.Quad.norm",
+        "SphereDescent.Quad.zeroQ"
+      ]
+    },
+    {
+      "id": "SphereFiber.Quad",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "SphereFiber.coprime_parts",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ}, Nat.Prime p → ∀ {U V : ℤ}, 0 < U → 0 < V → U + V = ↑p → IsCoprime U V",
+      "deps": []
+    },
+    {
+      "id": "SphereFiber.four_rotations",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ},\n  Nat.Prime p →\n    ∀ (x y z w X Y Z W : ℤ),\n      x ^ 2 + y ^ 2 + z ^ 2 + w ^ 2 = ↑p →\n        X ^ 2 + Y ^ 2 + Z ^ 2 + W ^ 2 = ↑p →\n          x ^ 2 + y ^ 2 - z ^ 2 - w ^ 2 = X ^ 2 + Y ^ 2 - Z ^ 2 - W ^ 2 →\n            x * z + y * w = X * Z + Y * W →\n              y * z - x * w = Y * Z - X * W →\n                x * z + y * w ≠ 0 → (X, Y, Z, W) ∈ {(x, y, z, w), (-x, -y, -z, -w), (-y, x, -w, z), (y, -x, w, -z)}",
+      "deps": [
+        "SphereFiber.Quad",
+        "SphereFiber.coprime_parts"
+      ]
+    },
+    {
+      "id": "SphereFiber.hopf",
+      "kind": "def",
+      "statement": "SphereFiber.Quad → ℤ × ℤ × ℤ",
+      "deps": [
+        "SphereFiber.Quad"
+      ]
+    },
+    {
+      "id": "SphereFiber.norm",
+      "kind": "def",
+      "statement": "SphereFiber.Quad → ℤ",
+      "deps": [
+        "SphereFiber.Quad"
+      ]
+    },
+    {
+      "id": "SphereFiber.small",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ},\n  Nat.Prime p →\n    ∀ (s : Finset SphereFiber.Quad) (t : ℤ × ℤ × ℤ),\n      (∀ q ∈ s, SphereFiber.norm q = ↑p) → (∀ q ∈ s, SphereFiber.hopf q = t) → t.2.1 ≠ 0 → s.card ≤ 4",
+      "deps": [
+        "SphereFiber.Quad",
+        "SphereFiber.four_rotations",
+        "SphereFiber.hopf",
+        "SphereFiber.norm"
+      ]
+    },
+    {
+      "id": "SphereProjection.Quad",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "SphereProjection.Triple",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "SphereProjection.boundary",
+      "kind": "def",
+      "statement": "ℕ → Finset SphereProjection.Quad",
+      "deps": [
+        "SphereProjection.Quad",
+        "SphereProjection.circle",
+        "SphereProjection.placement"
+      ]
+    },
+    {
+      "id": "SphereProjection.boundary_card",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), (SphereProjection.boundary p).card ≤ 12 * (2 * p.sqrt + 1)",
+      "deps": [
+        "SphereProjection.Quad",
+        "SphereProjection.boundary",
+        "SphereProjection.circle",
+        "SphereProjection.circle_card",
+        "SphereProjection.placement"
+      ]
+    },
+    {
+      "id": "SphereProjection.boundary_mem",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ) (q : SphereProjection.Quad),\n  SphereProjection.norm q = ↑p → SphereProjection.twoZero q → q ∈ SphereProjection.boundary p",
+      "deps": [
+        "SphereProjection.Quad",
+        "SphereProjection.boundary",
+        "SphereProjection.circle",
+        "SphereProjection.circle_mem",
+        "SphereProjection.norm",
+        "SphereProjection.placement",
+        "SphereProjection.twoZero"
+      ]
+    },
+    {
+      "id": "SphereProjection.box",
+      "kind": "def",
+      "statement": "ℕ → Finset ℤ",
+      "deps": []
+    },
+    {
+      "id": "SphereProjection.box_card",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), (SphereProjection.box p).card = 2 * p.sqrt + 1",
+      "deps": [
+        "SphereProjection.box"
+      ]
+    },
+    {
+      "id": "SphereProjection.circle",
+      "kind": "def",
+      "statement": "ℕ → Finset (ℤ × ℤ)",
+      "deps": [
+        "SphereProjection.box"
+      ]
+    },
+    {
+      "id": "SphereProjection.circle_card",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), (SphereProjection.circle p).card ≤ (2 * p.sqrt + 1) * 2",
+      "deps": [
+        "SphereProjection.box",
+        "SphereProjection.box_card",
+        "SphereProjection.circle"
+      ]
+    },
+    {
+      "id": "SphereProjection.circle_mem",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} {x y : ℤ}, x ^ 2 + y ^ 2 = ↑p → (x, y) ∈ SphereProjection.circle p",
+      "deps": [
+        "SphereProjection.box",
+        "SphereProjection.circle",
+        "SphereProjection.mem_box"
+      ]
+    },
+    {
+      "id": "SphereProjection.cover",
+      "kind": "def",
+      "statement": "ℕ × ℕ × ℕ → Finset (ℤ × ℤ × ℤ)",
+      "deps": [
+        "SphereProjection.perm",
+        "SphereProjection.signs"
+      ]
+    },
+    {
+      "id": "SphereProjection.cover_card",
+      "kind": "theorem",
+      "statement": "∀ (t : ℕ × ℕ × ℕ), (SphereProjection.cover t).card ≤ 48",
+      "deps": [
+        "SphereProjection.cover",
+        "SphereProjection.perm",
+        "SphereProjection.signed",
+        "SphereProjection.signs"
+      ]
+    },
+    {
+      "id": "SphereProjection.good_cover",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ) (q : SphereProjection.Quad),\n  SphereProjection.norm q = ↑p →\n    Odd p →\n      (SphereProjection.hopf q).2.1 ≠ 0 →\n        (SphereProjection.hopf q).2.2 ≠ 0 →\n          SphereProjection.hopf q ∈ (SphereProjection.reps (p ^ 2)).biUnion SphereProjection.cover",
+      "deps": [
+        "SphereProjection.Quad",
+        "SphereProjection.Triple",
+        "SphereProjection.cover",
+        "SphereProjection.hopf",
+        "SphereProjection.norm",
+        "SphereProjection.perm",
+        "SphereProjection.reps",
+        "SphereProjection.signed",
+        "SphereProjection.signed_mem",
+        "SphereProjection.signs",
+        "SphereProjection.sort_mem"
+      ]
+    },
+    {
+      "id": "SphereProjection.hopf",
+      "kind": "def",
+      "statement": "SphereProjection.Quad → SphereProjection.Triple",
+      "deps": [
+        "SphereProjection.Quad",
+        "SphereProjection.Triple"
+      ]
+    },
+    {
+      "id": "SphereProjection.mem_box",
+      "kind": "theorem",
+      "statement": "∀ {x : ℤ} {p : ℕ}, x ^ 2 ≤ ↑p → x ∈ SphereProjection.box p",
+      "deps": [
+        "SphereProjection.box"
+      ]
+    },
+    {
+      "id": "SphereProjection.norm",
+      "kind": "def",
+      "statement": "SphereProjection.Quad → ℤ",
+      "deps": [
+        "SphereProjection.Quad"
+      ]
+    },
+    {
+      "id": "SphereProjection.perm",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → Finset (ℕ × ℕ × ℕ)",
+      "deps": []
+    },
+    {
+      "id": "SphereProjection.placement",
+      "kind": "def",
+      "statement": "Fin 6 → ℤ × ℤ → SphereProjection.Quad",
+      "deps": [
+        "SphereProjection.Quad"
+      ]
+    },
+    {
+      "id": "SphereProjection.reps",
+      "kind": "def",
+      "statement": "ℕ → Finset (ℕ × ℕ × ℕ)",
+      "deps": []
+    },
+    {
+      "id": "SphereProjection.signed",
+      "kind": "def",
+      "statement": "ℕ → Finset ℤ",
+      "deps": []
+    },
+    {
+      "id": "SphereProjection.signed_mem",
+      "kind": "theorem",
+      "statement": "∀ (x : ℤ), x ∈ SphereProjection.signed x.natAbs",
+      "deps": [
+        "SphereProjection.signed"
+      ]
+    },
+    {
+      "id": "SphereProjection.signs",
+      "kind": "def",
+      "statement": "ℕ × ℕ × ℕ → Finset (ℤ × ℤ × ℤ)",
+      "deps": [
+        "SphereProjection.signed"
+      ]
+    },
+    {
+      "id": "SphereProjection.sort_mem",
+      "kind": "theorem",
+      "statement": "∀ {x y z n : ℕ},\n  0 < x →\n    0 < y →\n      0 < z →\n        x ^ 2 + y ^ 2 + z ^ 2 = n → ∃ t ∈ SphereProjection.reps n, (x, y, z) ∈ SphereProjection.perm t.1 t.2.1 t.2.2",
+      "deps": [
+        "SphereProjection.perm",
+        "SphereProjection.reps",
+        "SphereProjection.sorted_mem"
+      ]
+    },
+    {
+      "id": "SphereProjection.sorted_mem",
+      "kind": "theorem",
+      "statement": "∀ {x y z n : ℕ}, 0 < x → 0 < y → 0 < z → x ^ 2 + y ^ 2 + z ^ 2 = n → x ≤ y → y ≤ z → (x, y, z) ∈ SphereProjection.reps n",
+      "deps": [
+        "SphereProjection.reps"
+      ]
+    },
+    {
+      "id": "SphereProjection.sphere",
+      "kind": "def",
+      "statement": "ℕ → Finset SphereProjection.Quad",
+      "deps": [
+        "SphereProjection.Quad",
+        "SphereProjection.box",
+        "SphereProjection.norm"
+      ]
+    },
+    {
+      "id": "SphereProjection.sphere_mem",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ) (q : SphereProjection.Quad), q ∈ SphereProjection.sphere p ↔ SphereProjection.norm q = ↑p",
+      "deps": [
+        "SphereProjection.Quad",
+        "SphereProjection.box",
+        "SphereProjection.mem_box",
+        "SphereProjection.norm",
+        "SphereProjection.sphere"
+      ]
+    },
+    {
+      "id": "SphereProjection.twoZero",
+      "kind": "def",
+      "statement": "SphereProjection.Quad → Prop",
+      "deps": [
+        "SphereProjection.Quad"
+      ]
+    },
+    {
+      "id": "SphereProjection.upper",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ),\n  Odd p →\n    (SphereProjection.reps (p ^ 2)).card ≤ 1 →\n      (∀ (q : SphereProjection.Quad),\n          SphereProjection.norm q = ↑p →\n            (SphereProjection.hopf q).2.1 = 0 ∨ (SphereProjection.hopf q).2.2 = 0 → SphereProjection.twoZero q) →\n        (∀ (s : Finset SphereProjection.Quad) (t : SphereProjection.Triple),\n            (∀ q ∈ s, SphereProjection.norm q = ↑p) → (∀ q ∈ s, SphereProjection.hopf q = t) → t.2.1 ≠ 0 → s.card ≤ 4) →\n          Nat.card { q // q.1 ^ 2 + q.2.1 ^ 2 + q.2.2.1 ^ 2 + q.2.2.2 ^ 2 = ↑p } ≤ 192 + 12 * (2 * p.sqrt + 1)",
+      "deps": [
+        "SphereProjection.Quad",
+        "SphereProjection.Triple",
+        "SphereProjection.boundary",
+        "SphereProjection.boundary_card",
+        "SphereProjection.boundary_mem",
+        "SphereProjection.cover",
+        "SphereProjection.cover_card",
+        "SphereProjection.good_cover",
+        "SphereProjection.hopf",
+        "SphereProjection.norm",
+        "SphereProjection.reps",
+        "SphereProjection.sphere",
+        "SphereProjection.sphere_mem",
+        "SphereProjection.twoZero"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCancelMonoid.toAddRightCancelMonoid",
+    "AddCommGroup.toAddCancelCommMonoid",
+    "AddCommGroup.toAddGroup",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommGroupWithOne.toAddGroupWithOne",
+    "AddCommMagma.toAdd",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.existsAddOfLE",
+    "AddGroup.toAddCancelMonoid",
+    "AddGroup.toSubNegMonoid",
+    "AddGroup.toSubtractionMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddGroupWithOne.toIntCast",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddRightCancelMonoid.toAddRightCancelSemigroup",
+    "AddRightCancelSemigroup.toIsRightCancelAdd",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.and",
+    "Bool.and_eq_true_iff",
+    "Bool.false",
+    "Bool.fintype",
+    "Bool.true",
+    "Bool.true_eq_false",
+    "CanLift.prf",
+    "CharP.cast_eq_zero",
+    "CharP.ofCharZero",
+    "Classical.byContradiction",
+    "Classical.choose",
+    "Classical.choose_spec",
+    "Classical.or_iff_not_imp_left",
+    "Classical.propDecidable",
+    "CommGroupWithZero",
+    "CommGroupWithZero.toDivisionCommMonoid",
+    "CommGroupWithZero.toGroupWithZero",
+    "CommMagma.toMul",
+    "CommMonoid.toMonoid",
+    "CommRing",
+    "CommRing.toCommSemiring",
+    "CommRing.toNonAssocCommRing",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemiring.toCommMonoidWithZero",
+    "CommSemiring.toNonUnitalCommSemiring",
+    "CommSemiring.toSemiring",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "Decidable.isFalse",
+    "Decidable.isTrue",
+    "Decidable.not_and_iff_not_or_not'",
+    "DecidableEq",
+    "DecidablePred",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DivInvMonoid.toDiv",
+    "DivInvOneMonoid.toInvOneClass",
+    "DivisionCommMonoid.toDivisionMonoid",
+    "DivisionMonoid.toDivInvOneMonoid",
+    "DivisionRing.toDivInvMonoid",
+    "DivisionRing.toRing",
+    "DivisionSemiring.toSemiring",
+    "Dvd.dvd",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Equiv",
+    "Equiv.subtypeEquivRight",
+    "Even",
+    "Even.neg_pow",
+    "Even.pow_nonneg",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "Fact",
+    "Fact.mk",
+    "False",
+    "False.elim",
+    "Field",
+    "Field.toCommRing",
+    "Field.toDivisionRing",
+    "Field.toSemifield",
+    "Fin",
+    "Fin.fintype",
+    "Fin.instOfNat",
+    "Fin.mk",
+    "Finite",
+    "Finite.instProd",
+    "Finite.of_fintype",
+    "Finite.of_injective",
+    "Finset",
+    "Finset.Icc",
+    "Finset.Nonempty",
+    "Finset.Subtype.fintype",
+    "Finset.biUnion",
+    "Finset.card",
+    "Finset.card_biUnion_le",
+    "Finset.card_bij",
+    "Finset.card_filter_add_card_filter_not",
+    "Finset.card_image_le",
+    "Finset.card_insert_of_notMem",
+    "Finset.card_le_card",
+    "Finset.card_le_card_of_injOn",
+    "Finset.card_le_four",
+    "Finset.card_le_six",
+    "Finset.card_le_two",
+    "Finset.card_pos",
+    "Finset.card_product",
+    "Finset.card_singleton",
+    "Finset.card_union_le",
+    "Finset.decidableNonempty",
+    "Finset.eq_empty_or_nonempty",
+    "Finset.exists_lt_card_fiber_of_mul_lt_card_of_maps_to",
+    "Finset.ext",
+    "Finset.filter",
+    "Finset.filter_congr",
+    "Finset.image",
+    "Finset.instEmptyCollection",
+    "Finset.instInsert",
+    "Finset.instPartialOrder",
+    "Finset.instSProd",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.instUnion",
+    "Finset.mem_Icc",
+    "Finset.mem_biUnion",
+    "Finset.mem_filter",
+    "Finset.mem_image",
+    "Finset.mem_insert._simp_1",
+    "Finset.mem_product",
+    "Finset.mem_singleton._simp_1",
+    "Finset.mem_union_left",
+    "Finset.mem_union_right",
+    "Finset.mem_univ",
+    "Finset.not_nonempty_iff_eq_empty",
+    "Finset.one_lt_card",
+    "Finset.sum",
+    "Finset.sum_const",
+    "Finset.sum_le_sum",
+    "Finset.univ",
+    "Fintype.card",
+    "Fintype.card_coe",
+    "Fintype.card_fin",
+    "Fintype.card_subtype",
+    "Fintype.complete",
+    "Fintype.decidableForallFintype",
+    "Fintype.elems",
+    "Function.Injective",
+    "Function.Injective.injOn",
+    "Function.LeftInverse.injective",
+    "GCDMonoid.gcd",
+    "GCDMonoid.gcd_dvd_left",
+    "GCDMonoid.gcd_dvd_right",
+    "GT.gt",
+    "GroupWithZero",
+    "GroupWithZero.toDivInvMonoid",
+    "GroupWithZero.toMonoidWithZero",
+    "GroupWithZero.toNontrivial",
+    "HAdd.hAdd",
+    "HDiv.hDiv",
+    "HEq",
+    "HEq.refl",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSub.hSub",
+    "HasDistribNeg.toInvolutiveNeg",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.of_eq",
+    "Iff.symm",
+    "Insert.insert",
+    "Int",
+    "Int.add_one_le_iff",
+    "Int.add_one_le_of_lt",
+    "Int.card_Icc",
+    "Int.cast",
+    "Int.cast_abs",
+    "Int.cast_add",
+    "Int.cast_mul",
+    "Int.cast_natCast",
+    "Int.cast_neg",
+    "Int.cast_ofNat",
+    "Int.cast_one",
+    "Int.cast_pow",
+    "Int.cast_sub",
+    "Int.cast_zero",
+    "Int.decLe",
+    "Int.decLt",
+    "Int.emod_def",
+    "Int.euclideanDomain",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddCommSemigroup",
+    "Int.instAddGroup",
+    "Int.instAddLeftMono",
+    "Int.instAddMonoid",
+    "Int.instCharZero",
+    "Int.instCommRing",
+    "Int.instCommSemiring",
+    "Int.instConditionallyCompleteLinearOrder",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instDvd",
+    "Int.instGCDMonoid",
+    "Int.instIsCancelMulZero",
+    "Int.instIsOrderedAddMonoid",
+    "Int.instIsStrictOrderedRing",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instLinearOrder",
+    "Int.instLocallyFiniteOrder",
+    "Int.instMax",
+    "Int.instMod",
+    "Int.instMonoid",
+    "Int.instMul",
+    "Int.instNeZeroOfNatOfNat",
+    "Int.instNegInt",
+    "Int.instNontrivial",
+    "Int.instNormMulClass",
+    "Int.instNormedCommRing",
+    "Int.instRing",
+    "Int.instSemiring",
+    "Int.instStarOrderedRing",
+    "Int.instStarRing",
+    "Int.instSub",
+    "Int.instZeroLEOneClass",
+    "Int.le_of_dvd",
+    "Int.le_self_sq",
+    "Int.le_sub_one_of_not_le",
+    "Int.lt_mul_ediv_self_add",
+    "Int.lt_of_sum_four_squares_eq_mul",
+    "Int.lt_or_gt_of_ne",
+    "Int.max_def",
+    "Int.mul_ediv_cancel'",
+    "Int.mul_ediv_self_le",
+    "Int.natAbs",
+    "Int.natAbs_mul",
+    "Int.natAbs_of_isUnit",
+    "Int.natAbs_of_nonneg",
+    "Int.natAbs_pos",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_emod",
+    "Int.natCast_mul",
+    "Int.natCast_natAbs",
+    "Int.natCast_nonneg",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.ofNat_dvd._simp_1",
+    "Int.ofNat_inj._simp_2",
+    "Int.ofNat_le._simp_2",
+    "Int.ofNat_lt._simp_2",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "Int.toNat",
+    "Int.toNat_eq_max",
+    "Inv.inv",
+    "InvOneClass.toInv",
+    "InvOneClass.toOne",
+    "InvolutiveNeg.toNeg",
+    "IsCancelMulZero.toIsLeftCancelMulZero",
+    "IsCancelMulZero.toIsRightCancelMulZero",
+    "IsCoprime",
+    "IsCoprime.dvd_of_dvd_mul_left",
+    "IsDomain.toIsCancelMulZero",
+    "IsDomain.to_noZeroDivisors",
+    "IsFormallyReal.instIsReduced",
+    "IsFormallyReal.instOfIsStrictOrderedRing",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsOrderedRing.toMulPosMono",
+    "IsOrderedRing.toPosMulMono",
+    "IsRightCancelAdd.addRightReflectLE_of_addRightReflectLT",
+    "IsStrictOrderedRing.toIsOrderedRing",
+    "IsStrictOrderedRing.toMulPosStrictMono",
+    "IsUnit",
+    "LE.le",
+    "LE.le.trans",
+    "LE.le.trans_lt",
+    "LT.lt",
+    "LT.lt.le",
+    "LT.lt.ne",
+    "LT.lt.ne'",
+    "LT.lt.not_ge",
+    "LT.lt.trans",
+    "Lattice.toSemilatticeInf",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.and_or_not_and_not_of_iff",
+    "Lean.Omega.Decidable.or_not_not_of_not_and",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.lt_of_not_le",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.neg_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_mul_nonneg",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instNeg",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.neg_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.ite_disjunction",
+    "Lean.Omega.tidy_sat",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "List",
+    "List.Mem",
+    "List.Mem.casesOn",
+    "List.Mem.head",
+    "List.Mem.tail",
+    "List.below",
+    "List.brecOn",
+    "List.casesOn",
+    "List.cons",
+    "List.cons.noConfusion",
+    "List.ctorIdx",
+    "List.decidableBAll",
+    "List.finRange",
+    "List.length",
+    "List.nil",
+    "List.rec",
+    "LocallyFiniteOrder",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.raw_refl",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit0",
+    "Mathlib.Meta.NormNum.IsNatPowT.run",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.instAtLeastTwo",
+    "Mathlib.Meta.NormNum.intPow_negOfNat_bit0",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isInt_pow",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_eq_false",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_natMod",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.NormNum.isNat_pow",
+    "Mathlib.Meta.NormNum.one_natPow",
+    "Mathlib.Meta.NormNum.zero_natPow",
+    "Mathlib.Meta.Positivity.pos_of_isNat",
+    "Mathlib.Tactic.FieldSimp.NF.atom_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.cons",
+    "Mathlib.Tactic.FieldSimp.NF.cons_eq_div_of_eq_div",
+    "Mathlib.Tactic.FieldSimp.NF.cons_ne_zero",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval₁",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval₂",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval₃",
+    "Mathlib.Tactic.FieldSimp.NF.eval",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_mul_eval",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_mul_eval_cons_neg",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_of_pow_eq_zero",
+    "Mathlib.Tactic.FieldSimp.NF.eval_mul_eval_cons",
+    "Mathlib.Tactic.FieldSimp.NF.eval_mul_eval_cons_zero",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₃",
+    "Mathlib.Tactic.FieldSimp.NF.one_div_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.one_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.pow_eq_eval",
+    "Mathlib.Tactic.FieldSimp.eq_div_of_eq_one_of_subst",
+    "Mathlib.Tactic.FieldSimp.eq_eq_cancel_eq",
+    "Mathlib.Tactic.FieldSimp.eq_mul_of_eq_eq_eq_mul",
+    "Mathlib.Tactic.FieldSimp.subst_add",
+    "Mathlib.Tactic.FieldSimp.subst_sub",
+    "Mathlib.Tactic.FieldSimp.zpow'",
+    "Mathlib.Tactic.FieldSimp.zpow'_ofNat",
+    "Mathlib.Tactic.FieldSimp.zpow'_one",
+    "Mathlib.Tactic.IntervalCases.of_le_left",
+    "Mathlib.Tactic.IntervalCases.of_le_right",
+    "Mathlib.Tactic.IntervalCases.of_lt_right",
+    "Mathlib.Tactic.Linarith.add_lt_of_neg_of_le",
+    "Mathlib.Tactic.Linarith.eq_of_not_lt_of_not_gt",
+    "Mathlib.Tactic.Linarith.lt_irrefl",
+    "Mathlib.Tactic.Linarith.lt_of_lt_of_eq",
+    "Mathlib.Tactic.Linarith.mul_eq",
+    "Mathlib.Tactic.Linarith.mul_neg",
+    "Mathlib.Tactic.Linarith.mul_nonpos",
+    "Mathlib.Tactic.Linarith.sub_nonpos_of_le",
+    "Mathlib.Tactic.Linarith.zero_lt_one",
+    "Mathlib.Tactic.LinearCombination.add_eq_eq",
+    "Mathlib.Tactic.LinearCombination.eq_of_eq",
+    "Mathlib.Tactic.LinearCombination.eq_rearrange",
+    "Mathlib.Tactic.LinearCombination.mul_const_eq",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.atom_pf'",
+    "Mathlib.Tactic.Ring.Common.coeff_one",
+    "Mathlib.Tactic.Ring.Common.div_congr",
+    "Mathlib.Tactic.Ring.Common.div_pf",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_bit0",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_nat",
+    "Mathlib.Tactic.Ring.Common.pow_one",
+    "Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat",
+    "Mathlib.Tactic.Ring.Common.pow_prod_atom",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Matrix.vecCons",
+    "Matrix.vecEmpty",
+    "Max.max",
+    "Membership.mem",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MonoidWithZero.toMonoid",
+    "MonoidWithZero.toMulZeroOneClass",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulPosStrictMono.toMulPosReflectLE",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toMul",
+    "MulZeroClass.toZero",
+    "MulZeroClass.zero_mul",
+    "MulZeroOneClass.toMulOneClass",
+    "MulZeroOneClass.toMulZeroClass",
+    "NPow.toPow",
+    "Nat",
+    "Nat.Coprime",
+    "Nat.Coprime.isCoprime",
+    "Nat.Prime",
+    "Nat.Prime.coprime_iff_not_dvd",
+    "Nat.Prime.eq_one_or_self_of_dvd",
+    "Nat.Prime.ne_zero",
+    "Nat.Prime.odd_of_ne_two",
+    "Nat.Prime.one_lt",
+    "Nat.Prime.one_lt'",
+    "Nat.Prime.pos",
+    "Nat.Prime.two_le",
+    "Nat.add_mod",
+    "Nat.below",
+    "Nat.ble",
+    "Nat.brecOn",
+    "Nat.card",
+    "Nat.card_congr",
+    "Nat.card_eq_fintype_card",
+    "Nat.card_le_card_of_injective",
+    "Nat.casesAuxOn",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_add._simp_1",
+    "Nat.cast_inj._simp_1",
+    "Nat.cast_le._simp_1",
+    "Nat.cast_lt._simp_1",
+    "Nat.cast_mul",
+    "Nat.cast_mul._simp_1",
+    "Nat.cast_natAbs",
+    "Nat.cast_one",
+    "Nat.cast_pos'",
+    "Nat.cast_pow",
+    "Nat.cast_pow._simp_1",
+    "Nat.cast_zero",
+    "Nat.coprime_comm",
+    "Nat.coprime_self_add_right",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableExistsFin",
+    "Nat.decidablePrime",
+    "Nat.decidable_dvd",
+    "Nat.emod_pos_of_not_dvd",
+    "Nat.eq_of_mul_eq_mul_left",
+    "Nat.exists_eq_two_pow_mul_odd",
+    "Nat.exists_prime_and_dvd",
+    "Nat.fact_prime_two",
+    "Nat.ge_of_not_lt",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCharZero",
+    "Nat.instCommMonoid",
+    "Nat.instCommSemigroup",
+    "Nat.instCommSemiring",
+    "Nat.instDecidablePredOdd",
+    "Nat.instDiv",
+    "Nat.instDvd",
+    "Nat.instIsCancelMulZero",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instIsStrictOrderedRing",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instLocallyFiniteOrder",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMonoidWithZero",
+    "Nat.instMulLeftMono",
+    "Nat.instMulOneClass",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNoMaxOrder",
+    "Nat.instNontrivial",
+    "Nat.instOne",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemigroup",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.instSuccAddOrder",
+    "Nat.instTransLe",
+    "Nat.le_of_lt",
+    "Nat.le_of_not_lt",
+    "Nat.le_refl",
+    "Nat.le_self_pow",
+    "Nat.le_sqrt",
+    "Nat.le_sqrt'",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.mod_lt",
+    "Nat.mul_add",
+    "Nat.mul_comm",
+    "Nat.mul_div_lt_iff_not_dvd",
+    "Nat.mul_le_mul",
+    "Nat.mul_le_mul_left",
+    "Nat.mul_le_mul_right",
+    "Nat.mul_mod_right",
+    "Nat.mul_pos",
+    "Nat.mul_self_lt_mul_self",
+    "Nat.mul_zero",
+    "Nat.not_dvd_of_pos_of_lt",
+    "Nat.not_odd_zero._simp_1",
+    "Nat.not_prime_of_mul_eq",
+    "Nat.ofNat_pos._simp_1",
+    "Nat.pow_mod",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.sqrt",
+    "Nat.sqrt_le",
+    "Nat.sqrt_pos",
+    "Nat.strong_induction_on",
+    "Nat.succ",
+    "Nat.zero_le",
+    "Ne",
+    "Ne.eq_1",
+    "Ne.symm",
+    "NeZero",
+    "NeZero.mk",
+    "NeZero.of_gt'",
+    "NeZero.one",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocCommRing.toNonAssocRing",
+    "NonAssocRing.toAddCommGroupWithOne",
+    "NonAssocRing.toNonUnitalNonAssocRing",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalCommRing.toNonUnitalCommSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalCommSemiring.toNonUnitalNonAssocCommSemiring",
+    "NonUnitalCommSemiring.toNonUnitalSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocCommSemiring.toCommMagma",
+    "NonUnitalNonAssocRing.toHasDistribNeg",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "NonUnitalSemiring.toSemigroupWithZero",
+    "NormMulClass.toNoZeroDivisors",
+    "NormedCommRing.toNormedRing",
+    "Not",
+    "Not.intro",
+    "OMA.S_oeis_a152829.r",
+    "Odd",
+    "Odd._proof_1",
+    "Odd.not_two_dvd_nat",
+    "Odd.of_dvd_nat",
+    "OfNat.ofNat",
+    "OfNat.ofNat_ne_zero._simp_1",
+    "One.toOfNat1",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "Order.lt_add_one_iff._simp_1",
+    "PartialOrder",
+    "PartialOrder.toPreorder",
+    "Preorder",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.casesOn",
+    "Prod.ext",
+    "Prod.ext_iff",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.mk.injEq",
+    "Prod.snd",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "SProd.sprod",
+    "Semifield.toCommGroupWithZero",
+    "Semifield.toCommSemiring",
+    "Semifield.toDivisionSemiring",
+    "Semigroup.toMul",
+    "SemigroupWithZero.toSemigroup",
+    "SemilatticeInf.toPartialOrder",
+    "Semiring",
+    "Semiring.toMonoid",
+    "Semiring.toMonoidWithZero",
+    "Semiring.toNonAssocSemiring",
+    "Set",
+    "Set.InjOn",
+    "Set.MapsTo",
+    "Set.ext",
+    "Set.instInsert",
+    "Set.instMembership",
+    "Set.instSingletonSet",
+    "Set.instUnion",
+    "Set.mem_insert_iff",
+    "Set.mem_singleton_iff",
+    "Set.mem_union",
+    "Set.ofPred",
+    "SetLike.coe",
+    "SetLike.instMembership",
+    "Singleton.singleton",
+    "StarOrderedRing.toExistsAddOfLE",
+    "StarOrderedRing.toIsOrderedRing",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toNeg",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Subtype",
+    "Subtype.casesOn",
+    "Subtype.ext",
+    "Subtype.ext_iff",
+    "Subtype.fintype",
+    "Subtype.mk",
+    "Subtype.property",
+    "Subtype.val",
+    "Trans.trans",
+    "True",
+    "True.intro",
+    "Union.union",
+    "Unit",
+    "Unit.unit",
+    "ZMod",
+    "ZMod.card",
+    "ZMod.charP",
+    "ZMod.coe_valMinAbs",
+    "ZMod.commRing",
+    "ZMod.decidableEq",
+    "ZMod.fintype",
+    "ZMod.instField",
+    "ZMod.instIsDomain",
+    "ZMod.intCast_zmod_eq_zero_iff_dvd",
+    "ZMod.natAbs_valMinAbs_le",
+    "ZMod.natCast_eq_zero_iff",
+    "ZMod.sq_add_sq",
+    "ZMod.valMinAbs",
+    "Zero",
+    "Zero.toOfNat0",
+    "abs",
+    "abs_le",
+    "abs_of_nonneg",
+    "abs_of_nonpos",
+    "addRightReflectLE_of_addLeftReflectLE",
+    "add_left_cancel",
+    "add_nonneg",
+    "add_pos'",
+    "add_pos_of_pos_of_nonneg",
+    "add_zero",
+    "and_self",
+    "and_true",
+    "cast",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "congr_arg",
+    "congr_arg₂",
+    "contravariant_lt_of_covariant_le",
+    "contravariant_swap_add_of_contravariant_add",
+    "covariant_swap_add_of_covariant_add",
+    "covariant_swap_mul_of_covariant_mul",
+    "decide_eq_decide._simp_1",
+    "dite",
+    "div_one",
+    "dvd_mul_of_dvd_right",
+    "eq_false",
+    "eq_of_heq",
+    "eq_self",
+    "eq_true",
+    "euler_four_squares",
+    "even_two._simp_1",
+    "even_two_mul",
+    "false_or",
+    "forall_prop_decidable",
+    "gcd_ne_zero_of_right",
+    "heq_of_eq",
+    "id",
+    "inferInstance",
+    "instAddNat",
+    "instCanLiftIntNatCastLeOfNat",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqNat",
+    "instDecidableEqProd",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instFintypeProd",
+    "instHAdd",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSub",
+    "instIsCancelMulZero",
+    "instIsRightCancelAddOfAddRightReflectLE",
+    "instLENat",
+    "instLTNat",
+    "instLatticeInt",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instNatPowNat",
+    "instNeZeroNatHAdd_1",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instPowNat",
+    "instSubNat",
+    "instTransEq",
+    "instTransEq_1",
+    "isCoprime_div_gcd_div_gcd",
+    "isReduced_of_noZeroDivisors",
+    "isUnit_one._simp_2",
+    "ite",
+    "le_antisymm",
+    "le_of_le_of_eq",
+    "le_of_lt",
+    "le_of_not_gt",
+    "le_rfl",
+    "le_total",
+    "lt_of_le_of_ne",
+    "lt_of_le_of_ne'",
+    "lt_of_lt_of_le",
+    "lt_of_not_ge",
+    "mul_comm",
+    "mul_dvd_mul_left",
+    "mul_eq_mul_left_iff._simp_1",
+    "mul_eq_zero._simp_1",
+    "mul_le_iff_le_one_left._simp_1",
+    "mul_le_mul'",
+    "mul_left_cancel₀",
+    "mul_nonneg",
+    "mul_nonneg_of_nonpos_of_nonpos",
+    "mul_one",
+    "mul_pow",
+    "mul_right_cancel₀",
+    "neg_add_cancel",
+    "neg_eq_zero",
+    "neg_eq_zero._simp_1",
+    "neg_inj._simp_1",
+    "neg_mul",
+    "neg_neg",
+    "neg_neg_of_pos",
+    "noConfusion_of_Nat",
+    "not_false_eq_true",
+    "not_le._simp_1",
+    "not_lt._simp_1",
+    "not_lt_zero._simp_1",
+    "not_or",
+    "not_or._simp_2",
+    "not_true_eq_false",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_mul",
+    "one_ne_zero",
+    "one_pow",
+    "or_false",
+    "or_true",
+    "pow_add",
+    "pow_ne_zero",
+    "pow_succ",
+    "pow_zero",
+    "propext",
+    "rfl",
+    "semigroupDvd",
+    "sq_abs",
+    "sq_eq_sq_iff_eq_or_eq_neg",
+    "sq_nonneg",
+    "sq_pos_of_ne_zero",
+    "sub_add_cancel",
+    "sub_eq_zero_of_eq",
+    "sub_neg_eq_add",
+    "sub_zero",
+    "true_and",
+    "true_or",
+    "zero_add",
+    "zero_le._simp_1",
+    "zero_pow",
+    "zero_sub"
+  ]
+}
