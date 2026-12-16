@@ -1,0 +1,1107 @@
+{
+  "proofId": "oeis-a118372",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.disproof",
+  "nodes": [
+    {
+      "id": "OMA.GranvilleCounterexample.block",
+      "kind": "def",
+      "statement": "ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.certifyPrime",
+      "kind": "theorem",
+      "statement": "∀ (n base fuel : ℕ) (factors : List (ℕ × ℕ)),\n  1 < n →\n    n < 2 ^ fuel →\n      (List.map (fun pe => pe.1 ^ pe.2) factors).prod = n - 1 →\n        (∀ pe ∈ factors, Nat.Prime pe.1) →\n          OMA.GranvilleCounterexample.modPower n fuel (n - 1) base 1 = 1 →\n            (∀ pe ∈ factors,\n                OMA.GranvilleCounterexample.modPower n fuel ((n - 1) / pe.1) base 1 < n ∧\n                  OMA.GranvilleCounterexample.modPower n fuel ((n - 1) / pe.1) base 1 ≠ 1) →\n              Nat.Prime n",
+      "deps": [
+        "OMA.GranvilleCounterexample.modPower",
+        "OMA.GranvilleCounterexample.modPower_spec"
+      ]
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.descend",
+      "kind": "theorem",
+      "statement": "∀ {n p : ℕ},\n  0 < n →\n    Nat.Prime p →\n      (ArithmeticFunction.sigma 1) n < p → OMA.S_oeis_a118372.IsZumkeller (n * p) → OMA.S_oeis_a118372.IsZumkeller n",
+      "deps": [
+        "OMA.GranvilleCounterexample.smallPart"
+      ]
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.dyadic_member",
+      "kind": "theorem",
+      "statement": "∀ (a : ℕ), OMA.S_oeis_a118372.inS (2 ^ a) = true",
+      "deps": [
+        "OMA.GranvilleCounterexample.dyadic_sum",
+        "OMA.GranvilleCounterexample.membership"
+      ]
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.dyadic_sum",
+      "kind": "theorem",
+      "statement": "∀ (a : ℕ), ∑ j ∈ Finset.range a, 2 ^ j + 1 = 2 ^ a",
+      "deps": []
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.even_total",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ}, OMA.S_oeis_a118372.IsZumkeller n → Even ((ArithmeticFunction.sigma 1) n)",
+      "deps": []
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.granvilleState",
+      "kind": "def",
+      "statement": "ℕ → ℕ × ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.granvilleState_spec",
+      "kind": "theorem",
+      "statement": "∀ (a : ℕ), OMA.GranvilleCounterexample.granvilleState a = (2 ^ a, OMA.S_oeis_a118372.sSum (2 ^ a * 127))",
+      "deps": [
+        "OMA.GranvilleCounterexample.granvilleState",
+        "OMA.GranvilleCounterexample.mixed_sum_succ"
+      ]
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.granville_total",
+      "kind": "theorem",
+      "statement": "∀ (a : ℕ), OMA.S_oeis_a118372.sSum (2 ^ a * 127) = (OMA.GranvilleCounterexample.granvilleState a).2",
+      "deps": [
+        "OMA.GranvilleCounterexample.granvilleState",
+        "OMA.GranvilleCounterexample.granvilleState_spec"
+      ]
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.granville_witness",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a118372.IsSPerfect (2 ^ 888 * 127)",
+      "deps": [
+        "OMA.GranvilleCounterexample.granvilleState",
+        "OMA.GranvilleCounterexample.granville_total"
+      ]
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.half_divisor_sum",
+      "kind": "theorem",
+      "statement": "∀ (a : ℕ), (∑ d ∈ (2 ^ a * 127).divisors, d) / 2 = 64 * (2 ^ (a + 1) - 1)",
+      "deps": [
+        "OMA.GranvilleCounterexample.dyadic_sum",
+        "OMA.GranvilleCounterexample.sigma_prime"
+      ]
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.largePrime",
+      "kind": "theorem",
+      "statement": "Nat.Prime\n  1504004909926131633188840257128563607541163140104723054723183378190537555932072058265677602337213984792802468007992843498623739068694344880627731976582462714986041644019253711037305513830373917224858668705029882514901678735617",
+      "deps": [
+        "OMA.GranvilleCounterexample.certifyPrime",
+        "OMA.GranvilleCounterexample.modPower",
+        "OMA.GranvilleCounterexample.prime37",
+        "OMA.GranvilleCounterexample.prime39",
+        "OMA.GranvilleCounterexample.prime42"
+      ]
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.membership",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ}, 0 < n → OMA.S_oeis_a118372.inS n = decide (OMA.S_oeis_a118372.sSum n ≤ n)",
+      "deps": []
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.middlePrime",
+      "kind": "def",
+      "statement": "ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.middle_prime",
+      "kind": "theorem",
+      "statement": "Nat.Prime OMA.GranvilleCounterexample.middlePrime",
+      "deps": [
+        "OMA.GranvilleCounterexample.middlePrime"
+      ]
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.mixed_factors",
+      "kind": "theorem",
+      "statement": "∀ {a d : ℕ}, d ∣ 2 ^ a * 127 → ∃ i ≤ a, d = 2 ^ i ∨ d = 2 ^ i * 127",
+      "deps": []
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.mixed_successor",
+      "kind": "theorem",
+      "statement": "∀ (a : ℕ), (2 ^ (a + 1) * 127).properDivisors = insert (2 ^ (a + 1)) (insert (2 ^ a * 127) (2 ^ a * 127).properDivisors)",
+      "deps": [
+        "OMA.GranvilleCounterexample.mixed_factors"
+      ]
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.mixed_sum_succ",
+      "kind": "theorem",
+      "statement": "∀ (a : ℕ),\n  OMA.S_oeis_a118372.sSum (2 ^ (a + 1) * 127) =\n    OMA.S_oeis_a118372.sSum (2 ^ a * 127) + 2 ^ (a + 1) +\n      if OMA.S_oeis_a118372.sSum (2 ^ a * 127) ≤ 2 ^ a * 127 then 2 ^ a * 127 else 0",
+      "deps": [
+        "OMA.GranvilleCounterexample.dyadic_member",
+        "OMA.GranvilleCounterexample.membership",
+        "OMA.GranvilleCounterexample.mixed_successor"
+      ]
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.modPower",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.modPower_spec",
+      "kind": "theorem",
+      "statement": "∀ (n fuel e a acc : ℕ), e < 2 ^ fuel → ↑(OMA.GranvilleCounterexample.modPower n fuel e a acc) = ↑acc * ↑a ^ e",
+      "deps": [
+        "OMA.GranvilleCounterexample.modPower"
+      ]
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.outerPrime",
+      "kind": "def",
+      "statement": "ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.outer_prime",
+      "kind": "theorem",
+      "statement": "Nat.Prime OMA.GranvilleCounterexample.outerPrime",
+      "deps": [
+        "OMA.GranvilleCounterexample.largePrime",
+        "OMA.GranvilleCounterexample.outerPrime"
+      ]
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.output_unbalanced",
+      "kind": "theorem",
+      "statement": "¬OMA.S_oeis_a118372.IsZumkeller\n    (OMA.GranvilleCounterexample.block * OMA.GranvilleCounterexample.middlePrime *\n      OMA.GranvilleCounterexample.outerPrime)",
+      "deps": [
+        "OMA.GranvilleCounterexample.block",
+        "OMA.GranvilleCounterexample.middlePrime",
+        "OMA.GranvilleCounterexample.middle_prime",
+        "OMA.GranvilleCounterexample.outerPrime",
+        "OMA.GranvilleCounterexample.outer_prime",
+        "OMA.GranvilleCounterexample.sigma_block",
+        "OMA.GranvilleCounterexample.unbalanced_of_gaps"
+      ]
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.output_value",
+      "kind": "theorem",
+      "statement": "(∑ d ∈ (2 ^ 888 * 127).divisors, d) / 2 =\n  OMA.GranvilleCounterexample.block * OMA.GranvilleCounterexample.middlePrime * OMA.GranvilleCounterexample.outerPrime",
+      "deps": [
+        "OMA.GranvilleCounterexample.block",
+        "OMA.GranvilleCounterexample.half_divisor_sum",
+        "OMA.GranvilleCounterexample.middlePrime",
+        "OMA.GranvilleCounterexample.outerPrime"
+      ]
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.prime1",
+      "kind": "theorem",
+      "statement": "Nat.Prime 55619",
+      "deps": [
+        "OMA.GranvilleCounterexample.certifyPrime",
+        "OMA.GranvilleCounterexample.modPower"
+      ]
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.prime10",
+      "kind": "theorem",
+      "statement": "Nat.Prime 516991",
+      "deps": [
+        "OMA.GranvilleCounterexample.certifyPrime",
+        "OMA.GranvilleCounterexample.modPower"
+      ]
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.prime11",
+      "kind": "theorem",
+      "statement": "Nat.Prime 916837",
+      "deps": [
+        "OMA.GranvilleCounterexample.certifyPrime",
+        "OMA.GranvilleCounterexample.modPower",
+        "OMA.GranvilleCounterexample.prime4"
+      ]
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.prime12",
+      "kind": "theorem",
+      "statement": "Nat.Prime 1181561",
+      "deps": [
+        "OMA.GranvilleCounterexample.certifyPrime",
+        "OMA.GranvilleCounterexample.modPower"
+      ]
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.prime13",
+      "kind": "theorem",
+      "statement": "Nat.Prime 1286093",
+      "deps": [
+        "OMA.GranvilleCounterexample.certifyPrime",
+        "OMA.GranvilleCounterexample.modPower"
+      ]
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.prime14",
+      "kind": "theorem",
+      "statement": "Nat.Prime 1381517",
+      "deps": [
+        "OMA.GranvilleCounterexample.certifyPrime",
+        "OMA.GranvilleCounterexample.modPower",
+        "OMA.GranvilleCounterexample.prime7"
+      ]
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.prime15",
+      "kind": "theorem",
+      "statement": "Nat.Prime 1806023",
+      "deps": [
+        "OMA.GranvilleCounterexample.certifyPrime",
+        "OMA.GranvilleCounterexample.modPower"
+      ]
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.prime16",
+      "kind": "theorem",
+      "statement": "Nat.Prime 2831221",
+      "deps": [
+        "OMA.GranvilleCounterexample.certifyPrime",
+        "OMA.GranvilleCounterexample.modPower"
+      ]
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.prime17",
+      "kind": "theorem",
+      "statement": "Nat.Prime 7716559",
+      "deps": [
+        "OMA.GranvilleCounterexample.certifyPrime",
+        "OMA.GranvilleCounterexample.modPower",
+        "OMA.GranvilleCounterexample.prime13"
+      ]
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.prime18",
+      "kind": "theorem",
+      "statement": "Nat.Prime 9347497",
+      "deps": [
+        "OMA.GranvilleCounterexample.certifyPrime",
+        "OMA.GranvilleCounterexample.modPower",
+        "OMA.GranvilleCounterexample.prime8"
+      ]
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.prime19",
+      "kind": "theorem",
+      "statement": "Nat.Prime 15731929",
+      "deps": [
+        "OMA.GranvilleCounterexample.certifyPrime",
+        "OMA.GranvilleCounterexample.modPower"
+      ]
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.prime2",
+      "kind": "theorem",
+      "statement": "Nat.Prime 62791",
+      "deps": [
+        "OMA.GranvilleCounterexample.certifyPrime",
+        "OMA.GranvilleCounterexample.modPower"
+      ]
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.prime20",
+      "kind": "theorem",
+      "statement": "Nat.Prime 23515589",
+      "deps": [
+        "OMA.GranvilleCounterexample.certifyPrime",
+        "OMA.GranvilleCounterexample.modPower"
+      ]
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.prime21",
+      "kind": "theorem",
+      "statement": "Nat.Prime 57857333",
+      "deps": [
+        "OMA.GranvilleCounterexample.certifyPrime",
+        "OMA.GranvilleCounterexample.modPower"
+      ]
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.prime22",
+      "kind": "theorem",
+      "statement": "Nat.Prime 243629081",
+      "deps": [
+        "OMA.GranvilleCounterexample.certifyPrime",
+        "OMA.GranvilleCounterexample.modPower",
+        "OMA.GranvilleCounterexample.prime2"
+      ]
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.prime23",
+      "kind": "theorem",
+      "statement": "Nat.Prime 281417441",
+      "deps": [
+        "OMA.GranvilleCounterexample.certifyPrime",
+        "OMA.GranvilleCounterexample.modPower"
+      ]
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.prime24",
+      "kind": "theorem",
+      "statement": "Nat.Prime 2311709441",
+      "deps": [
+        "OMA.GranvilleCounterexample.certifyPrime",
+        "OMA.GranvilleCounterexample.modPower",
+        "OMA.GranvilleCounterexample.prime15"
+      ]
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.prime25",
+      "kind": "theorem",
+      "statement": "Nat.Prime 4540852709",
+      "deps": [
+        "OMA.GranvilleCounterexample.certifyPrime",
+        "OMA.GranvilleCounterexample.modPower"
+      ]
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.prime26",
+      "kind": "theorem",
+      "statement": "Nat.Prime 8840021321",
+      "deps": [
+        "OMA.GranvilleCounterexample.certifyPrime",
+        "OMA.GranvilleCounterexample.modPower"
+      ]
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.prime27",
+      "kind": "theorem",
+      "statement": "Nat.Prime 210839312459",
+      "deps": [
+        "OMA.GranvilleCounterexample.certifyPrime",
+        "OMA.GranvilleCounterexample.modPower",
+        "OMA.GranvilleCounterexample.prime19"
+      ]
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.prime28",
+      "kind": "theorem",
+      "statement": "Nat.Prime 225904387361",
+      "deps": [
+        "OMA.GranvilleCounterexample.certifyPrime",
+        "OMA.GranvilleCounterexample.modPower",
+        "OMA.GranvilleCounterexample.prime10"
+      ]
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.prime29",
+      "kind": "theorem",
+      "statement": "Nat.Prime 1557672615361",
+      "deps": [
+        "OMA.GranvilleCounterexample.certifyPrime",
+        "OMA.GranvilleCounterexample.modPower",
+        "OMA.GranvilleCounterexample.prime20"
+      ]
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.prime3",
+      "kind": "theorem",
+      "statement": "Nat.Prime 70123",
+      "deps": [
+        "OMA.GranvilleCounterexample.certifyPrime",
+        "OMA.GranvilleCounterexample.modPower"
+      ]
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.prime30",
+      "kind": "theorem",
+      "statement": "Nat.Prime 2711683196987",
+      "deps": [
+        "OMA.GranvilleCounterexample.certifyPrime",
+        "OMA.GranvilleCounterexample.modPower",
+        "OMA.GranvilleCounterexample.prime3"
+      ]
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.prime31",
+      "kind": "theorem",
+      "statement": "Nat.Prime 8011893873443",
+      "deps": [
+        "OMA.GranvilleCounterexample.certifyPrime",
+        "OMA.GranvilleCounterexample.modPower",
+        "OMA.GranvilleCounterexample.prime27"
+      ]
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.prime32",
+      "kind": "theorem",
+      "statement": "Nat.Prime 16023787746887",
+      "deps": [
+        "OMA.GranvilleCounterexample.certifyPrime",
+        "OMA.GranvilleCounterexample.modPower",
+        "OMA.GranvilleCounterexample.prime31"
+      ]
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.prime33",
+      "kind": "theorem",
+      "statement": "Nat.Prime 23884581944413",
+      "deps": [
+        "OMA.GranvilleCounterexample.certifyPrime",
+        "OMA.GranvilleCounterexample.modPower",
+        "OMA.GranvilleCounterexample.prime24"
+      ]
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.prime34",
+      "kind": "theorem",
+      "statement": "Nat.Prime 62608626603917",
+      "deps": [
+        "OMA.GranvilleCounterexample.certifyPrime",
+        "OMA.GranvilleCounterexample.modPower",
+        "OMA.GranvilleCounterexample.prime1",
+        "OMA.GranvilleCounterexample.prime23"
+      ]
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.prime35",
+      "kind": "theorem",
+      "statement": "Nat.Prime 1912607161030801",
+      "deps": [
+        "OMA.GranvilleCounterexample.certifyPrime",
+        "OMA.GranvilleCounterexample.modPower",
+        "OMA.GranvilleCounterexample.prime25"
+      ]
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.prime36",
+      "kind": "theorem",
+      "statement": "Nat.Prime 3968706888386089387",
+      "deps": [
+        "OMA.GranvilleCounterexample.certifyPrime",
+        "OMA.GranvilleCounterexample.modPower",
+        "OMA.GranvilleCounterexample.prime18"
+      ]
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.prime37",
+      "kind": "theorem",
+      "statement": "Nat.Prime 77818739319245967905537",
+      "deps": [
+        "OMA.GranvilleCounterexample.certifyPrime",
+        "OMA.GranvilleCounterexample.modPower",
+        "OMA.GranvilleCounterexample.prime30",
+        "OMA.GranvilleCounterexample.prime5"
+      ]
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.prime38",
+      "kind": "theorem",
+      "statement": "Nat.Prime 307244805508483354719464910869",
+      "deps": [
+        "OMA.GranvilleCounterexample.certifyPrime",
+        "OMA.GranvilleCounterexample.modPower",
+        "OMA.GranvilleCounterexample.prime12",
+        "OMA.GranvilleCounterexample.prime28",
+        "OMA.GranvilleCounterexample.prime6"
+      ]
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.prime39",
+      "kind": "theorem",
+      "statement": "Nat.Prime 645689167552035750760037869536229",
+      "deps": [
+        "OMA.GranvilleCounterexample.certifyPrime",
+        "OMA.GranvilleCounterexample.modPower",
+        "OMA.GranvilleCounterexample.prime11",
+        "OMA.GranvilleCounterexample.prime14",
+        "OMA.GranvilleCounterexample.prime35"
+      ]
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.prime4",
+      "kind": "theorem",
+      "statement": "Nat.Prime 76403",
+      "deps": [
+        "OMA.GranvilleCounterexample.certifyPrime",
+        "OMA.GranvilleCounterexample.modPower"
+      ]
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.prime40",
+      "kind": "theorem",
+      "statement": "Nat.Prime 2978159150320720327962566640533683363548121419385905207926479",
+      "deps": [
+        "OMA.GranvilleCounterexample.certifyPrime",
+        "OMA.GranvilleCounterexample.modPower",
+        "OMA.GranvilleCounterexample.prime16",
+        "OMA.GranvilleCounterexample.prime17",
+        "OMA.GranvilleCounterexample.prime26",
+        "OMA.GranvilleCounterexample.prime32",
+        "OMA.GranvilleCounterexample.prime33",
+        "OMA.GranvilleCounterexample.prime9"
+      ]
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.prime41",
+      "kind": "theorem",
+      "statement": "Nat.Prime 17168295686186454154727861699971330861442217470343878295429224437",
+      "deps": [
+        "OMA.GranvilleCounterexample.certifyPrime",
+        "OMA.GranvilleCounterexample.modPower",
+        "OMA.GranvilleCounterexample.prime21",
+        "OMA.GranvilleCounterexample.prime22",
+        "OMA.GranvilleCounterexample.prime29",
+        "OMA.GranvilleCounterexample.prime38"
+      ]
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.prime42",
+      "kind": "theorem",
+      "statement": "Nat.Prime\n  14613603741768025953117079053662320661135335718834998868479338016547764150172115927652810019487658634151510231637026227413660172243991212993180049807000226808155757",
+      "deps": [
+        "OMA.GranvilleCounterexample.certifyPrime",
+        "OMA.GranvilleCounterexample.modPower",
+        "OMA.GranvilleCounterexample.prime34",
+        "OMA.GranvilleCounterexample.prime36",
+        "OMA.GranvilleCounterexample.prime40",
+        "OMA.GranvilleCounterexample.prime41"
+      ]
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.prime5",
+      "kind": "theorem",
+      "statement": "Nat.Prime 81173",
+      "deps": [
+        "OMA.GranvilleCounterexample.certifyPrime",
+        "OMA.GranvilleCounterexample.modPower"
+      ]
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.prime6",
+      "kind": "theorem",
+      "statement": "Nat.Prime 250027",
+      "deps": [
+        "OMA.GranvilleCounterexample.certifyPrime",
+        "OMA.GranvilleCounterexample.modPower"
+      ]
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.prime7",
+      "kind": "theorem",
+      "statement": "Nat.Prime 345379",
+      "deps": [
+        "OMA.GranvilleCounterexample.certifyPrime",
+        "OMA.GranvilleCounterexample.modPower"
+      ]
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.prime8",
+      "kind": "theorem",
+      "statement": "Nat.Prime 389479",
+      "deps": [
+        "OMA.GranvilleCounterexample.certifyPrime",
+        "OMA.GranvilleCounterexample.modPower"
+      ]
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.prime9",
+      "kind": "theorem",
+      "statement": "Nat.Prime 399409",
+      "deps": [
+        "OMA.GranvilleCounterexample.certifyPrime",
+        "OMA.GranvilleCounterexample.modPower"
+      ]
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.sigma_block",
+      "kind": "theorem",
+      "statement": "(ArithmeticFunction.sigma 1) OMA.GranvilleCounterexample.block = 2064639",
+      "deps": [
+        "OMA.GranvilleCounterexample.block"
+      ]
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.sigma_prime",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ}, Nat.Prime p → (ArithmeticFunction.sigma 1) p = p + 1",
+      "deps": []
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.smallPart",
+      "kind": "theorem",
+      "statement": "∀ {n p : ℕ},\n  0 < n →\n    Nat.Prime p →\n      (ArithmeticFunction.sigma 1) n < p →\n        ∀ {s : Finset ℕ}, s ⊆ (n * p).divisors → (∑ d ∈ s, d) % p = ∑ d ∈ s ∩ n.divisors, d",
+      "deps": []
+    },
+    {
+      "id": "OMA.GranvilleCounterexample.unbalanced_of_gaps",
+      "kind": "theorem",
+      "statement": "∀ {b q r s : ℕ},\n  0 < b →\n    Nat.Prime q →\n      Nat.Prime r →\n        b.Coprime q →\n          (ArithmeticFunction.sigma 1) b = s →\n            s < q → s * (q + 1) < r → ¬Even s → ¬OMA.S_oeis_a118372.IsZumkeller (b * q * r)",
+      "deps": [
+        "OMA.GranvilleCounterexample.descend",
+        "OMA.GranvilleCounterexample.even_total",
+        "OMA.GranvilleCounterexample.sigma_prime"
+      ]
+    },
+    {
+      "id": "OMA.disproof",
+      "kind": "theorem",
+      "statement": "¬∀ (k : ℕ), OMA.S_oeis_a118372.IsSPerfect k → OMA.S_oeis_a118372.IsZumkeller ((∑ d ∈ k.divisors, d) / 2)",
+      "deps": [
+        "OMA.GranvilleCounterexample.block",
+        "OMA.GranvilleCounterexample.granville_witness",
+        "OMA.GranvilleCounterexample.middlePrime",
+        "OMA.GranvilleCounterexample.outerPrime",
+        "OMA.GranvilleCounterexample.output_unbalanced",
+        "OMA.GranvilleCounterexample.output_value"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "ArithmeticFunction",
+    "ArithmeticFunction.IsMultiplicative.map_mul_of_coprime",
+    "ArithmeticFunction.instFunLikeNat",
+    "ArithmeticFunction.isMultiplicative_sigma",
+    "ArithmeticFunction.sigma",
+    "ArithmeticFunction.sigma_one_apply",
+    "ArithmeticFunction.sigma_one_apply_prime_pow",
+    "Bool",
+    "Bool.false",
+    "Bool.true",
+    "CommMonoidWithZero.toMonoidWithZero",
+    "CommRing.toCommSemiring",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemiring.toSemiring",
+    "DFunLike.coe",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.casesOn",
+    "Decidable.decide",
+    "Decidable.decide.congr_simp",
+    "DecidableEq",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "Dvd.dvd",
+    "Dvd.dvd.trans",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Eq.trans_lt",
+    "Even",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Finset",
+    "Finset.attach",
+    "Finset.dvd_sum",
+    "Finset.ext",
+    "Finset.instEmptyCollection",
+    "Finset.instInsert",
+    "Finset.instInter",
+    "Finset.instPartialOrder",
+    "Finset.instSDiff",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.inter_subset_left",
+    "Finset.inter_subset_right",
+    "Finset.map",
+    "Finset.mem_insert",
+    "Finset.mem_inter",
+    "Finset.mem_sdiff",
+    "Finset.range",
+    "Finset.sdiff_subset",
+    "Finset.sum",
+    "Finset.sum_attach",
+    "Finset.sum_congr",
+    "Finset.sum_insert",
+    "Finset.sum_le_sum",
+    "Finset.sum_le_sum_of_subset",
+    "Finset.sum_map",
+    "Finset.sum_sdiff",
+    "Finset.sum_singleton",
+    "Function.Embedding",
+    "Function.Embedding.mk",
+    "Function.instFunLikeEmbedding",
+    "GT.gt",
+    "HAdd.hAdd",
+    "HDiv.hDiv",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSub.hSub",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Insert.insert",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.decLt",
+    "Int.emod_def",
+    "Int.instAdd",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instMod",
+    "Int.instMul",
+    "Int.instNatPow",
+    "Int.instNegInt",
+    "Int.instSub",
+    "Int.lt_mul_ediv_self_add",
+    "Int.mul_ediv_self_le",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_emod",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.pow_succ",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "Inter.inter",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsStrictOrderedRing.toPosMulStrictMono",
+    "IsStrictOrderedRing.toZeroLEOneClass",
+    "LE.le",
+    "LT.lt",
+    "LT.lt.ne'",
+    "LT.lt.trans",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_pow",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "LinearOrderedCommMonoidWithZero.toPosMulStrictMono",
+    "List",
+    "List.cons",
+    "List.decidableBAll",
+    "List.forall_mem_cons",
+    "List.instMembership",
+    "List.map",
+    "List.nil",
+    "List.prod",
+    "LucasLehmer.norm_num_ext.isNat_lucasLehmerTest",
+    "LucasLehmer.norm_num_ext.sModNatTR",
+    "LucasLehmer.norm_num_ext.testTrueHelper",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.raw_refl",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.isNat_minFac_2",
+    "Mathlib.Meta.NormNum.isNat_minFac_4",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.NormNum.isNat_prime_2",
+    "Mathlib.Meta.NormNum.minFacHelper_0",
+    "Mathlib.Meta.NormNum.minFacHelper_2",
+    "Mathlib.Meta.NormNum.minFacHelper_3",
+    "Mathlib.Meta.NormNum.not_prime_mul_of_ble",
+    "Mathlib.Meta.Positivity.pos_of_isNat",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_prod_atom",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Membership.mem",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "Monoid.toSemigroup",
+    "MonoidWithZero.toMulZeroOneClass",
+    "MonoidWithZero.toSemigroupWithZero",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.toMul",
+    "MulZeroClass.toZero",
+    "MulZeroOneClass.toMulOneClass",
+    "MulZeroOneClass.toMulZeroClass",
+    "Multiset",
+    "Multiset.instMembership",
+    "Multiset.ofList",
+    "NPow.toPow",
+    "Nat",
+    "Nat.Coprime",
+    "Nat.Coprime.dvd_of_dvd_mul_right",
+    "Nat.Coprime.pow_left",
+    "Nat.Coprime.symm",
+    "Nat.Prime",
+    "Nat.Prime.coprime_iff_not_dvd",
+    "Nat.Prime.dvd_of_dvd_pow",
+    "Nat.Prime.pos",
+    "Nat.Prime.prime",
+    "Nat.Prime.properDivisors",
+    "Nat.Prime.sum_divisors",
+    "Nat.Prime.two_le",
+    "Nat.add_mod",
+    "Nat.below",
+    "Nat.ble",
+    "Nat.blt",
+    "Nat.brecOn",
+    "Nat.casesAuxOn",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.cast_mul",
+    "Nat.cast_one",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidablePrime",
+    "Nat.decidable_dvd",
+    "Nat.div_le_self",
+    "Nat.divisors",
+    "Nat.dvd_of_mem_divisors",
+    "Nat.dvd_prime",
+    "Nat.dvd_prime_pow",
+    "Nat.gcd",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instCanonicallyOrderedAdd",
+    "Nat.instCommMonoidWithZero",
+    "Nat.instCommSemigroup",
+    "Nat.instCommSemiring",
+    "Nat.instDecidableCoprime",
+    "Nat.instDiv",
+    "Nat.instDvd",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instIsStrictOrderedRing",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMonoidWithZero",
+    "Nat.instMulOneClass",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNonUnitalSemiring",
+    "Nat.instNontrivial",
+    "Nat.instOne",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemigroup",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.instSuccAddOrder",
+    "Nat.instUniqueFactorizationMonoid",
+    "Nat.le_of_not_lt",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.mem_divisors",
+    "Nat.mem_properDivisors",
+    "Nat.mod_add_div",
+    "Nat.mod_eq_of_lt",
+    "Nat.mod_eq_zero_of_dvd",
+    "Nat.mod_mod",
+    "Nat.mul_dvd_mul_iff_left",
+    "Nat.mul_pos",
+    "Nat.not_dvd_of_pos_of_lt",
+    "Nat.pow_le_pow_right",
+    "Nat.pow_lt_pow_of_lt",
+    "Nat.pow_right_injective",
+    "Nat.prime_dvd_prime_iff_eq",
+    "Nat.prime_two",
+    "Nat.properDivisors",
+    "Nat.properDivisors_one",
+    "Nat.properDivisors_prime_pow",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.self_notMem_properDivisors",
+    "Nat.succ",
+    "Ne",
+    "NeZero",
+    "NeZero.mk",
+    "Neg.neg",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalCommRing.toNonUnitalCommSemiring",
+    "NonUnitalCommSemiring.toNonUnitalSemiring",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "NonUnitalSemiring.toSemigroupWithZero",
+    "Not",
+    "OMA.S_oeis_a118372.IsSPerfect",
+    "OMA.S_oeis_a118372.IsZumkeller",
+    "OMA.S_oeis_a118372.inS",
+    "OMA.S_oeis_a118372.inS.eq_def",
+    "OMA.S_oeis_a118372.inS.match_1",
+    "OMA.S_oeis_a118372.sSum",
+    "OfNat.ofNat",
+    "One.toOfNat1",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "Order.lt_one_iff._simp_1",
+    "PartialOrder.toPreorder",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prime.exists_mem_multiset_map_dvd",
+    "Prod",
+    "Prod.casesOn",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.snd",
+    "Ring.toAddGroupWithOne",
+    "SDiff.sdiff",
+    "Semigroup.toMul",
+    "SemigroupWithZero.toSemigroup",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toMonoid",
+    "Semiring.toMonoidWithZero",
+    "Semiring.toNonAssocSemiring",
+    "SetLike.instMembership",
+    "Singleton.singleton",
+    "StarOrderedRing.toIsOrderedRing",
+    "Subtype",
+    "Subtype.val",
+    "True",
+    "UniqueFactorizationMonoid.instDecompositionMonoid",
+    "Unit",
+    "Unit.unit",
+    "ZMod",
+    "ZMod.commRing",
+    "ZMod.natCast_mod",
+    "ZMod.val",
+    "ZMod.val_natCast",
+    "ZMod.val_one_eq_one_mod",
+    "Zero.toOfNat0",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "decide_eq_true_eq",
+    "decide_true",
+    "dite",
+    "dvd_mul_left",
+    "dvd_mul_right",
+    "dvd_refl",
+    "eq_self",
+    "exists_dvd_and_dvd_of_dvd_mul",
+    "geom_sum_mul_add",
+    "id",
+    "if_neg",
+    "if_pos",
+    "instAddNat",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqNat",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDecidableTrue",
+    "instDistribOfSemiring",
+    "instHAdd",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSub",
+    "instLENat",
+    "instLTNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instNatPowNat",
+    "instOfNat",
+    "instOfNatNat",
+    "instPowNat",
+    "instSubNat",
+    "ite",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "le_of_le_of_eq",
+    "lt_of_le_of_lt",
+    "lt_self_iff_false._simp_1",
+    "lucas_lehmer_sufficiency",
+    "lucas_primality",
+    "mul_assoc",
+    "mul_dvd_mul",
+    "mul_one",
+    "mul_pos",
+    "not_le._simp_1",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_mul",
+    "pow_add",
+    "pow_dvd_pow",
+    "pow_mul",
+    "pow_one",
+    "pow_pos",
+    "pow_succ",
+    "pow_two",
+    "pow_zero",
+    "propext",
+    "rfl",
+    "semigroupDvd",
+    "zero_add",
+    "zero_le._simp_1"
+  ]
+}
