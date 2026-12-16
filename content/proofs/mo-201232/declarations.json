@@ -1,0 +1,190 @@
+{
+  "proofId": "mo-201232",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.disproof",
+  "nodes": [
+    {
+      "id": "OMA.S_mo_201232.edge01",
+      "kind": "def",
+      "statement": "OMA.S_mo_201232.Face OMA.S_mo_201232.target",
+      "deps": [
+        "OMA.S_mo_201232.target"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_201232.faceMap",
+      "kind": "def",
+      "statement": "OMA.S_mo_201232.Face OMA.S_mo_201232.source → OMA.S_mo_201232.Face OMA.S_mo_201232.target",
+      "deps": [
+        "OMA.S_mo_201232.imageFace",
+        "OMA.S_mo_201232.source",
+        "OMA.S_mo_201232.target"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_201232.faceMap_card_preserving",
+      "kind": "theorem",
+      "statement": "∀ (x : OMA.S_mo_201232.Face OMA.S_mo_201232.source), (↑(OMA.S_mo_201232.faceMap x)).card = (↑x).card",
+      "deps": [
+        "OMA.S_mo_201232.faceMap",
+        "OMA.S_mo_201232.source",
+        "OMA.S_mo_201232.target"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_201232.faceMap_monotone",
+      "kind": "theorem",
+      "statement": "∀ (x y : OMA.S_mo_201232.Face OMA.S_mo_201232.source),\n  ↑x ⊆ ↑y → ↑(OMA.S_mo_201232.faceMap x) ⊆ ↑(OMA.S_mo_201232.faceMap y)",
+      "deps": [
+        "OMA.S_mo_201232.faceMap",
+        "OMA.S_mo_201232.source",
+        "OMA.S_mo_201232.target"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_201232.faceMap_surjective",
+      "kind": "theorem",
+      "statement": "Function.Surjective OMA.S_mo_201232.faceMap",
+      "deps": [
+        "OMA.S_mo_201232.faceMap",
+        "OMA.S_mo_201232.source",
+        "OMA.S_mo_201232.target"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_201232.imageFace",
+      "kind": "def",
+      "statement": "Finset (Fin 4) → Finset (Fin 3)",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_mo_201232.no_lift",
+      "kind": "theorem",
+      "statement": "¬∃ x y,\n    ↑x ⊆ ↑y ∧ OMA.S_mo_201232.faceMap x = OMA.S_mo_201232.vertex1 ∧ OMA.S_mo_201232.faceMap y = OMA.S_mo_201232.edge01",
+      "deps": [
+        "OMA.S_mo_201232.edge01",
+        "OMA.S_mo_201232.faceMap",
+        "OMA.S_mo_201232.source",
+        "OMA.S_mo_201232.target",
+        "OMA.S_mo_201232.vertex1"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_201232.source",
+      "kind": "def",
+      "statement": "Finset (Finset (Fin 4))",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_mo_201232.source_pure",
+      "kind": "theorem",
+      "statement": "OMA.S_mo_201232.PureGraph OMA.S_mo_201232.source",
+      "deps": [
+        "OMA.S_mo_201232.source"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_201232.target",
+      "kind": "def",
+      "statement": "Finset (Finset (Fin 3))",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_mo_201232.target_pure",
+      "kind": "theorem",
+      "statement": "OMA.S_mo_201232.PureGraph OMA.S_mo_201232.target",
+      "deps": [
+        "OMA.S_mo_201232.target"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_201232.vertex1",
+      "kind": "def",
+      "statement": "OMA.S_mo_201232.Face OMA.S_mo_201232.target",
+      "deps": [
+        "OMA.S_mo_201232.target"
+      ]
+    },
+    {
+      "id": "OMA.disproof",
+      "kind": "theorem",
+      "statement": "¬∀ (p q : ℕ) (P : Finset (Finset (Fin p))) (Q : Finset (Finset (Fin q))),\n    OMA.S_mo_201232.PureGraph P →\n      OMA.S_mo_201232.PureGraph Q →\n        ∀ (f : OMA.S_mo_201232.Face P → OMA.S_mo_201232.Face Q),\n          Function.Surjective f →\n            (∀ (x y : OMA.S_mo_201232.Face P), ↑x ⊆ ↑y → ↑(f x) ⊆ ↑(f y)) →\n              (∀ (x : OMA.S_mo_201232.Face P), (↑(f x)).card = (↑x).card) →\n                ∀ (v e : OMA.S_mo_201232.Face Q),\n                  (↑v).card = 1 → (↑e).card = 2 → ↑v ⊆ ↑e → ∃ x y, ↑x ⊆ ↑y ∧ f x = v ∧ f y = e",
+      "deps": [
+        "OMA.S_mo_201232.edge01",
+        "OMA.S_mo_201232.faceMap",
+        "OMA.S_mo_201232.faceMap_card_preserving",
+        "OMA.S_mo_201232.faceMap_monotone",
+        "OMA.S_mo_201232.faceMap_surjective",
+        "OMA.S_mo_201232.no_lift",
+        "OMA.S_mo_201232.source",
+        "OMA.S_mo_201232.source_pure",
+        "OMA.S_mo_201232.target",
+        "OMA.S_mo_201232.target_pure",
+        "OMA.S_mo_201232.vertex1"
+      ]
+    }
+  ],
+  "premises": [
+    "And",
+    "Bool",
+    "Bool.true",
+    "Decidable.decide",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.refl",
+    "Exists",
+    "Fin",
+    "Fin.fintype",
+    "Fin.instOfNat",
+    "Finset",
+    "Finset.Nonempty",
+    "Finset.Subtype.fintype",
+    "Finset.card",
+    "Finset.decidableEq",
+    "Finset.decidableExistsAndFinsetCoe",
+    "Finset.decidableMem",
+    "Finset.decidableNonempty",
+    "Finset.fintype",
+    "Finset.instDecidableLE",
+    "Finset.instEmptyCollection",
+    "Finset.instInsert",
+    "Finset.instPartialOrder",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Fintype.decidableExistsFintype",
+    "Fintype.decidableForallFintype",
+    "Function.Surjective",
+    "HAdd.hAdd",
+    "Insert.insert",
+    "LE.le",
+    "Membership.mem",
+    "Nat",
+    "Nat.decidableForallFin",
+    "Nat.instNeZeroSucc",
+    "NeZero",
+    "Not",
+    "OMA.S_mo_201232.Face",
+    "OMA.S_mo_201232.PureGraph",
+    "OMA.S_mo_201232.faces",
+    "OfNat.ofNat",
+    "PartialOrder.toPreorder",
+    "Preorder.toLE",
+    "SetLike.instMembership",
+    "Singleton.singleton",
+    "Subtype.instDecidableEq",
+    "Subtype.mk",
+    "Subtype.val",
+    "Zero.ofOfNat0",
+    "forall_prop_decidable",
+    "id",
+    "instAddNat",
+    "instDecidableAnd",
+    "instDecidableEqFin",
+    "instDecidableEqNat",
+    "instDecidableNot",
+    "instHAdd",
+    "instOfNatNat",
+    "ite",
+    "of_decide_eq_true"
+  ]
+}
