@@ -1,0 +1,27 @@
+{
+  "id": "oeis-a319371",
+  "upstream": {
+    "repo": "lefttosolve2/open-math-agents",
+    "commit": "84f670a5fe826cd00d8273a9cb42c58d912b834c"
+  },
+  "proofPath": "proofs/oeis-a319371.lean",
+  "statementPath": "statements/oeis-a319371.lean",
+  "verdict": {
+    "status": "confirmed",
+    "pr": 41885,
+    "reviewed": "2026-12-15",
+    "evidence": [
+      "https://oeis.org/A319371",
+      "https://oeis.org/A004772"
+    ],
+    "note": "The entry's open claims are a(n) = A004772(n) for n > 1 (the orders k whose wheel-graph characteristic polynomial has exactly one zero coefficient are 1 and the numbers > 1 not congruent to 1 mod 4), and Colin Barker's g.f. x(1+x+x^2+x^4)/((1-x)^2(1+x+x^2)) and recurrence a(n) = a(n-1) + a(n-3) - a(n-4) for n > 5. The Lean statement defines the wheel exactly as SageMath's graphs.WheelGraph(k) used in the entry's program (hub 0 joined to all, rim 1..k-1 a cycle, so k = 1, 2, 3 give K1, K2, K3), takes the characteristic polynomial of its adjacency matrix over Z, counts zero coefficients among x^0..x^k, defines a(n) as the n-th term via Nat.nth, A004772 as the n-th number not congruent to 1 mod 4 from 0, and states all three conjectures with the entry's ranges; this matches the entry and its examples (k = 4 is a term, k = 5 is not). The proof computes the characteristic polynomial in closed form for every k >= 4 (hub Laplace expansion, the rim cycle via the shift matrix, Chebyshev-type polynomials U), twists x to ix to get polynomials with nonnegative coefficients whose supports decide every zero coefficient, handles k = 1, 2, 3 directly, and then counts; no sorry, axiom or native_decide. Search: the entry records no proof; the provables/sequencelib file for A319371 is only a synthesized program with no theorem; not in LeanOpenProblems-results or the OEIS Open set; closed forms for wheel spectra are classical, but I found no earlier proof of this zero-coefficient characterization. No earlier proof found as of this review; corrections welcome."
+  },
+  "license": "Apache-2.0",
+  "fields": [
+    "Combinatorics"
+  ],
+  "attention": {
+    "fame": 20,
+    "source": "OEIS conjectures (not formalized)"
+  }
+}

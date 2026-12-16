@@ -1,0 +1,29 @@
+{
+  "id": "oeis-a339991",
+  "upstream": {
+    "repo": "lefttosolve2/open-math-agents",
+    "commit": "84f670a5fe826cd00d8273a9cb42c58d912b834c"
+  },
+  "proofPath": "proofs/oeis-a339991.lean",
+  "statementPath": "statements/oeis-a339991.lean",
+  "verdict": {
+    "status": "confirmed",
+    "pr": 20172,
+    "reviewed": "2026-12-15",
+    "evidence": [
+      "https://oeis.org/A339991",
+      "https://oeis.org/A376801",
+      "https://mathoverflow.net/q/205911",
+      "https://oeis.org/A340419"
+    ],
+    "note": "The OEIS entry defines a(n) as the number of steps for n to reach 1 under m -> m/2 (m even), m -> m^2 - 1 (m an odd prime), m -> m - 1 (otherwise), with a(n) = -1 if 1 is never reached, and conjectures that a(n) is never -1. The Lean statement says every positive n has an iterate equal to 1 under exactly this map, which is the same claim. The merged disproof exhibits a nontrivial cycle: an explicit 902-digit prime p and 1176-digit prime q with floor((p^2-1)/2^2086) = q and floor((q^2-1)/2^4815) = p, where no intermediate value along the halving runs is an odd prime, so p returns to itself and never reaches 1. Primality of p and q is certified inside Lean with elliptic-curve (ECPP-style) certificates, with no loophole constructs. I checked it independently in Python: p and q are probable primes, and directly iterating the map from p returns to p after 10308 steps, meeting no odd primes other than p and q. So a(p) = -1, which refutes the original conjecture itself. Related OEIS entries (A340419, A376801, which has the same prime-to-prime skeleton) and the MathOverflow thread on this map report no cycle other than the trivial one, and say only that the orbit of 397 is unresolved. This is a genuine computational discovery, not a routine check. No earlier proof found as of this review; corrections welcome."
+  },
+  "license": "Apache-2.0",
+  "fields": [
+    "Number Theory"
+  ],
+  "attention": {
+    "fame": 20,
+    "source": "OEIS conjectures (not formalized)"
+  }
+}
