@@ -1,0 +1,1889 @@
+{
+  "proofId": "oeis-a242448",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "A242448Distance.ExactLength",
+      "kind": "def",
+      "statement": "ℕ → OMA.S_oeis_a242448.Poly → Prop",
+      "deps": [
+        "A242448Distance.Letter",
+        "A242448Distance.evalL"
+      ]
+    },
+    {
+      "id": "A242448Distance.Letter",
+      "kind": "other",
+      "statement": "Type",
+      "deps": [
+        "A242448Distance.Letter.double",
+        "A242448Distance.Letter.one",
+        "A242448Distance.Letter.two"
+      ]
+    },
+    {
+      "id": "A242448Distance.Letter.ctorElimType",
+      "kind": "def",
+      "statement": "{motive : A242448Distance.Letter → Sort u} → ℕ → Sort (max 1 u)",
+      "deps": [
+        "A242448Distance.Letter",
+        "A242448Distance.Letter.double",
+        "A242448Distance.Letter.one",
+        "A242448Distance.Letter.two"
+      ]
+    },
+    {
+      "id": "A242448Distance.Letter.double",
+      "kind": "other",
+      "statement": "A242448Distance.Letter",
+      "deps": [
+        "A242448Distance.Letter"
+      ]
+    },
+    {
+      "id": "A242448Distance.Letter.one",
+      "kind": "other",
+      "statement": "A242448Distance.Letter",
+      "deps": [
+        "A242448Distance.Letter"
+      ]
+    },
+    {
+      "id": "A242448Distance.Letter.toCtorIdx",
+      "kind": "def",
+      "statement": "A242448Distance.Letter → ℕ",
+      "deps": [
+        "A242448Distance.Letter",
+        "A242448Distance.Letter.double",
+        "A242448Distance.Letter.one",
+        "A242448Distance.Letter.two"
+      ]
+    },
+    {
+      "id": "A242448Distance.Letter.two",
+      "kind": "other",
+      "statement": "A242448Distance.Letter",
+      "deps": [
+        "A242448Distance.Letter"
+      ]
+    },
+    {
+      "id": "A242448Distance.Position",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "A242448Distance.Shape",
+      "kind": "other",
+      "statement": "Type",
+      "deps": [
+        "A242448Distance.Shape.A",
+        "A242448Distance.Shape.B",
+        "A242448Distance.Shape.C"
+      ]
+    },
+    {
+      "id": "A242448Distance.Shape.A",
+      "kind": "other",
+      "statement": "A242448Distance.Shape",
+      "deps": [
+        "A242448Distance.Shape"
+      ]
+    },
+    {
+      "id": "A242448Distance.Shape.B",
+      "kind": "other",
+      "statement": "A242448Distance.Shape",
+      "deps": [
+        "A242448Distance.Shape"
+      ]
+    },
+    {
+      "id": "A242448Distance.Shape.C",
+      "kind": "other",
+      "statement": "A242448Distance.Shape",
+      "deps": [
+        "A242448Distance.Shape"
+      ]
+    },
+    {
+      "id": "A242448Distance.Shape.ctorElimType",
+      "kind": "def",
+      "statement": "{motive : A242448Distance.Shape → Sort u} → ℕ → Sort (max 1 u)",
+      "deps": [
+        "A242448Distance.Shape",
+        "A242448Distance.Shape.A",
+        "A242448Distance.Shape.B",
+        "A242448Distance.Shape.C"
+      ]
+    },
+    {
+      "id": "A242448Distance.Shape.toCtorIdx",
+      "kind": "def",
+      "statement": "A242448Distance.Shape → ℕ",
+      "deps": [
+        "A242448Distance.Shape",
+        "A242448Distance.Shape.A",
+        "A242448Distance.Shape.B",
+        "A242448Distance.Shape.C"
+      ]
+    },
+    {
+      "id": "A242448Distance.Within",
+      "kind": "def",
+      "statement": "ℕ → OMA.S_oeis_a242448.Poly → Prop",
+      "deps": [
+        "A242448Distance.Letter",
+        "A242448Distance.evalL"
+      ]
+    },
+    {
+      "id": "A242448Distance.a_fib_rule",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ),\n  A242448Distance.tally A242448Distance.Shape.A (k + 4) =\n    A242448Distance.tally A242448Distance.Shape.A (k + 3) + A242448Distance.tally A242448Distance.Shape.A (k + 2) + 4",
+      "deps": [
+        "A242448Distance.Shape.A",
+        "A242448Distance.Shape.B",
+        "A242448Distance.tally",
+        "A242448Distance.tally_A",
+        "A242448Distance.tally_relation"
+      ]
+    },
+    {
+      "id": "A242448Distance.baseCost",
+      "kind": "def",
+      "statement": "List Bool → ℤ",
+      "deps": [
+        "A242448Distance.extra",
+        "A242448Distance.shapeAt"
+      ]
+    },
+    {
+      "id": "A242448Distance.branchEmbedding",
+      "kind": "def",
+      "statement": "Bool → A242448Distance.Position ↪ A242448Distance.Position",
+      "deps": [
+        "A242448Distance.Position"
+      ]
+    },
+    {
+      "id": "A242448Distance.card_shell",
+      "kind": "theorem",
+      "statement": "∀ (p : A242448Distance.Shape) (d : ℕ),\n  (A242448Distance.shell p d).card =\n    (A242448Distance.lineNumber p d +\n        if A242448Distance.weight p false ≤ d then\n          (A242448Distance.shell (A242448Distance.child p false) (d - A242448Distance.weight p false)).card\n        else 0) +\n      if A242448Distance.weight p true ≤ d then\n        (A242448Distance.shell (A242448Distance.child p true) (d - A242448Distance.weight p true)).card\n      else 0",
+      "deps": [
+        "A242448Distance.Position",
+        "A242448Distance.Shape",
+        "A242448Distance.branchEmbedding",
+        "A242448Distance.child",
+        "A242448Distance.extended",
+        "A242448Distance.lineNumber",
+        "A242448Distance.point_count",
+        "A242448Distance.points",
+        "A242448Distance.profile",
+        "A242448Distance.rootEmbedding",
+        "A242448Distance.rootSet",
+        "A242448Distance.root_mem",
+        "A242448Distance.shell",
+        "A242448Distance.shell_unfold",
+        "A242448Distance.subShell",
+        "A242448Distance.sub_mem",
+        "A242448Distance.weight"
+      ]
+    },
+    {
+      "id": "A242448Distance.child",
+      "kind": "def",
+      "statement": "A242448Distance.Shape → Bool → A242448Distance.Shape",
+      "deps": [
+        "A242448Distance.Shape",
+        "A242448Distance.Shape.A",
+        "A242448Distance.Shape.B",
+        "A242448Distance.Shape.C"
+      ]
+    },
+    {
+      "id": "A242448Distance.commuting",
+      "kind": "theorem",
+      "statement": "∀ (s j : A242448Distance.Letter) (p : OMA.S_oeis_a242448.Poly),\n  A242448Distance.onLeft s (A242448Distance.onRight j p) = A242448Distance.onRight j (A242448Distance.onLeft s p)",
+      "deps": [
+        "A242448Distance.Letter",
+        "A242448Distance.Letter.double",
+        "A242448Distance.Letter.one",
+        "A242448Distance.Letter.two",
+        "A242448Distance.onLeft",
+        "A242448Distance.onRight"
+      ]
+    },
+    {
+      "id": "A242448Distance.departure",
+      "kind": "def",
+      "statement": "Bool → ℤ → ℤ",
+      "deps": []
+    },
+    {
+      "id": "A242448Distance.departure_bound",
+      "kind": "theorem",
+      "statement": "∀ (p : A242448Distance.Shape) (j : Bool) (u : ℤ),\n  A242448Distance.extra p j + A242448Distance.profile (A242448Distance.child p j) u ≤\n    A242448Distance.profile p (A242448Distance.departure j u)",
+      "deps": [
+        "A242448Distance.Shape",
+        "A242448Distance.Shape.A",
+        "A242448Distance.Shape.B",
+        "A242448Distance.Shape.C",
+        "A242448Distance.child",
+        "A242448Distance.departure",
+        "A242448Distance.extra",
+        "A242448Distance.magnitude",
+        "A242448Distance.profile"
+      ]
+    },
+    {
+      "id": "A242448Distance.departure_centers",
+      "kind": "theorem",
+      "statement": "∀ (p : A242448Distance.Shape) (j : Bool),\n  A242448Distance.profile p (A242448Distance.departure j (A242448Distance.firstCenter (A242448Distance.child p j))) =\n      A242448Distance.extra p j ∧\n    A242448Distance.profile p (A242448Distance.departure j (A242448Distance.secondCenter (A242448Distance.child p j))) =\n      A242448Distance.extra p j + A242448Distance.secondCost (A242448Distance.child p j)",
+      "deps": [
+        "A242448Distance.Shape",
+        "A242448Distance.Shape.A",
+        "A242448Distance.Shape.B",
+        "A242448Distance.Shape.C",
+        "A242448Distance.child",
+        "A242448Distance.departure",
+        "A242448Distance.extra",
+        "A242448Distance.firstCenter",
+        "A242448Distance.profile",
+        "A242448Distance.secondCenter",
+        "A242448Distance.secondCost"
+      ]
+    },
+    {
+      "id": "A242448Distance.distance_transition",
+      "kind": "theorem",
+      "statement": "∀ (p : A242448Distance.Shape) (j : Bool) (t : ℤ),\n  (∀ (u : ℤ),\n      A242448Distance.extra p j + A242448Distance.profile (A242448Distance.child p j) t ≤\n        A242448Distance.profile p (A242448Distance.departure j u) + A242448Distance.magnitude (t - u)) ∧\n    ∃ u,\n      A242448Distance.extra p j + A242448Distance.profile (A242448Distance.child p j) t =\n        A242448Distance.profile p (A242448Distance.departure j u) + A242448Distance.magnitude (t - u)",
+      "deps": [
+        "A242448Distance.Shape",
+        "A242448Distance.child",
+        "A242448Distance.departure",
+        "A242448Distance.departure_bound",
+        "A242448Distance.departure_centers",
+        "A242448Distance.extra",
+        "A242448Distance.firstCenter",
+        "A242448Distance.magnitude",
+        "A242448Distance.profile",
+        "A242448Distance.profile_centers",
+        "A242448Distance.profile_lipschitz",
+        "A242448Distance.secondCenter",
+        "A242448Distance.secondCost"
+      ]
+    },
+    {
+      "id": "A242448Distance.double_edge",
+      "kind": "theorem",
+      "statement": "∀ (j : Bool) (w : List Bool) (u : ℤ),\n  A242448Distance.onRight A242448Distance.Letter.double (A242448Distance.vertex w (A242448Distance.departure j u)) =\n    A242448Distance.vertex (j :: w) u",
+      "deps": [
+        "A242448Distance.Letter.double",
+        "A242448Distance.departure",
+        "A242448Distance.onRight",
+        "A242448Distance.orientation",
+        "A242448Distance.quotient",
+        "A242448Distance.residue",
+        "A242448Distance.scale",
+        "A242448Distance.vertex"
+      ]
+    },
+    {
+      "id": "A242448Distance.evalL",
+      "kind": "def",
+      "statement": "List A242448Distance.Letter → OMA.S_oeis_a242448.Poly",
+      "deps": [
+        "A242448Distance.Letter",
+        "A242448Distance.onLeft"
+      ]
+    },
+    {
+      "id": "A242448Distance.evalL_snoc",
+      "kind": "theorem",
+      "statement": "∀ (w : List A242448Distance.Letter) (s : A242448Distance.Letter),\n  A242448Distance.evalL (w ++ [s]) = A242448Distance.onRight s (A242448Distance.evalL w)",
+      "deps": [
+        "A242448Distance.Letter",
+        "A242448Distance.Letter.double",
+        "A242448Distance.Letter.one",
+        "A242448Distance.Letter.two",
+        "A242448Distance.commuting",
+        "A242448Distance.evalL",
+        "A242448Distance.onLeft",
+        "A242448Distance.onRight"
+      ]
+    },
+    {
+      "id": "A242448Distance.evalR",
+      "kind": "def",
+      "statement": "List A242448Distance.Letter → OMA.S_oeis_a242448.Poly",
+      "deps": [
+        "A242448Distance.Letter",
+        "A242448Distance.onRight"
+      ]
+    },
+    {
+      "id": "A242448Distance.exact_coordinate",
+      "kind": "theorem",
+      "statement": "∀ (d : ℕ) (p : OMA.S_oeis_a242448.Poly),\n  A242448Distance.ExactLength d p ↔ ∃ w t, A242448Distance.vertex w t = p ∧ A242448Distance.grade w t = ↑d",
+      "deps": [
+        "A242448Distance.ExactLength",
+        "A242448Distance.Letter",
+        "A242448Distance.evalL",
+        "A242448Distance.evalR",
+        "A242448Distance.grade",
+        "A242448Distance.reverse_eval",
+        "A242448Distance.vertex",
+        "A242448Distance.vertex_injective",
+        "A242448Distance.word_lower",
+        "A242448Distance.word_upper"
+      ]
+    },
+    {
+      "id": "A242448Distance.exact_succ",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (p : OMA.S_oeis_a242448.Poly),\n  A242448Distance.ExactLength (n + 1) p ↔\n    (∃ s q, A242448Distance.ExactLength n q ∧ A242448Distance.onLeft s q = p) ∧ ¬A242448Distance.Within n p",
+      "deps": [
+        "A242448Distance.ExactLength",
+        "A242448Distance.Letter",
+        "A242448Distance.Within",
+        "A242448Distance.evalL",
+        "A242448Distance.onLeft"
+      ]
+    },
+    {
+      "id": "A242448Distance.extend_reflect",
+      "kind": "theorem",
+      "statement": "∀ (w : List Bool) (t : ℤ) (v : List A242448Distance.Letter),\n  A242448Distance.evalR v = A242448Distance.vertex w t →\n    ∀ (b : Bool),\n      ∃ v',\n        A242448Distance.evalR v' = A242448Distance.vertex w (t + if b = true then 1 else -1) ∧ v'.length = v.length + 1",
+      "deps": [
+        "A242448Distance.Letter",
+        "A242448Distance.Letter.one",
+        "A242448Distance.Letter.two",
+        "A242448Distance.evalR",
+        "A242448Distance.onRight",
+        "A242448Distance.parity",
+        "A242448Distance.reflect_evens",
+        "A242448Distance.reflect_odds",
+        "A242448Distance.vertex"
+      ]
+    },
+    {
+      "id": "A242448Distance.extended",
+      "kind": "def",
+      "statement": "Bool → Finset A242448Distance.Position → Finset A242448Distance.Position",
+      "deps": [
+        "A242448Distance.Position",
+        "A242448Distance.branchEmbedding"
+      ]
+    },
+    {
+      "id": "A242448Distance.extended_mem",
+      "kind": "theorem",
+      "statement": "∀ (j : Bool) (s : Finset A242448Distance.Position) (v : List Bool) (t : ℤ),\n  (v, t) ∈ A242448Distance.extended j s ↔ ∃ w, v = j :: w ∧ (w, t) ∈ s",
+      "deps": [
+        "A242448Distance.Position",
+        "A242448Distance.extended"
+      ]
+    },
+    {
+      "id": "A242448Distance.extra",
+      "kind": "def",
+      "statement": "A242448Distance.Shape → Bool → ℤ",
+      "deps": [
+        "A242448Distance.Shape",
+        "A242448Distance.Shape.A",
+        "A242448Distance.Shape.B",
+        "A242448Distance.Shape.C"
+      ]
+    },
+    {
+      "id": "A242448Distance.find_child",
+      "kind": "theorem",
+      "statement": "∀ (t : ℤ), ∃ j u, t = A242448Distance.departure j u",
+      "deps": [
+        "A242448Distance.departure",
+        "A242448Distance.parity"
+      ]
+    },
+    {
+      "id": "A242448Distance.firstCenter",
+      "kind": "def",
+      "statement": "A242448Distance.Shape → ℤ",
+      "deps": [
+        "A242448Distance.Shape",
+        "A242448Distance.Shape.A",
+        "A242448Distance.Shape.B",
+        "A242448Distance.Shape.C"
+      ]
+    },
+    {
+      "id": "A242448Distance.frontier_spec",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  (∀ (p : OMA.S_oeis_a242448.Poly), p ∈ (OMA.S_oeis_a242448.iterateStep n).1 ↔ A242448Distance.ExactLength n p) ∧\n    ∀ (p : OMA.S_oeis_a242448.Poly),\n      p ∈ (OMA.S_oeis_a242448.iterateStep n).2 ∪ (OMA.S_oeis_a242448.iterateStep n).1 ↔ A242448Distance.Within n p",
+      "deps": [
+        "A242448Distance.ExactLength",
+        "A242448Distance.Letter",
+        "A242448Distance.Within",
+        "A242448Distance.exact_succ",
+        "A242448Distance.image_letters",
+        "A242448Distance.onLeft",
+        "A242448Distance.within_succ",
+        "A242448Distance.zero_exact",
+        "A242448Distance.zero_word"
+      ]
+    },
+    {
+      "id": "A242448Distance.grade",
+      "kind": "def",
+      "statement": "List Bool → ℤ → ℤ",
+      "deps": [
+        "A242448Distance.baseCost",
+        "A242448Distance.profile",
+        "A242448Distance.shapeAt"
+      ]
+    },
+    {
+      "id": "A242448Distance.grade_adjacent",
+      "kind": "theorem",
+      "statement": "∀ (w : List Bool) (u : ℤ),\n  A242448Distance.grade w (u - 1) ≤ A242448Distance.grade w u + 1 ∧\n    A242448Distance.grade w (u + 1) ≤ A242448Distance.grade w u + 1",
+      "deps": [
+        "A242448Distance.baseCost",
+        "A242448Distance.grade",
+        "A242448Distance.magnitude",
+        "A242448Distance.profile",
+        "A242448Distance.profile_lipschitz",
+        "A242448Distance.shapeAt"
+      ]
+    },
+    {
+      "id": "A242448Distance.grade_double",
+      "kind": "theorem",
+      "statement": "∀ (w : List Bool) (j : Bool) (u : ℤ),\n  A242448Distance.grade (j :: w) u ≤ A242448Distance.grade w (A242448Distance.departure j u) + 1",
+      "deps": [
+        "A242448Distance.baseCost",
+        "A242448Distance.child",
+        "A242448Distance.departure",
+        "A242448Distance.departure_bound",
+        "A242448Distance.extra",
+        "A242448Distance.grade",
+        "A242448Distance.profile",
+        "A242448Distance.shapeAt"
+      ]
+    },
+    {
+      "id": "A242448Distance.grade_origin",
+      "kind": "theorem",
+      "statement": "A242448Distance.grade [] 0 = 0",
+      "deps": [
+        "A242448Distance.grade"
+      ]
+    },
+    {
+      "id": "A242448Distance.image_letters",
+      "kind": "theorem",
+      "statement": "∀ (g : Finset OMA.S_oeis_a242448.Poly) (p : OMA.S_oeis_a242448.Poly),\n  p ∈\n      Finset.image OMA.S_oeis_a242448.f1 g ∪ Finset.image OMA.S_oeis_a242448.f2 g ∪\n        Finset.image OMA.S_oeis_a242448.f3 g ↔\n    ∃ s, ∃ q ∈ g, A242448Distance.onLeft s q = p",
+      "deps": [
+        "A242448Distance.Letter",
+        "A242448Distance.Letter.double",
+        "A242448Distance.Letter.one",
+        "A242448Distance.Letter.two",
+        "A242448Distance.onLeft"
+      ]
+    },
+    {
+      "id": "A242448Distance.lineNumber",
+      "kind": "def",
+      "statement": "A242448Distance.Shape → ℕ → ℕ",
+      "deps": [
+        "A242448Distance.Shape",
+        "A242448Distance.Shape.A",
+        "A242448Distance.Shape.B",
+        "A242448Distance.Shape.C"
+      ]
+    },
+    {
+      "id": "A242448Distance.low_counts",
+      "kind": "theorem",
+      "statement": "A242448Distance.tally A242448Distance.Shape.A 0 = 1 ∧\n  A242448Distance.tally A242448Distance.Shape.B 0 = 1 ∧\n    A242448Distance.tally A242448Distance.Shape.C 0 = 1 ∧\n      A242448Distance.tally A242448Distance.Shape.A 1 = 3 ∧\n        A242448Distance.tally A242448Distance.Shape.B 1 = 4 ∧ A242448Distance.tally A242448Distance.Shape.C 1 = 4",
+      "deps": [
+        "A242448Distance.Position",
+        "A242448Distance.Shape",
+        "A242448Distance.Shape.A",
+        "A242448Distance.Shape.B",
+        "A242448Distance.Shape.C",
+        "A242448Distance.card_shell",
+        "A242448Distance.child",
+        "A242448Distance.extra",
+        "A242448Distance.lineNumber",
+        "A242448Distance.shell",
+        "A242448Distance.tally",
+        "A242448Distance.weight"
+      ]
+    },
+    {
+      "id": "A242448Distance.magnitude",
+      "kind": "def",
+      "statement": "ℤ → ℤ",
+      "deps": []
+    },
+    {
+      "id": "A242448Distance.onLeft",
+      "kind": "def",
+      "statement": "A242448Distance.Letter → OMA.S_oeis_a242448.Poly → OMA.S_oeis_a242448.Poly",
+      "deps": [
+        "A242448Distance.Letter",
+        "A242448Distance.Letter.double",
+        "A242448Distance.Letter.one",
+        "A242448Distance.Letter.two"
+      ]
+    },
+    {
+      "id": "A242448Distance.onRight",
+      "kind": "def",
+      "statement": "A242448Distance.Letter → OMA.S_oeis_a242448.Poly → OMA.S_oeis_a242448.Poly",
+      "deps": [
+        "A242448Distance.Letter",
+        "A242448Distance.Letter.double",
+        "A242448Distance.Letter.one",
+        "A242448Distance.Letter.two"
+      ]
+    },
+    {
+      "id": "A242448Distance.orientation",
+      "kind": "def",
+      "statement": "ℤ → ℤ",
+      "deps": []
+    },
+    {
+      "id": "A242448Distance.parity",
+      "kind": "theorem",
+      "statement": "∀ (t : ℤ), t % 2 = 0 ∨ t % 2 = 1",
+      "deps": []
+    },
+    {
+      "id": "A242448Distance.point_count",
+      "kind": "theorem",
+      "statement": "∀ (p : A242448Distance.Shape) (d : ℕ), (A242448Distance.points p d).card = A242448Distance.lineNumber p d",
+      "deps": [
+        "A242448Distance.Shape",
+        "A242448Distance.Shape.A",
+        "A242448Distance.Shape.B",
+        "A242448Distance.Shape.C",
+        "A242448Distance.lineNumber",
+        "A242448Distance.points",
+        "A242448Distance.pointsB"
+      ]
+    },
+    {
+      "id": "A242448Distance.points",
+      "kind": "def",
+      "statement": "A242448Distance.Shape → ℕ → Finset ℤ",
+      "deps": [
+        "A242448Distance.Shape",
+        "A242448Distance.Shape.A",
+        "A242448Distance.Shape.B",
+        "A242448Distance.Shape.C",
+        "A242448Distance.pointsB"
+      ]
+    },
+    {
+      "id": "A242448Distance.pointsB",
+      "kind": "def",
+      "statement": "ℕ → Finset ℤ",
+      "deps": []
+    },
+    {
+      "id": "A242448Distance.pointsB_spec",
+      "kind": "theorem",
+      "statement": "∀ (d : ℕ) (t : ℤ), t ∈ A242448Distance.pointsB d ↔ A242448Distance.profile A242448Distance.Shape.B t = ↑d",
+      "deps": [
+        "A242448Distance.Shape.B",
+        "A242448Distance.magnitude",
+        "A242448Distance.pointsB",
+        "A242448Distance.profile"
+      ]
+    },
+    {
+      "id": "A242448Distance.points_spec",
+      "kind": "theorem",
+      "statement": "∀ (p : A242448Distance.Shape) (d : ℕ) (t : ℤ), t ∈ A242448Distance.points p d ↔ A242448Distance.profile p t = ↑d",
+      "deps": [
+        "A242448Distance.Shape",
+        "A242448Distance.Shape.A",
+        "A242448Distance.Shape.B",
+        "A242448Distance.Shape.C",
+        "A242448Distance.points",
+        "A242448Distance.pointsB",
+        "A242448Distance.pointsB_spec",
+        "A242448Distance.profile",
+        "A242448Distance.profile_mirror"
+      ]
+    },
+    {
+      "id": "A242448Distance.profile",
+      "kind": "def",
+      "statement": "A242448Distance.Shape → ℤ → ℤ",
+      "deps": [
+        "A242448Distance.Shape",
+        "A242448Distance.Shape.A",
+        "A242448Distance.Shape.B",
+        "A242448Distance.Shape.C",
+        "A242448Distance.magnitude"
+      ]
+    },
+    {
+      "id": "A242448Distance.profile_centers",
+      "kind": "theorem",
+      "statement": "∀ (q : A242448Distance.Shape) (t : ℤ),\n  A242448Distance.profile q t =\n    min (A242448Distance.magnitude (t - A242448Distance.firstCenter q))\n      (A242448Distance.secondCost q + A242448Distance.magnitude (t - A242448Distance.secondCenter q))",
+      "deps": [
+        "A242448Distance.Shape",
+        "A242448Distance.Shape.A",
+        "A242448Distance.Shape.B",
+        "A242448Distance.Shape.C",
+        "A242448Distance.firstCenter",
+        "A242448Distance.magnitude",
+        "A242448Distance.profile",
+        "A242448Distance.secondCenter",
+        "A242448Distance.secondCost"
+      ]
+    },
+    {
+      "id": "A242448Distance.profile_lipschitz",
+      "kind": "theorem",
+      "statement": "∀ (p : A242448Distance.Shape) (t u : ℤ),\n  A242448Distance.profile p t ≤ A242448Distance.profile p u + A242448Distance.magnitude (t - u)",
+      "deps": [
+        "A242448Distance.Shape",
+        "A242448Distance.Shape.A",
+        "A242448Distance.Shape.B",
+        "A242448Distance.Shape.C",
+        "A242448Distance.magnitude",
+        "A242448Distance.profile"
+      ]
+    },
+    {
+      "id": "A242448Distance.profile_mirror",
+      "kind": "theorem",
+      "statement": "∀ (t : ℤ), A242448Distance.profile A242448Distance.Shape.C t = A242448Distance.profile A242448Distance.Shape.B (-5 - t)",
+      "deps": [
+        "A242448Distance.Shape.B",
+        "A242448Distance.Shape.C",
+        "A242448Distance.profile"
+      ]
+    },
+    {
+      "id": "A242448Distance.profile_nonneg",
+      "kind": "theorem",
+      "statement": "∀ (p : A242448Distance.Shape) (t : ℤ), 0 ≤ A242448Distance.profile p t",
+      "deps": [
+        "A242448Distance.Shape",
+        "A242448Distance.Shape.A",
+        "A242448Distance.Shape.B",
+        "A242448Distance.Shape.C",
+        "A242448Distance.profile"
+      ]
+    },
+    {
+      "id": "A242448Distance.quotient",
+      "kind": "def",
+      "statement": "ℤ → ℤ",
+      "deps": []
+    },
+    {
+      "id": "A242448Distance.reflect_evens",
+      "kind": "theorem",
+      "statement": "∀ (w : List Bool) (u : ℤ),\n  u % 2 = 0 →\n    A242448Distance.onRight A242448Distance.Letter.one (A242448Distance.vertex w u) = A242448Distance.vertex w (u - 1) ∧\n      A242448Distance.onRight A242448Distance.Letter.two (A242448Distance.vertex w u) = A242448Distance.vertex w (u + 1)",
+      "deps": [
+        "A242448Distance.Letter.one",
+        "A242448Distance.Letter.two",
+        "A242448Distance.onRight",
+        "A242448Distance.orientation",
+        "A242448Distance.quotient",
+        "A242448Distance.residue",
+        "A242448Distance.scale",
+        "A242448Distance.vertex"
+      ]
+    },
+    {
+      "id": "A242448Distance.reflect_odds",
+      "kind": "theorem",
+      "statement": "∀ (w : List Bool) (u : ℤ),\n  u % 2 = 1 →\n    A242448Distance.onRight A242448Distance.Letter.one (A242448Distance.vertex w u) = A242448Distance.vertex w (u + 1) ∧\n      A242448Distance.onRight A242448Distance.Letter.two (A242448Distance.vertex w u) = A242448Distance.vertex w (u - 1)",
+      "deps": [
+        "A242448Distance.Letter.one",
+        "A242448Distance.Letter.two",
+        "A242448Distance.onRight",
+        "A242448Distance.orientation",
+        "A242448Distance.quotient",
+        "A242448Distance.residue",
+        "A242448Distance.scale",
+        "A242448Distance.vertex"
+      ]
+    },
+    {
+      "id": "A242448Distance.residue",
+      "kind": "def",
+      "statement": "List Bool → ℤ",
+      "deps": [
+        "A242448Distance.scale"
+      ]
+    },
+    {
+      "id": "A242448Distance.residue_inj",
+      "kind": "theorem",
+      "statement": "∀ {w v : List Bool}, w.length = v.length → A242448Distance.residue w = A242448Distance.residue v → w = v",
+      "deps": [
+        "A242448Distance.residue",
+        "A242448Distance.residue_range",
+        "A242448Distance.scale",
+        "A242448Distance.scale_eq_pow"
+      ]
+    },
+    {
+      "id": "A242448Distance.residue_range",
+      "kind": "theorem",
+      "statement": "∀ (w : List Bool), 0 ≤ A242448Distance.residue w ∧ A242448Distance.residue w < A242448Distance.scale w",
+      "deps": [
+        "A242448Distance.residue",
+        "A242448Distance.scale",
+        "A242448Distance.scale_pos"
+      ]
+    },
+    {
+      "id": "A242448Distance.reverse_eval",
+      "kind": "theorem",
+      "statement": "∀ (w : List A242448Distance.Letter), A242448Distance.evalL w.reverse = A242448Distance.evalR w",
+      "deps": [
+        "A242448Distance.Letter",
+        "A242448Distance.evalL",
+        "A242448Distance.evalL_snoc",
+        "A242448Distance.evalR",
+        "A242448Distance.onRight"
+      ]
+    },
+    {
+      "id": "A242448Distance.rootEmbedding",
+      "kind": "def",
+      "statement": "ℤ ↪ A242448Distance.Position",
+      "deps": [
+        "A242448Distance.Position"
+      ]
+    },
+    {
+      "id": "A242448Distance.rootSet",
+      "kind": "def",
+      "statement": "A242448Distance.Shape → ℕ → Finset A242448Distance.Position",
+      "deps": [
+        "A242448Distance.Position",
+        "A242448Distance.Shape",
+        "A242448Distance.points",
+        "A242448Distance.rootEmbedding"
+      ]
+    },
+    {
+      "id": "A242448Distance.root_mem",
+      "kind": "theorem",
+      "statement": "∀ (p : A242448Distance.Shape) (d : ℕ) (v : List Bool) (t : ℤ),\n  (v, t) ∈ A242448Distance.rootSet p d ↔ v = [] ∧ A242448Distance.profile p t = ↑d",
+      "deps": [
+        "A242448Distance.Position",
+        "A242448Distance.Shape",
+        "A242448Distance.points",
+        "A242448Distance.points_spec",
+        "A242448Distance.profile",
+        "A242448Distance.rootEmbedding",
+        "A242448Distance.rootSet"
+      ]
+    },
+    {
+      "id": "A242448Distance.row_count",
+      "kind": "theorem",
+      "statement": "∀ (d : ℕ), OMA.S_oeis_a242448.a242448 (d + 1) = (A242448Distance.shell A242448Distance.Shape.A d).card",
+      "deps": [
+        "A242448Distance.ExactLength",
+        "A242448Distance.Position",
+        "A242448Distance.Shape.A",
+        "A242448Distance.Within",
+        "A242448Distance.exact_coordinate",
+        "A242448Distance.frontier_spec",
+        "A242448Distance.grade",
+        "A242448Distance.shell",
+        "A242448Distance.shell_spec",
+        "A242448Distance.toPoly",
+        "A242448Distance.toPoly_inj",
+        "A242448Distance.travel",
+        "A242448Distance.travel_grade",
+        "A242448Distance.vertex"
+      ]
+    },
+    {
+      "id": "A242448Distance.same_counts",
+      "kind": "theorem",
+      "statement": "∀ (d : ℕ), A242448Distance.tally A242448Distance.Shape.B d = A242448Distance.tally A242448Distance.Shape.C d",
+      "deps": [
+        "A242448Distance.Shape.A",
+        "A242448Distance.Shape.B",
+        "A242448Distance.Shape.C",
+        "A242448Distance.lineNumber",
+        "A242448Distance.low_counts",
+        "A242448Distance.tally",
+        "A242448Distance.tally_B",
+        "A242448Distance.tally_C"
+      ]
+    },
+    {
+      "id": "A242448Distance.scale",
+      "kind": "def",
+      "statement": "List Bool → ℤ",
+      "deps": []
+    },
+    {
+      "id": "A242448Distance.scale_eq_pow",
+      "kind": "theorem",
+      "statement": "∀ (w : List Bool), A242448Distance.scale w = 2 ^ w.length",
+      "deps": [
+        "A242448Distance.scale"
+      ]
+    },
+    {
+      "id": "A242448Distance.scale_pos",
+      "kind": "theorem",
+      "statement": "∀ (w : List Bool), 0 < A242448Distance.scale w",
+      "deps": [
+        "A242448Distance.scale"
+      ]
+    },
+    {
+      "id": "A242448Distance.secondCenter",
+      "kind": "def",
+      "statement": "A242448Distance.Shape → ℤ",
+      "deps": [
+        "A242448Distance.Shape",
+        "A242448Distance.Shape.A",
+        "A242448Distance.Shape.B",
+        "A242448Distance.Shape.C"
+      ]
+    },
+    {
+      "id": "A242448Distance.secondCost",
+      "kind": "def",
+      "statement": "A242448Distance.Shape → ℤ",
+      "deps": [
+        "A242448Distance.Shape",
+        "A242448Distance.Shape.A",
+        "A242448Distance.Shape.B",
+        "A242448Distance.Shape.C"
+      ]
+    },
+    {
+      "id": "A242448Distance.shapeAt",
+      "kind": "def",
+      "statement": "List Bool → A242448Distance.Shape",
+      "deps": [
+        "A242448Distance.Shape",
+        "A242448Distance.Shape.A",
+        "A242448Distance.child"
+      ]
+    },
+    {
+      "id": "A242448Distance.shell",
+      "kind": "def",
+      "statement": "A242448Distance.Shape → ℕ → Finset A242448Distance.Position",
+      "deps": [
+        "A242448Distance.Position",
+        "A242448Distance.Shape",
+        "A242448Distance.child",
+        "A242448Distance.extended",
+        "A242448Distance.rootSet",
+        "A242448Distance.weight",
+        "A242448Distance.weight_pos"
+      ]
+    },
+    {
+      "id": "A242448Distance.shell_spec",
+      "kind": "theorem",
+      "statement": "∀ (p : A242448Distance.Shape) (d : ℕ) (v : List Bool) (t : ℤ),\n  (v, t) ∈ A242448Distance.shell p d ↔ A242448Distance.travel p v t = ↑d",
+      "deps": [
+        "A242448Distance.Position",
+        "A242448Distance.Shape",
+        "A242448Distance.child",
+        "A242448Distance.profile",
+        "A242448Distance.rootSet",
+        "A242448Distance.root_mem",
+        "A242448Distance.shell",
+        "A242448Distance.shell_unfold",
+        "A242448Distance.subShell",
+        "A242448Distance.sub_mem",
+        "A242448Distance.travel",
+        "A242448Distance.travel_nonneg",
+        "A242448Distance.weight"
+      ]
+    },
+    {
+      "id": "A242448Distance.shell_unfold",
+      "kind": "theorem",
+      "statement": "∀ (p : A242448Distance.Shape) (d : ℕ),\n  A242448Distance.shell p d =\n    A242448Distance.rootSet p d ∪ A242448Distance.subShell p d false ∪ A242448Distance.subShell p d true",
+      "deps": [
+        "A242448Distance.Position",
+        "A242448Distance.Shape",
+        "A242448Distance.child",
+        "A242448Distance.extended",
+        "A242448Distance.rootSet",
+        "A242448Distance.shell",
+        "A242448Distance.subShell",
+        "A242448Distance.weight",
+        "A242448Distance.weight_pos"
+      ]
+    },
+    {
+      "id": "A242448Distance.subShell",
+      "kind": "def",
+      "statement": "A242448Distance.Shape → ℕ → Bool → Finset A242448Distance.Position",
+      "deps": [
+        "A242448Distance.Position",
+        "A242448Distance.Shape",
+        "A242448Distance.child",
+        "A242448Distance.extended",
+        "A242448Distance.shell",
+        "A242448Distance.weight"
+      ]
+    },
+    {
+      "id": "A242448Distance.sub_mem",
+      "kind": "theorem",
+      "statement": "∀ (p : A242448Distance.Shape) (d : ℕ) (j : Bool) (v : List Bool) (t : ℤ),\n  (v, t) ∈ A242448Distance.subShell p d j ↔\n    A242448Distance.weight p j ≤ d ∧\n      ∃ w, v = j :: w ∧ (w, t) ∈ A242448Distance.shell (A242448Distance.child p j) (d - A242448Distance.weight p j)",
+      "deps": [
+        "A242448Distance.Position",
+        "A242448Distance.Shape",
+        "A242448Distance.child",
+        "A242448Distance.extended",
+        "A242448Distance.extended_mem",
+        "A242448Distance.shell",
+        "A242448Distance.subShell",
+        "A242448Distance.weight"
+      ]
+    },
+    {
+      "id": "A242448Distance.tally",
+      "kind": "def",
+      "statement": "A242448Distance.Shape → ℕ → ℕ",
+      "deps": [
+        "A242448Distance.Position",
+        "A242448Distance.Shape",
+        "A242448Distance.shell"
+      ]
+    },
+    {
+      "id": "A242448Distance.tally_A",
+      "kind": "theorem",
+      "statement": "∀ (d : ℕ),\n  A242448Distance.tally A242448Distance.Shape.A (d + 2) =\n    2 + A242448Distance.tally A242448Distance.Shape.A (d + 1) + A242448Distance.tally A242448Distance.Shape.B d",
+      "deps": [
+        "A242448Distance.Position",
+        "A242448Distance.Shape.A",
+        "A242448Distance.Shape.B",
+        "A242448Distance.card_shell",
+        "A242448Distance.child",
+        "A242448Distance.extra",
+        "A242448Distance.lineNumber",
+        "A242448Distance.shell",
+        "A242448Distance.tally",
+        "A242448Distance.weight"
+      ]
+    },
+    {
+      "id": "A242448Distance.tally_B",
+      "kind": "theorem",
+      "statement": "∀ (d : ℕ),\n  A242448Distance.tally A242448Distance.Shape.B (d + 2) =\n    A242448Distance.lineNumber A242448Distance.Shape.B (d + 2) + A242448Distance.tally A242448Distance.Shape.B (d + 1) +\n      A242448Distance.tally A242448Distance.Shape.C d",
+      "deps": [
+        "A242448Distance.Position",
+        "A242448Distance.Shape.B",
+        "A242448Distance.Shape.C",
+        "A242448Distance.card_shell",
+        "A242448Distance.child",
+        "A242448Distance.extra",
+        "A242448Distance.lineNumber",
+        "A242448Distance.shell",
+        "A242448Distance.tally",
+        "A242448Distance.weight"
+      ]
+    },
+    {
+      "id": "A242448Distance.tally_B_later",
+      "kind": "theorem",
+      "statement": "∀ (d : ℕ),\n  A242448Distance.tally A242448Distance.Shape.B (d + 3) =\n    2 + A242448Distance.tally A242448Distance.Shape.B (d + 2) + A242448Distance.tally A242448Distance.Shape.B (d + 1)",
+      "deps": [
+        "A242448Distance.Shape.B",
+        "A242448Distance.Shape.C",
+        "A242448Distance.lineNumber",
+        "A242448Distance.same_counts",
+        "A242448Distance.tally",
+        "A242448Distance.tally_B"
+      ]
+    },
+    {
+      "id": "A242448Distance.tally_C",
+      "kind": "theorem",
+      "statement": "∀ (d : ℕ),\n  A242448Distance.tally A242448Distance.Shape.C (d + 2) =\n    A242448Distance.lineNumber A242448Distance.Shape.C (d + 2) + A242448Distance.tally A242448Distance.Shape.B d +\n      A242448Distance.tally A242448Distance.Shape.C (d + 1)",
+      "deps": [
+        "A242448Distance.Position",
+        "A242448Distance.Shape.B",
+        "A242448Distance.Shape.C",
+        "A242448Distance.card_shell",
+        "A242448Distance.child",
+        "A242448Distance.extra",
+        "A242448Distance.lineNumber",
+        "A242448Distance.shell",
+        "A242448Distance.tally",
+        "A242448Distance.weight"
+      ]
+    },
+    {
+      "id": "A242448Distance.tally_relation",
+      "kind": "theorem",
+      "statement": "∀ (d : ℕ),\n  A242448Distance.tally A242448Distance.Shape.B (d + 2) = A242448Distance.tally A242448Distance.Shape.A (d + 2) + 2",
+      "deps": [
+        "A242448Distance.Shape.A",
+        "A242448Distance.Shape.B",
+        "A242448Distance.Shape.C",
+        "A242448Distance.lineNumber",
+        "A242448Distance.low_counts",
+        "A242448Distance.tally",
+        "A242448Distance.tally_A",
+        "A242448Distance.tally_B",
+        "A242448Distance.tally_B_later"
+      ]
+    },
+    {
+      "id": "A242448Distance.toPoly",
+      "kind": "def",
+      "statement": "A242448Distance.Position → OMA.S_oeis_a242448.Poly",
+      "deps": [
+        "A242448Distance.Position",
+        "A242448Distance.vertex"
+      ]
+    },
+    {
+      "id": "A242448Distance.toPoly_inj",
+      "kind": "theorem",
+      "statement": "Function.Injective A242448Distance.toPoly",
+      "deps": [
+        "A242448Distance.Position",
+        "A242448Distance.toPoly",
+        "A242448Distance.vertex_injective"
+      ]
+    },
+    {
+      "id": "A242448Distance.travel",
+      "kind": "def",
+      "statement": "A242448Distance.Shape → List Bool → ℤ → ℤ",
+      "deps": [
+        "A242448Distance.Shape",
+        "A242448Distance.child",
+        "A242448Distance.profile",
+        "A242448Distance.weight"
+      ]
+    },
+    {
+      "id": "A242448Distance.travel_append",
+      "kind": "theorem",
+      "statement": "∀ (p : A242448Distance.Shape) (u v : List Bool) (t : ℤ),\n  p = A242448Distance.shapeAt u →\n    A242448Distance.baseCost u + A242448Distance.travel p v t = A242448Distance.grade (v.reverse ++ u) t",
+      "deps": [
+        "A242448Distance.Shape",
+        "A242448Distance.baseCost",
+        "A242448Distance.child",
+        "A242448Distance.extra",
+        "A242448Distance.grade",
+        "A242448Distance.profile",
+        "A242448Distance.shapeAt",
+        "A242448Distance.travel",
+        "A242448Distance.weight",
+        "A242448Distance.weight_cast"
+      ]
+    },
+    {
+      "id": "A242448Distance.travel_grade",
+      "kind": "theorem",
+      "statement": "∀ (v : List Bool) (t : ℤ), A242448Distance.travel A242448Distance.Shape.A v t = A242448Distance.grade v.reverse t",
+      "deps": [
+        "A242448Distance.Shape",
+        "A242448Distance.Shape.A",
+        "A242448Distance.baseCost",
+        "A242448Distance.grade",
+        "A242448Distance.travel",
+        "A242448Distance.travel_append"
+      ]
+    },
+    {
+      "id": "A242448Distance.travel_nonneg",
+      "kind": "theorem",
+      "statement": "∀ (p : A242448Distance.Shape) (v : List Bool) (t : ℤ), 0 ≤ A242448Distance.travel p v t",
+      "deps": [
+        "A242448Distance.Shape",
+        "A242448Distance.child",
+        "A242448Distance.profile_nonneg",
+        "A242448Distance.travel",
+        "A242448Distance.weight"
+      ]
+    },
+    {
+      "id": "A242448Distance.vertex",
+      "kind": "def",
+      "statement": "List Bool → ℤ → OMA.S_oeis_a242448.Poly",
+      "deps": [
+        "A242448Distance.orientation",
+        "A242448Distance.quotient",
+        "A242448Distance.residue",
+        "A242448Distance.scale"
+      ]
+    },
+    {
+      "id": "A242448Distance.vertex_injective",
+      "kind": "theorem",
+      "statement": "∀ {w v : List Bool} {t u : ℤ}, A242448Distance.vertex w t = A242448Distance.vertex v u → w = v ∧ t = u",
+      "deps": [
+        "A242448Distance.orientation",
+        "A242448Distance.parity",
+        "A242448Distance.quotient",
+        "A242448Distance.residue",
+        "A242448Distance.residue_inj",
+        "A242448Distance.residue_range",
+        "A242448Distance.scale",
+        "A242448Distance.scale_eq_pow",
+        "A242448Distance.scale_pos",
+        "A242448Distance.vertex"
+      ]
+    },
+    {
+      "id": "A242448Distance.walk_length",
+      "kind": "theorem",
+      "statement": "∀ (w : List Bool) (u : ℤ) (v : List A242448Distance.Letter),\n  A242448Distance.evalR v = A242448Distance.vertex w u →\n    ∀ (b : Bool) (n : ℕ),\n      ∃ v',\n        A242448Distance.evalR v' = A242448Distance.vertex w (u + if b = true then ↑n else -↑n) ∧\n          v'.length = v.length + n",
+      "deps": [
+        "A242448Distance.Letter",
+        "A242448Distance.evalR",
+        "A242448Distance.extend_reflect",
+        "A242448Distance.vertex"
+      ]
+    },
+    {
+      "id": "A242448Distance.walk_to",
+      "kind": "theorem",
+      "statement": "∀ (w : List Bool) (u t : ℤ) (v : List A242448Distance.Letter),\n  A242448Distance.evalR v = A242448Distance.vertex w u →\n    ∃ v',\n      A242448Distance.evalR v' = A242448Distance.vertex w t ∧ ↑v'.length = ↑v.length + A242448Distance.magnitude (t - u)",
+      "deps": [
+        "A242448Distance.Letter",
+        "A242448Distance.evalR",
+        "A242448Distance.magnitude",
+        "A242448Distance.vertex",
+        "A242448Distance.walk_length"
+      ]
+    },
+    {
+      "id": "A242448Distance.weight",
+      "kind": "def",
+      "statement": "A242448Distance.Shape → Bool → ℕ",
+      "deps": [
+        "A242448Distance.Shape",
+        "A242448Distance.extra"
+      ]
+    },
+    {
+      "id": "A242448Distance.weight_cast",
+      "kind": "theorem",
+      "statement": "∀ (p : A242448Distance.Shape) (j : Bool), ↑(A242448Distance.weight p j) = 1 + A242448Distance.extra p j",
+      "deps": [
+        "A242448Distance.Shape",
+        "A242448Distance.Shape.A",
+        "A242448Distance.Shape.B",
+        "A242448Distance.Shape.C",
+        "A242448Distance.extra",
+        "A242448Distance.weight"
+      ]
+    },
+    {
+      "id": "A242448Distance.weight_pos",
+      "kind": "theorem",
+      "statement": "∀ (p : A242448Distance.Shape) (j : Bool), 0 < A242448Distance.weight p j",
+      "deps": [
+        "A242448Distance.Shape",
+        "A242448Distance.Shape.A",
+        "A242448Distance.Shape.B",
+        "A242448Distance.Shape.C",
+        "A242448Distance.weight"
+      ]
+    },
+    {
+      "id": "A242448Distance.within_succ",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (p : OMA.S_oeis_a242448.Poly),\n  A242448Distance.Within (n + 1) p ↔ A242448Distance.ExactLength (n + 1) p ∨ A242448Distance.Within n p",
+      "deps": [
+        "A242448Distance.ExactLength",
+        "A242448Distance.Letter",
+        "A242448Distance.Within",
+        "A242448Distance.evalL"
+      ]
+    },
+    {
+      "id": "A242448Distance.word_lower",
+      "kind": "theorem",
+      "statement": "∀ (v : List A242448Distance.Letter),\n  ∃ w u, A242448Distance.evalR v = A242448Distance.vertex w u ∧ A242448Distance.grade w u ≤ ↑v.length",
+      "deps": [
+        "A242448Distance.Letter",
+        "A242448Distance.Letter.double",
+        "A242448Distance.Letter.one",
+        "A242448Distance.Letter.two",
+        "A242448Distance.departure",
+        "A242448Distance.double_edge",
+        "A242448Distance.evalR",
+        "A242448Distance.find_child",
+        "A242448Distance.grade",
+        "A242448Distance.grade_adjacent",
+        "A242448Distance.grade_double",
+        "A242448Distance.onRight",
+        "A242448Distance.parity",
+        "A242448Distance.reflect_evens",
+        "A242448Distance.reflect_odds",
+        "A242448Distance.vertex"
+      ]
+    },
+    {
+      "id": "A242448Distance.word_upper",
+      "kind": "theorem",
+      "statement": "∀ (w : List Bool) (t : ℤ),\n  ∃ v, A242448Distance.evalR v = A242448Distance.vertex w t ∧ ↑v.length = A242448Distance.grade w t",
+      "deps": [
+        "A242448Distance.Letter",
+        "A242448Distance.Letter.double",
+        "A242448Distance.baseCost",
+        "A242448Distance.child",
+        "A242448Distance.departure",
+        "A242448Distance.distance_transition",
+        "A242448Distance.double_edge",
+        "A242448Distance.evalR",
+        "A242448Distance.extra",
+        "A242448Distance.grade",
+        "A242448Distance.magnitude",
+        "A242448Distance.onRight",
+        "A242448Distance.profile",
+        "A242448Distance.shapeAt",
+        "A242448Distance.vertex",
+        "A242448Distance.walk_to"
+      ]
+    },
+    {
+      "id": "A242448Distance.zero_exact",
+      "kind": "theorem",
+      "statement": "∀ (p : OMA.S_oeis_a242448.Poly), A242448Distance.ExactLength 0 p ↔ (0, 1) = p",
+      "deps": [
+        "A242448Distance.ExactLength",
+        "A242448Distance.Letter",
+        "A242448Distance.Within",
+        "A242448Distance.evalL",
+        "A242448Distance.zero_word"
+      ]
+    },
+    {
+      "id": "A242448Distance.zero_word",
+      "kind": "theorem",
+      "statement": "∀ (p : OMA.S_oeis_a242448.Poly), A242448Distance.Within 0 p ↔ (0, 1) = p",
+      "deps": [
+        "A242448Distance.Letter",
+        "A242448Distance.Within",
+        "A242448Distance.evalL"
+      ]
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  6 ≤ n → OMA.S_oeis_a242448.a242448 n = 2 * OMA.S_oeis_a242448.a242448 (n - 1) - OMA.S_oeis_a242448.a242448 (n - 3)",
+      "deps": [
+        "A242448Distance.Position",
+        "A242448Distance.Shape.A",
+        "A242448Distance.a_fib_rule",
+        "A242448Distance.row_count",
+        "A242448Distance.shell",
+        "A242448Distance.tally"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCommGroup.toAddCancelCommMonoid",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.addLeftReflectLE_of_addLeftMono",
+    "AddGroup.toSubNegMonoid",
+    "AddGroup.toSubtractionMonoid",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.casesOn",
+    "Bool.false",
+    "Bool.false_eq_true",
+    "Bool.true",
+    "Bool.true_eq_false",
+    "CharP.cast_eq_zero",
+    "CharP.ofCharZero",
+    "Classical.propDecidable",
+    "CommMagma.toMul",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemiring.toSemiring",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "DFunLike.coe",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "DecidableEq",
+    "Disjoint",
+    "Distrib.leftDistribClass",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "Dvd.dvd",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.casesOn",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "EuclideanDomain.mod_eq_zero._simp_1",
+    "EuclideanDomain.toCommRing",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Finset",
+    "Finset.card",
+    "Finset.card_image_of_injective",
+    "Finset.card_insert_of_notMem",
+    "Finset.card_map",
+    "Finset.card_singleton",
+    "Finset.card_union_of_disjoint",
+    "Finset.disjoint_left",
+    "Finset.disjoint_union_left",
+    "Finset.ext",
+    "Finset.image",
+    "Finset.instEmptyCollection",
+    "Finset.instInsert",
+    "Finset.instOrderBot",
+    "Finset.instPartialOrder",
+    "Finset.instSDiff",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.instUnion",
+    "Finset.map",
+    "Finset.mem_image",
+    "Finset.mem_insert._simp_1",
+    "Finset.mem_map",
+    "Finset.mem_sdiff",
+    "Finset.mem_singleton._simp_1",
+    "Finset.mem_union",
+    "Finset.mem_union._simp_1",
+    "Finset.notMem_empty._simp_1",
+    "Finset.union_assoc",
+    "Finset.union_idempotent",
+    "Function.Embedding",
+    "Function.Embedding.mk",
+    "Function.Injective",
+    "Function.instFunLikeEmbedding",
+    "GT.gt",
+    "HAdd.hAdd",
+    "HAppend.hAppend",
+    "HDiv.hDiv",
+    "HEq",
+    "HEq.refl",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSub.hSub",
+    "HasDistribNeg.toInvolutiveNeg",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Insert.insert",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.ctorIdx",
+    "Int.decLe",
+    "Int.decLt",
+    "Int.decidableDvd",
+    "Int.emod_def",
+    "Int.emod_lt_of_pos",
+    "Int.emod_nonneg",
+    "Int.euclideanDomain",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddCommSemigroup",
+    "Int.instAddGroup",
+    "Int.instAddLeftMono",
+    "Int.instAddMonoid",
+    "Int.instCharZero",
+    "Int.instCommRing",
+    "Int.instCommSemiring",
+    "Int.instConditionallyCompleteLinearOrder",
+    "Int.instDecidableEq",
+    "Int.instDistrib",
+    "Int.instDiv",
+    "Int.instIsStrictOrderedRing",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instLinearOrder",
+    "Int.instMax",
+    "Int.instMin",
+    "Int.instMod",
+    "Int.instMonoid",
+    "Int.instMul",
+    "Int.instNatPow",
+    "Int.instNeZeroOfNatOfNat",
+    "Int.instNegInt",
+    "Int.instNontrivial",
+    "Int.instRing",
+    "Int.instSemiring",
+    "Int.instStarOrderedRing",
+    "Int.instStarRing",
+    "Int.instSub",
+    "Int.instSuccAddOrder",
+    "Int.instZeroLEOneClass",
+    "Int.le_toNat._simp_1",
+    "Int.lt_mul_ediv_self_add",
+    "Int.lt_or_gt_of_ne",
+    "Int.max_def",
+    "Int.min_def",
+    "Int.mul_add_emod_self_left",
+    "Int.mul_ediv_self_le",
+    "Int.natAbs",
+    "Int.natCast_add",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.pow_right_injective",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "Int.toNat",
+    "Int.toNat_eq_max",
+    "Int.toNat_le._simp_1",
+    "InvImage",
+    "InvolutiveNeg.toNeg",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsOrderedRing.toPosMulMono",
+    "IsRightCancelAdd.addRightReflectLE_of_addRightReflectLT",
+    "IsStrictOrderedRing.toPosMulStrictMono",
+    "LE.le",
+    "LT.lt",
+    "LT.lt.le",
+    "Lattice.toSemilatticeInf",
+    "Lattice.toSemilatticeSup",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.and_not_or_not_and_of_not_iff",
+    "Lean.Omega.Decidable.or_not_not_of_not_and",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.le_of_not_lt",
+    "Lean.Omega.Int.lt_of_not_le",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.neg_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instNeg",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.neg_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.and_not_not_of_not_or",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.ite_disjunction",
+    "Lean.Omega.tidy_sat",
+    "LinearOrder.toLattice",
+    "LinearOrder.toMin",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "List",
+    "List.append_assoc",
+    "List.append_nil",
+    "List.below",
+    "List.brecOn",
+    "List.casesOn",
+    "List.cons",
+    "List.cons.injEq",
+    "List.ctorIdx",
+    "List.decidableBAll",
+    "List.instAppend",
+    "List.instMonad",
+    "List.length",
+    "List.length_eq_zero_iff",
+    "List.length_eq_zero_iff._simp_1",
+    "List.length_reverse",
+    "List.nil",
+    "List.nil_eq._simp_1",
+    "List.rec",
+    "List.reverse",
+    "List.reverse_cons",
+    "List.reverse_reverse",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_le_false",
+    "Mathlib.Meta.NormNum.isNat_le_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_natCast",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Max.max",
+    "Membership.mem",
+    "Min.min",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MonoidWithZero.toMulZeroOneClass",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toZero",
+    "MulZeroOneClass.toMulOneClass",
+    "MulZeroOneClass.toMulZeroClass",
+    "NPow.toPow",
+    "Nat",
+    "Nat.add_eq_zero_iff._simp_1",
+    "Nat.add_left_cancel_iff._simp_1",
+    "Nat.add_right_cancel_iff._simp_1",
+    "Nat.below",
+    "Nat.ble",
+    "Nat.brecOn",
+    "Nat.casesAuxOn",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_nonneg'",
+    "Nat.cast_one",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.hasNotBit",
+    "Nat.instAddCancelCommMonoid",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCanonicallyOrderedAdd",
+    "Nat.instCommSemiring",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instOne",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.land",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.ne_of_beq_eq_false",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.right_eq_add._simp_1",
+    "Nat.shiftRight",
+    "Nat.sub_eq_zero_of_le",
+    "Nat.sub_lt",
+    "Nat.succ",
+    "Nat.zero_le",
+    "Ne",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonUnitalCommRing.toNonUnitalCommSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalCommSemiring.toNonUnitalSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocCommSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocCommSemiring.toCommMagma",
+    "NonUnitalNonAssocRing.toHasDistribNeg",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "NonUnitalSemiring.toSemigroupWithZero",
+    "Not",
+    "OMA.S_oeis_a242448.Poly",
+    "OMA.S_oeis_a242448.a242448",
+    "OMA.S_oeis_a242448.f1",
+    "OMA.S_oeis_a242448.f2",
+    "OMA.S_oeis_a242448.f3",
+    "OMA.S_oeis_a242448.iterateStep",
+    "OMA.S_oeis_a242448.row",
+    "OfNat.ofNat",
+    "OfNat.ofNat_ne_one._simp_1",
+    "One.toOfNat1",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "Order.lt_two_iff._simp_1",
+    "PSigma",
+    "PSigma.casesOn",
+    "PSigma.mk",
+    "PSigma.rec",
+    "PULift",
+    "PartialOrder.toPreorder",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.casesOn",
+    "Prod.ext",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.mk.inj",
+    "Prod.mk.injEq",
+    "Prod.snd",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "SDiff.sdiff",
+    "SemigroupWithZero.toSemigroup",
+    "SemilatticeInf.toMin",
+    "SemilatticeInf.toPartialOrder",
+    "SemilatticeSup.toMax",
+    "SemilatticeSup.toPartialOrder",
+    "Semiring.toMonoid",
+    "Semiring.toMonoidWithZero",
+    "Semiring.toNonAssocSemiring",
+    "SetLike.instMembership",
+    "Singleton.singleton",
+    "StarOrderedRing.toIsOrderedRing",
+    "Std.le_refl._simp_1",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toNeg",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "True",
+    "True.intro",
+    "Union.union",
+    "Unit",
+    "Unit.unit",
+    "WellFounded.Nat.fix",
+    "WellFounded.Nat.fix_eq",
+    "Zero.toOfNat0",
+    "addRightReflectLE_of_addLeftReflectLE",
+    "add_le_add_iff_left._simp_1",
+    "add_le_add_iff_right._simp_1",
+    "add_neg_le_iff_le_add._simp_1",
+    "add_nonneg",
+    "add_right_inj._simp_1",
+    "add_sub_cancel",
+    "add_tsub_cancel_right",
+    "add_zero",
+    "and_false",
+    "cond",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "contravariant_lt_of_covariant_le",
+    "contravariant_swap_add_of_contravariant_add",
+    "covariant_swap_add_of_covariant_add",
+    "dite",
+    "eq_comm",
+    "eq_false",
+    "eq_false'",
+    "eq_of_heq",
+    "eq_self",
+    "eq_true",
+    "exists_const._simp_1",
+    "exists_eq_left'._simp_1",
+    "false_and",
+    "false_or",
+    "funext",
+    "ge_iff_le._simp_1",
+    "have_val_congr'",
+    "id",
+    "iff_self",
+    "inf_le_iff._simp_1",
+    "inferInstance",
+    "instAddNat",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqList",
+    "instDecidableEqNat",
+    "instDecidableEqProd",
+    "instDecidableFalse",
+    "instDecidableIff",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDecidableTrue",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instHAdd",
+    "instHAppendOfAppend",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSub",
+    "instInhabitedBool",
+    "instIsLeftCancelAddOfAddLeftReflectLE",
+    "instIsRightCancelAddOfAddRightReflectLE",
+    "instLENat",
+    "instLTNat",
+    "instLatticeInt",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instNoMaxOrderOfNontrivial",
+    "instNonemptyOfInhabited",
+    "instNonemptyOfMonad",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instPowNat",
+    "instReflLe",
+    "instSubNat",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "ite_self",
+    "le_add_iff_nonneg_left._simp_1",
+    "le_add_neg_iff_add_le._simp_1",
+    "le_antisymm",
+    "le_inf_iff._simp_1",
+    "le_neg_add_iff_add_le._simp_1",
+    "le_of_le_of_eq",
+    "le_of_not_ge",
+    "le_rfl",
+    "le_sup_iff._simp_3",
+    "lt_of_lt_of_le",
+    "lt_or_gt_of_ne",
+    "min_eq_left",
+    "min_eq_right",
+    "min_self",
+    "mul_add",
+    "mul_comm",
+    "mul_ite",
+    "mul_le_mul_of_nonneg_left",
+    "mul_neg",
+    "mul_one",
+    "neg_add_rev",
+    "neg_inj._simp_1",
+    "neg_le_neg_iff._simp_1",
+    "neg_neg",
+    "neg_sub",
+    "neg_zero",
+    "noConfusion_of_Nat",
+    "not_false_eq_true",
+    "not_le._simp_1",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_ne_zero._simp_1",
+    "or_comm",
+    "or_congr_right",
+    "or_false",
+    "or_self",
+    "pow_right_inj₀._simp_1",
+    "pow_succ",
+    "pow_zero",
+    "propext",
+    "rfl",
+    "semigroupDvd",
+    "sub_eq_add_neg",
+    "sub_neg_eq_add",
+    "sub_sub_cancel",
+    "sub_zero",
+    "sup_le_iff._simp_3",
+    "true_and",
+    "tsub_self",
+    "wfParam",
+    "zero_add",
+    "zero_le._simp_1",
+    "zero_le_one._simp_1"
+  ]
+}

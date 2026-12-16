@@ -1,0 +1,6202 @@
+{
+  "proofId": "oeis-a229015",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.P_oeis_a229015.NComp",
+      "kind": "def",
+      "statement": "(k : ℕ) → (Fin (k + 1) → Bool) → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.P_oeis_a229015.NComp_decCap_eq",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (mask : Fin (2 ^ (k + 1))),\n  OMA.P_oeis_a229015.NComp k (OMA.P_oeis_a229015.decCap (k + 1) mask) =\n    k - 1 + OMA.P_oeis_a229015.popcount (k + 1) ↑mask",
+      "deps": [
+        "OMA.P_oeis_a229015.NComp",
+        "OMA.P_oeis_a229015.decCap",
+        "OMA.P_oeis_a229015.popcount",
+        "OMA.P_oeis_a229015.popcount_eq_sum"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.a_eq_weight_sum",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  1 ≤ n →\n    OMA.S_oeis_a229015.a n = ∑ k, ∑ c1, OMA.P_oeis_a229015.wVal (↑k + 1) ↑c1 * OMA.P_oeis_a229015.gapCard n (↑k + 1) ↑c1",
+      "deps": [
+        "OMA.P_oeis_a229015.NComp",
+        "OMA.P_oeis_a229015.card_gapsMatch",
+        "OMA.P_oeis_a229015.decCap",
+        "OMA.P_oeis_a229015.decCap_encCap",
+        "OMA.P_oeis_a229015.decYC",
+        "OMA.P_oeis_a229015.decYC_encYC",
+        "OMA.P_oeis_a229015.encCap",
+        "OMA.P_oeis_a229015.encCap_decCap",
+        "OMA.P_oeis_a229015.encYC",
+        "OMA.P_oeis_a229015.encYC_decYC",
+        "OMA.P_oeis_a229015.gapCard",
+        "OMA.P_oeis_a229015.gapsMatch",
+        "OMA.P_oeis_a229015.instDecidableGapsMatch",
+        "OMA.P_oeis_a229015.instDecidableIsSurj",
+        "OMA.P_oeis_a229015.isSurj",
+        "OMA.P_oeis_a229015.isValidDP",
+        "OMA.P_oeis_a229015.isValidDP_iff",
+        "OMA.P_oeis_a229015.isValid_iff_comp",
+        "OMA.P_oeis_a229015.popcount",
+        "OMA.P_oeis_a229015.popcount_eq_card",
+        "OMA.P_oeis_a229015.wCount_eq",
+        "OMA.P_oeis_a229015.wVal",
+        "OMA.P_oeis_a229015.yComp"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.a_poly_q",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  11 ≤ n →\n    ↑(OMA.S_oeis_a229015.a n) =\n      1 * (↑n - 1) / 1 + 20 + 44 * (↑n - 2) / 1 + 26 * ((↑n - 2) * (↑n - 3)) / 2 + 198 + 392 * (↑n - 3) / 1 +\n                                334 * ((↑n - 3) * (↑n - 4)) / 2 +\n                              104 * ((↑n - 3) * (↑n - 4) * (↑n - 5)) / 6 +\n                            388 +\n                          876 * (↑n - 4) / 1 +\n                        980 * ((↑n - 4) * (↑n - 5)) / 2 +\n                      544 * ((↑n - 4) * (↑n - 5) * (↑n - 6)) / 6 +\n                    120 * ((↑n - 4) * (↑n - 5) * (↑n - 6) * (↑n - 7)) / 24 +\n                  188 +\n                490 * (↑n - 5) / 1 +\n              680 * ((↑n - 5) * (↑n - 6)) / 2 +\n            530 * ((↑n - 5) * (↑n - 6) * (↑n - 7)) / 6 +\n          220 * ((↑n - 5) * (↑n - 6) * (↑n - 7) * (↑n - 8)) / 24 +\n        38 * ((↑n - 5) * (↑n - 6) * (↑n - 7) * (↑n - 8) * (↑n - 9)) / 120",
+      "deps": [
+        "OMA.P_oeis_a229015.a_eq_weight_sum",
+        "OMA.P_oeis_a229015.choose_cast_q_1",
+        "OMA.P_oeis_a229015.choose_cast_q_2",
+        "OMA.P_oeis_a229015.choose_cast_q_3",
+        "OMA.P_oeis_a229015.choose_cast_q_4",
+        "OMA.P_oeis_a229015.choose_cast_q_5",
+        "OMA.P_oeis_a229015.gapCard",
+        "OMA.P_oeis_a229015.wVal"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.a_val_1",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a229015.a 1 = 2",
+      "deps": [
+        "OMA.P_oeis_a229015.a_eq_weight_sum",
+        "OMA.P_oeis_a229015.gapCard",
+        "OMA.P_oeis_a229015.wVal"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.a_val_10",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a229015.a 10 = 63605",
+      "deps": [
+        "OMA.P_oeis_a229015.a_eq_weight_sum",
+        "OMA.P_oeis_a229015.gapCard",
+        "OMA.P_oeis_a229015.wVal"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.a_val_11",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a229015.a 11 = 97668",
+      "deps": [
+        "OMA.P_oeis_a229015.a_eq_weight_sum",
+        "OMA.P_oeis_a229015.gapCard",
+        "OMA.P_oeis_a229015.wVal"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.a_val_12",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a229015.a 12 = 144773",
+      "deps": [
+        "OMA.P_oeis_a229015.a_eq_weight_sum",
+        "OMA.P_oeis_a229015.gapCard",
+        "OMA.P_oeis_a229015.wVal"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.a_val_13",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a229015.a 13 = 208298",
+      "deps": [
+        "OMA.P_oeis_a229015.a_eq_weight_sum",
+        "OMA.P_oeis_a229015.gapCard",
+        "OMA.P_oeis_a229015.wVal"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.a_val_14",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a229015.a 14 = 292151",
+      "deps": [
+        "OMA.P_oeis_a229015.a_eq_weight_sum",
+        "OMA.P_oeis_a229015.gapCard",
+        "OMA.P_oeis_a229015.wVal"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.a_val_15",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a229015.a 15 = 400808",
+      "deps": [
+        "OMA.P_oeis_a229015.a_eq_weight_sum",
+        "OMA.P_oeis_a229015.gapCard",
+        "OMA.P_oeis_a229015.wVal"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.a_val_16",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a229015.a 16 = 539351",
+      "deps": [
+        "OMA.P_oeis_a229015.a_eq_weight_sum",
+        "OMA.P_oeis_a229015.gapCard",
+        "OMA.P_oeis_a229015.wVal"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.a_val_2",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a229015.a 2 = 57",
+      "deps": [
+        "OMA.P_oeis_a229015.a_eq_weight_sum",
+        "OMA.P_oeis_a229015.gapCard",
+        "OMA.P_oeis_a229015.wVal"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.a_val_3",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a229015.a 3 = 332",
+      "deps": [
+        "OMA.P_oeis_a229015.a_eq_weight_sum",
+        "OMA.P_oeis_a229015.gapCard",
+        "OMA.P_oeis_a229015.wVal"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.a_val_4",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a229015.a 4 = 1145",
+      "deps": [
+        "OMA.P_oeis_a229015.a_eq_weight_sum",
+        "OMA.P_oeis_a229015.gapCard",
+        "OMA.P_oeis_a229015.wVal"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.a_val_5",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a229015.a 5 = 3002",
+      "deps": [
+        "OMA.P_oeis_a229015.a_eq_weight_sum",
+        "OMA.P_oeis_a229015.gapCard",
+        "OMA.P_oeis_a229015.wVal"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.a_val_6",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a229015.a 6 = 6635",
+      "deps": [
+        "OMA.P_oeis_a229015.a_eq_weight_sum",
+        "OMA.P_oeis_a229015.gapCard",
+        "OMA.P_oeis_a229015.wVal"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.a_val_7",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a229015.a 7 = 13040",
+      "deps": [
+        "OMA.P_oeis_a229015.a_eq_weight_sum",
+        "OMA.P_oeis_a229015.gapCard",
+        "OMA.P_oeis_a229015.wVal"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.a_val_8",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a229015.a 8 = 23515",
+      "deps": [
+        "OMA.P_oeis_a229015.a_eq_weight_sum",
+        "OMA.P_oeis_a229015.gapCard",
+        "OMA.P_oeis_a229015.wVal"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.a_val_9",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a229015.a 9 = 39698",
+      "deps": [
+        "OMA.P_oeis_a229015.a_eq_weight_sum",
+        "OMA.P_oeis_a229015.gapCard",
+        "OMA.P_oeis_a229015.wVal"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.a_zero",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a229015.a 0 = 0",
+      "deps": []
+    },
+    {
+      "id": "OMA.P_oeis_a229015.card_gapsMatch",
+      "kind": "theorem",
+      "statement": "∀ (n k : ℕ) (hk : 1 ≤ k) (cap : Fin (k + 1) → Bool),\n  Fintype.card { v // StrictMono v ∧ OMA.P_oeis_a229015.gapsMatch n k hk v cap } =\n    OMA.P_oeis_a229015.gapCard n k {t | cap t = true}.card",
+      "deps": [
+        "OMA.P_oeis_a229015.card_pos_comp",
+        "OMA.P_oeis_a229015.gapCard",
+        "OMA.P_oeis_a229015.gapsMatch",
+        "OMA.P_oeis_a229015.instDecidableGapsMatch"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.card_pos_comp",
+      "kind": "theorem",
+      "statement": "∀ (M S r : ℕ),\n  S ≤ M → 1 ≤ r → r ≤ S → Fintype.card { g // (∀ (i : Fin r), 1 ≤ ↑(g i)) ∧ ∑ i, ↑(g i) = S } = (S - 1).choose (r - 1)",
+      "deps": []
+    },
+    {
+      "id": "OMA.P_oeis_a229015.choose_cast_q_1",
+      "kind": "theorem",
+      "statement": "∀ (x : ℕ), 1 ≤ x → ↑(x.choose 1) = (↑x - 0) / 1",
+      "deps": []
+    },
+    {
+      "id": "OMA.P_oeis_a229015.choose_cast_q_2",
+      "kind": "theorem",
+      "statement": "∀ (x : ℕ), 2 ≤ x → ↑(x.choose 2) = (↑x - 0) * (↑x - 1) / 2",
+      "deps": []
+    },
+    {
+      "id": "OMA.P_oeis_a229015.choose_cast_q_3",
+      "kind": "theorem",
+      "statement": "∀ (x : ℕ), 3 ≤ x → ↑(x.choose 3) = (↑x - 0) * (↑x - 1) * (↑x - 2) / 6",
+      "deps": []
+    },
+    {
+      "id": "OMA.P_oeis_a229015.choose_cast_q_4",
+      "kind": "theorem",
+      "statement": "∀ (x : ℕ), 4 ≤ x → ↑(x.choose 4) = (↑x - 0) * (↑x - 1) * (↑x - 2) * (↑x - 3) / 24",
+      "deps": []
+    },
+    {
+      "id": "OMA.P_oeis_a229015.choose_cast_q_5",
+      "kind": "theorem",
+      "statement": "∀ (x : ℕ), 5 ≤ x → ↑(x.choose 5) = (↑x - 0) * (↑x - 1) * (↑x - 2) * (↑x - 3) * (↑x - 4) / 120",
+      "deps": []
+    },
+    {
+      "id": "OMA.P_oeis_a229015.coeff_X_pow_mul_eq",
+      "kind": "theorem",
+      "statement": "∀ (f : PowerSeries ℚ) (j n : ℕ),\n  (PowerSeries.coeff n) (PowerSeries.X ^ j * f) = if j ≤ n then (PowerSeries.coeff (n - j)) f else 0",
+      "deps": []
+    },
+    {
+      "id": "OMA.P_oeis_a229015.coeff_mul_X_pow_eq",
+      "kind": "theorem",
+      "statement": "∀ (f : PowerSeries ℚ) (j n : ℕ),\n  (PowerSeries.coeff n) (f * PowerSeries.X ^ j) = if j ≤ n then (PowerSeries.coeff (n - j)) f else 0",
+      "deps": [
+        "OMA.P_oeis_a229015.coeff_X_pow_mul_eq"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.decCap",
+      "kind": "def",
+      "statement": "(k : ℕ) → Fin (2 ^ k) → Fin k → Bool",
+      "deps": []
+    },
+    {
+      "id": "OMA.P_oeis_a229015.decCap_encCap",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (cap : Fin k → Bool), OMA.P_oeis_a229015.decCap k (OMA.P_oeis_a229015.encCap k cap) = cap",
+      "deps": [
+        "OMA.P_oeis_a229015.decCap",
+        "OMA.P_oeis_a229015.encCap"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.decYC",
+      "kind": "def",
+      "statement": "(k : ℕ) → Fin (k ^ 5) → Fin 5 → Fin k",
+      "deps": []
+    },
+    {
+      "id": "OMA.P_oeis_a229015.decYC_encYC",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (hk : 1 ≤ k) (yc : Fin 5 → Fin k), OMA.P_oeis_a229015.decYC k (OMA.P_oeis_a229015.encYC k hk yc) = yc",
+      "deps": [
+        "OMA.P_oeis_a229015.decYC",
+        "OMA.P_oeis_a229015.encYC"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.dpInit",
+      "kind": "def",
+      "statement": "ℕ → List (List Bool)",
+      "deps": []
+    },
+    {
+      "id": "OMA.P_oeis_a229015.dpRun",
+      "kind": "def",
+      "statement": "(N : ℕ) → (Fin 5 → Fin (N + 1)) → (r : ℕ) → r ≤ 5 → List (List Bool)",
+      "deps": [
+        "OMA.P_oeis_a229015.dpStep"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.dpRun.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ) (y y_1 : Fin 5 → Fin (N + 1)),\n  y = y_1 →\n    ∀ (r r_1 : ℕ) (e_r : r = r_1) (a : r ≤ 5), OMA.P_oeis_a229015.dpRun N y r a = OMA.P_oeis_a229015.dpRun N y_1 r_1 ⋯",
+      "deps": [
+        "OMA.P_oeis_a229015.dpRun"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.dpRun_eq_foldl",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ) (y : Fin 5 → Fin (N + 1)) (r : ℕ) (hr : r ≤ 5),\n  OMA.P_oeis_a229015.dpRun N y r hr =\n    List.foldl (fun cur yi => OMA.P_oeis_a229015.dpStep N yi cur) (OMA.P_oeis_a229015.dpInit N)\n      (List.map (fun i => if h : i < 5 then ↑(y ⟨i, h⟩) else 0) (List.range r))",
+      "deps": [
+        "OMA.P_oeis_a229015.dpInit",
+        "OMA.P_oeis_a229015.dpRun",
+        "OMA.P_oeis_a229015.dpStep"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.dpRun_iff",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ) (y : Fin 5 → Fin (N + 1)) (r : ℕ) (hr : r ≤ 5) (b c : Fin (N + 1)),\n  OMA.P_oeis_a229015.getMat (OMA.P_oeis_a229015.dpRun N y r hr) ↑b ↑c = true ↔\n    ∃ x,\n      x ⟨r, ⋯⟩ = b ∧\n        x ⟨r + 1, ⋯⟩ = c ∧\n          (∀ (i : Fin (r + 1)), x ⟨↑i, ⋯⟩ ≠ x ⟨↑i + 1, ⋯⟩) ∧\n            ∀ (i : Fin r), ↑(y ⟨↑i, ⋯⟩) = OMA.S_oeis_a229015.med3 ↑(x ⟨↑i, ⋯⟩) ↑(x ⟨↑i + 1, ⋯⟩) ↑(x ⟨↑i + 2, ⋯⟩)",
+      "deps": [
+        "OMA.P_oeis_a229015.dpRun",
+        "OMA.P_oeis_a229015.dpStep",
+        "OMA.P_oeis_a229015.dpStep_iff",
+        "OMA.P_oeis_a229015.getD_map_range",
+        "OMA.P_oeis_a229015.getMat"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.dpStep",
+      "kind": "def",
+      "statement": "ℕ → ℕ → List (List Bool) → List (List Bool)",
+      "deps": [
+        "OMA.P_oeis_a229015.getMat"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.dpStep_iff",
+      "kind": "theorem",
+      "statement": "∀ (N yi : ℕ),\n  yi ≤ N →\n    ∀ (cur : List (List Bool)) (b c : Fin (N + 1)),\n      OMA.P_oeis_a229015.getMat (OMA.P_oeis_a229015.dpStep N yi cur) ↑b ↑c = true ↔\n        b ≠ c ∧ ∃ a, OMA.P_oeis_a229015.getMat cur ↑a ↑b = true ∧ OMA.S_oeis_a229015.med3 ↑a ↑b ↑c = yi",
+      "deps": [
+        "OMA.P_oeis_a229015.dpStep",
+        "OMA.P_oeis_a229015.getD_map_range",
+        "OMA.P_oeis_a229015.getMat"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.encCap",
+      "kind": "def",
+      "statement": "(k : ℕ) → (Fin k → Bool) → Fin (2 ^ k)",
+      "deps": []
+    },
+    {
+      "id": "OMA.P_oeis_a229015.encCap_decCap",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (mask : Fin (2 ^ k)), OMA.P_oeis_a229015.encCap k (OMA.P_oeis_a229015.decCap k mask) = mask",
+      "deps": [
+        "OMA.P_oeis_a229015.decCap",
+        "OMA.P_oeis_a229015.encCap"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.encYC",
+      "kind": "def",
+      "statement": "(k : ℕ) → 1 ≤ k → (Fin 5 → Fin k) → Fin (k ^ 5)",
+      "deps": []
+    },
+    {
+      "id": "OMA.P_oeis_a229015.encYC.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (_hk : 1 ≤ k) (yc yc_1 : Fin 5 → Fin k),\n  yc = yc_1 → OMA.P_oeis_a229015.encYC k _hk yc = OMA.P_oeis_a229015.encYC k _hk yc_1",
+      "deps": [
+        "OMA.P_oeis_a229015.encYC"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.encYC_decYC",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (hk : 1 ≤ k) (code : Fin (k ^ 5)), OMA.P_oeis_a229015.encYC k hk (OMA.P_oeis_a229015.decYC k code) = code",
+      "deps": [
+        "OMA.P_oeis_a229015.decYC",
+        "OMA.P_oeis_a229015.encYC"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.foldl_cond_add_shift",
+      "kind": "theorem",
+      "statement": "∀ (l : List ℕ) (p : ℕ → Bool) (f : ℕ → ℕ) (a : ℕ),\n  List.foldl (fun acc x => if p x = true then acc + f x else acc) a l =\n    a + List.foldl (fun acc x => if p x = true then acc + f x else acc) 0 l",
+      "deps": []
+    },
+    {
+      "id": "OMA.P_oeis_a229015.gapCard",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.P_oeis_a229015.gapsMatch",
+      "kind": "def",
+      "statement": "(n k : ℕ) → 1 ≤ k → (Fin k → Fin (n + 1)) → (Fin (k + 1) → Bool) → Prop",
+      "deps": []
+    },
+    {
+      "id": "OMA.P_oeis_a229015.gapsMatch.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ (n k : ℕ) (hk : 1 ≤ k) (v v_1 : Fin k → Fin (n + 1)),\n  v = v_1 →\n    ∀ (cap cap_1 : Fin (k + 1) → Bool),\n      cap = cap_1 → OMA.P_oeis_a229015.gapsMatch n k hk v cap = OMA.P_oeis_a229015.gapsMatch n k hk v_1 cap_1",
+      "deps": [
+        "OMA.P_oeis_a229015.gapsMatch"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.getD_map_range",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} (n i : ℕ) (f : ℕ → α) (d : α), i < n → (List.map f (List.range n)).getD i d = f i",
+      "deps": []
+    },
+    {
+      "id": "OMA.P_oeis_a229015.getMat",
+      "kind": "def",
+      "statement": "List (List Bool) → ℕ → ℕ → Bool",
+      "deps": []
+    },
+    {
+      "id": "OMA.P_oeis_a229015.instDecidableGapsMatch",
+      "kind": "def",
+      "statement": "(n k : ℕ) →\n  (hk : 1 ≤ k) →\n    (v : Fin k → Fin (n + 1)) → (cap : Fin (k + 1) → Bool) → Decidable (OMA.P_oeis_a229015.gapsMatch n k hk v cap)",
+      "deps": [
+        "OMA.P_oeis_a229015.gapsMatch"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.instDecidableIsSurj",
+      "kind": "def",
+      "statement": "(k : ℕ) → (yc : Fin 5 → Fin k) → Decidable (OMA.P_oeis_a229015.isSurj k yc)",
+      "deps": [
+        "OMA.P_oeis_a229015.isSurj"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.isSurj",
+      "kind": "def",
+      "statement": "(k : ℕ) → (Fin 5 → Fin k) → Prop",
+      "deps": []
+    },
+    {
+      "id": "OMA.P_oeis_a229015.isSurjFast",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Bool",
+      "deps": []
+    },
+    {
+      "id": "OMA.P_oeis_a229015.isSurjFast_iff",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ),\n  1 ≤ k →\n    ∀ (code : Fin (k ^ 5)),\n      OMA.P_oeis_a229015.isSurjFast k ↑code = true ↔ OMA.P_oeis_a229015.isSurj k (OMA.P_oeis_a229015.decYC k code)",
+      "deps": [
+        "OMA.P_oeis_a229015.decYC",
+        "OMA.P_oeis_a229015.isSurj",
+        "OMA.P_oeis_a229015.isSurjFast"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.isValidDP",
+      "kind": "def",
+      "statement": "(N : ℕ) → (Fin 5 → Fin (N + 1)) → Bool",
+      "deps": [
+        "OMA.P_oeis_a229015.dpRun",
+        "OMA.P_oeis_a229015.getMat"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.isValidDPFast",
+      "kind": "def",
+      "statement": "ℕ → List ℕ → Bool",
+      "deps": [
+        "OMA.P_oeis_a229015.dpInit",
+        "OMA.P_oeis_a229015.dpStep",
+        "OMA.P_oeis_a229015.getMat"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.isValidDP_eq_fast",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (hk : 1 ≤ k) (code : Fin (k ^ 5)) (mask : Fin (2 ^ (k + 1))),\n  OMA.P_oeis_a229015.isValidDP (OMA.P_oeis_a229015.NComp k (OMA.P_oeis_a229015.decCap (k + 1) mask))\n      (OMA.P_oeis_a229015.yComp k hk (OMA.P_oeis_a229015.decYC k code) (OMA.P_oeis_a229015.decCap (k + 1) mask)) =\n    OMA.P_oeis_a229015.isValidDPFast (k - 1 + OMA.P_oeis_a229015.popcount (k + 1) ↑mask)\n      (OMA.P_oeis_a229015.yListFast k ↑code ↑mask)",
+      "deps": [
+        "OMA.P_oeis_a229015.NComp",
+        "OMA.P_oeis_a229015.NComp_decCap_eq",
+        "OMA.P_oeis_a229015.decCap",
+        "OMA.P_oeis_a229015.decYC",
+        "OMA.P_oeis_a229015.dpInit",
+        "OMA.P_oeis_a229015.dpRun",
+        "OMA.P_oeis_a229015.dpRun_eq_foldl",
+        "OMA.P_oeis_a229015.dpStep",
+        "OMA.P_oeis_a229015.getMat",
+        "OMA.P_oeis_a229015.isValidDP",
+        "OMA.P_oeis_a229015.isValidDPFast",
+        "OMA.P_oeis_a229015.popcount",
+        "OMA.P_oeis_a229015.vComp_decCap_eq",
+        "OMA.P_oeis_a229015.yComp",
+        "OMA.P_oeis_a229015.yListFast"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.isValidDP_iff",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ) (y : Fin 5 → Fin (N + 1)), OMA.P_oeis_a229015.isValidDP N y = true ↔ OMA.S_oeis_a229015.isValid N y",
+      "deps": [
+        "OMA.P_oeis_a229015.dpRun",
+        "OMA.P_oeis_a229015.dpRun_iff",
+        "OMA.P_oeis_a229015.getMat",
+        "OMA.P_oeis_a229015.isValidDP"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.isValid_iff_comp",
+      "kind": "theorem",
+      "statement": "∀ (n k : ℕ) (hk : 1 ≤ k) (v : Fin k → Fin (n + 1)),\n  StrictMono v →\n    ∀ (yc : Fin 5 → Fin k) (cap : Fin (k + 1) → Bool),\n      OMA.P_oeis_a229015.gapsMatch n k hk v cap →\n        ((OMA.S_oeis_a229015.isValid n fun i => v (yc i)) ↔\n          OMA.S_oeis_a229015.isValid (OMA.P_oeis_a229015.NComp k cap) (OMA.P_oeis_a229015.yComp k hk yc cap))",
+      "deps": [
+        "OMA.P_oeis_a229015.NComp",
+        "OMA.P_oeis_a229015.gapsMatch",
+        "OMA.P_oeis_a229015.isValid_iff_comp.hvComp_strictMono_aux",
+        "OMA.P_oeis_a229015.med3_map_mono",
+        "OMA.P_oeis_a229015.med3_not_lt_two",
+        "OMA.P_oeis_a229015.vComp",
+        "OMA.P_oeis_a229015.vComp_strictMono",
+        "OMA.P_oeis_a229015.yComp"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.isValid_iff_comp.hvComp_strictMono_aux",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} {f : Fin k → ℕ}, StrictMono f → ∀ {a b : Fin k}, ↑a < ↑b → f a < f b",
+      "deps": []
+    },
+    {
+      "id": "OMA.P_oeis_a229015.med3_map_mono",
+      "kind": "theorem",
+      "statement": "∀ {f : ℕ → ℕ}, Monotone f → ∀ (a b c : ℕ), f (OMA.S_oeis_a229015.med3 a b c) = OMA.S_oeis_a229015.med3 (f a) (f b) (f c)",
+      "deps": []
+    },
+    {
+      "id": "OMA.P_oeis_a229015.med3_not_lt_two",
+      "kind": "theorem",
+      "statement": "∀ (a b c u : ℕ),\n  OMA.S_oeis_a229015.med3 a b c = u → ¬(u < a ∧ u < b) ∧ ¬(u < b ∧ u < c) ∧ ¬(a < u ∧ b < u) ∧ ¬(b < u ∧ c < u)",
+      "deps": []
+    },
+    {
+      "id": "OMA.P_oeis_a229015.popcount",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.P_oeis_a229015.popcount_eq_card",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (mask : Fin (2 ^ k)),\n  OMA.P_oeis_a229015.popcount k ↑mask = {j | OMA.P_oeis_a229015.decCap k mask j = true}.card",
+      "deps": [
+        "OMA.P_oeis_a229015.decCap",
+        "OMA.P_oeis_a229015.popcount"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.popcount_eq_sum",
+      "kind": "theorem",
+      "statement": "∀ (r mask : ℕ), OMA.P_oeis_a229015.popcount r mask = ∑ t, if mask / 2 ^ ↑t % 2 = 1 then 1 else 0",
+      "deps": [
+        "OMA.P_oeis_a229015.popcount"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.solution",
+      "kind": "theorem",
+      "statement": "(PowerSeries.mk fun n => ↑(OMA.S_oeis_a229015.a n)) * (1 - PowerSeries.X) ^ 6 =\n    PowerSeries.X *\n      (2 + 45 * PowerSeries.X + 20 * PowerSeries.X ^ 2 - 32 * PowerSeries.X ^ 3 + 2 * PowerSeries.X ^ 4 +\n        PowerSeries.X ^ 5) ∧\n  ∀ (n : ℕ),\n    6 < n →\n      ↑(OMA.S_oeis_a229015.a n) =\n        6 * ↑(OMA.S_oeis_a229015.a (n - 1)) - 15 * ↑(OMA.S_oeis_a229015.a (n - 2)) +\n                20 * ↑(OMA.S_oeis_a229015.a (n - 3)) -\n              15 * ↑(OMA.S_oeis_a229015.a (n - 4)) +\n            6 * ↑(OMA.S_oeis_a229015.a (n - 5)) -\n          ↑(OMA.S_oeis_a229015.a (n - 6))",
+      "deps": [
+        "OMA.P_oeis_a229015.a_poly_q",
+        "OMA.P_oeis_a229015.a_val_1",
+        "OMA.P_oeis_a229015.a_val_10",
+        "OMA.P_oeis_a229015.a_val_11",
+        "OMA.P_oeis_a229015.a_val_12",
+        "OMA.P_oeis_a229015.a_val_13",
+        "OMA.P_oeis_a229015.a_val_14",
+        "OMA.P_oeis_a229015.a_val_15",
+        "OMA.P_oeis_a229015.a_val_16",
+        "OMA.P_oeis_a229015.a_val_2",
+        "OMA.P_oeis_a229015.a_val_3",
+        "OMA.P_oeis_a229015.a_val_4",
+        "OMA.P_oeis_a229015.a_val_5",
+        "OMA.P_oeis_a229015.a_val_6",
+        "OMA.P_oeis_a229015.a_val_7",
+        "OMA.P_oeis_a229015.a_val_8",
+        "OMA.P_oeis_a229015.a_val_9",
+        "OMA.P_oeis_a229015.a_zero",
+        "OMA.P_oeis_a229015.coeff_mul_X_pow_eq"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.sum_fin_eq_foldl_range",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (f : ℕ → ℕ), ∑ i, f ↑i = List.foldl (fun acc i => acc + f i) 0 (List.range n)",
+      "deps": []
+    },
+    {
+      "id": "OMA.P_oeis_a229015.vComp",
+      "kind": "def",
+      "statement": "(k : ℕ) → (Fin (k + 1) → Bool) → Fin k → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.P_oeis_a229015.vComp_decCap_eq",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (mask : Fin (2 ^ (k + 1))) (j : Fin k),\n  OMA.P_oeis_a229015.vComp k (OMA.P_oeis_a229015.decCap (k + 1) mask) j =\n    ↑j + OMA.P_oeis_a229015.popcount (↑j + 1) ↑mask",
+      "deps": [
+        "OMA.P_oeis_a229015.decCap",
+        "OMA.P_oeis_a229015.popcount",
+        "OMA.P_oeis_a229015.popcount_eq_sum",
+        "OMA.P_oeis_a229015.vComp"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.vComp_le_NComp",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (cap : Fin (k + 1) → Bool) (j : Fin k), OMA.P_oeis_a229015.vComp k cap j ≤ OMA.P_oeis_a229015.NComp k cap",
+      "deps": [
+        "OMA.P_oeis_a229015.NComp",
+        "OMA.P_oeis_a229015.vComp"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.vComp_strictMono",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (cap : Fin (k + 1) → Bool), StrictMono (OMA.P_oeis_a229015.vComp k cap)",
+      "deps": [
+        "OMA.P_oeis_a229015.vComp"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCountFast",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": [
+        "OMA.P_oeis_a229015.isSurjFast",
+        "OMA.P_oeis_a229015.isValidDPFast",
+        "OMA.P_oeis_a229015.popcount",
+        "OMA.P_oeis_a229015.yListFast"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCountFast_eq_range",
+      "kind": "theorem",
+      "statement": "∀ (k c1 : ℕ), OMA.P_oeis_a229015.wCountFast k c1 = OMA.P_oeis_a229015.wCountRange k c1 0 (k ^ 5)",
+      "deps": [
+        "OMA.P_oeis_a229015.isSurjFast",
+        "OMA.P_oeis_a229015.isValidDPFast",
+        "OMA.P_oeis_a229015.popcount",
+        "OMA.P_oeis_a229015.wCountFast",
+        "OMA.P_oeis_a229015.wCountRange",
+        "OMA.P_oeis_a229015.yListFast"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCountRange",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → ℕ",
+      "deps": [
+        "OMA.P_oeis_a229015.isSurjFast",
+        "OMA.P_oeis_a229015.isValidDPFast",
+        "OMA.P_oeis_a229015.popcount",
+        "OMA.P_oeis_a229015.yListFast"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCountRange_add",
+      "kind": "theorem",
+      "statement": "∀ (k c1 lo a b : ℕ),\n  OMA.P_oeis_a229015.wCountRange k c1 lo (a + b) =\n    OMA.P_oeis_a229015.wCountRange k c1 lo a + OMA.P_oeis_a229015.wCountRange k c1 (lo + a) b",
+      "deps": [
+        "OMA.P_oeis_a229015.foldl_cond_add_shift",
+        "OMA.P_oeis_a229015.isSurjFast",
+        "OMA.P_oeis_a229015.isValidDPFast",
+        "OMA.P_oeis_a229015.popcount",
+        "OMA.P_oeis_a229015.wCountRange",
+        "OMA.P_oeis_a229015.yListFast"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_eq",
+      "kind": "theorem",
+      "statement": "∀ (k : Fin 5) (c1 : Fin (↑k + 3)),\n  (∑ yc,\n      if OMA.P_oeis_a229015.isSurj (↑k + 1) (OMA.P_oeis_a229015.decYC (↑k + 1) yc) then\n        ∑ mask,\n          if\n              OMA.P_oeis_a229015.popcount (↑k + 2) ↑mask = ↑c1 ∧\n                OMA.P_oeis_a229015.isValidDP\n                    (OMA.P_oeis_a229015.NComp (↑k + 1) (OMA.P_oeis_a229015.decCap (↑k + 2) mask))\n                    (OMA.P_oeis_a229015.yComp (↑k + 1) ⋯ (OMA.P_oeis_a229015.decYC (↑k + 1) yc)\n                      (OMA.P_oeis_a229015.decCap (↑k + 2) mask)) =\n                  true then\n            1\n          else 0\n      else 0) =\n    OMA.P_oeis_a229015.wVal (↑k + 1) ↑c1",
+      "deps": [
+        "OMA.P_oeis_a229015.NComp",
+        "OMA.P_oeis_a229015.decCap",
+        "OMA.P_oeis_a229015.decYC",
+        "OMA.P_oeis_a229015.instDecidableIsSurj",
+        "OMA.P_oeis_a229015.isSurj",
+        "OMA.P_oeis_a229015.isValidDP",
+        "OMA.P_oeis_a229015.popcount",
+        "OMA.P_oeis_a229015.wCountFast",
+        "OMA.P_oeis_a229015.wCount_eq_fast",
+        "OMA.P_oeis_a229015.wCount_ok_1_0",
+        "OMA.P_oeis_a229015.wCount_ok_1_1",
+        "OMA.P_oeis_a229015.wCount_ok_1_2",
+        "OMA.P_oeis_a229015.wCount_ok_2_0",
+        "OMA.P_oeis_a229015.wCount_ok_2_1",
+        "OMA.P_oeis_a229015.wCount_ok_2_2",
+        "OMA.P_oeis_a229015.wCount_ok_2_3",
+        "OMA.P_oeis_a229015.wCount_ok_3_0",
+        "OMA.P_oeis_a229015.wCount_ok_3_1",
+        "OMA.P_oeis_a229015.wCount_ok_3_2",
+        "OMA.P_oeis_a229015.wCount_ok_3_3",
+        "OMA.P_oeis_a229015.wCount_ok_3_4",
+        "OMA.P_oeis_a229015.wCount_ok_4_0",
+        "OMA.P_oeis_a229015.wCount_ok_4_1",
+        "OMA.P_oeis_a229015.wCount_ok_4_2",
+        "OMA.P_oeis_a229015.wCount_ok_4_3",
+        "OMA.P_oeis_a229015.wCount_ok_4_4",
+        "OMA.P_oeis_a229015.wCount_ok_4_5",
+        "OMA.P_oeis_a229015.wCount_ok_5_0",
+        "OMA.P_oeis_a229015.wCount_ok_5_1",
+        "OMA.P_oeis_a229015.wCount_ok_5_2",
+        "OMA.P_oeis_a229015.wCount_ok_5_3",
+        "OMA.P_oeis_a229015.wCount_ok_5_4",
+        "OMA.P_oeis_a229015.wCount_ok_5_5",
+        "OMA.P_oeis_a229015.wCount_ok_5_6",
+        "OMA.P_oeis_a229015.wVal",
+        "OMA.P_oeis_a229015.yComp"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_eq_fast",
+      "kind": "theorem",
+      "statement": "∀ (k : Fin 5) (c1 : Fin (↑k + 3)),\n  (∑ yc,\n      if OMA.P_oeis_a229015.isSurj (↑k + 1) (OMA.P_oeis_a229015.decYC (↑k + 1) yc) then\n        ∑ mask,\n          if\n              OMA.P_oeis_a229015.popcount (↑k + 2) ↑mask = ↑c1 ∧\n                OMA.P_oeis_a229015.isValidDP\n                    (OMA.P_oeis_a229015.NComp (↑k + 1) (OMA.P_oeis_a229015.decCap (↑k + 2) mask))\n                    (OMA.P_oeis_a229015.yComp (↑k + 1) ⋯ (OMA.P_oeis_a229015.decYC (↑k + 1) yc)\n                      (OMA.P_oeis_a229015.decCap (↑k + 2) mask)) =\n                  true then\n            1\n          else 0\n      else 0) =\n    OMA.P_oeis_a229015.wCountFast (↑k + 1) ↑c1",
+      "deps": [
+        "OMA.P_oeis_a229015.NComp",
+        "OMA.P_oeis_a229015.decCap",
+        "OMA.P_oeis_a229015.decYC",
+        "OMA.P_oeis_a229015.instDecidableIsSurj",
+        "OMA.P_oeis_a229015.isSurj",
+        "OMA.P_oeis_a229015.isSurjFast",
+        "OMA.P_oeis_a229015.isSurjFast_iff",
+        "OMA.P_oeis_a229015.isValidDP",
+        "OMA.P_oeis_a229015.isValidDPFast",
+        "OMA.P_oeis_a229015.isValidDP_eq_fast",
+        "OMA.P_oeis_a229015.popcount",
+        "OMA.P_oeis_a229015.sum_fin_eq_foldl_range",
+        "OMA.P_oeis_a229015.wCountFast",
+        "OMA.P_oeis_a229015.yComp",
+        "OMA.P_oeis_a229015.yListFast"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_1_0",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountFast 1 0 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountFast"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_1_1",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountFast 1 1 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountFast"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_1_2",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountFast 1 2 = 1",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountFast"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_2_0",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountFast 2 0 = 2",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountFast"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_2_1",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountFast 2 1 = 20",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountFast"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_2_2",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountFast 2 2 = 44",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountFast"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_2_3",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountFast 2 3 = 26",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountFast"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_3_0",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountFast 3 0 = 36",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountFast",
+        "OMA.P_oeis_a229015.wCountFast_eq_range",
+        "OMA.P_oeis_a229015.wCountRange",
+        "OMA.P_oeis_a229015.wCountRange_add",
+        "OMA.P_oeis_a229015.wCount_ok_3_0_p0",
+        "OMA.P_oeis_a229015.wCount_ok_3_0_p1",
+        "OMA.P_oeis_a229015.wCount_ok_3_0_p2",
+        "OMA.P_oeis_a229015.wCount_ok_3_0_p3"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_3_0_p0",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 3 0 0 64 = 7",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_3_0_p1",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 3 0 64 64 = 13",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_3_0_p2",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 3 0 128 64 = 12",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_3_0_p3",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 3 0 192 51 = 4",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_3_1",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountFast 3 1 = 198",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountFast",
+        "OMA.P_oeis_a229015.wCountFast_eq_range",
+        "OMA.P_oeis_a229015.wCountRange",
+        "OMA.P_oeis_a229015.wCountRange_add",
+        "OMA.P_oeis_a229015.wCount_ok_3_1_p0",
+        "OMA.P_oeis_a229015.wCount_ok_3_1_p1",
+        "OMA.P_oeis_a229015.wCount_ok_3_1_p2",
+        "OMA.P_oeis_a229015.wCount_ok_3_1_p3"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_3_1_p0",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 3 1 0 64 = 45",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_3_1_p1",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 3 1 64 64 = 63",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_3_1_p2",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 3 1 128 64 = 59",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_3_1_p3",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 3 1 192 51 = 31",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_3_2",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountFast 3 2 = 392",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountFast",
+        "OMA.P_oeis_a229015.wCountFast_eq_range",
+        "OMA.P_oeis_a229015.wCountRange",
+        "OMA.P_oeis_a229015.wCountRange_add",
+        "OMA.P_oeis_a229015.wCount_ok_3_2_p0",
+        "OMA.P_oeis_a229015.wCount_ok_3_2_p1",
+        "OMA.P_oeis_a229015.wCount_ok_3_2_p2",
+        "OMA.P_oeis_a229015.wCount_ok_3_2_p3"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_3_2_p0",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 3 2 0 64 = 96",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_3_2_p1",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 3 2 64 64 = 115",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_3_2_p2",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 3 2 128 64 = 110",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_3_2_p3",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 3 2 192 51 = 71",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_3_3",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountFast 3 3 = 334",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountFast",
+        "OMA.P_oeis_a229015.wCountFast_eq_range",
+        "OMA.P_oeis_a229015.wCountRange",
+        "OMA.P_oeis_a229015.wCountRange_add",
+        "OMA.P_oeis_a229015.wCount_ok_3_3_p0",
+        "OMA.P_oeis_a229015.wCount_ok_3_3_p1",
+        "OMA.P_oeis_a229015.wCount_ok_3_3_p2",
+        "OMA.P_oeis_a229015.wCount_ok_3_3_p3"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_3_3_p0",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 3 3 0 64 = 85",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_3_3_p1",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 3 3 64 64 = 93",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_3_3_p2",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 3 3 128 64 = 91",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_3_3_p3",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 3 3 192 51 = 65",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_3_4",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountFast 3 4 = 104",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountFast",
+        "OMA.P_oeis_a229015.wCountFast_eq_range",
+        "OMA.P_oeis_a229015.wCountRange",
+        "OMA.P_oeis_a229015.wCountRange_add",
+        "OMA.P_oeis_a229015.wCount_ok_3_4_p0",
+        "OMA.P_oeis_a229015.wCount_ok_3_4_p1",
+        "OMA.P_oeis_a229015.wCount_ok_3_4_p2",
+        "OMA.P_oeis_a229015.wCount_ok_3_4_p3"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_3_4_p0",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 3 4 0 64 = 27",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_3_4_p1",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 3 4 64 64 = 28",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_3_4_p2",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 3 4 128 64 = 28",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_3_4_p3",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 3 4 192 51 = 21",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_0",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountFast 4 0 = 68",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountFast",
+        "OMA.P_oeis_a229015.wCountFast_eq_range",
+        "OMA.P_oeis_a229015.wCountRange",
+        "OMA.P_oeis_a229015.wCountRange_add",
+        "OMA.P_oeis_a229015.wCount_ok_4_0_p0",
+        "OMA.P_oeis_a229015.wCount_ok_4_0_p1",
+        "OMA.P_oeis_a229015.wCount_ok_4_0_p10",
+        "OMA.P_oeis_a229015.wCount_ok_4_0_p11",
+        "OMA.P_oeis_a229015.wCount_ok_4_0_p12",
+        "OMA.P_oeis_a229015.wCount_ok_4_0_p13",
+        "OMA.P_oeis_a229015.wCount_ok_4_0_p14",
+        "OMA.P_oeis_a229015.wCount_ok_4_0_p15",
+        "OMA.P_oeis_a229015.wCount_ok_4_0_p2",
+        "OMA.P_oeis_a229015.wCount_ok_4_0_p3",
+        "OMA.P_oeis_a229015.wCount_ok_4_0_p4",
+        "OMA.P_oeis_a229015.wCount_ok_4_0_p5",
+        "OMA.P_oeis_a229015.wCount_ok_4_0_p6",
+        "OMA.P_oeis_a229015.wCount_ok_4_0_p7",
+        "OMA.P_oeis_a229015.wCount_ok_4_0_p8",
+        "OMA.P_oeis_a229015.wCount_ok_4_0_p9"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_0_p0",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 0 0 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_0_p1",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 0 64 64 = 5",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_0_p10",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 0 640 64 = 3",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_0_p11",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 0 704 64 = 8",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_0_p12",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 0 768 64 = 5",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_0_p13",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 0 832 64 = 3",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_0_p14",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 0 896 64 = 5",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_0_p15",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 0 960 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_0_p2",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 0 128 64 = 3",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_0_p3",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 0 192 64 = 5",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_0_p4",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 0 256 64 = 8",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_0_p5",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 0 320 64 = 3",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_0_p6",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 0 384 64 = 5",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_0_p7",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 0 448 64 = 5",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_0_p8",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 0 512 64 = 5",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_0_p9",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 0 576 64 = 5",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_1",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountFast 4 1 = 388",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountFast",
+        "OMA.P_oeis_a229015.wCountFast_eq_range",
+        "OMA.P_oeis_a229015.wCountRange",
+        "OMA.P_oeis_a229015.wCountRange_add",
+        "OMA.P_oeis_a229015.wCount_ok_4_1_p0",
+        "OMA.P_oeis_a229015.wCount_ok_4_1_p1",
+        "OMA.P_oeis_a229015.wCount_ok_4_1_p10",
+        "OMA.P_oeis_a229015.wCount_ok_4_1_p11",
+        "OMA.P_oeis_a229015.wCount_ok_4_1_p12",
+        "OMA.P_oeis_a229015.wCount_ok_4_1_p13",
+        "OMA.P_oeis_a229015.wCount_ok_4_1_p14",
+        "OMA.P_oeis_a229015.wCount_ok_4_1_p15",
+        "OMA.P_oeis_a229015.wCount_ok_4_1_p2",
+        "OMA.P_oeis_a229015.wCount_ok_4_1_p3",
+        "OMA.P_oeis_a229015.wCount_ok_4_1_p4",
+        "OMA.P_oeis_a229015.wCount_ok_4_1_p5",
+        "OMA.P_oeis_a229015.wCount_ok_4_1_p6",
+        "OMA.P_oeis_a229015.wCount_ok_4_1_p7",
+        "OMA.P_oeis_a229015.wCount_ok_4_1_p8",
+        "OMA.P_oeis_a229015.wCount_ok_4_1_p9"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_1_p0",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 1 0 64 = 4",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_1_p1",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 1 64 64 = 32",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_1_p10",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 1 640 64 = 16",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_1_p11",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 1 704 64 = 42",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_1_p12",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 1 768 64 = 25",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_1_p13",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 1 832 64 = 20",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_1_p14",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 1 896 64 = 32",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_1_p15",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 1 960 64 = 4",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_1_p2",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 1 128 64 = 20",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_1_p3",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 1 192 64 = 25",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_1_p4",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 1 256 64 = 42",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_1_p5",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 1 320 64 = 16",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_1_p6",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 1 384 64 = 28",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_1_p7",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 1 448 64 = 27",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_1_p8",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 1 512 64 = 27",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_1_p9",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 1 576 64 = 28",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_2",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountFast 4 2 = 876",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountFast",
+        "OMA.P_oeis_a229015.wCountFast_eq_range",
+        "OMA.P_oeis_a229015.wCountRange",
+        "OMA.P_oeis_a229015.wCountRange_add",
+        "OMA.P_oeis_a229015.wCount_ok_4_2_p0",
+        "OMA.P_oeis_a229015.wCount_ok_4_2_p1",
+        "OMA.P_oeis_a229015.wCount_ok_4_2_p10",
+        "OMA.P_oeis_a229015.wCount_ok_4_2_p11",
+        "OMA.P_oeis_a229015.wCount_ok_4_2_p12",
+        "OMA.P_oeis_a229015.wCount_ok_4_2_p13",
+        "OMA.P_oeis_a229015.wCount_ok_4_2_p14",
+        "OMA.P_oeis_a229015.wCount_ok_4_2_p15",
+        "OMA.P_oeis_a229015.wCount_ok_4_2_p2",
+        "OMA.P_oeis_a229015.wCount_ok_4_2_p3",
+        "OMA.P_oeis_a229015.wCount_ok_4_2_p4",
+        "OMA.P_oeis_a229015.wCount_ok_4_2_p5",
+        "OMA.P_oeis_a229015.wCount_ok_4_2_p6",
+        "OMA.P_oeis_a229015.wCount_ok_4_2_p7",
+        "OMA.P_oeis_a229015.wCount_ok_4_2_p8",
+        "OMA.P_oeis_a229015.wCount_ok_4_2_p9"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_2_p0",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 2 0 64 = 16",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_2_p1",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 2 64 64 = 78",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_2_p10",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 2 640 64 = 34",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_2_p11",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 2 704 64 = 88",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_2_p12",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 2 768 64 = 51",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_2_p13",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 2 832 64 = 50",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_2_p14",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 2 896 64 = 78",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_2_p15",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 2 960 64 = 16",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_2_p2",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 2 128 64 = 50",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_2_p3",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 2 192 64 = 51",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_2_p4",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 2 256 64 = 88",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_2_p5",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 2 320 64 = 34",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_2_p6",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 2 384 64 = 63",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_2_p7",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 2 448 64 = 58",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_2_p8",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 2 512 64 = 58",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_2_p9",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 2 576 64 = 63",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_3",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountFast 4 3 = 980",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountFast",
+        "OMA.P_oeis_a229015.wCountFast_eq_range",
+        "OMA.P_oeis_a229015.wCountRange",
+        "OMA.P_oeis_a229015.wCountRange_add",
+        "OMA.P_oeis_a229015.wCount_ok_4_3_p0",
+        "OMA.P_oeis_a229015.wCount_ok_4_3_p1",
+        "OMA.P_oeis_a229015.wCount_ok_4_3_p10",
+        "OMA.P_oeis_a229015.wCount_ok_4_3_p11",
+        "OMA.P_oeis_a229015.wCount_ok_4_3_p12",
+        "OMA.P_oeis_a229015.wCount_ok_4_3_p13",
+        "OMA.P_oeis_a229015.wCount_ok_4_3_p14",
+        "OMA.P_oeis_a229015.wCount_ok_4_3_p15",
+        "OMA.P_oeis_a229015.wCount_ok_4_3_p2",
+        "OMA.P_oeis_a229015.wCount_ok_4_3_p3",
+        "OMA.P_oeis_a229015.wCount_ok_4_3_p4",
+        "OMA.P_oeis_a229015.wCount_ok_4_3_p5",
+        "OMA.P_oeis_a229015.wCount_ok_4_3_p6",
+        "OMA.P_oeis_a229015.wCount_ok_4_3_p7",
+        "OMA.P_oeis_a229015.wCount_ok_4_3_p8",
+        "OMA.P_oeis_a229015.wCount_ok_4_3_p9"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_3_p0",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 3 0 64 = 24",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_3_p1",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 3 64 64 = 92",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_3_p10",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 3 640 64 = 36",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_3_p11",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 3 704 64 = 92",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_3_p12",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 3 768 64 = 53",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_3_p13",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 3 832 64 = 60",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_3_p14",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 3 896 64 = 92",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_3_p15",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 3 960 64 = 24",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_3_p2",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 3 128 64 = 60",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_3_p3",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 3 192 64 = 53",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_3_p4",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 3 256 64 = 92",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_3_p5",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 3 320 64 = 36",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_3_p6",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 3 384 64 = 71",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_3_p7",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 3 448 64 = 62",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_3_p8",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 3 512 64 = 62",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_3_p9",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 3 576 64 = 71",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_4",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountFast 4 4 = 544",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountFast",
+        "OMA.P_oeis_a229015.wCountFast_eq_range",
+        "OMA.P_oeis_a229015.wCountRange",
+        "OMA.P_oeis_a229015.wCountRange_add",
+        "OMA.P_oeis_a229015.wCount_ok_4_4_p0",
+        "OMA.P_oeis_a229015.wCount_ok_4_4_p1",
+        "OMA.P_oeis_a229015.wCount_ok_4_4_p10",
+        "OMA.P_oeis_a229015.wCount_ok_4_4_p11",
+        "OMA.P_oeis_a229015.wCount_ok_4_4_p12",
+        "OMA.P_oeis_a229015.wCount_ok_4_4_p13",
+        "OMA.P_oeis_a229015.wCount_ok_4_4_p14",
+        "OMA.P_oeis_a229015.wCount_ok_4_4_p15",
+        "OMA.P_oeis_a229015.wCount_ok_4_4_p2",
+        "OMA.P_oeis_a229015.wCount_ok_4_4_p3",
+        "OMA.P_oeis_a229015.wCount_ok_4_4_p4",
+        "OMA.P_oeis_a229015.wCount_ok_4_4_p5",
+        "OMA.P_oeis_a229015.wCount_ok_4_4_p6",
+        "OMA.P_oeis_a229015.wCount_ok_4_4_p7",
+        "OMA.P_oeis_a229015.wCount_ok_4_4_p8",
+        "OMA.P_oeis_a229015.wCount_ok_4_4_p9"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_4_p0",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 4 0 64 = 16",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_4_p1",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 4 64 64 = 53",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_4_p10",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 4 640 64 = 19",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_4_p11",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 4 704 64 = 48",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_4_p12",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 4 768 64 = 28",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_4_p13",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 4 832 64 = 35",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_4_p14",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 4 896 64 = 53",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_4_p15",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 4 960 64 = 16",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_4_p2",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 4 128 64 = 35",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_4_p3",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 4 192 64 = 28",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_4_p4",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 4 256 64 = 48",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_4_p5",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 4 320 64 = 19",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_4_p6",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 4 384 64 = 40",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_4_p7",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 4 448 64 = 33",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_4_p8",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 4 512 64 = 33",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_4_p9",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 4 576 64 = 40",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_5",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountFast 4 5 = 120",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountFast",
+        "OMA.P_oeis_a229015.wCountFast_eq_range",
+        "OMA.P_oeis_a229015.wCountRange",
+        "OMA.P_oeis_a229015.wCountRange_add",
+        "OMA.P_oeis_a229015.wCount_ok_4_5_p0",
+        "OMA.P_oeis_a229015.wCount_ok_4_5_p1",
+        "OMA.P_oeis_a229015.wCount_ok_4_5_p10",
+        "OMA.P_oeis_a229015.wCount_ok_4_5_p11",
+        "OMA.P_oeis_a229015.wCount_ok_4_5_p12",
+        "OMA.P_oeis_a229015.wCount_ok_4_5_p13",
+        "OMA.P_oeis_a229015.wCount_ok_4_5_p14",
+        "OMA.P_oeis_a229015.wCount_ok_4_5_p15",
+        "OMA.P_oeis_a229015.wCount_ok_4_5_p2",
+        "OMA.P_oeis_a229015.wCount_ok_4_5_p3",
+        "OMA.P_oeis_a229015.wCount_ok_4_5_p4",
+        "OMA.P_oeis_a229015.wCount_ok_4_5_p5",
+        "OMA.P_oeis_a229015.wCount_ok_4_5_p6",
+        "OMA.P_oeis_a229015.wCount_ok_4_5_p7",
+        "OMA.P_oeis_a229015.wCount_ok_4_5_p8",
+        "OMA.P_oeis_a229015.wCount_ok_4_5_p9"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_5_p0",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 5 0 64 = 4",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_5_p1",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 5 64 64 = 12",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_5_p10",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 5 640 64 = 4",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_5_p11",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 5 704 64 = 10",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_5_p12",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 5 768 64 = 6",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_5_p13",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 5 832 64 = 8",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_5_p14",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 5 896 64 = 12",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_5_p15",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 5 960 64 = 4",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_5_p2",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 5 128 64 = 8",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_5_p3",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 5 192 64 = 6",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_5_p4",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 5 256 64 = 10",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_5_p5",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 5 320 64 = 4",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_5_p6",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 5 384 64 = 9",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_5_p7",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 5 448 64 = 7",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_5_p8",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 5 512 64 = 7",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_4_5_p9",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 4 5 576 64 = 9",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_0",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountFast 5 0 = 30",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountFast",
+        "OMA.P_oeis_a229015.wCountFast_eq_range",
+        "OMA.P_oeis_a229015.wCountRange",
+        "OMA.P_oeis_a229015.wCountRange_add",
+        "OMA.P_oeis_a229015.wCount_ok_5_0_p0",
+        "OMA.P_oeis_a229015.wCount_ok_5_0_p1",
+        "OMA.P_oeis_a229015.wCount_ok_5_0_p10",
+        "OMA.P_oeis_a229015.wCount_ok_5_0_p11",
+        "OMA.P_oeis_a229015.wCount_ok_5_0_p12",
+        "OMA.P_oeis_a229015.wCount_ok_5_0_p13",
+        "OMA.P_oeis_a229015.wCount_ok_5_0_p14",
+        "OMA.P_oeis_a229015.wCount_ok_5_0_p15",
+        "OMA.P_oeis_a229015.wCount_ok_5_0_p16",
+        "OMA.P_oeis_a229015.wCount_ok_5_0_p17",
+        "OMA.P_oeis_a229015.wCount_ok_5_0_p18",
+        "OMA.P_oeis_a229015.wCount_ok_5_0_p19",
+        "OMA.P_oeis_a229015.wCount_ok_5_0_p2",
+        "OMA.P_oeis_a229015.wCount_ok_5_0_p20",
+        "OMA.P_oeis_a229015.wCount_ok_5_0_p21",
+        "OMA.P_oeis_a229015.wCount_ok_5_0_p22",
+        "OMA.P_oeis_a229015.wCount_ok_5_0_p23",
+        "OMA.P_oeis_a229015.wCount_ok_5_0_p24",
+        "OMA.P_oeis_a229015.wCount_ok_5_0_p25",
+        "OMA.P_oeis_a229015.wCount_ok_5_0_p26",
+        "OMA.P_oeis_a229015.wCount_ok_5_0_p27",
+        "OMA.P_oeis_a229015.wCount_ok_5_0_p28",
+        "OMA.P_oeis_a229015.wCount_ok_5_0_p29",
+        "OMA.P_oeis_a229015.wCount_ok_5_0_p3",
+        "OMA.P_oeis_a229015.wCount_ok_5_0_p30",
+        "OMA.P_oeis_a229015.wCount_ok_5_0_p31",
+        "OMA.P_oeis_a229015.wCount_ok_5_0_p32",
+        "OMA.P_oeis_a229015.wCount_ok_5_0_p33",
+        "OMA.P_oeis_a229015.wCount_ok_5_0_p34",
+        "OMA.P_oeis_a229015.wCount_ok_5_0_p35",
+        "OMA.P_oeis_a229015.wCount_ok_5_0_p36",
+        "OMA.P_oeis_a229015.wCount_ok_5_0_p37",
+        "OMA.P_oeis_a229015.wCount_ok_5_0_p38",
+        "OMA.P_oeis_a229015.wCount_ok_5_0_p39",
+        "OMA.P_oeis_a229015.wCount_ok_5_0_p4",
+        "OMA.P_oeis_a229015.wCount_ok_5_0_p40",
+        "OMA.P_oeis_a229015.wCount_ok_5_0_p41",
+        "OMA.P_oeis_a229015.wCount_ok_5_0_p42",
+        "OMA.P_oeis_a229015.wCount_ok_5_0_p43",
+        "OMA.P_oeis_a229015.wCount_ok_5_0_p44",
+        "OMA.P_oeis_a229015.wCount_ok_5_0_p45",
+        "OMA.P_oeis_a229015.wCount_ok_5_0_p46",
+        "OMA.P_oeis_a229015.wCount_ok_5_0_p47",
+        "OMA.P_oeis_a229015.wCount_ok_5_0_p48",
+        "OMA.P_oeis_a229015.wCount_ok_5_0_p5",
+        "OMA.P_oeis_a229015.wCount_ok_5_0_p6",
+        "OMA.P_oeis_a229015.wCount_ok_5_0_p7",
+        "OMA.P_oeis_a229015.wCount_ok_5_0_p8",
+        "OMA.P_oeis_a229015.wCount_ok_5_0_p9"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_0_p0",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 0 0 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_0_p1",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 0 64 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_0_p10",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 0 640 64 = 1",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_0_p11",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 0 704 64 = 2",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_0_p12",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 0 768 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_0_p13",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 0 832 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_0_p14",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 0 896 64 = 1",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_0_p15",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 0 960 64 = 1",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_0_p16",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 0 1024 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_0_p17",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 0 1088 64 = 1",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_0_p18",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 0 1152 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_0_p19",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 0 1216 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_0_p2",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 0 128 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_0_p20",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 0 1280 64 = 1",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_0_p21",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 0 1344 64 = 1",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_0_p22",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 0 1408 64 = 1",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_0_p23",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 0 1472 64 = 1",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_0_p24",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 0 1536 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_0_p25",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 0 1600 64 = 1",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_0_p26",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 0 1664 64 = 1",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_0_p27",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 0 1728 64 = 2",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_0_p28",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 0 1792 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_0_p29",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 0 1856 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_0_p3",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 0 192 64 = 2",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_0_p30",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 0 1920 64 = 1",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_0_p31",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 0 1984 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_0_p32",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 0 2048 64 = 1",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_0_p33",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 0 2112 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_0_p34",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 0 2176 64 = 1",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_0_p35",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 0 2240 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_0_p36",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 0 2304 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_0_p37",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 0 2368 64 = 3",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_0_p38",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 0 2432 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_0_p39",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 0 2496 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_0_p4",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 0 256 64 = 1",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_0_p40",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 0 2560 64 = 1",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_0_p41",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 0 2624 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_0_p42",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 0 2688 64 = 1",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_0_p43",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 0 2752 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_0_p44",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 0 2816 64 = 1",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_0_p45",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 0 2880 64 = 2",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_0_p46",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 0 2944 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_0_p47",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 0 3008 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_0_p48",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 0 3072 53 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_0_p5",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 0 320 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_0_p6",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 0 384 64 = 1",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_0_p7",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 0 448 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_0_p8",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 0 512 64 = 1",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_0_p9",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 0 576 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_1",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountFast 5 1 = 188",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountFast",
+        "OMA.P_oeis_a229015.wCountFast_eq_range",
+        "OMA.P_oeis_a229015.wCountRange",
+        "OMA.P_oeis_a229015.wCountRange_add",
+        "OMA.P_oeis_a229015.wCount_ok_5_1_p0",
+        "OMA.P_oeis_a229015.wCount_ok_5_1_p1",
+        "OMA.P_oeis_a229015.wCount_ok_5_1_p10",
+        "OMA.P_oeis_a229015.wCount_ok_5_1_p11",
+        "OMA.P_oeis_a229015.wCount_ok_5_1_p12",
+        "OMA.P_oeis_a229015.wCount_ok_5_1_p13",
+        "OMA.P_oeis_a229015.wCount_ok_5_1_p14",
+        "OMA.P_oeis_a229015.wCount_ok_5_1_p15",
+        "OMA.P_oeis_a229015.wCount_ok_5_1_p16",
+        "OMA.P_oeis_a229015.wCount_ok_5_1_p17",
+        "OMA.P_oeis_a229015.wCount_ok_5_1_p18",
+        "OMA.P_oeis_a229015.wCount_ok_5_1_p19",
+        "OMA.P_oeis_a229015.wCount_ok_5_1_p2",
+        "OMA.P_oeis_a229015.wCount_ok_5_1_p20",
+        "OMA.P_oeis_a229015.wCount_ok_5_1_p21",
+        "OMA.P_oeis_a229015.wCount_ok_5_1_p22",
+        "OMA.P_oeis_a229015.wCount_ok_5_1_p23",
+        "OMA.P_oeis_a229015.wCount_ok_5_1_p24",
+        "OMA.P_oeis_a229015.wCount_ok_5_1_p25",
+        "OMA.P_oeis_a229015.wCount_ok_5_1_p26",
+        "OMA.P_oeis_a229015.wCount_ok_5_1_p27",
+        "OMA.P_oeis_a229015.wCount_ok_5_1_p28",
+        "OMA.P_oeis_a229015.wCount_ok_5_1_p29",
+        "OMA.P_oeis_a229015.wCount_ok_5_1_p3",
+        "OMA.P_oeis_a229015.wCount_ok_5_1_p30",
+        "OMA.P_oeis_a229015.wCount_ok_5_1_p31",
+        "OMA.P_oeis_a229015.wCount_ok_5_1_p32",
+        "OMA.P_oeis_a229015.wCount_ok_5_1_p33",
+        "OMA.P_oeis_a229015.wCount_ok_5_1_p34",
+        "OMA.P_oeis_a229015.wCount_ok_5_1_p35",
+        "OMA.P_oeis_a229015.wCount_ok_5_1_p36",
+        "OMA.P_oeis_a229015.wCount_ok_5_1_p37",
+        "OMA.P_oeis_a229015.wCount_ok_5_1_p38",
+        "OMA.P_oeis_a229015.wCount_ok_5_1_p39",
+        "OMA.P_oeis_a229015.wCount_ok_5_1_p4",
+        "OMA.P_oeis_a229015.wCount_ok_5_1_p40",
+        "OMA.P_oeis_a229015.wCount_ok_5_1_p41",
+        "OMA.P_oeis_a229015.wCount_ok_5_1_p42",
+        "OMA.P_oeis_a229015.wCount_ok_5_1_p43",
+        "OMA.P_oeis_a229015.wCount_ok_5_1_p44",
+        "OMA.P_oeis_a229015.wCount_ok_5_1_p45",
+        "OMA.P_oeis_a229015.wCount_ok_5_1_p46",
+        "OMA.P_oeis_a229015.wCount_ok_5_1_p47",
+        "OMA.P_oeis_a229015.wCount_ok_5_1_p48",
+        "OMA.P_oeis_a229015.wCount_ok_5_1_p5",
+        "OMA.P_oeis_a229015.wCount_ok_5_1_p6",
+        "OMA.P_oeis_a229015.wCount_ok_5_1_p7",
+        "OMA.P_oeis_a229015.wCount_ok_5_1_p8",
+        "OMA.P_oeis_a229015.wCount_ok_5_1_p9"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_1_p0",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 1 0 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_1_p1",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 1 64 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_1_p10",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 1 640 64 = 6",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_1_p11",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 1 704 64 = 12",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_1_p12",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 1 768 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_1_p13",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 1 832 64 = 1",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_1_p14",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 1 896 64 = 6",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_1_p15",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 1 960 64 = 6",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_1_p16",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 1 1024 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_1_p17",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 1 1088 64 = 6",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_1_p18",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 1 1152 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_1_p19",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 1 1216 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_1_p2",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 1 128 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_1_p20",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 1 1280 64 = 6",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_1_p21",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 1 1344 64 = 6",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_1_p22",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 1 1408 64 = 6",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_1_p23",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 1 1472 64 = 6",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_1_p24",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 1 1536 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_1_p25",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 1 1600 64 = 6",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_1_p26",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 1 1664 64 = 6",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_1_p27",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 1 1728 64 = 12",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_1_p28",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 1 1792 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_1_p29",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 1 1856 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_1_p3",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 1 192 64 = 14",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_1_p30",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 1 1920 64 = 6",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_1_p31",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 1 1984 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_1_p32",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 1 2048 64 = 6",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_1_p33",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 1 2112 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_1_p34",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 1 2176 64 = 7",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_1_p35",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 1 2240 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_1_p36",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 1 2304 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_1_p37",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 1 2368 64 = 18",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_1_p38",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 1 2432 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_1_p39",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 1 2496 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_1_p4",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 1 256 64 = 7",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_1_p40",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 1 2560 64 = 6",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_1_p41",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 1 2624 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_1_p42",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 1 2688 64 = 6",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_1_p43",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 1 2752 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_1_p44",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 1 2816 64 = 7",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_1_p45",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 1 2880 64 = 14",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_1_p46",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 1 2944 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_1_p47",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 1 3008 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_1_p48",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 1 3072 53 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_1_p5",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 1 320 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_1_p6",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 1 384 64 = 6",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_1_p7",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 1 448 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_1_p8",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 1 512 64 = 6",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_1_p9",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 1 576 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_2",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountFast 5 2 = 490",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountFast",
+        "OMA.P_oeis_a229015.wCountFast_eq_range",
+        "OMA.P_oeis_a229015.wCountRange",
+        "OMA.P_oeis_a229015.wCountRange_add",
+        "OMA.P_oeis_a229015.wCount_ok_5_2_p0",
+        "OMA.P_oeis_a229015.wCount_ok_5_2_p1",
+        "OMA.P_oeis_a229015.wCount_ok_5_2_p10",
+        "OMA.P_oeis_a229015.wCount_ok_5_2_p11",
+        "OMA.P_oeis_a229015.wCount_ok_5_2_p12",
+        "OMA.P_oeis_a229015.wCount_ok_5_2_p13",
+        "OMA.P_oeis_a229015.wCount_ok_5_2_p14",
+        "OMA.P_oeis_a229015.wCount_ok_5_2_p15",
+        "OMA.P_oeis_a229015.wCount_ok_5_2_p16",
+        "OMA.P_oeis_a229015.wCount_ok_5_2_p17",
+        "OMA.P_oeis_a229015.wCount_ok_5_2_p18",
+        "OMA.P_oeis_a229015.wCount_ok_5_2_p19",
+        "OMA.P_oeis_a229015.wCount_ok_5_2_p2",
+        "OMA.P_oeis_a229015.wCount_ok_5_2_p20",
+        "OMA.P_oeis_a229015.wCount_ok_5_2_p21",
+        "OMA.P_oeis_a229015.wCount_ok_5_2_p22",
+        "OMA.P_oeis_a229015.wCount_ok_5_2_p23",
+        "OMA.P_oeis_a229015.wCount_ok_5_2_p24",
+        "OMA.P_oeis_a229015.wCount_ok_5_2_p25",
+        "OMA.P_oeis_a229015.wCount_ok_5_2_p26",
+        "OMA.P_oeis_a229015.wCount_ok_5_2_p27",
+        "OMA.P_oeis_a229015.wCount_ok_5_2_p28",
+        "OMA.P_oeis_a229015.wCount_ok_5_2_p29",
+        "OMA.P_oeis_a229015.wCount_ok_5_2_p3",
+        "OMA.P_oeis_a229015.wCount_ok_5_2_p30",
+        "OMA.P_oeis_a229015.wCount_ok_5_2_p31",
+        "OMA.P_oeis_a229015.wCount_ok_5_2_p32",
+        "OMA.P_oeis_a229015.wCount_ok_5_2_p33",
+        "OMA.P_oeis_a229015.wCount_ok_5_2_p34",
+        "OMA.P_oeis_a229015.wCount_ok_5_2_p35",
+        "OMA.P_oeis_a229015.wCount_ok_5_2_p36",
+        "OMA.P_oeis_a229015.wCount_ok_5_2_p37",
+        "OMA.P_oeis_a229015.wCount_ok_5_2_p38",
+        "OMA.P_oeis_a229015.wCount_ok_5_2_p39",
+        "OMA.P_oeis_a229015.wCount_ok_5_2_p4",
+        "OMA.P_oeis_a229015.wCount_ok_5_2_p40",
+        "OMA.P_oeis_a229015.wCount_ok_5_2_p41",
+        "OMA.P_oeis_a229015.wCount_ok_5_2_p42",
+        "OMA.P_oeis_a229015.wCount_ok_5_2_p43",
+        "OMA.P_oeis_a229015.wCount_ok_5_2_p44",
+        "OMA.P_oeis_a229015.wCount_ok_5_2_p45",
+        "OMA.P_oeis_a229015.wCount_ok_5_2_p46",
+        "OMA.P_oeis_a229015.wCount_ok_5_2_p47",
+        "OMA.P_oeis_a229015.wCount_ok_5_2_p48",
+        "OMA.P_oeis_a229015.wCount_ok_5_2_p5",
+        "OMA.P_oeis_a229015.wCount_ok_5_2_p6",
+        "OMA.P_oeis_a229015.wCount_ok_5_2_p7",
+        "OMA.P_oeis_a229015.wCount_ok_5_2_p8",
+        "OMA.P_oeis_a229015.wCount_ok_5_2_p9"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_2_p0",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 2 0 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_2_p1",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 2 64 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_2_p10",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 2 640 64 = 15",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_2_p11",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 2 704 64 = 30",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_2_p12",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 2 768 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_2_p13",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 2 832 64 = 5",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_2_p14",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 2 896 64 = 15",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_2_p15",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 2 960 64 = 15",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_2_p16",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 2 1024 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_2_p17",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 2 1088 64 = 15",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_2_p18",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 2 1152 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_2_p19",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 2 1216 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_2_p2",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 2 128 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_2_p20",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 2 1280 64 = 15",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_2_p21",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 2 1344 64 = 15",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_2_p22",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 2 1408 64 = 15",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_2_p23",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 2 1472 64 = 15",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_2_p24",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 2 1536 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_2_p25",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 2 1600 64 = 15",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_2_p26",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 2 1664 64 = 15",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_2_p27",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 2 1728 64 = 30",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_2_p28",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 2 1792 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_2_p29",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 2 1856 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_2_p3",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 2 192 64 = 40",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_2_p30",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 2 1920 64 = 15",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_2_p31",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 2 1984 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_2_p32",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 2 2048 64 = 15",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_2_p33",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 2 2112 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_2_p34",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 2 2176 64 = 20",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_2_p35",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 2 2240 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_2_p36",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 2 2304 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_2_p37",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 2 2368 64 = 45",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_2_p38",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 2 2432 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_2_p39",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 2 2496 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_2_p4",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 2 256 64 = 20",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_2_p40",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 2 2560 64 = 15",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_2_p41",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 2 2624 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_2_p42",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 2 2688 64 = 15",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_2_p43",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 2 2752 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_2_p44",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 2 2816 64 = 20",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_2_p45",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 2 2880 64 = 40",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_2_p46",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 2 2944 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_2_p47",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 2 3008 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_2_p48",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 2 3072 53 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_2_p5",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 2 320 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_2_p6",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 2 384 64 = 15",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_2_p7",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 2 448 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_2_p8",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 2 512 64 = 15",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_2_p9",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 2 576 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_3",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountFast 5 3 = 680",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountFast",
+        "OMA.P_oeis_a229015.wCountFast_eq_range",
+        "OMA.P_oeis_a229015.wCountRange",
+        "OMA.P_oeis_a229015.wCountRange_add",
+        "OMA.P_oeis_a229015.wCount_ok_5_3_p0",
+        "OMA.P_oeis_a229015.wCount_ok_5_3_p1",
+        "OMA.P_oeis_a229015.wCount_ok_5_3_p10",
+        "OMA.P_oeis_a229015.wCount_ok_5_3_p11",
+        "OMA.P_oeis_a229015.wCount_ok_5_3_p12",
+        "OMA.P_oeis_a229015.wCount_ok_5_3_p13",
+        "OMA.P_oeis_a229015.wCount_ok_5_3_p14",
+        "OMA.P_oeis_a229015.wCount_ok_5_3_p15",
+        "OMA.P_oeis_a229015.wCount_ok_5_3_p16",
+        "OMA.P_oeis_a229015.wCount_ok_5_3_p17",
+        "OMA.P_oeis_a229015.wCount_ok_5_3_p18",
+        "OMA.P_oeis_a229015.wCount_ok_5_3_p19",
+        "OMA.P_oeis_a229015.wCount_ok_5_3_p2",
+        "OMA.P_oeis_a229015.wCount_ok_5_3_p20",
+        "OMA.P_oeis_a229015.wCount_ok_5_3_p21",
+        "OMA.P_oeis_a229015.wCount_ok_5_3_p22",
+        "OMA.P_oeis_a229015.wCount_ok_5_3_p23",
+        "OMA.P_oeis_a229015.wCount_ok_5_3_p24",
+        "OMA.P_oeis_a229015.wCount_ok_5_3_p25",
+        "OMA.P_oeis_a229015.wCount_ok_5_3_p26",
+        "OMA.P_oeis_a229015.wCount_ok_5_3_p27",
+        "OMA.P_oeis_a229015.wCount_ok_5_3_p28",
+        "OMA.P_oeis_a229015.wCount_ok_5_3_p29",
+        "OMA.P_oeis_a229015.wCount_ok_5_3_p3",
+        "OMA.P_oeis_a229015.wCount_ok_5_3_p30",
+        "OMA.P_oeis_a229015.wCount_ok_5_3_p31",
+        "OMA.P_oeis_a229015.wCount_ok_5_3_p32",
+        "OMA.P_oeis_a229015.wCount_ok_5_3_p33",
+        "OMA.P_oeis_a229015.wCount_ok_5_3_p34",
+        "OMA.P_oeis_a229015.wCount_ok_5_3_p35",
+        "OMA.P_oeis_a229015.wCount_ok_5_3_p36",
+        "OMA.P_oeis_a229015.wCount_ok_5_3_p37",
+        "OMA.P_oeis_a229015.wCount_ok_5_3_p38",
+        "OMA.P_oeis_a229015.wCount_ok_5_3_p39",
+        "OMA.P_oeis_a229015.wCount_ok_5_3_p4",
+        "OMA.P_oeis_a229015.wCount_ok_5_3_p40",
+        "OMA.P_oeis_a229015.wCount_ok_5_3_p41",
+        "OMA.P_oeis_a229015.wCount_ok_5_3_p42",
+        "OMA.P_oeis_a229015.wCount_ok_5_3_p43",
+        "OMA.P_oeis_a229015.wCount_ok_5_3_p44",
+        "OMA.P_oeis_a229015.wCount_ok_5_3_p45",
+        "OMA.P_oeis_a229015.wCount_ok_5_3_p46",
+        "OMA.P_oeis_a229015.wCount_ok_5_3_p47",
+        "OMA.P_oeis_a229015.wCount_ok_5_3_p48",
+        "OMA.P_oeis_a229015.wCount_ok_5_3_p5",
+        "OMA.P_oeis_a229015.wCount_ok_5_3_p6",
+        "OMA.P_oeis_a229015.wCount_ok_5_3_p7",
+        "OMA.P_oeis_a229015.wCount_ok_5_3_p8",
+        "OMA.P_oeis_a229015.wCount_ok_5_3_p9"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_3_p0",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 3 0 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_3_p1",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 3 64 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_3_p10",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 3 640 64 = 20",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_3_p11",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 3 704 64 = 40",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_3_p12",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 3 768 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_3_p13",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 3 832 64 = 10",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_3_p14",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 3 896 64 = 20",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_3_p15",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 3 960 64 = 20",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_3_p16",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 3 1024 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_3_p17",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 3 1088 64 = 20",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_3_p18",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 3 1152 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_3_p19",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 3 1216 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_3_p2",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 3 128 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_3_p20",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 3 1280 64 = 20",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_3_p21",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 3 1344 64 = 20",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_3_p22",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 3 1408 64 = 20",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_3_p23",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 3 1472 64 = 20",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_3_p24",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 3 1536 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_3_p25",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 3 1600 64 = 20",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_3_p26",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 3 1664 64 = 20",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_3_p27",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 3 1728 64 = 40",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_3_p28",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 3 1792 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_3_p29",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 3 1856 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_3_p3",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 3 192 64 = 60",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_3_p30",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 3 1920 64 = 20",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_3_p31",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 3 1984 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_3_p32",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 3 2048 64 = 20",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_3_p33",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 3 2112 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_3_p34",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 3 2176 64 = 30",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_3_p35",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 3 2240 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_3_p36",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 3 2304 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_3_p37",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 3 2368 64 = 60",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_3_p38",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 3 2432 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_3_p39",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 3 2496 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_3_p4",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 3 256 64 = 30",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_3_p40",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 3 2560 64 = 20",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_3_p41",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 3 2624 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_3_p42",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 3 2688 64 = 20",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_3_p43",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 3 2752 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_3_p44",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 3 2816 64 = 30",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_3_p45",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 3 2880 64 = 60",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_3_p46",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 3 2944 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_3_p47",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 3 3008 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_3_p48",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 3 3072 53 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_3_p5",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 3 320 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_3_p6",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 3 384 64 = 20",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_3_p7",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 3 448 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_3_p8",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 3 512 64 = 20",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_3_p9",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 3 576 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_4",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountFast 5 4 = 530",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountFast",
+        "OMA.P_oeis_a229015.wCountFast_eq_range",
+        "OMA.P_oeis_a229015.wCountRange",
+        "OMA.P_oeis_a229015.wCountRange_add",
+        "OMA.P_oeis_a229015.wCount_ok_5_4_p0",
+        "OMA.P_oeis_a229015.wCount_ok_5_4_p1",
+        "OMA.P_oeis_a229015.wCount_ok_5_4_p10",
+        "OMA.P_oeis_a229015.wCount_ok_5_4_p11",
+        "OMA.P_oeis_a229015.wCount_ok_5_4_p12",
+        "OMA.P_oeis_a229015.wCount_ok_5_4_p13",
+        "OMA.P_oeis_a229015.wCount_ok_5_4_p14",
+        "OMA.P_oeis_a229015.wCount_ok_5_4_p15",
+        "OMA.P_oeis_a229015.wCount_ok_5_4_p16",
+        "OMA.P_oeis_a229015.wCount_ok_5_4_p17",
+        "OMA.P_oeis_a229015.wCount_ok_5_4_p18",
+        "OMA.P_oeis_a229015.wCount_ok_5_4_p19",
+        "OMA.P_oeis_a229015.wCount_ok_5_4_p2",
+        "OMA.P_oeis_a229015.wCount_ok_5_4_p20",
+        "OMA.P_oeis_a229015.wCount_ok_5_4_p21",
+        "OMA.P_oeis_a229015.wCount_ok_5_4_p22",
+        "OMA.P_oeis_a229015.wCount_ok_5_4_p23",
+        "OMA.P_oeis_a229015.wCount_ok_5_4_p24",
+        "OMA.P_oeis_a229015.wCount_ok_5_4_p25",
+        "OMA.P_oeis_a229015.wCount_ok_5_4_p26",
+        "OMA.P_oeis_a229015.wCount_ok_5_4_p27",
+        "OMA.P_oeis_a229015.wCount_ok_5_4_p28",
+        "OMA.P_oeis_a229015.wCount_ok_5_4_p29",
+        "OMA.P_oeis_a229015.wCount_ok_5_4_p3",
+        "OMA.P_oeis_a229015.wCount_ok_5_4_p30",
+        "OMA.P_oeis_a229015.wCount_ok_5_4_p31",
+        "OMA.P_oeis_a229015.wCount_ok_5_4_p32",
+        "OMA.P_oeis_a229015.wCount_ok_5_4_p33",
+        "OMA.P_oeis_a229015.wCount_ok_5_4_p34",
+        "OMA.P_oeis_a229015.wCount_ok_5_4_p35",
+        "OMA.P_oeis_a229015.wCount_ok_5_4_p36",
+        "OMA.P_oeis_a229015.wCount_ok_5_4_p37",
+        "OMA.P_oeis_a229015.wCount_ok_5_4_p38",
+        "OMA.P_oeis_a229015.wCount_ok_5_4_p39",
+        "OMA.P_oeis_a229015.wCount_ok_5_4_p4",
+        "OMA.P_oeis_a229015.wCount_ok_5_4_p40",
+        "OMA.P_oeis_a229015.wCount_ok_5_4_p41",
+        "OMA.P_oeis_a229015.wCount_ok_5_4_p42",
+        "OMA.P_oeis_a229015.wCount_ok_5_4_p43",
+        "OMA.P_oeis_a229015.wCount_ok_5_4_p44",
+        "OMA.P_oeis_a229015.wCount_ok_5_4_p45",
+        "OMA.P_oeis_a229015.wCount_ok_5_4_p46",
+        "OMA.P_oeis_a229015.wCount_ok_5_4_p47",
+        "OMA.P_oeis_a229015.wCount_ok_5_4_p48",
+        "OMA.P_oeis_a229015.wCount_ok_5_4_p5",
+        "OMA.P_oeis_a229015.wCount_ok_5_4_p6",
+        "OMA.P_oeis_a229015.wCount_ok_5_4_p7",
+        "OMA.P_oeis_a229015.wCount_ok_5_4_p8",
+        "OMA.P_oeis_a229015.wCount_ok_5_4_p9"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_4_p0",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 4 0 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_4_p1",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 4 64 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_4_p10",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 4 640 64 = 15",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_4_p11",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 4 704 64 = 30",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_4_p12",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 4 768 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_4_p13",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 4 832 64 = 10",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_4_p14",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 4 896 64 = 15",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_4_p15",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 4 960 64 = 15",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_4_p16",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 4 1024 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_4_p17",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 4 1088 64 = 15",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_4_p18",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 4 1152 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_4_p19",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 4 1216 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_4_p2",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 4 128 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_4_p20",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 4 1280 64 = 15",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_4_p21",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 4 1344 64 = 15",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_4_p22",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 4 1408 64 = 15",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_4_p23",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 4 1472 64 = 15",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_4_p24",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 4 1536 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_4_p25",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 4 1600 64 = 15",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_4_p26",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 4 1664 64 = 15",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_4_p27",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 4 1728 64 = 30",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_4_p28",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 4 1792 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_4_p29",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 4 1856 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_4_p3",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 4 192 64 = 50",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_4_p30",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 4 1920 64 = 15",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_4_p31",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 4 1984 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_4_p32",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 4 2048 64 = 15",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_4_p33",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 4 2112 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_4_p34",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 4 2176 64 = 25",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_4_p35",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 4 2240 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_4_p36",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 4 2304 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_4_p37",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 4 2368 64 = 45",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_4_p38",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 4 2432 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_4_p39",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 4 2496 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_4_p4",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 4 256 64 = 25",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_4_p40",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 4 2560 64 = 15",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_4_p41",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 4 2624 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_4_p42",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 4 2688 64 = 15",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_4_p43",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 4 2752 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_4_p44",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 4 2816 64 = 25",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_4_p45",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 4 2880 64 = 50",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_4_p46",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 4 2944 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_4_p47",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 4 3008 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_4_p48",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 4 3072 53 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_4_p5",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 4 320 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_4_p6",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 4 384 64 = 15",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_4_p7",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 4 448 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_4_p8",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 4 512 64 = 15",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_4_p9",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 4 576 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_5",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountFast 5 5 = 220",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountFast",
+        "OMA.P_oeis_a229015.wCountFast_eq_range",
+        "OMA.P_oeis_a229015.wCountRange",
+        "OMA.P_oeis_a229015.wCountRange_add",
+        "OMA.P_oeis_a229015.wCount_ok_5_5_p0",
+        "OMA.P_oeis_a229015.wCount_ok_5_5_p1",
+        "OMA.P_oeis_a229015.wCount_ok_5_5_p10",
+        "OMA.P_oeis_a229015.wCount_ok_5_5_p11",
+        "OMA.P_oeis_a229015.wCount_ok_5_5_p12",
+        "OMA.P_oeis_a229015.wCount_ok_5_5_p13",
+        "OMA.P_oeis_a229015.wCount_ok_5_5_p14",
+        "OMA.P_oeis_a229015.wCount_ok_5_5_p15",
+        "OMA.P_oeis_a229015.wCount_ok_5_5_p16",
+        "OMA.P_oeis_a229015.wCount_ok_5_5_p17",
+        "OMA.P_oeis_a229015.wCount_ok_5_5_p18",
+        "OMA.P_oeis_a229015.wCount_ok_5_5_p19",
+        "OMA.P_oeis_a229015.wCount_ok_5_5_p2",
+        "OMA.P_oeis_a229015.wCount_ok_5_5_p20",
+        "OMA.P_oeis_a229015.wCount_ok_5_5_p21",
+        "OMA.P_oeis_a229015.wCount_ok_5_5_p22",
+        "OMA.P_oeis_a229015.wCount_ok_5_5_p23",
+        "OMA.P_oeis_a229015.wCount_ok_5_5_p24",
+        "OMA.P_oeis_a229015.wCount_ok_5_5_p25",
+        "OMA.P_oeis_a229015.wCount_ok_5_5_p26",
+        "OMA.P_oeis_a229015.wCount_ok_5_5_p27",
+        "OMA.P_oeis_a229015.wCount_ok_5_5_p28",
+        "OMA.P_oeis_a229015.wCount_ok_5_5_p29",
+        "OMA.P_oeis_a229015.wCount_ok_5_5_p3",
+        "OMA.P_oeis_a229015.wCount_ok_5_5_p30",
+        "OMA.P_oeis_a229015.wCount_ok_5_5_p31",
+        "OMA.P_oeis_a229015.wCount_ok_5_5_p32",
+        "OMA.P_oeis_a229015.wCount_ok_5_5_p33",
+        "OMA.P_oeis_a229015.wCount_ok_5_5_p34",
+        "OMA.P_oeis_a229015.wCount_ok_5_5_p35",
+        "OMA.P_oeis_a229015.wCount_ok_5_5_p36",
+        "OMA.P_oeis_a229015.wCount_ok_5_5_p37",
+        "OMA.P_oeis_a229015.wCount_ok_5_5_p38",
+        "OMA.P_oeis_a229015.wCount_ok_5_5_p39",
+        "OMA.P_oeis_a229015.wCount_ok_5_5_p4",
+        "OMA.P_oeis_a229015.wCount_ok_5_5_p40",
+        "OMA.P_oeis_a229015.wCount_ok_5_5_p41",
+        "OMA.P_oeis_a229015.wCount_ok_5_5_p42",
+        "OMA.P_oeis_a229015.wCount_ok_5_5_p43",
+        "OMA.P_oeis_a229015.wCount_ok_5_5_p44",
+        "OMA.P_oeis_a229015.wCount_ok_5_5_p45",
+        "OMA.P_oeis_a229015.wCount_ok_5_5_p46",
+        "OMA.P_oeis_a229015.wCount_ok_5_5_p47",
+        "OMA.P_oeis_a229015.wCount_ok_5_5_p48",
+        "OMA.P_oeis_a229015.wCount_ok_5_5_p5",
+        "OMA.P_oeis_a229015.wCount_ok_5_5_p6",
+        "OMA.P_oeis_a229015.wCount_ok_5_5_p7",
+        "OMA.P_oeis_a229015.wCount_ok_5_5_p8",
+        "OMA.P_oeis_a229015.wCount_ok_5_5_p9"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_5_p0",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 5 0 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_5_p1",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 5 64 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_5_p10",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 5 640 64 = 6",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_5_p11",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 5 704 64 = 12",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_5_p12",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 5 768 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_5_p13",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 5 832 64 = 5",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_5_p14",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 5 896 64 = 6",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_5_p15",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 5 960 64 = 6",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_5_p16",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 5 1024 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_5_p17",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 5 1088 64 = 6",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_5_p18",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 5 1152 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_5_p19",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 5 1216 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_5_p2",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 5 128 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_5_p20",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 5 1280 64 = 6",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_5_p21",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 5 1344 64 = 6",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_5_p22",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 5 1408 64 = 6",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_5_p23",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 5 1472 64 = 6",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_5_p24",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 5 1536 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_5_p25",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 5 1600 64 = 6",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_5_p26",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 5 1664 64 = 6",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_5_p27",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 5 1728 64 = 12",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_5_p28",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 5 1792 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_5_p29",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 5 1856 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_5_p3",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 5 192 64 = 22",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_5_p30",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 5 1920 64 = 6",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_5_p31",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 5 1984 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_5_p32",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 5 2048 64 = 6",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_5_p33",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 5 2112 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_5_p34",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 5 2176 64 = 11",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_5_p35",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 5 2240 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_5_p36",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 5 2304 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_5_p37",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 5 2368 64 = 18",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_5_p38",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 5 2432 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_5_p39",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 5 2496 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_5_p4",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 5 256 64 = 11",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_5_p40",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 5 2560 64 = 6",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_5_p41",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 5 2624 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_5_p42",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 5 2688 64 = 6",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_5_p43",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 5 2752 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_5_p44",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 5 2816 64 = 11",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_5_p45",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 5 2880 64 = 22",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_5_p46",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 5 2944 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_5_p47",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 5 3008 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_5_p48",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 5 3072 53 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_5_p5",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 5 320 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_5_p6",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 5 384 64 = 6",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_5_p7",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 5 448 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_5_p8",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 5 512 64 = 6",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_5_p9",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 5 576 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_6",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountFast 5 6 = 38",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountFast",
+        "OMA.P_oeis_a229015.wCountFast_eq_range",
+        "OMA.P_oeis_a229015.wCountRange",
+        "OMA.P_oeis_a229015.wCountRange_add",
+        "OMA.P_oeis_a229015.wCount_ok_5_6_p0",
+        "OMA.P_oeis_a229015.wCount_ok_5_6_p1",
+        "OMA.P_oeis_a229015.wCount_ok_5_6_p10",
+        "OMA.P_oeis_a229015.wCount_ok_5_6_p11",
+        "OMA.P_oeis_a229015.wCount_ok_5_6_p12",
+        "OMA.P_oeis_a229015.wCount_ok_5_6_p13",
+        "OMA.P_oeis_a229015.wCount_ok_5_6_p14",
+        "OMA.P_oeis_a229015.wCount_ok_5_6_p15",
+        "OMA.P_oeis_a229015.wCount_ok_5_6_p16",
+        "OMA.P_oeis_a229015.wCount_ok_5_6_p17",
+        "OMA.P_oeis_a229015.wCount_ok_5_6_p18",
+        "OMA.P_oeis_a229015.wCount_ok_5_6_p19",
+        "OMA.P_oeis_a229015.wCount_ok_5_6_p2",
+        "OMA.P_oeis_a229015.wCount_ok_5_6_p20",
+        "OMA.P_oeis_a229015.wCount_ok_5_6_p21",
+        "OMA.P_oeis_a229015.wCount_ok_5_6_p22",
+        "OMA.P_oeis_a229015.wCount_ok_5_6_p23",
+        "OMA.P_oeis_a229015.wCount_ok_5_6_p24",
+        "OMA.P_oeis_a229015.wCount_ok_5_6_p25",
+        "OMA.P_oeis_a229015.wCount_ok_5_6_p26",
+        "OMA.P_oeis_a229015.wCount_ok_5_6_p27",
+        "OMA.P_oeis_a229015.wCount_ok_5_6_p28",
+        "OMA.P_oeis_a229015.wCount_ok_5_6_p29",
+        "OMA.P_oeis_a229015.wCount_ok_5_6_p3",
+        "OMA.P_oeis_a229015.wCount_ok_5_6_p30",
+        "OMA.P_oeis_a229015.wCount_ok_5_6_p31",
+        "OMA.P_oeis_a229015.wCount_ok_5_6_p32",
+        "OMA.P_oeis_a229015.wCount_ok_5_6_p33",
+        "OMA.P_oeis_a229015.wCount_ok_5_6_p34",
+        "OMA.P_oeis_a229015.wCount_ok_5_6_p35",
+        "OMA.P_oeis_a229015.wCount_ok_5_6_p36",
+        "OMA.P_oeis_a229015.wCount_ok_5_6_p37",
+        "OMA.P_oeis_a229015.wCount_ok_5_6_p38",
+        "OMA.P_oeis_a229015.wCount_ok_5_6_p39",
+        "OMA.P_oeis_a229015.wCount_ok_5_6_p4",
+        "OMA.P_oeis_a229015.wCount_ok_5_6_p40",
+        "OMA.P_oeis_a229015.wCount_ok_5_6_p41",
+        "OMA.P_oeis_a229015.wCount_ok_5_6_p42",
+        "OMA.P_oeis_a229015.wCount_ok_5_6_p43",
+        "OMA.P_oeis_a229015.wCount_ok_5_6_p44",
+        "OMA.P_oeis_a229015.wCount_ok_5_6_p45",
+        "OMA.P_oeis_a229015.wCount_ok_5_6_p46",
+        "OMA.P_oeis_a229015.wCount_ok_5_6_p47",
+        "OMA.P_oeis_a229015.wCount_ok_5_6_p48",
+        "OMA.P_oeis_a229015.wCount_ok_5_6_p5",
+        "OMA.P_oeis_a229015.wCount_ok_5_6_p6",
+        "OMA.P_oeis_a229015.wCount_ok_5_6_p7",
+        "OMA.P_oeis_a229015.wCount_ok_5_6_p8",
+        "OMA.P_oeis_a229015.wCount_ok_5_6_p9"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_6_p0",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 6 0 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_6_p1",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 6 64 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_6_p10",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 6 640 64 = 1",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_6_p11",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 6 704 64 = 2",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_6_p12",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 6 768 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_6_p13",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 6 832 64 = 1",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_6_p14",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 6 896 64 = 1",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_6_p15",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 6 960 64 = 1",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_6_p16",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 6 1024 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_6_p17",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 6 1088 64 = 1",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_6_p18",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 6 1152 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_6_p19",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 6 1216 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_6_p2",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 6 128 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_6_p20",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 6 1280 64 = 1",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_6_p21",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 6 1344 64 = 1",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_6_p22",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 6 1408 64 = 1",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_6_p23",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 6 1472 64 = 1",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_6_p24",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 6 1536 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_6_p25",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 6 1600 64 = 1",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_6_p26",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 6 1664 64 = 1",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_6_p27",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 6 1728 64 = 2",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_6_p28",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 6 1792 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_6_p29",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 6 1856 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_6_p3",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 6 192 64 = 4",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_6_p30",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 6 1920 64 = 1",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_6_p31",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 6 1984 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_6_p32",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 6 2048 64 = 1",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_6_p33",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 6 2112 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_6_p34",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 6 2176 64 = 2",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_6_p35",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 6 2240 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_6_p36",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 6 2304 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_6_p37",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 6 2368 64 = 3",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_6_p38",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 6 2432 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_6_p39",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 6 2496 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_6_p4",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 6 256 64 = 2",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_6_p40",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 6 2560 64 = 1",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_6_p41",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 6 2624 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_6_p42",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 6 2688 64 = 1",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_6_p43",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 6 2752 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_6_p44",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 6 2816 64 = 2",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_6_p45",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 6 2880 64 = 4",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_6_p46",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 6 2944 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_6_p47",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 6 3008 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_6_p48",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 6 3072 53 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_6_p5",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 6 320 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_6_p6",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 6 384 64 = 1",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_6_p7",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 6 448 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_6_p8",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 6 512 64 = 1",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wCount_ok_5_6_p9",
+      "kind": "theorem",
+      "statement": "OMA.P_oeis_a229015.wCountRange 5 6 576 64 = 0",
+      "deps": [
+        "OMA.P_oeis_a229015.wCountRange"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.wVal",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.P_oeis_a229015.yComp",
+      "kind": "def",
+      "statement": "(k : ℕ) → 1 ≤ k → (Fin 5 → Fin k) → (cap : Fin (k + 1) → Bool) → Fin 5 → Fin (OMA.P_oeis_a229015.NComp k cap + 1)",
+      "deps": [
+        "OMA.P_oeis_a229015.NComp",
+        "OMA.P_oeis_a229015.vComp",
+        "OMA.P_oeis_a229015.vComp_le_NComp"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.yComp.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (_hk : 1 ≤ k) (yc yc_1 : Fin 5 → Fin k),\n  yc = yc_1 →\n    ∀ (cap : Fin (k + 1) → Bool) (a a_1 : Fin 5),\n      a = a_1 → OMA.P_oeis_a229015.yComp k _hk yc cap a = OMA.P_oeis_a229015.yComp k _hk yc_1 cap a_1",
+      "deps": [
+        "OMA.P_oeis_a229015.NComp",
+        "OMA.P_oeis_a229015.yComp"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a229015.yListFast",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → List ℕ",
+      "deps": [
+        "OMA.P_oeis_a229015.popcount"
+      ]
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "(PowerSeries.mk fun n => ↑(OMA.S_oeis_a229015.a n)) * (1 - PowerSeries.X) ^ 6 =\n    PowerSeries.X *\n      (2 + 45 * PowerSeries.X + 20 * PowerSeries.X ^ 2 - 32 * PowerSeries.X ^ 3 + 2 * PowerSeries.X ^ 4 +\n        PowerSeries.X ^ 5) ∧\n  ∀ (n : ℕ),\n    6 < n →\n      ↑(OMA.S_oeis_a229015.a n) =\n        6 * ↑(OMA.S_oeis_a229015.a (n - 1)) - 15 * ↑(OMA.S_oeis_a229015.a (n - 2)) +\n                20 * ↑(OMA.S_oeis_a229015.a (n - 3)) -\n              15 * ↑(OMA.S_oeis_a229015.a (n - 4)) +\n            6 * ↑(OMA.S_oeis_a229015.a (n - 5)) -\n          ↑(OMA.S_oeis_a229015.a (n - 6))",
+      "deps": [
+        "OMA.P_oeis_a229015.solution"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCommGroup.toAddGroup",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommGroupWithOne.toAddGroupWithOne",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid.toAddCommSemigroup",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.toSubNegMonoid",
+    "AddGroupWithOne",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddGroupWithOne.toIntCast",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoid.toNSMul",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "BEq",
+    "BEq.beq",
+    "BEq.rfl",
+    "Bool",
+    "Bool.and",
+    "Bool.and_eq_true",
+    "Bool.false",
+    "Bool.false_eq_true",
+    "Bool.fintype",
+    "Bool.not_eq_false",
+    "Bool.not_eq_true",
+    "Bool.of_not_eq_true",
+    "Bool.true",
+    "Bool.true_eq_false",
+    "CharP.cast_eq_zero",
+    "CharP.ofCharZero",
+    "Classical.choose",
+    "Classical.choose_spec",
+    "Classical.propDecidable",
+    "CommMagma.toMul",
+    "CommRing.toNonAssocCommRing",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemigroup.toCommMagma",
+    "CommSemiring.toNonUnitalCommSemiring",
+    "CommSemiring.toSemiring",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "DFunLike.coe",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "Decidable.decide.congr_simp",
+    "Decidable.of_not_not",
+    "DecidableEq",
+    "DecidablePred",
+    "Distrib.leftDistribClass",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DistribMulActionSemiHomClass.toAddMonoidHomClass",
+    "DivInvMonoid.toDiv",
+    "DivInvOneMonoid.toInvOneClass",
+    "DivisionMonoid.toDivInvOneMonoid",
+    "DivisionRing.toDivisionSemiring",
+    "DivisionRing.toRing",
+    "DivisionSemiring.toGroupWithZero",
+    "DivisionSemiring.toSemiring",
+    "Dvd.dvd",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.mpr_prop",
+    "Eq.ndrec",
+    "Eq.ndrec_symm",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Equiv",
+    "Equiv.instEquivLike",
+    "Equiv.mk",
+    "Equiv.ofBijective",
+    "EquivBEq.toReflBEq",
+    "EquivLike.toFunLike",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.choose",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Field.toSemifield",
+    "Fin",
+    "Fin.castSucc",
+    "Fin.decLt",
+    "Fin.elim0",
+    "Fin.ext",
+    "Fin.fintype",
+    "Fin.instLinearOrder",
+    "Fin.instOfNat",
+    "Fin.instPartialOrder",
+    "Fin.instUnique",
+    "Fin.instUnique._proof_1",
+    "Fin.isEmpty'",
+    "Fin.isLt",
+    "Fin.is_lt._simp_1",
+    "Fin.last",
+    "Fin.lastCases",
+    "Fin.le_def",
+    "Fin.lt_def",
+    "Fin.mk",
+    "Fin.mk.congr_simp",
+    "Fin.snoc",
+    "Fin.snoc_castSucc",
+    "Fin.snoc_last",
+    "Fin.succ",
+    "Fin.sum_univ_castSucc",
+    "Fin.sum_univ_succ",
+    "Fin.val",
+    "Fin.val_add_one_le_of_lt",
+    "Fin.val_congr",
+    "Fin.val_eq_zero",
+    "Fin.val_eq_zero_iff._simp_1",
+    "Fin.val_fin_lt._simp_1",
+    "Fin.val_le_of_le",
+    "Fin.val_pos_iff._simp_1",
+    "Finset",
+    "Finset.Nonempty",
+    "Finset.Subtype.fintype",
+    "Finset.attach",
+    "Finset.card",
+    "Finset.card_erase_of_mem",
+    "Finset.card_filter",
+    "Finset.card_fin",
+    "Finset.card_image_le",
+    "Finset.card_image_of_injective",
+    "Finset.card_le_card",
+    "Finset.card_le_univ",
+    "Finset.card_pos",
+    "Finset.card_singleton",
+    "Finset.decidableMem",
+    "Finset.erase",
+    "Finset.ext",
+    "Finset.filter",
+    "Finset.filter.congr_simp",
+    "Finset.filter_empty",
+    "Finset.image",
+    "Finset.instEmptyCollection",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.mem_filter",
+    "Finset.mem_filter._simp_1",
+    "Finset.mem_image",
+    "Finset.mem_image._simp_1",
+    "Finset.mem_univ",
+    "Finset.mem_univ._simp_1",
+    "Finset.ne_of_mem_erase",
+    "Finset.orderEmbOfFin",
+    "Finset.orderEmbOfFin_unique",
+    "Finset.orderIsoOfFin",
+    "Finset.single_le_sum",
+    "Finset.subset_univ",
+    "Finset.sum",
+    "Finset.sum_attach",
+    "Finset.sum_boole",
+    "Finset.sum_coe_sort",
+    "Finset.sum_comm",
+    "Finset.sum_congr",
+    "Finset.sum_const",
+    "Finset.sum_const_zero",
+    "Finset.sum_eq_single",
+    "Finset.sum_eq_zero",
+    "Finset.sum_erase_add",
+    "Finset.sum_filter",
+    "Finset.sum_le_sum",
+    "Finset.sum_le_univ_sum_of_nonneg",
+    "Finset.sum_lt_sum",
+    "Finset.sum_mul",
+    "Finset.sum_singleton",
+    "Finset.sum_subset",
+    "Finset.sum_subtype",
+    "Finset.univ",
+    "Finset.univ_eq_empty",
+    "Finset.univ_unique",
+    "Fintype",
+    "Fintype.card",
+    "Fintype.card_congr",
+    "Fintype.card_eq_one_iff",
+    "Fintype.card_eq_zero_iff",
+    "Fintype.card_fin",
+    "Fintype.card_sigma",
+    "Fintype.card_subtype",
+    "Fintype.complete",
+    "Fintype.elems",
+    "Fintype.sum_equiv",
+    "Function.Bijective",
+    "Function.Injective",
+    "Function.Surjective",
+    "GT.gt",
+    "GetElem.getElem",
+    "GroupWithZero.toDivInvMonoid",
+    "GroupWithZero.toDivisionMonoid",
+    "HAdd",
+    "HAdd.hAdd",
+    "HAppend.hAppend",
+    "HDiv.hDiv",
+    "HEq",
+    "HEq.refl",
+    "HEq.rfl",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSMul.hSMul",
+    "HSub.hSub",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.not",
+    "Int",
+    "Int.add_one_le_iff",
+    "Int.add_one_le_of_lt",
+    "Int.cast",
+    "Int.cast_add._simp_1",
+    "Int.cast_inj._simp_1",
+    "Int.cast_mul",
+    "Int.cast_natCast",
+    "Int.cast_ofNat",
+    "Int.cast_sub._simp_1",
+    "Int.cast_subNatNat._simp_1",
+    "Int.decLe",
+    "Int.decLt",
+    "Int.emod_def",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddMonoid",
+    "Int.instCommRing",
+    "Int.instCommSemiring",
+    "Int.instConditionallyCompleteLinearOrder",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instIsOrderedAddMonoid",
+    "Int.instIsStrictOrderedRing",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instMax",
+    "Int.instMin",
+    "Int.instMod",
+    "Int.instMul",
+    "Int.instNatPow",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSemiring",
+    "Int.instStarOrderedRing",
+    "Int.instStarRing",
+    "Int.instSub",
+    "Int.lt_mul_ediv_self_add",
+    "Int.max_def",
+    "Int.min_def",
+    "Int.mul",
+    "Int.mul_ediv_self_le",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_emod",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.ofNat_le._simp_2",
+    "Int.ofNat_lt._simp_2",
+    "Int.rawCast",
+    "Int.subNatNat",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "Inv.inv",
+    "InvOneClass.toInv",
+    "IsEmpty",
+    "IsEmpty.forall_iff._simp_1",
+    "IsEmpty.mk",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsLeftCancelAdd.addLeftStrictMono_of_addLeftMono",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsOrderedCancelAddMonoid.toAddLeftReflectLE",
+    "IsStrictOrderedRing.toPosMulStrictMono",
+    "IsStrictOrderedRing.toZeroLEOneClass",
+    "LE.le",
+    "LT.lt",
+    "Lattice.toSemilatticeInf",
+    "Lattice.toSemilatticeSup",
+    "LawfulBEq",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.and_not_or_not_and_of_not_iff",
+    "Lean.Omega.Decidable.or_not_not_of_not_and",
+    "Lean.Omega.Fin.lt_or_gt_of_ne",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.lt_of_not_le",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_max",
+    "Lean.Omega.Int.ofNat_min",
+    "Lean.Omega.Int.ofNat_pow",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.ofNat_sub_sub",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.ite_disjunction",
+    "Lean.Omega.tidy_sat",
+    "LinearMap",
+    "LinearMap.instFunLike",
+    "LinearMap.semilinearMapClass",
+    "LinearOrder",
+    "LinearOrder.toMax",
+    "LinearOrder.toMin",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "List",
+    "List.Mem",
+    "List.Mem.casesOn",
+    "List.Mem.head",
+    "List.Mem.tail",
+    "List.all",
+    "List.all_eq_true",
+    "List.any",
+    "List.any_eq_true",
+    "List.cons",
+    "List.cons.noConfusion",
+    "List.ctorIdx",
+    "List.decidableBAll",
+    "List.finRange",
+    "List.foldl",
+    "List.foldl_append",
+    "List.getD",
+    "List.getD_eq_getElem",
+    "List.getElem_map",
+    "List.getElem_range",
+    "List.instAppend",
+    "List.instGetElemNatLtLength",
+    "List.instMembership",
+    "List.length",
+    "List.length_map",
+    "List.length_range",
+    "List.map",
+    "List.map_append",
+    "List.map_congr_left",
+    "List.map_cons",
+    "List.map_nil",
+    "List.mem_range",
+    "List.nil",
+    "List.range",
+    "List.range'",
+    "List.range'_append_1",
+    "List.range_eq_range'",
+    "List.range_succ",
+    "List.rec",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_isRat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNNRat.den_nz",
+    "Mathlib.Meta.NormNum.IsNNRat.of_raw",
+    "Mathlib.Meta.NormNum.IsNNRat.to_isNat",
+    "Mathlib.Meta.NormNum.IsNNRat.to_isRat",
+    "Mathlib.Meta.NormNum.IsNNRat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_isNNRat",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsRat.den_nz",
+    "Mathlib.Meta.NormNum.IsRat.of_raw",
+    "Mathlib.Meta.NormNum.IsRat.to_isInt",
+    "Mathlib.Meta.NormNum.IsRat.to_isNNRat",
+    "Mathlib.Meta.NormNum.IsRat.to_raw_eq",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne'",
+    "Mathlib.Meta.NormNum.instAtLeastTwo",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_eq_true",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isInt_sub",
+    "Mathlib.Meta.NormNum.isNNRat_add",
+    "Mathlib.Meta.NormNum.isNNRat_inv_pos",
+    "Mathlib.Meta.NormNum.isNNRat_mul",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_natCast",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.NormNum.isRat_add",
+    "Mathlib.Meta.NormNum.isRat_mul",
+    "Mathlib.Meta.NormNum.isRat_neg",
+    "Mathlib.Meta.Positivity.pos_of_isNat",
+    "Mathlib.Tactic.Linarith.add_lt_of_neg_of_le",
+    "Mathlib.Tactic.Linarith.eq_of_not_lt_of_not_gt",
+    "Mathlib.Tactic.Linarith.lt_irrefl",
+    "Mathlib.Tactic.Linarith.lt_of_eq_of_lt",
+    "Mathlib.Tactic.Linarith.sub_neg_of_lt",
+    "Mathlib.Tactic.Linarith.sub_nonpos_of_le",
+    "Mathlib.Tactic.Linarith.zero_lt_one",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.coeff_one",
+    "Mathlib.Tactic.Ring.Common.div_congr",
+    "Mathlib.Tactic.Ring.Common.div_pf",
+    "Mathlib.Tactic.Ring.Common.inv_single",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_bit0",
+    "Mathlib.Tactic.Ring.Common.pow_bit1",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_nat",
+    "Mathlib.Tactic.Ring.Common.pow_one",
+    "Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat",
+    "Mathlib.Tactic.Ring.Common.pow_prod_atom",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Max.max",
+    "Membership.mem",
+    "Min.min",
+    "Module.toDistribMulAction",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MonoidWithZero.toMulZeroOneClass",
+    "MonoidWithZeroHomClass.toMonoidHomClass",
+    "Monotone",
+    "Monotone.map_max",
+    "Monotone.map_min",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toZero",
+    "MulZeroClass.zero_mul",
+    "MulZeroOneClass.toMulOneClass",
+    "MulZeroOneClass.toMulZeroClass",
+    "MvPowerSeries.instAddCommMonoid",
+    "MvPowerSeries.instAddGroup",
+    "MvPowerSeries.instAddMonoidWithOne",
+    "MvPowerSeries.instCommRing",
+    "MvPowerSeries.instCommSemiring",
+    "MvPowerSeries.instModule",
+    "MvPowerSeries.instMul",
+    "MvPowerSeries.instOne",
+    "MvPowerSeries.instSemiring",
+    "NNRat.rawCast",
+    "NPow.toPow",
+    "NSMul.toSMul",
+    "Nat",
+    "Nat.Internal.elimOffset",
+    "Nat.add",
+    "Nat.add_assoc",
+    "Nat.add_div_of_dvd_left",
+    "Nat.add_div_right",
+    "Nat.add_eq_zero_iff",
+    "Nat.add_eq_zero_iff._simp_1",
+    "Nat.add_le_add",
+    "Nat.add_left_cancel_iff._simp_1",
+    "Nat.add_mod",
+    "Nat.add_mul_div_right",
+    "Nat.add_right_cancel_iff._simp_1",
+    "Nat.add_sub_cancel",
+    "Nat.below",
+    "Nat.ble",
+    "Nat.brecOn",
+    "Nat.brecOn.eq",
+    "Nat.brecOn.go",
+    "Nat.casesAuxOn",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_div",
+    "Nat.cast_mul",
+    "Nat.cast_mul._simp_1",
+    "Nat.cast_one",
+    "Nat.cast_pos'",
+    "Nat.cast_pow",
+    "Nat.cast_sub",
+    "Nat.cast_zero",
+    "Nat.choose",
+    "Nat.choose_eq_descFactorial_div_factorial",
+    "Nat.choose_succ_self",
+    "Nat.choose_succ_succ",
+    "Nat.choose_zero_right",
+    "Nat.ctorIdx",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableExistsFin",
+    "Nat.decidableForallFin",
+    "Nat.descFactorial",
+    "Nat.div_div_eq_div_mul",
+    "Nat.div_eq_of_lt",
+    "Nat.div_lt_of_lt_mul",
+    "Nat.div_one",
+    "Nat.factorial",
+    "Nat.factorial_dvd_descFactorial",
+    "Nat.factorial_pos",
+    "Nat.instAddCancelCommMonoid",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommMonoidWithOne",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCanonicallyOrderedAdd",
+    "Nat.instCharZero",
+    "Nat.instCommSemigroup",
+    "Nat.instCommSemiring",
+    "Nat.instDiv",
+    "Nat.instDvd",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instIsOrderedCancelAddMonoid",
+    "Nat.instIsStrictOrderedRing",
+    "Nat.instLawfulBEq",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMax",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMonoidWithZero",
+    "Nat.instMulOneClass",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNoMaxOrder",
+    "Nat.instNonUnitalNonAssocSemiring",
+    "Nat.instNontrivial",
+    "Nat.instOne",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.instSuccAddOrder",
+    "Nat.instTransLe",
+    "Nat.instTransOrd",
+    "Nat.instZeroLEOneClass",
+    "Nat.le_of_lt",
+    "Nat.le_of_not_lt",
+    "Nat.le_refl",
+    "Nat.le_zero",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.lt_succ_self",
+    "Nat.mod_add_div",
+    "Nat.mod_eq_of_lt",
+    "Nat.mod_eq_zero_of_dvd",
+    "Nat.mod_lt",
+    "Nat.mod_mod",
+    "Nat.mod_succ",
+    "Nat.mul",
+    "Nat.mul_div_assoc",
+    "Nat.mul_le_mul_right",
+    "Nat.not_ofNat_le_one._simp_1",
+    "Nat.one_le_ofNat._simp_1",
+    "Nat.pow_div",
+    "Nat.pow_dvd_pow",
+    "Nat.pow_pos",
+    "Nat.rawCast",
+    "Nat.rec",
+    "Nat.recAux",
+    "Nat.sub_self",
+    "Nat.succ",
+    "Nat.succ_ne_self._simp_1",
+    "Nat.succ_sub_succ",
+    "Nat.zero",
+    "Nat.zero_add",
+    "Nat.zero_le",
+    "Ne",
+    "NeZero",
+    "NeZero.charZero_one",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocCommRing.toNonAssocRing",
+    "NonAssocRing.toAddCommGroupWithOne",
+    "NonAssocRing.toNonUnitalNonAssocRing",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toMulZeroOneClass",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalCommRing.toNonUnitalCommSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalCommSemiring.toNonUnitalNonAssocCommSemiring",
+    "NonUnitalCommSemiring.toNonUnitalSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocCommSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocCommSemiring.toCommMagma",
+    "NonUnitalNonAssocRing.toAddCommGroup",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toAddCommMonoid",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "NonUnitalRingHomClass.toMulHomClass",
+    "NonUnitalSemiring.toSemigroupWithZero",
+    "Not",
+    "Not.intro",
+    "OMA.S_oeis_a229015.a",
+    "OMA.S_oeis_a229015.instDecidableIsValid",
+    "OMA.S_oeis_a229015.isValid",
+    "OMA.S_oeis_a229015.isValid._proof_10",
+    "OMA.S_oeis_a229015.isValid._proof_6",
+    "OMA.S_oeis_a229015.isValid._proof_7",
+    "OMA.S_oeis_a229015.isValid._proof_8",
+    "OMA.S_oeis_a229015.isValid._proof_9",
+    "OMA.S_oeis_a229015.med3",
+    "OfNat.ofNat",
+    "OfNat.ofNat_ne_one._simp_1",
+    "OfNat.ofNat_ne_zero._simp_1",
+    "OfNat.one_ne_ofNat._simp_1",
+    "OfNat.zero_ne_ofNat._simp_1",
+    "One",
+    "One.toOfNat1",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "Ord.compare",
+    "Order.lt_add_one_iff._simp_1",
+    "Order.lt_one_iff._simp_1",
+    "OrderEmbedding",
+    "OrderIso",
+    "OrderIso.apply_symm_apply",
+    "OrderIso.strictMono",
+    "OrderIso.symm",
+    "OrderIso.symm_apply_apply",
+    "PProd",
+    "PUnit",
+    "PartialOrder.toPreorder",
+    "Pi.instFintype",
+    "PowerSeries",
+    "PowerSeries.C",
+    "PowerSeries.X",
+    "PowerSeries.coeff",
+    "PowerSeries.coeff_C_mul",
+    "PowerSeries.coeff_X_pow",
+    "PowerSeries.coeff_mk",
+    "PowerSeries.coeff_succ_X_mul",
+    "PowerSeries.coeff_zero_eq_constantCoeff",
+    "PowerSeries.constantCoeff",
+    "PowerSeries.constantCoeff_X",
+    "PowerSeries.ext",
+    "PowerSeries.mk",
+    "Preorder",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Rat",
+    "Rat.addCommGroup",
+    "Rat.addCommMonoid",
+    "Rat.addGroup",
+    "Rat.addMonoid",
+    "Rat.commRing",
+    "Rat.commSemiring",
+    "Rat.instAdd",
+    "Rat.instAddLeftMono",
+    "Rat.instCharZero",
+    "Rat.instDiv",
+    "Rat.instDivisionRing",
+    "Rat.instField",
+    "Rat.instIntCast",
+    "Rat.instMul",
+    "Rat.instNatCast",
+    "Rat.instOfNat",
+    "Rat.instPartialOrder",
+    "Rat.instPreorder",
+    "Rat.instStarOrderedRing",
+    "Rat.instStarRing",
+    "Rat.instSub",
+    "Rat.instZeroLEOneClass",
+    "Rat.linearOrder",
+    "Rat.monoid",
+    "Rat.rawCast",
+    "Rat.semiring",
+    "RelIso",
+    "RelIso.instFunLike",
+    "RelIso.toEquiv",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "RingHom",
+    "RingHom.id",
+    "RingHom.instFunLike",
+    "RingHom.instRingHomClass",
+    "RingHomClass.toMonoidWithZeroHomClass",
+    "RingHomClass.toNonUnitalRingHomClass",
+    "Semifield.toDivisionSemiring",
+    "Semigroup.toMul",
+    "SemigroupWithZero.toSemigroup",
+    "SemilatticeInf.toMin",
+    "SemilatticeInf.toPartialOrder",
+    "SemilatticeSup.toMax",
+    "SemilinearMapClass.distribMulActionSemiHomClass",
+    "SemilinearMapClass.toAddHomClass",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toModule",
+    "Semiring.toMonoid",
+    "Semiring.toMonoidWithZero",
+    "Semiring.toNonAssocSemiring",
+    "SetLike.coe_mem._simp_1",
+    "SetLike.instMembership",
+    "Sigma",
+    "Sigma.casesOn",
+    "Sigma.ext",
+    "Sigma.fst",
+    "Sigma.instFintype",
+    "Sigma.mk",
+    "Sigma.snd",
+    "Singleton.singleton",
+    "StarOrderedRing.toIsOrderedRing",
+    "Std.LawfulBCmp.toLawfulBEqCmp",
+    "Std.LawfulBEqOrd.equivBEq",
+    "Std.le_refl._simp_1",
+    "StrictMono",
+    "StrictMono.injective",
+    "StrictMono.le_iff_le",
+    "StrictMono.lt_iff_lt",
+    "StrictMono.monotone",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toNeg",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Subtype",
+    "Subtype.casesOn",
+    "Subtype.coe_eta",
+    "Subtype.ext",
+    "Subtype.fintype",
+    "Subtype.instLE",
+    "Subtype.mk",
+    "Subtype.preorder",
+    "Subtype.property",
+    "Subtype.val",
+    "Trans.trans",
+    "True",
+    "True.intro",
+    "Unit",
+    "Unit.unit",
+    "Zero",
+    "Zero.toOfNat0",
+    "absurd",
+    "add_le_iff_nonpos_right._simp_1",
+    "add_tsub_cancel_right",
+    "add_zero",
+    "and_comm",
+    "and_false",
+    "and_iff_right",
+    "and_self",
+    "and_true",
+    "beq_false_of_ne",
+    "beq_iff_eq",
+    "beq_iff_eq._simp_1",
+    "beq_self_eq_true",
+    "cast",
+    "congr",
+    "congrArg",
+    "congrFun",
+    "congrFun'",
+    "contravariant_lt_of_covariant_le",
+    "decide_eq_false_iff_not",
+    "decide_eq_true_eq",
+    "decide_false",
+    "dif_neg",
+    "dif_pos",
+    "dite",
+    "dite_cond_eq_false",
+    "dite_cond_eq_true",
+    "dite_congr",
+    "dvd_mul_of_dvd_right",
+    "dvd_pow_self",
+    "eq_false",
+    "eq_false_of_decide",
+    "eq_of_heq",
+    "eq_or_lt_of_le",
+    "eq_self",
+    "eq_true",
+    "eq_true_of_decide",
+    "exists_apply_eq_apply._simp_1",
+    "false_and",
+    "false_eq_decide_iff._simp_1",
+    "false_iff",
+    "finCongr",
+    "forall_congr",
+    "forall_prop_decidable",
+    "funext",
+    "gt_iff_lt._simp_1",
+    "id",
+    "if_neg",
+    "if_pos",
+    "iff_self",
+    "implies_congr",
+    "inferInstance",
+    "instAddNat",
+    "instBEqOfDecidableEq",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqFin",
+    "instDecidableEqNat",
+    "instDecidableEqRat",
+    "instDecidableFalse",
+    "instDecidableIff",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDecidableStrictMonoOfForallForallForallLt",
+    "instDecidableTrue",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instFunLikeOrderEmbedding",
+    "instFunLikeOrderIso",
+    "instHAdd",
+    "instHAppendOfAppend",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSMul",
+    "instHSub",
+    "instIsLeftCancelAddOfAddLeftReflectLE",
+    "instLEFin",
+    "instLENat",
+    "instLTFin",
+    "instLTNat",
+    "instLawfulBCmpCompare_mathlib",
+    "instMinNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instNatPowNat",
+    "instNeZeroNatHAdd_1",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instOrdNat",
+    "instPowNat",
+    "instReflLe",
+    "instSubNat",
+    "instTransEq",
+    "instTransEq_1",
+    "isEmpty_Prop._simp_1",
+    "ite",
+    "ite.congr_simp",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "ite_mul",
+    "le_of_le_of_eq",
+    "le_of_lt",
+    "le_refl",
+    "le_total",
+    "le_trans",
+    "lt_irrefl",
+    "lt_of_not_ge",
+    "lt_or_gt_of_ne",
+    "lt_self_iff_false._simp_1",
+    "lt_trans",
+    "map_add",
+    "map_mul",
+    "map_ofNat",
+    "map_pow",
+    "map_sub",
+    "max_eq_left",
+    "max_eq_right",
+    "max_le",
+    "min_eq_left",
+    "min_eq_right",
+    "min_le_left",
+    "min_le_right",
+    "mul_add",
+    "mul_assoc",
+    "mul_comm",
+    "mul_one",
+    "mul_sub",
+    "ne_of_gt",
+    "ne_of_lt",
+    "neg_eq_zero",
+    "neg_neg_of_pos",
+    "noConfusion_of_Nat",
+    "nonpos_iff_eq_zero._simp_1",
+    "not_and._simp_1",
+    "not_false_eq_true",
+    "not_le._simp_1",
+    "not_lt",
+    "not_lt._simp_1",
+    "not_lt_zero._simp_1",
+    "not_or._simp_2",
+    "of_decide_eq_true",
+    "of_eq_false",
+    "of_eq_true",
+    "one_mul",
+    "one_ne_zero",
+    "one_ne_zero._simp_1",
+    "pow_pos",
+    "pow_succ",
+    "pow_succ'",
+    "pow_zero",
+    "propext",
+    "rfl",
+    "sub_eq_zero_of_eq",
+    "sub_self",
+    "sub_zero",
+    "true_and",
+    "tsub_lt_self_iff._simp_1",
+    "tsub_self",
+    "tsub_zero",
+    "zero_add",
+    "zero_le._simp_1",
+    "zero_ne_one._simp_1",
+    "zero_pow",
+    "zero_sub"
+  ]
+}
