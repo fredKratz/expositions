@@ -1,0 +1,28 @@
+{
+  "id": "oeis-a025486",
+  "upstream": {
+    "repo": "lefttosolve2/open-math-agents",
+    "commit": "6875b3e9280fde2362b0c43f52dd52f160fd7b21"
+  },
+  "proofPath": "proofs/oeis-a025486.lean",
+  "statementPath": "statements/oeis-a025486.lean",
+  "verdict": {
+    "status": "confirmed",
+    "pr": 40690,
+    "reviewed": "2026-12-15",
+    "evidence": [
+      "https://oeis.org/A025486",
+      "https://oeis.org/A025485",
+      "https://oeis.org/A006892"
+    ],
+    "note": "R. J. Mathar's 2007 conjecture in A025486 is a(n) = A006892(n+1) + 3 for n >= 3, where A025486(n) is the least k needing n iterations of k -> ceil(sqrt k)^2 - k to reach a value <= 2, and A006892(n) is the least number needing n squares in the greedy sum-of-squares algorithm. The Lean statement defines both from the original iterations, with no recurrence assumed: ceilRoot/complement, subtractSquare, firstHit as sInf of the stopping times, and leastInput as sInf of the inputs with first-hit time exactly n (bounds 2 and 0 respectively). It states the identity for all n >= 3. My brute force over k < 200000 gives 0, 3, 5, 10, 26, 170, 7226 and 0, 1, 2, 3, 7, 23, 167, 7223, consistent with the entries and the identity. The proof derives the exact least-preimage recurrences of both iterations (cpred x = (x/2)^2 + 1 and gpred y = y + ((y+1)/2)^2), with parity invariants, and compares them by induction; no sorry, axiom or native_decide. The argument is short. Note that the identity is a one-line consequence of the two recurrences already printed in the entries (a(n) = a(n-1)^2/4 + 1 and A006892(n) = ((A006892(n-1)+3)/2)^2 - 2); the formalization proves those recurrences too, rather than assuming them. No proof of the conjecture is recorded in the entry, and I found none elsewhere (LeanOpenProblems-results, Adamczewski's OEIS Open). No earlier proof found as of this review; corrections welcome."
+  },
+  "license": "Apache-2.0",
+  "fields": [
+    "Number Theory"
+  ],
+  "attention": {
+    "fame": 28,
+    "source": "OEIS conjectures (not formalized)"
+  }
+}

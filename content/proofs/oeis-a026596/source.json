@@ -1,0 +1,27 @@
+{
+  "id": "oeis-a026596",
+  "upstream": {
+    "repo": "lefttosolve2/open-math-agents",
+    "commit": "6875b3e9280fde2362b0c43f52dd52f160fd7b21"
+  },
+  "proofPath": "proofs/oeis-a026596.lean",
+  "statementPath": "statements/oeis-a026596.lean",
+  "verdict": {
+    "status": "confirmed",
+    "pr": 40799,
+    "reviewed": "2026-12-15",
+    "evidence": [
+      "https://oeis.org/A026596",
+      "https://oeis.org/A026584"
+    ],
+    "note": "A026596 is defined in the entry as a(n) = Sum_{k=0..n} A026584(n,k), the first half of row n of Kimberling's array A026584 (the name 'row sums' is loose: full row sums are A026597, and the data 1, 1, 4, 8, ... only fit the half-row sum). The open claim is R. J. Mathar's 2013 holonomic recurrence n a(n) - 3(n-1) a(n-1) - (5n-6) a(n-2) + 3(5n-13) a(n-3) + 2(4n-9) a(n-4) - 8(2n-9) a(n-5) = 0. The Lean statement defines T(i,j) by A026584's rule (T(i,0) = T(i,2i) = 1, T(i,1) = T(i,2i-1) = floor(i/2), the parity-dependent three- or two-term rule inside) and a(n) as the half-row sum, and states the recurrence for all n >= 5 over Z. Since the entry gives no range, n >= 5 is the full natural range. My own computation reproduces the data and the recurrence for 5 <= n < 60. The proof uses the kernel method on the half rows: an algebraic series W with (W-1)(1-X) = X^2 W^2 gives F_0^2 (1-X)(1-X-4X^2) = (1-X)^2 for the middle column, a first-order differential equation follows, and Mathar's recurrence is its coefficient identity. It is a real argument of about 600 lines, with no sorry, axiom or native_decide. The entry gives no proof, the sequence has no run in epoch-research LeanOpenProblems-results and is not in Adamczewski's OEIS Open (arXiv:2608.11941), and I found no other proof. No earlier proof found as of this review; corrections welcome."
+  },
+  "license": "Apache-2.0",
+  "fields": [
+    "Number Theory"
+  ],
+  "attention": {
+    "fame": 28,
+    "source": "OEIS conjectures (not formalized)"
+  }
+}
