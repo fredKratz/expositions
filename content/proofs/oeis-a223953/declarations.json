@@ -1,0 +1,2737 @@
+{
+  "proofId": "oeis-a223953",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "(PowerSeries.mk fun n => ↑(OMA.S_oeis_a223953.a (n + 1))) * (1 - PowerSeries.X) ^ 7 =\n    64 + 281 * PowerSeries.X - 1735 * PowerSeries.X ^ 2 + 2546 * PowerSeries.X ^ 3 - 335 * PowerSeries.X ^ 4 -\n                1862 * PowerSeries.X ^ 5 +\n              787 * PowerSeries.X ^ 6 +\n            767 * PowerSeries.X ^ 7 -\n          426 * PowerSeries.X ^ 8 -\n        148 * PowerSeries.X ^ 9 +\n      93 * PowerSeries.X ^ 10 ∧\n  ∀ n > 11,\n    ↑(OMA.S_oeis_a223953.a n) =\n      7 * ↑(OMA.S_oeis_a223953.a (n - 1)) - 21 * ↑(OMA.S_oeis_a223953.a (n - 2)) +\n                35 * ↑(OMA.S_oeis_a223953.a (n - 3)) -\n              35 * ↑(OMA.S_oeis_a223953.a (n - 4)) +\n            21 * ↑(OMA.S_oeis_a223953.a (n - 5)) -\n          7 * ↑(OMA.S_oeis_a223953.a (n - 6)) +\n        ↑(OMA.S_oeis_a223953.a (n - 7))",
+      "deps": [
+        "SixRows.gf",
+        "SixRows.recurrence"
+      ]
+    },
+    {
+      "id": "PB.NVL",
+      "kind": "def",
+      "statement": "List ℕ → Prop",
+      "deps": []
+    },
+    {
+      "id": "PB.UniL",
+      "kind": "def",
+      "statement": "List ℕ → Prop",
+      "deps": []
+    },
+    {
+      "id": "PB.XL",
+      "kind": "def",
+      "statement": "{k b : ℕ} → List (Fin k → Fin b) → ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "PB.XL_cons_succ",
+      "kind": "theorem",
+      "statement": "∀ {k b : ℕ} (r : Fin k → Fin b) (l : List (Fin k → Fin b)) (t j : ℕ), PB.XL (r :: l) (t + 1) j = PB.XL l t j",
+      "deps": [
+        "PB.XL"
+      ]
+    },
+    {
+      "id": "PB.XL_cons_zero",
+      "kind": "theorem",
+      "statement": "∀ {k b : ℕ} (r : Fin k → Fin b) (l : List (Fin k → Fin b)) (j : ℕ) (h : j < k), PB.XL (r :: l) 0 j = ↑(r ⟨j, h⟩)",
+      "deps": [
+        "PB.XL"
+      ]
+    },
+    {
+      "id": "PB.XL_drop",
+      "kind": "theorem",
+      "statement": "∀ {k b : ℕ} (l : List (Fin k → Fin b)) (i t j : ℕ), PB.XL (List.drop i l) t j = PB.XL l (i + t) j",
+      "deps": [
+        "PB.XL"
+      ]
+    },
+    {
+      "id": "PB.XL_ofFn",
+      "kind": "theorem",
+      "statement": "∀ {k b n : ℕ} (x : Fin n → Fin k → Fin b) (i j : ℕ) (hi : i < n) (hj : j < k),\n  PB.XL (List.ofFn x) i j = ↑(x ⟨i, hi⟩ ⟨j, hj⟩)",
+      "deps": [
+        "PB.XL"
+      ]
+    },
+    {
+      "id": "PB.adiagG",
+      "kind": "def",
+      "statement": "(k b : ℕ) → List (Fin k → Fin b) → ℕ → List ℕ",
+      "deps": []
+    },
+    {
+      "id": "PB.adiag_get",
+      "kind": "theorem",
+      "statement": "∀ {k b : ℕ} (l : List (Fin k → Fin b)) (j t : ℕ),\n  t < (PB.adiagG k b l j).length → (PB.adiagG k b l j).getD t 0 = PB.XL l t (j - t)",
+      "deps": [
+        "PB.XL",
+        "PB.XL_cons_succ",
+        "PB.XL_cons_zero",
+        "PB.adiagG"
+      ]
+    },
+    {
+      "id": "PB.adiag_len",
+      "kind": "theorem",
+      "statement": "∀ {k b : ℕ} (l : List (Fin k → Fin b)) (j : ℕ), (PB.adiagG k b l j).length = if j < k then min (j + 1) l.length else 0",
+      "deps": [
+        "PB.adiagG"
+      ]
+    },
+    {
+      "id": "PB.anti_pb",
+      "kind": "theorem",
+      "statement": "∀ {k b : ℕ} (l : List (Fin k → Fin b)) (X : ℕ → ℕ → ℕ),\n  (∀ i < l.length, ∀ j < k, PB.XL l i j = X i j) →\n    ∀ (e : ℕ),\n      e + 1 = k →\n        (((∀ j < k, PB.UniL (PB.adiagG k b l j)) ∧ ∀ (i : ℕ), PB.UniL (PB.adiagG k b (List.drop i l) e)) ↔\n          UniLib.Uni 1 l.length k X)",
+      "deps": [
+        "PB.NVL",
+        "PB.UniL",
+        "PB.XL",
+        "PB.XL_drop",
+        "PB.adiagG",
+        "PB.adiag_get",
+        "PB.adiag_len",
+        "PB.uniL_iff",
+        "UniLib.NV",
+        "UniLib.Uni"
+      ]
+    },
+    {
+      "id": "PB.chain_pb",
+      "kind": "theorem",
+      "statement": "∀ {n k b : ℕ} (x : Fin n → Fin k → Fin b),\n  List.IsChain (fun r s => ∀ (j : Fin k), r j ≤ s j) (List.ofFn x) ↔\n    ∀ (i1 i2 : Fin n) (j : Fin k), i1 ≤ i2 → x i1 j ≤ x i2 j",
+      "deps": []
+    },
+    {
+      "id": "PB.diagG",
+      "kind": "def",
+      "statement": "(k b : ℕ) → List (Fin k → Fin b) → ℕ → List ℕ",
+      "deps": []
+    },
+    {
+      "id": "PB.diag_get",
+      "kind": "theorem",
+      "statement": "∀ {k b : ℕ} (l : List (Fin k → Fin b)) (j t : ℕ),\n  t < (PB.diagG k b l j).length → (PB.diagG k b l j).getD t 0 = PB.XL l t (j + t)",
+      "deps": [
+        "PB.XL",
+        "PB.XL_cons_succ",
+        "PB.XL_cons_zero",
+        "PB.diagG"
+      ]
+    },
+    {
+      "id": "PB.diag_len",
+      "kind": "theorem",
+      "statement": "∀ {k b : ℕ} (l : List (Fin k → Fin b)) (j : ℕ), (PB.diagG k b l j).length = if j < k then min (k - j) l.length else 0",
+      "deps": [
+        "PB.diagG"
+      ]
+    },
+    {
+      "id": "PB.diag_pb",
+      "kind": "theorem",
+      "statement": "∀ {k b : ℕ} (l : List (Fin k → Fin b)) (X : ℕ → ℕ → ℕ),\n  (∀ i < l.length, ∀ j < k, PB.XL l i j = X i j) →\n    0 < k →\n      (((∀ j < k, PB.UniL (PB.diagG k b l j)) ∧ ∀ (i : ℕ), PB.UniL (PB.diagG k b (List.drop i l) 0)) ↔\n        UniLib.Uni (-1) l.length k X)",
+      "deps": [
+        "PB.NVL",
+        "PB.UniL",
+        "PB.XL",
+        "PB.XL_drop",
+        "PB.diagG",
+        "PB.diag_get",
+        "PB.diag_len",
+        "PB.uniL_iff",
+        "UniLib.NV",
+        "UniLib.Uni"
+      ]
+    },
+    {
+      "id": "PB.gd",
+      "kind": "theorem",
+      "statement": "∀ {s : List ℕ} {i : ℕ} (h : i < s.length), s.getD i 0 = s[i]",
+      "deps": []
+    },
+    {
+      "id": "PB.natcard_lists",
+      "kind": "theorem",
+      "statement": "∀ {R : Type} [inst : Fintype R] (n : ℕ) (Q : List R → Prop) [inst_1 : DecidablePred Q],\n  Nat.card { l // l.length = n ∧ Q l } = {x | Q (List.ofFn x)}.card",
+      "deps": []
+    },
+    {
+      "id": "PB.uniL_iff",
+      "kind": "theorem",
+      "statement": "∀ (s : List ℕ), PB.UniL s ↔ PB.NVL s",
+      "deps": [
+        "PB.NVL",
+        "PB.UniL",
+        "PB.gd"
+      ]
+    },
+    {
+      "id": "SixRows.AV",
+      "kind": "def",
+      "statement": "List ℕ",
+      "deps": []
+    },
+    {
+      "id": "SixRows.BL",
+      "kind": "def",
+      "statement": "List ℕ",
+      "deps": []
+    },
+    {
+      "id": "SixRows.BS",
+      "kind": "def",
+      "statement": "List (List ℕ)",
+      "deps": []
+    },
+    {
+      "id": "SixRows.CO",
+      "kind": "def",
+      "statement": "(Fin 6 → Fin 2) → Prop",
+      "deps": []
+    },
+    {
+      "id": "SixRows.COc",
+      "kind": "def",
+      "statement": "ℕ → Bool",
+      "deps": []
+    },
+    {
+      "id": "SixRows.G1",
+      "kind": "def",
+      "statement": "ℕ → Bool",
+      "deps": [
+        "SixRows.COc",
+        "SixRows.RL",
+        "SixRows.SI",
+        "UG.c1"
+      ]
+    },
+    {
+      "id": "SixRows.G2",
+      "kind": "def",
+      "statement": "ℕ → Bool",
+      "deps": [
+        "SixRows.BL",
+        "SixRows.BS",
+        "SixRows.SI",
+        "UG.c2"
+      ]
+    },
+    {
+      "id": "SixRows.IL",
+      "kind": "def",
+      "statement": "List ℕ",
+      "deps": []
+    },
+    {
+      "id": "SixRows.LC",
+      "kind": "def",
+      "statement": "List (ℕ × ℕ)",
+      "deps": []
+    },
+    {
+      "id": "SixRows.RC",
+      "kind": "def",
+      "statement": "List (ℕ × ℕ)",
+      "deps": []
+    },
+    {
+      "id": "SixRows.RL",
+      "kind": "def",
+      "statement": "List ℕ",
+      "deps": []
+    },
+    {
+      "id": "SixRows.SI",
+      "kind": "def",
+      "statement": "List (List ℕ)",
+      "deps": []
+    },
+    {
+      "id": "SixRows.VT",
+      "kind": "def",
+      "statement": "List (List ℕ)",
+      "deps": []
+    },
+    {
+      "id": "SixRows.a_eq",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ), OMA.S_oeis_a223953.a (N + 1) = UG.Ac 6 2 SixRows.COc true [1, 2] N",
+      "deps": [
+        "PB.natcard_lists",
+        "SixRows.CO",
+        "SixRows.COc",
+        "SixRows.good",
+        "SixRows.hCO",
+        "SixRows.hU",
+        "SixRows.instDecidablePredForallFinOfNatNatCO",
+        "UG.Ac",
+        "UG.P",
+        "UG.Wc",
+        "UG.count_eq",
+        "UG.instDecP"
+      ]
+    },
+    {
+      "id": "SixRows.adiag_eq",
+      "kind": "theorem",
+      "statement": "∀ (l : List (Fin 6 → Fin 2)) (j : ℕ), OMA.S_oeis_a223953.adiagFrom l j = PB.adiagG 6 2 l j",
+      "deps": [
+        "PB.adiagG"
+      ]
+    },
+    {
+      "id": "SixRows.anti_uc",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (x : Fin n → Fin 6 → Fin 2), UniLib.Uni 1 n 6 (PB.XL (List.ofFn x)) ↔ UG.UC 2 x",
+      "deps": [
+        "PB.XL",
+        "PB.XL_ofFn",
+        "UG.UC",
+        "UG.al",
+        "UniLib.Uni",
+        "UniLib.anti_fin"
+      ]
+    },
+    {
+      "id": "SixRows.ck",
+      "kind": "def",
+      "statement": "ℕ → ℕ → (ℕ → Bool) → Bool",
+      "deps": []
+    },
+    {
+      "id": "SixRows.diag_eq",
+      "kind": "theorem",
+      "statement": "∀ (l : List (Fin 6 → Fin 2)) (j : ℕ), OMA.S_oeis_a223953.diagFrom l j = PB.diagG 6 2 l j",
+      "deps": [
+        "PB.diagG"
+      ]
+    },
+    {
+      "id": "SixRows.diag_uc",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (x : Fin n → Fin 6 → Fin 2), UniLib.Uni (-1) n 6 (PB.XL (List.ofFn x)) ↔ UG.UC 1 x",
+      "deps": [
+        "PB.XL",
+        "PB.XL_ofFn",
+        "UG.UC",
+        "UG.al",
+        "UniLib.Uni",
+        "UniLib.diag_fin"
+      ]
+    },
+    {
+      "id": "SixRows.gf",
+      "kind": "theorem",
+      "statement": "(PowerSeries.mk fun n => ↑(OMA.S_oeis_a223953.a (n + 1))) * (1 - PowerSeries.X) ^ 7 =\n  64 + 281 * PowerSeries.X - 1735 * PowerSeries.X ^ 2 + 2546 * PowerSeries.X ^ 3 - 335 * PowerSeries.X ^ 4 -\n              1862 * PowerSeries.X ^ 5 +\n            787 * PowerSeries.X ^ 6 +\n          767 * PowerSeries.X ^ 7 -\n        426 * PowerSeries.X ^ 8 -\n      148 * PowerSeries.X ^ 9 +\n    93 * PowerSeries.X ^ 10",
+      "deps": [
+        "SixRows.recQ",
+        "SixRows.v1",
+        "SixRows.v10",
+        "SixRows.v11",
+        "SixRows.v2",
+        "SixRows.v3",
+        "SixRows.v4",
+        "SixRows.v5",
+        "SixRows.v6",
+        "SixRows.v7",
+        "SixRows.v8",
+        "SixRows.v9"
+      ]
+    },
+    {
+      "id": "SixRows.good",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (x : Fin n → Fin 6 → Fin 2), OMA.S_oeis_a223953.IsSolution (List.ofFn x) ↔ UG.P SixRows.CO true [1, 2] x",
+      "deps": [
+        "PB.UniL",
+        "PB.XL",
+        "PB.adiagG",
+        "PB.anti_pb",
+        "PB.chain_pb",
+        "PB.diagG",
+        "PB.diag_pb",
+        "SixRows.CO",
+        "SixRows.adiag_eq",
+        "SixRows.anti_uc",
+        "SixRows.diag_eq",
+        "SixRows.diag_uc",
+        "SixRows.uni_eq",
+        "UG.P",
+        "UG.RN",
+        "UG.UC",
+        "UniLib.Uni"
+      ]
+    },
+    {
+      "id": "SixRows.h1",
+      "kind": "theorem",
+      "statement": "UG.chk1 6 2 SixRows.COc true [1, 2] SixRows.RL SixRows.SI 474 = true",
+      "deps": [
+        "SixRows.COc",
+        "SixRows.G1",
+        "SixRows.RL",
+        "SixRows.SI",
+        "SixRows.h1_0",
+        "SixRows.h1_1",
+        "SixRows.h1_10",
+        "SixRows.h1_11",
+        "SixRows.h1_12",
+        "SixRows.h1_13",
+        "SixRows.h1_14",
+        "SixRows.h1_15",
+        "SixRows.h1_16",
+        "SixRows.h1_17",
+        "SixRows.h1_18",
+        "SixRows.h1_19",
+        "SixRows.h1_2",
+        "SixRows.h1_20",
+        "SixRows.h1_21",
+        "SixRows.h1_22",
+        "SixRows.h1_23",
+        "SixRows.h1_24",
+        "SixRows.h1_25",
+        "SixRows.h1_26",
+        "SixRows.h1_27",
+        "SixRows.h1_28",
+        "SixRows.h1_29",
+        "SixRows.h1_3",
+        "SixRows.h1_4",
+        "SixRows.h1_5",
+        "SixRows.h1_6",
+        "SixRows.h1_7",
+        "SixRows.h1_8",
+        "SixRows.h1_9",
+        "UG.all_split",
+        "UG.chk1",
+        "UG.chk1_of"
+      ]
+    },
+    {
+      "id": "SixRows.h1_0",
+      "kind": "theorem",
+      "statement": "SixRows.ck 0 16 SixRows.G1 = true",
+      "deps": [
+        "SixRows.G1",
+        "SixRows.ck"
+      ]
+    },
+    {
+      "id": "SixRows.h1_1",
+      "kind": "theorem",
+      "statement": "SixRows.ck 16 16 SixRows.G1 = true",
+      "deps": [
+        "SixRows.G1",
+        "SixRows.ck"
+      ]
+    },
+    {
+      "id": "SixRows.h1_10",
+      "kind": "theorem",
+      "statement": "SixRows.ck 160 16 SixRows.G1 = true",
+      "deps": [
+        "SixRows.G1",
+        "SixRows.ck"
+      ]
+    },
+    {
+      "id": "SixRows.h1_11",
+      "kind": "theorem",
+      "statement": "SixRows.ck 176 16 SixRows.G1 = true",
+      "deps": [
+        "SixRows.G1",
+        "SixRows.ck"
+      ]
+    },
+    {
+      "id": "SixRows.h1_12",
+      "kind": "theorem",
+      "statement": "SixRows.ck 192 16 SixRows.G1 = true",
+      "deps": [
+        "SixRows.G1",
+        "SixRows.ck"
+      ]
+    },
+    {
+      "id": "SixRows.h1_13",
+      "kind": "theorem",
+      "statement": "SixRows.ck 208 16 SixRows.G1 = true",
+      "deps": [
+        "SixRows.G1",
+        "SixRows.ck"
+      ]
+    },
+    {
+      "id": "SixRows.h1_14",
+      "kind": "theorem",
+      "statement": "SixRows.ck 224 16 SixRows.G1 = true",
+      "deps": [
+        "SixRows.G1",
+        "SixRows.ck"
+      ]
+    },
+    {
+      "id": "SixRows.h1_15",
+      "kind": "theorem",
+      "statement": "SixRows.ck 240 16 SixRows.G1 = true",
+      "deps": [
+        "SixRows.G1",
+        "SixRows.ck"
+      ]
+    },
+    {
+      "id": "SixRows.h1_16",
+      "kind": "theorem",
+      "statement": "SixRows.ck 256 16 SixRows.G1 = true",
+      "deps": [
+        "SixRows.G1",
+        "SixRows.ck"
+      ]
+    },
+    {
+      "id": "SixRows.h1_17",
+      "kind": "theorem",
+      "statement": "SixRows.ck 272 16 SixRows.G1 = true",
+      "deps": [
+        "SixRows.G1",
+        "SixRows.ck"
+      ]
+    },
+    {
+      "id": "SixRows.h1_18",
+      "kind": "theorem",
+      "statement": "SixRows.ck 288 16 SixRows.G1 = true",
+      "deps": [
+        "SixRows.G1",
+        "SixRows.ck"
+      ]
+    },
+    {
+      "id": "SixRows.h1_19",
+      "kind": "theorem",
+      "statement": "SixRows.ck 304 16 SixRows.G1 = true",
+      "deps": [
+        "SixRows.G1",
+        "SixRows.ck"
+      ]
+    },
+    {
+      "id": "SixRows.h1_2",
+      "kind": "theorem",
+      "statement": "SixRows.ck 32 16 SixRows.G1 = true",
+      "deps": [
+        "SixRows.G1",
+        "SixRows.ck"
+      ]
+    },
+    {
+      "id": "SixRows.h1_20",
+      "kind": "theorem",
+      "statement": "SixRows.ck 320 16 SixRows.G1 = true",
+      "deps": [
+        "SixRows.G1",
+        "SixRows.ck"
+      ]
+    },
+    {
+      "id": "SixRows.h1_21",
+      "kind": "theorem",
+      "statement": "SixRows.ck 336 16 SixRows.G1 = true",
+      "deps": [
+        "SixRows.G1",
+        "SixRows.ck"
+      ]
+    },
+    {
+      "id": "SixRows.h1_22",
+      "kind": "theorem",
+      "statement": "SixRows.ck 352 16 SixRows.G1 = true",
+      "deps": [
+        "SixRows.G1",
+        "SixRows.ck"
+      ]
+    },
+    {
+      "id": "SixRows.h1_23",
+      "kind": "theorem",
+      "statement": "SixRows.ck 368 16 SixRows.G1 = true",
+      "deps": [
+        "SixRows.G1",
+        "SixRows.ck"
+      ]
+    },
+    {
+      "id": "SixRows.h1_24",
+      "kind": "theorem",
+      "statement": "SixRows.ck 384 16 SixRows.G1 = true",
+      "deps": [
+        "SixRows.G1",
+        "SixRows.ck"
+      ]
+    },
+    {
+      "id": "SixRows.h1_25",
+      "kind": "theorem",
+      "statement": "SixRows.ck 400 16 SixRows.G1 = true",
+      "deps": [
+        "SixRows.G1",
+        "SixRows.ck"
+      ]
+    },
+    {
+      "id": "SixRows.h1_26",
+      "kind": "theorem",
+      "statement": "SixRows.ck 416 16 SixRows.G1 = true",
+      "deps": [
+        "SixRows.G1",
+        "SixRows.ck"
+      ]
+    },
+    {
+      "id": "SixRows.h1_27",
+      "kind": "theorem",
+      "statement": "SixRows.ck 432 16 SixRows.G1 = true",
+      "deps": [
+        "SixRows.G1",
+        "SixRows.ck"
+      ]
+    },
+    {
+      "id": "SixRows.h1_28",
+      "kind": "theorem",
+      "statement": "SixRows.ck 448 16 SixRows.G1 = true",
+      "deps": [
+        "SixRows.G1",
+        "SixRows.ck"
+      ]
+    },
+    {
+      "id": "SixRows.h1_29",
+      "kind": "theorem",
+      "statement": "SixRows.ck 464 10 SixRows.G1 = true",
+      "deps": [
+        "SixRows.G1",
+        "SixRows.ck"
+      ]
+    },
+    {
+      "id": "SixRows.h1_3",
+      "kind": "theorem",
+      "statement": "SixRows.ck 48 16 SixRows.G1 = true",
+      "deps": [
+        "SixRows.G1",
+        "SixRows.ck"
+      ]
+    },
+    {
+      "id": "SixRows.h1_4",
+      "kind": "theorem",
+      "statement": "SixRows.ck 64 16 SixRows.G1 = true",
+      "deps": [
+        "SixRows.G1",
+        "SixRows.ck"
+      ]
+    },
+    {
+      "id": "SixRows.h1_5",
+      "kind": "theorem",
+      "statement": "SixRows.ck 80 16 SixRows.G1 = true",
+      "deps": [
+        "SixRows.G1",
+        "SixRows.ck"
+      ]
+    },
+    {
+      "id": "SixRows.h1_6",
+      "kind": "theorem",
+      "statement": "SixRows.ck 96 16 SixRows.G1 = true",
+      "deps": [
+        "SixRows.G1",
+        "SixRows.ck"
+      ]
+    },
+    {
+      "id": "SixRows.h1_7",
+      "kind": "theorem",
+      "statement": "SixRows.ck 112 16 SixRows.G1 = true",
+      "deps": [
+        "SixRows.G1",
+        "SixRows.ck"
+      ]
+    },
+    {
+      "id": "SixRows.h1_8",
+      "kind": "theorem",
+      "statement": "SixRows.ck 128 16 SixRows.G1 = true",
+      "deps": [
+        "SixRows.G1",
+        "SixRows.ck"
+      ]
+    },
+    {
+      "id": "SixRows.h1_9",
+      "kind": "theorem",
+      "statement": "SixRows.ck 144 16 SixRows.G1 = true",
+      "deps": [
+        "SixRows.G1",
+        "SixRows.ck"
+      ]
+    },
+    {
+      "id": "SixRows.h2",
+      "kind": "theorem",
+      "statement": "UG.chk2 SixRows.SI SixRows.BL SixRows.BS 474 62 = true",
+      "deps": [
+        "SixRows.BL",
+        "SixRows.BS",
+        "SixRows.G2",
+        "SixRows.SI",
+        "SixRows.h2_0",
+        "SixRows.h2_1",
+        "SixRows.h2_10",
+        "SixRows.h2_11",
+        "SixRows.h2_12",
+        "SixRows.h2_13",
+        "SixRows.h2_14",
+        "SixRows.h2_2",
+        "SixRows.h2_3",
+        "SixRows.h2_4",
+        "SixRows.h2_5",
+        "SixRows.h2_6",
+        "SixRows.h2_7",
+        "SixRows.h2_8",
+        "SixRows.h2_9",
+        "UG.all_split",
+        "UG.chk2",
+        "UG.chk2_of"
+      ]
+    },
+    {
+      "id": "SixRows.h2_0",
+      "kind": "theorem",
+      "statement": "SixRows.ck 0 32 SixRows.G2 = true",
+      "deps": [
+        "SixRows.G2",
+        "SixRows.ck"
+      ]
+    },
+    {
+      "id": "SixRows.h2_1",
+      "kind": "theorem",
+      "statement": "SixRows.ck 32 32 SixRows.G2 = true",
+      "deps": [
+        "SixRows.G2",
+        "SixRows.ck"
+      ]
+    },
+    {
+      "id": "SixRows.h2_10",
+      "kind": "theorem",
+      "statement": "SixRows.ck 320 32 SixRows.G2 = true",
+      "deps": [
+        "SixRows.G2",
+        "SixRows.ck"
+      ]
+    },
+    {
+      "id": "SixRows.h2_11",
+      "kind": "theorem",
+      "statement": "SixRows.ck 352 32 SixRows.G2 = true",
+      "deps": [
+        "SixRows.G2",
+        "SixRows.ck"
+      ]
+    },
+    {
+      "id": "SixRows.h2_12",
+      "kind": "theorem",
+      "statement": "SixRows.ck 384 32 SixRows.G2 = true",
+      "deps": [
+        "SixRows.G2",
+        "SixRows.ck"
+      ]
+    },
+    {
+      "id": "SixRows.h2_13",
+      "kind": "theorem",
+      "statement": "SixRows.ck 416 32 SixRows.G2 = true",
+      "deps": [
+        "SixRows.G2",
+        "SixRows.ck"
+      ]
+    },
+    {
+      "id": "SixRows.h2_14",
+      "kind": "theorem",
+      "statement": "SixRows.ck 448 26 SixRows.G2 = true",
+      "deps": [
+        "SixRows.G2",
+        "SixRows.ck"
+      ]
+    },
+    {
+      "id": "SixRows.h2_2",
+      "kind": "theorem",
+      "statement": "SixRows.ck 64 32 SixRows.G2 = true",
+      "deps": [
+        "SixRows.G2",
+        "SixRows.ck"
+      ]
+    },
+    {
+      "id": "SixRows.h2_3",
+      "kind": "theorem",
+      "statement": "SixRows.ck 96 32 SixRows.G2 = true",
+      "deps": [
+        "SixRows.G2",
+        "SixRows.ck"
+      ]
+    },
+    {
+      "id": "SixRows.h2_4",
+      "kind": "theorem",
+      "statement": "SixRows.ck 128 32 SixRows.G2 = true",
+      "deps": [
+        "SixRows.G2",
+        "SixRows.ck"
+      ]
+    },
+    {
+      "id": "SixRows.h2_5",
+      "kind": "theorem",
+      "statement": "SixRows.ck 160 32 SixRows.G2 = true",
+      "deps": [
+        "SixRows.G2",
+        "SixRows.ck"
+      ]
+    },
+    {
+      "id": "SixRows.h2_6",
+      "kind": "theorem",
+      "statement": "SixRows.ck 192 32 SixRows.G2 = true",
+      "deps": [
+        "SixRows.G2",
+        "SixRows.ck"
+      ]
+    },
+    {
+      "id": "SixRows.h2_7",
+      "kind": "theorem",
+      "statement": "SixRows.ck 224 32 SixRows.G2 = true",
+      "deps": [
+        "SixRows.G2",
+        "SixRows.ck"
+      ]
+    },
+    {
+      "id": "SixRows.h2_8",
+      "kind": "theorem",
+      "statement": "SixRows.ck 256 32 SixRows.G2 = true",
+      "deps": [
+        "SixRows.G2",
+        "SixRows.ck"
+      ]
+    },
+    {
+      "id": "SixRows.h2_9",
+      "kind": "theorem",
+      "statement": "SixRows.ck 288 32 SixRows.G2 = true",
+      "deps": [
+        "SixRows.G2",
+        "SixRows.ck"
+      ]
+    },
+    {
+      "id": "SixRows.h3",
+      "kind": "theorem",
+      "statement": "UG.chk3 6 2 SixRows.COc SixRows.RL 474 SixRows.IL = true",
+      "deps": [
+        "SixRows.COc",
+        "SixRows.IL",
+        "SixRows.RL",
+        "UG.chk3"
+      ]
+    },
+    {
+      "id": "SixRows.hAV",
+      "kind": "theorem",
+      "statement": "∀ N ≤ 12,\n  (List.map (fun t => UG.gL (SixRows.VT.getD N []) (UG.gL SixRows.BL t)) SixRows.IL).sum = UG.gL SixRows.AV (N + 1)",
+      "deps": [
+        "SixRows.AV",
+        "SixRows.BL",
+        "SixRows.IL",
+        "SixRows.VT",
+        "UG.gL"
+      ]
+    },
+    {
+      "id": "SixRows.hCO",
+      "kind": "theorem",
+      "statement": "∀ (v : Fin 6 → Fin 2), SixRows.COc (UG.ccode v) = true ↔ SixRows.CO v",
+      "deps": [
+        "SixRows.CO",
+        "SixRows.COc",
+        "UG.ccode"
+      ]
+    },
+    {
+      "id": "SixRows.hI",
+      "kind": "theorem",
+      "statement": "UG.chkI SixRows.VT 62 SixRows.LC SixRows.RC 5 = true",
+      "deps": [
+        "SixRows.LC",
+        "SixRows.RC",
+        "SixRows.VT",
+        "UG.chkI"
+      ]
+    },
+    {
+      "id": "SixRows.hJ",
+      "kind": "theorem",
+      "statement": "∀ p ∈ SixRows.LC ++ SixRows.RC, 5 + p.2 ≤ 12",
+      "deps": [
+        "SixRows.LC",
+        "SixRows.RC"
+      ]
+    },
+    {
+      "id": "SixRows.hU",
+      "kind": "theorem",
+      "statement": "∀ t ∈ [1, 2], t < 3",
+      "deps": []
+    },
+    {
+      "id": "SixRows.hV",
+      "kind": "theorem",
+      "statement": "UG.chkV SixRows.BS SixRows.VT 62 12 = true",
+      "deps": [
+        "SixRows.BS",
+        "SixRows.VT",
+        "UG.chkV"
+      ]
+    },
+    {
+      "id": "SixRows.hid",
+      "kind": "theorem",
+      "statement": "∀ (M : ℕ),\n  UG.Lin SixRows.LC (UG.Ac 6 2 SixRows.COc true [1, 2]) (5 + M) =\n    UG.Lin SixRows.RC (UG.Ac 6 2 SixRows.COc true [1, 2]) (5 + M)",
+      "deps": [
+        "SixRows.BL",
+        "SixRows.BS",
+        "SixRows.COc",
+        "SixRows.IL",
+        "SixRows.LC",
+        "SixRows.RC",
+        "SixRows.RL",
+        "SixRows.SI",
+        "SixRows.VT",
+        "SixRows.h1",
+        "SixRows.h2",
+        "SixRows.h3",
+        "SixRows.hI",
+        "SixRows.hJ",
+        "SixRows.hV",
+        "UG.A_ident",
+        "UG.Ac",
+        "UG.Lin"
+      ]
+    },
+    {
+      "id": "SixRows.hval",
+      "kind": "theorem",
+      "statement": "∀ N ≤ 12, OMA.S_oeis_a223953.a (N + 1) = UG.gL SixRows.AV (N + 1)",
+      "deps": [
+        "SixRows.AV",
+        "SixRows.BL",
+        "SixRows.BS",
+        "SixRows.COc",
+        "SixRows.IL",
+        "SixRows.RL",
+        "SixRows.SI",
+        "SixRows.VT",
+        "SixRows.a_eq",
+        "SixRows.h1",
+        "SixRows.h2",
+        "SixRows.h3",
+        "SixRows.hAV",
+        "SixRows.hV",
+        "UG.A_val",
+        "UG.Ac",
+        "UG.gL"
+      ]
+    },
+    {
+      "id": "SixRows.instDecidablePredForallFinOfNatNatCO",
+      "kind": "def",
+      "statement": "DecidablePred SixRows.CO",
+      "deps": [
+        "SixRows.CO"
+      ]
+    },
+    {
+      "id": "SixRows.recA",
+      "kind": "theorem",
+      "statement": "∀ (M : ℕ),\n  1 * OMA.S_oeis_a223953.a (M + 13) + 21 * OMA.S_oeis_a223953.a (M + 11) + 35 * OMA.S_oeis_a223953.a (M + 9) +\n      7 * OMA.S_oeis_a223953.a (M + 7) =\n    7 * OMA.S_oeis_a223953.a (M + 12) + 35 * OMA.S_oeis_a223953.a (M + 10) + 21 * OMA.S_oeis_a223953.a (M + 8) +\n      1 * OMA.S_oeis_a223953.a (M + 6)",
+      "deps": [
+        "SixRows.COc",
+        "SixRows.a_eq",
+        "SixRows.hid",
+        "SixRows.recAbstract",
+        "UG.Ac"
+      ]
+    },
+    {
+      "id": "SixRows.recAbstract",
+      "kind": "theorem",
+      "statement": "∀ (f G : ℕ → ℕ),\n  (∀ (n : ℕ), f (n + 1) = G n) →\n    (∀ (M : ℕ), UG.Lin SixRows.LC G (5 + M) = UG.Lin SixRows.RC G (5 + M)) →\n      ∀ (M : ℕ),\n        1 * f (M + 13) + 21 * f (M + 11) + 35 * f (M + 9) + 7 * f (M + 7) =\n          7 * f (M + 12) + 35 * f (M + 10) + 21 * f (M + 8) + 1 * f (M + 6)",
+      "deps": [
+        "SixRows.LC",
+        "SixRows.RC",
+        "UG.Lin"
+      ]
+    },
+    {
+      "id": "SixRows.recQ",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  11 < n →\n    ↑(OMA.S_oeis_a223953.a n) =\n      7 * ↑(OMA.S_oeis_a223953.a (n - 1)) - 21 * ↑(OMA.S_oeis_a223953.a (n - 2)) +\n                35 * ↑(OMA.S_oeis_a223953.a (n - 3)) -\n              35 * ↑(OMA.S_oeis_a223953.a (n - 4)) +\n            21 * ↑(OMA.S_oeis_a223953.a (n - 5)) -\n          7 * ↑(OMA.S_oeis_a223953.a (n - 6)) +\n        ↑(OMA.S_oeis_a223953.a (n - 7))",
+      "deps": [
+        "SixRows.recurrence"
+      ]
+    },
+    {
+      "id": "SixRows.recurrence",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  11 < n →\n    ↑(OMA.S_oeis_a223953.a n) =\n      7 * ↑(OMA.S_oeis_a223953.a (n - 1)) - 21 * ↑(OMA.S_oeis_a223953.a (n - 2)) +\n                35 * ↑(OMA.S_oeis_a223953.a (n - 3)) -\n              35 * ↑(OMA.S_oeis_a223953.a (n - 4)) +\n            21 * ↑(OMA.S_oeis_a223953.a (n - 5)) -\n          7 * ↑(OMA.S_oeis_a223953.a (n - 6)) +\n        ↑(OMA.S_oeis_a223953.a (n - 7))",
+      "deps": [
+        "SixRows.recA",
+        "SixRows.v10",
+        "SixRows.v11",
+        "SixRows.v12",
+        "SixRows.v5",
+        "SixRows.v6",
+        "SixRows.v7",
+        "SixRows.v8",
+        "SixRows.v9"
+      ]
+    },
+    {
+      "id": "SixRows.uni_eq",
+      "kind": "theorem",
+      "statement": "∀ (s : List ℕ), OMA.S_oeis_a223953.Unimodal s ↔ PB.UniL s",
+      "deps": [
+        "PB.UniL"
+      ]
+    },
+    {
+      "id": "SixRows.v1",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a223953.a 1 = 64",
+      "deps": [
+        "SixRows.hval"
+      ]
+    },
+    {
+      "id": "SixRows.v10",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a223953.a 10 = 78071",
+      "deps": [
+        "SixRows.hval"
+      ]
+    },
+    {
+      "id": "SixRows.v11",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a223953.a 11 = 124691",
+      "deps": [
+        "SixRows.hval"
+      ]
+    },
+    {
+      "id": "SixRows.v12",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a223953.a 12 = 194314",
+      "deps": [
+        "SixRows.hval"
+      ]
+    },
+    {
+      "id": "SixRows.v13",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a223953.a 13 = 295659",
+      "deps": [
+        "SixRows.hval"
+      ]
+    },
+    {
+      "id": "SixRows.v2",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a223953.a 2 = 729",
+      "deps": [
+        "SixRows.hval"
+      ]
+    },
+    {
+      "id": "SixRows.v3",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a223953.a 3 = 2024",
+      "deps": [
+        "SixRows.hval"
+      ]
+    },
+    {
+      "id": "SixRows.v4",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a223953.a 4 = 3645",
+      "deps": [
+        "SixRows.hval"
+      ]
+    },
+    {
+      "id": "SixRows.v5",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a223953.a 5 = 5951",
+      "deps": [
+        "SixRows.hval"
+      ]
+    },
+    {
+      "id": "SixRows.v6",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a223953.a 6 = 9919",
+      "deps": [
+        "SixRows.hval"
+      ]
+    },
+    {
+      "id": "SixRows.v7",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a223953.a 7 = 16845",
+      "deps": [
+        "SixRows.hval"
+      ]
+    },
+    {
+      "id": "SixRows.v8",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a223953.a 8 = 28558",
+      "deps": [
+        "SixRows.hval"
+      ]
+    },
+    {
+      "id": "SixRows.v9",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a223953.a 9 = 47721",
+      "deps": [
+        "SixRows.hval"
+      ]
+    },
+    {
+      "id": "UG.A_ident",
+      "kind": "theorem",
+      "statement": "∀ (R m : ℕ) (COc : ℕ → Bool) (rn : Bool) (U RL : List ℕ) (SI : List (List ℕ)) (BL : List ℕ) (BS VT : List (List ℕ))\n  (NS NB J : ℕ),\n  UG.chk1 R m COc rn U RL SI NS = true →\n    UG.chk2 SI BL BS NS NB = true →\n      UG.chkV BS VT NB J = true →\n        ∀ (LC RC : List (ℕ × ℕ)) (e : ℕ),\n          UG.chkI VT NB LC RC e = true →\n            (∀ p ∈ LC ++ RC, e + p.2 ≤ J) →\n              ∀ (IL : List ℕ),\n                UG.chk3 R m COc RL NS IL = true →\n                  ∀ (n : ℕ), UG.Lin LC (UG.Ac R m COc rn U) (e + n) = UG.Lin RC (UG.Ac R m COc rn U) (e + n)",
+      "deps": [
+        "UG.Ac",
+        "UG.Ac_IL",
+        "UG.Lin",
+        "UG.Lin_sum",
+        "UG.W_ident",
+        "UG.Wc",
+        "UG.chk1",
+        "UG.chk2",
+        "UG.chk3",
+        "UG.chkI",
+        "UG.chkV",
+        "UG.gL"
+      ]
+    },
+    {
+      "id": "UG.A_val",
+      "kind": "theorem",
+      "statement": "∀ (R m : ℕ) (COc : ℕ → Bool) (rn : Bool) (U RL : List ℕ) (SI : List (List ℕ)) (BL : List ℕ) (BS VT : List (List ℕ))\n  (NS NB J : ℕ),\n  UG.chk1 R m COc rn U RL SI NS = true →\n    UG.chk2 SI BL BS NS NB = true →\n      UG.chkV BS VT NB J = true →\n        ∀ (IL : List ℕ),\n          UG.chk3 R m COc RL NS IL = true →\n            ∀ N ≤ J, UG.Ac R m COc rn U N = (List.map (fun t => UG.gL (VT.getD N []) (UG.gL BL t)) IL).sum",
+      "deps": [
+        "UG.Ac",
+        "UG.Ac_IL",
+        "UG.W_eq_V",
+        "UG.Wc",
+        "UG.chk1",
+        "UG.chk2",
+        "UG.chk3",
+        "UG.chkV",
+        "UG.gL"
+      ]
+    },
+    {
+      "id": "UG.Ac",
+      "kind": "def",
+      "statement": "ℕ → ℕ → (ℕ → Bool) → Bool → List ℕ → ℕ → ℕ",
+      "deps": [
+        "UG.Wc"
+      ]
+    },
+    {
+      "id": "UG.Ac_IL",
+      "kind": "theorem",
+      "statement": "∀ (R m : ℕ) (COc : ℕ → Bool) (rn : Bool) (U RL : List ℕ) (NS : ℕ) (IL : List ℕ),\n  UG.chk3 R m COc RL NS IL = true →\n    ∀ (N : ℕ), UG.Ac R m COc rn U N = (List.map (fun t => UG.Wc R m COc rn U N (UG.gL RL t)) IL).sum",
+      "deps": [
+        "UG.Ac",
+        "UG.Wc",
+        "UG.chk3",
+        "UG.flt_sum",
+        "UG.gL"
+      ]
+    },
+    {
+      "id": "UG.Cnt",
+      "kind": "def",
+      "statement": "{R m : ℕ} → (CO : (Fin R → Fin m) → Prop) → [DecidablePred CO] → Bool → List ℕ → ℕ → (ℕ → ℕ) → ℕ",
+      "deps": [
+        "UG.P",
+        "UG.instDecP",
+        "UG.stS"
+      ]
+    },
+    {
+      "id": "UG.Cnt.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {R m : ℕ} (CO CO_1 : (Fin R → Fin m) → Prop),\n  CO = CO_1 →\n    ∀ {inst : DecidablePred CO} [inst_1 : DecidablePred CO_1] (rn rn_1 : Bool),\n      rn = rn_1 →\n        ∀ (U U_1 : List ℕ),\n          U = U_1 →\n            ∀ (N N_1 : ℕ), N = N_1 → ∀ (g g_1 : ℕ → ℕ), g = g_1 → UG.Cnt CO rn U N g = UG.Cnt CO_1 rn_1 U_1 N_1 g_1",
+      "deps": [
+        "UG.Cnt"
+      ]
+    },
+    {
+      "id": "UG.Cnt_W",
+      "kind": "theorem",
+      "statement": "∀ {R m : ℕ} (CO : (Fin R → Fin m) → Prop) [inst : DecidablePred CO] (COc : ℕ → Bool),\n  (∀ (v : Fin R → Fin m), COc (UG.ccode v) = true ↔ CO v) →\n    ∀ (rn : Bool) (U : List ℕ),\n      (∀ t ∈ U, t < 3) →\n        ∀ (N j : ℕ), UG.Cnt CO rn U N (UG.Wc R m COc rn U j) = UG.Cnt CO rn U 0 (UG.Wc R m COc rn U (N + j))",
+      "deps": [
+        "UG.Cnt",
+        "UG.Cnt.congr_simp",
+        "UG.Cnt_succ",
+        "UG.Wc",
+        "UG.ccode",
+        "UG.dc",
+        "UG.okc"
+      ]
+    },
+    {
+      "id": "UG.Cnt_succ",
+      "kind": "theorem",
+      "statement": "∀ {R m : ℕ} (CO : (Fin R → Fin m) → Prop) [inst : DecidablePred CO] (COc : ℕ → Bool),\n  (∀ (v : Fin R → Fin m), COc (UG.ccode v) = true ↔ CO v) →\n    ∀ (rn : Bool) (U : List ℕ),\n      (∀ t ∈ U, t < 3) →\n        ∀ (N : ℕ) (g : ℕ → ℕ),\n          UG.Cnt CO rn U (N + 1) g =\n            UG.Cnt CO rn U N fun s =>\n              (List.map (fun c => if UG.okc R m COc rn U s c = true then g (UG.dc R m U s c) else 0)\n                  (List.range (m ^ R))).sum",
+      "deps": [
+        "UG.Cnt",
+        "UG.OK",
+        "UG.P",
+        "UG.P_snoc",
+        "UG.ccode",
+        "UG.dc",
+        "UG.dc_stS",
+        "UG.instDecP",
+        "UG.okc",
+        "UG.okc_stS",
+        "UG.stS",
+        "UG.sum_col"
+      ]
+    },
+    {
+      "id": "UG.Cnt_zero",
+      "kind": "theorem",
+      "statement": "∀ {R m : ℕ} (CO : (Fin R → Fin m) → Prop) [inst : DecidablePred CO] (COc : ℕ → Bool),\n  (∀ (v : Fin R → Fin m), COc (UG.ccode v) = true ↔ CO v) →\n    ∀ (rn : Bool) (U : List ℕ) (g : ℕ → ℕ),\n      UG.Cnt CO rn U 0 g = (List.map (fun k => if COc k = true then g k else 0) (List.range (m ^ R))).sum",
+      "deps": [
+        "UG.Cnt",
+        "UG.DS",
+        "UG.DS_one",
+        "UG.P",
+        "UG.P_one",
+        "UG.ccode",
+        "UG.gS",
+        "UG.instDecP",
+        "UG.instDecidableDS",
+        "UG.stS",
+        "UG.sum_col"
+      ]
+    },
+    {
+      "id": "UG.DS",
+      "kind": "def",
+      "statement": "{R m : ℕ} → ℕ → {N : ℕ} → (Fin (N + 1) → Fin R → Fin m) → ℕ → Prop",
+      "deps": [
+        "UG.al"
+      ]
+    },
+    {
+      "id": "UG.DS_one",
+      "kind": "theorem",
+      "statement": "∀ {R m : ℕ} (t : ℕ) (y : Fin 1 → Fin R → Fin m) (p : ℕ), ¬UG.DS t y p",
+      "deps": [
+        "UG.DS",
+        "UG.al"
+      ]
+    },
+    {
+      "id": "UG.DS_snoc",
+      "kind": "theorem",
+      "statement": "∀ {R m : ℕ},\n  ∀ t < 3,\n    ∀ {N : ℕ} (y : Fin (N + 1) → Fin R → Fin m) (c : Fin R → Fin m) (i : Fin R),\n      UG.DS t (Fin.snoc y c) ↑i ↔ ∃ p, UG.PR t ↑i ↑p ∧ (UG.DS t y ↑p ∨ c i < y (Fin.last N) p)",
+      "deps": [
+        "UG.DS",
+        "UG.PR",
+        "UG.al",
+        "UG.al_last",
+        "UG.al_pred",
+        "UG.al_pred_bound",
+        "UG.al_refl",
+        "UG.al_self_succ",
+        "UG.al_succ"
+      ]
+    },
+    {
+      "id": "UG.Lin",
+      "kind": "def",
+      "statement": "List (ℕ × ℕ) → (ℕ → ℕ) → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "UG.Lin_sum",
+      "kind": "theorem",
+      "statement": "∀ (cs : List (ℕ × ℕ)) (L : List ℕ) (G : ℕ → ℕ → ℕ) (n : ℕ),\n  UG.Lin cs (fun j => (List.map (fun t => G t j) L).sum) n = (List.map (fun t => UG.Lin cs (G t) n) L).sum",
+      "deps": [
+        "UG.Lin"
+      ]
+    },
+    {
+      "id": "UG.OK",
+      "kind": "def",
+      "statement": "{R m : ℕ} → ((Fin R → Fin m) → Prop) → Bool → List ℕ → {N : ℕ} → (Fin (N + 1) → Fin R → Fin m) → (Fin R → Fin m) → Prop",
+      "deps": [
+        "UG.DS",
+        "UG.PR"
+      ]
+    },
+    {
+      "id": "UG.P",
+      "kind": "def",
+      "statement": "{R m : ℕ} → ((Fin R → Fin m) → Prop) → Bool → List ℕ → {N : ℕ} → (Fin N → Fin R → Fin m) → Prop",
+      "deps": [
+        "UG.RN",
+        "UG.UC"
+      ]
+    },
+    {
+      "id": "UG.PR",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → Prop",
+      "deps": []
+    },
+    {
+      "id": "UG.P_one",
+      "kind": "theorem",
+      "statement": "∀ {R m : ℕ} (CO : (Fin R → Fin m) → Prop) (rn : Bool) (U : List ℕ) (y : Fin 1 → Fin R → Fin m),\n  UG.P CO rn U y ↔ CO (y 0)",
+      "deps": [
+        "UG.P",
+        "UG.RN",
+        "UG.UC",
+        "UG.al"
+      ]
+    },
+    {
+      "id": "UG.P_snoc",
+      "kind": "theorem",
+      "statement": "∀ {R m : ℕ} (CO : (Fin R → Fin m) → Prop) (rn : Bool) (U : List ℕ),\n  (∀ t ∈ U, t < 3) →\n    ∀ {N : ℕ} (y : Fin (N + 1) → Fin R → Fin m) (c : Fin R → Fin m),\n      UG.P CO rn U (Fin.snoc y c) ↔ UG.P CO rn U y ∧ UG.OK CO rn U y c",
+      "deps": [
+        "UG.DS",
+        "UG.OK",
+        "UG.P",
+        "UG.PR",
+        "UG.RN",
+        "UG.RN_snoc",
+        "UG.UC",
+        "UG.UC_snoc",
+        "UG.instDecidableDS"
+      ]
+    },
+    {
+      "id": "UG.RN",
+      "kind": "def",
+      "statement": "{R m N : ℕ} → (Fin N → Fin R → Fin m) → Prop",
+      "deps": []
+    },
+    {
+      "id": "UG.RN_snoc",
+      "kind": "theorem",
+      "statement": "∀ {R m N : ℕ} (y : Fin (N + 1) → Fin R → Fin m) (c : Fin R → Fin m),\n  UG.RN (Fin.snoc y c) ↔ UG.RN y ∧ ∀ (i : Fin R), y (Fin.last N) i ≤ c i",
+      "deps": [
+        "UG.RN"
+      ]
+    },
+    {
+      "id": "UG.UC",
+      "kind": "def",
+      "statement": "{R m : ℕ} → ℕ → {N : ℕ} → (Fin N → Fin R → Fin m) → Prop",
+      "deps": [
+        "UG.al"
+      ]
+    },
+    {
+      "id": "UG.UC_snoc",
+      "kind": "theorem",
+      "statement": "∀ {R m : ℕ},\n  ∀ t < 3,\n    ∀ {N : ℕ} (y : Fin (N + 1) → Fin R → Fin m) (c : Fin R → Fin m),\n      UG.UC t (Fin.snoc y c) ↔ UG.UC t y ∧ ∀ (i p : Fin R), UG.PR t ↑i ↑p → ¬(UG.DS t y ↑p ∧ y (Fin.last N) p < c i)",
+      "deps": [
+        "UG.DS",
+        "UG.PR",
+        "UG.UC",
+        "UG.al",
+        "UG.al_last",
+        "UG.al_pred",
+        "UG.al_pred_bound",
+        "UG.al_self_succ",
+        "UG.al_succ"
+      ]
+    },
+    {
+      "id": "UG.W_SI_lt",
+      "kind": "theorem",
+      "statement": "∀ (R m : ℕ) (COc : ℕ → Bool) (rn : Bool) (U RL : List ℕ) (SI : List (List ℕ)) (NS : ℕ),\n  UG.chk1 R m COc rn U RL SI NS = true → ∀ idx < NS, ∀ t ∈ SI.getD idx [], t < NS",
+      "deps": [
+        "UG.c1",
+        "UG.chk1",
+        "UG.dc",
+        "UG.gL",
+        "UG.okc"
+      ]
+    },
+    {
+      "id": "UG.W_eq_V",
+      "kind": "theorem",
+      "statement": "∀ (R m : ℕ) (COc : ℕ → Bool) (rn : Bool) (U RL : List ℕ) (SI : List (List ℕ)) (BL : List ℕ) (BS VT : List (List ℕ))\n  (NS NB J : ℕ),\n  UG.chk1 R m COc rn U RL SI NS = true →\n    UG.chk2 SI BL BS NS NB = true →\n      UG.chkV BS VT NB J = true →\n        ∀ j ≤ J, ∀ idx < NS, UG.Wc R m COc rn U j (UG.gL RL idx) = UG.gL (VT.getD j []) (UG.gL BL idx)",
+      "deps": [
+        "UG.W_SI_lt",
+        "UG.W_succ",
+        "UG.Wc",
+        "UG.chk1",
+        "UG.chk2",
+        "UG.chkV",
+        "UG.gL"
+      ]
+    },
+    {
+      "id": "UG.W_ident",
+      "kind": "theorem",
+      "statement": "∀ (R m : ℕ) (COc : ℕ → Bool) (rn : Bool) (U RL : List ℕ) (SI : List (List ℕ)) (BL : List ℕ) (BS VT : List (List ℕ))\n  (NS NB J : ℕ),\n  UG.chk1 R m COc rn U RL SI NS = true →\n    UG.chk2 SI BL BS NS NB = true →\n      UG.chkV BS VT NB J = true →\n        ∀ (LC RC : List (ℕ × ℕ)) (e : ℕ),\n          UG.chkI VT NB LC RC e = true →\n            (∀ p ∈ LC ++ RC, e + p.2 ≤ J) →\n              ∀ (n idx : ℕ),\n                idx < NS →\n                  UG.Lin LC (fun j => UG.Wc R m COc rn U j (UG.gL RL idx)) (e + n) =\n                    UG.Lin RC (fun j => UG.Wc R m COc rn U j (UG.gL RL idx)) (e + n)",
+      "deps": [
+        "UG.Lin",
+        "UG.Lin_sum",
+        "UG.W_SI_lt",
+        "UG.W_eq_V",
+        "UG.W_succ",
+        "UG.Wc",
+        "UG.chk1",
+        "UG.chk2",
+        "UG.chkI",
+        "UG.chkV",
+        "UG.gL"
+      ]
+    },
+    {
+      "id": "UG.W_succ",
+      "kind": "theorem",
+      "statement": "∀ (R m : ℕ) (COc : ℕ → Bool) (rn : Bool) (U RL : List ℕ) (SI : List (List ℕ)) (NS : ℕ),\n  UG.chk1 R m COc rn U RL SI NS = true →\n    ∀ idx < NS,\n      ∀ (j : ℕ),\n        UG.Wc R m COc rn U (j + 1) (UG.gL RL idx) =\n          (List.map (fun t => UG.Wc R m COc rn U j (UG.gL RL t)) (SI.getD idx [])).sum",
+      "deps": [
+        "UG.Wc",
+        "UG.c1",
+        "UG.chk1",
+        "UG.dc",
+        "UG.flt_sum",
+        "UG.gL",
+        "UG.okc"
+      ]
+    },
+    {
+      "id": "UG.Wc",
+      "kind": "def",
+      "statement": "ℕ → ℕ → (ℕ → Bool) → Bool → List ℕ → ℕ → ℕ → ℕ",
+      "deps": [
+        "UG.dc",
+        "UG.okc"
+      ]
+    },
+    {
+      "id": "UG.al",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → ℕ → Prop",
+      "deps": []
+    },
+    {
+      "id": "UG.al_last",
+      "kind": "theorem",
+      "statement": "∀ {t p N i2 : ℕ}, t < 3 → UG.al t i2 N p N → i2 = p",
+      "deps": [
+        "UG.al"
+      ]
+    },
+    {
+      "id": "UG.al_pred",
+      "kind": "theorem",
+      "statement": "∀ {t i1 j1 i N : ℕ}, t < 3 → j1 ≤ N → UG.al t i1 j1 i (N + 1) → ∃ p, UG.PR t i p ∧ UG.al t i1 j1 p N",
+      "deps": [
+        "UG.PR",
+        "UG.al"
+      ]
+    },
+    {
+      "id": "UG.al_pred_bound",
+      "kind": "theorem",
+      "statement": "∀ {t i1 j1 i N p R : ℕ}, i1 < R → i < R → j1 ≤ N → UG.PR t i p → UG.al t i1 j1 p N → p < R",
+      "deps": [
+        "UG.PR",
+        "UG.al"
+      ]
+    },
+    {
+      "id": "UG.al_refl",
+      "kind": "theorem",
+      "statement": "∀ (t i N : ℕ), t < 3 → UG.al t i N i N",
+      "deps": [
+        "UG.al"
+      ]
+    },
+    {
+      "id": "UG.al_self_succ",
+      "kind": "theorem",
+      "statement": "∀ {t i N p : ℕ}, UG.PR t i p → UG.al t p N i (N + 1)",
+      "deps": [
+        "UG.PR",
+        "UG.al"
+      ]
+    },
+    {
+      "id": "UG.al_succ",
+      "kind": "theorem",
+      "statement": "∀ {t i1 j1 i N p : ℕ}, UG.PR t i p → UG.al t i1 j1 p N → UG.al t i1 j1 i (N + 1)",
+      "deps": [
+        "UG.PR",
+        "UG.al"
+      ]
+    },
+    {
+      "id": "UG.allB",
+      "kind": "def",
+      "statement": "(ℕ → Bool) → ℕ → Bool",
+      "deps": []
+    },
+    {
+      "id": "UG.allB_iff",
+      "kind": "theorem",
+      "statement": "∀ (f : ℕ → Bool) (n : ℕ), UG.allB f n = true ↔ ∀ i < n, f i = true",
+      "deps": [
+        "UG.allB"
+      ]
+    },
+    {
+      "id": "UG.all_split",
+      "kind": "theorem",
+      "statement": "∀ (f : ℕ → Bool) (a k n : ℕ),\n  (List.range' a k).all f = true → (List.range' (a + k) n).all f = true → (List.range' a (k + n)).all f = true",
+      "deps": []
+    },
+    {
+      "id": "UG.bsum",
+      "kind": "def",
+      "statement": "(ℕ → Bool) → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "UG.bsum_eq",
+      "kind": "theorem",
+      "statement": "∀ (f : ℕ → Bool) (n : ℕ), UG.bsum f n = ∑ i ∈ Finset.range n, if f i = true then 2 ^ i else 0",
+      "deps": [
+        "UG.bsum"
+      ]
+    },
+    {
+      "id": "UG.c1",
+      "kind": "def",
+      "statement": "ℕ → ℕ → (ℕ → Bool) → Bool → List ℕ → List ℕ → List (List ℕ) → ℕ → ℕ → Bool",
+      "deps": [
+        "UG.dc",
+        "UG.gL",
+        "UG.okc"
+      ]
+    },
+    {
+      "id": "UG.c2",
+      "kind": "def",
+      "statement": "List (List ℕ) → List ℕ → List (List ℕ) → ℕ → ℕ → Bool",
+      "deps": [
+        "UG.gL"
+      ]
+    },
+    {
+      "id": "UG.ccode",
+      "kind": "def",
+      "statement": "{R m : ℕ} → (Fin R → Fin m) → ℕ",
+      "deps": []
+    },
+    {
+      "id": "UG.ccode_inj",
+      "kind": "theorem",
+      "statement": "∀ {R m : ℕ} {v w : Fin R → Fin m}, UG.ccode v = UG.ccode w → v = w",
+      "deps": [
+        "UG.ccode"
+      ]
+    },
+    {
+      "id": "UG.ccode_lt",
+      "kind": "theorem",
+      "statement": "∀ {R m : ℕ} (v : Fin R → Fin m), UG.ccode v < m ^ R",
+      "deps": [
+        "UG.ccode"
+      ]
+    },
+    {
+      "id": "UG.chk1",
+      "kind": "def",
+      "statement": "ℕ → ℕ → (ℕ → Bool) → Bool → List ℕ → List ℕ → List (List ℕ) → ℕ → Bool",
+      "deps": [
+        "UG.c1"
+      ]
+    },
+    {
+      "id": "UG.chk1_of",
+      "kind": "theorem",
+      "statement": "∀ (R m : ℕ) (COc : ℕ → Bool) (rn : Bool) (U RL : List ℕ) (SI : List (List ℕ)) (NS : ℕ),\n  (List.range' 0 NS).all (UG.c1 R m COc rn U RL SI NS) = true → UG.chk1 R m COc rn U RL SI NS = true",
+      "deps": [
+        "UG.c1",
+        "UG.chk1"
+      ]
+    },
+    {
+      "id": "UG.chk2",
+      "kind": "def",
+      "statement": "List (List ℕ) → List ℕ → List (List ℕ) → ℕ → ℕ → Bool",
+      "deps": [
+        "UG.c2"
+      ]
+    },
+    {
+      "id": "UG.chk2_of",
+      "kind": "theorem",
+      "statement": "∀ (SI : List (List ℕ)) (BL : List ℕ) (BS : List (List ℕ)) (NS NB : ℕ),\n  (List.range' 0 NS).all (UG.c2 SI BL BS NB) = true → UG.chk2 SI BL BS NS NB = true",
+      "deps": [
+        "UG.c2",
+        "UG.chk2"
+      ]
+    },
+    {
+      "id": "UG.chk3",
+      "kind": "def",
+      "statement": "ℕ → ℕ → (ℕ → Bool) → List ℕ → ℕ → List ℕ → Bool",
+      "deps": [
+        "UG.gL"
+      ]
+    },
+    {
+      "id": "UG.chkI",
+      "kind": "def",
+      "statement": "List (List ℕ) → ℕ → List (ℕ × ℕ) → List (ℕ × ℕ) → ℕ → Bool",
+      "deps": [
+        "UG.Lin",
+        "UG.gL"
+      ]
+    },
+    {
+      "id": "UG.chkV",
+      "kind": "def",
+      "statement": "List (List ℕ) → List (List ℕ) → ℕ → ℕ → Bool",
+      "deps": [
+        "UG.gL"
+      ]
+    },
+    {
+      "id": "UG.count_eq",
+      "kind": "theorem",
+      "statement": "∀ {R m : ℕ} (CO : (Fin R → Fin m) → Prop) [inst : DecidablePred CO] (COc : ℕ → Bool),\n  (∀ (v : Fin R → Fin m), COc (UG.ccode v) = true ↔ CO v) →\n    ∀ (rn : Bool) (U : List ℕ),\n      (∀ t ∈ U, t < 3) →\n        ∀ (N : ℕ),\n          {y | UG.P CO rn U y}.card =\n            (List.map (fun k => if COc k = true then UG.Wc R m COc rn U N k else 0) (List.range (m ^ R))).sum",
+      "deps": [
+        "UG.Cnt",
+        "UG.Cnt_W",
+        "UG.Cnt_zero",
+        "UG.P",
+        "UG.Wc",
+        "UG.ccode",
+        "UG.instDecP"
+      ]
+    },
+    {
+      "id": "UG.dc",
+      "kind": "def",
+      "statement": "ℕ → ℕ → List ℕ → ℕ → ℕ → ℕ",
+      "deps": [
+        "UG.bsum",
+        "UG.nfl"
+      ]
+    },
+    {
+      "id": "UG.dc_stS",
+      "kind": "theorem",
+      "statement": "∀ {R m : ℕ} (U : List ℕ),\n  (∀ t ∈ U, t < 3) →\n    ∀ {N : ℕ} (y : Fin (N + 1) → Fin R → Fin m) (c : Fin R → Fin m),\n      UG.dc R m U (UG.stS U y) (UG.ccode c) = UG.stS U (Fin.snoc y c)",
+      "deps": [
+        "UG.DS",
+        "UG.DS_snoc",
+        "UG.PR",
+        "UG.bsum",
+        "UG.bsum_eq",
+        "UG.ccode",
+        "UG.dc",
+        "UG.dg",
+        "UG.dg_ccode",
+        "UG.fb",
+        "UG.fb_stS",
+        "UG.gS",
+        "UG.instDecidableDS",
+        "UG.nfl",
+        "UG.pv",
+        "UG.stS",
+        "UG.stS_mod",
+        "UG.vb",
+        "UG.vb_pv"
+      ]
+    },
+    {
+      "id": "UG.dg",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "UG.dg_ccode",
+      "kind": "theorem",
+      "statement": "∀ {R m : ℕ} (v : Fin R → Fin m) (i : Fin R), UG.dg m (UG.ccode v) ↑i = ↑(v i)",
+      "deps": [
+        "UG.ccode",
+        "UG.dg"
+      ]
+    },
+    {
+      "id": "UG.fb",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → Bool",
+      "deps": []
+    },
+    {
+      "id": "UG.fb_stS",
+      "kind": "theorem",
+      "statement": "∀ {R m : ℕ} (U : List ℕ) {N : ℕ} (y : Fin (N + 1) → Fin R → Fin m) (q : Fin (3 * R)),\n  UG.fb R m (UG.stS U y) ↑q = decide (↑q / R ∈ U ∧ UG.DS (↑q / R) y (↑q % R))",
+      "deps": [
+        "UG.DS",
+        "UG.ccode",
+        "UG.ccode_lt",
+        "UG.fb",
+        "UG.gS",
+        "UG.instDecidableDS",
+        "UG.stS"
+      ]
+    },
+    {
+      "id": "UG.flt_sum",
+      "kind": "theorem",
+      "statement": "∀ (L : List ℕ) (p : ℕ → Bool) (g f : ℕ → ℕ),\n  (List.map (fun c => if p c = true then f (g c) else 0) L).sum =\n    (List.map f (List.filterMap (fun c => if p c = true then some (g c) else none) L)).sum",
+      "deps": []
+    },
+    {
+      "id": "UG.gL",
+      "kind": "def",
+      "statement": "List ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "UG.gS",
+      "kind": "def",
+      "statement": "{R m : ℕ} → List ℕ → {N : ℕ} → (Fin (N + 1) → Fin R → Fin m) → Fin (3 * R) → Fin 2",
+      "deps": [
+        "UG.DS",
+        "UG.instDecidableDS"
+      ]
+    },
+    {
+      "id": "UG.instDecP",
+      "kind": "def",
+      "statement": "{R m : ℕ} →\n  (CO : (Fin R → Fin m) → Prop) →\n    [DecidablePred CO] → (rn : Bool) → (U : List ℕ) → {N : ℕ} → (y : Fin N → Fin R → Fin m) → Decidable (UG.P CO rn U y)",
+      "deps": [
+        "UG.P",
+        "UG.RN",
+        "UG.UC",
+        "UG.al",
+        "UG.instDecidableAl"
+      ]
+    },
+    {
+      "id": "UG.instDecidableAl",
+      "kind": "def",
+      "statement": "(t i1 j1 i2 j2 : ℕ) → Decidable (UG.al t i1 j1 i2 j2)",
+      "deps": [
+        "UG.al"
+      ]
+    },
+    {
+      "id": "UG.instDecidableDS",
+      "kind": "def",
+      "statement": "{R m : ℕ} → (t : ℕ) → {N : ℕ} → (y : Fin (N + 1) → Fin R → Fin m) → (p : ℕ) → Decidable (UG.DS t y p)",
+      "deps": [
+        "UG.DS",
+        "UG.al",
+        "UG.instDecidableAl"
+      ]
+    },
+    {
+      "id": "UG.nfl",
+      "kind": "def",
+      "statement": "ℕ → ℕ → List ℕ → ℕ → ℕ → ℕ → Bool",
+      "deps": [
+        "UG.dg",
+        "UG.fb",
+        "UG.pv",
+        "UG.vb"
+      ]
+    },
+    {
+      "id": "UG.okc",
+      "kind": "def",
+      "statement": "ℕ → ℕ → (ℕ → Bool) → Bool → List ℕ → ℕ → ℕ → Bool",
+      "deps": [
+        "UG.allB",
+        "UG.dg",
+        "UG.fb",
+        "UG.pv",
+        "UG.vb"
+      ]
+    },
+    {
+      "id": "UG.okc_stS",
+      "kind": "theorem",
+      "statement": "∀ {R m : ℕ} (CO : (Fin R → Fin m) → Prop) (COc : ℕ → Bool),\n  (∀ (v : Fin R → Fin m), COc (UG.ccode v) = true ↔ CO v) →\n    ∀ (rn : Bool) (U : List ℕ),\n      (∀ t ∈ U, t < 3) →\n        ∀ {N : ℕ} (y : Fin (N + 1) → Fin R → Fin m) (c : Fin R → Fin m),\n          UG.okc R m COc rn U (UG.stS U y) (UG.ccode c) = true ↔ UG.OK CO rn U y c",
+      "deps": [
+        "UG.DS",
+        "UG.OK",
+        "UG.PR",
+        "UG.allB",
+        "UG.allB_iff",
+        "UG.ccode",
+        "UG.dg",
+        "UG.dg_ccode",
+        "UG.fb",
+        "UG.fb_stS",
+        "UG.instDecidableDS",
+        "UG.okc",
+        "UG.pv",
+        "UG.stS",
+        "UG.stS_mod",
+        "UG.vb",
+        "UG.vb_pv"
+      ]
+    },
+    {
+      "id": "UG.pv",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "UG.stS",
+      "kind": "def",
+      "statement": "{R m : ℕ} → List ℕ → {N : ℕ} → (Fin (N + 1) → Fin R → Fin m) → ℕ",
+      "deps": [
+        "UG.ccode",
+        "UG.gS"
+      ]
+    },
+    {
+      "id": "UG.stS_mod",
+      "kind": "theorem",
+      "statement": "∀ {R m : ℕ} (U : List ℕ) {N : ℕ} (y : Fin (N + 1) → Fin R → Fin m), UG.stS U y % m ^ R = UG.ccode (y (Fin.last N))",
+      "deps": [
+        "UG.ccode",
+        "UG.ccode_lt",
+        "UG.gS",
+        "UG.stS"
+      ]
+    },
+    {
+      "id": "UG.sum_col",
+      "kind": "theorem",
+      "statement": "∀ {R m : ℕ} (f : ℕ → ℕ), ∑ c, f (UG.ccode c) = (List.map f (List.range (m ^ R))).sum",
+      "deps": [
+        "UG.ccode",
+        "UG.sum_range_list"
+      ]
+    },
+    {
+      "id": "UG.sum_range_list",
+      "kind": "theorem",
+      "statement": "∀ (f : ℕ → ℕ) (B : ℕ), ∑ i ∈ Finset.range B, f i = (List.map f (List.range B)).sum",
+      "deps": []
+    },
+    {
+      "id": "UG.vb",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → Bool",
+      "deps": []
+    },
+    {
+      "id": "UG.vb_pv",
+      "kind": "theorem",
+      "statement": "∀ (R t i : ℕ), t < 3 → i < R → ∀ (p : ℕ), UG.PR t i p ∧ p < R ↔ UG.vb R t i = true ∧ p = UG.pv t i",
+      "deps": [
+        "UG.PR",
+        "UG.pv",
+        "UG.vb"
+      ]
+    },
+    {
+      "id": "UniLib.NV",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → Prop",
+      "deps": []
+    },
+    {
+      "id": "UniLib.Uni",
+      "kind": "def",
+      "statement": "ℤ → ℕ → ℕ → (ℕ → ℕ → ℕ) → Prop",
+      "deps": [
+        "UniLib.NV"
+      ]
+    },
+    {
+      "id": "UniLib.anti_fin",
+      "kind": "theorem",
+      "statement": "∀ {n k b : ℕ} (x : Fin n → Fin k → Fin b) (X : ℕ → ℕ → ℕ),\n  (∀ (i : Fin n) (j : Fin k), ↑(x i j) = X ↑i ↑j) →\n    ((∀ (i1 i2 i3 : Fin n) (j1 j2 j3 : Fin k),\n        i1 < i2 → i2 < i3 → ↑i1 + ↑j1 = ↑i2 + ↑j2 → ↑i2 + ↑j2 = ↑i3 + ↑j3 → ¬(x i2 j2 < x i1 j1 ∧ x i2 j2 < x i3 j3)) ↔\n      UniLib.Uni 1 n k X)",
+      "deps": [
+        "UniLib.Uni"
+      ]
+    },
+    {
+      "id": "UniLib.diag_fin",
+      "kind": "theorem",
+      "statement": "∀ {n k b : ℕ} (x : Fin n → Fin k → Fin b) (X : ℕ → ℕ → ℕ),\n  (∀ (i : Fin n) (j : Fin k), ↑(x i j) = X ↑i ↑j) →\n    ((∀ (i1 i2 i3 : Fin n) (j1 j2 j3 : Fin k),\n        i1 < i2 → i2 < i3 → ↑j1 + ↑i2 = ↑j2 + ↑i1 → ↑j2 + ↑i3 = ↑j3 + ↑i2 → ¬(x i2 j2 < x i1 j1 ∧ x i2 j2 < x i3 j3)) ↔\n      UniLib.Uni (-1) n k X)",
+      "deps": [
+        "UniLib.Uni"
+      ]
+    }
+  ],
+  "premises": [
+    "Add",
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommGroupWithOne.toAddGroupWithOne",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.toSubNegMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddGroupWithOne.toIntCast",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoid.toNSMul",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "BEq",
+    "BEq.beq",
+    "BEq.rfl",
+    "Bool",
+    "Bool.and",
+    "Bool.and_eq_false_iff",
+    "Bool.and_eq_false_imp._simp_1",
+    "Bool.and_eq_true",
+    "Bool.casesOn",
+    "Bool.decide_and",
+    "Bool.false",
+    "Bool.false_and",
+    "Bool.false_eq_true",
+    "Bool.false_or",
+    "Bool.not",
+    "Bool.not_and",
+    "Bool.not_eq_true'",
+    "Bool.not_false",
+    "Bool.not_true",
+    "Bool.of_not_eq_true",
+    "Bool.or",
+    "Bool.or_eq_true",
+    "Bool.or_false",
+    "Bool.or_self",
+    "Bool.true",
+    "Bool.true_and",
+    "Bool.true_or",
+    "Classical.propDecidable",
+    "CommRing.toNonAssocCommRing",
+    "CommRing.toRing",
+    "CommSemiring.toSemiring",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "DFunLike.coe",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "Decidable.decide.congr_simp",
+    "Decidable.iff_iff_and_or_not_and_not",
+    "Decidable.not_and_iff_not_or_not'",
+    "Decidable.not_imp_iff_and_not",
+    "Decidable.not_or_of_imp",
+    "DecidablePred",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DistribMulActionSemiHomClass.toAddMonoidHomClass",
+    "DivisionRing.toRing",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.mpr_prop",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.substr",
+    "Eq.symm",
+    "Eq.trans",
+    "Equiv",
+    "Equiv.funUnique",
+    "Equiv.funUnique_apply",
+    "Equiv.injective",
+    "Equiv.instEquivLike",
+    "Equiv.ofBijective",
+    "Equiv.symm",
+    "Equiv.symm_apply_apply",
+    "EquivBEq.toReflBEq",
+    "EquivLike.toFunLike",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Fin",
+    "Fin.casesOn",
+    "Fin.castSucc",
+    "Fin.castSucc_le_castSucc_iff._simp_1",
+    "Fin.castSucc_lt_castSucc_iff",
+    "Fin.castSucc_lt_castSucc_iff._simp_1",
+    "Fin.castSucc_lt_last",
+    "Fin.decLe",
+    "Fin.decLt",
+    "Fin.ext",
+    "Fin.fin_one_eq_zero",
+    "Fin.fintype",
+    "Fin.forall_fin_succ'",
+    "Fin.instInhabited",
+    "Fin.instLinearOrder",
+    "Fin.instOfNat",
+    "Fin.instPartialOrder",
+    "Fin.instUnique",
+    "Fin.isLt",
+    "Fin.last",
+    "Fin.last_zero",
+    "Fin.le_def",
+    "Fin.le_last",
+    "Fin.lt_iff_val_lt_val",
+    "Fin.mk",
+    "Fin.mk_lt_mk",
+    "Fin.snoc",
+    "Fin.snocEquiv",
+    "Fin.snoc_castSucc",
+    "Fin.snoc_last",
+    "Fin.sum_univ_eq_sum_range",
+    "Fin.val",
+    "Fin.val_add_one_le_of_lt",
+    "Fin.val_congr",
+    "Fin.val_le_of_le",
+    "Finset",
+    "Finset.card",
+    "Finset.card_filter",
+    "Finset.exists_max_image",
+    "Finset.filter",
+    "Finset.filter_congr",
+    "Finset.instSetLike",
+    "Finset.mem_range",
+    "Finset.mem_range._simp_1",
+    "Finset.range",
+    "Finset.sum",
+    "Finset.sum_comm",
+    "Finset.sum_congr",
+    "Finset.sum_const_zero",
+    "Finset.sum_eq_zero",
+    "Finset.sum_range_succ",
+    "Finset.univ",
+    "Fintype",
+    "Fintype.card",
+    "Fintype.card_subtype",
+    "Fintype.sum_equiv",
+    "Fintype.sum_prod_type",
+    "Function.Injective",
+    "Function.Surjective",
+    "Function.comp",
+    "GE.ge",
+    "GT.gt",
+    "GetElem.getElem",
+    "GetElem.getElem.congr_simp",
+    "GetElem?.getElem?",
+    "GetElem?.toGetElem",
+    "HAdd",
+    "HAdd.hAdd",
+    "HAppend.hAppend",
+    "HDiv.hDiv",
+    "HMod.hMod",
+    "HMul",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSMul.hSMul",
+    "HSub.hSub",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.rfl",
+    "Inhabited.default",
+    "Int",
+    "Int.add_one_le_iff",
+    "Int.add_one_le_of_lt",
+    "Int.cast",
+    "Int.cast_add._simp_1",
+    "Int.cast_inj._simp_1",
+    "Int.cast_mul",
+    "Int.cast_natCast",
+    "Int.cast_ofNat",
+    "Int.cast_sub._simp_1",
+    "Int.cast_subNatNat._simp_1",
+    "Int.decLe",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddMonoid",
+    "Int.instCommRing",
+    "Int.instCommSemiring",
+    "Int.instConditionallyCompleteLinearOrder",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instIsOrderedAddMonoid",
+    "Int.instIsStrictOrderedRing",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instMin",
+    "Int.instMod",
+    "Int.instMul",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSemiring",
+    "Int.instStarOrderedRing",
+    "Int.instStarRing",
+    "Int.instSub",
+    "Int.lt_or_gt_of_ne",
+    "Int.min_def",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.ofNat_le._simp_2",
+    "Int.ofNat_lt._simp_2",
+    "Int.rawCast",
+    "Int.subNatNat",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "IsEmpty.forall_iff._simp_1",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsOrderedCancelAddMonoid.toAddLeftReflectLE",
+    "IsRightCancelAdd.addRightReflectLE_of_addRightReflectLT",
+    "IsRightCancelAdd.addRightStrictMono_of_addRightMono",
+    "LE.le",
+    "LT.lt",
+    "LT.lt.le",
+    "Lattice.toSemilatticeInf",
+    "LawfulBEq",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.and_not_or_not_and_of_not_iff",
+    "Lean.Omega.Decidable.or_not_not_of_not_and",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.lt_of_not_le",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_min",
+    "Lean.Omega.Int.ofNat_mul_nonneg",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.ofNat_sub_sub",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.and_not_not_of_not_or",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.ite_disjunction",
+    "Lean.Omega.tidy_sat",
+    "LinearMap",
+    "LinearMap.instFunLike",
+    "LinearMap.semilinearMapClass",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "List",
+    "List.IsChain",
+    "List.Pairwise",
+    "List.Pairwise.nil._simp_1",
+    "List.Perm",
+    "List.Perm.map",
+    "List.Perm.sum_eq",
+    "List.all",
+    "List.all_eq_true",
+    "List.below",
+    "List.brecOn",
+    "List.casesOn",
+    "List.cons",
+    "List.contains",
+    "List.contains_iff_mem",
+    "List.decidableBAll",
+    "List.drop",
+    "List.drop_nil",
+    "List.eq_nil_of_length_eq_zero",
+    "List.filterMap",
+    "List.filterMap_cons_none",
+    "List.filterMap_cons_some",
+    "List.getD",
+    "List.getD_cons_succ",
+    "List.getD_eq_getElem?_getD",
+    "List.getElem?_drop",
+    "List.getElem_drop",
+    "List.getElem_drop._proof_1",
+    "List.getElem_ofFn",
+    "List.getElem_ofFn._proof_1",
+    "List.getElem_take",
+    "List.instAppend",
+    "List.instBEq",
+    "List.instDecidableMemOfLawfulBEq",
+    "List.instGetElem?NatLtLength",
+    "List.instGetElemNatLtLength",
+    "List.instLawfulBEq",
+    "List.instLawfulGetElemNatLtLength",
+    "List.instMembership",
+    "List.isChain_iff_getElem",
+    "List.isChain_iff_getElem._proof_2",
+    "List.isPerm",
+    "List.isPerm_iff",
+    "List.length",
+    "List.length_drop",
+    "List.length_ofFn",
+    "List.length_take",
+    "List.length_take_le'",
+    "List.map",
+    "List.map_append",
+    "List.map_congr_left",
+    "List.map_cons",
+    "List.map_const'",
+    "List.map_map",
+    "List.map_nil",
+    "List.mem_append_left",
+    "List.mem_append_right",
+    "List.mem_cons",
+    "List.mem_range",
+    "List.mem_range'_1",
+    "List.nil",
+    "List.not_mem_nil",
+    "List.ofFn",
+    "List.ofFn_getElem",
+    "List.ofFn_getElem._proof_1",
+    "List.ofFn_injective",
+    "List.pairwise_iff_getElem",
+    "List.range",
+    "List.range'",
+    "List.range_eq_range'",
+    "List.range_succ",
+    "List.rec",
+    "List.replicate",
+    "List.sum",
+    "List.sum_append",
+    "List.sum_cons",
+    "List.sum_map_add",
+    "List.sum_map_mul_left",
+    "List.sum_replicate",
+    "List.take",
+    "List.take_nil",
+    "Mathlib.Meta.NormNum.IsInt.neg_to_eq",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.instAtLeastTwo",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isInt_sub",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_eq_false",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_le_false",
+    "Mathlib.Meta.NormNum.isNat_le_true",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_natSub",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Tactic.IntervalCases.of_lt_left",
+    "Mathlib.Tactic.IntervalCases.of_lt_right",
+    "Mathlib.Tactic.IntervalCases.of_not_le_left",
+    "Mathlib.Tactic.Linarith.add_lt_of_neg_of_le",
+    "Mathlib.Tactic.Linarith.eq_of_not_lt_of_not_gt",
+    "Mathlib.Tactic.Linarith.lt_irrefl",
+    "Mathlib.Tactic.Linarith.lt_of_eq_of_lt",
+    "Mathlib.Tactic.Linarith.sub_neg_of_lt",
+    "Mathlib.Tactic.Linarith.sub_nonpos_of_le",
+    "Mathlib.Tactic.Linarith.zero_lt_one",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.coeff_one",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_bit1",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_nat",
+    "Mathlib.Tactic.Ring.Common.pow_one",
+    "Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Membership.mem",
+    "Min.min",
+    "Module.toDistribMulAction",
+    "Monoid.toNPow",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toZero",
+    "MulZeroClass.zero_mul",
+    "MulZeroOneClass.toMulOneClass",
+    "MvPowerSeries.instAddCommMonoid",
+    "MvPowerSeries.instAddGroup",
+    "MvPowerSeries.instAddMonoidWithOne",
+    "MvPowerSeries.instCommRing",
+    "MvPowerSeries.instCommSemiring",
+    "MvPowerSeries.instModule",
+    "MvPowerSeries.instMul",
+    "MvPowerSeries.instOne",
+    "MvPowerSeries.instSemiring",
+    "NPow.toPow",
+    "NSMul.toSMul",
+    "Nat",
+    "Nat.add_comm",
+    "Nat.add_eq_zero_iff._simp_1",
+    "Nat.add_left_cancel_iff._simp_1",
+    "Nat.add_mul_div_left",
+    "Nat.add_mul_div_right",
+    "Nat.add_mul_mod_self_left",
+    "Nat.add_mul_mod_self_right",
+    "Nat.add_zero",
+    "Nat.below",
+    "Nat.brecOn",
+    "Nat.card",
+    "Nat.card_congr",
+    "Nat.card_eq_fintype_card",
+    "Nat.casesAuxOn",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.cast_mul",
+    "Nat.cast_mul._simp_1",
+    "Nat.cast_one",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableBallLE",
+    "Nat.decidableExistsFin",
+    "Nat.decidableForallFin",
+    "Nat.div_eq_of_lt",
+    "Nat.div_lt_of_lt_mul",
+    "Nat.ge_of_not_lt",
+    "Nat.gt_of_not_le",
+    "Nat.instAddCancelCommMonoid",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAssociativeHAdd",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCharZero",
+    "Nat.instCommSemiring",
+    "Nat.instDiv",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instIsOrderedCancelAddMonoid",
+    "Nat.instLattice",
+    "Nat.instLawfulBEq",
+    "Nat.instLawfulIdentityHAddOfNat",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMulOneClass",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNoMaxOrder",
+    "Nat.instNonUnitalNonAssocSemiring",
+    "Nat.instOne",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.instSuccAddOrder",
+    "Nat.instTransOrd",
+    "Nat.le_of_not_lt",
+    "Nat.lt_of_lt_of_le",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.lt_succ_iff_lt_or_eq",
+    "Nat.mod_eq_of_lt",
+    "Nat.mod_lt",
+    "Nat.mod_succ",
+    "Nat.mul_le_mul_right",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.succ",
+    "Nat.zero_le",
+    "NeZero",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocCommRing.toNonAssocRing",
+    "NonAssocRing.toAddCommGroupWithOne",
+    "NonAssocRing.toNonUnitalNonAssocRing",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "NonUnitalNonAssocSemiring.toMulZeroClass",
+    "Nonempty",
+    "Not",
+    "Not.intro",
+    "OMA.S_oeis_a223953.IsSolution",
+    "OMA.S_oeis_a223953.Unimodal",
+    "OMA.S_oeis_a223953.a",
+    "OMA.S_oeis_a223953.adiagFrom",
+    "OMA.S_oeis_a223953.diagFrom",
+    "OfNat.ofNat",
+    "OfNat.ofNat_ne_one._simp_1",
+    "OfNat.ofNat_ne_zero._simp_1",
+    "OfNat.one_ne_ofNat._simp_1",
+    "OfNat.zero_ne_ofNat._simp_1",
+    "One.toOfNat1",
+    "Option",
+    "Option.casesOn",
+    "Option.getD",
+    "Option.none",
+    "Option.some",
+    "Option.some.injEq",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "Ord.compare",
+    "Order.lt_add_one_iff._simp_1",
+    "Order.lt_one_iff._simp_1",
+    "PartialOrder.toPreorder",
+    "Pi.instFintype",
+    "Pi.instSubsingleton",
+    "PowerSeries",
+    "PowerSeries.C",
+    "PowerSeries.X",
+    "PowerSeries.coeff",
+    "PowerSeries.coeff_C",
+    "PowerSeries.coeff_C_mul",
+    "PowerSeries.coeff_X_pow",
+    "PowerSeries.coeff_X_pow_mul'",
+    "PowerSeries.coeff_mk",
+    "PowerSeries.ext",
+    "PowerSeries.mk",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.snd",
+    "Rat",
+    "Rat.addCommGroup",
+    "Rat.addCommMonoid",
+    "Rat.addGroup",
+    "Rat.addMonoid",
+    "Rat.commRing",
+    "Rat.commSemiring",
+    "Rat.instAdd",
+    "Rat.instCharZero",
+    "Rat.instDivisionRing",
+    "Rat.instIntCast",
+    "Rat.instMul",
+    "Rat.instNatCast",
+    "Rat.instOfNat",
+    "Rat.instPartialOrder",
+    "Rat.instPreorder",
+    "Rat.instStarOrderedRing",
+    "Rat.instStarRing",
+    "Rat.instSub",
+    "Rat.linearOrder",
+    "Rat.semiring",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "RingHom",
+    "RingHom.id",
+    "RingHom.instFunLike",
+    "RingHom.instRingHomClass",
+    "SemilatticeInf.toPartialOrder",
+    "SemilinearMapClass.distribMulActionSemiHomClass",
+    "SemilinearMapClass.toAddHomClass",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toModule",
+    "Semiring.toMonoid",
+    "Semiring.toNonAssocSemiring",
+    "SetLike.instMembership",
+    "StarOrderedRing.toIsOrderedRing",
+    "Std.LawfulBCmp.toLawfulBEqCmp",
+    "Std.LawfulBEqOrd.equivBEq",
+    "Std.LawfulIdentity.toLawfulLeftIdentity",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toNeg",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "Subsingleton.elim",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Subtype",
+    "Subtype.casesOn",
+    "Subtype.ext",
+    "Subtype.fintype",
+    "Subtype.mk",
+    "Subtype.property",
+    "Subtype.val",
+    "True",
+    "True.intro",
+    "Unique.instInhabited",
+    "Unit",
+    "Unit.unit",
+    "Zero",
+    "Zero.ofOfNat0",
+    "Zero.toOfNat0",
+    "absurd",
+    "addRightReflectLE_of_addLeftReflectLE",
+    "add_zero",
+    "and_assoc",
+    "and_congr",
+    "and_false",
+    "and_iff_left_iff_imp._simp_1",
+    "and_self",
+    "beq_iff_eq",
+    "cast",
+    "congr",
+    "congrArg",
+    "congrFun",
+    "congrFun'",
+    "contravariant_lt_of_covariant_le",
+    "contravariant_swap_add_of_contravariant_add",
+    "covariant_swap_add_of_covariant_add",
+    "decide_eq_false_iff_not",
+    "decide_eq_false_iff_not._simp_1",
+    "decide_eq_true_eq",
+    "decide_false",
+    "decide_true",
+    "dif_pos",
+    "dite",
+    "dite_cond_eq_false",
+    "dite_cond_eq_true",
+    "dite_congr",
+    "eq_false",
+    "eq_self",
+    "eq_true",
+    "false_and",
+    "false_or",
+    "finFunctionFinEquiv",
+    "finFunctionFinEquiv_apply",
+    "finFunctionFinEquiv_symm_apply_val",
+    "forall_congr",
+    "forall_congr'",
+    "forall_const",
+    "forall_eq",
+    "forall_eq_or_imp",
+    "forall_prop_decidable",
+    "forall_prop_domain_congr",
+    "funext",
+    "ge_iff_le._simp_1",
+    "getElem?_pos",
+    "id",
+    "if_neg",
+    "if_pos",
+    "iff_self",
+    "implies_congr",
+    "implies_true",
+    "inf_of_le_left",
+    "inf_of_le_right",
+    "inferInstance",
+    "instAddNat",
+    "instBEqOfDecidableEq",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqFin",
+    "instDecidableEqNat",
+    "instDecidableFalse",
+    "instDecidableForall",
+    "instDecidableIff",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDecidableTrue",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instFintypeProd",
+    "instHAdd",
+    "instHAppendOfAppend",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSMul",
+    "instHSub",
+    "instInhabitedTrue",
+    "instIsEmptyFalse",
+    "instIsLeftCancelAddOfAddLeftReflectLE",
+    "instIsRightCancelAddOfAddRightReflectLE",
+    "instLEFin",
+    "instLENat",
+    "instLTFin",
+    "instLTNat",
+    "instLawfulBCmpCompare_mathlib",
+    "instMinNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instNeZeroNatHAdd_1",
+    "instNonemptyOfInhabited",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instOrdNat",
+    "instSubNat",
+    "instSubsingletonDecidable",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "ite_self",
+    "le_add_iff_nonneg_left._simp_1",
+    "le_add_iff_nonneg_right._simp_1",
+    "le_antisymm",
+    "le_of_le_of_eq",
+    "le_refl",
+    "le_trans",
+    "lt_add_iff_pos_left._simp_1",
+    "lt_irrefl",
+    "lt_of_le_of_lt",
+    "lt_of_lt_of_le",
+    "lt_of_not_ge",
+    "map_add",
+    "map_ofNat",
+    "map_sub",
+    "mul_one",
+    "neg_eq_zero",
+    "neg_neg_of_pos",
+    "not_and._simp_1",
+    "not_le._simp_1",
+    "not_lt._simp_1",
+    "not_lt_zero._simp_1",
+    "nsmul_zero",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_mul",
+    "one_ne_zero._simp_1",
+    "or_false",
+    "or_self",
+    "propext",
+    "rfl",
+    "sub_eq_zero_of_eq",
+    "sub_self",
+    "sub_zero",
+    "true_and",
+    "tsub_zero",
+    "zero_add",
+    "zero_le._simp_1",
+    "zero_ne_one._simp_1",
+    "zero_sub"
+  ]
+}
