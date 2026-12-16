@@ -1,0 +1,29 @@
+{
+  "id": "oeis-a265402",
+  "upstream": {
+    "repo": "lefttosolve2/open-math-agents",
+    "commit": "ff143d05e7449f62589463fb7c70f9ade9f42620"
+  },
+  "proofPath": "proofs/oeis-a265402.lean",
+  "statementPath": "statements/oeis-a265402.lean",
+  "verdict": {
+    "status": "confirmed",
+    "pr": 14319,
+    "reviewed": "2026-12-15",
+    "evidence": [
+      "https://oeis.org/A265402",
+      "https://oeis.org/A265388",
+      "https://arxiv.org/abs/1510.06696",
+      "https://arxiv.org/abs/2606.20940"
+    ],
+    "note": "Chai Wah Wu's conjecture (OEIS A265402, Oct 28 2026) is that gcd_{k=1..n-1} C(2n,2k) = n if and only if n is prime and 2n-1 is not a prime power. The Lean statement says exactly this for all n > 0, with the gcd as Finset.gcd over Icc 1 (n-1) and Mathlib's IsPrimePow (primes count as prime powers). The n = 1 edge case (empty gcd = 0) is false on both sides, matching the entry where 1 is not a term. The proof shows the gcd is divisible by the prime q when 2n-1 = q^e, and equals p for a prime p with 2p-1 not a prime power (Lucas). For composite n, it uses Kummer to show n dividing all C(2n,2k) forces 2n = p + p^s (s >= 2) for every prime p | n. A two-prime case analysis and a CRT/size argument for three or more prime factors then show 2n-1 must be a prime power (n = 15 is the instance where this happens). I found no sorry, axiom or native_decide. McTague (2015) and Wu (2026) give the prime-by-prime description of the gcd, but the fixed-point characterisation is stated there and in OEIS only as a conjecture, and I found no proof elsewhere. Not routine: the composite case needs a real exponential-Diophantine argument. Note: the PR number is inferred upstream (the proof credits donor PRs with higher numbers); please verify it. No earlier proof found as of this review; corrections welcome."
+  },
+  "license": "Apache-2.0",
+  "fields": [
+    "Number Theory"
+  ],
+  "attention": {
+    "fame": 20,
+    "source": "OEIS conjectures (not formalized)"
+  }
+}

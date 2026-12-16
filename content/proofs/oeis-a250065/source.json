@@ -1,0 +1,26 @@
+{
+  "id": "oeis-a250065",
+  "upstream": {
+    "repo": "lefttosolve2/open-math-agents",
+    "commit": "ff143d05e7449f62589463fb7c70f9ade9f42620"
+  },
+  "proofPath": "proofs/oeis-a250065.lean",
+  "statementPath": "statements/oeis-a250065.lean",
+  "verdict": {
+    "status": "confirmed",
+    "pr": 28735,
+    "reviewed": "2026-12-15",
+    "evidence": [
+      "https://oeis.org/A250065"
+    ],
+    "note": "OEIS A250065 counts length-12 arrays over 0..n with no window of seven consecutive terms in which the maximum of some two terms equals the minimum of the remaining five. Colin Barker conjectured the g.f. x*(21 + 12011x + ... + 8616x^10)/(1-x)^13 and the order-13 binomial recurrence for n > 13. The Lean definition counts arrays Fin 12 -> Fin (n+1) such that for every window and every pair i != j, max(w_i, w_j) differs from the minimum of the other five. I re-implemented this reading independently (transfer-matrix count in Python) and it reproduces the listed terms 21, 12284, 915064, 22838540 for n = 1..4. The theorem states the g.f. multiplied through by (1-x)^13, with a(0) set to 0 since the offset is 1, together with the recurrence for n > 13, exactly as in the entry. The proof rewrites the window condition via threshold counts and expresses a(n) as a combination of C(n+1,k), k <= 12, via chains of threshold masks with a certified finite DP over 687 bad states. A vanishing 13th difference then gives both claims; no sorry, axiom or native_decide. The entry still lists these as conjectures (Hardin's polynomial is marked empirical), and I found no earlier proof. No earlier proof found as of this review; corrections welcome."
+  },
+  "license": "Apache-2.0",
+  "fields": [
+    "Number Theory"
+  ],
+  "attention": {
+    "fame": 8,
+    "source": "OEIS conjectures (not formalized)"
+  }
+}
