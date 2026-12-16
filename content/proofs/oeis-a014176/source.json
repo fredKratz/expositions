@@ -1,0 +1,28 @@
+{
+  "id": "oeis-a014176",
+  "upstream": {
+    "repo": "lefttosolve2/open-math-agents",
+    "commit": "6875b3e9280fde2362b0c43f52dd52f160fd7b21"
+  },
+  "proofPath": "proofs/oeis-a014176.lean",
+  "statementPath": "statements/oeis-a014176.lean",
+  "verdict": {
+    "status": "confirmed",
+    "pr": 35813,
+    "reviewed": "2026-12-15",
+    "evidence": [
+      "https://oeis.org/A014176",
+      "https://oeis.org/A179807",
+      "https://oeis.org/A175105"
+    ],
+    "note": "A014176 lists the conjecture 1+sqrt(2) = lim A179807(n+1)/A179807(n), where A179807 is the sequence of antidiagonal sums of the triangle A175105 (T(n,1)=1, T(n,k) = Sum_{i=1..k-1} (T(n-i,k-1)+T(n-i,k)) for 2 <= k <= n, zero outside). The Lean statement defines the triangle with exactly this recurrence and zero padding, defines a179807(n) as the sum of T(n-j, j+1) over j < n (cells with row + column = n+1), and states that a179807(n+2)/a179807(n+1) tends to 1+sqrt(2), which is the same limit with an index shift. My own Python check of the definitions reproduces all 32 listed terms of A179807 (1, 1, 2, 3, 5, 9, 17, 34, ...), and the ratio at n=200 is 2.41421356. The proof (about 500 lines, no sorry, axioms or native_decide) shows that the antidiagonal sums satisfy the Pell recurrence a(n+2) = 2a(n+1) + a(n) - 1 - E(n) with a nonnegative correction E(n) bounded by a constant times (9/4)^n, proves a lower bound of order (7/3)^n for a(n), and concludes by a perturbed-contraction argument for the ratios. A179807 states the limit in a comment without proof, and A175105 gives column generating functions but no proof of the limit. A web search for a proof of this limit found nothing. No earlier proof found as of this review; corrections welcome."
+  },
+  "license": "Apache-2.0",
+  "fields": [
+    "Number Theory"
+  ],
+  "attention": {
+    "fame": 29,
+    "source": "OEIS conjectures (not formalized)"
+  }
+}
