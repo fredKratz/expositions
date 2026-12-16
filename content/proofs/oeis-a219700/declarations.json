@@ -1,0 +1,3054 @@
+{
+  "proofId": "oeis-a219700",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "MinNbLib.AC",
+      "kind": "def",
+      "statement": "ℕ → ℕ → (nbL : ℕ → ℕ → ℕ → ℕ → Prop) → [(a b c d : ℕ) → Decidable (nbL a b c d)] → Bool → Bool → ℕ → ℕ",
+      "deps": [
+        "MinNbLib.Fmin",
+        "MinNbLib.Ltr",
+        "MinNbLib.instDecidableSortedW",
+        "MinNbLib.sortedW"
+      ]
+    },
+    {
+      "id": "MinNbLib.AC.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ (w w_1 : ℕ),\n  w = w_1 →\n    ∀ (m m_1 : ℕ),\n      m = m_1 →\n        ∀ (nbL nbL_1 : ℕ → ℕ → ℕ → ℕ → Prop),\n          nbL = nbL_1 →\n            ∀ {inst : (a b c d : ℕ) → Decidable (nbL a b c d)} [inst_1 : (a b c d : ℕ) → Decidable (nbL_1 a b c d)]\n              (dL dL_1 : Bool),\n              dL = dL_1 →\n                ∀ (dT dT_1 : Bool),\n                  dT = dT_1 →\n                    ∀ (n n_1 : ℕ), n = n_1 → MinNbLib.AC w m nbL dL dT n = MinNbLib.AC w_1 m_1 nbL_1 dL_1 dT_1 n_1",
+      "deps": [
+        "MinNbLib.AC"
+      ]
+    },
+    {
+      "id": "MinNbLib.ACT",
+      "kind": "def",
+      "statement": "ℕ → ℕ → (nb : ℕ → ℕ → ℕ → ℕ → Prop) → [(a b c d : ℕ) → Decidable (nb a b c d)] → Bool → ℕ → ℕ",
+      "deps": [
+        "MinNbLib.instDecidableSortedT",
+        "MinNbLib.minT",
+        "MinNbLib.sortedT"
+      ]
+    },
+    {
+      "id": "MinNbLib.ACT_eq",
+      "kind": "theorem",
+      "statement": "∀ {w m : ℕ} (nb : ℕ → ℕ → ℕ → ℕ → Prop) [inst : (a b c d : ℕ) → Decidable (nb a b c d)] (dL : Bool) (n : ℕ),\n  MinNbLib.ACT w m nb dL n = MinNbLib.AC w m (MinNbLib.nbT nb) dL true n",
+      "deps": [
+        "MinNbLib.AC",
+        "MinNbLib.ACT",
+        "MinNbLib.Fmin",
+        "MinNbLib.Fmin_tau",
+        "MinNbLib.Ltr",
+        "MinNbLib.instDecidableNbT",
+        "MinNbLib.instDecidableSortedT",
+        "MinNbLib.instDecidableSortedW",
+        "MinNbLib.minT",
+        "MinNbLib.nbT",
+        "MinNbLib.ordB",
+        "MinNbLib.sortedT",
+        "MinNbLib.sortedW",
+        "MinNbLib.tau",
+        "MinNbLib.tau_inj",
+        "MinNbLib.track"
+      ]
+    },
+    {
+      "id": "MinNbLib.AC_eq",
+      "kind": "theorem",
+      "statement": "∀ {w m : ℕ} {nbL : ℕ → ℕ → ℕ → ℕ → Prop} [inst : (a b c d : ℕ) → Decidable (nbL a b c d)] {dL dT : Bool}\n  {stT nxT : List (List ℕ)} {D : ℕ} {outTab : List (List (List ℕ))},\n  (∀ (t s t' s' : ℕ), nbL t s t' s' ↔ t' + 1 = t ∧ nbL 1 s 0 s' ∨ t' = t ∧ nbL 1 s 1 s' ∨ t' = t + 1 ∧ nbL 1 s 2 s') →\n    MinNbLib.checkT w m nbL dL dT stT nxT D outTab = true →\n      ∀ (n : ℕ),\n        MinNbLib.AC w m nbL dL dT n =\n          ∑ d ∈ Finset.range D, if MinNbLib.accB w m stT d = true then MinNbLib.NC w m nxT n d else 0",
+      "deps": [
+        "MinNbLib.AC",
+        "MinNbLib.Cfg",
+        "MinNbLib.Fmin",
+        "MinNbLib.KO",
+        "MinNbLib.Ltr",
+        "MinNbLib.NC",
+        "MinNbLib.Rz",
+        "MinNbLib.SD",
+        "MinNbLib.accB",
+        "MinNbLib.checkT",
+        "MinNbLib.dec",
+        "MinNbLib.decC",
+        "MinNbLib.decO",
+        "MinNbLib.decO_ne_none",
+        "MinNbLib.decS",
+        "MinNbLib.image_iff",
+        "MinNbLib.instDecidableSortedW",
+        "MinNbLib.real_run",
+        "MinNbLib.run",
+        "MinNbLib.sortedW"
+      ]
+    },
+    {
+      "id": "MinNbLib.AC_rec",
+      "kind": "theorem",
+      "statement": "∀ {w m : ℕ} {nbL : ℕ → ℕ → ℕ → ℕ → Prop} [inst : (a b c d : ℕ) → Decidable (nbL a b c d)] {dL dT : Bool}\n  {stT nxT : List (List ℕ)} {D : ℕ} {outTab : List (List (List ℕ))},\n  (∀ (t s t' s' : ℕ), nbL t s t' s' ↔ t' + 1 = t ∧ nbL 1 s 0 s' ∨ t' = t ∧ nbL 1 s 1 s' ∨ t' = t + 1 ∧ nbL 1 s 2 s') →\n    MinNbLib.checkT w m nbL dL dT stT nxT D outTab = true →\n      MinNbLib.checkLive w m stT nxT D = true →\n        ∀ (e n₁ : ℕ),\n          (∀ d < D, MinNbLib.liveB stT d = true → MinNbLib.UC w m nxT e n₁ d = 0) →\n            ∀ (n : ℕ),\n              n₁ ≤ n →\n                ∑ i ∈ Finset.range (e + 1), (-1) ^ i * ↑(e.choose i) * ↑(MinNbLib.AC w m nbL dL dT (n + e - i)) = 0",
+      "deps": [
+        "MinNbLib.AC",
+        "MinNbLib.AC_eq",
+        "MinNbLib.KO",
+        "MinNbLib.NC",
+        "MinNbLib.UC",
+        "MinNbLib.UC_zero",
+        "MinNbLib.accB",
+        "MinNbLib.checkLive",
+        "MinNbLib.checkT",
+        "MinNbLib.liveB"
+      ]
+    },
+    {
+      "id": "MinNbLib.AC_vals",
+      "kind": "theorem",
+      "statement": "∀ {w m : ℕ} {nbL : ℕ → ℕ → ℕ → ℕ → Prop} [inst : (a b c d : ℕ) → Decidable (nbL a b c d)] {dL dT : Bool}\n  {stT nxT : List (List ℕ)} {D : ℕ} {outTab : List (List (List ℕ))},\n  (∀ (t s t' s' : ℕ), nbL t s t' s' ↔ t' + 1 = t ∧ nbL 1 s 0 s' ∨ t' = t ∧ nbL 1 s 1 s' ∨ t' = t + 1 ∧ nbL 1 s 2 s') →\n    MinNbLib.checkT w m nbL dL dT stT nxT D outTab = true →\n      ∀ (vecT : List (List ℕ)),\n        MinNbLib.checkV w m nxT D vecT = true →\n          ∀ k < vecT.length, MinNbLib.AC w m nbL dL dT k = MinNbLib.valsOf w m stT D vecT k",
+      "deps": [
+        "MinNbLib.AC",
+        "MinNbLib.AC_eq",
+        "MinNbLib.NC",
+        "MinNbLib.accB",
+        "MinNbLib.checkT",
+        "MinNbLib.checkV",
+        "MinNbLib.valsOf",
+        "MinNbLib.vec_spec"
+      ]
+    },
+    {
+      "id": "MinNbLib.Cfg",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Type",
+      "deps": [
+        "MinNbLib.Ltr"
+      ]
+    },
+    {
+      "id": "MinNbLib.Fmin",
+      "kind": "def",
+      "statement": "{w m : ℕ} →\n  (nbL : ℕ → ℕ → ℕ → ℕ → Prop) →\n    [(a b c d : ℕ) → Decidable (nbL a b c d)] → {n : ℕ} → (Fin n → MinNbLib.Ltr w m) → Fin n → MinNbLib.Ltr w m",
+      "deps": [
+        "MinNbLib.Ltr"
+      ]
+    },
+    {
+      "id": "MinNbLib.Fmin.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {w m : ℕ} (nbL nbL_1 : ℕ → ℕ → ℕ → ℕ → Prop),\n  nbL = nbL_1 →\n    ∀ {inst : (a b c d : ℕ) → Decidable (nbL a b c d)} [inst_1 : (a b c d : ℕ) → Decidable (nbL_1 a b c d)] {n : ℕ}\n      (W W_1 : Fin n → MinNbLib.Ltr w m),\n      W = W_1 →\n        ∀ (a a_1 : Fin n),\n          a = a_1 → ∀ (a_2 a_3 : Fin w), a_2 = a_3 → MinNbLib.Fmin nbL W a a_2 = MinNbLib.Fmin nbL_1 W_1 a_1 a_3",
+      "deps": [
+        "MinNbLib.Fmin",
+        "MinNbLib.Ltr"
+      ]
+    },
+    {
+      "id": "MinNbLib.Fmin_eq",
+      "kind": "theorem",
+      "statement": "∀ {w m : ℕ} (nbL : ℕ → ℕ → ℕ → ℕ → Prop) [inst : (a b c d : ℕ) → Decidable (nbL a b c d)],\n  (∀ (t s t' s' : ℕ), nbL t s t' s' ↔ t' + 1 = t ∧ nbL 1 s 0 s' ∨ t' = t ∧ nbL 1 s 1 s' ∨ t' = t + 1 ∧ nbL 1 s 2 s') →\n    ∀ {n : ℕ} (W : Fin n → MinNbLib.Ltr w m), MinNbLib.Fmin nbL W = MinNbLib.Fs nbL none W",
+      "deps": [
+        "MinNbLib.Fmin",
+        "MinNbLib.Fs",
+        "MinNbLib.Ltr",
+        "MinNbLib.nextOf",
+        "MinNbLib.pick",
+        "MinNbLib.prevOf",
+        "MinNbLib.val"
+      ]
+    },
+    {
+      "id": "MinNbLib.Fmin_tau",
+      "kind": "theorem",
+      "statement": "∀ {w m : ℕ} (nb : ℕ → ℕ → ℕ → ℕ → Prop) [inst : (a b c d : ℕ) → Decidable (nb a b c d)] {n : ℕ}\n  (A : Fin w → Fin n → Fin (m + 1)),\n  MinNbLib.Fmin (MinNbLib.nbT nb) (MinNbLib.tau A) = MinNbLib.tau (MinNbLib.minT nb A)",
+      "deps": [
+        "MinNbLib.Fmin",
+        "MinNbLib.Ltr",
+        "MinNbLib.instDecidableNbT",
+        "MinNbLib.minT",
+        "MinNbLib.nbT",
+        "MinNbLib.tau"
+      ]
+    },
+    {
+      "id": "MinNbLib.Fs",
+      "kind": "def",
+      "statement": "{w m : ℕ} →\n  (nbL : ℕ → ℕ → ℕ → ℕ → Prop) →\n    [(a b c d : ℕ) → Decidable (nbL a b c d)] →\n      {n : ℕ} → Option (MinNbLib.Ltr w m) → (Fin n → MinNbLib.Ltr w m) → Fin n → MinNbLib.Ltr w m",
+      "deps": [
+        "MinNbLib.Ltr",
+        "MinNbLib.nextOf",
+        "MinNbLib.out",
+        "MinNbLib.prevOf"
+      ]
+    },
+    {
+      "id": "MinNbLib.Fs_snoc",
+      "kind": "theorem",
+      "statement": "∀ {w m : ℕ} (nbL : ℕ → ℕ → ℕ → ℕ → Prop) [inst : (a b c d : ℕ) → Decidable (nbL a b c d)] {n : ℕ}\n  (q : Option (MinNbLib.Ltr w m)) (W : Fin n → MinNbLib.Ltr w m) (x : MinNbLib.Ltr w m),\n  MinNbLib.Fs nbL q (Fin.snoc W x) = Fin.snoc (MinNbLib.Fs nbL (some x) W) (MinNbLib.out nbL (MinNbLib.lastOpt W) x q)",
+      "deps": [
+        "MinNbLib.Fs",
+        "MinNbLib.Ltr",
+        "MinNbLib.lastOpt",
+        "MinNbLib.nextOf",
+        "MinNbLib.out",
+        "MinNbLib.prevOf",
+        "MinNbLib.snoc_eq",
+        "MinNbLib.snoc_lt"
+      ]
+    },
+    {
+      "id": "MinNbLib.KO",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "MinNbLib.Ltr",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Type",
+      "deps": []
+    },
+    {
+      "id": "MinNbLib.NC",
+      "kind": "def",
+      "statement": "ℕ → ℕ → List (List ℕ) → ℕ → ℕ → ℕ",
+      "deps": [
+        "MinNbLib.Ltr",
+        "MinNbLib.run"
+      ]
+    },
+    {
+      "id": "MinNbLib.NC_succ",
+      "kind": "theorem",
+      "statement": "∀ {w m : ℕ} {nbL : ℕ → ℕ → ℕ → ℕ → Prop} [inst : (a b c d : ℕ) → Decidable (nbL a b c d)] {dL dT : Bool}\n  {stT nxT : List (List ℕ)} {D : ℕ} {outTab : List (List (List ℕ))},\n  MinNbLib.checkT w m nbL dL dT stT nxT D outTab = true →\n    ∀ (n d' : ℕ),\n      MinNbLib.NC w m nxT (n + 1) d' =\n        ∑ d ∈ Finset.range D,\n          ∑ b ∈ Finset.range ((m + 1) ^ w), if MinNbLib.nextD nxT d b = d' then MinNbLib.NC w m nxT n d else 0",
+      "deps": [
+        "MinNbLib.Cfg",
+        "MinNbLib.Ltr",
+        "MinNbLib.NC",
+        "MinNbLib.Rz",
+        "MinNbLib.SD",
+        "MinNbLib.checkT",
+        "MinNbLib.enc",
+        "MinNbLib.nextD",
+        "MinNbLib.real_run",
+        "MinNbLib.run",
+        "MinNbLib.run_snoc",
+        "MinNbLib.sum_enc"
+      ]
+    },
+    {
+      "id": "MinNbLib.NC_zero",
+      "kind": "theorem",
+      "statement": "∀ {w m : ℕ} {nxT : List (List ℕ)} (d : ℕ), MinNbLib.NC w m nxT 0 d = if d = 0 then 1 else 0",
+      "deps": [
+        "MinNbLib.Ltr",
+        "MinNbLib.NC",
+        "MinNbLib.run"
+      ]
+    },
+    {
+      "id": "MinNbLib.Rz",
+      "kind": "def",
+      "statement": "{w m : ℕ} →\n  (nbL : ℕ → ℕ → ℕ → ℕ → Prop) →\n    [(a b c d : ℕ) → Decidable (nbL a b c d)] →\n      Bool → Bool → {n : ℕ} → (Fin n → MinNbLib.Ltr w m) → MinNbLib.Cfg w m → Prop",
+      "deps": [
+        "MinNbLib.Cfg",
+        "MinNbLib.Fs",
+        "MinNbLib.Ltr",
+        "MinNbLib.lastOpt",
+        "MinNbLib.sortedSO",
+        "MinNbLib.stW"
+      ]
+    },
+    {
+      "id": "MinNbLib.Rz.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {w m : ℕ} (nbL nbL_1 : ℕ → ℕ → ℕ → ℕ → Prop),\n  nbL = nbL_1 →\n    ∀ {inst : (a b c d : ℕ) → Decidable (nbL a b c d)} [inst_1 : (a b c d : ℕ) → Decidable (nbL_1 a b c d)]\n      (dL dL_1 : Bool),\n      dL = dL_1 →\n        ∀ (dT dT_1 : Bool),\n          dT = dT_1 →\n            ∀ {n : ℕ} (B B_1 : Fin n → MinNbLib.Ltr w m),\n              B = B_1 →\n                ∀ (c c_1 : MinNbLib.Cfg w m), c = c_1 → MinNbLib.Rz nbL dL dT B c = MinNbLib.Rz nbL_1 dL_1 dT_1 B_1 c_1",
+      "deps": [
+        "MinNbLib.Cfg",
+        "MinNbLib.Ltr",
+        "MinNbLib.Rz"
+      ]
+    },
+    {
+      "id": "MinNbLib.Rz_snoc",
+      "kind": "theorem",
+      "statement": "∀ {w m : ℕ} (nbL : ℕ → ℕ → ℕ → ℕ → Prop) [inst : (a b c d : ℕ) → Decidable (nbL a b c d)] (dL dT : Bool) {n : ℕ}\n  (B : Fin n → MinNbLib.Ltr w m) (b : MinNbLib.Ltr w m) (c' : MinNbLib.Cfg w m),\n  MinNbLib.Rz nbL dL dT (Fin.snoc B b) c' ↔ ∃ c, MinNbLib.Rz nbL dL dT B c ∧ MinNbLib.stepRel nbL dL dT c b c'",
+      "deps": [
+        "MinNbLib.Cfg",
+        "MinNbLib.Fs",
+        "MinNbLib.Fs_snoc",
+        "MinNbLib.Ltr",
+        "MinNbLib.Rz",
+        "MinNbLib.guard",
+        "MinNbLib.lastOpt",
+        "MinNbLib.lastOpt_snoc",
+        "MinNbLib.okSt",
+        "MinNbLib.out",
+        "MinNbLib.rel",
+        "MinNbLib.snoc_inj",
+        "MinNbLib.sortedSO",
+        "MinNbLib.sortedW",
+        "MinNbLib.sortedW_snoc",
+        "MinNbLib.stW",
+        "MinNbLib.stW_snoc",
+        "MinNbLib.stepRel",
+        "MinNbLib.upd"
+      ]
+    },
+    {
+      "id": "MinNbLib.Rz_zero",
+      "kind": "theorem",
+      "statement": "∀ {w m : ℕ} (nbL : ℕ → ℕ → ℕ → ℕ → Prop) [inst : (a b c d : ℕ) → Decidable (nbL a b c d)] (dL dT : Bool)\n  (B : Fin 0 → MinNbLib.Ltr w m) (c : MinNbLib.Cfg w m),\n  MinNbLib.Rz nbL dL dT B c ↔ c.2.1 = none ∧ (c.2.2 = fun x => 1) ∧ MinNbLib.guard0 dT c.1",
+      "deps": [
+        "MinNbLib.Cfg",
+        "MinNbLib.Fs",
+        "MinNbLib.Ltr",
+        "MinNbLib.Rz",
+        "MinNbLib.guard0",
+        "MinNbLib.lastOpt",
+        "MinNbLib.lastOpt_zero",
+        "MinNbLib.okSt",
+        "MinNbLib.rel",
+        "MinNbLib.sortedSO",
+        "MinNbLib.sortedW",
+        "MinNbLib.sortedW_snoc",
+        "MinNbLib.sortedW_zero",
+        "MinNbLib.stW",
+        "MinNbLib.stW_zero",
+        "MinNbLib.upd"
+      ]
+    },
+    {
+      "id": "MinNbLib.SD",
+      "kind": "def",
+      "statement": "(w m : ℕ) → List (List ℕ) → ℕ → Finset (MinNbLib.Cfg w m)",
+      "deps": [
+        "MinNbLib.Cfg",
+        "MinNbLib.Ltr",
+        "MinNbLib.decC"
+      ]
+    },
+    {
+      "id": "MinNbLib.UC",
+      "kind": "def",
+      "statement": "ℕ → ℕ → List (List ℕ) → ℕ → ℕ → ℕ → ℤ",
+      "deps": [
+        "MinNbLib.NC"
+      ]
+    },
+    {
+      "id": "MinNbLib.UC_succ",
+      "kind": "theorem",
+      "statement": "∀ {w m : ℕ} {nbL : ℕ → ℕ → ℕ → ℕ → Prop} [inst : (a b c d : ℕ) → Decidable (nbL a b c d)] {dL dT : Bool}\n  {stT nxT : List (List ℕ)} {D : ℕ} {outTab : List (List (List ℕ))},\n  MinNbLib.checkT w m nbL dL dT stT nxT D outTab = true →\n    ∀ (e n d' : ℕ),\n      MinNbLib.UC w m nxT e (n + 1) d' =\n        ∑ d ∈ Finset.range D,\n          ∑ b ∈ Finset.range ((m + 1) ^ w), if MinNbLib.nextD nxT d b = d' then MinNbLib.UC w m nxT e n d else 0",
+      "deps": [
+        "MinNbLib.NC",
+        "MinNbLib.NC_succ",
+        "MinNbLib.UC",
+        "MinNbLib.checkT",
+        "MinNbLib.nextD"
+      ]
+    },
+    {
+      "id": "MinNbLib.UC_zero",
+      "kind": "theorem",
+      "statement": "∀ {w m : ℕ} {nbL : ℕ → ℕ → ℕ → ℕ → Prop} [inst : (a b c d : ℕ) → Decidable (nbL a b c d)] {dL dT : Bool}\n  {stT nxT : List (List ℕ)} {D : ℕ} {outTab : List (List (List ℕ))},\n  MinNbLib.checkT w m nbL dL dT stT nxT D outTab = true →\n    MinNbLib.checkLive w m stT nxT D = true →\n      ∀ (e n₁ : ℕ),\n        (∀ d < D, MinNbLib.liveB stT d = true → MinNbLib.UC w m nxT e n₁ d = 0) →\n          ∀ (n : ℕ), n₁ ≤ n → ∀ d < D, MinNbLib.liveB stT d = true → MinNbLib.UC w m nxT e n d = 0",
+      "deps": [
+        "MinNbLib.UC",
+        "MinNbLib.UC_succ",
+        "MinNbLib.checkLive",
+        "MinNbLib.checkT",
+        "MinNbLib.liveB",
+        "MinNbLib.nextD"
+      ]
+    },
+    {
+      "id": "MinNbLib.accB",
+      "kind": "def",
+      "statement": "ℕ → ℕ → List (List ℕ) → ℕ → Bool",
+      "deps": [
+        "MinNbLib.KO"
+      ]
+    },
+    {
+      "id": "MinNbLib.all_range'_spec",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ → Bool} {lo len : ℕ}, (List.range' lo len).all p = true → ∀ (d : ℕ), lo ≤ d → d < lo + len → p d = true",
+      "deps": []
+    },
+    {
+      "id": "MinNbLib.bad",
+      "kind": "def",
+      "statement": "Bool → Fin 3",
+      "deps": []
+    },
+    {
+      "id": "MinNbLib.checkLen",
+      "kind": "def",
+      "statement": "ℕ → ℕ → List (List ℕ) → ℕ → List (List ℕ) → Bool",
+      "deps": []
+    },
+    {
+      "id": "MinNbLib.checkLive",
+      "kind": "def",
+      "statement": "ℕ → ℕ → List (List ℕ) → List (List ℕ) → ℕ → Bool",
+      "deps": [
+        "MinNbLib.liveB",
+        "MinNbLib.nextD"
+      ]
+    },
+    {
+      "id": "MinNbLib.checkT",
+      "kind": "def",
+      "statement": "ℕ →\n  ℕ →\n    (nbL : ℕ → ℕ → ℕ → ℕ → Prop) →\n      [(a b c d : ℕ) → Decidable (nbL a b c d)] →\n        Bool → Bool → List (List ℕ) → List (List ℕ) → ℕ → List (List (List ℕ)) → Bool",
+      "deps": [
+        "MinNbLib.KO",
+        "MinNbLib.initC",
+        "MinNbLib.maskOf",
+        "MinNbLib.outRowOK",
+        "MinNbLib.rowOK"
+      ]
+    },
+    {
+      "id": "MinNbLib.checkT.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ (w w_1 : ℕ),\n  w = w_1 →\n    ∀ (m m_1 : ℕ),\n      m = m_1 →\n        ∀ (nbL nbL_1 : ℕ → ℕ → ℕ → ℕ → Prop),\n          nbL = nbL_1 →\n            ∀ {inst : (a b c d : ℕ) → Decidable (nbL a b c d)} [inst_1 : (a b c d : ℕ) → Decidable (nbL_1 a b c d)]\n              (dL dL_1 : Bool),\n              dL = dL_1 →\n                ∀ (dT dT_1 : Bool),\n                  dT = dT_1 →\n                    ∀ (stT stT_1 : List (List ℕ)),\n                      stT = stT_1 →\n                        ∀ (nxT nxT_1 : List (List ℕ)),\n                          nxT = nxT_1 →\n                            ∀ (D D_1 : ℕ),\n                              D = D_1 →\n                                ∀ (outTab outTab_1 : List (List (List ℕ))),\n                                  outTab = outTab_1 →\n                                    MinNbLib.checkT w m nbL dL dT stT nxT D outTab =\n                                      MinNbLib.checkT w_1 m_1 nbL_1 dL_1 dT_1 stT_1 nxT_1 D_1 outTab_1",
+      "deps": [
+        "MinNbLib.checkT"
+      ]
+    },
+    {
+      "id": "MinNbLib.checkT_of",
+      "kind": "theorem",
+      "statement": "∀ {w m : ℕ} {nbL : ℕ → ℕ → ℕ → ℕ → Prop} [inst : (a b c d : ℕ) → Decidable (nbL a b c d)] {dL dT : Bool}\n  {stT nxT : List (List ℕ)} {D : ℕ} {outTab : List (List (List ℕ))},\n  (∀ l < MinNbLib.KO w m, MinNbLib.outRowOK w m nbL outTab l = true) →\n    (MinNbLib.maskOf (MinNbLib.initC w m dT) == MinNbLib.maskOf (stT.getD 0 []) && decide (0 < D)) = true →\n      (∀ d < D, MinNbLib.rowOK w m dL dT stT nxT D outTab d = true) →\n        MinNbLib.checkT w m nbL dL dT stT nxT D outTab = true",
+      "deps": [
+        "MinNbLib.KO",
+        "MinNbLib.checkT",
+        "MinNbLib.initC",
+        "MinNbLib.maskOf",
+        "MinNbLib.outRowOK",
+        "MinNbLib.rowOK"
+      ]
+    },
+    {
+      "id": "MinNbLib.checkT_spec",
+      "kind": "theorem",
+      "statement": "∀ {w m : ℕ} {nbL : ℕ → ℕ → ℕ → ℕ → Prop} [inst : (a b c d : ℕ) → Decidable (nbL a b c d)] {dL dT : Bool}\n  {stT nxT : List (List ℕ)} {D : ℕ} {outTab : List (List (List ℕ))},\n  MinNbLib.checkT w m nbL dL dT stT nxT D outTab = true →\n    (∀ l < MinNbLib.KO w m,\n        ∀ x < (m + 1) ^ w,\n          ∀ q < MinNbLib.KO w m,\n            MinNbLib.outL outTab l x q =\n              MinNbLib.enc (MinNbLib.out nbL (MinNbLib.decO l) (MinNbLib.dec x) (MinNbLib.decO q))) ∧\n      MinNbLib.maskOf (MinNbLib.initC w m dT) = MinNbLib.maskOf (stT.getD 0 []) ∧\n        0 < D ∧\n          ∀ d < D,\n            ∀ b < (m + 1) ^ w,\n              MinNbLib.nextD nxT d b < D ∧\n                MinNbLib.maskOf (List.flatMap (fun c => MinNbLib.succC w m dL dT outTab c b) (stT.getD d [])) =\n                  MinNbLib.maskOf (stT.getD (MinNbLib.nextD nxT d b) [])",
+      "deps": [
+        "MinNbLib.KO",
+        "MinNbLib.checkT",
+        "MinNbLib.dec",
+        "MinNbLib.decO",
+        "MinNbLib.enc",
+        "MinNbLib.initC",
+        "MinNbLib.maskOf",
+        "MinNbLib.nextD",
+        "MinNbLib.out",
+        "MinNbLib.outL",
+        "MinNbLib.succC"
+      ]
+    },
+    {
+      "id": "MinNbLib.checkU",
+      "kind": "def",
+      "statement": "List (List ℕ) → ℕ → List (List ℕ) → ℕ → ℕ → Bool",
+      "deps": [
+        "MinNbLib.liveB"
+      ]
+    },
+    {
+      "id": "MinNbLib.checkV",
+      "kind": "def",
+      "statement": "ℕ → ℕ → List (List ℕ) → ℕ → List (List ℕ) → Bool",
+      "deps": [
+        "MinNbLib.checkLen",
+        "MinNbLib.stepOK"
+      ]
+    },
+    {
+      "id": "MinNbLib.checkV_of",
+      "kind": "theorem",
+      "statement": "∀ {w m : ℕ} {nxT : List (List ℕ)} {D : ℕ} (vecT : List (List ℕ)),\n  MinNbLib.checkLen w m nxT D vecT = true →\n    (vecT.getD 0 [] == List.map (fun d => if d = 0 then 1 else 0) (List.range D)) = true →\n      (∀ k < vecT.length - 1, MinNbLib.stepOK nxT D vecT k = true) → MinNbLib.checkV w m nxT D vecT = true",
+      "deps": [
+        "MinNbLib.checkLen",
+        "MinNbLib.checkV",
+        "MinNbLib.stepOK"
+      ]
+    },
+    {
+      "id": "MinNbLib.cmp3",
+      "kind": "def",
+      "statement": "{α : Type u_1} → [LinearOrder α] → α → α → Fin 3",
+      "deps": []
+    },
+    {
+      "id": "MinNbLib.cmp3_concat",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} [inst : LinearOrder α] (a b : α) (l₁ l₂ : List α),\n  l₁.length = l₂.length →\n    MinNbLib.cmp3 (l₁ ++ [a]) (l₂ ++ [b]) = if MinNbLib.cmp3 l₁ l₂ = 1 then MinNbLib.cmp3 a b else MinNbLib.cmp3 l₁ l₂",
+      "deps": [
+        "MinNbLib.cmp3",
+        "MinNbLib.concat_lt"
+      ]
+    },
+    {
+      "id": "MinNbLib.cmp3_ne_two",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} [inst : LinearOrder α] (a b : α), MinNbLib.cmp3 a b ≠ 2 ↔ a ≤ b",
+      "deps": [
+        "MinNbLib.cmp3"
+      ]
+    },
+    {
+      "id": "MinNbLib.cmp3_ne_zero",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} [inst : LinearOrder α] (a b : α), MinNbLib.cmp3 a b ≠ 0 ↔ b ≤ a",
+      "deps": [
+        "MinNbLib.cmp3"
+      ]
+    },
+    {
+      "id": "MinNbLib.coeff_mk_mul_one_sub_X_pow",
+      "kind": "theorem",
+      "statement": "∀ (c : ℕ → ℚ) (e k : ℕ),\n  (PowerSeries.coeff k) (PowerSeries.mk c * (1 - PowerSeries.X) ^ e) =\n    ∑ i ∈ Finset.range (e + 1), if i ≤ k then (-1) ^ i * ↑(e.choose i) * c (k - i) else 0",
+      "deps": []
+    },
+    {
+      "id": "MinNbLib.coeff_poly",
+      "kind": "theorem",
+      "statement": "∀ (P : List ℚ) (k : ℕ),\n  (PowerSeries.coeff k) (∑ j ∈ Finset.range P.length, PowerSeries.C (P.getD j 0) * PowerSeries.X ^ j) = P.getD k 0",
+      "deps": []
+    },
+    {
+      "id": "MinNbLib.concat_lt",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} [inst : LinearOrder α] (a b : α) (l₁ l₂ : List α),\n  l₁.length = l₂.length → (l₁ ++ [a] < l₂ ++ [b] ↔ l₁ < l₂ ∨ l₁ = l₂ ∧ a < b)",
+      "deps": []
+    },
+    {
+      "id": "MinNbLib.count_eq_sum",
+      "kind": "theorem",
+      "statement": "∀ (row : List ℕ) (x : ℕ), List.count x row = ∑ b ∈ Finset.range row.length, if row.getD b 0 = x then 1 else 0",
+      "deps": []
+    },
+    {
+      "id": "MinNbLib.dec",
+      "kind": "def",
+      "statement": "{w m : ℕ} → ℕ → MinNbLib.Ltr w m",
+      "deps": [
+        "MinNbLib.Ltr"
+      ]
+    },
+    {
+      "id": "MinNbLib.decC",
+      "kind": "def",
+      "statement": "{w m : ℕ} → ℕ → MinNbLib.Cfg w m",
+      "deps": [
+        "MinNbLib.Cfg",
+        "MinNbLib.KO",
+        "MinNbLib.Ltr",
+        "MinNbLib.decO",
+        "MinNbLib.decS"
+      ]
+    },
+    {
+      "id": "MinNbLib.decC_mkC",
+      "kind": "theorem",
+      "statement": "∀ {w m : ℕ} (q l z : ℕ),\n  q < MinNbLib.KO w m →\n    l < MinNbLib.KO w m → MinNbLib.decC (MinNbLib.mkC w m q l z) = (MinNbLib.decO q, MinNbLib.decO l, MinNbLib.decS z)",
+      "deps": [
+        "MinNbLib.Cfg",
+        "MinNbLib.KO",
+        "MinNbLib.Ltr",
+        "MinNbLib.decC",
+        "MinNbLib.decO",
+        "MinNbLib.decS",
+        "MinNbLib.mkC"
+      ]
+    },
+    {
+      "id": "MinNbLib.decO",
+      "kind": "def",
+      "statement": "{w m : ℕ} → ℕ → Option (MinNbLib.Ltr w m)",
+      "deps": [
+        "MinNbLib.Ltr",
+        "MinNbLib.dec"
+      ]
+    },
+    {
+      "id": "MinNbLib.decO_encO",
+      "kind": "theorem",
+      "statement": "∀ {w m : ℕ} (o : Option (MinNbLib.Ltr w m)), MinNbLib.decO (MinNbLib.encO o) = o",
+      "deps": [
+        "MinNbLib.Ltr",
+        "MinNbLib.dec",
+        "MinNbLib.decO",
+        "MinNbLib.dec_enc",
+        "MinNbLib.enc",
+        "MinNbLib.encO"
+      ]
+    },
+    {
+      "id": "MinNbLib.decO_ne_none",
+      "kind": "theorem",
+      "statement": "∀ {w m q : ℕ}, MinNbLib.decO q = none ↔ q = 0",
+      "deps": [
+        "MinNbLib.Ltr",
+        "MinNbLib.dec",
+        "MinNbLib.decO"
+      ]
+    },
+    {
+      "id": "MinNbLib.decS",
+      "kind": "def",
+      "statement": "{w : ℕ} → ℕ → Fin w → Fin 3",
+      "deps": []
+    },
+    {
+      "id": "MinNbLib.decS_encS",
+      "kind": "theorem",
+      "statement": "∀ {w : ℕ} (st : Fin w → Fin 3), MinNbLib.decS (MinNbLib.encS st) = st",
+      "deps": [
+        "MinNbLib.decS",
+        "MinNbLib.encS"
+      ]
+    },
+    {
+      "id": "MinNbLib.dec_enc",
+      "kind": "theorem",
+      "statement": "∀ {w m : ℕ} (f : MinNbLib.Ltr w m), MinNbLib.dec (MinNbLib.enc f) = f",
+      "deps": [
+        "MinNbLib.Ltr",
+        "MinNbLib.dec",
+        "MinNbLib.enc",
+        "MinNbLib.enc_eq"
+      ]
+    },
+    {
+      "id": "MinNbLib.enc",
+      "kind": "def",
+      "statement": "{w m : ℕ} → MinNbLib.Ltr w m → ℕ",
+      "deps": [
+        "MinNbLib.Ltr"
+      ]
+    },
+    {
+      "id": "MinNbLib.encO",
+      "kind": "def",
+      "statement": "{w m : ℕ} → Option (MinNbLib.Ltr w m) → ℕ",
+      "deps": [
+        "MinNbLib.Ltr",
+        "MinNbLib.enc"
+      ]
+    },
+    {
+      "id": "MinNbLib.encO_lt",
+      "kind": "theorem",
+      "statement": "∀ {w m : ℕ} (o : Option (MinNbLib.Ltr w m)), MinNbLib.encO o < (m + 1) ^ w + 1",
+      "deps": [
+        "MinNbLib.Ltr",
+        "MinNbLib.enc",
+        "MinNbLib.encO",
+        "MinNbLib.enc_lt"
+      ]
+    },
+    {
+      "id": "MinNbLib.encS",
+      "kind": "def",
+      "statement": "{w : ℕ} → (Fin w → Fin 3) → ℕ",
+      "deps": []
+    },
+    {
+      "id": "MinNbLib.enc_dec",
+      "kind": "theorem",
+      "statement": "∀ {w m : ℕ}, ∀ x < (m + 1) ^ w, MinNbLib.enc (MinNbLib.dec x) = x",
+      "deps": [
+        "MinNbLib.Ltr",
+        "MinNbLib.dec",
+        "MinNbLib.enc",
+        "MinNbLib.enc_eq"
+      ]
+    },
+    {
+      "id": "MinNbLib.enc_eq",
+      "kind": "theorem",
+      "statement": "∀ {w m : ℕ} (f : MinNbLib.Ltr w m), MinNbLib.enc f = ↑(finFunctionFinEquiv f)",
+      "deps": [
+        "MinNbLib.Ltr",
+        "MinNbLib.enc"
+      ]
+    },
+    {
+      "id": "MinNbLib.enc_lt",
+      "kind": "theorem",
+      "statement": "∀ {w m : ℕ} (f : MinNbLib.Ltr w m), MinNbLib.enc f < (m + 1) ^ w",
+      "deps": [
+        "MinNbLib.Ltr",
+        "MinNbLib.enc",
+        "MinNbLib.enc_eq"
+      ]
+    },
+    {
+      "id": "MinNbLib.getD_map_range",
+      "kind": "theorem",
+      "statement": "∀ (f : ℕ → ℕ) (D d : ℕ), d < D → (List.map f (List.range D)).getD d 0 = f d",
+      "deps": []
+    },
+    {
+      "id": "MinNbLib.gf_main",
+      "kind": "theorem",
+      "statement": "∀ (a : ℕ → ℕ) (e n₁ K₁ : ℕ) (P : List ℤ),\n  (∀ (n : ℕ), n₁ ≤ n → ∑ i ∈ Finset.range (e + 1), (-1) ^ i * ↑(e.choose i) * ↑(a (n + e - i)) = 0) →\n    n₁ + e ≤ K₁ →\n      e + 1 ≤ K₁ →\n        P.length ≤ K₁ →\n          (∀ k < K₁,\n              (∑ i ∈ Finset.range (e + 1),\n                  if i ≤ k then (-1) ^ i * ↑(e.choose i) * if k - i = 0 then 0 else ↑(a (k - i)) else 0) =\n                P.getD k 0) →\n            (PowerSeries.mk fun n => if n = 0 then 0 else ↑(a n)) * (1 - PowerSeries.X) ^ e =\n              ∑ j ∈ Finset.range P.length, PowerSeries.C ↑(P.getD j 0) * PowerSeries.X ^ j",
+      "deps": [
+        "MinNbLib.coeff_mk_mul_one_sub_X_pow",
+        "MinNbLib.coeff_poly"
+      ]
+    },
+    {
+      "id": "MinNbLib.guard",
+      "kind": "def",
+      "statement": "{w m : ℕ} → Bool → Bool → MinNbLib.Ltr w m → (Fin w → Fin 3) → Option (MinNbLib.Ltr w m) → Prop",
+      "deps": [
+        "MinNbLib.Ltr",
+        "MinNbLib.okSt",
+        "MinNbLib.rel",
+        "MinNbLib.upd"
+      ]
+    },
+    {
+      "id": "MinNbLib.guard0",
+      "kind": "def",
+      "statement": "{w m : ℕ} → Bool → Option (MinNbLib.Ltr w m) → Prop",
+      "deps": [
+        "MinNbLib.Ltr",
+        "MinNbLib.okSt",
+        "MinNbLib.upd"
+      ]
+    },
+    {
+      "id": "MinNbLib.guardB",
+      "kind": "def",
+      "statement": "{w m : ℕ} → Bool → Bool → MinNbLib.Ltr w m → (Fin w → Fin 3) → ℕ → Bool",
+      "deps": [
+        "MinNbLib.Ltr",
+        "MinNbLib.dec",
+        "MinNbLib.instDecidableOkSt",
+        "MinNbLib.instDecidableRel",
+        "MinNbLib.okSt",
+        "MinNbLib.rel",
+        "MinNbLib.upd"
+      ]
+    },
+    {
+      "id": "MinNbLib.guardB_iff",
+      "kind": "theorem",
+      "statement": "∀ {w m : ℕ} (dL dT : Bool) (x : MinNbLib.Ltr w m) (st' : Fin w → Fin 3) (q' : ℕ),\n  MinNbLib.guardB dL dT x st' q' = true ↔ MinNbLib.guard dL dT x st' (MinNbLib.decO q')",
+      "deps": [
+        "MinNbLib.Ltr",
+        "MinNbLib.dec",
+        "MinNbLib.decO",
+        "MinNbLib.guard",
+        "MinNbLib.guardB",
+        "MinNbLib.instDecidableOkSt",
+        "MinNbLib.instDecidableRel",
+        "MinNbLib.okSt",
+        "MinNbLib.rel",
+        "MinNbLib.upd"
+      ]
+    },
+    {
+      "id": "MinNbLib.image_iff",
+      "kind": "theorem",
+      "statement": "∀ {w m : ℕ} (nbL : ℕ → ℕ → ℕ → ℕ → Prop) [inst : (a b c d : ℕ) → Decidable (nbL a b c d)] (dL dT : Bool),\n  (∀ (t s t' s' : ℕ), nbL t s t' s' ↔ t' + 1 = t ∧ nbL 1 s 0 s' ∨ t' = t ∧ nbL 1 s 1 s' ∨ t' = t + 1 ∧ nbL 1 s 2 s') →\n    ∀ {n : ℕ} (B : Fin n → MinNbLib.Ltr w m),\n      (∃ W, MinNbLib.sortedW dL dT W ∧ MinNbLib.Fmin nbL W = B) ↔ ∃ c, MinNbLib.Rz nbL dL dT B c ∧ c.1 = none",
+      "deps": [
+        "MinNbLib.Cfg",
+        "MinNbLib.Fmin",
+        "MinNbLib.Fmin_eq",
+        "MinNbLib.Fs",
+        "MinNbLib.Ltr",
+        "MinNbLib.Rz",
+        "MinNbLib.lastOpt",
+        "MinNbLib.sortedSO",
+        "MinNbLib.sortedW",
+        "MinNbLib.stW"
+      ]
+    },
+    {
+      "id": "MinNbLib.initC",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Bool → List ℕ",
+      "deps": [
+        "MinNbLib.KO",
+        "MinNbLib.dec",
+        "MinNbLib.encS",
+        "MinNbLib.instDecidableOkSt",
+        "MinNbLib.mkC",
+        "MinNbLib.okSt",
+        "MinNbLib.upd"
+      ]
+    },
+    {
+      "id": "MinNbLib.instDecidableNbT",
+      "kind": "def",
+      "statement": "(nb : ℕ → ℕ → ℕ → ℕ → Prop) →\n  [(a b c d : ℕ) → Decidable (nb a b c d)] → (t s t' s' : ℕ) → Decidable (MinNbLib.nbT nb t s t' s')",
+      "deps": [
+        "MinNbLib.nbT"
+      ]
+    },
+    {
+      "id": "MinNbLib.instDecidableOkSt",
+      "kind": "def",
+      "statement": "{w : ℕ} → (dT : Bool) → (st : Fin w → Fin 3) → Decidable (MinNbLib.okSt dT st)",
+      "deps": [
+        "MinNbLib.bad",
+        "MinNbLib.okSt"
+      ]
+    },
+    {
+      "id": "MinNbLib.instDecidableRel",
+      "kind": "def",
+      "statement": "{α : Type u_1} → [inst : LinearOrder α] → (d : Bool) → (x y : α) → Decidable (MinNbLib.rel d x y)",
+      "deps": [
+        "MinNbLib.rel"
+      ]
+    },
+    {
+      "id": "MinNbLib.instDecidableSortedT",
+      "kind": "def",
+      "statement": "{w m : ℕ} → (dL : Bool) → {n : ℕ} → (A : Fin w → Fin n → Fin (m + 1)) → Decidable (MinNbLib.sortedT dL A)",
+      "deps": [
+        "MinNbLib.ordB",
+        "MinNbLib.sortedT"
+      ]
+    },
+    {
+      "id": "MinNbLib.instDecidableSortedW",
+      "kind": "def",
+      "statement": "{w m : ℕ} → (dL dT : Bool) → {n : ℕ} → (W : Fin n → MinNbLib.Ltr w m) → Decidable (MinNbLib.sortedW dL dT W)",
+      "deps": [
+        "MinNbLib.Ltr",
+        "MinNbLib.ordB",
+        "MinNbLib.sortedW",
+        "MinNbLib.track"
+      ]
+    },
+    {
+      "id": "MinNbLib.lastOpt",
+      "kind": "def",
+      "statement": "{w m n : ℕ} → (Fin n → MinNbLib.Ltr w m) → Option (MinNbLib.Ltr w m)",
+      "deps": [
+        "MinNbLib.Ltr"
+      ]
+    },
+    {
+      "id": "MinNbLib.lastOpt_snoc",
+      "kind": "theorem",
+      "statement": "∀ {w m n : ℕ} (W : Fin n → MinNbLib.Ltr w m) (x : MinNbLib.Ltr w m), MinNbLib.lastOpt (Fin.snoc W x) = some x",
+      "deps": [
+        "MinNbLib.Ltr",
+        "MinNbLib.lastOpt",
+        "MinNbLib.snoc_eq"
+      ]
+    },
+    {
+      "id": "MinNbLib.lastOpt_zero",
+      "kind": "theorem",
+      "statement": "∀ {w m : ℕ} (W : Fin 0 → MinNbLib.Ltr w m), MinNbLib.lastOpt W = none",
+      "deps": [
+        "MinNbLib.Ltr",
+        "MinNbLib.lastOpt"
+      ]
+    },
+    {
+      "id": "MinNbLib.liveB",
+      "kind": "def",
+      "statement": "List (List ℕ) → ℕ → Bool",
+      "deps": []
+    },
+    {
+      "id": "MinNbLib.maskOf",
+      "kind": "def",
+      "statement": "List ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "MinNbLib.mem_iff_of_mask",
+      "kind": "theorem",
+      "statement": "∀ {L₁ L₂ : List ℕ}, MinNbLib.maskOf L₁ = MinNbLib.maskOf L₂ → ∀ (j : ℕ), j ∈ L₁ ↔ j ∈ L₂",
+      "deps": [
+        "MinNbLib.maskOf",
+        "MinNbLib.testBit_maskOf"
+      ]
+    },
+    {
+      "id": "MinNbLib.minT",
+      "kind": "def",
+      "statement": "{w m : ℕ} →\n  (nb : ℕ → ℕ → ℕ → ℕ → Prop) →\n    [(a b c d : ℕ) → Decidable (nb a b c d)] → {n : ℕ} → (Fin w → Fin n → Fin (m + 1)) → Fin w → Fin n → Fin (m + 1)",
+      "deps": []
+    },
+    {
+      "id": "MinNbLib.mkC",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → ℕ → ℕ",
+      "deps": [
+        "MinNbLib.KO"
+      ]
+    },
+    {
+      "id": "MinNbLib.nbT",
+      "kind": "def",
+      "statement": "(ℕ → ℕ → ℕ → ℕ → Prop) → ℕ → ℕ → ℕ → ℕ → Prop",
+      "deps": []
+    },
+    {
+      "id": "MinNbLib.nextD",
+      "kind": "def",
+      "statement": "List (List ℕ) → ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "MinNbLib.nextOf",
+      "kind": "def",
+      "statement": "{w m n : ℕ} → Option (MinNbLib.Ltr w m) → (Fin n → MinNbLib.Ltr w m) → Fin n → Option (MinNbLib.Ltr w m)",
+      "deps": [
+        "MinNbLib.Ltr"
+      ]
+    },
+    {
+      "id": "MinNbLib.okSt",
+      "kind": "def",
+      "statement": "{w : ℕ} → Bool → (Fin w → Fin 3) → Prop",
+      "deps": [
+        "MinNbLib.bad"
+      ]
+    },
+    {
+      "id": "MinNbLib.okSt_of_upd",
+      "kind": "theorem",
+      "statement": "∀ {w m : ℕ} (dT : Bool) (st : Fin w → Fin 3) (x : MinNbLib.Ltr w m),\n  MinNbLib.okSt dT (MinNbLib.upd st x) → MinNbLib.okSt dT st",
+      "deps": [
+        "MinNbLib.Ltr",
+        "MinNbLib.bad",
+        "MinNbLib.cmp3",
+        "MinNbLib.okSt",
+        "MinNbLib.upd"
+      ]
+    },
+    {
+      "id": "MinNbLib.ordB",
+      "kind": "def",
+      "statement": "{α : Type u_1} → [Preorder α] → {n : ℕ} → Bool → (Fin n → α) → Prop",
+      "deps": []
+    },
+    {
+      "id": "MinNbLib.ordB_iff",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} [inst : LinearOrder α] {n : ℕ} (d : Bool) (f : Fin n → α),\n  MinNbLib.ordB d f ↔ ∀ (i : ℕ) (h : i + 1 < n), MinNbLib.rel d (f ⟨i, ⋯⟩) (f ⟨i + 1, h⟩)",
+      "deps": [
+        "MinNbLib.ordB",
+        "MinNbLib.rel"
+      ]
+    },
+    {
+      "id": "MinNbLib.ordB_track_iff",
+      "kind": "theorem",
+      "statement": "∀ {w m : ℕ} (dT : Bool) {n : ℕ} (W : Fin n → MinNbLib.Ltr w m),\n  (MinNbLib.ordB dT fun s => MinNbLib.track W s) ↔ MinNbLib.okSt dT (MinNbLib.stW W)",
+      "deps": [
+        "MinNbLib.Ltr",
+        "MinNbLib.bad",
+        "MinNbLib.cmp3",
+        "MinNbLib.cmp3_ne_two",
+        "MinNbLib.cmp3_ne_zero",
+        "MinNbLib.okSt",
+        "MinNbLib.ordB",
+        "MinNbLib.ordB_iff",
+        "MinNbLib.rel",
+        "MinNbLib.stW",
+        "MinNbLib.track"
+      ]
+    },
+    {
+      "id": "MinNbLib.out",
+      "kind": "def",
+      "statement": "{w m : ℕ} →\n  (nbL : ℕ → ℕ → ℕ → ℕ → Prop) →\n    [(a b c d : ℕ) → Decidable (nbL a b c d)] →\n      Option (MinNbLib.Ltr w m) → MinNbLib.Ltr w m → Option (MinNbLib.Ltr w m) → MinNbLib.Ltr w m",
+      "deps": [
+        "MinNbLib.Ltr",
+        "MinNbLib.pick",
+        "MinNbLib.val"
+      ]
+    },
+    {
+      "id": "MinNbLib.out.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {w m : ℕ} (nbL nbL_1 : ℕ → ℕ → ℕ → ℕ → Prop),\n  nbL = nbL_1 →\n    ∀ {inst : (a b c d : ℕ) → Decidable (nbL a b c d)} [inst_1 : (a b c d : ℕ) → Decidable (nbL_1 a b c d)]\n      (l l_1 : Option (MinNbLib.Ltr w m)),\n      l = l_1 →\n        ∀ (x x_1 : MinNbLib.Ltr w m),\n          x = x_1 →\n            ∀ (q q_1 : Option (MinNbLib.Ltr w m)),\n              q = q_1 → ∀ (a a_1 : Fin w), a = a_1 → MinNbLib.out nbL l x q a = MinNbLib.out nbL_1 l_1 x_1 q_1 a_1",
+      "deps": [
+        "MinNbLib.Ltr",
+        "MinNbLib.out"
+      ]
+    },
+    {
+      "id": "MinNbLib.outL",
+      "kind": "def",
+      "statement": "List (List (List ℕ)) → ℕ → ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "MinNbLib.outRowOK",
+      "kind": "def",
+      "statement": "ℕ → ℕ → (nbL : ℕ → ℕ → ℕ → ℕ → Prop) → [(a b c d : ℕ) → Decidable (nbL a b c d)] → List (List (List ℕ)) → ℕ → Bool",
+      "deps": [
+        "MinNbLib.KO",
+        "MinNbLib.dec",
+        "MinNbLib.decO",
+        "MinNbLib.enc",
+        "MinNbLib.out",
+        "MinNbLib.outL"
+      ]
+    },
+    {
+      "id": "MinNbLib.outRowOK.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ (w w_1 : ℕ),\n  w = w_1 →\n    ∀ (m m_1 : ℕ),\n      m = m_1 →\n        ∀ (nbL nbL_1 : ℕ → ℕ → ℕ → ℕ → Prop),\n          nbL = nbL_1 →\n            ∀ {inst : (a b c d : ℕ) → Decidable (nbL a b c d)} [inst_1 : (a b c d : ℕ) → Decidable (nbL_1 a b c d)]\n              (outTab outTab_1 : List (List (List ℕ))),\n              outTab = outTab_1 →\n                ∀ (l l_1 : ℕ),\n                  l = l_1 → MinNbLib.outRowOK w m nbL outTab l = MinNbLib.outRowOK w_1 m_1 nbL_1 outTab_1 l_1",
+      "deps": [
+        "MinNbLib.outRowOK"
+      ]
+    },
+    {
+      "id": "MinNbLib.pick",
+      "kind": "def",
+      "statement": "{w m : ℕ} → Fin 3 → Option (MinNbLib.Ltr w m) → MinNbLib.Ltr w m → Option (MinNbLib.Ltr w m) → Option (MinNbLib.Ltr w m)",
+      "deps": [
+        "MinNbLib.Ltr"
+      ]
+    },
+    {
+      "id": "MinNbLib.prevOf",
+      "kind": "def",
+      "statement": "{w m n : ℕ} → (Fin n → MinNbLib.Ltr w m) → Fin n → Option (MinNbLib.Ltr w m)",
+      "deps": [
+        "MinNbLib.Ltr"
+      ]
+    },
+    {
+      "id": "MinNbLib.real_run",
+      "kind": "theorem",
+      "statement": "∀ {w m : ℕ} {nbL : ℕ → ℕ → ℕ → ℕ → Prop} [inst : (a b c d : ℕ) → Decidable (nbL a b c d)] {dL dT : Bool}\n  {stT nxT : List (List ℕ)} {D : ℕ} {outTab : List (List (List ℕ))},\n  MinNbLib.checkT w m nbL dL dT stT nxT D outTab = true →\n    ∀ {n : ℕ} (B : Fin n → MinNbLib.Ltr w m),\n      MinNbLib.run w m nxT B < D ∧\n        Finset.filter (MinNbLib.Rz nbL dL dT B) Finset.univ = MinNbLib.SD w m stT (MinNbLib.run w m nxT B)",
+      "deps": [
+        "MinNbLib.Cfg",
+        "MinNbLib.KO",
+        "MinNbLib.Ltr",
+        "MinNbLib.Rz",
+        "MinNbLib.Rz_snoc",
+        "MinNbLib.Rz_zero",
+        "MinNbLib.SD",
+        "MinNbLib.checkT",
+        "MinNbLib.checkT_spec",
+        "MinNbLib.dec",
+        "MinNbLib.decC",
+        "MinNbLib.decC_mkC",
+        "MinNbLib.decO",
+        "MinNbLib.decO_encO",
+        "MinNbLib.decS",
+        "MinNbLib.decS_encS",
+        "MinNbLib.dec_enc",
+        "MinNbLib.enc",
+        "MinNbLib.encO",
+        "MinNbLib.encO_lt",
+        "MinNbLib.encS",
+        "MinNbLib.enc_lt",
+        "MinNbLib.guard0",
+        "MinNbLib.initC",
+        "MinNbLib.instDecidableOkSt",
+        "MinNbLib.maskOf",
+        "MinNbLib.mkC",
+        "MinNbLib.nextD",
+        "MinNbLib.okSt",
+        "MinNbLib.out",
+        "MinNbLib.outL",
+        "MinNbLib.run",
+        "MinNbLib.stepRel",
+        "MinNbLib.succC",
+        "MinNbLib.toFinset_map_of_mask",
+        "MinNbLib.upd",
+        "MinNbLib.δ",
+        "MinNbLib.δ_code"
+      ]
+    },
+    {
+      "id": "MinNbLib.rec_tables",
+      "kind": "theorem",
+      "statement": "∀ {w m : ℕ} {nbL : ℕ → ℕ → ℕ → ℕ → Prop} [inst : (a b c d : ℕ) → Decidable (nbL a b c d)] {dL dT : Bool}\n  {stT nxT : List (List ℕ)} {D : ℕ} {outTab : List (List (List ℕ))},\n  (∀ (t s t' s' : ℕ), nbL t s t' s' ↔ t' + 1 = t ∧ nbL 1 s 0 s' ∨ t' = t ∧ nbL 1 s 1 s' ∨ t' = t + 1 ∧ nbL 1 s 2 s') →\n    MinNbLib.checkT w m nbL dL dT stT nxT D outTab = true →\n      MinNbLib.checkLive w m stT nxT D = true →\n        ∀ (vecT : List (List ℕ)),\n          MinNbLib.checkV w m nxT D vecT = true →\n            ∀ (e n₁ : ℕ),\n              MinNbLib.checkU stT D vecT e n₁ = true →\n                ∀ (n : ℕ),\n                  n₁ ≤ n →\n                    ∑ i ∈ Finset.range (e + 1), (-1) ^ i * ↑(e.choose i) * ↑(MinNbLib.AC w m nbL dL dT (n + e - i)) = 0",
+      "deps": [
+        "MinNbLib.AC",
+        "MinNbLib.AC_rec",
+        "MinNbLib.NC",
+        "MinNbLib.UC",
+        "MinNbLib.checkLive",
+        "MinNbLib.checkT",
+        "MinNbLib.checkU",
+        "MinNbLib.checkV",
+        "MinNbLib.liveB",
+        "MinNbLib.vec_spec"
+      ]
+    },
+    {
+      "id": "MinNbLib.rel",
+      "kind": "def",
+      "statement": "{α : Type u_1} → [LinearOrder α] → Bool → α → α → Prop",
+      "deps": []
+    },
+    {
+      "id": "MinNbLib.rowOK",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Bool → Bool → List (List ℕ) → List (List ℕ) → ℕ → List (List (List ℕ)) → ℕ → Bool",
+      "deps": [
+        "MinNbLib.maskOf",
+        "MinNbLib.nextD",
+        "MinNbLib.succC"
+      ]
+    },
+    {
+      "id": "MinNbLib.rowsOK",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Bool → Bool → List (List ℕ) → List (List ℕ) → ℕ → List (List (List ℕ)) → ℕ → ℕ → Bool",
+      "deps": [
+        "MinNbLib.rowOK"
+      ]
+    },
+    {
+      "id": "MinNbLib.rowsOK_spec",
+      "kind": "theorem",
+      "statement": "∀ {w m : ℕ} {dL dT : Bool} {stT nxT : List (List ℕ)} {D : ℕ} {outTab : List (List (List ℕ))} {lo len : ℕ},\n  MinNbLib.rowsOK w m dL dT stT nxT D outTab lo len = true →\n    ∀ (d : ℕ), lo ≤ d → d < lo + len → MinNbLib.rowOK w m dL dT stT nxT D outTab d = true",
+      "deps": [
+        "MinNbLib.rowOK",
+        "MinNbLib.rowsOK"
+      ]
+    },
+    {
+      "id": "MinNbLib.run",
+      "kind": "def",
+      "statement": "(w m : ℕ) → List (List ℕ) → {n : ℕ} → (Fin n → MinNbLib.Ltr w m) → ℕ",
+      "deps": [
+        "MinNbLib.Ltr",
+        "MinNbLib.enc",
+        "MinNbLib.nextD"
+      ]
+    },
+    {
+      "id": "MinNbLib.run_snoc",
+      "kind": "theorem",
+      "statement": "∀ {w m : ℕ} (nxT : List (List ℕ)) {n : ℕ} (B : Fin n → MinNbLib.Ltr w m) (x : MinNbLib.Ltr w m),\n  MinNbLib.run w m nxT (Fin.snoc B x) = MinNbLib.nextD nxT (MinNbLib.run w m nxT B) (MinNbLib.enc x)",
+      "deps": [
+        "MinNbLib.Ltr",
+        "MinNbLib.enc",
+        "MinNbLib.nextD",
+        "MinNbLib.run"
+      ]
+    },
+    {
+      "id": "MinNbLib.snoc_eq",
+      "kind": "theorem",
+      "statement": "∀ {w m n : ℕ} (W : Fin n → MinNbLib.Ltr w m) (x : MinNbLib.Ltr w m), Fin.snoc W x ⟨n, ⋯⟩ = x",
+      "deps": [
+        "MinNbLib.Ltr"
+      ]
+    },
+    {
+      "id": "MinNbLib.snoc_inj",
+      "kind": "theorem",
+      "statement": "∀ {w m n : ℕ} {B B' : Fin n → MinNbLib.Ltr w m} {b b' : MinNbLib.Ltr w m},\n  Fin.snoc B b = Fin.snoc B' b' → B = B' ∧ b = b'",
+      "deps": [
+        "MinNbLib.Ltr"
+      ]
+    },
+    {
+      "id": "MinNbLib.snoc_lt",
+      "kind": "theorem",
+      "statement": "∀ {w m n : ℕ} (W : Fin n → MinNbLib.Ltr w m) (x : MinNbLib.Ltr w m) (k : ℕ) (hk : k < n),\n  Fin.snoc W x ⟨k, ⋯⟩ = W ⟨k, hk⟩",
+      "deps": [
+        "MinNbLib.Ltr"
+      ]
+    },
+    {
+      "id": "MinNbLib.sortedSO",
+      "kind": "def",
+      "statement": "{w m : ℕ} → Bool → Bool → {n : ℕ} → (Fin n → MinNbLib.Ltr w m) → Option (MinNbLib.Ltr w m) → Prop",
+      "deps": [
+        "MinNbLib.Ltr",
+        "MinNbLib.sortedW"
+      ]
+    },
+    {
+      "id": "MinNbLib.sortedT",
+      "kind": "def",
+      "statement": "{w m : ℕ} → Bool → {n : ℕ} → (Fin w → Fin n → Fin (m + 1)) → Prop",
+      "deps": [
+        "MinNbLib.ordB"
+      ]
+    },
+    {
+      "id": "MinNbLib.sortedW",
+      "kind": "def",
+      "statement": "{w m : ℕ} → Bool → Bool → {n : ℕ} → (Fin n → MinNbLib.Ltr w m) → Prop",
+      "deps": [
+        "MinNbLib.Ltr",
+        "MinNbLib.ordB",
+        "MinNbLib.track"
+      ]
+    },
+    {
+      "id": "MinNbLib.sortedW_snoc",
+      "kind": "theorem",
+      "statement": "∀ {w m : ℕ} (dL dT : Bool) {n : ℕ} (W : Fin n → MinNbLib.Ltr w m) (x : MinNbLib.Ltr w m),\n  MinNbLib.sortedW dL dT (Fin.snoc W x) ↔\n    MinNbLib.sortedW dL dT W ∧\n      (∀ (y : MinNbLib.Ltr w m), MinNbLib.lastOpt W = some y → MinNbLib.rel dL (List.ofFn y) (List.ofFn x)) ∧\n        MinNbLib.okSt dT (MinNbLib.upd (MinNbLib.stW W) x)",
+      "deps": [
+        "MinNbLib.Ltr",
+        "MinNbLib.lastOpt",
+        "MinNbLib.okSt",
+        "MinNbLib.okSt_of_upd",
+        "MinNbLib.ordB",
+        "MinNbLib.ordB_iff",
+        "MinNbLib.ordB_track_iff",
+        "MinNbLib.rel",
+        "MinNbLib.snoc_eq",
+        "MinNbLib.snoc_lt",
+        "MinNbLib.sortedW",
+        "MinNbLib.stW",
+        "MinNbLib.stW_snoc",
+        "MinNbLib.track",
+        "MinNbLib.upd"
+      ]
+    },
+    {
+      "id": "MinNbLib.sortedW_zero",
+      "kind": "theorem",
+      "statement": "∀ {w m : ℕ} (dL dT : Bool) (W : Fin 0 → MinNbLib.Ltr w m), MinNbLib.sortedW dL dT W",
+      "deps": [
+        "MinNbLib.Ltr",
+        "MinNbLib.bad",
+        "MinNbLib.instDecidableRel",
+        "MinNbLib.okSt",
+        "MinNbLib.ordB",
+        "MinNbLib.ordB_iff",
+        "MinNbLib.ordB_track_iff",
+        "MinNbLib.rel",
+        "MinNbLib.sortedW",
+        "MinNbLib.stW",
+        "MinNbLib.stW_zero",
+        "MinNbLib.track"
+      ]
+    },
+    {
+      "id": "MinNbLib.stW",
+      "kind": "def",
+      "statement": "{w m n : ℕ} → (Fin n → MinNbLib.Ltr w m) → Fin w → Fin 3",
+      "deps": [
+        "MinNbLib.Ltr",
+        "MinNbLib.cmp3",
+        "MinNbLib.track"
+      ]
+    },
+    {
+      "id": "MinNbLib.stW_snoc",
+      "kind": "theorem",
+      "statement": "∀ {w m n : ℕ} (W : Fin n → MinNbLib.Ltr w m) (x : MinNbLib.Ltr w m),\n  MinNbLib.stW (Fin.snoc W x) = MinNbLib.upd (MinNbLib.stW W) x",
+      "deps": [
+        "MinNbLib.Ltr",
+        "MinNbLib.cmp3",
+        "MinNbLib.cmp3_concat",
+        "MinNbLib.stW",
+        "MinNbLib.track",
+        "MinNbLib.track_snoc",
+        "MinNbLib.upd"
+      ]
+    },
+    {
+      "id": "MinNbLib.stW_zero",
+      "kind": "theorem",
+      "statement": "∀ {w m : ℕ} (W : Fin 0 → MinNbLib.Ltr w m), MinNbLib.stW W = fun x => 1",
+      "deps": [
+        "MinNbLib.Ltr",
+        "MinNbLib.cmp3",
+        "MinNbLib.stW",
+        "MinNbLib.track"
+      ]
+    },
+    {
+      "id": "MinNbLib.stepOK",
+      "kind": "def",
+      "statement": "List (List ℕ) → ℕ → List (List ℕ) → ℕ → Bool",
+      "deps": [
+        "MinNbLib.stepV"
+      ]
+    },
+    {
+      "id": "MinNbLib.stepRel",
+      "kind": "def",
+      "statement": "{w m : ℕ} →\n  (nbL : ℕ → ℕ → ℕ → ℕ → Prop) →\n    [(a b c d : ℕ) → Decidable (nbL a b c d)] →\n      Bool → Bool → MinNbLib.Cfg w m → MinNbLib.Ltr w m → MinNbLib.Cfg w m → Prop",
+      "deps": [
+        "MinNbLib.Cfg",
+        "MinNbLib.Ltr",
+        "MinNbLib.guard",
+        "MinNbLib.out",
+        "MinNbLib.upd"
+      ]
+    },
+    {
+      "id": "MinNbLib.stepRel.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {w m : ℕ} (nbL nbL_1 : ℕ → ℕ → ℕ → ℕ → Prop),\n  nbL = nbL_1 →\n    ∀ {inst : (a b c d : ℕ) → Decidable (nbL a b c d)} [inst_1 : (a b c d : ℕ) → Decidable (nbL_1 a b c d)]\n      (dL dL_1 : Bool),\n      dL = dL_1 →\n        ∀ (dT dT_1 : Bool),\n          dT = dT_1 →\n            ∀ (c c_1 : MinNbLib.Cfg w m),\n              c = c_1 →\n                ∀ (b b_1 : MinNbLib.Ltr w m),\n                  b = b_1 →\n                    ∀ (c' c'_1 : MinNbLib.Cfg w m),\n                      c' = c'_1 → MinNbLib.stepRel nbL dL dT c b c' = MinNbLib.stepRel nbL_1 dL_1 dT_1 c_1 b_1 c'_1",
+      "deps": [
+        "MinNbLib.Cfg",
+        "MinNbLib.Ltr",
+        "MinNbLib.stepRel"
+      ]
+    },
+    {
+      "id": "MinNbLib.stepV",
+      "kind": "def",
+      "statement": "List (List ℕ) → ℕ → List ℕ → List ℕ",
+      "deps": []
+    },
+    {
+      "id": "MinNbLib.stepV_getD",
+      "kind": "theorem",
+      "statement": "∀ {w m : ℕ} {nxT : List (List ℕ)} {D : ℕ},\n  nxT.length = D →\n    (∀ r ∈ nxT, r.length = (m + 1) ^ w) →\n      ∀ (v : List ℕ),\n        v.length = D →\n          ∀ d' < D,\n            (MinNbLib.stepV nxT D v).getD d' 0 =\n              ∑ d ∈ Finset.range D,\n                ∑ b ∈ Finset.range ((m + 1) ^ w), if MinNbLib.nextD nxT d b = d' then v.getD d 0 else 0",
+      "deps": [
+        "MinNbLib.count_eq_sum",
+        "MinNbLib.getD_map_range",
+        "MinNbLib.nextD",
+        "MinNbLib.stepV",
+        "MinNbLib.sum_zip_getD"
+      ]
+    },
+    {
+      "id": "MinNbLib.succC",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Bool → Bool → List (List (List ℕ)) → ℕ → ℕ → List ℕ",
+      "deps": [
+        "MinNbLib.KO",
+        "MinNbLib.dec",
+        "MinNbLib.decS",
+        "MinNbLib.encS",
+        "MinNbLib.guardB",
+        "MinNbLib.mkC",
+        "MinNbLib.outL",
+        "MinNbLib.upd"
+      ]
+    },
+    {
+      "id": "MinNbLib.succC_spec",
+      "kind": "theorem",
+      "statement": "∀ {w m : ℕ} (nbL : ℕ → ℕ → ℕ → ℕ → Prop) [inst : (a b c d : ℕ) → Decidable (nbL a b c d)] (dL dT : Bool)\n  {outTab : List (List (List ℕ))},\n  (∀ l < MinNbLib.KO w m,\n      ∀ x < (m + 1) ^ w,\n        ∀ q < MinNbLib.KO w m,\n          MinNbLib.outL outTab l x q =\n            MinNbLib.enc (MinNbLib.out nbL (MinNbLib.decO l) (MinNbLib.dec x) (MinNbLib.decO q))) →\n    ∀ (c b : ℕ),\n      b < (m + 1) ^ w →\n        ∀ (c' : MinNbLib.Cfg w m),\n          MinNbLib.stepRel nbL dL dT (MinNbLib.decC c) (MinNbLib.dec b) c' ↔\n            ∃ c₂ ∈ MinNbLib.succC w m dL dT outTab c b, MinNbLib.decC c₂ = c'",
+      "deps": [
+        "MinNbLib.Cfg",
+        "MinNbLib.KO",
+        "MinNbLib.Ltr",
+        "MinNbLib.dec",
+        "MinNbLib.decC",
+        "MinNbLib.decC_mkC",
+        "MinNbLib.decO",
+        "MinNbLib.decO_encO",
+        "MinNbLib.decS",
+        "MinNbLib.decS_encS",
+        "MinNbLib.dec_enc",
+        "MinNbLib.enc",
+        "MinNbLib.encO",
+        "MinNbLib.encO_lt",
+        "MinNbLib.encS",
+        "MinNbLib.enc_dec",
+        "MinNbLib.guard",
+        "MinNbLib.guardB",
+        "MinNbLib.guardB_iff",
+        "MinNbLib.mkC",
+        "MinNbLib.out",
+        "MinNbLib.outL",
+        "MinNbLib.stepRel",
+        "MinNbLib.succC",
+        "MinNbLib.upd"
+      ]
+    },
+    {
+      "id": "MinNbLib.sum_enc",
+      "kind": "theorem",
+      "statement": "∀ {w m : ℕ} (g : ℕ → ℕ), ∑ x, g (MinNbLib.enc x) = ∑ b ∈ Finset.range ((m + 1) ^ w), g b",
+      "deps": [
+        "MinNbLib.Ltr",
+        "MinNbLib.enc",
+        "MinNbLib.enc_eq"
+      ]
+    },
+    {
+      "id": "MinNbLib.sum_zip_getD",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} (f : α → ℕ → ℕ) (da : α) (l1 : List α) (l2 : List ℕ),\n  l1.length = l2.length →\n    (List.map (fun p => f p.1 p.2) (l1.zip l2)).sum = ∑ i ∈ Finset.range l1.length, f (l1.getD i da) (l2.getD i 0)",
+      "deps": []
+    },
+    {
+      "id": "MinNbLib.tau",
+      "kind": "def",
+      "statement": "{w m n : ℕ} → (Fin w → Fin n → Fin (m + 1)) → Fin n → MinNbLib.Ltr w m",
+      "deps": [
+        "MinNbLib.Ltr"
+      ]
+    },
+    {
+      "id": "MinNbLib.tau_inj",
+      "kind": "theorem",
+      "statement": "∀ {w m n : ℕ}, Function.Injective MinNbLib.tau",
+      "deps": [
+        "MinNbLib.Ltr",
+        "MinNbLib.tau"
+      ]
+    },
+    {
+      "id": "MinNbLib.testBit_maskOf",
+      "kind": "theorem",
+      "statement": "∀ (L : List ℕ) (j : ℕ), (MinNbLib.maskOf L).testBit j = true ↔ j ∈ L",
+      "deps": [
+        "MinNbLib.maskOf"
+      ]
+    },
+    {
+      "id": "MinNbLib.toFinset_map_of_mask",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} [inst : DecidableEq α] (f : ℕ → α) {L₁ L₂ : List ℕ},\n  MinNbLib.maskOf L₁ = MinNbLib.maskOf L₂ → (List.map f L₁).toFinset = (List.map f L₂).toFinset",
+      "deps": [
+        "MinNbLib.maskOf",
+        "MinNbLib.mem_iff_of_mask"
+      ]
+    },
+    {
+      "id": "MinNbLib.track",
+      "kind": "def",
+      "statement": "{w m n : ℕ} → (Fin n → MinNbLib.Ltr w m) → Fin w → List (Fin (m + 1))",
+      "deps": [
+        "MinNbLib.Ltr"
+      ]
+    },
+    {
+      "id": "MinNbLib.track_snoc",
+      "kind": "theorem",
+      "statement": "∀ {w m n : ℕ} (W : Fin n → MinNbLib.Ltr w m) (x : MinNbLib.Ltr w m) (s : Fin w),\n  MinNbLib.track (Fin.snoc W x) s = MinNbLib.track W s ++ [x s]",
+      "deps": [
+        "MinNbLib.Ltr",
+        "MinNbLib.track"
+      ]
+    },
+    {
+      "id": "MinNbLib.upd",
+      "kind": "def",
+      "statement": "{w m : ℕ} → (Fin w → Fin 3) → MinNbLib.Ltr w m → Fin w → Fin 3",
+      "deps": [
+        "MinNbLib.Ltr",
+        "MinNbLib.cmp3"
+      ]
+    },
+    {
+      "id": "MinNbLib.val",
+      "kind": "def",
+      "statement": "{w m : ℕ} → Option (MinNbLib.Ltr w m) → Fin w → Fin (m + 1)",
+      "deps": [
+        "MinNbLib.Ltr"
+      ]
+    },
+    {
+      "id": "MinNbLib.valsOf",
+      "kind": "def",
+      "statement": "ℕ → ℕ → List (List ℕ) → ℕ → List (List ℕ) → ℕ → ℕ",
+      "deps": [
+        "MinNbLib.accB"
+      ]
+    },
+    {
+      "id": "MinNbLib.vec_spec",
+      "kind": "theorem",
+      "statement": "∀ {w m : ℕ} {nbL : ℕ → ℕ → ℕ → ℕ → Prop} [inst : (a b c d : ℕ) → Decidable (nbL a b c d)] {dL dT : Bool}\n  {stT nxT : List (List ℕ)} {D : ℕ} {outTab : List (List (List ℕ))},\n  MinNbLib.checkT w m nbL dL dT stT nxT D outTab = true →\n    ∀ (vecT : List (List ℕ)),\n      MinNbLib.checkV w m nxT D vecT = true →\n        ∀ k < vecT.length, ∀ d < D, (vecT.getD k []).getD d 0 = MinNbLib.NC w m nxT k d",
+      "deps": [
+        "MinNbLib.NC",
+        "MinNbLib.NC_succ",
+        "MinNbLib.NC_zero",
+        "MinNbLib.checkT",
+        "MinNbLib.checkV",
+        "MinNbLib.getD_map_range",
+        "MinNbLib.nextD",
+        "MinNbLib.stepV",
+        "MinNbLib.stepV_getD"
+      ]
+    },
+    {
+      "id": "MinNbLib.δ",
+      "kind": "def",
+      "statement": "{w m : ℕ} →\n  (nbL : ℕ → ℕ → ℕ → ℕ → Prop) →\n    [(a b c d : ℕ) → Decidable (nbL a b c d)] →\n      Bool → Bool → MinNbLib.Ltr w m → Finset (MinNbLib.Cfg w m) → Finset (MinNbLib.Cfg w m)",
+      "deps": [
+        "MinNbLib.Cfg",
+        "MinNbLib.Ltr",
+        "MinNbLib.stepRel"
+      ]
+    },
+    {
+      "id": "MinNbLib.δ_code",
+      "kind": "theorem",
+      "statement": "∀ {w m : ℕ} (nbL : ℕ → ℕ → ℕ → ℕ → Prop) [inst : (a b c d : ℕ) → Decidable (nbL a b c d)] (dL dT : Bool)\n  {outTab : List (List (List ℕ))},\n  (∀ l < MinNbLib.KO w m,\n      ∀ x < (m + 1) ^ w,\n        ∀ q < MinNbLib.KO w m,\n          MinNbLib.outL outTab l x q =\n            MinNbLib.enc (MinNbLib.out nbL (MinNbLib.decO l) (MinNbLib.dec x) (MinNbLib.decO q))) →\n    ∀ (L : List ℕ),\n      ∀ b < (m + 1) ^ w,\n        MinNbLib.δ nbL dL dT (MinNbLib.dec b) (List.map (fun c => MinNbLib.decC c) L).toFinset =\n          (List.map (fun c => MinNbLib.decC c) (List.flatMap (fun c => MinNbLib.succC w m dL dT outTab c b) L)).toFinset",
+      "deps": [
+        "MinNbLib.Cfg",
+        "MinNbLib.KO",
+        "MinNbLib.Ltr",
+        "MinNbLib.dec",
+        "MinNbLib.decC",
+        "MinNbLib.decO",
+        "MinNbLib.enc",
+        "MinNbLib.out",
+        "MinNbLib.outL",
+        "MinNbLib.stepRel",
+        "MinNbLib.succC",
+        "MinNbLib.succC_spec",
+        "MinNbLib.δ"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a219700.a_eq",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.S_oeis_a219700.a n = MinNbLib.AC 4 1 OMA.S_oeis_a219700.nb true true n",
+      "deps": [
+        "MinNbLib.AC",
+        "MinNbLib.Fmin",
+        "MinNbLib.Ltr",
+        "MinNbLib.instDecidableSortedW",
+        "MinNbLib.ordB",
+        "MinNbLib.sortedW",
+        "MinNbLib.track"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a219700.gf",
+      "kind": "theorem",
+      "statement": "(PowerSeries.mk fun n => if n = 0 then 0 else ↑(OMA.S_oeis_a219700.a n)) * (1 - PowerSeries.X) ^ 9 =\n  PowerSeries.X *\n    (4 - 29 * PowerSeries.X + 106 * PowerSeries.X ^ 2 - 245 * PowerSeries.X ^ 3 + 398 * PowerSeries.X ^ 4 -\n                    466 * PowerSeries.X ^ 5 +\n                  391 * PowerSeries.X ^ 6 -\n                230 * PowerSeries.X ^ 7 +\n              106 * PowerSeries.X ^ 8 -\n            52 * PowerSeries.X ^ 9 +\n          23 * PowerSeries.X ^ 10 -\n        2 * PowerSeries.X ^ 11 -\n      2 * PowerSeries.X ^ 12)",
+      "deps": [
+        "MinNbLib.gf_main",
+        "OMA.P_oeis_a219700.hrec",
+        "OMA.P_oeis_a219700.hsmall"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a219700.hL",
+      "kind": "theorem",
+      "statement": "MinNbLib.checkLive 4 1 OMA.P_oeis_a219700.stT OMA.P_oeis_a219700.nxT 150 = true",
+      "deps": [
+        "MinNbLib.checkLive",
+        "OMA.P_oeis_a219700.nxT",
+        "OMA.P_oeis_a219700.stT"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a219700.hO0",
+      "kind": "theorem",
+      "statement": "(List.range' 0 17).all (MinNbLib.outRowOK 4 1 OMA.S_oeis_a219700.nb OMA.P_oeis_a219700.outTab) = true",
+      "deps": [
+        "MinNbLib.outRowOK",
+        "OMA.P_oeis_a219700.outTab"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a219700.hR0",
+      "kind": "theorem",
+      "statement": "MinNbLib.rowsOK 4 1 true true OMA.P_oeis_a219700.stT OMA.P_oeis_a219700.nxT 150 OMA.P_oeis_a219700.outTab 0 78 = true",
+      "deps": [
+        "MinNbLib.rowsOK",
+        "OMA.P_oeis_a219700.nxT",
+        "OMA.P_oeis_a219700.outTab",
+        "OMA.P_oeis_a219700.stT"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a219700.hR1",
+      "kind": "theorem",
+      "statement": "MinNbLib.rowsOK 4 1 true true OMA.P_oeis_a219700.stT OMA.P_oeis_a219700.nxT 150 OMA.P_oeis_a219700.outTab 78 50 = true",
+      "deps": [
+        "MinNbLib.rowsOK",
+        "OMA.P_oeis_a219700.nxT",
+        "OMA.P_oeis_a219700.outTab",
+        "OMA.P_oeis_a219700.stT"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a219700.hR2",
+      "kind": "theorem",
+      "statement": "MinNbLib.rowsOK 4 1 true true OMA.P_oeis_a219700.stT OMA.P_oeis_a219700.nxT 150 OMA.P_oeis_a219700.outTab 128 22 = true",
+      "deps": [
+        "MinNbLib.rowsOK",
+        "OMA.P_oeis_a219700.nxT",
+        "OMA.P_oeis_a219700.outTab",
+        "OMA.P_oeis_a219700.stT"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a219700.hS0",
+      "kind": "theorem",
+      "statement": "(List.range' 0 5).all (MinNbLib.stepOK OMA.P_oeis_a219700.nxT 150 OMA.P_oeis_a219700.vecT) = true",
+      "deps": [
+        "MinNbLib.stepOK",
+        "OMA.P_oeis_a219700.nxT",
+        "OMA.P_oeis_a219700.vecT"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a219700.hS1",
+      "kind": "theorem",
+      "statement": "(List.range' 5 5).all (MinNbLib.stepOK OMA.P_oeis_a219700.nxT 150 OMA.P_oeis_a219700.vecT) = true",
+      "deps": [
+        "MinNbLib.stepOK",
+        "OMA.P_oeis_a219700.nxT",
+        "OMA.P_oeis_a219700.vecT"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a219700.hS2",
+      "kind": "theorem",
+      "statement": "(List.range' 10 5).all (MinNbLib.stepOK OMA.P_oeis_a219700.nxT 150 OMA.P_oeis_a219700.vecT) = true",
+      "deps": [
+        "MinNbLib.stepOK",
+        "OMA.P_oeis_a219700.nxT",
+        "OMA.P_oeis_a219700.vecT"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a219700.hS3",
+      "kind": "theorem",
+      "statement": "(List.range' 15 3).all (MinNbLib.stepOK OMA.P_oeis_a219700.nxT 150 OMA.P_oeis_a219700.vecT) = true",
+      "deps": [
+        "MinNbLib.stepOK",
+        "OMA.P_oeis_a219700.nxT",
+        "OMA.P_oeis_a219700.vecT"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a219700.hT",
+      "kind": "theorem",
+      "statement": "MinNbLib.checkT 4 1 OMA.S_oeis_a219700.nb true true OMA.P_oeis_a219700.stT OMA.P_oeis_a219700.nxT 150\n    OMA.P_oeis_a219700.outTab =\n  true",
+      "deps": [
+        "MinNbLib.KO",
+        "MinNbLib.all_range'_spec",
+        "MinNbLib.checkT",
+        "MinNbLib.checkT_of",
+        "MinNbLib.outRowOK",
+        "MinNbLib.rowOK",
+        "MinNbLib.rowsOK_spec",
+        "OMA.P_oeis_a219700.hO0",
+        "OMA.P_oeis_a219700.hR0",
+        "OMA.P_oeis_a219700.hR1",
+        "OMA.P_oeis_a219700.hR2",
+        "OMA.P_oeis_a219700.hT0",
+        "OMA.P_oeis_a219700.nxT",
+        "OMA.P_oeis_a219700.outTab",
+        "OMA.P_oeis_a219700.stT"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a219700.hT0",
+      "kind": "theorem",
+      "statement": "(MinNbLib.maskOf (MinNbLib.initC 4 1 true) == MinNbLib.maskOf (OMA.P_oeis_a219700.stT.getD 0 []) && decide (0 < 150)) =\n  true",
+      "deps": [
+        "MinNbLib.initC",
+        "MinNbLib.maskOf",
+        "OMA.P_oeis_a219700.stT"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a219700.hU",
+      "kind": "theorem",
+      "statement": "MinNbLib.checkU OMA.P_oeis_a219700.stT 150 OMA.P_oeis_a219700.vecT 9 8 = true",
+      "deps": [
+        "MinNbLib.checkU",
+        "OMA.P_oeis_a219700.stT",
+        "OMA.P_oeis_a219700.vecT"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a219700.hV",
+      "kind": "theorem",
+      "statement": "MinNbLib.checkV 4 1 OMA.P_oeis_a219700.nxT 150 OMA.P_oeis_a219700.vecT = true",
+      "deps": [
+        "MinNbLib.all_range'_spec",
+        "MinNbLib.checkV",
+        "MinNbLib.checkV_of",
+        "MinNbLib.stepOK",
+        "OMA.P_oeis_a219700.hS0",
+        "OMA.P_oeis_a219700.hS1",
+        "OMA.P_oeis_a219700.hS2",
+        "OMA.P_oeis_a219700.hS3",
+        "OMA.P_oeis_a219700.hV0",
+        "OMA.P_oeis_a219700.hVL",
+        "OMA.P_oeis_a219700.nxT",
+        "OMA.P_oeis_a219700.vecT"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a219700.hV0",
+      "kind": "theorem",
+      "statement": "(OMA.P_oeis_a219700.vecT.getD 0 [] == List.map (fun d => if d = 0 then 1 else 0) (List.range 150)) = true",
+      "deps": [
+        "OMA.P_oeis_a219700.vecT"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a219700.hVL",
+      "kind": "theorem",
+      "statement": "MinNbLib.checkLen 4 1 OMA.P_oeis_a219700.nxT 150 OMA.P_oeis_a219700.vecT = true",
+      "deps": [
+        "MinNbLib.checkLen",
+        "OMA.P_oeis_a219700.nxT",
+        "OMA.P_oeis_a219700.vecT"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a219700.hnb",
+      "kind": "theorem",
+      "statement": "∀ (t s t' s' : ℕ),\n  OMA.S_oeis_a219700.nb t s t' s' ↔\n    t' + 1 = t ∧ OMA.S_oeis_a219700.nb 1 s 0 s' ∨\n      t' = t ∧ OMA.S_oeis_a219700.nb 1 s 1 s' ∨ t' = t + 1 ∧ OMA.S_oeis_a219700.nb 1 s 2 s'",
+      "deps": []
+    },
+    {
+      "id": "OMA.P_oeis_a219700.hrec",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), 8 ≤ n → ∑ i ∈ Finset.range (9 + 1), (-1) ^ i * ↑(Nat.choose 9 i) * ↑(OMA.S_oeis_a219700.a (n + 9 - i)) = 0",
+      "deps": [
+        "MinNbLib.AC",
+        "MinNbLib.rec_tables",
+        "OMA.P_oeis_a219700.a_eq",
+        "OMA.P_oeis_a219700.hL",
+        "OMA.P_oeis_a219700.hT",
+        "OMA.P_oeis_a219700.hU",
+        "OMA.P_oeis_a219700.hV",
+        "OMA.P_oeis_a219700.hnb",
+        "OMA.P_oeis_a219700.nxT",
+        "OMA.P_oeis_a219700.outTab",
+        "OMA.P_oeis_a219700.stT",
+        "OMA.P_oeis_a219700.vecT"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a219700.hsmall",
+      "kind": "theorem",
+      "statement": "∀ k < 17,\n  (∑ i ∈ Finset.range (9 + 1),\n      if i ≤ k then (-1) ^ i * ↑(Nat.choose 9 i) * if k - i = 0 then 0 else ↑(OMA.S_oeis_a219700.a (k - i)) else 0) =\n    [0, 4, -29, 106, -245, 398, -466, 391, -230, 106, -52, 23, -2, -2].getD k 0",
+      "deps": [
+        "OMA.P_oeis_a219700.v1",
+        "OMA.P_oeis_a219700.v10",
+        "OMA.P_oeis_a219700.v11",
+        "OMA.P_oeis_a219700.v12",
+        "OMA.P_oeis_a219700.v13",
+        "OMA.P_oeis_a219700.v14",
+        "OMA.P_oeis_a219700.v15",
+        "OMA.P_oeis_a219700.v16",
+        "OMA.P_oeis_a219700.v2",
+        "OMA.P_oeis_a219700.v3",
+        "OMA.P_oeis_a219700.v4",
+        "OMA.P_oeis_a219700.v5",
+        "OMA.P_oeis_a219700.v6",
+        "OMA.P_oeis_a219700.v7",
+        "OMA.P_oeis_a219700.v8",
+        "OMA.P_oeis_a219700.v9"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a219700.nxT",
+      "kind": "def",
+      "statement": "List (List ℕ)",
+      "deps": []
+    },
+    {
+      "id": "OMA.P_oeis_a219700.outTab",
+      "kind": "def",
+      "statement": "List (List (List ℕ))",
+      "deps": []
+    },
+    {
+      "id": "OMA.P_oeis_a219700.stT",
+      "kind": "def",
+      "statement": "List (List ℕ)",
+      "deps": []
+    },
+    {
+      "id": "OMA.P_oeis_a219700.v0",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a219700.a 0 = 1",
+      "deps": [
+        "MinNbLib.AC",
+        "MinNbLib.AC_vals",
+        "MinNbLib.valsOf",
+        "OMA.P_oeis_a219700.a_eq",
+        "OMA.P_oeis_a219700.hT",
+        "OMA.P_oeis_a219700.hV",
+        "OMA.P_oeis_a219700.hnb",
+        "OMA.P_oeis_a219700.nxT",
+        "OMA.P_oeis_a219700.outTab",
+        "OMA.P_oeis_a219700.stT",
+        "OMA.P_oeis_a219700.vecT"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a219700.v1",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a219700.a 1 = 4",
+      "deps": [
+        "MinNbLib.AC",
+        "MinNbLib.AC_vals",
+        "MinNbLib.valsOf",
+        "OMA.P_oeis_a219700.a_eq",
+        "OMA.P_oeis_a219700.hT",
+        "OMA.P_oeis_a219700.hV",
+        "OMA.P_oeis_a219700.hnb",
+        "OMA.P_oeis_a219700.nxT",
+        "OMA.P_oeis_a219700.outTab",
+        "OMA.P_oeis_a219700.stT",
+        "OMA.P_oeis_a219700.vecT"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a219700.v10",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a219700.a 10 = 7008",
+      "deps": [
+        "MinNbLib.AC",
+        "MinNbLib.AC_vals",
+        "MinNbLib.valsOf",
+        "OMA.P_oeis_a219700.a_eq",
+        "OMA.P_oeis_a219700.hT",
+        "OMA.P_oeis_a219700.hV",
+        "OMA.P_oeis_a219700.hnb",
+        "OMA.P_oeis_a219700.nxT",
+        "OMA.P_oeis_a219700.outTab",
+        "OMA.P_oeis_a219700.stT",
+        "OMA.P_oeis_a219700.vecT"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a219700.v11",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a219700.a 11 = 13059",
+      "deps": [
+        "MinNbLib.AC",
+        "MinNbLib.AC_vals",
+        "MinNbLib.valsOf",
+        "OMA.P_oeis_a219700.a_eq",
+        "OMA.P_oeis_a219700.hT",
+        "OMA.P_oeis_a219700.hV",
+        "OMA.P_oeis_a219700.hnb",
+        "OMA.P_oeis_a219700.nxT",
+        "OMA.P_oeis_a219700.outTab",
+        "OMA.P_oeis_a219700.stT",
+        "OMA.P_oeis_a219700.vecT"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a219700.v12",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a219700.a 12 = 23510",
+      "deps": [
+        "MinNbLib.AC",
+        "MinNbLib.AC_vals",
+        "MinNbLib.valsOf",
+        "OMA.P_oeis_a219700.a_eq",
+        "OMA.P_oeis_a219700.hT",
+        "OMA.P_oeis_a219700.hV",
+        "OMA.P_oeis_a219700.hnb",
+        "OMA.P_oeis_a219700.nxT",
+        "OMA.P_oeis_a219700.outTab",
+        "OMA.P_oeis_a219700.stT",
+        "OMA.P_oeis_a219700.vecT"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a219700.v13",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a219700.a 13 = 41018",
+      "deps": [
+        "MinNbLib.AC",
+        "MinNbLib.AC_vals",
+        "MinNbLib.valsOf",
+        "OMA.P_oeis_a219700.a_eq",
+        "OMA.P_oeis_a219700.hT",
+        "OMA.P_oeis_a219700.hV",
+        "OMA.P_oeis_a219700.hnb",
+        "OMA.P_oeis_a219700.nxT",
+        "OMA.P_oeis_a219700.outTab",
+        "OMA.P_oeis_a219700.stT",
+        "OMA.P_oeis_a219700.vecT"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a219700.v14",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a219700.a 14 = 69536",
+      "deps": [
+        "MinNbLib.AC",
+        "MinNbLib.AC_vals",
+        "MinNbLib.valsOf",
+        "OMA.P_oeis_a219700.a_eq",
+        "OMA.P_oeis_a219700.hT",
+        "OMA.P_oeis_a219700.hV",
+        "OMA.P_oeis_a219700.hnb",
+        "OMA.P_oeis_a219700.nxT",
+        "OMA.P_oeis_a219700.outTab",
+        "OMA.P_oeis_a219700.stT",
+        "OMA.P_oeis_a219700.vecT"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a219700.v15",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a219700.a 15 = 114803",
+      "deps": [
+        "MinNbLib.AC",
+        "MinNbLib.AC_vals",
+        "MinNbLib.valsOf",
+        "OMA.P_oeis_a219700.a_eq",
+        "OMA.P_oeis_a219700.hT",
+        "OMA.P_oeis_a219700.hV",
+        "OMA.P_oeis_a219700.hnb",
+        "OMA.P_oeis_a219700.nxT",
+        "OMA.P_oeis_a219700.outTab",
+        "OMA.P_oeis_a219700.stT",
+        "OMA.P_oeis_a219700.vecT"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a219700.v16",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a219700.a 16 = 184969",
+      "deps": [
+        "MinNbLib.AC",
+        "MinNbLib.AC_vals",
+        "MinNbLib.valsOf",
+        "OMA.P_oeis_a219700.a_eq",
+        "OMA.P_oeis_a219700.hT",
+        "OMA.P_oeis_a219700.hV",
+        "OMA.P_oeis_a219700.hnb",
+        "OMA.P_oeis_a219700.nxT",
+        "OMA.P_oeis_a219700.outTab",
+        "OMA.P_oeis_a219700.stT",
+        "OMA.P_oeis_a219700.vecT"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a219700.v17",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a219700.a 17 = 291379",
+      "deps": [
+        "MinNbLib.AC",
+        "MinNbLib.AC_vals",
+        "MinNbLib.valsOf",
+        "OMA.P_oeis_a219700.a_eq",
+        "OMA.P_oeis_a219700.hT",
+        "OMA.P_oeis_a219700.hV",
+        "OMA.P_oeis_a219700.hnb",
+        "OMA.P_oeis_a219700.nxT",
+        "OMA.P_oeis_a219700.outTab",
+        "OMA.P_oeis_a219700.stT",
+        "OMA.P_oeis_a219700.vecT"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a219700.v18",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a219700.a 18 = 449542",
+      "deps": [
+        "MinNbLib.AC",
+        "MinNbLib.AC_vals",
+        "MinNbLib.valsOf",
+        "OMA.P_oeis_a219700.a_eq",
+        "OMA.P_oeis_a219700.hT",
+        "OMA.P_oeis_a219700.hV",
+        "OMA.P_oeis_a219700.hnb",
+        "OMA.P_oeis_a219700.nxT",
+        "OMA.P_oeis_a219700.outTab",
+        "OMA.P_oeis_a219700.stT",
+        "OMA.P_oeis_a219700.vecT"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a219700.v2",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a219700.a 2 = 7",
+      "deps": [
+        "MinNbLib.AC",
+        "MinNbLib.AC_vals",
+        "MinNbLib.valsOf",
+        "OMA.P_oeis_a219700.a_eq",
+        "OMA.P_oeis_a219700.hT",
+        "OMA.P_oeis_a219700.hV",
+        "OMA.P_oeis_a219700.hnb",
+        "OMA.P_oeis_a219700.nxT",
+        "OMA.P_oeis_a219700.outTab",
+        "OMA.P_oeis_a219700.stT",
+        "OMA.P_oeis_a219700.vecT"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a219700.v3",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a219700.a 3 = 25",
+      "deps": [
+        "MinNbLib.AC",
+        "MinNbLib.AC_vals",
+        "MinNbLib.valsOf",
+        "OMA.P_oeis_a219700.a_eq",
+        "OMA.P_oeis_a219700.hT",
+        "OMA.P_oeis_a219700.hV",
+        "OMA.P_oeis_a219700.hnb",
+        "OMA.P_oeis_a219700.nxT",
+        "OMA.P_oeis_a219700.outTab",
+        "OMA.P_oeis_a219700.stT",
+        "OMA.P_oeis_a219700.vecT"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a219700.v4",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a219700.a 4 = 64",
+      "deps": [
+        "MinNbLib.AC",
+        "MinNbLib.AC_vals",
+        "MinNbLib.valsOf",
+        "OMA.P_oeis_a219700.a_eq",
+        "OMA.P_oeis_a219700.hT",
+        "OMA.P_oeis_a219700.hV",
+        "OMA.P_oeis_a219700.hnb",
+        "OMA.P_oeis_a219700.nxT",
+        "OMA.P_oeis_a219700.outTab",
+        "OMA.P_oeis_a219700.stT",
+        "OMA.P_oeis_a219700.vecT"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a219700.v5",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a219700.a 5 = 158",
+      "deps": [
+        "MinNbLib.AC",
+        "MinNbLib.AC_vals",
+        "MinNbLib.valsOf",
+        "OMA.P_oeis_a219700.a_eq",
+        "OMA.P_oeis_a219700.hT",
+        "OMA.P_oeis_a219700.hV",
+        "OMA.P_oeis_a219700.hnb",
+        "OMA.P_oeis_a219700.nxT",
+        "OMA.P_oeis_a219700.outTab",
+        "OMA.P_oeis_a219700.stT",
+        "OMA.P_oeis_a219700.vecT"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a219700.v6",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a219700.a 6 = 374",
+      "deps": [
+        "MinNbLib.AC",
+        "MinNbLib.AC_vals",
+        "MinNbLib.valsOf",
+        "OMA.P_oeis_a219700.a_eq",
+        "OMA.P_oeis_a219700.hT",
+        "OMA.P_oeis_a219700.hV",
+        "OMA.P_oeis_a219700.hnb",
+        "OMA.P_oeis_a219700.nxT",
+        "OMA.P_oeis_a219700.outTab",
+        "OMA.P_oeis_a219700.stT",
+        "OMA.P_oeis_a219700.vecT"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a219700.v7",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a219700.a 7 = 841",
+      "deps": [
+        "MinNbLib.AC",
+        "MinNbLib.AC_vals",
+        "MinNbLib.valsOf",
+        "OMA.P_oeis_a219700.a_eq",
+        "OMA.P_oeis_a219700.hT",
+        "OMA.P_oeis_a219700.hV",
+        "OMA.P_oeis_a219700.hnb",
+        "OMA.P_oeis_a219700.nxT",
+        "OMA.P_oeis_a219700.outTab",
+        "OMA.P_oeis_a219700.stT",
+        "OMA.P_oeis_a219700.vecT"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a219700.v8",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a219700.a 8 = 1789",
+      "deps": [
+        "MinNbLib.AC",
+        "MinNbLib.AC_vals",
+        "MinNbLib.valsOf",
+        "OMA.P_oeis_a219700.a_eq",
+        "OMA.P_oeis_a219700.hT",
+        "OMA.P_oeis_a219700.hV",
+        "OMA.P_oeis_a219700.hnb",
+        "OMA.P_oeis_a219700.nxT",
+        "OMA.P_oeis_a219700.outTab",
+        "OMA.P_oeis_a219700.stT",
+        "OMA.P_oeis_a219700.vecT"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a219700.v9",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a219700.a 9 = 3619",
+      "deps": [
+        "MinNbLib.AC",
+        "MinNbLib.AC_vals",
+        "MinNbLib.valsOf",
+        "OMA.P_oeis_a219700.a_eq",
+        "OMA.P_oeis_a219700.hT",
+        "OMA.P_oeis_a219700.hV",
+        "OMA.P_oeis_a219700.hnb",
+        "OMA.P_oeis_a219700.nxT",
+        "OMA.P_oeis_a219700.outTab",
+        "OMA.P_oeis_a219700.stT",
+        "OMA.P_oeis_a219700.vecT"
+      ]
+    },
+    {
+      "id": "OMA.P_oeis_a219700.vecT",
+      "kind": "def",
+      "statement": "List (List ℕ)",
+      "deps": []
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "(PowerSeries.mk fun n => if n = 0 then 0 else ↑(OMA.S_oeis_a219700.a n)) * (1 - PowerSeries.X) ^ 9 =\n    PowerSeries.X *\n      (4 - 29 * PowerSeries.X + 106 * PowerSeries.X ^ 2 - 245 * PowerSeries.X ^ 3 + 398 * PowerSeries.X ^ 4 -\n                      466 * PowerSeries.X ^ 5 +\n                    391 * PowerSeries.X ^ 6 -\n                  230 * PowerSeries.X ^ 7 +\n                106 * PowerSeries.X ^ 8 -\n              52 * PowerSeries.X ^ 9 +\n            23 * PowerSeries.X ^ 10 -\n          2 * PowerSeries.X ^ 11 -\n        2 * PowerSeries.X ^ 12) ∧\n  ∀ (n : ℕ),\n    13 < n →\n      ↑(OMA.S_oeis_a219700.a n) =\n        9 * ↑(OMA.S_oeis_a219700.a (n - 1)) - 36 * ↑(OMA.S_oeis_a219700.a (n - 2)) +\n                      84 * ↑(OMA.S_oeis_a219700.a (n - 3)) -\n                    126 * ↑(OMA.S_oeis_a219700.a (n - 4)) +\n                  126 * ↑(OMA.S_oeis_a219700.a (n - 5)) -\n                84 * ↑(OMA.S_oeis_a219700.a (n - 6)) +\n              36 * ↑(OMA.S_oeis_a219700.a (n - 7)) -\n            9 * ↑(OMA.S_oeis_a219700.a (n - 8)) +\n          ↑(OMA.S_oeis_a219700.a (n - 9))",
+      "deps": [
+        "OMA.P_oeis_a219700.gf",
+        "OMA.P_oeis_a219700.hrec",
+        "OMA.P_oeis_a219700.v10",
+        "OMA.P_oeis_a219700.v11",
+        "OMA.P_oeis_a219700.v12",
+        "OMA.P_oeis_a219700.v13",
+        "OMA.P_oeis_a219700.v14",
+        "OMA.P_oeis_a219700.v15",
+        "OMA.P_oeis_a219700.v16",
+        "OMA.P_oeis_a219700.v5",
+        "OMA.P_oeis_a219700.v6",
+        "OMA.P_oeis_a219700.v7",
+        "OMA.P_oeis_a219700.v8",
+        "OMA.P_oeis_a219700.v9"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommGroupWithOne.toAddCommMonoidWithOne",
+    "AddCommGroupWithOne.toAddGroupWithOne",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddCommMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.toSubNegMonoid",
+    "AddGroup.toSubtractionMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddGroupWithOne.toIntCast",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoid.toNSMul",
+    "AddMonoidWithOne",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Antitone",
+    "BEq",
+    "BEq.beq",
+    "BEq.rfl",
+    "Bool",
+    "Bool.and",
+    "Bool.and_eq_true",
+    "Bool.casesOn",
+    "Bool.ctorIdx",
+    "Bool.false",
+    "Bool.false_eq_true",
+    "Bool.not",
+    "Bool.not_eq_true'",
+    "Bool.or",
+    "Bool.or_eq_true",
+    "Bool.true",
+    "Bool.true_and",
+    "Bool.true_or",
+    "CharZero",
+    "Classical.or_iff_not_imp_left",
+    "Classical.propDecidable",
+    "CoheytingAlgebra.toGeneralizedCoheytingAlgebra",
+    "CoheytingAlgebra.toOrderTop",
+    "CommMagma.toMul",
+    "CommMonoid.toMonoid",
+    "CommRing.toNonAssocCommRing",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemiring.toSemiring",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "DFunLike.coe",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.casesOn",
+    "Decidable.decide",
+    "Decidable.decide.congr_simp",
+    "Decidable.iff_iff_and_or_not_and_not",
+    "Decidable.not_and_iff_not_or_not'",
+    "Decidable.of_not_not",
+    "DecidableEq",
+    "DecidablePred",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DistribMulActionSemiHomClass.toAddMonoidHomClass",
+    "DivisionRing.toRing",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.casesOn",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.mpr_prop",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.substr",
+    "Eq.symm",
+    "Eq.trans",
+    "Equiv",
+    "Equiv.apply_symm_apply",
+    "Equiv.instEquivLike",
+    "Equiv.sum_comp",
+    "Equiv.symm",
+    "Equiv.symm_apply_apply",
+    "EquivBEq.toReflBEq",
+    "EquivLike.toFunLike",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Fin",
+    "Fin.antitone_iff_succ_le",
+    "Fin.castLT",
+    "Fin.castSucc",
+    "Fin.decLe",
+    "Fin.elim0",
+    "Fin.ext",
+    "Fin.fintype",
+    "Fin.init",
+    "Fin.init_snoc",
+    "Fin.instCoheytingAlgebra",
+    "Fin.instCommMonoid",
+    "Fin.instInhabited",
+    "Fin.instLattice",
+    "Fin.instLinearOrder",
+    "Fin.instNeZeroHAddNatOfNat_mathlib_1",
+    "Fin.instNonUnitalCommRing",
+    "Fin.instOfNat",
+    "Fin.instPartialOrder",
+    "Fin.isEmpty'",
+    "Fin.isLt",
+    "Fin.last",
+    "Fin.lastCases",
+    "Fin.mk",
+    "Fin.mk.congr_simp",
+    "Fin.monotone_iff_le_succ",
+    "Fin.snoc",
+    "Fin.snoc._proof_1",
+    "Fin.snoc._proof_2",
+    "Fin.snocEquiv",
+    "Fin.snoc_castSucc",
+    "Fin.snoc_init_self",
+    "Fin.snoc_last",
+    "Fin.subsingleton_zero",
+    "Fin.succ",
+    "Fin.sum_univ_eq_sum_range",
+    "Fin.val",
+    "Finset",
+    "Finset.card",
+    "Finset.card_eq_sum_card_fiberwise",
+    "Finset.card_eq_zero",
+    "Finset.card_filter",
+    "Finset.card_image_of_injective",
+    "Finset.card_singleton",
+    "Finset.coe_range",
+    "Finset.decidableExistsAndFinsetCoe",
+    "Finset.decidableMem",
+    "Finset.ext",
+    "Finset.filter",
+    "Finset.filter_congr",
+    "Finset.filter_eq_empty_iff",
+    "Finset.filter_true_of_mem",
+    "Finset.image",
+    "Finset.image_image",
+    "Finset.inf",
+    "Finset.inf_le",
+    "Finset.instEmptyCollection",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.le_inf",
+    "Finset.mem_filter",
+    "Finset.mem_filter._simp_1",
+    "Finset.mem_image",
+    "Finset.mem_range",
+    "Finset.mem_range._simp_1",
+    "Finset.mem_univ",
+    "Finset.mem_univ._simp_1",
+    "Finset.mul_sum",
+    "Finset.range",
+    "Finset.sum",
+    "Finset.sum_comm",
+    "Finset.sum_congr",
+    "Finset.sum_const",
+    "Finset.sum_const_zero",
+    "Finset.sum_eq_zero",
+    "Finset.sum_fiberwise_of_maps_to",
+    "Finset.sum_ite_eq",
+    "Finset.sum_ite_irrel",
+    "Finset.sum_mul",
+    "Finset.sum_range_succ",
+    "Finset.sum_range_succ'",
+    "Finset.sum_range_zero",
+    "Finset.sum_singleton",
+    "Finset.univ",
+    "Finset.univ_unique",
+    "Fintype",
+    "Fintype.complete",
+    "Fintype.decidableExistsFintype",
+    "Fintype.decidablePiFintype",
+    "Fintype.elems",
+    "Fintype.sum_equiv",
+    "Fintype.sum_prod_type",
+    "Function.Injective",
+    "Function.comp",
+    "GT.gt",
+    "GeneralizedCoheytingAlgebra.toLattice",
+    "GetElem.getElem",
+    "GetElem?.getElem?",
+    "HAdd.hAdd",
+    "HAppend.hAppend",
+    "HDiv.hDiv",
+    "HEq",
+    "HEq.refl",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HOr.hOr",
+    "HPow.hPow",
+    "HSMul.hSMul",
+    "HShiftLeft.hShiftLeft",
+    "HSub.hSub",
+    "HasDistribNeg.toInvolutiveNeg",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.of_eq",
+    "Iff.rfl",
+    "Inhabited.default",
+    "Int",
+    "Int.add_one_le_iff",
+    "Int.add_one_le_of_lt",
+    "Int.cast",
+    "Int.cast_ite",
+    "Int.cast_mul",
+    "Int.cast_natCast",
+    "Int.cast_neg",
+    "Int.cast_ofNat",
+    "Int.cast_one",
+    "Int.cast_pow",
+    "Int.cast_sum",
+    "Int.cast_zero",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddCommMonoid",
+    "Int.instAddGroup",
+    "Int.instAddMonoid",
+    "Int.instCommRing",
+    "Int.instCommSemiring",
+    "Int.instConditionallyCompleteLinearOrder",
+    "Int.instDecidableEq",
+    "Int.instIsOrderedAddMonoid",
+    "Int.instIsStrictOrderedRing",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instLinearOrder",
+    "Int.instMod",
+    "Int.instMonoid",
+    "Int.instMul",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSemiring",
+    "Int.instStarOrderedRing",
+    "Int.instStarRing",
+    "Int.instSub",
+    "Int.natCast_add",
+    "Int.natCast_emod",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "InvolutiveNeg.toNeg",
+    "IsEmpty.forall_iff._simp_1",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsRightCancelAdd.addRightStrictMono_of_addRightMono",
+    "IsStrictOrderedRing.toPosMulStrictMono",
+    "IsStrictOrderedRing.toZeroLEOneClass",
+    "LE.le",
+    "LT",
+    "LT.lt",
+    "LT.lt.le",
+    "Lattice.toSemilatticeInf",
+    "Lattice.toSemilatticeSup",
+    "LawfulBEq",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.or_not_not_of_not_and",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.and_not_not_of_not_or",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "LinearMap",
+    "LinearMap.instFunLike",
+    "LinearMap.semilinearMapClass",
+    "LinearOrder",
+    "LinearOrder.toDecidableEq",
+    "LinearOrder.toDecidableLE",
+    "LinearOrder.toDecidableLT",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "List",
+    "List.Mem",
+    "List.Mem.casesOn",
+    "List.Mem.head",
+    "List.Mem.tail",
+    "List.all",
+    "List.all_eq_true",
+    "List.any",
+    "List.any_eq_true",
+    "List.append_inj",
+    "List.below",
+    "List.brecOn",
+    "List.casesOn",
+    "List.concat",
+    "List.concat_eq_append",
+    "List.cons",
+    "List.cons.injEq",
+    "List.cons.noConfusion",
+    "List.cons_lt_cons_iff",
+    "List.count",
+    "List.count_cons",
+    "List.ctorIdx",
+    "List.decidableBAll",
+    "List.decidableLT",
+    "List.filter",
+    "List.finRange",
+    "List.flatMap",
+    "List.foldr",
+    "List.getD",
+    "List.getD_cons_succ",
+    "List.getD_cons_zero",
+    "List.getD_eq_default",
+    "List.getD_eq_getElem",
+    "List.getD_eq_getElem?_getD",
+    "List.getElem_map",
+    "List.getElem_mem",
+    "List.getElem_range",
+    "List.instAppend",
+    "List.instBEq",
+    "List.instDecidableMemOfLawfulBEq",
+    "List.instGetElem?NatLtLength",
+    "List.instGetElemNatLtLength",
+    "List.instLT",
+    "List.instLawfulBEq",
+    "List.instLawfulGetElemNatLtLength",
+    "List.instLinearOrder",
+    "List.instMembership",
+    "List.isEmpty",
+    "List.isEmpty_eq_false_iff",
+    "List.length",
+    "List.length_cons",
+    "List.length_eq_zero_iff._simp_1",
+    "List.length_map",
+    "List.length_ofFn",
+    "List.length_range",
+    "List.map",
+    "List.map_cons",
+    "List.map_nil",
+    "List.mem_cons",
+    "List.mem_filter",
+    "List.mem_flatMap",
+    "List.mem_map",
+    "List.mem_range",
+    "List.mem_range'",
+    "List.mem_toFinset",
+    "List.nil",
+    "List.not_mem_nil._simp_1",
+    "List.ofFn",
+    "List.ofFn_succ'",
+    "List.ofFn_zero",
+    "List.range",
+    "List.range'",
+    "List.rec",
+    "List.sum",
+    "List.sum_cons",
+    "List.toFinset",
+    "List.zip",
+    "List.zip_cons_cons",
+    "List.zip_nil_right",
+    "Mathlib.Meta.NormNum.IsInt.neg_to_eq",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.instAtLeastTwo",
+    "Mathlib.Meta.NormNum.intPow_negOfNat_bit0",
+    "Mathlib.Meta.NormNum.intPow_negOfNat_bit1",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isInt_pow",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_eq_false",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_le_false",
+    "Mathlib.Meta.NormNum.isNat_le_true",
+    "Mathlib.Meta.NormNum.isNat_lt_false",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_natSub",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.NormNum.natPow_zero",
+    "Mathlib.Meta.NormNum.one_natPow",
+    "Mathlib.Meta.Positivity.pos_of_isNat",
+    "Mathlib.Tactic.IntervalCases.of_lt_left",
+    "Mathlib.Tactic.IntervalCases.of_lt_right",
+    "Mathlib.Tactic.IntervalCases.of_not_le_left",
+    "Mathlib.Tactic.Linarith.add_lt_of_neg_of_le",
+    "Mathlib.Tactic.Linarith.eq_of_not_lt_of_not_gt",
+    "Mathlib.Tactic.Linarith.lt_irrefl",
+    "Mathlib.Tactic.Linarith.lt_of_lt_of_eq",
+    "Mathlib.Tactic.Linarith.sub_nonpos_of_le",
+    "Mathlib.Tactic.Linarith.zero_lt_one",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_prod_atom",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Membership.mem",
+    "Module.toDistribMulAction",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MonoidHomClass.toOneHomClass",
+    "MonoidWithZeroHomClass.toMonoidHomClass",
+    "Monotone",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toZero",
+    "MulZeroClass.zero_mul",
+    "MulZeroOneClass.toMulOneClass",
+    "MvPowerSeries.instAddCommGroup",
+    "MvPowerSeries.instAddCommMonoid",
+    "MvPowerSeries.instAddGroup",
+    "MvPowerSeries.instAddMonoid",
+    "MvPowerSeries.instAddMonoidWithOne",
+    "MvPowerSeries.instCommRing",
+    "MvPowerSeries.instCommSemiring",
+    "MvPowerSeries.instModule",
+    "MvPowerSeries.instMul",
+    "MvPowerSeries.instOne",
+    "MvPowerSeries.instRing",
+    "MvPowerSeries.instSemiring",
+    "NPow.toPow",
+    "NSMul.toSMul",
+    "Nat",
+    "Nat.AtLeastTwo",
+    "Nat.add_eq_left._simp_1",
+    "Nat.add_eq_zero_iff._simp_1",
+    "Nat.add_left_cancel_iff._simp_1",
+    "Nat.add_mul_div_left",
+    "Nat.add_mul_mod_self_left",
+    "Nat.add_right_cancel_iff",
+    "Nat.add_sub_cancel",
+    "Nat.below",
+    "Nat.ble",
+    "Nat.brecOn",
+    "Nat.casesAuxOn",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.cast_ite",
+    "Nat.cast_one",
+    "Nat.cast_sum",
+    "Nat.cast_zero",
+    "Nat.choose",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableForallFin",
+    "Nat.div_eq_of_lt",
+    "Nat.ge_of_not_lt",
+    "Nat.gt_of_not_le",
+    "Nat.instAddCancelCommMonoid",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCanonicallyOrderedAdd",
+    "Nat.instCharZero",
+    "Nat.instCommSemiring",
+    "Nat.instDiv",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instIsStrictOrderedRing",
+    "Nat.instLawfulBEq",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMulOneClass",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNoMaxOrder",
+    "Nat.instNonUnitalNonAssocSemiring",
+    "Nat.instNontrivial",
+    "Nat.instOne",
+    "Nat.instOrOp",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemiring",
+    "Nat.instShiftLeft",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.instSuccAddOrder",
+    "Nat.instTransOrd",
+    "Nat.instZeroLEOneClass",
+    "Nat.le_induction",
+    "Nat.le_of_lt",
+    "Nat.le_of_not_lt",
+    "Nat.le_refl",
+    "Nat.left_eq_add._simp_1",
+    "Nat.lt_add_one._simp_1",
+    "Nat.lt_of_lt_of_le",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.mod_eq_of_lt",
+    "Nat.mod_lt",
+    "Nat.mod_succ",
+    "Nat.ofNat_pos._simp_1",
+    "Nat.one_lt_ofNat._simp_1",
+    "Nat.one_mod",
+    "Nat.one_shiftLeft",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.right_eq_add._simp_1",
+    "Nat.succ",
+    "Nat.succ_pos",
+    "Nat.testBit",
+    "Nat.testBit_or",
+    "Nat.testBit_two_pow",
+    "Nat.zero",
+    "Nat.zero_le",
+    "Nat.zero_lt_succ",
+    "Nat.zero_testBit",
+    "Ne",
+    "NeZero",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocCommRing.toNonAssocRing",
+    "NonAssocRing.toAddCommGroupWithOne",
+    "NonAssocRing.toNonUnitalNonAssocRing",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toMulZeroOneClass",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalCommRing.toNonUnitalCommSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalCommSemiring.toNonUnitalSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocCommSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocCommSemiring.toCommMagma",
+    "NonUnitalNonAssocRing.toHasDistribNeg",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toAddCommMonoid",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "NonUnitalNonAssocSemiring.toMulZeroClass",
+    "NonUnitalRingHomClass.toMulHomClass",
+    "NonUnitalSemiring.toSemigroupWithZero",
+    "Not",
+    "Not.intro",
+    "OMA.S_oeis_a219700.IsSorted",
+    "OMA.S_oeis_a219700.a",
+    "OMA.S_oeis_a219700.instDecidableIsSorted",
+    "OMA.S_oeis_a219700.instDecidableNb",
+    "OMA.S_oeis_a219700.minNb",
+    "OMA.S_oeis_a219700.minNb._proof_1",
+    "OMA.S_oeis_a219700.nb",
+    "OfNat.ofNat",
+    "OfNat.ofNat_ne_one",
+    "OfNat.ofNat_ne_one._simp_1",
+    "OfNat.ofNat_ne_zero",
+    "OfNat.one_ne_ofNat._simp_1",
+    "OfNat.zero_ne_ofNat._simp_1",
+    "One",
+    "One.toOfNat1",
+    "Option",
+    "Option.casesOn",
+    "Option.ctorIdx",
+    "Option.decidableEqNone",
+    "Option.getD",
+    "Option.instDecidableEq",
+    "Option.none",
+    "Option.some",
+    "Option.some.injEq",
+    "Option.some.noConfusion",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "Ord.compare",
+    "Order.add_one_le_iff._simp_1",
+    "Order.lt_add_one_iff._simp_1",
+    "OrderTop.toTop",
+    "PartialOrder.toPreorder",
+    "Pi.instFintype",
+    "Pi.instNonempty",
+    "Pi.instSubsingleton",
+    "Pi.uniqueOfIsEmpty",
+    "PowerSeries",
+    "PowerSeries.C",
+    "PowerSeries.X",
+    "PowerSeries.coeff",
+    "PowerSeries.coeff_C_mul_X_pow",
+    "PowerSeries.coeff_mk",
+    "PowerSeries.coeff_mul_C",
+    "PowerSeries.coeff_mul_X_pow'",
+    "PowerSeries.ext",
+    "PowerSeries.mk",
+    "Preorder",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.casesOn",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.mk.injEq",
+    "Prod.snd",
+    "Rat",
+    "Rat.addCommGroup",
+    "Rat.addCommMonoid",
+    "Rat.addGroup",
+    "Rat.addMonoid",
+    "Rat.commRing",
+    "Rat.commSemiring",
+    "Rat.instDivisionRing",
+    "Rat.instIntCast",
+    "Rat.instMul",
+    "Rat.instNatCast",
+    "Rat.instNeg",
+    "Rat.instOfNat",
+    "Rat.instPowNat",
+    "Rat.monoid",
+    "Rat.semiring",
+    "Right.add_pos_of_nonneg_of_pos",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "RingHom",
+    "RingHom.id",
+    "RingHom.instFunLike",
+    "RingHom.instRingHomClass",
+    "RingHomClass.toAddMonoidHomClass",
+    "RingHomClass.toMonoidWithZeroHomClass",
+    "RingHomClass.toNonUnitalRingHomClass",
+    "Semigroup.toMul",
+    "SemigroupWithZero.toSemigroup",
+    "SemilatticeInf.toPartialOrder",
+    "SemilatticeSup.toPartialOrder",
+    "SemilinearMapClass.distribMulActionSemiHomClass",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toModule",
+    "Semiring.toMonoid",
+    "Semiring.toMonoidWithZero",
+    "Semiring.toNonAssocSemiring",
+    "Set",
+    "Set.Iio",
+    "Set.instMembership",
+    "Set.mem_Iio",
+    "SetLike.coe",
+    "SetLike.instMembership",
+    "Singleton.singleton",
+    "StarOrderedRing.toIsOrderedRing",
+    "Std.LawfulBCmp.toLawfulBEqCmp",
+    "Std.LawfulBEqOrd.equivBEq",
+    "Std.le_refl._simp_1",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toNeg",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "Subsingleton.elim",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Top.top",
+    "True",
+    "True.intro",
+    "Unique.instInhabited",
+    "Unit",
+    "Unit.unit",
+    "Zero",
+    "Zero.ofOfNat0",
+    "Zero.toOfNat0",
+    "absurd",
+    "addRightReflectLE_of_addLeftReflectLE",
+    "add_comm",
+    "add_neg_cancel",
+    "add_pos'",
+    "add_pow",
+    "add_tsub_cancel_right",
+    "add_zero",
+    "and_false",
+    "and_self",
+    "and_true",
+    "beq_iff_eq",
+    "beq_iff_eq._simp_1",
+    "cast",
+    "congr",
+    "congrArg",
+    "congrFun",
+    "congrFun'",
+    "contravariant_lt_of_covariant_le",
+    "contravariant_swap_add_of_contravariant_add",
+    "covariant_swap_add_of_covariant_add",
+    "decide_eq_true_eq",
+    "dif_neg",
+    "dif_pos",
+    "dite",
+    "dite_cond_eq_false",
+    "dite_cond_eq_true",
+    "dite_congr",
+    "eq_false",
+    "eq_false'",
+    "eq_false_of_decide",
+    "eq_iff_iff._simp_1",
+    "eq_of_heq",
+    "eq_self",
+    "eq_true",
+    "eq_true_of_decide",
+    "exists_const._simp_1",
+    "false_and",
+    "false_or",
+    "finFunctionFinEquiv",
+    "finFunctionFinEquiv_apply",
+    "finFunctionFinEquiv_symm_apply_val",
+    "forall_congr",
+    "forall_const._simp_1",
+    "forall_eq'._simp_1",
+    "forall_prop_decidable",
+    "forall_prop_domain_congr",
+    "funext",
+    "getElem?_neg",
+    "getElem?_pos",
+    "id",
+    "if_neg",
+    "if_pos",
+    "iff_false",
+    "iff_self",
+    "implies_congr",
+    "implies_true",
+    "inferInstance",
+    "instAddNat",
+    "instBEqOfDecidableEq",
+    "instDecidableAnd",
+    "instDecidableAntitoneOfForallForallForallLe",
+    "instDecidableEqBool",
+    "instDecidableEqFin",
+    "instDecidableEqList",
+    "instDecidableEqNat",
+    "instDecidableEqProd",
+    "instDecidableFalse",
+    "instDecidableMonotoneOfForallForallForallLe",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDecidableTrue",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instFintypeOption",
+    "instFintypeProd",
+    "instHAdd",
+    "instHAppendOfAppend",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHOrOfOrOp",
+    "instHPow",
+    "instHSMul",
+    "instHShiftLeftOfShiftLeft",
+    "instHSub",
+    "instInhabitedNat",
+    "instInhabitedTrue",
+    "instIsBotZeroClass",
+    "instIsEmptyFalse",
+    "instIsRightCancelAddOfAddRightReflectLE",
+    "instLENat",
+    "instLTNat",
+    "instLawfulBCmpCompare_mathlib",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instNatPowNat",
+    "instNeZeroNatHAdd_1",
+    "instNonemptyOfInhabited",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instOrdNat",
+    "instPowNat",
+    "instReflLe",
+    "instSMulOfMul",
+    "instSubNat",
+    "instSubsingletonDecidable",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "ite_self",
+    "le_antisymm",
+    "le_of_eq",
+    "le_of_le_of_eq",
+    "le_of_subsingleton._simp_1",
+    "le_top",
+    "le_trans",
+    "lt_add_iff_pos_left._simp_1",
+    "lt_self_iff_false._simp_1",
+    "lt_trichotomy",
+    "map_intCast",
+    "map_mul",
+    "map_natCast",
+    "map_neg",
+    "map_one",
+    "map_pow",
+    "map_sum",
+    "mul_assoc",
+    "mul_comm",
+    "mul_ite",
+    "mul_one",
+    "ne_of_gt",
+    "ne_of_lt",
+    "neg_eq_zero",
+    "neg_mul",
+    "neg_neg_of_pos",
+    "neg_pow",
+    "noConfusion_of_Nat",
+    "nonpos_iff_eq_zero._simp_1",
+    "not_false",
+    "not_false_eq_true",
+    "not_le",
+    "not_lt",
+    "not_lt_zero._simp_1",
+    "not_or",
+    "not_true_eq_false",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_mul",
+    "one_ne_zero",
+    "one_ne_zero._simp_1",
+    "one_pow",
+    "or_false",
+    "or_self",
+    "or_true",
+    "pow_one",
+    "pow_pos",
+    "pow_zero",
+    "propext",
+    "rfl",
+    "smul_eq_mul",
+    "sub_eq_zero_of_eq",
+    "true_and",
+    "tsub_zero",
+    "zero_add",
+    "zero_le",
+    "zero_le._simp_1",
+    "zero_ne_one._simp_1",
+    "zero_nsmul",
+    "zero_tsub"
+  ]
+}
