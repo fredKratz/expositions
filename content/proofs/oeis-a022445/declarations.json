@@ -1,0 +1,3247 @@
+{
+  "proofId": "oeis-a022445",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "(mk fun n => ↑(a n)) * ((1 + X ^ 2) ^ 2 * (1 - 2 * X) ^ 2) =\n  1 - 4 * X + 10 * X ^ 2 - 14 * X ^ 3 + 27 * X ^ 4 - 18 * X ^ 5 + 10 * X ^ 6 - 6 * X ^ 7",
+      "deps": [
+        "StripConstruct.cuts_of_word_eq",
+        "StripConstruct.forward_perimeter",
+        "StripConstruct.realize_mark",
+        "StripLayers.bottom",
+        "StripLayers.edges_eq_of_masks_eq",
+        "StripLayers.word",
+        "StripWords.Layer",
+        "StripWords.gf_of_layer_geometry"
+      ]
+    },
+    {
+      "id": "StripConstruct.baseCols",
+      "kind": "def",
+      "statement": "StripWords.Layer → List (Fin 3)",
+      "deps": [
+        "StripWords.Layer",
+        "StripWords.Layer.B",
+        "StripWords.Layer.L",
+        "StripWords.Layer.R"
+      ]
+    },
+    {
+      "id": "StripConstruct.bottom_left_mem_inside",
+      "kind": "theorem",
+      "statement": "∀ (s : StripWords.Layer) (w : List StripWords.Layer) (h : ℤ),\n  StripLayers.pt (StripConstruct.left s) (h - 1) ∈ StripConstruct.inside w h s",
+      "deps": [
+        "StripConstruct.inside",
+        "StripConstruct.left",
+        "StripConstruct.leftTurn",
+        "StripConstruct.rightTurn",
+        "StripConstruct.row",
+        "StripLayers.pt",
+        "StripWords.Layer",
+        "StripWords.Layer.B",
+        "StripWords.Layer.L",
+        "StripWords.Layer.R"
+      ]
+    },
+    {
+      "id": "StripConstruct.cols_iff_mask",
+      "kind": "theorem",
+      "statement": "∀ (s : StripWords.Layer) (i : Fin 3),\n  i = StripConstruct.left s ∨ i = StripConstruct.right s ↔ i ∈ StripLayers.layerMask s",
+      "deps": [
+        "StripConstruct.left",
+        "StripConstruct.right",
+        "StripLayers.layerMask",
+        "StripWords.Layer",
+        "StripWords.Layer.B",
+        "StripWords.Layer.L",
+        "StripWords.Layer.R"
+      ]
+    },
+    {
+      "id": "StripConstruct.cutProfile",
+      "kind": "def",
+      "statement": "List StripWords.Layer → ℤ → Fin 3 → ℤ → Prop",
+      "deps": [
+        "StripConstruct.left",
+        "StripConstruct.right",
+        "StripWords.Layer"
+      ]
+    },
+    {
+      "id": "StripConstruct.cutProfile_injective",
+      "kind": "theorem",
+      "statement": "∀ {s t : StripWords.Layer} {w v : List StripWords.Layer} {h j : ℤ},\n  (∀ (i : Fin 3) (k : ℤ), StripConstruct.cutProfile (s :: w) h i k ↔ StripConstruct.cutProfile (t :: v) j i k) →\n    h = j ∧ s :: w = t :: v",
+      "deps": [
+        "StripConstruct.cutProfile",
+        "StripConstruct.cutProfile_lt",
+        "StripConstruct.cutProfile_top",
+        "StripConstruct.cutProfile_word_injective",
+        "StripConstruct.left",
+        "StripConstruct.right",
+        "StripWords.Layer"
+      ]
+    },
+    {
+      "id": "StripConstruct.cutProfile_lt",
+      "kind": "theorem",
+      "statement": "∀ {w : List StripWords.Layer} {h k : ℤ} {i : Fin 3}, StripConstruct.cutProfile w h i k → k < h",
+      "deps": [
+        "StripConstruct.cutProfile",
+        "StripConstruct.left",
+        "StripConstruct.right",
+        "StripWords.Layer"
+      ]
+    },
+    {
+      "id": "StripConstruct.cutProfile_top",
+      "kind": "theorem",
+      "statement": "∀ (w : List StripWords.Layer) (s : StripWords.Layer) (h : ℤ) (i : Fin 3),\n  StripConstruct.cutProfile (s :: w) h i (h - 1) ↔ i = StripConstruct.left s ∨ i = StripConstruct.right s",
+      "deps": [
+        "StripConstruct.cutProfile",
+        "StripConstruct.cutProfile_lt",
+        "StripConstruct.left",
+        "StripConstruct.right",
+        "StripWords.Layer"
+      ]
+    },
+    {
+      "id": "StripConstruct.cutProfile_word",
+      "kind": "theorem",
+      "statement": "∀ {a : ↑stripSet} {p : strip.Walk a a},\n  p.IsCycle →\n    ∀ (i : Fin 3) (h : ℤ),\n      StripConstruct.cutProfile (StripLayers.word p) (StripLayers.top p) i h ↔\n        i ∈ StripLayers.cutMask p.edges.toFinset h",
+      "deps": [
+        "StripConstruct.cutProfile",
+        "StripConstruct.cutProfile_wordAt",
+        "StripLayers.active_at",
+        "StripLayers.bottom",
+        "StripLayers.bottom_lt_top",
+        "StripLayers.cutMask",
+        "StripLayers.cut_bounds_iff",
+        "StripLayers.span",
+        "StripLayers.top",
+        "StripLayers.word",
+        "StripLayers.wordAt"
+      ]
+    },
+    {
+      "id": "StripConstruct.cutProfile_wordAt",
+      "kind": "theorem",
+      "statement": "∀ (E : Finset (Sym2 ↑stripSet)) (base : ℤ) (k : ℕ),\n  (∀ j < k, (StripLayers.cutMask E (base + ↑j)).card = 2) →\n    ∀ (i : Fin 3) (h : ℤ),\n      StripConstruct.cutProfile (StripLayers.wordAt E base k) (base + ↑k) i h ↔\n        base ≤ h ∧ h < base + ↑k ∧ i ∈ StripLayers.cutMask E h",
+      "deps": [
+        "StripConstruct.cols_iff_mask",
+        "StripConstruct.cutProfile",
+        "StripConstruct.left",
+        "StripConstruct.right",
+        "StripLayers.cutMask",
+        "StripLayers.label",
+        "StripLayers.layerMask",
+        "StripLayers.layerMask_label",
+        "StripLayers.wordAt",
+        "StripWords.Layer"
+      ]
+    },
+    {
+      "id": "StripConstruct.cutProfile_word_injective",
+      "kind": "theorem",
+      "statement": "∀ (w v : List StripWords.Layer) (h : ℤ),\n  (∀ (i : Fin 3) (k : ℤ), StripConstruct.cutProfile w h i k ↔ StripConstruct.cutProfile v h i k) → w = v",
+      "deps": [
+        "StripConstruct.cutProfile",
+        "StripConstruct.cutProfile_lt",
+        "StripConstruct.cutProfile_top",
+        "StripConstruct.left",
+        "StripConstruct.right",
+        "StripWords.Layer",
+        "StripWords.Layer.B",
+        "StripWords.Layer.L",
+        "StripWords.Layer.R"
+      ]
+    },
+    {
+      "id": "StripConstruct.cuts_of_word_eq",
+      "kind": "theorem",
+      "statement": "∀ {a b : ↑stripSet} {p : strip.Walk a a} {q : strip.Walk b b},\n  p.IsCycle →\n    q.IsCycle →\n      StripLayers.bottom p = StripLayers.bottom q →\n        StripLayers.word p = StripLayers.word q →\n          ∀ (h : ℤ), StripLayers.cutMask p.edges.toFinset h = StripLayers.cutMask q.edges.toFinset h",
+      "deps": [
+        "StripConstruct.cutProfile",
+        "StripConstruct.cutProfile_word",
+        "StripLayers.bottom",
+        "StripLayers.bottom_lt_top",
+        "StripLayers.cutMask",
+        "StripLayers.length_word",
+        "StripLayers.span",
+        "StripLayers.top",
+        "StripLayers.word",
+        "StripWords.Layer"
+      ]
+    },
+    {
+      "id": "StripConstruct.forward_perimeter",
+      "kind": "theorem",
+      "statement": "∀ {a : ↑stripSet} {p : strip.Walk a a}, p.IsCycle → p.length = 2 * StripWords.cost (StripLayers.word p)",
+      "deps": [
+        "StripConstruct.cutProfile",
+        "StripConstruct.cutProfile_word",
+        "StripConstruct.left",
+        "StripConstruct.length_eq_of_edgeFinset_eq",
+        "StripConstruct.ringList",
+        "StripConstruct.ring_cutProfile",
+        "StripConstruct.ring_cycle_exists_at",
+        "StripConstruct.tail",
+        "StripConstruct.traceEdges",
+        "StripConstruct.traceEdges_eq_zipWith",
+        "StripLayers.cutMask",
+        "StripLayers.edges_eq_of_masks_eq",
+        "StripLayers.pt",
+        "StripLayers.top",
+        "StripLayers.upEdge",
+        "StripLayers.word",
+        "StripLayers.word_valid",
+        "StripWords.Layer",
+        "StripWords.cost",
+        "StripWords.valid"
+      ]
+    },
+    {
+      "id": "StripConstruct.inside",
+      "kind": "def",
+      "statement": "List StripWords.Layer → ℤ → StripWords.Layer → List ↑stripSet",
+      "deps": [
+        "StripConstruct.baseCols",
+        "StripConstruct.leftTurn",
+        "StripConstruct.rightTurn",
+        "StripConstruct.row",
+        "StripWords.Layer"
+      ]
+    },
+    {
+      "id": "StripConstruct.inside_below",
+      "kind": "theorem",
+      "statement": "∀ (w : List StripWords.Layer) (h : ℤ) (s : StripWords.Layer), ∀ v ∈ StripConstruct.inside w h s, (↑v).2 < h",
+      "deps": [
+        "StripConstruct.baseCols",
+        "StripConstruct.inside",
+        "StripConstruct.leftTurn",
+        "StripConstruct.rightTurn",
+        "StripConstruct.row",
+        "StripConstruct.row_height",
+        "StripWords.Layer"
+      ]
+    },
+    {
+      "id": "StripConstruct.inside_chain",
+      "kind": "theorem",
+      "statement": "∀ (w : List StripWords.Layer) (h : ℤ) (s : StripWords.Layer),\n  List.IsChain strip.Adj\n    (StripLayers.pt (StripConstruct.left s) h ::\n      (StripConstruct.inside w h s ++ [StripLayers.pt (StripConstruct.right s) h]))",
+      "deps": [
+        "StripConstruct.inside",
+        "StripConstruct.left",
+        "StripConstruct.leftTurn",
+        "StripConstruct.right",
+        "StripConstruct.rightTurn",
+        "StripConstruct.rim_down",
+        "StripConstruct.rim_horizontal",
+        "StripConstruct.rim_up",
+        "StripConstruct.row",
+        "StripConstruct.trace_chain_wrap",
+        "StripLayers.pt",
+        "StripWords.Layer",
+        "StripWords.Layer.B",
+        "StripWords.Layer.L",
+        "StripWords.Layer.R"
+      ]
+    },
+    {
+      "id": "StripConstruct.inside_cutProfile",
+      "kind": "theorem",
+      "statement": "∀ (w : List StripWords.Layer) (h : ℤ) (s : StripWords.Layer) (i : Fin 3) (k : ℤ),\n  s(StripLayers.pt i k, StripLayers.pt i (k + 1)) ∈\n      StripConstruct.traceEdges (StripLayers.pt (StripConstruct.left s) h)\n        (StripConstruct.inside w h s ++ [StripLayers.pt (StripConstruct.right s) h]) ↔\n    StripConstruct.cutProfile (s :: w) h i k",
+      "deps": [
+        "StripConstruct.cutProfile",
+        "StripConstruct.inside",
+        "StripConstruct.left",
+        "StripConstruct.leftTurn",
+        "StripConstruct.right",
+        "StripConstruct.rightTurn",
+        "StripConstruct.rim_v_down",
+        "StripConstruct.rim_v_horizontal",
+        "StripConstruct.rim_v_up",
+        "StripConstruct.row",
+        "StripConstruct.traceEdges",
+        "StripConstruct.traceEdges_split",
+        "StripLayers.pt",
+        "StripWords.Layer",
+        "StripWords.Layer.B",
+        "StripWords.Layer.L",
+        "StripWords.Layer.R"
+      ]
+    },
+    {
+      "id": "StripConstruct.inside_length",
+      "kind": "theorem",
+      "statement": "∀ (w : List StripWords.Layer) (h : ℤ) (s : StripWords.Layer),\n  StripWords.valid (s :: w) →\n    (StripConstruct.inside w h s).length + (StripConstruct.middleCols s).length + 2 = 2 * StripWords.cost (s :: w)",
+      "deps": [
+        "StripConstruct.inside",
+        "StripConstruct.left",
+        "StripConstruct.leftTurn",
+        "StripConstruct.middleCols",
+        "StripConstruct.right",
+        "StripConstruct.rightTurn",
+        "StripConstruct.row",
+        "StripLayers.pt",
+        "StripWords.Layer",
+        "StripWords.Layer.B",
+        "StripWords.Layer.L",
+        "StripWords.Layer.R",
+        "StripWords.compatible",
+        "StripWords.cost",
+        "StripWords.valid"
+      ]
+    },
+    {
+      "id": "StripConstruct.inside_nodup",
+      "kind": "theorem",
+      "statement": "∀ (w : List StripWords.Layer) (h : ℤ) (s : StripWords.Layer),\n  StripWords.valid (s :: w) → (StripConstruct.inside w h s).Nodup",
+      "deps": [
+        "StripConstruct.baseCols",
+        "StripConstruct.inside",
+        "StripConstruct.inside_below",
+        "StripConstruct.leftTurn",
+        "StripConstruct.nodup_around",
+        "StripConstruct.rightTurn",
+        "StripConstruct.row_inj",
+        "StripLayers.pt",
+        "StripWords.Layer",
+        "StripWords.Layer.B",
+        "StripWords.Layer.L",
+        "StripWords.Layer.R",
+        "StripWords.compatible",
+        "StripWords.valid"
+      ]
+    },
+    {
+      "id": "StripConstruct.interior_left_mem_extend",
+      "kind": "theorem",
+      "statement": "∀ (s t : StripWords.Layer) (w : List StripWords.Layer) (h : ℤ),\n  ∀ v ∈ StripLayers.pt (StripConstruct.left t) (h - 1) :: StripConstruct.inside w (h - 1) t,\n    v ∈ StripLayers.pt (StripConstruct.left s) h :: StripConstruct.inside (t :: w) h s",
+      "deps": [
+        "StripConstruct.inside",
+        "StripConstruct.left",
+        "StripConstruct.leftTurn",
+        "StripConstruct.rightTurn",
+        "StripConstruct.row",
+        "StripLayers.pt",
+        "StripWords.Layer"
+      ]
+    },
+    {
+      "id": "StripConstruct.layer_left_ends",
+      "kind": "theorem",
+      "statement": "∀ (above below : List StripWords.Layer) (t s : StripWords.Layer) (w : List StripWords.Layer),\n  s :: w = above ++ t :: below →\n    ∀ (h : ℤ),\n      StripLayers.pt (StripConstruct.left t) (h - ↑above.length) ∈\n          StripLayers.pt (StripConstruct.left s) h :: StripConstruct.inside w h s ∧\n        StripLayers.pt (StripConstruct.left t) (h - ↑above.length - 1) ∈\n          StripLayers.pt (StripConstruct.left s) h :: StripConstruct.inside w h s",
+      "deps": [
+        "StripConstruct.bottom_left_mem_inside",
+        "StripConstruct.inside",
+        "StripConstruct.interior_left_mem_extend",
+        "StripConstruct.left",
+        "StripLayers.pt",
+        "StripWords.Layer"
+      ]
+    },
+    {
+      "id": "StripConstruct.left",
+      "kind": "def",
+      "statement": "StripWords.Layer → Fin 3",
+      "deps": [
+        "StripWords.Layer",
+        "StripWords.Layer.B",
+        "StripWords.Layer.L",
+        "StripWords.Layer.R"
+      ]
+    },
+    {
+      "id": "StripConstruct.leftTurn",
+      "kind": "def",
+      "statement": "StripWords.Layer → StripWords.Layer → List (Fin 3)",
+      "deps": [
+        "StripConstruct.left",
+        "StripWords.Layer"
+      ]
+    },
+    {
+      "id": "StripConstruct.length_eq_of_edgeFinset_eq",
+      "kind": "theorem",
+      "statement": "∀ {a b : ↑stripSet} {p : strip.Walk a a} {q : strip.Walk b b},\n  p.IsCycle → q.IsCycle → p.edges.toFinset = q.edges.toFinset → p.length = q.length",
+      "deps": []
+    },
+    {
+      "id": "StripConstruct.middleCols",
+      "kind": "def",
+      "statement": "StripWords.Layer → List (Fin 3)",
+      "deps": [
+        "StripWords.Layer",
+        "StripWords.Layer.B",
+        "StripWords.Layer.L",
+        "StripWords.Layer.R"
+      ]
+    },
+    {
+      "id": "StripConstruct.nodup_around",
+      "kind": "theorem",
+      "statement": "∀ (a c : List (Fin 3)) (b : List ↑stripSet) (h : ℤ),\n  (a ++ c).Nodup → b.Nodup → (∀ v ∈ b, (↑v).2 < h) → (StripConstruct.row h a ++ b ++ StripConstruct.row h c).Nodup",
+      "deps": [
+        "StripConstruct.row",
+        "StripConstruct.row_height",
+        "StripConstruct.row_inj",
+        "StripLayers.pt"
+      ]
+    },
+    {
+      "id": "StripConstruct.origin_mem_ring",
+      "kind": "theorem",
+      "statement": "∀ (s : StripWords.Layer) (w : List StripWords.Layer),\n  ∀ j ∈ StripWords.rootLevels (s :: w), StripLayers.pt 0 0 ∈ StripConstruct.ringList w (↑(w.length + 1) - ↑j) s",
+      "deps": [
+        "StripConstruct.inside",
+        "StripConstruct.layer_left_ends",
+        "StripConstruct.left",
+        "StripConstruct.middleCols",
+        "StripConstruct.right",
+        "StripConstruct.ringList",
+        "StripConstruct.row",
+        "StripConstruct.tail",
+        "StripLayers.pt",
+        "StripWords.Layer",
+        "StripWords.Layer.B",
+        "StripWords.Layer.L",
+        "StripWords.Layer.R",
+        "StripWords.mem_rootLevels_iff",
+        "StripWords.rootLevels"
+      ]
+    },
+    {
+      "id": "StripConstruct.realize_mark",
+      "kind": "theorem",
+      "statement": "∀ (s : StripWords.Layer) (w : List StripWords.Layer) (j : ℕ),\n  StripWords.valid (s :: w) →\n    j ∈ StripWords.rootLevels (s :: w) →\n      ∃ p,\n        p.IsCycle ∧ p.length = 2 * StripWords.cost (s :: w) ∧ StripLayers.word p = s :: w ∧ StripLayers.bottom p = -↑j",
+      "deps": [
+        "StripConstruct.origin_mem_ring",
+        "StripConstruct.ringList",
+        "StripConstruct.ring_cycle_roundtrip",
+        "StripLayers.bottom",
+        "StripLayers.bottom_lt_top",
+        "StripLayers.length_word",
+        "StripLayers.span",
+        "StripLayers.top",
+        "StripLayers.word",
+        "StripWords.Layer",
+        "StripWords.cost",
+        "StripWords.rootLevels",
+        "StripWords.valid"
+      ]
+    },
+    {
+      "id": "StripConstruct.right",
+      "kind": "def",
+      "statement": "StripWords.Layer → Fin 3",
+      "deps": [
+        "StripWords.Layer",
+        "StripWords.Layer.B",
+        "StripWords.Layer.L",
+        "StripWords.Layer.R"
+      ]
+    },
+    {
+      "id": "StripConstruct.rightTurn",
+      "kind": "def",
+      "statement": "StripWords.Layer → StripWords.Layer → List (Fin 3)",
+      "deps": [
+        "StripConstruct.right",
+        "StripWords.Layer"
+      ]
+    },
+    {
+      "id": "StripConstruct.rim_chain",
+      "kind": "theorem",
+      "statement": "∀ (w : List StripWords.Layer) (h : ℤ) (s : StripWords.Layer),\n  List.IsChain strip.Adj\n    (StripLayers.pt (StripConstruct.left s) h ::\n      (StripConstruct.tail w h s ++ [StripLayers.pt (StripConstruct.left s) h]))",
+      "deps": [
+        "StripConstruct.inside",
+        "StripConstruct.inside_chain",
+        "StripConstruct.left",
+        "StripConstruct.middleCols",
+        "StripConstruct.right",
+        "StripConstruct.rim_horizontal",
+        "StripConstruct.row",
+        "StripConstruct.tail",
+        "StripLayers.pt",
+        "StripWords.Layer",
+        "StripWords.Layer.B",
+        "StripWords.Layer.L",
+        "StripWords.Layer.R"
+      ]
+    },
+    {
+      "id": "StripConstruct.rim_down",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 3) (h : ℤ), strip.Adj (StripLayers.pt i h) (StripLayers.pt i (h - 1))",
+      "deps": [
+        "StripLayers.pt"
+      ]
+    },
+    {
+      "id": "StripConstruct.rim_horizontal",
+      "kind": "theorem",
+      "statement": "∀ (i j : Fin 3) (h : ℤ), |↑↑i - ↑↑j| = 1 → strip.Adj (StripLayers.pt i h) (StripLayers.pt j h)",
+      "deps": [
+        "StripLayers.pt"
+      ]
+    },
+    {
+      "id": "StripConstruct.rim_pt_eq",
+      "kind": "theorem",
+      "statement": "∀ {i j : Fin 3} {k h : ℤ}, StripLayers.pt i k = StripLayers.pt j h ↔ i = j ∧ k = h",
+      "deps": [
+        "StripLayers.pt"
+      ]
+    },
+    {
+      "id": "StripConstruct.rim_up",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 3) (h : ℤ), strip.Adj (StripLayers.pt i (h - 1)) (StripLayers.pt i h)",
+      "deps": [
+        "StripConstruct.rim_down",
+        "StripLayers.pt"
+      ]
+    },
+    {
+      "id": "StripConstruct.rim_v_down",
+      "kind": "theorem",
+      "statement": "∀ (i j : Fin 3) (k h : ℤ),\n  s(StripLayers.pt i k, StripLayers.pt i (k + 1)) = s(StripLayers.pt j h, StripLayers.pt j (h - 1)) ↔ k = h - 1 ∧ i = j",
+      "deps": [
+        "StripConstruct.rim_pt_eq",
+        "StripLayers.pt"
+      ]
+    },
+    {
+      "id": "StripConstruct.rim_v_horizontal",
+      "kind": "theorem",
+      "statement": "∀ (i j l : Fin 3) (k h : ℤ), s(StripLayers.pt i k, StripLayers.pt i (k + 1)) ≠ s(StripLayers.pt j h, StripLayers.pt l h)",
+      "deps": [
+        "StripConstruct.rim_pt_eq",
+        "StripLayers.pt"
+      ]
+    },
+    {
+      "id": "StripConstruct.rim_v_up",
+      "kind": "theorem",
+      "statement": "∀ (i j : Fin 3) (k h : ℤ),\n  s(StripLayers.pt i k, StripLayers.pt i (k + 1)) = s(StripLayers.pt j (h - 1), StripLayers.pt j h) ↔ k = h - 1 ∧ i = j",
+      "deps": [
+        "StripConstruct.rim_v_down",
+        "StripLayers.pt"
+      ]
+    },
+    {
+      "id": "StripConstruct.ringList",
+      "kind": "def",
+      "statement": "List StripWords.Layer → ℤ → StripWords.Layer → List ↑stripSet",
+      "deps": [
+        "StripConstruct.left",
+        "StripConstruct.tail",
+        "StripLayers.pt",
+        "StripWords.Layer"
+      ]
+    },
+    {
+      "id": "StripConstruct.ring_cutProfile",
+      "kind": "theorem",
+      "statement": "∀ (w : List StripWords.Layer) (h : ℤ) (s : StripWords.Layer) (i : Fin 3) (k : ℤ),\n  s(StripLayers.pt i k, StripLayers.pt i (k + 1)) ∈\n      StripConstruct.traceEdges (StripLayers.pt (StripConstruct.left s) h)\n        (StripConstruct.tail w h s ++ [StripLayers.pt (StripConstruct.left s) h]) ↔\n    StripConstruct.cutProfile (s :: w) h i k",
+      "deps": [
+        "StripConstruct.cutProfile",
+        "StripConstruct.inside",
+        "StripConstruct.inside_cutProfile",
+        "StripConstruct.left",
+        "StripConstruct.middleCols",
+        "StripConstruct.right",
+        "StripConstruct.rim_v_horizontal",
+        "StripConstruct.row",
+        "StripConstruct.tail",
+        "StripConstruct.traceEdges",
+        "StripConstruct.traceEdges_split",
+        "StripLayers.pt",
+        "StripWords.Layer",
+        "StripWords.Layer.B",
+        "StripWords.Layer.L",
+        "StripWords.Layer.R"
+      ]
+    },
+    {
+      "id": "StripConstruct.ring_cycle_exists",
+      "kind": "theorem",
+      "statement": "∀ (w : List StripWords.Layer) (h : ℤ) (s : StripWords.Layer),\n  StripWords.valid (s :: w) →\n    ∃ p,\n      p.IsCycle ∧\n        p.support = StripConstruct.ringList w h s ++ [StripLayers.pt (StripConstruct.left s) h] ∧\n          p.length = 2 * StripWords.cost (s :: w)",
+      "deps": [
+        "StripConstruct.left",
+        "StripConstruct.rim_chain",
+        "StripConstruct.ringList",
+        "StripConstruct.ring_length",
+        "StripConstruct.ring_nodup",
+        "StripConstruct.ring_three_le",
+        "StripConstruct.tail",
+        "StripCycle.exists_cycle_of_list",
+        "StripLayers.pt",
+        "StripWords.Layer",
+        "StripWords.cost",
+        "StripWords.valid"
+      ]
+    },
+    {
+      "id": "StripConstruct.ring_cycle_exists_at",
+      "kind": "theorem",
+      "statement": "∀ (w : List StripWords.Layer) (h : ℤ) (s : StripWords.Layer),\n  StripWords.valid (s :: w) →\n    ∀ x ∈ StripConstruct.ringList w h s,\n      ∃ p,\n        p.IsCycle ∧\n          p.length = 2 * StripWords.cost (s :: w) ∧\n            p.edges.Perm\n                (List.zipWith (fun x1 x2 => s(x1, x2))\n                  (StripLayers.pt (StripConstruct.left s) h ::\n                    (StripConstruct.tail w h s ++ [StripLayers.pt (StripConstruct.left s) h]))\n                  (StripConstruct.tail w h s ++ [StripLayers.pt (StripConstruct.left s) h])) ∧\n              ∀ (v : ↑stripSet), v ∈ p.support ↔ v ∈ StripConstruct.ringList w h s",
+      "deps": [
+        "StripConstruct.left",
+        "StripConstruct.rim_chain",
+        "StripConstruct.ringList",
+        "StripConstruct.ring_length",
+        "StripConstruct.ring_nodup",
+        "StripConstruct.ring_three_le",
+        "StripConstruct.tail",
+        "StripCycle.exists_rooted_cycle_of_list",
+        "StripLayers.pt",
+        "StripWords.Layer",
+        "StripWords.cost",
+        "StripWords.valid"
+      ]
+    },
+    {
+      "id": "StripConstruct.ring_cycle_roundtrip",
+      "kind": "theorem",
+      "statement": "∀ (w : List StripWords.Layer) (h : ℤ) (s : StripWords.Layer),\n  StripWords.valid (s :: w) →\n    ∀ x ∈ StripConstruct.ringList w h s,\n      ∃ p, p.IsCycle ∧ p.length = 2 * StripWords.cost (s :: w) ∧ StripLayers.word p = s :: w ∧ StripLayers.top p = h",
+      "deps": [
+        "StripConstruct.cutProfile",
+        "StripConstruct.cutProfile_injective",
+        "StripConstruct.cutProfile_word",
+        "StripConstruct.left",
+        "StripConstruct.ringList",
+        "StripConstruct.ring_cutProfile",
+        "StripConstruct.ring_cycle_exists_at",
+        "StripConstruct.tail",
+        "StripConstruct.traceEdges",
+        "StripConstruct.traceEdges_eq_zipWith",
+        "StripLayers.cutMask",
+        "StripLayers.pt",
+        "StripLayers.top",
+        "StripLayers.upEdge",
+        "StripLayers.word",
+        "StripLayers.word_valid",
+        "StripWords.Layer",
+        "StripWords.cost",
+        "StripWords.valid"
+      ]
+    },
+    {
+      "id": "StripConstruct.ring_length",
+      "kind": "theorem",
+      "statement": "∀ (w : List StripWords.Layer) (h : ℤ) (s : StripWords.Layer),\n  StripWords.valid (s :: w) → (StripConstruct.ringList w h s).length = 2 * StripWords.cost (s :: w)",
+      "deps": [
+        "StripConstruct.inside",
+        "StripConstruct.inside_length",
+        "StripConstruct.middleCols",
+        "StripConstruct.right",
+        "StripConstruct.ringList",
+        "StripLayers.pt",
+        "StripWords.Layer",
+        "StripWords.cost",
+        "StripWords.valid"
+      ]
+    },
+    {
+      "id": "StripConstruct.ring_nodup",
+      "kind": "theorem",
+      "statement": "∀ (w : List StripWords.Layer) (h : ℤ) (s : StripWords.Layer),\n  StripWords.valid (s :: w) → (StripConstruct.ringList w h s).Nodup",
+      "deps": [
+        "StripConstruct.inside",
+        "StripConstruct.inside_below",
+        "StripConstruct.inside_nodup",
+        "StripConstruct.left",
+        "StripConstruct.middleCols",
+        "StripConstruct.nodup_around",
+        "StripConstruct.right",
+        "StripConstruct.ringList",
+        "StripWords.Layer",
+        "StripWords.Layer.B",
+        "StripWords.Layer.L",
+        "StripWords.Layer.R",
+        "StripWords.valid"
+      ]
+    },
+    {
+      "id": "StripConstruct.ring_three_le",
+      "kind": "theorem",
+      "statement": "∀ (w : List StripWords.Layer) (h : ℤ) (s : StripWords.Layer),\n  StripWords.valid (s :: w) → 3 ≤ (StripConstruct.ringList w h s).length",
+      "deps": [
+        "StripConstruct.ringList",
+        "StripConstruct.ring_length",
+        "StripWords.Layer",
+        "StripWords.Layer.B",
+        "StripWords.Layer.L",
+        "StripWords.Layer.R",
+        "StripWords.compatible",
+        "StripWords.cost",
+        "StripWords.stepCost",
+        "StripWords.valid"
+      ]
+    },
+    {
+      "id": "StripConstruct.row",
+      "kind": "def",
+      "statement": "ℤ → List (Fin 3) → List ↑stripSet",
+      "deps": [
+        "StripLayers.pt"
+      ]
+    },
+    {
+      "id": "StripConstruct.row_height",
+      "kind": "theorem",
+      "statement": "∀ {h : ℤ} {l : List (Fin 3)} {v : ↑stripSet}, v ∈ StripConstruct.row h l → (↑v).2 = h",
+      "deps": [
+        "StripConstruct.row",
+        "StripLayers.pt"
+      ]
+    },
+    {
+      "id": "StripConstruct.row_inj",
+      "kind": "theorem",
+      "statement": "∀ (h : ℤ), Function.Injective fun i => StripLayers.pt i h",
+      "deps": [
+        "StripLayers.pt"
+      ]
+    },
+    {
+      "id": "StripConstruct.tail",
+      "kind": "def",
+      "statement": "List StripWords.Layer → ℤ → StripWords.Layer → List ↑stripSet",
+      "deps": [
+        "StripConstruct.inside",
+        "StripConstruct.middleCols",
+        "StripConstruct.right",
+        "StripConstruct.row",
+        "StripWords.Layer"
+      ]
+    },
+    {
+      "id": "StripConstruct.traceEdges",
+      "kind": "def",
+      "statement": "{V : Type u_1} → V → List V → List (Sym2 V)",
+      "deps": []
+    },
+    {
+      "id": "StripConstruct.traceEdges_eq_zipWith",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} (u : V) (r : List V), StripConstruct.traceEdges u r = List.zipWith (fun x1 x2 => s(x1, x2)) (u :: r) r",
+      "deps": [
+        "StripConstruct.traceEdges"
+      ]
+    },
+    {
+      "id": "StripConstruct.traceEdges_split",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} (u : V) (pre : List V) (v : V) (post : List V),\n  StripConstruct.traceEdges u (pre ++ v :: post) =\n    StripConstruct.traceEdges u (pre ++ [v]) ++ StripConstruct.traceEdges v post",
+      "deps": [
+        "StripConstruct.traceEdges"
+      ]
+    },
+    {
+      "id": "StripConstruct.trace_chain_wrap",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {R : V → V → Prop} {u a b v : V} {l m r : List V},\n  List.IsChain R (u :: (l ++ [a])) →\n    List.IsChain R (a :: (m ++ [b])) →\n      List.IsChain R (b :: (r ++ [v])) → List.IsChain R (u :: (l ++ a :: (m ++ b :: (r ++ [v]))))",
+      "deps": []
+    },
+    {
+      "id": "StripCycle.cycle_eq_of_same_snd",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {u : V} {p q : G.Walk u u},\n  p.IsCycle → q.IsCycle → p.edgeSet ⊆ q.edgeSet → p.snd = q.snd → p = q",
+      "deps": [
+        "StripCycle.path_eq_of_edge_subset",
+        "StripCycle.tail_edge_subset"
+      ]
+    },
+    {
+      "id": "StripCycle.cycle_ne_reverse",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {u : V} {p : G.Walk u u}, p.IsCycle → p ≠ p.reverse",
+      "deps": []
+    },
+    {
+      "id": "StripCycle.exists_cycle_of_list",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} (u : V) (l : List V),\n  (u :: l).Nodup →\n    3 ≤ (u :: l).length →\n      List.IsChain G.Adj (u :: (l ++ [u])) → ∃ p, p.IsCycle ∧ p.support = u :: (l ++ [u]) ∧ p.length = (u :: l).length",
+      "deps": []
+    },
+    {
+      "id": "StripCycle.exists_rooted_cycle_of_list",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} (u : V) (l : List V),\n  (u :: l).Nodup →\n    3 ≤ (u :: l).length →\n      List.IsChain G.Adj (u :: (l ++ [u])) →\n        ∀ x ∈ u :: l,\n          ∃ p,\n            p.IsCycle ∧\n              p.length = (u :: l).length ∧\n                p.edges.Perm (List.zipWith (fun x1 x2 => s(x1, x2)) (u :: (l ++ [u])) (l ++ [u])) ∧\n                  ∀ (v : V), v ∈ p.support ↔ v ∈ u :: l",
+      "deps": [
+        "StripCycle.exists_cycle_of_list"
+      ]
+    },
+    {
+      "id": "StripCycle.oriented_cycle_eq_or_reverse",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {u : V} {p q : G.Walk u u},\n  p.IsCycle → q.IsCycle → p.edgeSet = q.edgeSet → p = q ∨ p = q.reverse",
+      "deps": [
+        "StripCycle.cycle_eq_of_same_snd"
+      ]
+    },
+    {
+      "id": "StripCycle.path_eq_of_edge_subset",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {u v : V} (p : G.Walk u v) {q : G.Walk u v},\n  p.IsPath → q.IsPath → p.edgeSet ⊆ q.edgeSet → p = q",
+      "deps": [
+        "StripCycle.tail_edge_subset"
+      ]
+    },
+    {
+      "id": "StripCycle.tail_edge_subset",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {u v w : V} {h : G.Adj u v} {p q : G.Walk v w},\n  s(u, v) ∉ p.edges → (SimpleGraph.Walk.cons h p).edgeSet ⊆ (SimpleGraph.Walk.cons h q).edgeSet → p.edgeSet ⊆ q.edgeSet",
+      "deps": []
+    },
+    {
+      "id": "StripLayers.active_at",
+      "kind": "theorem",
+      "statement": "∀ {a : ↑stripSet} {w : strip.Walk a a},\n  w.IsCycle →\n    ∀ {i : ℕ}, i < StripLayers.span w → (StripLayers.cutMask w.edges.toFinset (StripLayers.bottom w + ↑i)).card = 2",
+      "deps": [
+        "StripLayers.bottom",
+        "StripLayers.bottom_lt_top",
+        "StripLayers.cutMask",
+        "StripLayers.cut_bounds_iff",
+        "StripLayers.cut_card_zero_or_two",
+        "StripLayers.span",
+        "StripLayers.top"
+      ]
+    },
+    {
+      "id": "StripLayers.adj_only_two",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {a v x y z : V} {w : G.Walk a a},\n  w.IsCycle → w.toSubgraph.Adj v x → w.toSubgraph.Adj v y → x ≠ y → w.toSubgraph.Adj v z → z = x ∨ z = y",
+      "deps": []
+    },
+    {
+      "id": "StripLayers.at_left",
+      "kind": "theorem",
+      "statement": "∀ {h : ℤ} {v : ↑stripSet},\n  strip.Adj (StripLayers.pt 0 (h + 1)) v →\n    v = StripLayers.pt 0 h ∨ v = StripLayers.pt 0 (h + 1 + 1) ∨ v = StripLayers.pt 1 (h + 1)",
+      "deps": [
+        "StripLayers.pt"
+      ]
+    },
+    {
+      "id": "StripLayers.at_right",
+      "kind": "theorem",
+      "statement": "∀ {h : ℤ} {v : ↑stripSet},\n  strip.Adj (StripLayers.pt 2 (h + 1)) v →\n    v = StripLayers.pt 2 h ∨ v = StripLayers.pt 2 (h + 1 + 1) ∨ v = StripLayers.pt 1 (h + 1)",
+      "deps": [
+        "StripLayers.pt"
+      ]
+    },
+    {
+      "id": "StripLayers.bottom",
+      "kind": "def",
+      "statement": "{a b : ↑stripSet} → strip.Walk a b → ℤ",
+      "deps": [
+        "StripLayers.heights",
+        "StripLayers.heights_nonempty"
+      ]
+    },
+    {
+      "id": "StripLayers.bottom_lt_top",
+      "kind": "theorem",
+      "statement": "∀ {a : ↑stripSet} {w : strip.Walk a a}, w.IsCycle → StripLayers.bottom w < StripLayers.top w",
+      "deps": [
+        "StripLayers.bottom",
+        "StripLayers.height_bounds",
+        "StripLayers.top"
+      ]
+    },
+    {
+      "id": "StripLayers.bottom_reverse",
+      "kind": "theorem",
+      "statement": "∀ {u v : ↑stripSet} (p : strip.Walk u v), StripLayers.bottom p.reverse = StripLayers.bottom p",
+      "deps": [
+        "StripLayers.bottom",
+        "StripLayers.heights",
+        "StripLayers.heights_nonempty",
+        "StripLayers.heights_reverse"
+      ]
+    },
+    {
+      "id": "StripLayers.compatible_labels",
+      "kind": "theorem",
+      "statement": "∀ (s t : Finset (Fin 3)),\n  s.card = 2 →\n    t.card = 2 →\n      ¬(s = {0, 1} ∧ t = {1, 2}) →\n        ¬(s = {1, 2} ∧ t = {0, 1}) → StripWords.compatible (StripLayers.label t) (StripLayers.label s)",
+      "deps": [
+        "StripLayers.label",
+        "StripWords.Layer",
+        "StripWords.Layer.B",
+        "StripWords.Layer.L",
+        "StripWords.Layer.R",
+        "StripWords.compatible"
+      ]
+    },
+    {
+      "id": "StripLayers.crossing_endpoints",
+      "kind": "theorem",
+      "statement": "∀ {h : ℤ} {u v : ↑stripSet},\n  strip.Adj u v → (↑u).2 ≤ h → h < (↑v).2 → ∃ i, u = StripLayers.pt i h ∧ v = StripLayers.pt i (h + 1)",
+      "deps": [
+        "StripLayers.pt"
+      ]
+    },
+    {
+      "id": "StripLayers.crossing_image",
+      "kind": "theorem",
+      "statement": "∀ {a b : ↑stripSet} (w : strip.Walk a b) (h : ℤ),\n  Finset.image (fun i => StripLayers.upEdge i h) (StripLayers.cutMask w.edges.toFinset h) =\n    {e ∈ w.edges.toFinset | StripParity.crosses (StripLayers.below h) e = true}",
+      "deps": [
+        "StripLayers.cutMask",
+        "StripLayers.pt",
+        "StripLayers.upEdge",
+        "StripLayers.vertical_of_crossing",
+        "StripParity.crosses"
+      ]
+    },
+    {
+      "id": "StripLayers.cutMask",
+      "kind": "def",
+      "statement": "Finset (Sym2 ↑stripSet) → ℤ → Finset (Fin 3)",
+      "deps": [
+        "StripLayers.upEdge"
+      ]
+    },
+    {
+      "id": "StripLayers.cut_between",
+      "kind": "theorem",
+      "statement": "∀ {a b : ↑stripSet} (w : strip.Walk a b) {h j k : ℤ},\n  h ≤ j →\n    j ≤ k →\n      (StripLayers.cutMask w.edges.toFinset h).Nonempty →\n        (StripLayers.cutMask w.edges.toFinset k).Nonempty → (StripLayers.cutMask w.edges.toFinset j).Nonempty",
+      "deps": [
+        "StripLayers.cutMask",
+        "StripLayers.cut_nonempty_iff"
+      ]
+    },
+    {
+      "id": "StripLayers.cut_bounds_iff",
+      "kind": "theorem",
+      "statement": "∀ {a b : ↑stripSet} (w : strip.Walk a b) (h : ℤ),\n  (StripLayers.cutMask w.edges.toFinset h).Nonempty ↔ StripLayers.bottom w ≤ h ∧ h < StripLayers.top w",
+      "deps": [
+        "StripLayers.bottom",
+        "StripLayers.cutMask",
+        "StripLayers.cut_nonempty_iff",
+        "StripLayers.height_bounds",
+        "StripLayers.heights",
+        "StripLayers.heights_nonempty",
+        "StripLayers.top"
+      ]
+    },
+    {
+      "id": "StripLayers.cut_card_zero_or_two",
+      "kind": "theorem",
+      "statement": "∀ {a : ↑stripSet} {w : strip.Walk a a},\n  w.IsCycle →\n    ∀ (h : ℤ), (StripLayers.cutMask w.edges.toFinset h).card = 0 ∨ (StripLayers.cutMask w.edges.toFinset h).card = 2",
+      "deps": [
+        "StripLayers.crossing_image",
+        "StripLayers.cutMask",
+        "StripLayers.upEdge",
+        "StripLayers.upEdge_injective",
+        "StripParity.crosses",
+        "StripParity.even_count_crossings"
+      ]
+    },
+    {
+      "id": "StripLayers.cut_nonempty_iff",
+      "kind": "theorem",
+      "statement": "∀ {a b : ↑stripSet} (w : strip.Walk a b) (h : ℤ),\n  (StripLayers.cutMask w.edges.toFinset h).Nonempty ↔ (∃ u ∈ w.support, (↑u).2 ≤ h) ∧ ∃ v ∈ w.support, h < (↑v).2",
+      "deps": [
+        "StripLayers.cutMask",
+        "StripLayers.pt",
+        "StripLayers.upEdge",
+        "StripLayers.vertical_of_crossing",
+        "StripParity.crosses",
+        "StripParity.crossing_iff_support"
+      ]
+    },
+    {
+      "id": "StripLayers.edges_eq_of_masks_eq",
+      "kind": "theorem",
+      "statement": "∀ {a b : ↑stripSet} {p : strip.Walk a a} {q : strip.Walk b b},\n  p.IsCycle →\n    q.IsCycle →\n      (∀ (h : ℤ), StripLayers.cutMask p.edges.toFinset h = StripLayers.cutMask q.edges.toFinset h) →\n        p.edges.toFinset = q.edges.toFinset",
+      "deps": [
+        "StripLayers.crossing_endpoints",
+        "StripLayers.cutMask",
+        "StripLayers.horizontal_iff",
+        "StripLayers.in_column",
+        "StripLayers.pt",
+        "StripLayers.upEdge"
+      ]
+    },
+    {
+      "id": "StripLayers.height_bounds",
+      "kind": "theorem",
+      "statement": "∀ {a b : ↑stripSet} {w : strip.Walk a b} {v : ↑stripSet},\n  v ∈ w.support → StripLayers.bottom w ≤ (↑v).2 ∧ (↑v).2 ≤ StripLayers.top w",
+      "deps": [
+        "StripLayers.bottom",
+        "StripLayers.heights",
+        "StripLayers.mem_heights",
+        "StripLayers.top"
+      ]
+    },
+    {
+      "id": "StripLayers.heights",
+      "kind": "def",
+      "statement": "{a b : ↑stripSet} → strip.Walk a b → Finset ℤ",
+      "deps": []
+    },
+    {
+      "id": "StripLayers.heights_nonempty",
+      "kind": "theorem",
+      "statement": "∀ {a b : ↑stripSet} (w : strip.Walk a b), (StripLayers.heights w).Nonempty",
+      "deps": [
+        "StripLayers.heights",
+        "StripLayers.mem_heights"
+      ]
+    },
+    {
+      "id": "StripLayers.heights_reverse",
+      "kind": "theorem",
+      "statement": "∀ {u v : ↑stripSet} (p : strip.Walk u v), StripLayers.heights p.reverse = StripLayers.heights p",
+      "deps": [
+        "StripLayers.heights"
+      ]
+    },
+    {
+      "id": "StripLayers.horizontal_iff",
+      "kind": "theorem",
+      "statement": "∀ {a : ↑stripSet} {w : strip.Walk a a},\n  w.IsCycle →\n    ∀ (i : Fin 3),\n      i ≠ 1 →\n        ∀ (h : ℤ),\n          w.toSubgraph.Adj (StripLayers.pt i (h + 1)) (StripLayers.pt 1 (h + 1)) ↔\n            ¬(i ∈ StripLayers.cutMask w.edges.toFinset h ↔ i ∈ StripLayers.cutMask w.edges.toFinset (h + 1))",
+      "deps": [
+        "StripLayers.cutMask",
+        "StripLayers.mask_adj",
+        "StripLayers.outer_neighbors",
+        "StripLayers.pt",
+        "StripLayers.three_neighbors"
+      ]
+    },
+    {
+      "id": "StripLayers.in_column",
+      "kind": "theorem",
+      "statement": "∀ (v : ↑stripSet), ∃ i, v = StripLayers.pt i (↑v).2",
+      "deps": [
+        "StripLayers.pt"
+      ]
+    },
+    {
+      "id": "StripLayers.label",
+      "kind": "def",
+      "statement": "Finset (Fin 3) → StripWords.Layer",
+      "deps": [
+        "StripWords.Layer",
+        "StripWords.Layer.B",
+        "StripWords.Layer.L",
+        "StripWords.Layer.R"
+      ]
+    },
+    {
+      "id": "StripLayers.label_layerMask",
+      "kind": "theorem",
+      "statement": "∀ (l : StripWords.Layer), StripLayers.label (StripLayers.layerMask l) = l",
+      "deps": [
+        "StripLayers.label",
+        "StripLayers.layerMask",
+        "StripWords.Layer",
+        "StripWords.Layer.B",
+        "StripWords.Layer.L",
+        "StripWords.Layer.R",
+        "StripWords.instDecidableEqLayer"
+      ]
+    },
+    {
+      "id": "StripLayers.layerMask",
+      "kind": "def",
+      "statement": "StripWords.Layer → Finset (Fin 3)",
+      "deps": [
+        "StripWords.Layer",
+        "StripWords.Layer.B",
+        "StripWords.Layer.L",
+        "StripWords.Layer.R"
+      ]
+    },
+    {
+      "id": "StripLayers.layerMask_label",
+      "kind": "theorem",
+      "statement": "∀ (s : Finset (Fin 3)), s.card = 2 → StripLayers.layerMask (StripLayers.label s) = s",
+      "deps": [
+        "StripLayers.label",
+        "StripLayers.layerMask"
+      ]
+    },
+    {
+      "id": "StripLayers.left_label_iff",
+      "kind": "theorem",
+      "statement": "∀ (s : Finset (Fin 3)), s.card = 2 → (StripWords.touchesLeft (StripLayers.label s) = true ↔ 0 ∈ s)",
+      "deps": [
+        "StripLayers.label",
+        "StripWords.touchesLeft"
+      ]
+    },
+    {
+      "id": "StripLayers.left_persists",
+      "kind": "theorem",
+      "statement": "∀ {a : ↑stripSet} {w : strip.Walk a a},\n  w.IsCycle →\n    ∀ (h : ℤ),\n      1 ∈ StripLayers.cutMask w.edges.toFinset h →\n        1 ∈ StripLayers.cutMask w.edges.toFinset (h + 1) →\n          (0 ∈ StripLayers.cutMask w.edges.toFinset h ↔ 0 ∈ StripLayers.cutMask w.edges.toFinset (h + 1))",
+      "deps": [
+        "StripLayers.adj_only_two",
+        "StripLayers.at_left",
+        "StripLayers.cutMask",
+        "StripLayers.mask_adj",
+        "StripLayers.other_neighbor",
+        "StripLayers.pt"
+      ]
+    },
+    {
+      "id": "StripLayers.length_word",
+      "kind": "theorem",
+      "statement": "∀ {a b : ↑stripSet} (w : strip.Walk a b), (StripLayers.word w).length = StripLayers.span w",
+      "deps": [
+        "StripLayers.bottom",
+        "StripLayers.length_wordAt",
+        "StripLayers.span",
+        "StripLayers.word",
+        "StripWords.Layer"
+      ]
+    },
+    {
+      "id": "StripLayers.length_wordAt",
+      "kind": "theorem",
+      "statement": "∀ (E : Finset (Sym2 ↑stripSet)) (base : ℤ) (k : ℕ), (StripLayers.wordAt E base k).length = k",
+      "deps": [
+        "StripLayers.wordAt",
+        "StripWords.Layer"
+      ]
+    },
+    {
+      "id": "StripLayers.mask_adj",
+      "kind": "theorem",
+      "statement": "∀ {a : ↑stripSet} {w : strip.Walk a a} (i : Fin 3) (h : ℤ),\n  i ∈ StripLayers.cutMask w.edges.toFinset h ↔ w.toSubgraph.Adj (StripLayers.pt i h) (StripLayers.pt i (h + 1))",
+      "deps": [
+        "StripLayers.cutMask",
+        "StripLayers.pt",
+        "StripLayers.upEdge"
+      ]
+    },
+    {
+      "id": "StripLayers.mem_heights",
+      "kind": "theorem",
+      "statement": "∀ {a b : ↑stripSet} (w : strip.Walk a b), ∀ v ∈ w.support, (↑v).2 ∈ StripLayers.heights w",
+      "deps": [
+        "StripLayers.heights"
+      ]
+    },
+    {
+      "id": "StripLayers.no_mixed",
+      "kind": "theorem",
+      "statement": "∀ {a : ↑stripSet} {w : strip.Walk a a},\n  w.IsCycle →\n    ∀ (h : ℤ),\n      ¬(StripLayers.cutMask w.edges.toFinset h = {0, 1} ∧ StripLayers.cutMask w.edges.toFinset (h + 1) = {1, 2}) ∧\n        ¬(StripLayers.cutMask w.edges.toFinset h = {1, 2} ∧ StripLayers.cutMask w.edges.toFinset (h + 1) = {0, 1})",
+      "deps": [
+        "StripLayers.cutMask",
+        "StripLayers.left_persists"
+      ]
+    },
+    {
+      "id": "StripLayers.origin_mark",
+      "kind": "theorem",
+      "statement": "∀ {w : strip.Walk OMA.S_oeis_a022445.origin OMA.S_oeis_a022445.origin},\n  w.IsCycle → (-StripLayers.bottom w).toNat ∈ StripWords.rootLevels (StripLayers.word w)",
+      "deps": [
+        "StripLayers.bottom",
+        "StripLayers.height_bounds",
+        "StripLayers.pt",
+        "StripLayers.top",
+        "StripLayers.word",
+        "StripLayers.word_marks_iff",
+        "StripWords.rootLevels"
+      ]
+    },
+    {
+      "id": "StripLayers.other_neighbor",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {a v x : V} {w : G.Walk a a},\n  w.IsCycle → w.toSubgraph.Adj v x → ∃ z, w.toSubgraph.Adj v z ∧ z ≠ x",
+      "deps": []
+    },
+    {
+      "id": "StripLayers.outer_neighbors",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 3),\n  i ≠ 1 →\n    ∀ (h : ℤ) {v : ↑stripSet},\n      strip.Adj (StripLayers.pt i (h + 1)) v →\n        v = StripLayers.pt i h ∨ v = StripLayers.pt i (h + 1 + 1) ∨ v = StripLayers.pt 1 (h + 1)",
+      "deps": [
+        "StripLayers.at_left",
+        "StripLayers.at_right",
+        "StripLayers.pt"
+      ]
+    },
+    {
+      "id": "StripLayers.outer_visit_iff",
+      "kind": "theorem",
+      "statement": "∀ {a : ↑stripSet} {w : strip.Walk a a},\n  w.IsCycle →\n    ∀ (i : Fin 3),\n      i ≠ 1 →\n        ∀ (h : ℤ),\n          StripLayers.pt i (h + 1) ∈ w.support ↔\n            i ∈ StripLayers.cutMask w.edges.toFinset h ∨ i ∈ StripLayers.cutMask w.edges.toFinset (h + 1)",
+      "deps": [
+        "StripLayers.cutMask",
+        "StripLayers.mask_adj",
+        "StripLayers.outer_neighbors",
+        "StripLayers.pt"
+      ]
+    },
+    {
+      "id": "StripLayers.pt",
+      "kind": "def",
+      "statement": "Fin 3 → ℤ → ↑stripSet",
+      "deps": []
+    },
+    {
+      "id": "StripLayers.span",
+      "kind": "def",
+      "statement": "{a b : ↑stripSet} → strip.Walk a b → ℕ",
+      "deps": [
+        "StripLayers.bottom",
+        "StripLayers.top"
+      ]
+    },
+    {
+      "id": "StripLayers.three_neighbors",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {a v d u m : V} {w : G.Walk a a},\n  w.IsCycle →\n    d ≠ u →\n      d ≠ m →\n        u ≠ m →\n          (∀ (z : V), w.toSubgraph.Adj v z → z = d ∨ z = u ∨ z = m) →\n            (w.toSubgraph.Adj v m ↔ ¬(w.toSubgraph.Adj v d ↔ w.toSubgraph.Adj v u))",
+      "deps": [
+        "StripLayers.adj_only_two",
+        "StripLayers.other_neighbor"
+      ]
+    },
+    {
+      "id": "StripLayers.top",
+      "kind": "def",
+      "statement": "{a b : ↑stripSet} → strip.Walk a b → ℤ",
+      "deps": [
+        "StripLayers.heights",
+        "StripLayers.heights_nonempty"
+      ]
+    },
+    {
+      "id": "StripLayers.top_reverse",
+      "kind": "theorem",
+      "statement": "∀ {u v : ↑stripSet} (p : strip.Walk u v), StripLayers.top p.reverse = StripLayers.top p",
+      "deps": [
+        "StripLayers.heights",
+        "StripLayers.heights_nonempty",
+        "StripLayers.heights_reverse",
+        "StripLayers.top"
+      ]
+    },
+    {
+      "id": "StripLayers.upEdge",
+      "kind": "def",
+      "statement": "Fin 3 → ℤ → Sym2 ↑stripSet",
+      "deps": [
+        "StripLayers.pt"
+      ]
+    },
+    {
+      "id": "StripLayers.upEdge_injective",
+      "kind": "theorem",
+      "statement": "∀ (h : ℤ), Function.Injective fun i => StripLayers.upEdge i h",
+      "deps": [
+        "StripLayers.pt",
+        "StripLayers.upEdge"
+      ]
+    },
+    {
+      "id": "StripLayers.vertical_of_crossing",
+      "kind": "theorem",
+      "statement": "∀ {a b : ↑stripSet} (w : strip.Walk a b) (h : ℤ),\n  ∀ e ∈ w.edges, StripParity.crosses (StripLayers.below h) e = true → ∃ i, StripLayers.upEdge i h = e",
+      "deps": [
+        "StripLayers.crossing_endpoints",
+        "StripLayers.pt",
+        "StripLayers.upEdge",
+        "StripParity.crosses"
+      ]
+    },
+    {
+      "id": "StripLayers.word",
+      "kind": "def",
+      "statement": "{a b : ↑stripSet} → strip.Walk a b → List StripWords.Layer",
+      "deps": [
+        "StripLayers.bottom",
+        "StripLayers.span",
+        "StripLayers.wordAt",
+        "StripWords.Layer"
+      ]
+    },
+    {
+      "id": "StripLayers.wordAt",
+      "kind": "def",
+      "statement": "Finset (Sym2 ↑stripSet) → ℤ → ℕ → List StripWords.Layer",
+      "deps": [
+        "StripLayers.cutMask",
+        "StripLayers.label",
+        "StripWords.Layer"
+      ]
+    },
+    {
+      "id": "StripLayers.wordAt_marks",
+      "kind": "theorem",
+      "statement": "∀ (E : Finset (Sym2 ↑stripSet)) (b : ℤ) (k j : ℕ),\n  j ∈ StripWords.rootLevels (StripLayers.wordAt E b k) ↔\n    ∃ i < k, StripWords.touchesLeft (StripLayers.label (StripLayers.cutMask E (b + ↑i))) = true ∧ (j = i ∨ j = i + 1)",
+      "deps": [
+        "StripLayers.cutMask",
+        "StripLayers.label",
+        "StripLayers.length_wordAt",
+        "StripLayers.wordAt",
+        "StripTransfer.leftLevels",
+        "StripWords.Layer",
+        "StripWords.rootLevels",
+        "StripWords.touchesLeft"
+      ]
+    },
+    {
+      "id": "StripLayers.wordAt_valid",
+      "kind": "theorem",
+      "statement": "∀ {a : ↑stripSet} {w : strip.Walk a a},\n  w.IsCycle →\n    ∀ (k : ℕ),\n      0 < k → k ≤ StripLayers.span w → StripWords.valid (StripLayers.wordAt w.edges.toFinset (StripLayers.bottom w) k)",
+      "deps": [
+        "StripLayers.active_at",
+        "StripLayers.bottom",
+        "StripLayers.compatible_labels",
+        "StripLayers.cutMask",
+        "StripLayers.label",
+        "StripLayers.no_mixed",
+        "StripLayers.span",
+        "StripLayers.wordAt",
+        "StripWords.compatible",
+        "StripWords.valid"
+      ]
+    },
+    {
+      "id": "StripLayers.word_marks_iff",
+      "kind": "theorem",
+      "statement": "∀ {a : ↑stripSet} {w : strip.Walk a a},\n  w.IsCycle →\n    ∀ (j : ℕ), j ∈ StripWords.rootLevels (StripLayers.word w) ↔ StripLayers.pt 0 (StripLayers.bottom w + ↑j) ∈ w.support",
+      "deps": [
+        "StripLayers.active_at",
+        "StripLayers.bottom",
+        "StripLayers.bottom_lt_top",
+        "StripLayers.cutMask",
+        "StripLayers.cut_bounds_iff",
+        "StripLayers.label",
+        "StripLayers.left_label_iff",
+        "StripLayers.outer_visit_iff",
+        "StripLayers.pt",
+        "StripLayers.span",
+        "StripLayers.top",
+        "StripLayers.word",
+        "StripLayers.wordAt",
+        "StripLayers.wordAt_marks",
+        "StripWords.rootLevels",
+        "StripWords.touchesLeft"
+      ]
+    },
+    {
+      "id": "StripLayers.word_reverse",
+      "kind": "theorem",
+      "statement": "∀ {u v : ↑stripSet} (p : strip.Walk u v), StripLayers.word p.reverse = StripLayers.word p",
+      "deps": [
+        "StripLayers.bottom",
+        "StripLayers.bottom_reverse",
+        "StripLayers.span",
+        "StripLayers.top",
+        "StripLayers.top_reverse",
+        "StripLayers.word",
+        "StripLayers.wordAt",
+        "StripWords.Layer"
+      ]
+    },
+    {
+      "id": "StripLayers.word_valid",
+      "kind": "theorem",
+      "statement": "∀ {a : ↑stripSet} {w : strip.Walk a a}, w.IsCycle → StripWords.valid (StripLayers.word w)",
+      "deps": [
+        "StripLayers.bottom",
+        "StripLayers.bottom_lt_top",
+        "StripLayers.span",
+        "StripLayers.top",
+        "StripLayers.word",
+        "StripLayers.wordAt_valid",
+        "StripWords.valid"
+      ]
+    },
+    {
+      "id": "StripParity.count_crossings_mod_two",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {a b : V} (w : G.Walk a b) (c : V → Bool),\n  List.countP (StripParity.crosses c) w.edges % 2 = if c a = c b then 0 else 1",
+      "deps": [
+        "StripParity.crosses"
+      ]
+    },
+    {
+      "id": "StripParity.crosses",
+      "kind": "def",
+      "statement": "{V : Type u_1} → (V → Bool) → Sym2 V → Bool",
+      "deps": []
+    },
+    {
+      "id": "StripParity.crossing_iff_support",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {a b : V} (w : G.Walk a b) (c : V → Bool),\n  (∃ e ∈ w.edges, StripParity.crosses c e = true) ↔ ∃ u ∈ w.support, ∃ v ∈ w.support, c u ≠ c v",
+      "deps": [
+        "StripParity.crosses",
+        "StripParity.no_crossing_iff_constant"
+      ]
+    },
+    {
+      "id": "StripParity.even_count_crossings",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {a : V} (w : G.Walk a a) (c : V → Bool),\n  Even (List.countP (StripParity.crosses c) w.edges)",
+      "deps": [
+        "StripParity.count_crossings_mod_two",
+        "StripParity.crosses"
+      ]
+    },
+    {
+      "id": "StripParity.no_crossing_iff_constant",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {a b : V} (w : G.Walk a b) (c : V → Bool),\n  (∀ e ∈ w.edges, StripParity.crosses c e = false) ↔ ∀ u ∈ w.support, c u = c a",
+      "deps": [
+        "StripParity.crosses"
+      ]
+    },
+    {
+      "id": "StripTransfer.card_leftLevels_cons",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} (touches : α → Bool) (t : α) (w : List α),\n  (StripTransfer.leftLevels touches (t :: w)).card =\n    (StripTransfer.leftLevels touches w).card +\n      if touches t = true then if Option.map touches w.head? = some true then 1 else 2 else 0",
+      "deps": [
+        "StripTransfer.leftLevels",
+        "StripTransfer.level_le_length",
+        "StripTransfer.top_mem_levels_iff"
+      ]
+    },
+    {
+      "id": "StripTransfer.coeff_thrice",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (p : ℤ⟦X⟧), (coeff n) (3 * p) = 3 * (coeff n) p",
+      "deps": []
+    },
+    {
+      "id": "StripTransfer.coeff_twice",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (p : ℤ⟦X⟧), (coeff n) (2 * p) = 2 * (coeff n) p",
+      "deps": []
+    },
+    {
+      "id": "StripTransfer.coeff_two",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), (coeff n) 2 = if n = 0 then 2 else 0",
+      "deps": []
+    },
+    {
+      "id": "StripTransfer.leftLevels",
+      "kind": "def",
+      "statement": "{α : Type u_1} → (α → Bool) → List α → Finset ℕ",
+      "deps": []
+    },
+    {
+      "id": "StripTransfer.level_le_length",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} (touches : α → Bool) {w : List α} {j : ℕ}, j ∈ StripTransfer.leftLevels touches w → j ≤ w.length",
+      "deps": [
+        "StripTransfer.leftLevels"
+      ]
+    },
+    {
+      "id": "StripTransfer.mem_leftLevels_iff",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} (touches : α → Bool) (w : List α) (j : ℕ),\n  j ∈ StripTransfer.leftLevels touches w ↔\n    ∃ above t below, w = above ++ t :: below ∧ touches t = true ∧ (j = below.length ∨ j = below.length + 1)",
+      "deps": [
+        "StripTransfer.leftLevels"
+      ]
+    },
+    {
+      "id": "StripTransfer.shift_twice",
+      "kind": "theorem",
+      "statement": "∀ (p : ℤ⟦X⟧), X ^ 2 * p = X * (X * p)",
+      "deps": []
+    },
+    {
+      "id": "StripTransfer.stripSeries",
+      "kind": "def",
+      "statement": "(ℕ → ℕ) → ℤ⟦X⟧",
+      "deps": []
+    },
+    {
+      "id": "StripTransfer.strip_series_eqs",
+      "kind": "theorem",
+      "statement": "∀ (c b w z : ℕ → ℕ),\n  (c 0, b 0, w 0, z 0) = (0, 0, 0, 0) →\n    (c 1, b 1, w 1, z 1) = (0, 0, 0, 0) →\n      (c 2, b 2, w 2, z 2) = (1, 0, 2, 0) →\n        (∀ (n : ℕ),\n            (c (n + 3), b (n + 3), w (n + 3), z (n + 3)) =\n              (c (n + 2) + b (n + 2), (if n = 0 then 1 else 0) + 2 * c (n + 1) + b (n + 2),\n                w (n + 2) + 2 * z (n + 2) + c (n + 2) + b (n + 2),\n                (if n = 0 then 2 else 0) + w (n + 1) + 3 * c (n + 1) + z (n + 2) + b (n + 2))) →\n          StripTransfer.stripSeries c = X ^ 2 + X * (StripTransfer.stripSeries c + StripTransfer.stripSeries b) ∧\n            StripTransfer.stripSeries b =\n                X ^ 3 + 2 * X ^ 2 * StripTransfer.stripSeries c + X * StripTransfer.stripSeries b ∧\n              StripTransfer.stripSeries w =\n                  2 * X ^ 2 +\n                    X *\n                      (StripTransfer.stripSeries w + 2 * StripTransfer.stripSeries z + StripTransfer.stripSeries c +\n                        StripTransfer.stripSeries b) ∧\n                StripTransfer.stripSeries z =\n                  2 * X ^ 3 + X ^ 2 * (StripTransfer.stripSeries w + 3 * StripTransfer.stripSeries c) +\n                    X * (StripTransfer.stripSeries z + StripTransfer.stripSeries b)",
+      "deps": [
+        "StripTransfer.coeff_thrice",
+        "StripTransfer.coeff_twice",
+        "StripTransfer.coeff_two",
+        "StripTransfer.shift_twice",
+        "StripTransfer.stripSeries"
+      ]
+    },
+    {
+      "id": "StripTransfer.strip_series_total",
+      "kind": "theorem",
+      "statement": "∀ (a w z : ℕ → ℕ),\n  a 0 = 1 →\n    w 0 = 0 →\n      z 0 = 0 →\n        (∀ (n : ℕ), a (n + 1) = 2 * (w (n + 1) + z (n + 1))) →\n          StripTransfer.stripSeries a = 1 + 2 * (StripTransfer.stripSeries w + StripTransfer.stripSeries z)",
+      "deps": [
+        "StripTransfer.coeff_twice",
+        "StripTransfer.stripSeries"
+      ]
+    },
+    {
+      "id": "StripTransfer.top_mem_levels_iff",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} (touches : α → Bool) (w : List α),\n  w.length ∈ StripTransfer.leftLevels touches w ↔ Option.map touches w.head? = some true",
+      "deps": [
+        "StripTransfer.leftLevels",
+        "StripTransfer.level_le_length"
+      ]
+    },
+    {
+      "id": "StripTransfer.transfer_identity",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] (x a c b w z : R),\n  c = x ^ 2 + x * (c + b) →\n    b = x ^ 3 + 2 * x ^ 2 * c + x * b →\n      w = 2 * x ^ 2 + x * (w + 2 * z + c + b) →\n        z = 2 * x ^ 3 + x ^ 2 * (w + 3 * c) + x * (z + b) →\n          a = 1 + 2 * (w + z) →\n            a * ((1 + x ^ 2) ^ 2 * (1 - 2 * x) ^ 2) =\n              1 - 4 * x + 10 * x ^ 2 - 14 * x ^ 3 + 27 * x ^ 4 - 18 * x ^ 5 + 10 * x ^ 6 - 6 * x ^ 7",
+      "deps": []
+    },
+    {
+      "id": "StripWords.BCount",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "StripWords.Layer",
+        "StripWords.Layer.B",
+        "StripWords.words"
+      ]
+    },
+    {
+      "id": "StripWords.C",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "StripWords.Layer",
+        "StripWords.Layer.L",
+        "StripWords.words"
+      ]
+    },
+    {
+      "id": "StripWords.Layer",
+      "kind": "other",
+      "statement": "Type",
+      "deps": [
+        "StripWords.Layer.B",
+        "StripWords.Layer.L",
+        "StripWords.Layer.R"
+      ]
+    },
+    {
+      "id": "StripWords.Layer.B",
+      "kind": "other",
+      "statement": "StripWords.Layer",
+      "deps": [
+        "StripWords.Layer"
+      ]
+    },
+    {
+      "id": "StripWords.Layer.L",
+      "kind": "other",
+      "statement": "StripWords.Layer",
+      "deps": [
+        "StripWords.Layer"
+      ]
+    },
+    {
+      "id": "StripWords.Layer.R",
+      "kind": "other",
+      "statement": "StripWords.Layer",
+      "deps": [
+        "StripWords.Layer"
+      ]
+    },
+    {
+      "id": "StripWords.Layer.ctorElimType",
+      "kind": "def",
+      "statement": "{motive : StripWords.Layer → Sort u} → ℕ → Sort (max 1 u)",
+      "deps": [
+        "StripWords.Layer",
+        "StripWords.Layer.B",
+        "StripWords.Layer.L",
+        "StripWords.Layer.R"
+      ]
+    },
+    {
+      "id": "StripWords.Layer.ofNat",
+      "kind": "def",
+      "statement": "ℕ → StripWords.Layer",
+      "deps": [
+        "StripWords.Layer",
+        "StripWords.Layer.B",
+        "StripWords.Layer.L",
+        "StripWords.Layer.R"
+      ]
+    },
+    {
+      "id": "StripWords.Layer.ofNat_ctorIdx",
+      "kind": "theorem",
+      "statement": "∀ (x : StripWords.Layer), StripWords.Layer.ofNat x.ctorIdx = x",
+      "deps": [
+        "StripWords.Layer",
+        "StripWords.Layer.B",
+        "StripWords.Layer.L",
+        "StripWords.Layer.R",
+        "StripWords.Layer.ofNat"
+      ]
+    },
+    {
+      "id": "StripWords.Layer.toCtorIdx",
+      "kind": "def",
+      "statement": "StripWords.Layer → ℕ",
+      "deps": [
+        "StripWords.Layer",
+        "StripWords.Layer.B",
+        "StripWords.Layer.L",
+        "StripWords.Layer.R"
+      ]
+    },
+    {
+      "id": "StripWords.Marked",
+      "kind": "def",
+      "statement": "ℕ → Type",
+      "deps": [
+        "StripWords.Layer",
+        "StripWords.cost",
+        "StripWords.rootLevels",
+        "StripWords.valid"
+      ]
+    },
+    {
+      "id": "StripWords.PositiveCycle",
+      "kind": "def",
+      "statement": "ℕ → Type",
+      "deps": []
+    },
+    {
+      "id": "StripWords.RootedWord",
+      "kind": "def",
+      "statement": "ℕ → Type",
+      "deps": [
+        "StripWords.Layer",
+        "StripWords.Layer.B",
+        "StripWords.Layer.L",
+        "StripWords.Layer.R",
+        "StripWords.instDecidableEqLayer",
+        "StripWords.rootLevels",
+        "StripWords.words"
+      ]
+    },
+    {
+      "id": "StripWords.W",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "StripWords.Layer.L",
+        "StripWords.Layer.R",
+        "StripWords.weight"
+      ]
+    },
+    {
+      "id": "StripWords.Z",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "StripWords.Layer.B",
+        "StripWords.weight"
+      ]
+    },
+    {
+      "id": "StripWords.base_one",
+      "kind": "theorem",
+      "statement": "(StripWords.C 1, StripWords.BCount 1, StripWords.W 1, StripWords.Z 1) = (0, 0, 0, 0)",
+      "deps": [
+        "StripWords.BCount",
+        "StripWords.C",
+        "StripWords.Layer",
+        "StripWords.Layer.B",
+        "StripWords.Layer.L",
+        "StripWords.Layer.R",
+        "StripWords.W",
+        "StripWords.Z",
+        "StripWords.marks",
+        "StripWords.weight",
+        "StripWords.words"
+      ]
+    },
+    {
+      "id": "StripWords.base_two",
+      "kind": "theorem",
+      "statement": "(StripWords.C 2, StripWords.BCount 2, StripWords.W 2, StripWords.Z 2) = (1, 0, 2, 0)",
+      "deps": [
+        "StripWords.BCount",
+        "StripWords.C",
+        "StripWords.Layer",
+        "StripWords.Layer.B",
+        "StripWords.Layer.L",
+        "StripWords.Layer.R",
+        "StripWords.W",
+        "StripWords.Z",
+        "StripWords.marks",
+        "StripWords.weight",
+        "StripWords.words"
+      ]
+    },
+    {
+      "id": "StripWords.base_zero",
+      "kind": "theorem",
+      "statement": "(StripWords.C 0, StripWords.BCount 0, StripWords.W 0, StripWords.Z 0) = (0, 0, 0, 0)",
+      "deps": [
+        "StripWords.BCount",
+        "StripWords.C",
+        "StripWords.Layer",
+        "StripWords.Layer.B",
+        "StripWords.Layer.L",
+        "StripWords.Layer.R",
+        "StripWords.W",
+        "StripWords.Z",
+        "StripWords.marks",
+        "StripWords.weight",
+        "StripWords.words"
+      ]
+    },
+    {
+      "id": "StripWords.card_marked",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), Nat.card (StripWords.Marked n) = StripWords.W n + StripWords.Z n",
+      "deps": [
+        "StripWords.Marked",
+        "StripWords.RootedWord",
+        "StripWords.W",
+        "StripWords.Z",
+        "StripWords.card_rootedWord",
+        "StripWords.markedEquivRooted"
+      ]
+    },
+    {
+      "id": "StripWords.card_rootLevels_eq_marks",
+      "kind": "theorem",
+      "statement": "∀ (w : List StripWords.Layer), (StripWords.rootLevels w).card = StripWords.marks w",
+      "deps": [
+        "StripTransfer.card_leftLevels_cons",
+        "StripTransfer.leftLevels",
+        "StripWords.Layer",
+        "StripWords.Layer.B",
+        "StripWords.Layer.L",
+        "StripWords.Layer.R",
+        "StripWords.marks",
+        "StripWords.rootLevels",
+        "StripWords.touchesLeft"
+      ]
+    },
+    {
+      "id": "StripWords.card_rootedWord",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), Nat.card (StripWords.RootedWord n) = StripWords.W n + StripWords.Z n",
+      "deps": [
+        "StripWords.Layer",
+        "StripWords.Layer.B",
+        "StripWords.Layer.L",
+        "StripWords.Layer.R",
+        "StripWords.RootedWord",
+        "StripWords.W",
+        "StripWords.Z",
+        "StripWords.card_rootLevels_eq_marks",
+        "StripWords.cost",
+        "StripWords.instDecidableEqLayer",
+        "StripWords.marks",
+        "StripWords.mem_words",
+        "StripWords.rootLevels",
+        "StripWords.sum_marks_toFinset",
+        "StripWords.valid",
+        "StripWords.words",
+        "StripWords.words_nodup"
+      ]
+    },
+    {
+      "id": "StripWords.combine_nodup",
+      "kind": "theorem",
+      "statement": "∀ (s : StripWords.Layer) (p : Prop) [inst : Decidable p] (v : List (List StripWords.Layer)),\n  v.Nodup → [] ∉ v → ((if p then [[s]] else []) ++ List.map (fun x => s :: x) v).Nodup",
+      "deps": [
+        "StripWords.Layer"
+      ]
+    },
+    {
+      "id": "StripWords.compatible",
+      "kind": "def",
+      "statement": "StripWords.Layer → StripWords.Layer → Prop",
+      "deps": [
+        "StripWords.Layer",
+        "StripWords.Layer.B",
+        "StripWords.Layer.L",
+        "StripWords.Layer.R"
+      ]
+    },
+    {
+      "id": "StripWords.cost",
+      "kind": "def",
+      "statement": "List StripWords.Layer → ℕ",
+      "deps": [
+        "StripWords.Layer",
+        "StripWords.firstCost",
+        "StripWords.stepCost"
+      ]
+    },
+    {
+      "id": "StripWords.firstCost",
+      "kind": "def",
+      "statement": "StripWords.Layer → ℕ",
+      "deps": [
+        "StripWords.Layer",
+        "StripWords.Layer.B",
+        "StripWords.Layer.L",
+        "StripWords.Layer.R"
+      ]
+    },
+    {
+      "id": "StripWords.firstMarks",
+      "kind": "def",
+      "statement": "StripWords.Layer → ℕ",
+      "deps": [
+        "StripWords.Layer",
+        "StripWords.Layer.B",
+        "StripWords.Layer.L",
+        "StripWords.Layer.R"
+      ]
+    },
+    {
+      "id": "StripWords.gf_of_count_eq",
+      "kind": "theorem",
+      "statement": "∀ (f : ℕ → ℕ),\n  (∀ (n : ℕ), f n = (if n = 0 then 1 else 0) + 2 * Nat.card (StripWords.RootedWord n)) →\n    (mk fun n => ↑(f n)) * ((1 + X ^ 2) ^ 2 * (1 - 2 * X) ^ 2) =\n      1 - 4 * X + 10 * X ^ 2 - 14 * X ^ 3 + 27 * X ^ 4 - 18 * X ^ 5 + 10 * X ^ 6 - 6 * X ^ 7",
+      "deps": [
+        "StripTransfer.stripSeries",
+        "StripTransfer.strip_series_eqs",
+        "StripTransfer.strip_series_total",
+        "StripTransfer.transfer_identity",
+        "StripWords.BCount",
+        "StripWords.C",
+        "StripWords.RootedWord",
+        "StripWords.W",
+        "StripWords.Z",
+        "StripWords.base_one",
+        "StripWords.base_two",
+        "StripWords.base_zero",
+        "StripWords.card_rootedWord",
+        "StripWords.words_rec"
+      ]
+    },
+    {
+      "id": "StripWords.gf_of_geometric_embeddings",
+      "kind": "theorem",
+      "statement": "(∀ (n : ℕ), 0 < n → Nonempty (StripWords.PositiveCycle n ↪ Bool × StripWords.Marked n)) →\n  (∀ (n : ℕ), 0 < n → Nonempty (Bool × StripWords.Marked n ↪ StripWords.PositiveCycle n)) →\n    (mk fun n => ↑(a n)) * ((1 + X ^ 2) ^ 2 * (1 - 2 * X) ^ 2) =\n      1 - 4 * X + 10 * X ^ 2 - 14 * X ^ 3 + 27 * X ^ 4 - 18 * X ^ 5 + 10 * X ^ 6 - 6 * X ^ 7",
+      "deps": [
+        "StripWords.BCount",
+        "StripWords.C",
+        "StripWords.Marked",
+        "StripWords.PositiveCycle",
+        "StripWords.RootedWord",
+        "StripWords.W",
+        "StripWords.Z",
+        "StripWords.base_zero",
+        "StripWords.card_marked",
+        "StripWords.card_rootedWord",
+        "StripWords.gf_of_rooted_count"
+      ]
+    },
+    {
+      "id": "StripWords.gf_of_layer_geometry",
+      "kind": "theorem",
+      "statement": "(∀ {p : strip.Walk OMA.S_oeis_a022445.origin OMA.S_oeis_a022445.origin},\n    p.IsCycle → p.length = 2 * StripWords.cost (StripLayers.word p)) →\n  (∀ {p q : strip.Walk OMA.S_oeis_a022445.origin OMA.S_oeis_a022445.origin},\n      p.IsCycle →\n        q.IsCycle →\n          StripLayers.bottom p = StripLayers.bottom q →\n            StripLayers.word p = StripLayers.word q → p.edges.toFinset = q.edges.toFinset) →\n    (∀ (s : StripWords.Layer) (w : List StripWords.Layer) (j : ℕ),\n        StripWords.valid (s :: w) →\n          j ∈ StripWords.rootLevels (s :: w) →\n            ∃ p,\n              p.IsCycle ∧\n                p.length = 2 * StripWords.cost (s :: w) ∧ StripLayers.word p = s :: w ∧ StripLayers.bottom p = -↑j) →\n      (mk fun n => ↑(a n)) * ((1 + X ^ 2) ^ 2 * (1 - 2 * X) ^ 2) =\n        1 - 4 * X + 10 * X ^ 2 - 14 * X ^ 3 + 27 * X ^ 4 - 18 * X ^ 5 + 10 * X ^ 6 - 6 * X ^ 7",
+      "deps": [
+        "StripLayers.bottom",
+        "StripLayers.word",
+        "StripWords.Layer",
+        "StripWords.Marked",
+        "StripWords.PositiveCycle",
+        "StripWords.cost",
+        "StripWords.gf_of_geometric_embeddings",
+        "StripWords.markedCycleEquivOfGeometry",
+        "StripWords.rootLevels",
+        "StripWords.valid"
+      ]
+    },
+    {
+      "id": "StripWords.gf_of_rooted_count",
+      "kind": "theorem",
+      "statement": "(∀ (n : ℕ), a n = (if n = 0 then 1 else 0) + 2 * Nat.card (StripWords.RootedWord n)) →\n  (mk fun n => ↑(a n)) * ((1 + X ^ 2) ^ 2 * (1 - 2 * X) ^ 2) =\n    1 - 4 * X + 10 * X ^ 2 - 14 * X ^ 3 + 27 * X ^ 4 - 18 * X ^ 5 + 10 * X ^ 6 - 6 * X ^ 7",
+      "deps": [
+        "StripWords.RootedWord",
+        "StripWords.gf_of_count_eq"
+      ]
+    },
+    {
+      "id": "StripWords.instDecidableEqLayer",
+      "kind": "def",
+      "statement": "DecidableEq StripWords.Layer",
+      "deps": [
+        "StripWords.Layer",
+        "StripWords.Layer.B",
+        "StripWords.Layer.L",
+        "StripWords.Layer.R",
+        "StripWords.Layer.ofNat",
+        "StripWords.Layer.ofNat_ctorIdx"
+      ]
+    },
+    {
+      "id": "StripWords.length_right",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), (StripWords.words StripWords.Layer.R n).length = StripWords.C n",
+      "deps": [
+        "StripWords.C",
+        "StripWords.Layer",
+        "StripWords.Layer.B",
+        "StripWords.Layer.L",
+        "StripWords.Layer.R",
+        "StripWords.words"
+      ]
+    },
+    {
+      "id": "StripWords.markedCycleEquiv",
+      "kind": "def",
+      "statement": "{n : ℕ} →\n  (edge : StripWords.Marked n → Set (Sym2 ↑stripSet)) →\n    Function.Injective edge →\n      (∀ (p : StripWords.PositiveCycle n), ∃ m, (↑p).edgeSet = edge m) →\n        (∀ (m : StripWords.Marked n), ∃ p, (↑p).edgeSet = edge m) →\n          Bool × StripWords.Marked n ≃ StripWords.PositiveCycle n",
+      "deps": [
+        "StripCycle.cycle_ne_reverse",
+        "StripCycle.oriented_cycle_eq_or_reverse",
+        "StripWords.Marked",
+        "StripWords.PositiveCycle",
+        "StripWords.reversePositive"
+      ]
+    },
+    {
+      "id": "StripWords.markedCycleEquivOfEncode",
+      "kind": "def",
+      "statement": "{n : ℕ} →\n  (mark : StripWords.PositiveCycle n → StripWords.Marked n) →\n    Function.Surjective mark →\n      (∀ (p q : StripWords.PositiveCycle n), mark p = mark q ↔ (↑p).edgeSet = (↑q).edgeSet) →\n        Bool × StripWords.Marked n ≃ StripWords.PositiveCycle n",
+      "deps": [
+        "StripWords.Marked",
+        "StripWords.PositiveCycle",
+        "StripWords.markedCycleEquiv"
+      ]
+    },
+    {
+      "id": "StripWords.markedCycleEquivOfGeometry",
+      "kind": "def",
+      "statement": "{n : ℕ} →\n  (∀ (p : StripWords.PositiveCycle n), StripWords.cost (StripLayers.word ↑p) = n) →\n    (∀ (p q : StripWords.PositiveCycle n),\n        StripLayers.bottom ↑p = StripLayers.bottom ↑q →\n          StripLayers.word ↑p = StripLayers.word ↑q → (↑p).edgeSet = (↑q).edgeSet) →\n      (∀ (m : StripWords.Marked n), ∃ p, StripLayers.word ↑p = ↑m.fst ∧ (-StripLayers.bottom ↑p).toNat = ↑m.snd) →\n        Bool × StripWords.Marked n ≃ StripWords.PositiveCycle n",
+      "deps": [
+        "StripLayers.bottom",
+        "StripLayers.bottom_reverse",
+        "StripLayers.height_bounds",
+        "StripLayers.origin_mark",
+        "StripLayers.top",
+        "StripLayers.word",
+        "StripLayers.word_reverse",
+        "StripLayers.word_valid",
+        "StripWords.Layer",
+        "StripWords.Marked",
+        "StripWords.PositiveCycle",
+        "StripWords.cost",
+        "StripWords.markedCycleEquivOfReversal",
+        "StripWords.marked_ext",
+        "StripWords.reversePositive",
+        "StripWords.rootLevels",
+        "StripWords.valid"
+      ]
+    },
+    {
+      "id": "StripWords.markedCycleEquivOfReversal",
+      "kind": "def",
+      "statement": "{n : ℕ} →\n  (mark : StripWords.PositiveCycle n → StripWords.Marked n) →\n    Function.Surjective mark →\n      (∀ (p q : StripWords.PositiveCycle n), mark p = mark q → (↑p).edgeSet = (↑q).edgeSet) →\n        (∀ (p : StripWords.PositiveCycle n), mark (StripWords.reversePositive p) = mark p) →\n          Bool × StripWords.Marked n ≃ StripWords.PositiveCycle n",
+      "deps": [
+        "StripCycle.oriented_cycle_eq_or_reverse",
+        "StripWords.Marked",
+        "StripWords.PositiveCycle",
+        "StripWords.markedCycleEquivOfEncode",
+        "StripWords.reversePositive"
+      ]
+    },
+    {
+      "id": "StripWords.markedEquivRooted",
+      "kind": "def",
+      "statement": "(n : ℕ) → StripWords.Marked n ≃ StripWords.RootedWord n",
+      "deps": [
+        "StripWords.Layer",
+        "StripWords.Layer.B",
+        "StripWords.Layer.L",
+        "StripWords.Layer.R",
+        "StripWords.Marked",
+        "StripWords.RootedWord",
+        "StripWords.cost",
+        "StripWords.instDecidableEqLayer",
+        "StripWords.mem_all_words",
+        "StripWords.rootLevels",
+        "StripWords.valid",
+        "StripWords.words"
+      ]
+    },
+    {
+      "id": "StripWords.marked_ext",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {x y : StripWords.Marked n}, ↑x.fst = ↑y.fst → ↑x.snd = ↑y.snd → x = y",
+      "deps": [
+        "StripWords.Layer",
+        "StripWords.Marked",
+        "StripWords.cost",
+        "StripWords.rootLevels",
+        "StripWords.valid"
+      ]
+    },
+    {
+      "id": "StripWords.marks",
+      "kind": "def",
+      "statement": "List StripWords.Layer → ℕ",
+      "deps": [
+        "StripWords.Layer",
+        "StripWords.firstMarks",
+        "StripWords.stepMarks"
+      ]
+    },
+    {
+      "id": "StripWords.mem_all_words",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (w : List StripWords.Layer),\n  w ∈\n      (StripWords.words StripWords.Layer.L n ++ StripWords.words StripWords.Layer.R n ++\n          StripWords.words StripWords.Layer.B n).toFinset ↔\n    StripWords.valid w ∧ StripWords.cost w = n",
+      "deps": [
+        "StripWords.Layer",
+        "StripWords.Layer.B",
+        "StripWords.Layer.L",
+        "StripWords.Layer.R",
+        "StripWords.cost",
+        "StripWords.instDecidableEqLayer",
+        "StripWords.mem_words",
+        "StripWords.valid",
+        "StripWords.words"
+      ]
+    },
+    {
+      "id": "StripWords.mem_rootLevels_iff",
+      "kind": "theorem",
+      "statement": "∀ (w : List StripWords.Layer) (j : ℕ),\n  j ∈ StripWords.rootLevels w ↔\n    ∃ above t below, w = above ++ t :: below ∧ t ≠ StripWords.Layer.R ∧ (j = below.length ∨ j = below.length + 1)",
+      "deps": [
+        "StripTransfer.leftLevels",
+        "StripTransfer.mem_leftLevels_iff",
+        "StripWords.Layer",
+        "StripWords.Layer.B",
+        "StripWords.Layer.L",
+        "StripWords.Layer.R",
+        "StripWords.instDecidableEqLayer",
+        "StripWords.rootLevels",
+        "StripWords.touchesLeft"
+      ]
+    },
+    {
+      "id": "StripWords.mem_words",
+      "kind": "theorem",
+      "statement": "∀ (s : StripWords.Layer) (n : ℕ) (l : List StripWords.Layer),\n  l ∈ StripWords.words s n ↔ StripWords.valid l ∧ l.head? = some s ∧ StripWords.cost l = n",
+      "deps": [
+        "StripWords.Layer",
+        "StripWords.Layer.B",
+        "StripWords.Layer.L",
+        "StripWords.Layer.R",
+        "StripWords.cost",
+        "StripWords.min_cost",
+        "StripWords.valid",
+        "StripWords.words"
+      ]
+    },
+    {
+      "id": "StripWords.min_cost",
+      "kind": "theorem",
+      "statement": "∀ (x : StripWords.Layer) (t : List StripWords.Layer), 2 ≤ StripWords.cost (x :: t)",
+      "deps": [
+        "StripWords.Layer",
+        "StripWords.Layer.B",
+        "StripWords.Layer.L",
+        "StripWords.Layer.R",
+        "StripWords.cost",
+        "StripWords.stepCost"
+      ]
+    },
+    {
+      "id": "StripWords.no_empty_word",
+      "kind": "theorem",
+      "statement": "∀ (s : StripWords.Layer) (n : ℕ), [] ∉ StripWords.words s n",
+      "deps": [
+        "StripWords.Layer",
+        "StripWords.cost",
+        "StripWords.mem_words",
+        "StripWords.valid",
+        "StripWords.words"
+      ]
+    },
+    {
+      "id": "StripWords.reversePositive",
+      "kind": "def",
+      "statement": "{n : ℕ} → StripWords.PositiveCycle n → StripWords.PositiveCycle n",
+      "deps": [
+        "StripWords.PositiveCycle"
+      ]
+    },
+    {
+      "id": "StripWords.rootLevels",
+      "kind": "def",
+      "statement": "List StripWords.Layer → Finset ℕ",
+      "deps": [
+        "StripTransfer.leftLevels",
+        "StripWords.Layer",
+        "StripWords.touchesLeft"
+      ]
+    },
+    {
+      "id": "StripWords.rooted_word_gf",
+      "kind": "theorem",
+      "statement": "(mk fun n => ↑((if n = 0 then 1 else 0) + 2 * Nat.card (StripWords.RootedWord n))) *\n    ((1 + X ^ 2) ^ 2 * (1 - 2 * X) ^ 2) =\n  1 - 4 * X + 10 * X ^ 2 - 14 * X ^ 3 + 27 * X ^ 4 - 18 * X ^ 5 + 10 * X ^ 6 - 6 * X ^ 7",
+      "deps": [
+        "StripWords.RootedWord",
+        "StripWords.gf_of_count_eq"
+      ]
+    },
+    {
+      "id": "StripWords.stepCost",
+      "kind": "def",
+      "statement": "StripWords.Layer → StripWords.Layer → ℕ",
+      "deps": [
+        "StripWords.Layer",
+        "StripWords.Layer.B",
+        "StripWords.Layer.L",
+        "StripWords.Layer.R"
+      ]
+    },
+    {
+      "id": "StripWords.stepMarks",
+      "kind": "def",
+      "statement": "StripWords.Layer → StripWords.Layer → ℕ",
+      "deps": [
+        "StripWords.Layer",
+        "StripWords.Layer.B",
+        "StripWords.Layer.L",
+        "StripWords.Layer.R"
+      ]
+    },
+    {
+      "id": "StripWords.sum_add_row",
+      "kind": "theorem",
+      "statement": "∀ (s t : StripWords.Layer) (n : ℕ),\n  (List.map StripWords.marks (List.map (fun x => s :: x) (StripWords.words t n))).sum =\n    StripWords.weight t n + (StripWords.words t n).length * StripWords.stepMarks s t",
+      "deps": [
+        "StripWords.Layer",
+        "StripWords.marks",
+        "StripWords.stepMarks",
+        "StripWords.sum_map_incr",
+        "StripWords.weight",
+        "StripWords.words",
+        "StripWords.words_top"
+      ]
+    },
+    {
+      "id": "StripWords.sum_map_incr",
+      "kind": "theorem",
+      "statement": "∀ (l : List (List StripWords.Layer)) (k : ℕ),\n  (List.map (fun v => StripWords.marks v + k) l).sum = (List.map StripWords.marks l).sum + l.length * k",
+      "deps": [
+        "StripWords.Layer",
+        "StripWords.marks"
+      ]
+    },
+    {
+      "id": "StripWords.sum_marks_toFinset",
+      "kind": "theorem",
+      "statement": "∀ (v : List (List StripWords.Layer)), v.Nodup → ∑ w ∈ v.toFinset, StripWords.marks w = (List.map StripWords.marks v).sum",
+      "deps": [
+        "StripWords.Layer",
+        "StripWords.instDecidableEqLayer",
+        "StripWords.marks"
+      ]
+    },
+    {
+      "id": "StripWords.touchesLeft",
+      "kind": "def",
+      "statement": "StripWords.Layer → Bool",
+      "deps": [
+        "StripWords.Layer",
+        "StripWords.Layer.B",
+        "StripWords.Layer.L",
+        "StripWords.Layer.R"
+      ]
+    },
+    {
+      "id": "StripWords.valid",
+      "kind": "def",
+      "statement": "List StripWords.Layer → Prop",
+      "deps": [
+        "StripWords.Layer",
+        "StripWords.compatible"
+      ]
+    },
+    {
+      "id": "StripWords.weight",
+      "kind": "def",
+      "statement": "StripWords.Layer → ℕ → ℕ",
+      "deps": [
+        "StripWords.Layer",
+        "StripWords.marks",
+        "StripWords.words"
+      ]
+    },
+    {
+      "id": "StripWords.words",
+      "kind": "def",
+      "statement": "StripWords.Layer → ℕ → List (List StripWords.Layer)",
+      "deps": [
+        "StripWords.Layer",
+        "StripWords.Layer.B",
+        "StripWords.Layer.L",
+        "StripWords.Layer.R"
+      ]
+    },
+    {
+      "id": "StripWords.words_disjoint",
+      "kind": "theorem",
+      "statement": "∀ {s t : StripWords.Layer}, s ≠ t → ∀ (n m : ℕ), (StripWords.words s n).Disjoint (StripWords.words t m)",
+      "deps": [
+        "StripWords.Layer",
+        "StripWords.cost",
+        "StripWords.mem_words",
+        "StripWords.valid",
+        "StripWords.words"
+      ]
+    },
+    {
+      "id": "StripWords.words_nodup",
+      "kind": "theorem",
+      "statement": "∀ (s : StripWords.Layer) (n : ℕ), (StripWords.words s n).Nodup",
+      "deps": [
+        "StripWords.Layer",
+        "StripWords.Layer.B",
+        "StripWords.Layer.L",
+        "StripWords.Layer.R",
+        "StripWords.combine_nodup",
+        "StripWords.instDecidableEqLayer",
+        "StripWords.no_empty_word",
+        "StripWords.words",
+        "StripWords.words_disjoint"
+      ]
+    },
+    {
+      "id": "StripWords.words_rec",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  (StripWords.C (n + 3), StripWords.BCount (n + 3), StripWords.W (n + 3), StripWords.Z (n + 3)) =\n    (StripWords.C (n + 2) + StripWords.BCount (n + 2),\n      (if n = 0 then 1 else 0) + 2 * StripWords.C (n + 1) + StripWords.BCount (n + 2),\n      StripWords.W (n + 2) + 2 * StripWords.Z (n + 2) + StripWords.C (n + 2) + StripWords.BCount (n + 2),\n      (if n = 0 then 2 else 0) + StripWords.W (n + 1) + 3 * StripWords.C (n + 1) + StripWords.Z (n + 2) +\n        StripWords.BCount (n + 2))",
+      "deps": [
+        "StripWords.BCount",
+        "StripWords.C",
+        "StripWords.Layer",
+        "StripWords.Layer.B",
+        "StripWords.Layer.L",
+        "StripWords.Layer.R",
+        "StripWords.W",
+        "StripWords.Z",
+        "StripWords.length_right",
+        "StripWords.marks",
+        "StripWords.stepMarks",
+        "StripWords.sum_add_row",
+        "StripWords.weight",
+        "StripWords.words"
+      ]
+    },
+    {
+      "id": "StripWords.words_top",
+      "kind": "theorem",
+      "statement": "∀ {s : StripWords.Layer} {n : ℕ} {v : List StripWords.Layer}, v ∈ StripWords.words s n → ∃ t, v = s :: t",
+      "deps": [
+        "StripWords.Layer",
+        "StripWords.Layer.B",
+        "StripWords.Layer.L",
+        "StripWords.Layer.R",
+        "StripWords.words"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCancelMonoid.toAddRightCancelMonoid",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.addLeftReflectLE_of_addLeftMono",
+    "AddGroup.toAddCancelMonoid",
+    "AddGroup.toSubNegMonoid",
+    "AddGroup.toSubtractionMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoidHomClass.toAddHomClass",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddRightCancelMonoid.toAddRightCancelSemigroup",
+    "AddRightCancelSemigroup.toIsRightCancelAdd",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.casesOn",
+    "Bool.decide_eq_true",
+    "Bool.false",
+    "Bool.false_eq_true",
+    "Bool.fintype",
+    "Bool.noConfusion",
+    "Bool.not",
+    "Bool.not_eq_eq_eq_not._simp_1",
+    "Bool.not_eq_true",
+    "Bool.not_false",
+    "Bool.of_not_eq_true",
+    "Bool.true",
+    "Bool.true_eq_false",
+    "CharP.cast_eq_zero",
+    "CharP.ofCharZero",
+    "Classical.byContradiction",
+    "Classical.not_not._simp_2",
+    "Classical.or_iff_not_imp_left",
+    "Classical.propDecidable",
+    "CommMonoid.toMonoid",
+    "CommRing",
+    "CommRing.toCommSemiring",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemiring.toSemiring",
+    "CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra",
+    "CompleteBooleanAlgebra.toCompleteLattice",
+    "CompleteLattice.toCompletePartialOrder",
+    "CompletePartialOrder.toPartialOrder",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "DFunLike.coe",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.casesOn",
+    "Decidable.decide",
+    "Decidable.decide.congr_simp",
+    "Decidable.iff_iff_and_or_not_and_not",
+    "Decidable.isFalse",
+    "Decidable.isTrue",
+    "Decidable.not_and_iff_not_or_not'",
+    "DecidableEq",
+    "DecidablePred",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.casesOn",
+    "Eq.le",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Equiv",
+    "Equiv.instEquivLike",
+    "Equiv.mk",
+    "Equiv.ofBijective",
+    "Equiv.symm",
+    "Equiv.toEmbedding",
+    "EquivLike.toFunLike",
+    "Even",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.choose",
+    "Exists.choose_spec",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Fin",
+    "Fin.ext",
+    "Fin.fintype",
+    "Fin.instCommMonoid",
+    "Fin.instNeZeroHAddNatOfNat_mathlib_1",
+    "Fin.instNonUnitalCommRing",
+    "Fin.instOfNat",
+    "Fin.isLt",
+    "Fin.mk",
+    "Fin.val",
+    "Fin.val_add_one_le_of_lt",
+    "Fin.val_congr",
+    "Finset",
+    "Finset.Nonempty",
+    "Finset.Subtype.fintype",
+    "Finset.card",
+    "Finset.card_image_of_injective",
+    "Finset.card_insert_of_notMem",
+    "Finset.card_le_univ",
+    "Finset.card_pos",
+    "Finset.decidableEq",
+    "Finset.decidableMem",
+    "Finset.exists_min_image",
+    "Finset.ext",
+    "Finset.ext_iff",
+    "Finset.filter",
+    "Finset.filter.congr_simp",
+    "Finset.filter_congr",
+    "Finset.fintype",
+    "Finset.image",
+    "Finset.insert_eq_of_mem",
+    "Finset.instEmptyCollection",
+    "Finset.instInsert",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.instUnion",
+    "Finset.le_max'",
+    "Finset.max'",
+    "Finset.max'.congr_simp",
+    "Finset.max'_mem",
+    "Finset.mem_filter",
+    "Finset.mem_filter._simp_1",
+    "Finset.mem_image",
+    "Finset.mem_insert",
+    "Finset.mem_insert._simp_1",
+    "Finset.mem_singleton._simp_1",
+    "Finset.mem_union._simp_1",
+    "Finset.mem_univ",
+    "Finset.mem_univ._simp_1",
+    "Finset.min'",
+    "Finset.min'.congr_simp",
+    "Finset.min'_le",
+    "Finset.min'_mem",
+    "Finset.notMem_empty._simp_1",
+    "Finset.sum",
+    "Finset.sum_coe_sort",
+    "Finset.sum_congr",
+    "Finset.sum_insert",
+    "Finset.univ",
+    "Fintype",
+    "Fintype.card",
+    "Fintype.card_coe",
+    "Fintype.card_fin",
+    "Fintype.card_sigma",
+    "Fintype.complete",
+    "Fintype.decidableForallFintype",
+    "Fintype.elems",
+    "Function.Embedding",
+    "Function.Embedding.antisymm",
+    "Function.Injective",
+    "Function.Surjective",
+    "Function.comp",
+    "GT.gt",
+    "HAdd.hAdd",
+    "HAppend.hAppend",
+    "HDiv.hDiv",
+    "HEq",
+    "HEq.refl",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSub.hSub",
+    "HasDistribNeg.toInvolutiveNeg",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.not",
+    "Iff.of_eq",
+    "Iff.rfl",
+    "Iff.symm",
+    "Iff.trans",
+    "Insert.insert",
+    "Int",
+    "Int.Internal.Linear.Expr.add",
+    "Int.Internal.Linear.Expr.mulL",
+    "Int.Internal.Linear.Expr.var",
+    "Int.Internal.Linear.eq_eq_true",
+    "Int.add_one_le_of_lt",
+    "Int.decLe",
+    "Int.decLt",
+    "Int.emod_def",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddCommSemigroup",
+    "Int.instAddGroup",
+    "Int.instAddLeftMono",
+    "Int.instAddMonoid",
+    "Int.instCharZero",
+    "Int.instCommRing",
+    "Int.instCommSemiring",
+    "Int.instConditionallyCompleteLinearOrder",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instLinearOrder",
+    "Int.instMax",
+    "Int.instMod",
+    "Int.instMonoid",
+    "Int.instMul",
+    "Int.instNeZeroOfNatOfNat",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSemiring",
+    "Int.instStarOrderedRing",
+    "Int.instStarRing",
+    "Int.instSub",
+    "Int.lt_mul_ediv_self_add",
+    "Int.lt_or_gt_of_ne",
+    "Int.max_def",
+    "Int.mul_ediv_self_le",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_emod",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.pred",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "Int.toNat",
+    "Int.toNat_eq_max",
+    "Int.toNat_of_nonneg",
+    "InvImage",
+    "IsEmpty.forall_iff._simp_1",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsLeftCancelAdd.addLeftStrictMono_of_addLeftMono",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsOrderedCancelAddMonoid.toAddLeftReflectLE",
+    "LE.le",
+    "LE.le.trans",
+    "LT.lt",
+    "LT.lt.ne'",
+    "Lattice.toSemilatticeInf",
+    "Lean.Grind._simp_1",
+    "Lean.Grind.and_eq_of_eq_true_left",
+    "Lean.Grind.eq_congr'",
+    "Lean.Grind.eq_false_of_imp_eq_false",
+    "Lean.Grind.eq_false_of_not_eq_true",
+    "Lean.Grind.eq_true_of_imp_eq_false",
+    "Lean.Grind.iff_eq",
+    "Lean.Grind.imp_eq_of_eq_true_left",
+    "Lean.Grind.intro_with_eq",
+    "Lean.Grind.not_and",
+    "Lean.Grind.not_eq_of_eq_true",
+    "Lean.Grind.not_eq_prop",
+    "Lean.Grind.not_exists",
+    "Lean.Grind.not_not",
+    "Lean.Grind.not_or",
+    "Lean.Grind.of_eq_eq_true",
+    "Lean.Grind.of_forall_eq_false",
+    "Lean.Grind.or_assoc",
+    "Lean.Grind.or_eq_of_eq_false_left",
+    "Lean.Grind.or_eq_of_eq_false_right",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.and_not_or_not_and_of_not_iff",
+    "Lean.Omega.Decidable.or_not_not_of_not_and",
+    "Lean.Omega.Fin.lt_or_gt_of_ne",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.le_of_not_lt",
+    "Lean.Omega.Int.lt_of_not_le",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.neg_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instNeg",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.neg_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.and_not_not_of_not_or",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.ite_disjunction",
+    "Lean.Omega.tidy_sat",
+    "Lean.RArray.branch",
+    "Lean.RArray.leaf",
+    "LinearMap",
+    "LinearMap.instFunLike",
+    "LinearMap.semilinearMapClass",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "List",
+    "List.Disjoint",
+    "List.IsChain",
+    "List.IsChain.singleton._simp_1",
+    "List.IsRotated.perm",
+    "List.Mem",
+    "List.Mem.casesOn",
+    "List.Mem.head",
+    "List.Mem.tail",
+    "List.Nodup",
+    "List.Nodup.append",
+    "List.Nodup.card_eq_countP",
+    "List.Nodup.map",
+    "List.Perm",
+    "List.Perm.mem_iff",
+    "List.Perm.nodup_iff",
+    "List.append",
+    "List.append_assoc",
+    "List.append_eq_nil_iff._simp_1",
+    "List.append_nil",
+    "List.below",
+    "List.brecOn",
+    "List.casesOn",
+    "List.cons",
+    "List.cons.inj",
+    "List.cons.injEq",
+    "List.cons.noConfusion",
+    "List.cons_injective._simp_1",
+    "List.cons_ne_nil",
+    "List.cons_ne_self._simp_1",
+    "List.countP",
+    "List.countP_cons",
+    "List.ctorIdx",
+    "List.decidableBAll",
+    "List.decidableBEx",
+    "List.finRange",
+    "List.forall_mem_cons",
+    "List.getLast",
+    "List.getLast_append_of_ne_nil",
+    "List.getLast_cons",
+    "List.head",
+    "List.head?",
+    "List.instAppend",
+    "List.instDecidableMemOfLawfulBEq",
+    "List.instMembership",
+    "List.isChain_cons_cons._simp_1",
+    "List.isChain_cons_split",
+    "List.length",
+    "List.length_append",
+    "List.length_cons",
+    "List.length_map",
+    "List.map",
+    "List.map_append",
+    "List.map_congr_left",
+    "List.map_cons",
+    "List.map_map",
+    "List.map_nil",
+    "List.mem_append",
+    "List.mem_append._simp_1",
+    "List.mem_append_left",
+    "List.mem_append_right",
+    "List.mem_cons",
+    "List.mem_cons._simp_1",
+    "List.mem_cons_of_mem",
+    "List.mem_cons_self",
+    "List.mem_ite_nil_right._simp_1",
+    "List.mem_map",
+    "List.mem_map_of_injective._simp_1",
+    "List.mem_toFinset",
+    "List.mem_toFinset._simp_1",
+    "List.ne_cons_self._simp_1",
+    "List.nil",
+    "List.nil_eq._simp_1",
+    "List.nodupDecidable",
+    "List.nodup_append",
+    "List.nodup_cons",
+    "List.nodup_cons._simp_1",
+    "List.nodup_nil._simp_1",
+    "List.not_mem_nil",
+    "List.not_mem_nil._simp_1",
+    "List.perm_append_comm",
+    "List.rec",
+    "List.reverse",
+    "List.sum",
+    "List.sum_append",
+    "List.tail",
+    "List.tail_cons",
+    "List.toFinset",
+    "List.toFinset_append",
+    "List.toFinset_card_of_nodup",
+    "List.toFinset_cons",
+    "List.toFinset_reverse",
+    "List.zipWith",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.raw_refl",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.instAtLeastTwo",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isNat_abs_nonneg",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_natCast",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Tactic.LinearCombination.add_eq_eq",
+    "Mathlib.Tactic.LinearCombination.eq_of_eq",
+    "Mathlib.Tactic.LinearCombination.eq_rearrange",
+    "Mathlib.Tactic.LinearCombination.mul_const_eq",
+    "Mathlib.Tactic.Push.not_and_eq",
+    "Mathlib.Tactic.Push.not_exists._simp_1",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.coeff_one",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_bit0",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_nat",
+    "Mathlib.Tactic.Ring.Common.pow_one",
+    "Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Max.max",
+    "Membership",
+    "Membership.mem",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MonoidWithZero.toMulZeroOneClass",
+    "MonoidWithZeroHomClass.toMonoidHomClass",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toZero",
+    "MulZeroClass.zero_mul",
+    "MulZeroOneClass.toMulOneClass",
+    "MulZeroOneClass.toMulZeroClass",
+    "MvPowerSeries.instAddCommMonoid",
+    "MvPowerSeries.instAddGroup",
+    "MvPowerSeries.instAddMonoidWithOne",
+    "MvPowerSeries.instCommRing",
+    "MvPowerSeries.instCommSemiring",
+    "MvPowerSeries.instModule",
+    "MvPowerSeries.instMul",
+    "MvPowerSeries.instOne",
+    "MvPowerSeries.instSemiring",
+    "NPow.toPow",
+    "Nat",
+    "Nat.Internal.Linear.Expr.add",
+    "Nat.Internal.Linear.Expr.eq_of_toNormPoly_eq",
+    "Nat.Internal.Linear.Expr.mulL",
+    "Nat.Internal.Linear.Expr.num",
+    "Nat.Internal.Linear.Expr.var",
+    "Nat.Simproc.add_eq_gt",
+    "Nat.Simproc.eq_add_le",
+    "Nat.abs_ofNat",
+    "Nat.add_assoc",
+    "Nat.add_eq_left._simp_1",
+    "Nat.add_eq_right",
+    "Nat.add_eq_right._simp_1",
+    "Nat.add_eq_zero_iff._simp_1",
+    "Nat.add_left_cancel_iff._simp_1",
+    "Nat.add_mul",
+    "Nat.add_right_cancel_iff._simp_1",
+    "Nat.below",
+    "Nat.ble",
+    "Nat.brecOn",
+    "Nat.card",
+    "Nat.card_congr",
+    "Nat.card_eq_fintype_card",
+    "Nat.card_prod",
+    "Nat.casesAuxOn",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_inj._simp_1",
+    "Nat.cast_ite",
+    "Nat.cast_mul",
+    "Nat.cast_one",
+    "Nat.cast_zero",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.hasNotBit",
+    "Nat.instAddCancelCommMonoid",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAssociativeHAdd",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCharZero",
+    "Nat.instCommSemiring",
+    "Nat.instDiv",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instIsOrderedCancelAddMonoid",
+    "Nat.instLawfulIdentityHAddOfNat",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMod",
+    "Nat.instMulOneClass",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNoMaxOrder",
+    "Nat.instOne",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSuccAddOrder",
+    "Nat.land",
+    "Nat.le_add_right",
+    "Nat.le_of_lt",
+    "Nat.le_of_not_lt",
+    "Nat.le_refl",
+    "Nat.le_trans",
+    "Nat.left_eq_add._simp_1",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.mul_one",
+    "Nat.ne_of_beq_eq_false",
+    "Nat.pos_of_ne_zero",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.right_eq_add._simp_1",
+    "Nat.shiftRight",
+    "Nat.strongRecOn",
+    "Nat.succ",
+    "Ne",
+    "NeZero",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toMulZeroOneClass",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalCommRing.toNonUnitalCommSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalCommSemiring.toNonUnitalSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocRing.toHasDistribNeg",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "NonUnitalNonAssocSemiring.toMulZeroClass",
+    "NonUnitalRingHomClass.toMulHomClass",
+    "NonUnitalSemiring.toSemigroupWithZero",
+    "Nonempty",
+    "Nonempty.casesOn",
+    "Nonempty.intro",
+    "Nonempty.some",
+    "Not",
+    "OMA.S_oeis_a022445.a",
+    "OMA.S_oeis_a022445.origin",
+    "OMA.S_oeis_a022445.strip",
+    "OMA.S_oeis_a022445.stripSet",
+    "OfNat.ofNat",
+    "OfNat.ofNat_ne_one._simp_1",
+    "OfNat.ofNat_ne_zero._simp_1",
+    "OfNat.one_ne_ofNat._simp_1",
+    "One.toOfNat1",
+    "Option",
+    "Option.ctorIdx",
+    "Option.instDecidableEq",
+    "Option.map",
+    "Option.none",
+    "Option.some",
+    "Option.some.inj",
+    "Option.some.injEq",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "Or.resolve_left",
+    "Order.lt_add_one_iff._simp_1",
+    "Order.lt_one_iff._simp_1",
+    "PSigma",
+    "PSigma.casesOn",
+    "PSigma.mk",
+    "PSigma.rec",
+    "PULift",
+    "PartialOrder.toPreorder",
+    "PowerSeries",
+    "PowerSeries.X",
+    "PowerSeries.coeff",
+    "PowerSeries.coeff_X_pow",
+    "PowerSeries.coeff_mk",
+    "PowerSeries.coeff_mul_X_pow",
+    "PowerSeries.coeff_one",
+    "PowerSeries.coeff_succ_X_mul",
+    "PowerSeries.coeff_zero_eq_constantCoeff",
+    "PowerSeries.constantCoeff",
+    "PowerSeries.constantCoeff_X",
+    "PowerSeries.ext",
+    "PowerSeries.mk",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.casesOn",
+    "Prod.ext",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.mk.injEq",
+    "Prod.snd",
+    "Prod.swap",
+    "Quot",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "RingHom",
+    "RingHom.id",
+    "RingHom.instFunLike",
+    "RingHom.instRingHomClass",
+    "RingHomClass.toAddMonoidHomClass",
+    "RingHomClass.toMonoidWithZeroHomClass",
+    "RingHomClass.toNonUnitalRingHomClass",
+    "Semigroup.toMul",
+    "SemigroupWithZero.toSemigroup",
+    "SemilatticeInf.toPartialOrder",
+    "SemilinearMapClass.toAddHomClass",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toModule",
+    "Semiring.toMonoid",
+    "Semiring.toMonoidWithZero",
+    "Semiring.toNonAssocSemiring",
+    "Set",
+    "Set.Elem",
+    "Set.ext",
+    "Set.instCompleteAtomicBooleanAlgebra",
+    "Set.instEmptyCollection",
+    "Set.instInsert",
+    "Set.instLE",
+    "Set.instMembership",
+    "Set.instSingletonSet",
+    "Set.mem_empty_iff_false._simp_1",
+    "Set.mem_insert_iff",
+    "Set.mem_insert_iff._simp_1",
+    "Set.mem_singleton_iff._simp_1",
+    "Set.ncard",
+    "Set.ncard_eq_two",
+    "Set.ncard_singleton",
+    "Set.ofPred",
+    "SetLike.instMembership",
+    "Sigma",
+    "Sigma.casesOn",
+    "Sigma.fst",
+    "Sigma.instFintype",
+    "Sigma.mk",
+    "Sigma.snd",
+    "SimpleGraph",
+    "SimpleGraph.Adj",
+    "SimpleGraph.Adj.ne",
+    "SimpleGraph.Adj.symm",
+    "SimpleGraph.Subgraph.Adj",
+    "SimpleGraph.Subgraph.Adj.symm",
+    "SimpleGraph.Subgraph.adj_comm",
+    "SimpleGraph.Subgraph.adj_sub",
+    "SimpleGraph.Subgraph.neighborSet",
+    "SimpleGraph.Walk",
+    "SimpleGraph.Walk.IsCircuit.isTrail",
+    "SimpleGraph.Walk.IsCircuit.three_le_length",
+    "SimpleGraph.Walk.IsCycle",
+    "SimpleGraph.Walk.IsCycle.getVert_injOn",
+    "SimpleGraph.Walk.IsCycle.isCircuit",
+    "SimpleGraph.Walk.IsCycle.ncard_neighborSet_toSubgraph_eq_two",
+    "SimpleGraph.Walk.IsCycle.not_nil",
+    "SimpleGraph.Walk.IsCycle.reverse",
+    "SimpleGraph.Walk.IsCycle.rotate",
+    "SimpleGraph.Walk.IsPath",
+    "SimpleGraph.Walk.IsPath.eq_penultimate_of_mem_edges",
+    "SimpleGraph.Walk.IsPath.eq_snd_of_mem_edges",
+    "SimpleGraph.Walk.IsPath.isTrail",
+    "SimpleGraph.Walk.IsTrail",
+    "SimpleGraph.Walk.IsTrail.edges_nodup",
+    "SimpleGraph.Walk.Nil",
+    "SimpleGraph.Walk.Nil.eq_nil",
+    "SimpleGraph.Walk.Nil.length_eq_zero",
+    "SimpleGraph.Walk.adj_of_mem_edges",
+    "SimpleGraph.Walk.adj_toSubgraph_iff_mem_edges",
+    "SimpleGraph.Walk.casesOn",
+    "SimpleGraph.Walk.cons",
+    "SimpleGraph.Walk.cons_isCycle_iff",
+    "SimpleGraph.Walk.cons_isPath_iff",
+    "SimpleGraph.Walk.copy",
+    "SimpleGraph.Walk.edgeSet",
+    "SimpleGraph.Walk.edgeSet_cons",
+    "SimpleGraph.Walk.edgeSet_nil",
+    "SimpleGraph.Walk.edgeSet_reverse",
+    "SimpleGraph.Walk.edges",
+    "SimpleGraph.Walk.edges_cons",
+    "SimpleGraph.Walk.edges_eq_zipWith_support",
+    "SimpleGraph.Walk.edges_reverse",
+    "SimpleGraph.Walk.getVert",
+    "SimpleGraph.Walk.getVert_zero",
+    "SimpleGraph.Walk.isCycle_iff_isPath_tail_and_le_length",
+    "SimpleGraph.Walk.isPath_def",
+    "SimpleGraph.Walk.isPath_iff_nil",
+    "SimpleGraph.Walk.isTrail_cons",
+    "SimpleGraph.Walk.length",
+    "SimpleGraph.Walk.length_copy",
+    "SimpleGraph.Walk.length_edges",
+    "SimpleGraph.Walk.length_eq_zero_iff._simp_1",
+    "SimpleGraph.Walk.length_ofSupport",
+    "SimpleGraph.Walk.length_reverse",
+    "SimpleGraph.Walk.length_rotate",
+    "SimpleGraph.Walk.mem_edgeSet",
+    "SimpleGraph.Walk.mem_edgeSet._simp_1",
+    "SimpleGraph.Walk.mem_support_of_adj_toSubgraph",
+    "SimpleGraph.Walk.mem_support_rotate_iff",
+    "SimpleGraph.Walk.mk_start_snd_mem_edges",
+    "SimpleGraph.Walk.nil",
+    "SimpleGraph.Walk.not_isCycle_nil._simp_1",
+    "SimpleGraph.Walk.not_nil_of_isCycle_cons",
+    "SimpleGraph.Walk.ofSupport",
+    "SimpleGraph.Walk.penultimate",
+    "SimpleGraph.Walk.penultimate_cons_of_not_nil",
+    "SimpleGraph.Walk.rec",
+    "SimpleGraph.Walk.reverse",
+    "SimpleGraph.Walk.rotate",
+    "SimpleGraph.Walk.rotate_edges",
+    "SimpleGraph.Walk.setOfPred_length_eq_zero",
+    "SimpleGraph.Walk.snd",
+    "SimpleGraph.Walk.snd_cons",
+    "SimpleGraph.Walk.snd_reverse",
+    "SimpleGraph.Walk.start_mem_support",
+    "SimpleGraph.Walk.support",
+    "SimpleGraph.Walk.support_cons",
+    "SimpleGraph.Walk.support_copy",
+    "SimpleGraph.Walk.support_ofSupport",
+    "SimpleGraph.Walk.support_reverse",
+    "SimpleGraph.Walk.support_tail_of_not_nil",
+    "SimpleGraph.Walk.tail",
+    "SimpleGraph.Walk.toSubgraph",
+    "Singleton.singleton",
+    "StarOrderedRing.toIsOrderedRing",
+    "Std.LawfulIdentity.toLawfulLeftIdentity",
+    "Std.le_refl._simp_1",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toNeg",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Subtype",
+    "Subtype.casesOn",
+    "Subtype.ext",
+    "Subtype.instDecidableEq",
+    "Subtype.mk",
+    "Subtype.property",
+    "Subtype.val",
+    "Sym2",
+    "Sym2.Rel",
+    "Sym2.eq",
+    "Sym2.eq._simp_1",
+    "Sym2.eq_swap",
+    "Sym2.inductionOn",
+    "Sym2.instDecidableEq",
+    "Sym2.lift",
+    "Sym2.mk",
+    "Sym2.rel_iff'",
+    "Sym2.rel_iff'._simp_1",
+    "True",
+    "True.intro",
+    "Union.union",
+    "Unit",
+    "Unit.unit",
+    "WellFounded.Nat.fix",
+    "WellFounded.Nat.fix_eq",
+    "Zero.ofOfNat0",
+    "Zero.toOfNat0",
+    "abs",
+    "abs_eq_zero",
+    "abs_neg",
+    "abs_nonneg",
+    "abs_of_neg",
+    "abs_of_nonneg",
+    "abs_of_nonpos",
+    "abs_one",
+    "abs_zero",
+    "absurd",
+    "add_le_iff_nonpos_right._simp_1",
+    "add_neg_cancel",
+    "add_tsub_cancel_right",
+    "add_zero",
+    "and_comm",
+    "and_false",
+    "and_self",
+    "and_true",
+    "binderNameHint",
+    "cast",
+    "cond",
+    "congr",
+    "congrArg",
+    "congrFun",
+    "congrFun'",
+    "contravariant_lt_of_covariant_le",
+    "covariant_swap_add_of_covariant_add",
+    "decide_eq_true_eq",
+    "decide_false",
+    "decide_not",
+    "decide_true",
+    "dite",
+    "eagerReduce",
+    "eq_false",
+    "eq_false'",
+    "eq_false_of_decide",
+    "eq_of_heq",
+    "eq_self",
+    "eq_true",
+    "exists_const._simp_1",
+    "exists_false._simp_1",
+    "false_and",
+    "false_iff",
+    "false_or",
+    "forall_congr",
+    "forall_eq._simp_1",
+    "forall_prop_decidable",
+    "funext",
+    "id",
+    "if_neg",
+    "if_pos",
+    "iff_self",
+    "implies_congr",
+    "implies_true",
+    "inferInstance",
+    "instAddNat",
+    "instBEqOfDecidableEq",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqFin",
+    "instDecidableEqList",
+    "instDecidableEqNat",
+    "instDecidableEqProd",
+    "instDecidableFalse",
+    "instDecidableForall",
+    "instDecidableIff",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDecidableTrue",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instHAdd",
+    "instHAppendOfAppend",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSub",
+    "instInhabitedList",
+    "instInhabitedNat",
+    "instIsEmptyFalse",
+    "instIsLeftCancelAddOfAddLeftReflectLE",
+    "instLENat",
+    "instLTFin",
+    "instLTNat",
+    "instLatticeInt",
+    "instLawfulBEq",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instNeZeroNatHAdd_1",
+    "instNonemptyOfInhabited",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instReflLe",
+    "instSubNat",
+    "ite",
+    "ite.congr_simp",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "le_add_iff_nonneg_right._simp_1",
+    "le_of_le_of_eq",
+    "le_refl",
+    "lt_add_iff_pos_right._simp_1",
+    "lt_irrefl",
+    "lt_of_le_of_lt",
+    "lt_of_lt_of_eq",
+    "lt_of_lt_of_le",
+    "lt_of_not_ge",
+    "lt_trichotomy",
+    "map_add",
+    "map_mul",
+    "map_pow",
+    "mul_assoc",
+    "mul_one",
+    "ne_comm",
+    "neg_neg",
+    "noConfusion_of_Nat",
+    "not_and._simp_1",
+    "not_false",
+    "not_false_eq_true",
+    "not_le_of_gt",
+    "not_lt._simp_1",
+    "not_lt_zero._simp_1",
+    "not_or",
+    "not_true_eq_false",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_mul",
+    "one_ne_zero._simp_1",
+    "or_false",
+    "or_iff_left",
+    "or_self",
+    "or_true",
+    "outParam",
+    "propext",
+    "rfl",
+    "sq",
+    "sub_add_cancel",
+    "sub_nonpos",
+    "sub_self",
+    "sub_sub_cancel",
+    "sub_zero",
+    "true_and",
+    "true_or",
+    "two_mul",
+    "zero_add",
+    "zero_le._simp_1",
+    "zero_ne_one._simp_1",
+    "zero_pow",
+    "zero_sub"
+  ]
+}
