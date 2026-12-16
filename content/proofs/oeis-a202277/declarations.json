@@ -1,0 +1,3891 @@
+{
+  "proofId": "oeis-a202277",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.A202277Bridge.Band",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "OMA.A202277Bridge.band_sound",
+      "kind": "theorem",
+      "statement": "∀ (Z : Finset ℕ),\n  (∀ p ∈ Z, Nat.Prime p ∧ p % 12 ≠ 1) →\n    (∀ x ≤ 4095, (OMA.A202277Images.boundedCandidates Z x).card ≤ OMA.A202277Bridge.smallC x) →\n      (∀ x ≤ 16000000,\n          1000 * (OMA.A202277Images.boundedCandidates Z x).card ≤ 43 * x + 230000 ∧\n            1000 * (OMA.A202277Images.boundedCandidates Z x).card ≤ 46 * x + 80000) →\n        ∀ (m l E H : ℕ) (b : OMA.A202277Bridge.Band),\n          l ≤ m →\n            m ≤ b.1 →\n              E ≤ m →\n                H ≤ (OMA.A202277Images.baseHoles E).card →\n                  OMA.A202277Bridge.checkBand l H b = true →\n                    OMA.S_oeis_a202277.countSigmaLe m + (OMA.A202277Images.values m).card < m",
+      "deps": [
+        "OMA.A202277Bridge.Band",
+        "OMA.A202277Bridge.cBudget",
+        "OMA.A202277Bridge.cBudget_sound",
+        "OMA.A202277Bridge.cError",
+        "OMA.A202277Bridge.cLine_sound",
+        "OMA.A202277Bridge.cSlope",
+        "OMA.A202277Bridge.checkBand",
+        "OMA.A202277Bridge.pBias",
+        "OMA.A202277Bridge.pLine_sound",
+        "OMA.A202277Bridge.pRate",
+        "OMA.A202277Bridge.rest",
+        "OMA.A202277Bridge.rows_separate",
+        "OMA.A202277Bridge.smallC",
+        "OMA.A202277Images.baseHoles",
+        "OMA.A202277Images.boundedCandidates",
+        "OMA.A202277Images.values"
+      ]
+    },
+    {
+      "id": "OMA.A202277Bridge.bands_sound",
+      "kind": "theorem",
+      "statement": "∀ (Z : Finset ℕ),\n  (∀ p ∈ Z, Nat.Prime p ∧ p % 12 ≠ 1) →\n    (∀ x ≤ 4095, (OMA.A202277Images.boundedCandidates Z x).card ≤ OMA.A202277Bridge.smallC x) →\n      (∀ x ≤ 16000000,\n          1000 * (OMA.A202277Images.boundedCandidates Z x).card ≤ 43 * x + 230000 ∧\n            1000 * (OMA.A202277Images.boundedCandidates Z x).card ≤ 46 * x + 80000) →\n        ∀ (m E H top : ℕ),\n          E ≤ m →\n            H ≤ (OMA.A202277Images.baseHoles E).card →\n              m ≤ top →\n                ∀ (l : ℕ) (bs : List OMA.A202277Bridge.Band),\n                  l ≤ m →\n                    OMA.A202277Bridge.checkBands H top l bs = true →\n                      OMA.S_oeis_a202277.countSigmaLe m + (OMA.A202277Images.values m).card < m",
+      "deps": [
+        "OMA.A202277Bridge.Band",
+        "OMA.A202277Bridge.band_sound",
+        "OMA.A202277Bridge.checkBand",
+        "OMA.A202277Bridge.checkBands",
+        "OMA.A202277Bridge.smallC",
+        "OMA.A202277Images.baseHoles",
+        "OMA.A202277Images.boundedCandidates",
+        "OMA.A202277Images.values"
+      ]
+    },
+    {
+      "id": "OMA.A202277Bridge.cBudget",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "OMA.A202277Bridge.smallC"
+      ]
+    },
+    {
+      "id": "OMA.A202277Bridge.cBudget_sound",
+      "kind": "theorem",
+      "statement": "∀ (Z : Finset ℕ),\n  (∀ x ≤ 4095, (OMA.A202277Images.boundedCandidates Z x).card ≤ OMA.A202277Bridge.smallC x) →\n    (∀ x ≤ 16000000,\n        1000 * (OMA.A202277Images.boundedCandidates Z x).card ≤ 43 * x + 230000 ∧\n          1000 * (OMA.A202277Images.boundedCandidates Z x).card ≤ 46 * x + 80000) →\n      ∀ x ≤ 16000000, (OMA.A202277Images.boundedCandidates Z x).card ≤ OMA.A202277Bridge.cBudget x",
+      "deps": [
+        "OMA.A202277Bridge.cBudget",
+        "OMA.A202277Bridge.smallC",
+        "OMA.A202277Images.boundedCandidates"
+      ]
+    },
+    {
+      "id": "OMA.A202277Bridge.cError",
+      "kind": "def",
+      "statement": "Bool → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.A202277Bridge.cLine_sound",
+      "kind": "theorem",
+      "statement": "∀ {x n : ℕ},\n  1000 * n ≤ 43 * x + 230000 ∧ 1000 * n ≤ 46 * x + 80000 →\n    ∀ (s : Bool), 1000000 * n ≤ OMA.A202277Bridge.cSlope s * x + 1000000 * OMA.A202277Bridge.cError s",
+      "deps": [
+        "OMA.A202277Bridge.cError",
+        "OMA.A202277Bridge.cSlope"
+      ]
+    },
+    {
+      "id": "OMA.A202277Bridge.cSlope",
+      "kind": "def",
+      "statement": "Bool → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.A202277Bridge.candidates_mono",
+      "kind": "theorem",
+      "statement": "∀ (Z : Finset ℕ) {x y : ℕ}, x ≤ y → OMA.A202277Images.boundedCandidates Z x ⊆ OMA.A202277Images.boundedCandidates Z y",
+      "deps": [
+        "OMA.A202277Images.boundedCandidates",
+        "OMA.A202277Images.candidates",
+        "OMA.A202277Images.rough"
+      ]
+    },
+    {
+      "id": "OMA.A202277Bridge.checkBand",
+      "kind": "def",
+      "statement": "ℕ → ℕ → OMA.A202277Bridge.Band → Bool",
+      "deps": [
+        "OMA.A202277Bridge.Band",
+        "OMA.A202277Bridge.cBudget",
+        "OMA.A202277Bridge.cError",
+        "OMA.A202277Bridge.cSlope",
+        "OMA.A202277Bridge.pBias",
+        "OMA.A202277Bridge.pRate",
+        "OMA.A202277Bridge.rest"
+      ]
+    },
+    {
+      "id": "OMA.A202277Bridge.checkBands",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → List OMA.A202277Bridge.Band → Bool",
+      "deps": [
+        "OMA.A202277Bridge.Band",
+        "OMA.A202277Bridge.checkBand"
+      ]
+    },
+    {
+      "id": "OMA.A202277Bridge.den",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "OMA.A202277Bridge.denTable"
+      ]
+    },
+    {
+      "id": "OMA.A202277Bridge.denTable",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.A202277Bridge.den_spec",
+      "kind": "theorem",
+      "statement": "∀ (t : ℕ), 0 < t → 0 < OMA.A202277Bridge.den t ∧ OMA.A202277Bridge.den t ≤ (ArithmeticFunction.sigma 1) (t ^ 2)",
+      "deps": [
+        "OMA.A202277Bridge.den",
+        "OMA.A202277Bridge.denTable",
+        "OMA.A202277Images.self_le_sigma",
+        "OMA.A202277Images.sqDen",
+        "OMA.A202277Images.sqDen_eq"
+      ]
+    },
+    {
+      "id": "OMA.A202277Bridge.lowerBands",
+      "kind": "def",
+      "statement": "List OMA.A202277Bridge.Band",
+      "deps": [
+        "OMA.A202277Bridge.Band"
+      ]
+    },
+    {
+      "id": "OMA.A202277Bridge.lower_pass",
+      "kind": "theorem",
+      "statement": "OMA.A202277Bridge.checkBands 1260 32767 16384 OMA.A202277Bridge.lowerBands = true",
+      "deps": [
+        "OMA.A202277Bridge.checkBands",
+        "OMA.A202277Bridge.lowerBands"
+      ]
+    },
+    {
+      "id": "OMA.A202277Bridge.medium_bridge",
+      "kind": "theorem",
+      "statement": "∀ (Z : Finset ℕ),\n  (∀ p ∈ Z, Nat.Prime p ∧ p % 12 ≠ 1) →\n    (∀ x ≤ 4095, (OMA.A202277Images.boundedCandidates Z x).card ≤ OMA.A202277Bridge.smallC x) →\n      (∀ x ≤ 16000000,\n          1000 * (OMA.A202277Images.boundedCandidates Z x).card ≤ 43 * x + 230000 ∧\n            1000 * (OMA.A202277Images.boundedCandidates Z x).card ≤ 46 * x + 80000) →\n        1260 ≤ (OMA.A202277Images.baseHoles 16384).card →\n          2683 ≤ (OMA.A202277Images.baseHoles 32768).card →\n            ∀ (m : ℕ),\n              16384 ≤ m → m ≤ 16000000 → OMA.S_oeis_a202277.countSigmaLe m + (OMA.A202277Images.values m).card < m",
+      "deps": [
+        "OMA.A202277Bridge.bands_sound",
+        "OMA.A202277Bridge.lowerBands",
+        "OMA.A202277Bridge.lower_pass",
+        "OMA.A202277Bridge.smallC",
+        "OMA.A202277Bridge.upperBands",
+        "OMA.A202277Bridge.upper_pass",
+        "OMA.A202277Images.baseHoles",
+        "OMA.A202277Images.boundedCandidates",
+        "OMA.A202277Images.values"
+      ]
+    },
+    {
+      "id": "OMA.A202277Bridge.pBias",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.A202277Bridge.pLayout",
+      "kind": "def",
+      "statement": "ℕ → List (ℕ × ℕ)",
+      "deps": []
+    },
+    {
+      "id": "OMA.A202277Bridge.pLine_sound",
+      "kind": "theorem",
+      "statement": "∀ i < 6,\n  ∀ (m : ℕ),\n    1000000 * OMA.S_oeis_a202277.countSigmaLe m ≤ OMA.A202277Bridge.pRate i * m + 1000000 * OMA.A202277Bridge.pBias i",
+      "deps": [
+        "OMA.A202277Bridge.pBias",
+        "OMA.A202277Bridge.pLayout",
+        "OMA.A202277Bridge.pRate",
+        "PreimageEstimate.slope",
+        "PreimageEstimate.tightError",
+        "PreimageEstimate.tight_integral",
+        "PreimageEstimate.valid"
+      ]
+    },
+    {
+      "id": "OMA.A202277Bridge.pRate",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.A202277Bridge.rest",
+      "kind": "def",
+      "statement": "(ℕ → ℕ) → ℕ → ℕ",
+      "deps": [
+        "OMA.A202277Bridge.den",
+        "OMA.A202277Bridge.sumUp"
+      ]
+    },
+    {
+      "id": "OMA.A202277Bridge.rows_separate",
+      "kind": "theorem",
+      "statement": "∀ (m u E H : ℕ),\n  m ≤ u →\n    E ≤ m →\n      H ≤ (OMA.A202277Images.baseHoles E).card →\n        ∀ (Z : Finset ℕ),\n          (∀ p ∈ Z, Nat.Prime p ∧ p % 12 ≠ 1) →\n            ∀ (f : ℕ → ℕ),\n              (∀ x ≤ u, (OMA.A202277Images.boundedCandidates Z x).card ≤ f x) →\n                (OMA.A202277Images.values m).card + H ≤\n                  6 * (m / 24 + 1) + (u / 2).sqrt + (OMA.A202277Images.boundedCandidates Z m).card +\n                    OMA.A202277Bridge.rest f u",
+      "deps": [
+        "OMA.A202277Bridge.candidates_mono",
+        "OMA.A202277Bridge.den",
+        "OMA.A202277Bridge.den_spec",
+        "OMA.A202277Bridge.rest",
+        "OMA.A202277Bridge.sumUp",
+        "OMA.A202277Bridge.sumUp_eq",
+        "OMA.A202277Images.baseHoles",
+        "OMA.A202277Images.boundedCandidates",
+        "OMA.A202277Images.values",
+        "OMA.A202277Images.values_bound_full"
+      ]
+    },
+    {
+      "id": "OMA.A202277Bridge.smallBlock",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.A202277Bridge.smallC",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "OMA.A202277Bridge.smallBlock"
+      ]
+    },
+    {
+      "id": "OMA.A202277Bridge.sumUp",
+      "kind": "def",
+      "statement": "(ℕ → ℕ) → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.A202277Bridge.sumUp_eq",
+      "kind": "theorem",
+      "statement": "∀ (f : ℕ → ℕ) (n : ℕ), OMA.A202277Bridge.sumUp f n = ∑ t ∈ Finset.Icc 1 n, f t",
+      "deps": [
+        "OMA.A202277Bridge.sumUp"
+      ]
+    },
+    {
+      "id": "OMA.A202277Bridge.upperBands",
+      "kind": "def",
+      "statement": "List OMA.A202277Bridge.Band",
+      "deps": [
+        "OMA.A202277Bridge.Band"
+      ]
+    },
+    {
+      "id": "OMA.A202277Bridge.upper_pass",
+      "kind": "theorem",
+      "statement": "OMA.A202277Bridge.checkBands 2683 16000000 32768 OMA.A202277Bridge.upperBands = true",
+      "deps": [
+        "OMA.A202277Bridge.checkBands",
+        "OMA.A202277Bridge.upperBands"
+      ]
+    },
+    {
+      "id": "OMA.A202277Images.baseCover",
+      "kind": "def",
+      "statement": "ℕ → Finset ℕ",
+      "deps": [
+        "OMA.A202277Images.residueCover"
+      ]
+    },
+    {
+      "id": "OMA.A202277Images.baseHoles",
+      "kind": "def",
+      "statement": "ℕ → Finset ℕ",
+      "deps": [
+        "OMA.A202277Images.values"
+      ]
+    },
+    {
+      "id": "OMA.A202277Images.base_mem",
+      "kind": "theorem",
+      "statement": "∀ {k m : ℕ}, 6 ∣ k ∨ 8 ∣ k → k ≤ m → k ∈ OMA.A202277Images.baseCover m",
+      "deps": [
+        "OMA.A202277Images.baseCover",
+        "OMA.A202277Images.mem_residueCover"
+      ]
+    },
+    {
+      "id": "OMA.A202277Images.boundedCandidates",
+      "kind": "def",
+      "statement": "Finset ℕ → ℕ → Finset ℕ",
+      "deps": [
+        "OMA.A202277Images.candidates"
+      ]
+    },
+    {
+      "id": "OMA.A202277Images.candidates",
+      "kind": "def",
+      "statement": "Finset ℕ → ℕ → Finset ℕ",
+      "deps": [
+        "OMA.A202277Images.rough"
+      ]
+    },
+    {
+      "id": "OMA.A202277Images.card_loose",
+      "kind": "theorem",
+      "statement": "∀ (x : ℕ), (OMA.A202277Images.loose x).card ≤ 3 * (x / 24) + 4",
+      "deps": [
+        "OMA.A202277Images.card_residueCover",
+        "OMA.A202277Images.loose",
+        "OMA.A202277Images.residueCover"
+      ]
+    },
+    {
+      "id": "OMA.A202277Images.card_residueCover",
+      "kind": "theorem",
+      "statement": "∀ (x q : ℕ) (res : Finset ℕ), (OMA.A202277Images.residueCover x q res).card ≤ (x / q + 1) * res.card",
+      "deps": [
+        "OMA.A202277Images.residueCover"
+      ]
+    },
+    {
+      "id": "OMA.A202277Images.coreShape",
+      "kind": "def",
+      "statement": "(ℕ → Prop) → ℕ → Prop",
+      "deps": []
+    },
+    {
+      "id": "OMA.A202277Images.coreShape_sq",
+      "kind": "theorem",
+      "statement": "∀ {f : ℕ → Prop} {a b : ℕ}, OMA.A202277Images.coreShape f b → OMA.A202277Images.coreShape f (a ^ 2 * b)",
+      "deps": [
+        "OMA.A202277Images.coreShape"
+      ]
+    },
+    {
+      "id": "OMA.A202277Images.core_residue",
+      "kind": "theorem",
+      "statement": "∀ {r : ℕ},\n  OMA.A202277Images.goodCore r ∨ OMA.A202277Images.singleCore r → r = 3 ∨ r % 24 = 1 ∨ r % 24 = 13 ∨ r % 24 = 19",
+      "deps": [
+        "OMA.A202277Images.goodCore",
+        "OMA.A202277Images.singleCore"
+      ]
+    },
+    {
+      "id": "OMA.A202277Images.geom_pair_dvd",
+      "kind": "theorem",
+      "statement": "∀ (p t : ℕ), p + 1 ∣ ∑ i ∈ Finset.range (2 * t + 2), p ^ i",
+      "deps": []
+    },
+    {
+      "id": "OMA.A202277Images.goodCore",
+      "kind": "def",
+      "statement": "ℕ → Prop",
+      "deps": []
+    },
+    {
+      "id": "OMA.A202277Images.goodCore_mul",
+      "kind": "theorem",
+      "statement": "∀ {a b : ℕ}, OMA.A202277Images.goodCore a → OMA.A202277Images.goodCore b → OMA.A202277Images.goodCore (a * b)",
+      "deps": [
+        "OMA.A202277Images.goodCore"
+      ]
+    },
+    {
+      "id": "OMA.A202277Images.goodCore_one",
+      "kind": "theorem",
+      "statement": "OMA.A202277Images.goodCore 1",
+      "deps": [
+        "OMA.A202277Images.goodCore"
+      ]
+    },
+    {
+      "id": "OMA.A202277Images.holes_base",
+      "kind": "theorem",
+      "statement": "∀ {m E : ℕ}, E ≤ m → OMA.A202277Images.baseHoles E ⊆ OMA.A202277Images.baseCover m",
+      "deps": [
+        "OMA.A202277Images.baseCover",
+        "OMA.A202277Images.baseHoles",
+        "OMA.A202277Images.base_mem",
+        "OMA.A202277Images.values"
+      ]
+    },
+    {
+      "id": "OMA.A202277Images.holes_disjoint",
+      "kind": "theorem",
+      "statement": "∀ (m E : ℕ), Disjoint (OMA.A202277Images.values m) (OMA.A202277Images.baseHoles E)",
+      "deps": [
+        "OMA.A202277Images.baseHoles",
+        "OMA.A202277Images.values",
+        "OMA.A202277Images.values_down"
+      ]
+    },
+    {
+      "id": "OMA.A202277Images.loose",
+      "kind": "def",
+      "statement": "ℕ → Finset ℕ",
+      "deps": [
+        "OMA.A202277Images.residueCover"
+      ]
+    },
+    {
+      "id": "OMA.A202277Images.mem_candidates",
+      "kind": "theorem",
+      "statement": "∀ {Z : Finset ℕ},\n  (∀ p ∈ Z, Nat.Prime p ∧ p % 12 ≠ 1) →\n    ∀ {x r : ℕ},\n      0 < r →\n        r ≤ x →\n          OMA.A202277Images.goodCore r ∨ OMA.A202277Images.singleCore r → r ∈ OMA.A202277Images.boundedCandidates Z x",
+      "deps": [
+        "OMA.A202277Images.boundedCandidates",
+        "OMA.A202277Images.candidates",
+        "OMA.A202277Images.core_residue",
+        "OMA.A202277Images.goodCore",
+        "OMA.A202277Images.rough",
+        "OMA.A202277Images.singleCore"
+      ]
+    },
+    {
+      "id": "OMA.A202277Images.mem_loose",
+      "kind": "theorem",
+      "statement": "∀ {x r : ℕ}, OMA.A202277Images.goodCore r ∨ OMA.A202277Images.singleCore r → r ≤ x → r ∈ OMA.A202277Images.loose x",
+      "deps": [
+        "OMA.A202277Images.core_residue",
+        "OMA.A202277Images.goodCore",
+        "OMA.A202277Images.loose",
+        "OMA.A202277Images.mem_residueCover",
+        "OMA.A202277Images.residueCover",
+        "OMA.A202277Images.singleCore"
+      ]
+    },
+    {
+      "id": "OMA.A202277Images.mem_residueCover",
+      "kind": "theorem",
+      "statement": "∀ {r x q : ℕ} {res : Finset ℕ}, r ≤ x → r % q ∈ res → r ∈ OMA.A202277Images.residueCover x q res",
+      "deps": [
+        "OMA.A202277Images.residueCover"
+      ]
+    },
+    {
+      "id": "OMA.A202277Images.onePrimeShape",
+      "kind": "def",
+      "statement": "ℕ → Prop",
+      "deps": [
+        "OMA.A202277Images.sqShape"
+      ]
+    },
+    {
+      "id": "OMA.A202277Images.onePrimeShape_mul",
+      "kind": "theorem",
+      "statement": "∀ {m n : ℕ}, OMA.A202277Images.sqShape m → OMA.A202277Images.onePrimeShape n → OMA.A202277Images.onePrimeShape (m * n)",
+      "deps": [
+        "OMA.A202277Images.onePrimeShape",
+        "OMA.A202277Images.sqShape",
+        "OMA.A202277Images.sqShape_mul"
+      ]
+    },
+    {
+      "id": "OMA.A202277Images.recip_square_tail",
+      "kind": "theorem",
+      "statement": "∀ (T s : ℕ), 0 < T → ∑ t ∈ Finset.Icc (T + 1) s, 1 / ↑t ^ 2 ≤ 1 / ↑T",
+      "deps": [
+        "OMA.A202277Images.recip_square_tail_aux"
+      ]
+    },
+    {
+      "id": "OMA.A202277Images.recip_square_tail_aux",
+      "kind": "theorem",
+      "statement": "∀ (T k : ℕ), 0 < T → ∑ t ∈ Finset.Icc (T + 1) (T + k), 1 / ↑t ^ 2 ≤ 1 / ↑T - 1 / (↑T + ↑k)",
+      "deps": []
+    },
+    {
+      "id": "OMA.A202277Images.residual_core",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  3 ∣ (ArithmeticFunction.sigma 1) n ∨\n    8 ∣ (ArithmeticFunction.sigma 1) n ∨\n      (∃ t, n = t ^ 2) ∨\n        2 ∣ (ArithmeticFunction.sigma 1) n ∧ OMA.A202277Images.coreShape OMA.A202277Images.goodCore n ∨\n          4 ∣ (ArithmeticFunction.sigma 1) n ∧ OMA.A202277Images.coreShape OMA.A202277Images.singleCore n",
+      "deps": [
+        "OMA.A202277Images.coreShape",
+        "OMA.A202277Images.coreShape_sq",
+        "OMA.A202277Images.geom_pair_dvd",
+        "OMA.A202277Images.goodCore",
+        "OMA.A202277Images.goodCore_mul",
+        "OMA.A202277Images.singleCore"
+      ]
+    },
+    {
+      "id": "OMA.A202277Images.residueCover",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Finset ℕ → Finset ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.A202277Images.rough",
+      "kind": "def",
+      "statement": "Finset ℕ → ℕ → Finset ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.A202277Images.row_tail",
+      "kind": "theorem",
+      "statement": "∀ (m T : ℕ), 0 < T → ↑(∑ t ∈ Finset.Icc (T + 1) m.sqrt, (3 * (m / t ^ 2 / 24) + 4)) ≤ ↑m / (8 * ↑T) + 4 * ↑m.sqrt",
+      "deps": [
+        "OMA.A202277Images.recip_square_tail"
+      ]
+    },
+    {
+      "id": "OMA.A202277Images.scaled_sigma",
+      "kind": "theorem",
+      "statement": "∀ (a b : ℕ), 0 < a → 0 < b → b * (ArithmeticFunction.sigma 1) a ≤ (ArithmeticFunction.sigma 1) (a * b)",
+      "deps": []
+    },
+    {
+      "id": "OMA.A202277Images.self_le_sigma",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), 0 < n → n ≤ (ArithmeticFunction.sigma 1) n",
+      "deps": [
+        "OMA.A202277Images.scaled_sigma"
+      ]
+    },
+    {
+      "id": "OMA.A202277Images.sigma_cover_form",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  (6 ∣ (ArithmeticFunction.sigma 1) n ∨ 8 ∣ (ArithmeticFunction.sigma 1) n) ∨\n    (∃ t, n = 2 * t ^ 2) ∨\n      OMA.A202277Images.coreShape (fun r => OMA.A202277Images.goodCore r ∨ OMA.A202277Images.singleCore r) n",
+      "deps": [
+        "OMA.A202277Images.coreShape",
+        "OMA.A202277Images.goodCore",
+        "OMA.A202277Images.onePrimeShape",
+        "OMA.A202277Images.residual_core",
+        "OMA.A202277Images.sigma_shape",
+        "OMA.A202277Images.singleCore",
+        "OMA.A202277Images.sqShape",
+        "OMA.A202277Images.sq_as_core"
+      ]
+    },
+    {
+      "id": "OMA.A202277Images.sigma_shape",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  4 ∣ (ArithmeticFunction.sigma 1) n ∨\n    OMA.A202277Images.sqShape n ∨ 2 ∣ (ArithmeticFunction.sigma 1) n ∧ OMA.A202277Images.onePrimeShape n",
+      "deps": [
+        "OMA.A202277Images.geom_pair_dvd",
+        "OMA.A202277Images.onePrimeShape",
+        "OMA.A202277Images.onePrimeShape_mul",
+        "OMA.A202277Images.sqShape",
+        "OMA.A202277Images.sqShape_mul"
+      ]
+    },
+    {
+      "id": "OMA.A202277Images.singleCore",
+      "kind": "def",
+      "statement": "ℕ → Prop",
+      "deps": []
+    },
+    {
+      "id": "OMA.A202277Images.sqDen",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.A202277Images.sqDen_eq",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.A202277Images.sqDen n = (ArithmeticFunction.sigma 1) (n ^ 2)",
+      "deps": [
+        "OMA.A202277Images.sqDen"
+      ]
+    },
+    {
+      "id": "OMA.A202277Images.sqShape",
+      "kind": "def",
+      "statement": "ℕ → Prop",
+      "deps": []
+    },
+    {
+      "id": "OMA.A202277Images.sqShape_mul",
+      "kind": "theorem",
+      "statement": "∀ {m n : ℕ}, OMA.A202277Images.sqShape m → OMA.A202277Images.sqShape n → OMA.A202277Images.sqShape (m * n)",
+      "deps": [
+        "OMA.A202277Images.sqShape"
+      ]
+    },
+    {
+      "id": "OMA.A202277Images.sq_as_core",
+      "kind": "theorem",
+      "statement": "∀ {n t : ℕ},\n  n = t ^ 2 → OMA.A202277Images.coreShape (fun r => OMA.A202277Images.goodCore r ∨ OMA.A202277Images.singleCore r) n",
+      "deps": [
+        "OMA.A202277Images.coreShape",
+        "OMA.A202277Images.goodCore",
+        "OMA.A202277Images.goodCore_one",
+        "OMA.A202277Images.singleCore"
+      ]
+    },
+    {
+      "id": "OMA.A202277Images.values",
+      "kind": "def",
+      "statement": "ℕ → Finset ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.A202277Images.values_bound_full",
+      "kind": "theorem",
+      "statement": "∀ (m E : ℕ),\n  E ≤ m →\n    ∀ (Z : Finset ℕ),\n      (∀ p ∈ Z, Nat.Prime p ∧ p % 12 ≠ 1) →\n        (OMA.A202277Images.values m).card + (OMA.A202277Images.baseHoles E).card ≤\n          6 * (m / 24 + 1) + (m / 2).sqrt +\n            ∑ t ∈ Finset.Icc 1 m.sqrt,\n              (OMA.A202277Images.boundedCandidates Z (m / (ArithmeticFunction.sigma 1) (t ^ 2))).card",
+      "deps": [
+        "OMA.A202277Images.baseHoles",
+        "OMA.A202277Images.boundedCandidates",
+        "OMA.A202277Images.goodCore",
+        "OMA.A202277Images.mem_candidates",
+        "OMA.A202277Images.self_le_sigma",
+        "OMA.A202277Images.singleCore",
+        "OMA.A202277Images.values",
+        "OMA.A202277Images.values_le_rows"
+      ]
+    },
+    {
+      "id": "OMA.A202277Images.values_bound_split",
+      "kind": "theorem",
+      "statement": "∀ (m T E : ℕ),\n  E ≤ m →\n    ∀ (Z : Finset ℕ),\n      (∀ p ∈ Z, Nat.Prime p ∧ p % 12 ≠ 1) →\n        (OMA.A202277Images.values m).card + (OMA.A202277Images.baseHoles E).card ≤\n          6 * (m / 24 + 1) + (m / 2).sqrt +\n              ∑ t ∈ Finset.Icc 1 T,\n                (OMA.A202277Images.boundedCandidates Z (m / (ArithmeticFunction.sigma 1) (t ^ 2))).card +\n            ∑ t ∈ Finset.Icc (T + 1) m.sqrt, (3 * (m / t ^ 2 / 24) + 4)",
+      "deps": [
+        "OMA.A202277Images.baseHoles",
+        "OMA.A202277Images.boundedCandidates",
+        "OMA.A202277Images.card_loose",
+        "OMA.A202277Images.goodCore",
+        "OMA.A202277Images.loose",
+        "OMA.A202277Images.mem_candidates",
+        "OMA.A202277Images.mem_loose",
+        "OMA.A202277Images.self_le_sigma",
+        "OMA.A202277Images.singleCore",
+        "OMA.A202277Images.values",
+        "OMA.A202277Images.values_le_rows"
+      ]
+    },
+    {
+      "id": "OMA.A202277Images.values_complement",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), (OMA.A202277Images.values m).card + OMA.S_oeis_a202277.countNonSigma m = m",
+      "deps": [
+        "OMA.A202277Images.self_le_sigma",
+        "OMA.A202277Images.values"
+      ]
+    },
+    {
+      "id": "OMA.A202277Images.values_down",
+      "kind": "theorem",
+      "statement": "∀ {k m E : ℕ}, k ∈ OMA.A202277Images.values m → k ≤ E → k ∈ OMA.A202277Images.values E",
+      "deps": [
+        "OMA.A202277Images.self_le_sigma",
+        "OMA.A202277Images.values"
+      ]
+    },
+    {
+      "id": "OMA.A202277Images.values_le_rows",
+      "kind": "theorem",
+      "statement": "∀ (m E : ℕ),\n  E ≤ m →\n    ∀ (A : ℕ → Finset ℕ),\n      (∀ (t r : ℕ),\n          0 < t →\n            0 < r →\n              r * (ArithmeticFunction.sigma 1) (t ^ 2) ≤ m →\n                OMA.A202277Images.goodCore r ∨ OMA.A202277Images.singleCore r → r ∈ A t) →\n        (OMA.A202277Images.values m).card + (OMA.A202277Images.baseHoles E).card ≤\n          6 * (m / 24 + 1) + (m / 2).sqrt + ∑ t ∈ Finset.Icc 1 m.sqrt, (A t).card",
+      "deps": [
+        "OMA.A202277Images.baseCover",
+        "OMA.A202277Images.baseHoles",
+        "OMA.A202277Images.base_mem",
+        "OMA.A202277Images.card_residueCover",
+        "OMA.A202277Images.coreShape",
+        "OMA.A202277Images.goodCore",
+        "OMA.A202277Images.holes_base",
+        "OMA.A202277Images.holes_disjoint",
+        "OMA.A202277Images.residueCover",
+        "OMA.A202277Images.scaled_sigma",
+        "OMA.A202277Images.sigma_cover_form",
+        "OMA.A202277Images.singleCore",
+        "OMA.A202277Images.values"
+      ]
+    },
+    {
+      "id": "OMA.FiniteCore.allBits",
+      "kind": "def",
+      "statement": "List ℕ → ℕ → ℕ",
+      "deps": [
+        "OMA.FiniteCore.exceptionBits",
+        "OMA.FiniteCore.words"
+      ]
+    },
+    {
+      "id": "OMA.FiniteCore.cand_le_rank",
+      "kind": "theorem",
+      "statement": "∀ {ps : List ℕ},\n  (∀ p ∈ ps, 0 < p) →\n    ∀ {x N : ℕ},\n      x ≤ N → N + 1 < 16777215 → (OMA.A202277Images.boundedCandidates ps.toFinset x).card ≤ OMA.FiniteCore.rankAt ps N x",
+      "deps": [
+        "OMA.A202277Images.boundedCandidates",
+        "OMA.A202277Images.candidates",
+        "OMA.A202277Images.rough",
+        "OMA.FiniteCore.laneCount",
+        "OMA.FiniteCore.laneSet",
+        "OMA.FiniteCore.laneSet_card",
+        "OMA.FiniteCore.laneSet_mem",
+        "OMA.FiniteCore.rankAt"
+      ]
+    },
+    {
+      "id": "OMA.FiniteCore.cand_mono",
+      "kind": "theorem",
+      "statement": "∀ (ps : List ℕ), Monotone fun x => (OMA.A202277Images.boundedCandidates ps.toFinset x).card",
+      "deps": [
+        "OMA.A202277Images.boundedCandidates",
+        "OMA.A202277Images.candidates",
+        "OMA.A202277Images.rough"
+      ]
+    },
+    {
+      "id": "OMA.FiniteCore.cutoffs",
+      "kind": "def",
+      "statement": "List ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.FiniteCore.exceptionBits",
+      "kind": "def",
+      "statement": "List ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.FiniteCore.exception_test",
+      "kind": "theorem",
+      "statement": "∀ (ps : List ℕ) (i : ℕ), (OMA.FiniteCore.exceptionBits ps).testBit i = true ↔ i ∈ ps ∧ i % 24 = 19",
+      "deps": [
+        "OMA.FiniteCore.exceptionBits"
+      ]
+    },
+    {
+      "id": "OMA.FiniteCore.grade",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Prop",
+      "deps": []
+    },
+    {
+      "id": "OMA.FiniteCore.gradeDec",
+      "kind": "def",
+      "statement": "(x v : ℕ) → Decidable (OMA.FiniteCore.grade x v)",
+      "deps": [
+        "OMA.FiniteCore.grade"
+      ]
+    },
+    {
+      "id": "OMA.FiniteCore.gridOK",
+      "kind": "def",
+      "statement": "List ℕ → ℕ → ℕ → List ℕ → Bool",
+      "deps": [
+        "OMA.FiniteCore.grade",
+        "OMA.FiniteCore.gradeDec",
+        "OMA.FiniteCore.rankAt"
+      ]
+    },
+    {
+      "id": "OMA.FiniteCore.grid_sound",
+      "kind": "theorem",
+      "statement": "∀ {ps : List ℕ},\n  (∀ p ∈ ps, 0 < p) →\n    ∀ {N : ℕ},\n      N + 1 < 16777215 →\n        ∀ (lo : ℕ) (us : List ℕ),\n          OMA.FiniteCore.gridOK ps N lo us = true →\n            ∀ (x : ℕ), lo ≤ x → x ≤ N → OMA.FiniteCore.grade x (OMA.A202277Images.boundedCandidates ps.toFinset x).card",
+      "deps": [
+        "OMA.A202277Images.boundedCandidates",
+        "OMA.FiniteCore.cand_le_rank",
+        "OMA.FiniteCore.cand_mono",
+        "OMA.FiniteCore.grade",
+        "OMA.FiniteCore.gradeDec",
+        "OMA.FiniteCore.gridOK",
+        "OMA.FiniteCore.rankAt"
+      ]
+    },
+    {
+      "id": "OMA.FiniteCore.lane",
+      "kind": "def",
+      "statement": "List ℕ → ℕ → ℕ → ℕ → ℕ",
+      "deps": [
+        "OMA.FiniteCore.allBits",
+        "OMA.FiniteCore.repBits"
+      ]
+    },
+    {
+      "id": "OMA.FiniteCore.laneCount",
+      "kind": "def",
+      "statement": "List ℕ → ℕ → ℕ → ℕ → ℕ",
+      "deps": [
+        "OMA.FiniteCore.lane"
+      ]
+    },
+    {
+      "id": "OMA.FiniteCore.laneSet",
+      "kind": "def",
+      "statement": "List ℕ → ℕ → ℕ → ℕ → Finset ℕ",
+      "deps": [
+        "OMA.FiniteCore.lane"
+      ]
+    },
+    {
+      "id": "OMA.FiniteCore.laneSet_card",
+      "kind": "theorem",
+      "statement": "∀ {ps : List ℕ},\n  (∀ p ∈ ps, 0 < p) →\n    ∀ {x N a : ℕ}, x ≤ N → N + 1 < 16777215 → (OMA.FiniteCore.laneSet ps N a x).card = OMA.FiniteCore.laneCount ps N a x",
+      "deps": [
+        "OMA.FiniteCore.lane",
+        "OMA.FiniteCore.laneCount",
+        "OMA.FiniteCore.laneSet",
+        "OMA.FiniteCore.lane_mod_eq",
+        "OMA.FiniteCore.lane_test"
+      ]
+    },
+    {
+      "id": "OMA.FiniteCore.laneSet_mem",
+      "kind": "theorem",
+      "statement": "∀ {ps : List ℕ},\n  (∀ p ∈ ps, 0 < p) →\n    ∀ {x N a y : ℕ},\n      x ≤ N →\n        a < 24 →\n          (y ∈ OMA.FiniteCore.laneSet ps N a x ↔ y % 24 = a ∧ y ≤ x ∧ ((∀ p ∈ ps, ¬p ∣ y) ∨ y ∈ ps ∧ y % 24 = 19))",
+      "deps": [
+        "OMA.FiniteCore.lane",
+        "OMA.FiniteCore.laneSet",
+        "OMA.FiniteCore.lane_test"
+      ]
+    },
+    {
+      "id": "OMA.FiniteCore.lane_mod_eq",
+      "kind": "theorem",
+      "statement": "∀ (b : ℕ),\n  (∀ (i : ℕ), b.testBit i = true → 24 ∣ i) →\n    b.bitIndices.toFinset.card < 16777215 → b % 16777215 = b.bitIndices.toFinset.card",
+      "deps": []
+    },
+    {
+      "id": "OMA.FiniteCore.lane_test",
+      "kind": "theorem",
+      "statement": "∀ {ps : List ℕ},\n  (∀ p ∈ ps, 0 < p) →\n    ∀ {x N a i : ℕ},\n      x ≤ N →\n        ((OMA.FiniteCore.lane ps N a x).testBit i = true ↔\n          24 ∣ i ∧ i + a ≤ x ∧ ((∀ p ∈ ps, ¬p ∣ i + a) ∨ i + a ∈ ps ∧ (i + a) % 24 = 19))",
+      "deps": [
+        "OMA.FiniteCore.allBits",
+        "OMA.FiniteCore.exceptionBits",
+        "OMA.FiniteCore.exception_test",
+        "OMA.FiniteCore.lane",
+        "OMA.FiniteCore.repBits",
+        "OMA.FiniteCore.repBits_test",
+        "OMA.FiniteCore.words",
+        "OMA.FiniteCore.words_test"
+      ]
+    },
+    {
+      "id": "OMA.FiniteCore.medium",
+      "kind": "theorem",
+      "statement": "∀ x ≤ 16000000, OMA.FiniteCore.grade x (OMA.A202277Images.boundedCandidates OMA.FiniteCore.primes.toFinset x).card",
+      "deps": [
+        "OMA.A202277Images.boundedCandidates",
+        "OMA.FiniteCore.cutoffs",
+        "OMA.FiniteCore.grade",
+        "OMA.FiniteCore.grid_sound",
+        "OMA.FiniteCore.medium_grid",
+        "OMA.FiniteCore.primes",
+        "OMA.FiniteCore.primes_pos"
+      ]
+    },
+    {
+      "id": "OMA.FiniteCore.medium_grid",
+      "kind": "theorem",
+      "statement": "OMA.FiniteCore.gridOK OMA.FiniteCore.primes 16000000 0 OMA.FiniteCore.cutoffs = true",
+      "deps": [
+        "OMA.FiniteCore.cutoffs",
+        "OMA.FiniteCore.gridOK",
+        "OMA.FiniteCore.primes"
+      ]
+    },
+    {
+      "id": "OMA.FiniteCore.primes",
+      "kind": "def",
+      "statement": "List ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.FiniteCore.primes_pos",
+      "kind": "theorem",
+      "statement": "∀ p ∈ OMA.FiniteCore.primes, 0 < p",
+      "deps": [
+        "OMA.FiniteCore.primes"
+      ]
+    },
+    {
+      "id": "OMA.FiniteCore.rankAt",
+      "kind": "def",
+      "statement": "List ℕ → ℕ → ℕ → ℕ",
+      "deps": [
+        "OMA.FiniteCore.laneCount"
+      ]
+    },
+    {
+      "id": "OMA.FiniteCore.repBits",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.FiniteCore.repBits_eq",
+      "kind": "theorem",
+      "statement": "∀ (p c : ℕ), 0 < p → OMA.FiniteCore.repBits p c = ∑ i ∈ Finset.range c, 2 ^ (p * i)",
+      "deps": [
+        "OMA.FiniteCore.repBits"
+      ]
+    },
+    {
+      "id": "OMA.FiniteCore.repBits_test",
+      "kind": "theorem",
+      "statement": "∀ {p c i : ℕ}, 0 < p → ((OMA.FiniteCore.repBits p c).testBit i = true ↔ p ∣ i ∧ i / p < c)",
+      "deps": [
+        "OMA.FiniteCore.repBits",
+        "OMA.FiniteCore.repBits_eq"
+      ]
+    },
+    {
+      "id": "OMA.FiniteCore.small_bound",
+      "kind": "theorem",
+      "statement": "∀ x ≤ 4095, (OMA.A202277Images.boundedCandidates OMA.FiniteCore.primes.toFinset x).card ≤ OMA.A202277Bridge.smallC x",
+      "deps": [
+        "OMA.A202277Bridge.smallC",
+        "OMA.A202277Images.boundedCandidates",
+        "OMA.FiniteCore.cand_le_rank",
+        "OMA.FiniteCore.primes",
+        "OMA.FiniteCore.primes_pos",
+        "OMA.FiniteCore.rankAt",
+        "OMA.FiniteCore.small_table_ok"
+      ]
+    },
+    {
+      "id": "OMA.FiniteCore.small_table_ok",
+      "kind": "theorem",
+      "statement": "((List.range 4096).all fun i =>\n    decide (OMA.FiniteCore.rankAt OMA.FiniteCore.primes 4095 i ≤ OMA.A202277Bridge.smallC i)) =\n  true",
+      "deps": [
+        "OMA.A202277Bridge.smallC",
+        "OMA.FiniteCore.primes",
+        "OMA.FiniteCore.rankAt"
+      ]
+    },
+    {
+      "id": "OMA.FiniteCore.words",
+      "kind": "def",
+      "statement": "List ℕ → ℕ → ℕ",
+      "deps": [
+        "OMA.FiniteCore.repBits"
+      ]
+    },
+    {
+      "id": "OMA.FiniteCore.words_test",
+      "kind": "theorem",
+      "statement": "∀ {ps : List ℕ},\n  (∀ p ∈ ps, 0 < p) → ∀ (N i : ℕ), (OMA.FiniteCore.words ps N).testBit i = true ↔ i ≤ N ∧ ∀ p ∈ ps, ¬p ∣ i",
+      "deps": [
+        "OMA.FiniteCore.repBits",
+        "OMA.FiniteCore.repBits_test",
+        "OMA.FiniteCore.words"
+      ]
+    },
+    {
+      "id": "OMA.FiniteSigma.entries",
+      "kind": "def",
+      "statement": "ℕ → List ℕ",
+      "deps": [
+        "OMA.FiniteSigma.fastSigma"
+      ]
+    },
+    {
+      "id": "OMA.FiniteSigma.factorBase",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "OMA.FiniteSigma.trial",
+        "OMA.FiniteSigma.wheelGate"
+      ]
+    },
+    {
+      "id": "OMA.FiniteSigma.factorBase_eq",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.FiniteSigma.factorBase n = n.minFac",
+      "deps": [
+        "OMA.FiniteSigma.factorBase",
+        "OMA.FiniteSigma.gate_prime",
+        "OMA.FiniteSigma.trial",
+        "OMA.FiniteSigma.trial_eq",
+        "OMA.FiniteSigma.wheelGate"
+      ]
+    },
+    {
+      "id": "OMA.FiniteSigma.fastSigma",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "OMA.FiniteSigma.sigmaFastAux"
+      ]
+    },
+    {
+      "id": "OMA.FiniteSigma.fastSigma_eq",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.FiniteSigma.fastSigma n = (ArithmeticFunction.sigma 1) n",
+      "deps": [
+        "OMA.FiniteSigma.fastSigma",
+        "OMA.FiniteSigma.sigmaFast_spec"
+      ]
+    },
+    {
+      "id": "OMA.FiniteSigma.flags",
+      "kind": "def",
+      "statement": "ℕ → ℕ → List ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.FiniteSigma.fromAt",
+      "kind": "def",
+      "statement": "List ℕ → ℕ → List ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.FiniteSigma.gapMask32768",
+      "kind": "def",
+      "statement": "ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.FiniteSigma.gapMask_valid",
+      "kind": "theorem",
+      "statement": "((OMA.FiniteSigma.entries 32768).all fun y => !OMA.FiniteSigma.gapMask32768.testBit y) = true",
+      "deps": [
+        "OMA.FiniteSigma.entries",
+        "OMA.FiniteSigma.gapMask32768",
+        "OMA.FiniteSigma.joint_checked",
+        "OMA.FiniteSigma.joint_valid"
+      ]
+    },
+    {
+      "id": "OMA.FiniteSigma.gate_factor",
+      "kind": "theorem",
+      "statement": "OMA.FiniteSigma.wheelGate = Nat.factorial 181",
+      "deps": [
+        "OMA.FiniteSigma.wheelGate"
+      ]
+    },
+    {
+      "id": "OMA.FiniteSigma.gate_prime",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ}, 1 < n → n ≤ 32768 → n.gcd OMA.FiniteSigma.wheelGate = 1 → Nat.Prime n",
+      "deps": [
+        "OMA.FiniteSigma.gate_factor",
+        "OMA.FiniteSigma.wheelGate"
+      ]
+    },
+    {
+      "id": "OMA.FiniteSigma.geo",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.FiniteSigma.geo_eq",
+      "kind": "theorem",
+      "statement": "∀ (p k : ℕ), OMA.FiniteSigma.geo p k = ∑ i ∈ Finset.range (k + 1), p ^ i",
+      "deps": [
+        "OMA.FiniteSigma.geo"
+      ]
+    },
+    {
+      "id": "OMA.FiniteSigma.hits_full",
+      "kind": "theorem",
+      "statement": "∀ {d m N : ℕ},\n  m ≤ 2 ^ d →\n    2 ^ d ≤ N →\n      (m ∈ (OMA.FiniteSigma.scan d 1 0 (OMA.FiniteSigma.through (OMA.FiniteSigma.entries N) (2 ^ d))).2 ↔\n        m ∈ OMA.S_oeis_a202277.S)",
+      "deps": [
+        "OMA.FiniteSigma.entries",
+        "OMA.FiniteSigma.fastSigma",
+        "OMA.FiniteSigma.fastSigma_eq",
+        "OMA.FiniteSigma.input_le_sigma",
+        "OMA.FiniteSigma.mass",
+        "OMA.FiniteSigma.range_mem",
+        "OMA.FiniteSigma.scan",
+        "OMA.FiniteSigma.scan_spec",
+        "OMA.FiniteSigma.through",
+        "OMA.FiniteSigma.through_entries"
+      ]
+    },
+    {
+      "id": "OMA.FiniteSigma.holes_16384",
+      "kind": "theorem",
+      "statement": "1260 ≤ OMA.FiniteSigma.missing 16384",
+      "deps": [
+        "OMA.FiniteSigma.entries",
+        "OMA.FiniteSigma.fastSigma",
+        "OMA.FiniteSigma.flags",
+        "OMA.FiniteSigma.gapMask32768",
+        "OMA.FiniteSigma.gapMask_valid",
+        "OMA.FiniteSigma.missing",
+        "OMA.FiniteSigma.missing_certificate",
+        "OMA.FiniteSigma.range_mem"
+      ]
+    },
+    {
+      "id": "OMA.FiniteSigma.holes_32768",
+      "kind": "theorem",
+      "statement": "2683 ≤ OMA.FiniteSigma.missing 32768",
+      "deps": [
+        "OMA.FiniteSigma.flags",
+        "OMA.FiniteSigma.gapMask32768",
+        "OMA.FiniteSigma.gapMask_valid",
+        "OMA.FiniteSigma.missing",
+        "OMA.FiniteSigma.missing_certificate"
+      ]
+    },
+    {
+      "id": "OMA.FiniteSigma.input_le_sigma",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ}, 0 < n → n ≤ (ArithmeticFunction.sigma 1) n",
+      "deps": []
+    },
+    {
+      "id": "OMA.FiniteSigma.joint",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → Bool × List ℕ",
+      "deps": [
+        "OMA.FiniteSigma.entries",
+        "OMA.FiniteSigma.scan",
+        "OMA.FiniteSigma.through"
+      ]
+    },
+    {
+      "id": "OMA.FiniteSigma.joint_checked",
+      "kind": "theorem",
+      "statement": "OMA.FiniteSigma.joint 32768 14 OMA.FiniteSigma.gapMask32768 =\n  (true, [2, 537, 639, 647, 653, 655, 657, 661, 663, 672, 674, 684, 686])",
+      "deps": [
+        "OMA.FiniteSigma.gapMask32768",
+        "OMA.FiniteSigma.joint"
+      ]
+    },
+    {
+      "id": "OMA.FiniteSigma.joint_solutions",
+      "kind": "theorem",
+      "statement": "∀ {N d bits : ℕ} {xs : List ℕ},\n  OMA.FiniteSigma.joint N d bits = (true, xs) →\n    (OMA.FiniteSigma.scan d 1 0 (OMA.FiniteSigma.through (OMA.FiniteSigma.entries N) (2 ^ d))).2 = xs",
+      "deps": [
+        "OMA.FiniteSigma.entries",
+        "OMA.FiniteSigma.joint",
+        "OMA.FiniteSigma.scan",
+        "OMA.FiniteSigma.through"
+      ]
+    },
+    {
+      "id": "OMA.FiniteSigma.joint_valid",
+      "kind": "theorem",
+      "statement": "∀ {N d bits : ℕ} {xs : List ℕ},\n  OMA.FiniteSigma.joint N d bits = (true, xs) → ((OMA.FiniteSigma.entries N).all fun y => !bits.testBit y) = true",
+      "deps": [
+        "OMA.FiniteSigma.entries",
+        "OMA.FiniteSigma.joint"
+      ]
+    },
+    {
+      "id": "OMA.FiniteSigma.leftOf",
+      "kind": "def",
+      "statement": "List ℕ → ℕ → List ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.FiniteSigma.mass",
+      "kind": "def",
+      "statement": "List ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.FiniteSigma.mass_cut",
+      "kind": "theorem",
+      "statement": "∀ (xs : List ℕ) (t : ℕ),\n  OMA.FiniteSigma.mass xs =\n    OMA.FiniteSigma.mass (OMA.FiniteSigma.leftOf xs t) + OMA.FiniteSigma.mass (OMA.FiniteSigma.fromAt xs t)",
+      "deps": [
+        "OMA.FiniteSigma.fromAt",
+        "OMA.FiniteSigma.leftOf",
+        "OMA.FiniteSigma.mass"
+      ]
+    },
+    {
+      "id": "OMA.FiniteSigma.mass_hi",
+      "kind": "theorem",
+      "statement": "∀ (xs : List ℕ) {m t : ℕ},\n  t ≤ m →\n    OMA.FiniteSigma.mass (OMA.FiniteSigma.through xs m) =\n      OMA.FiniteSigma.mass (OMA.FiniteSigma.leftOf xs t) +\n        OMA.FiniteSigma.mass (OMA.FiniteSigma.through (OMA.FiniteSigma.fromAt xs t) m)",
+      "deps": [
+        "OMA.FiniteSigma.fromAt",
+        "OMA.FiniteSigma.leftOf",
+        "OMA.FiniteSigma.mass",
+        "OMA.FiniteSigma.mass_cut",
+        "OMA.FiniteSigma.through"
+      ]
+    },
+    {
+      "id": "OMA.FiniteSigma.mass_lo",
+      "kind": "theorem",
+      "statement": "∀ (xs : List ℕ) {m t : ℕ},\n  m < t →\n    OMA.FiniteSigma.mass (OMA.FiniteSigma.through xs m) =\n      OMA.FiniteSigma.mass (OMA.FiniteSigma.through (OMA.FiniteSigma.leftOf xs t) m)",
+      "deps": [
+        "OMA.FiniteSigma.leftOf",
+        "OMA.FiniteSigma.mass",
+        "OMA.FiniteSigma.through"
+      ]
+    },
+    {
+      "id": "OMA.FiniteSigma.missing",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.FiniteSigma.missing_certificate",
+      "kind": "theorem",
+      "statement": "∀ (n bits k : ℕ),\n  k ≤ (OMA.FiniteSigma.flags n bits).length →\n    ((OMA.FiniteSigma.entries n).all fun y => !bits.testBit y) = true → k ≤ OMA.FiniteSigma.missing n",
+      "deps": [
+        "OMA.FiniteSigma.entries",
+        "OMA.FiniteSigma.fastSigma",
+        "OMA.FiniteSigma.fastSigma_eq",
+        "OMA.FiniteSigma.flags",
+        "OMA.FiniteSigma.missing",
+        "OMA.FiniteSigma.range_mem"
+      ]
+    },
+    {
+      "id": "OMA.FiniteSigma.range_mem",
+      "kind": "theorem",
+      "statement": "∀ (n x : ℕ), x ∈ List.range' 1 n ↔ 0 < x ∧ x ≤ n",
+      "deps": []
+    },
+    {
+      "id": "OMA.FiniteSigma.scan",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → List ℕ → ℕ × List ℕ",
+      "deps": [
+        "OMA.FiniteSigma.fromAt",
+        "OMA.FiniteSigma.leftOf"
+      ]
+    },
+    {
+      "id": "OMA.FiniteSigma.scan_spec",
+      "kind": "theorem",
+      "statement": "∀ (d lo j : ℕ) (xs : List ℕ),\n  (∀ x ∈ xs, lo ≤ x ∧ x < lo + 2 ^ d) →\n    (OMA.FiniteSigma.scan d lo j xs).1 = j + OMA.FiniteSigma.mass xs ∧\n      ∀ (m : ℕ),\n        m ∈ (OMA.FiniteSigma.scan d lo j xs).2 ↔\n          lo ≤ m ∧ m < lo + 2 ^ d ∧ m = j + OMA.FiniteSigma.mass (OMA.FiniteSigma.through xs m)",
+      "deps": [
+        "OMA.FiniteSigma.fromAt",
+        "OMA.FiniteSigma.leftOf",
+        "OMA.FiniteSigma.mass",
+        "OMA.FiniteSigma.mass_cut",
+        "OMA.FiniteSigma.mass_hi",
+        "OMA.FiniteSigma.mass_lo",
+        "OMA.FiniteSigma.scan",
+        "OMA.FiniteSigma.through"
+      ]
+    },
+    {
+      "id": "OMA.FiniteSigma.sigmaFastAux",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": [
+        "OMA.FiniteSigma.factorBase",
+        "OMA.FiniteSigma.stripPower"
+      ]
+    },
+    {
+      "id": "OMA.FiniteSigma.sigmaFast_spec",
+      "kind": "theorem",
+      "statement": "∀ (t n : ℕ), n ≤ t + 1 → OMA.FiniteSigma.sigmaFastAux t n = (ArithmeticFunction.sigma 1) n",
+      "deps": [
+        "OMA.FiniteSigma.factorBase",
+        "OMA.FiniteSigma.factorBase_eq",
+        "OMA.FiniteSigma.geo",
+        "OMA.FiniteSigma.geo_eq",
+        "OMA.FiniteSigma.sigmaFastAux",
+        "OMA.FiniteSigma.stripPower",
+        "OMA.FiniteSigma.stripPower_spec"
+      ]
+    },
+    {
+      "id": "OMA.FiniteSigma.small_cases",
+      "kind": "theorem",
+      "statement": "∀ m ≤ 16384, m ∈ OMA.S_oeis_a202277.S ↔ m ∈ {2, 537, 639, 647, 653, 655, 657, 661, 663, 672, 674, 684, 686}",
+      "deps": [
+        "OMA.FiniteSigma.entries",
+        "OMA.FiniteSigma.gapMask32768",
+        "OMA.FiniteSigma.hits_full",
+        "OMA.FiniteSigma.joint_checked",
+        "OMA.FiniteSigma.joint_solutions",
+        "OMA.FiniteSigma.scan",
+        "OMA.FiniteSigma.through"
+      ]
+    },
+    {
+      "id": "OMA.FiniteSigma.stripPower",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ × ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.FiniteSigma.stripPower_spec",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ},\n  Nat.Prime p →\n    ∀ (t n : ℕ),\n      0 < n →\n        n ≤ t + 1 →\n          ∃ e,\n            n = p ^ e * (OMA.FiniteSigma.stripPower p t n).1 ∧\n              ¬p ∣ (OMA.FiniteSigma.stripPower p t n).1 ∧ (OMA.FiniteSigma.stripPower p t n).2 = OMA.FiniteSigma.geo p e",
+      "deps": [
+        "OMA.FiniteSigma.geo",
+        "OMA.FiniteSigma.stripPower"
+      ]
+    },
+    {
+      "id": "OMA.FiniteSigma.through",
+      "kind": "def",
+      "statement": "List ℕ → ℕ → List ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.FiniteSigma.through_entries",
+      "kind": "theorem",
+      "statement": "∀ {m n : ℕ},\n  m ≤ n →\n    OMA.S_oeis_a202277.countSigmaLe m = (OMA.FiniteSigma.through (OMA.FiniteSigma.entries n) m).length ∧\n      OMA.S_oeis_a202277.countNonSigma m + (OMA.FiniteSigma.through (OMA.FiniteSigma.entries n) m).toFinset.card = m",
+      "deps": [
+        "OMA.FiniteSigma.entries",
+        "OMA.FiniteSigma.fastSigma",
+        "OMA.FiniteSigma.fastSigma_eq",
+        "OMA.FiniteSigma.input_le_sigma",
+        "OMA.FiniteSigma.range_mem",
+        "OMA.FiniteSigma.through"
+      ]
+    },
+    {
+      "id": "OMA.FiniteSigma.trial",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.FiniteSigma.trial_eq",
+      "kind": "theorem",
+      "statement": "∀ (n t k : ℕ), 2 ≤ k → n < t + k → OMA.FiniteSigma.trial n t k = n.minFacAux k",
+      "deps": [
+        "OMA.FiniteSigma.trial"
+      ]
+    },
+    {
+      "id": "OMA.FiniteSigma.wheelGate",
+      "kind": "def",
+      "statement": "ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a202277.S = {2, 537, 639, 647, 653, 655, 657, 661, 663, 672, 674, 684, 686}",
+      "deps": [
+        "OMA.A202277Bridge.medium_bridge",
+        "OMA.A202277Images.values",
+        "OMA.A202277Images.values_complement",
+        "OMA.FiniteCore.medium",
+        "OMA.FiniteCore.primes",
+        "OMA.FiniteCore.small_bound",
+        "OMA.FiniteSigma.holes_16384",
+        "OMA.FiniteSigma.holes_32768",
+        "OMA.FiniteSigma.small_cases",
+        "RoughEstimate.large_no_hit"
+      ]
+    },
+    {
+      "id": "PreimageEstimate.Controlled",
+      "kind": "def",
+      "statement": "(ℕ → ℕ) → ℚ → ℚ → Prop",
+      "deps": [
+        "PreimageEstimate.deviation"
+      ]
+    },
+    {
+      "id": "PreimageEstimate.Represents",
+      "kind": "other",
+      "statement": "ℕ → (ℕ → ℕ) → Prop",
+      "deps": [
+        "PreimageEstimate.Represents.mk"
+      ]
+    },
+    {
+      "id": "PreimageEstimate.Represents.grows",
+      "kind": "theorem",
+      "statement": "∀ {M : ℕ} {f : ℕ → ℕ}, PreimageEstimate.Represents M f → ∀ (n : ℕ), n ≤ f n",
+      "deps": [
+        "PreimageEstimate.Represents"
+      ]
+    },
+    {
+      "id": "PreimageEstimate.Represents.mk",
+      "kind": "other",
+      "statement": "∀ {M : ℕ} {f : ℕ → ℕ},\n  (∀ (n : ℕ), ∃ d t, d ∣ M ∧ n = d * t ∧ f n = t * (ArithmeticFunction.sigma 1) d) →\n    (∀ (r : ℕ), r.Coprime M → ∀ (n : ℕ), f (r * n) = r * f n) → (∀ (n : ℕ), n ≤ f n) → PreimageEstimate.Represents M f",
+      "deps": [
+        "PreimageEstimate.Represents"
+      ]
+    },
+    {
+      "id": "PreimageEstimate.Represents.scaled",
+      "kind": "theorem",
+      "statement": "∀ {M : ℕ} {f : ℕ → ℕ}, PreimageEstimate.Represents M f → ∀ (r : ℕ), r.Coprime M → ∀ (n : ℕ), f (r * n) = r * f n",
+      "deps": [
+        "PreimageEstimate.Represents"
+      ]
+    },
+    {
+      "id": "PreimageEstimate.Represents.splitDiv",
+      "kind": "theorem",
+      "statement": "∀ {M : ℕ} {f : ℕ → ℕ},\n  PreimageEstimate.Represents M f → ∀ (n : ℕ), ∃ d t, d ∣ M ∧ n = d * t ∧ f n = t * (ArithmeticFunction.sigma 1) d",
+      "deps": [
+        "PreimageEstimate.Represents"
+      ]
+    },
+    {
+      "id": "PreimageEstimate.base_control",
+      "kind": "theorem",
+      "statement": "PreimageEstimate.Controlled id 1 1",
+      "deps": [
+        "PreimageEstimate.Controlled",
+        "PreimageEstimate.cut",
+        "PreimageEstimate.deviation",
+        "PreimageEstimate.mem_cut"
+      ]
+    },
+    {
+      "id": "PreimageEstimate.base_rep",
+      "kind": "theorem",
+      "statement": "PreimageEstimate.Represents 1 id",
+      "deps": [
+        "PreimageEstimate.Represents",
+        "PreimageEstimate.Represents.mk"
+      ]
+    },
+    {
+      "id": "PreimageEstimate.cap_correct",
+      "kind": "theorem",
+      "statement": "∀ (l : List (ℕ × ℕ)),\n  PreimageEstimate.valid l = true →\n    PreimageEstimate.Represents (PreimageEstimate.modulus l) (PreimageEstimate.cost l) ∧\n      PreimageEstimate.Controlled (PreimageEstimate.cost l) (PreimageEstimate.slope l) (PreimageEstimate.errorBound l)",
+      "deps": [
+        "PreimageEstimate.Controlled",
+        "PreimageEstimate.Represents",
+        "PreimageEstimate.Represents.grows",
+        "PreimageEstimate.Represents.scaled",
+        "PreimageEstimate.base_control",
+        "PreimageEstimate.base_rep",
+        "PreimageEstimate.cost",
+        "PreimageEstimate.errorBound",
+        "PreimageEstimate.layer_control",
+        "PreimageEstimate.layer_rep",
+        "PreimageEstimate.modulus",
+        "PreimageEstimate.slope",
+        "PreimageEstimate.valid"
+      ]
+    },
+    {
+      "id": "PreimageEstimate.cap_upper",
+      "kind": "theorem",
+      "statement": "∀ (l : List (ℕ × ℕ)),\n  PreimageEstimate.valid l = true →\n    ∀ (m : ℕ),\n      ↑(OMA.S_oeis_a202277.countSigmaLe m) ≤ PreimageEstimate.slope l * ↑m + (PreimageEstimate.errorBound l - 1) / 2",
+      "deps": [
+        "PreimageEstimate.Controlled",
+        "PreimageEstimate.Represents",
+        "PreimageEstimate.Represents.grows",
+        "PreimageEstimate.cap_correct",
+        "PreimageEstimate.cost",
+        "PreimageEstimate.cut",
+        "PreimageEstimate.deviation",
+        "PreimageEstimate.errorBound",
+        "PreimageEstimate.mem_cut",
+        "PreimageEstimate.modulus",
+        "PreimageEstimate.rep_sigma",
+        "PreimageEstimate.slope",
+        "PreimageEstimate.valid"
+      ]
+    },
+    {
+      "id": "PreimageEstimate.card_split",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ},\n  0 < p →\n    ∀ {f g h : ℕ → ℕ},\n      (∀ (n : ℕ), n ≤ f n) →\n        (∀ (n : ℕ), n ≤ g n) →\n          (∀ (n : ℕ), n ≤ h n) →\n            (∀ (n : ℕ), f (p * n) = g n) →\n              (∀ (n : ℕ), ¬p ∣ n → f n = h n) →\n                ∀ (m z : ℕ),\n                  0 < z →\n                    (PreimageEstimate.cut f m z).card =\n                      {n ∈ PreimageEstimate.cut h m z | ¬p ∣ n}.card + (PreimageEstimate.cut g m z).card",
+      "deps": [
+        "PreimageEstimate.cut",
+        "PreimageEstimate.mem_cut"
+      ]
+    },
+    {
+      "id": "PreimageEstimate.coefficient",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℚ",
+      "deps": []
+    },
+    {
+      "id": "PreimageEstimate.cost",
+      "kind": "def",
+      "statement": "List (ℕ × ℕ) → ℕ → ℕ",
+      "deps": [
+        "PreimageEstimate.layer"
+      ]
+    },
+    {
+      "id": "PreimageEstimate.cut",
+      "kind": "def",
+      "statement": "(ℕ → ℕ) → ℕ → ℕ → Finset ℕ",
+      "deps": []
+    },
+    {
+      "id": "PreimageEstimate.cut_mul",
+      "kind": "theorem",
+      "statement": "∀ (f : ℕ → ℕ) (m a z : ℕ), PreimageEstimate.cut (fun n => a * f n) m z = PreimageEstimate.cut f m (z * a)",
+      "deps": [
+        "PreimageEstimate.cut"
+      ]
+    },
+    {
+      "id": "PreimageEstimate.deviation",
+      "kind": "def",
+      "statement": "(ℕ → ℕ) → ℚ → ℕ → ℕ → ℚ",
+      "deps": [
+        "PreimageEstimate.cut"
+      ]
+    },
+    {
+      "id": "PreimageEstimate.errorBound",
+      "kind": "def",
+      "statement": "List (ℕ × ℕ) → ℚ",
+      "deps": []
+    },
+    {
+      "id": "PreimageEstimate.grows_layer",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} {f : ℕ → ℕ}, (∀ (n : ℕ), n ≤ f n) → ∀ (k : ℕ) {a : ℕ}, 0 < a → ∀ (n : ℕ), n ≤ PreimageEstimate.layer p f k a n",
+      "deps": [
+        "PreimageEstimate.layer",
+        "PreimageEstimate.layer_grows"
+      ]
+    },
+    {
+      "id": "PreimageEstimate.grows_scale",
+      "kind": "theorem",
+      "statement": "∀ {f : ℕ → ℕ}, (∀ (n : ℕ), n ≤ f n) → ∀ {a : ℕ}, 0 < a → ∀ (n : ℕ), n ≤ a * f n",
+      "deps": []
+    },
+    {
+      "id": "PreimageEstimate.identity_card",
+      "kind": "theorem",
+      "statement": "∀ (m z : ℕ), 0 < z → (PreimageEstimate.cut id m z).card = m / z",
+      "deps": [
+        "PreimageEstimate.cut",
+        "PreimageEstimate.mem_cut"
+      ]
+    },
+    {
+      "id": "PreimageEstimate.integral_upper",
+      "kind": "theorem",
+      "statement": "∀ (l : List (ℕ × ℕ)),\n  PreimageEstimate.valid l = true →\n    ∀ (A B E : ℕ),\n      0 < B →\n        PreimageEstimate.slope l ≤ ↑A / ↑B →\n          (PreimageEstimate.errorBound l - 1) / 2 ≤ ↑E →\n            ∀ (m : ℕ), B * OMA.S_oeis_a202277.countSigmaLe m ≤ A * m + B * E",
+      "deps": [
+        "PreimageEstimate.cap_upper",
+        "PreimageEstimate.errorBound",
+        "PreimageEstimate.slope",
+        "PreimageEstimate.valid"
+      ]
+    },
+    {
+      "id": "PreimageEstimate.layer",
+      "kind": "def",
+      "statement": "ℕ → (ℕ → ℕ) → ℕ → ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "PreimageEstimate.layer_control",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ},\n  0 < p →\n    ∀ {f : ℕ → ℕ},\n      (∀ (n : ℕ), n ≤ f n) →\n        (∀ (n : ℕ), f (p * n) = p * f n) →\n          ∀ {c e : ℚ},\n            PreimageEstimate.Controlled f c e →\n              ∀ (k a : ℕ),\n                0 < a →\n                  PreimageEstimate.Controlled (PreimageEstimate.layer p f k a) (c * PreimageEstimate.coefficient p k a)\n                    ((2 * ↑k + 1) * e)",
+      "deps": [
+        "PreimageEstimate.Controlled",
+        "PreimageEstimate.coefficient",
+        "PreimageEstimate.cut",
+        "PreimageEstimate.cut_mul",
+        "PreimageEstimate.deviation",
+        "PreimageEstimate.layer",
+        "PreimageEstimate.layer_recurrence"
+      ]
+    },
+    {
+      "id": "PreimageEstimate.layer_factor",
+      "kind": "theorem",
+      "statement": "∀ (p j k : ℕ) (f : ℕ → ℕ) (n : ℕ),\n  ∃ i ≤ k,\n    ∃ t,\n      n = p ^ i * t ∧\n        PreimageEstimate.layer p f k (PreimageEstimate.seriesValue p j) n = PreimageEstimate.seriesValue p (j + i) * f t",
+      "deps": [
+        "PreimageEstimate.layer",
+        "PreimageEstimate.seriesValue"
+      ]
+    },
+    {
+      "id": "PreimageEstimate.layer_grows",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} {f : ℕ → ℕ}, (∀ (n : ℕ), n ≤ f n) → ∀ (k a n : ℕ), a * n ≤ PreimageEstimate.layer p f k a n",
+      "deps": [
+        "PreimageEstimate.layer"
+      ]
+    },
+    {
+      "id": "PreimageEstimate.layer_recurrence",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ},\n  0 < p →\n    ∀ {f : ℕ → ℕ},\n      (∀ (n : ℕ), n ≤ f n) →\n        (∀ (n : ℕ), f (p * n) = p * f n) →\n          ∀ (k m z a : ℕ),\n            0 < z →\n              0 < a →\n                (PreimageEstimate.cut (PreimageEstimate.layer p f (k + 1) a) m z).card +\n                    (PreimageEstimate.cut f m (z * (a * p))).card =\n                  (PreimageEstimate.cut f m (z * a)).card +\n                    (PreimageEstimate.cut (PreimageEstimate.layer p f k (p * a + 1)) m z).card",
+      "deps": [
+        "PreimageEstimate.card_split",
+        "PreimageEstimate.cut",
+        "PreimageEstimate.cut_mul",
+        "PreimageEstimate.grows_layer",
+        "PreimageEstimate.grows_scale",
+        "PreimageEstimate.layer"
+      ]
+    },
+    {
+      "id": "PreimageEstimate.layer_rep",
+      "kind": "theorem",
+      "statement": "∀ {M p : ℕ} {f : ℕ → ℕ},\n  PreimageEstimate.Represents M f →\n    Nat.Prime p → p.Coprime M → ∀ (k : ℕ), PreimageEstimate.Represents (p ^ k * M) (PreimageEstimate.layer p f k 1)",
+      "deps": [
+        "PreimageEstimate.Represents",
+        "PreimageEstimate.Represents.grows",
+        "PreimageEstimate.Represents.mk",
+        "PreimageEstimate.Represents.scaled",
+        "PreimageEstimate.Represents.splitDiv",
+        "PreimageEstimate.layer",
+        "PreimageEstimate.layer_factor",
+        "PreimageEstimate.layer_grows",
+        "PreimageEstimate.layer_scaled",
+        "PreimageEstimate.seriesValue",
+        "PreimageEstimate.seriesValue_eq"
+      ]
+    },
+    {
+      "id": "PreimageEstimate.layer_scaled",
+      "kind": "theorem",
+      "statement": "∀ {p r : ℕ},\n  r.Coprime p →\n    ∀ (f : ℕ → ℕ),\n      (∀ (n : ℕ), f (r * n) = r * f n) →\n        ∀ (k a n : ℕ), PreimageEstimate.layer p f k a (r * n) = r * PreimageEstimate.layer p f k a n",
+      "deps": [
+        "PreimageEstimate.layer"
+      ]
+    },
+    {
+      "id": "PreimageEstimate.mem_cut",
+      "kind": "theorem",
+      "statement": "∀ {f : ℕ → ℕ}, (∀ (n : ℕ), n ≤ f n) → ∀ {m z n : ℕ}, 0 < z → (n ∈ PreimageEstimate.cut f m z ↔ 0 < n ∧ z * f n ≤ m)",
+      "deps": [
+        "PreimageEstimate.cut"
+      ]
+    },
+    {
+      "id": "PreimageEstimate.modulus",
+      "kind": "def",
+      "statement": "List (ℕ × ℕ) → ℕ",
+      "deps": []
+    },
+    {
+      "id": "PreimageEstimate.odd_error",
+      "kind": "theorem",
+      "statement": "∀ (m v : ℕ), 0 < v → |2 * ↑(m / v) - 2 * ↑(m / (v * 2)) - ↑m / ↑v| ≤ 1",
+      "deps": []
+    },
+    {
+      "id": "PreimageEstimate.rep_sigma",
+      "kind": "theorem",
+      "statement": "∀ {M : ℕ} {f : ℕ → ℕ}, PreimageEstimate.Represents M f → ∀ {n : ℕ}, 0 < n → f n ≤ (ArithmeticFunction.sigma 1) n",
+      "deps": [
+        "PreimageEstimate.Represents",
+        "PreimageEstimate.Represents.splitDiv",
+        "PreimageEstimate.scaled_sigma"
+      ]
+    },
+    {
+      "id": "PreimageEstimate.scaled_sigma",
+      "kind": "theorem",
+      "statement": "∀ {d t : ℕ}, 0 < d → 0 < t → t * (ArithmeticFunction.sigma 1) d ≤ (ArithmeticFunction.sigma 1) (d * t)",
+      "deps": []
+    },
+    {
+      "id": "PreimageEstimate.seriesValue",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "PreimageEstimate.seriesValue_eq",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ}, Nat.Prime p → ∀ (j : ℕ), PreimageEstimate.seriesValue p j = (ArithmeticFunction.sigma 1) (p ^ j)",
+      "deps": [
+        "PreimageEstimate.seriesValue"
+      ]
+    },
+    {
+      "id": "PreimageEstimate.slope",
+      "kind": "def",
+      "statement": "List (ℕ × ℕ) → ℚ",
+      "deps": [
+        "PreimageEstimate.coefficient"
+      ]
+    },
+    {
+      "id": "PreimageEstimate.tightError",
+      "kind": "def",
+      "statement": "List (ℕ × ℕ) → ℚ",
+      "deps": []
+    },
+    {
+      "id": "PreimageEstimate.tight_control",
+      "kind": "theorem",
+      "statement": "∀ (l : List (ℕ × ℕ)),\n  PreimageEstimate.valid l = true →\n    PreimageEstimate.Controlled (PreimageEstimate.cost l) (PreimageEstimate.slope l) (PreimageEstimate.tightError l)",
+      "deps": [
+        "PreimageEstimate.Controlled",
+        "PreimageEstimate.Represents",
+        "PreimageEstimate.Represents.grows",
+        "PreimageEstimate.Represents.scaled",
+        "PreimageEstimate.base_control",
+        "PreimageEstimate.cap_correct",
+        "PreimageEstimate.coefficient",
+        "PreimageEstimate.cost",
+        "PreimageEstimate.errorBound",
+        "PreimageEstimate.layer",
+        "PreimageEstimate.layer_control",
+        "PreimageEstimate.modulus",
+        "PreimageEstimate.slope",
+        "PreimageEstimate.tightError",
+        "PreimageEstimate.two_control",
+        "PreimageEstimate.valid"
+      ]
+    },
+    {
+      "id": "PreimageEstimate.tight_integral",
+      "kind": "theorem",
+      "statement": "∀ (l : List (ℕ × ℕ)),\n  PreimageEstimate.valid l = true →\n    ∀ (A B E : ℕ),\n      0 < B →\n        PreimageEstimate.slope l ≤ ↑A / ↑B →\n          (PreimageEstimate.tightError l - 1) / 2 ≤ ↑E →\n            ∀ (m : ℕ), B * OMA.S_oeis_a202277.countSigmaLe m ≤ A * m + B * E",
+      "deps": [
+        "PreimageEstimate.Controlled",
+        "PreimageEstimate.Represents",
+        "PreimageEstimate.cap_correct",
+        "PreimageEstimate.cost",
+        "PreimageEstimate.cut",
+        "PreimageEstimate.deviation",
+        "PreimageEstimate.errorBound",
+        "PreimageEstimate.modulus",
+        "PreimageEstimate.rep_sigma",
+        "PreimageEstimate.slope",
+        "PreimageEstimate.tightError",
+        "PreimageEstimate.tight_control",
+        "PreimageEstimate.valid"
+      ]
+    },
+    {
+      "id": "PreimageEstimate.two_control",
+      "kind": "theorem",
+      "statement": "∀ (k a : ℕ),\n  0 < a → PreimageEstimate.Controlled (PreimageEstimate.layer 2 id k a) (PreimageEstimate.coefficient 2 k a) (↑k + 1)",
+      "deps": [
+        "PreimageEstimate.Controlled",
+        "PreimageEstimate.base_control",
+        "PreimageEstimate.coefficient",
+        "PreimageEstimate.cut",
+        "PreimageEstimate.deviation",
+        "PreimageEstimate.identity_card",
+        "PreimageEstimate.layer",
+        "PreimageEstimate.layer_control",
+        "PreimageEstimate.layer_recurrence",
+        "PreimageEstimate.odd_error"
+      ]
+    },
+    {
+      "id": "PreimageEstimate.upper_large",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), 1000000 * OMA.S_oeis_a202277.countSigmaLe m ≤ 681801 * m + 15592000000",
+      "deps": [
+        "PreimageEstimate.errorBound",
+        "PreimageEstimate.integral_upper",
+        "PreimageEstimate.slope",
+        "PreimageEstimate.valid"
+      ]
+    },
+    {
+      "id": "PreimageEstimate.valid",
+      "kind": "def",
+      "statement": "List (ℕ × ℕ) → Bool",
+      "deps": [
+        "PreimageEstimate.modulus"
+      ]
+    },
+    {
+      "id": "RoughEstimate.Band",
+      "kind": "other",
+      "statement": "Type",
+      "deps": [
+        "RoughEstimate.Band.mk"
+      ]
+    },
+    {
+      "id": "RoughEstimate.Band.la",
+      "kind": "def",
+      "statement": "RoughEstimate.Band → ℤ",
+      "deps": [
+        "RoughEstimate.Band"
+      ]
+    },
+    {
+      "id": "RoughEstimate.Band.lb",
+      "kind": "def",
+      "statement": "RoughEstimate.Band → ℤ",
+      "deps": [
+        "RoughEstimate.Band"
+      ]
+    },
+    {
+      "id": "RoughEstimate.Band.mk",
+      "kind": "other",
+      "statement": "ℤ → ℤ → ℤ → ℤ → RoughEstimate.Band",
+      "deps": [
+        "RoughEstimate.Band"
+      ]
+    },
+    {
+      "id": "RoughEstimate.Band.ua",
+      "kind": "def",
+      "statement": "RoughEstimate.Band → ℤ",
+      "deps": [
+        "RoughEstimate.Band"
+      ]
+    },
+    {
+      "id": "RoughEstimate.Band.ub",
+      "kind": "def",
+      "statement": "RoughEstimate.Band → ℤ",
+      "deps": [
+        "RoughEstimate.Band"
+      ]
+    },
+    {
+      "id": "RoughEstimate.BandRow",
+      "kind": "def",
+      "statement": "Type",
+      "deps": [
+        "RoughEstimate.Band"
+      ]
+    },
+    {
+      "id": "RoughEstimate.BandStage",
+      "kind": "def",
+      "statement": "Type",
+      "deps": [
+        "RoughEstimate.Band"
+      ]
+    },
+    {
+      "id": "RoughEstimate.Holds",
+      "kind": "def",
+      "statement": "List ℕ → RoughEstimate.Band → Prop",
+      "deps": [
+        "RoughEstimate.Band",
+        "RoughEstimate.Band.la",
+        "RoughEstimate.Band.lb",
+        "RoughEstimate.Band.ua",
+        "RoughEstimate.Band.ub",
+        "RoughEstimate.cnt",
+        "RoughEstimate.units"
+      ]
+    },
+    {
+      "id": "RoughEstimate.advance_row",
+      "kind": "theorem",
+      "statement": "∀ (ps qs : List ℕ) (r : RoughEstimate.BandRow),\n  RoughEstimate.rowTrue ps r →\n    RoughEstimate.eligible ps qs = true →\n      RoughEstimate.rowTrue (qs.reverse ++ ps) (List.foldl RoughEstimate.bandStep r qs)",
+      "deps": [
+        "RoughEstimate.BandRow",
+        "RoughEstimate.bandStep",
+        "RoughEstimate.combine_holds",
+        "RoughEstimate.eligible",
+        "RoughEstimate.rowTrue",
+        "RoughEstimate.units"
+      ]
+    },
+    {
+      "id": "RoughEstimate.allPs",
+      "kind": "def",
+      "statement": "List ℕ",
+      "deps": [
+        "RoughEstimate.allStages",
+        "RoughEstimate.finalPs"
+      ]
+    },
+    {
+      "id": "RoughEstimate.allStages",
+      "kind": "def",
+      "statement": "List RoughEstimate.BandStage",
+      "deps": [
+        "RoughEstimate.BandStage",
+        "RoughEstimate.bandStage0",
+        "RoughEstimate.bandStage1",
+        "RoughEstimate.bandStage10",
+        "RoughEstimate.bandStage11",
+        "RoughEstimate.bandStage12",
+        "RoughEstimate.bandStage13",
+        "RoughEstimate.bandStage2",
+        "RoughEstimate.bandStage3",
+        "RoughEstimate.bandStage4",
+        "RoughEstimate.bandStage5",
+        "RoughEstimate.bandStage6",
+        "RoughEstimate.bandStage7",
+        "RoughEstimate.bandStage8",
+        "RoughEstimate.bandStage9"
+      ]
+    },
+    {
+      "id": "RoughEstimate.all_holds",
+      "kind": "theorem",
+      "statement": "∀ (j : Fin 31), RoughEstimate.Holds RoughEstimate.allPs (RoughEstimate.computedBands j)",
+      "deps": [
+        "RoughEstimate.Holds",
+        "RoughEstimate.allPs",
+        "RoughEstimate.allStages",
+        "RoughEstimate.checkBands_sound",
+        "RoughEstimate.checked_bands",
+        "RoughEstimate.computedBands",
+        "RoughEstimate.initialBand",
+        "RoughEstimate.initial_holds"
+      ]
+    },
+    {
+      "id": "RoughEstimate.bandStage0",
+      "kind": "def",
+      "statement": "RoughEstimate.BandStage",
+      "deps": [
+        "RoughEstimate.Band",
+        "RoughEstimate.BandStage",
+        "RoughEstimate.tBand"
+      ]
+    },
+    {
+      "id": "RoughEstimate.bandStage1",
+      "kind": "def",
+      "statement": "RoughEstimate.BandStage",
+      "deps": [
+        "RoughEstimate.Band",
+        "RoughEstimate.BandStage",
+        "RoughEstimate.tBand"
+      ]
+    },
+    {
+      "id": "RoughEstimate.bandStage10",
+      "kind": "def",
+      "statement": "RoughEstimate.BandStage",
+      "deps": [
+        "RoughEstimate.Band",
+        "RoughEstimate.BandStage",
+        "RoughEstimate.tBand"
+      ]
+    },
+    {
+      "id": "RoughEstimate.bandStage11",
+      "kind": "def",
+      "statement": "RoughEstimate.BandStage",
+      "deps": [
+        "RoughEstimate.Band",
+        "RoughEstimate.BandStage",
+        "RoughEstimate.tBand"
+      ]
+    },
+    {
+      "id": "RoughEstimate.bandStage12",
+      "kind": "def",
+      "statement": "RoughEstimate.BandStage",
+      "deps": [
+        "RoughEstimate.Band",
+        "RoughEstimate.BandStage",
+        "RoughEstimate.tBand"
+      ]
+    },
+    {
+      "id": "RoughEstimate.bandStage13",
+      "kind": "def",
+      "statement": "RoughEstimate.BandStage",
+      "deps": [
+        "RoughEstimate.Band",
+        "RoughEstimate.BandStage",
+        "RoughEstimate.tBand"
+      ]
+    },
+    {
+      "id": "RoughEstimate.bandStage2",
+      "kind": "def",
+      "statement": "RoughEstimate.BandStage",
+      "deps": [
+        "RoughEstimate.Band",
+        "RoughEstimate.BandStage",
+        "RoughEstimate.tBand"
+      ]
+    },
+    {
+      "id": "RoughEstimate.bandStage3",
+      "kind": "def",
+      "statement": "RoughEstimate.BandStage",
+      "deps": [
+        "RoughEstimate.Band",
+        "RoughEstimate.BandStage",
+        "RoughEstimate.tBand"
+      ]
+    },
+    {
+      "id": "RoughEstimate.bandStage4",
+      "kind": "def",
+      "statement": "RoughEstimate.BandStage",
+      "deps": [
+        "RoughEstimate.Band",
+        "RoughEstimate.BandStage",
+        "RoughEstimate.tBand"
+      ]
+    },
+    {
+      "id": "RoughEstimate.bandStage5",
+      "kind": "def",
+      "statement": "RoughEstimate.BandStage",
+      "deps": [
+        "RoughEstimate.Band",
+        "RoughEstimate.BandStage",
+        "RoughEstimate.tBand"
+      ]
+    },
+    {
+      "id": "RoughEstimate.bandStage6",
+      "kind": "def",
+      "statement": "RoughEstimate.BandStage",
+      "deps": [
+        "RoughEstimate.Band",
+        "RoughEstimate.BandStage",
+        "RoughEstimate.tBand"
+      ]
+    },
+    {
+      "id": "RoughEstimate.bandStage7",
+      "kind": "def",
+      "statement": "RoughEstimate.BandStage",
+      "deps": [
+        "RoughEstimate.Band",
+        "RoughEstimate.BandStage",
+        "RoughEstimate.tBand"
+      ]
+    },
+    {
+      "id": "RoughEstimate.bandStage8",
+      "kind": "def",
+      "statement": "RoughEstimate.BandStage",
+      "deps": [
+        "RoughEstimate.Band",
+        "RoughEstimate.BandStage",
+        "RoughEstimate.tBand"
+      ]
+    },
+    {
+      "id": "RoughEstimate.bandStage9",
+      "kind": "def",
+      "statement": "RoughEstimate.BandStage",
+      "deps": [
+        "RoughEstimate.Band",
+        "RoughEstimate.BandStage",
+        "RoughEstimate.tBand"
+      ]
+    },
+    {
+      "id": "RoughEstimate.bandStep",
+      "kind": "def",
+      "statement": "RoughEstimate.BandRow → ℕ → RoughEstimate.BandRow",
+      "deps": [
+        "RoughEstimate.BandRow",
+        "RoughEstimate.combine"
+      ]
+    },
+    {
+      "id": "RoughEstimate.checkBands",
+      "kind": "def",
+      "statement": "List ℕ → RoughEstimate.BandRow → List RoughEstimate.BandStage → Bool",
+      "deps": [
+        "RoughEstimate.Band",
+        "RoughEstimate.BandRow",
+        "RoughEstimate.BandStage",
+        "RoughEstimate.bandStep",
+        "RoughEstimate.eligible",
+        "RoughEstimate.instDecidableEqBand",
+        "RoughEstimate.readBand"
+      ]
+    },
+    {
+      "id": "RoughEstimate.checkBands_sound",
+      "kind": "theorem",
+      "statement": "∀ (ps : List ℕ) (r : RoughEstimate.BandRow) (ts : List RoughEstimate.BandStage),\n  RoughEstimate.rowTrue ps r →\n    RoughEstimate.checkBands ps r ts = true →\n      RoughEstimate.rowTrue (RoughEstimate.finalPs ps ts) (RoughEstimate.finalBands r ts)",
+      "deps": [
+        "RoughEstimate.Band",
+        "RoughEstimate.BandRow",
+        "RoughEstimate.BandStage",
+        "RoughEstimate.Holds",
+        "RoughEstimate.advance_row",
+        "RoughEstimate.bandStep",
+        "RoughEstimate.checkBands",
+        "RoughEstimate.eligible",
+        "RoughEstimate.finalBands",
+        "RoughEstimate.finalPs",
+        "RoughEstimate.instDecidableEqBand",
+        "RoughEstimate.readBand",
+        "RoughEstimate.rowTrue"
+      ]
+    },
+    {
+      "id": "RoughEstimate.checkSeed",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → Bool",
+      "deps": [
+        "RoughEstimate.seedTest"
+      ]
+    },
+    {
+      "id": "RoughEstimate.checkSeed_sound",
+      "kind": "theorem",
+      "statement": "∀ (u k n : ℕ),\n  RoughEstimate.checkSeed u k n (RoughEstimate.seedCount u n) = true →\n    (∀ (x : ℕ),\n        n ≤ x →\n          x ≤ n + k →\n            35 * RoughEstimate.seedCount u x ≤ 3 * x + 61 ∧ 3 * (x + 1) ≤ 35 * RoughEstimate.seedCount u x + 61) ∧\n      RoughEstimate.seedCount u (n + k) = 72",
+      "deps": [
+        "RoughEstimate.checkSeed",
+        "RoughEstimate.seedCount",
+        "RoughEstimate.seedTest"
+      ]
+    },
+    {
+      "id": "RoughEstimate.checked_bands",
+      "kind": "theorem",
+      "statement": "RoughEstimate.checkBands [7, 5] (fun j => RoughEstimate.initialBand ↑j) RoughEstimate.allStages = true",
+      "deps": [
+        "RoughEstimate.allStages",
+        "RoughEstimate.checkBands",
+        "RoughEstimate.initialBand"
+      ]
+    },
+    {
+      "id": "RoughEstimate.checked_seeds",
+      "kind": "theorem",
+      "statement": "∀ u ∈ RoughEstimate.units, RoughEstimate.checkSeed u 840 0 0 = true",
+      "deps": [
+        "RoughEstimate.checkSeed",
+        "RoughEstimate.units"
+      ]
+    },
+    {
+      "id": "RoughEstimate.clipLow",
+      "kind": "def",
+      "statement": "ℕ → RoughEstimate.Band → RoughEstimate.Band",
+      "deps": [
+        "RoughEstimate.Band",
+        "RoughEstimate.Band.la",
+        "RoughEstimate.Band.lb",
+        "RoughEstimate.Band.mk",
+        "RoughEstimate.Band.ua",
+        "RoughEstimate.Band.ub"
+      ]
+    },
+    {
+      "id": "RoughEstimate.clip_holds",
+      "kind": "theorem",
+      "statement": "∀ {ps : List ℕ} {b : RoughEstimate.Band},\n  RoughEstimate.Holds ps b → ∀ (j : ℕ), RoughEstimate.Holds ps (RoughEstimate.clipLow j b)",
+      "deps": [
+        "RoughEstimate.Band",
+        "RoughEstimate.Band.la",
+        "RoughEstimate.Band.lb",
+        "RoughEstimate.Band.mk",
+        "RoughEstimate.Band.ua",
+        "RoughEstimate.Band.ub",
+        "RoughEstimate.Holds",
+        "RoughEstimate.clipLow",
+        "RoughEstimate.cnt",
+        "RoughEstimate.units"
+      ]
+    },
+    {
+      "id": "RoughEstimate.cnt",
+      "kind": "def",
+      "statement": "List ℕ → ℕ → ℕ → ℕ",
+      "deps": [
+        "RoughEstimate.sift"
+      ]
+    },
+    {
+      "id": "RoughEstimate.cnt_step",
+      "kind": "theorem",
+      "statement": "∀ (ps : List ℕ) (p u x : ℕ),\n  0 < p →\n    (∀ q ∈ ps, q.Coprime p) →\n      RoughEstimate.cnt (p :: ps) u x + RoughEstimate.cnt ps (u * p % 24) (x / p) = RoughEstimate.cnt ps u x",
+      "deps": [
+        "RoughEstimate.cnt",
+        "RoughEstimate.mem_sift",
+        "RoughEstimate.ok",
+        "RoughEstimate.ok_mod",
+        "RoughEstimate.sift"
+      ]
+    },
+    {
+      "id": "RoughEstimate.combine",
+      "kind": "def",
+      "statement": "ℕ → ℕ → RoughEstimate.Band → RoughEstimate.Band → RoughEstimate.Band",
+      "deps": [
+        "RoughEstimate.Band",
+        "RoughEstimate.Band.la",
+        "RoughEstimate.Band.lb",
+        "RoughEstimate.Band.mk",
+        "RoughEstimate.Band.ua",
+        "RoughEstimate.Band.ub",
+        "RoughEstimate.clipLow"
+      ]
+    },
+    {
+      "id": "RoughEstimate.combine_holds",
+      "kind": "theorem",
+      "statement": "∀ {ps : List ℕ} {p : ℕ},\n  0 < p →\n    (∀ q ∈ ps, q.Coprime p) →\n      (∀ u ∈ RoughEstimate.units, u * p % 24 ∈ RoughEstimate.units) →\n        ∀ {a b : RoughEstimate.Band},\n          RoughEstimate.Holds ps a →\n            RoughEstimate.Holds ps b → ∀ (j : ℕ), RoughEstimate.Holds (p :: ps) (RoughEstimate.combine p j a b)",
+      "deps": [
+        "RoughEstimate.Band",
+        "RoughEstimate.Band.la",
+        "RoughEstimate.Band.lb",
+        "RoughEstimate.Band.mk",
+        "RoughEstimate.Band.ua",
+        "RoughEstimate.Band.ub",
+        "RoughEstimate.Holds",
+        "RoughEstimate.clip_holds",
+        "RoughEstimate.cnt",
+        "RoughEstimate.cnt_step",
+        "RoughEstimate.combine",
+        "RoughEstimate.div_round_le",
+        "RoughEstimate.units"
+      ]
+    },
+    {
+      "id": "RoughEstimate.computedBands",
+      "kind": "def",
+      "statement": "RoughEstimate.BandRow",
+      "deps": [
+        "RoughEstimate.BandRow",
+        "RoughEstimate.allStages",
+        "RoughEstimate.finalBands",
+        "RoughEstimate.initialBand"
+      ]
+    },
+    {
+      "id": "RoughEstimate.core_upper",
+      "kind": "theorem",
+      "statement": "∀ (x j : ℕ),\n  j < 31 →\n    350000000 * (OMA.A202277Images.boundedCandidates OMA.FiniteCore.primes.toFinset x).card ≤\n      (RoughEstimate.upperLine j).1 * x + (RoughEstimate.upperLine j).2",
+      "deps": [
+        "OMA.A202277Images.boundedCandidates",
+        "OMA.A202277Images.candidates",
+        "OMA.A202277Images.rough",
+        "OMA.FiniteCore.primes",
+        "RoughEstimate.Band.la",
+        "RoughEstimate.Band.lb",
+        "RoughEstimate.Band.ua",
+        "RoughEstimate.Band.ub",
+        "RoughEstimate.allPs",
+        "RoughEstimate.all_holds",
+        "RoughEstimate.cnt",
+        "RoughEstimate.computedBands",
+        "RoughEstimate.lines_check",
+        "RoughEstimate.rough_count",
+        "RoughEstimate.units",
+        "RoughEstimate.upperLine"
+      ]
+    },
+    {
+      "id": "RoughEstimate.div_round_le",
+      "kind": "theorem",
+      "statement": "∀ (a : ℤ) {p : ℕ}, 0 < p → ↑(a / ↑p) ≤ ↑a / ↑p",
+      "deps": []
+    },
+    {
+      "id": "RoughEstimate.eligible",
+      "kind": "def",
+      "statement": "List ℕ → List ℕ → Bool",
+      "deps": [
+        "RoughEstimate.units"
+      ]
+    },
+    {
+      "id": "RoughEstimate.finalBands",
+      "kind": "def",
+      "statement": "RoughEstimate.BandRow → List RoughEstimate.BandStage → RoughEstimate.BandRow",
+      "deps": [
+        "RoughEstimate.Band",
+        "RoughEstimate.BandRow",
+        "RoughEstimate.BandStage",
+        "RoughEstimate.readBand"
+      ]
+    },
+    {
+      "id": "RoughEstimate.finalPs",
+      "kind": "def",
+      "statement": "List ℕ → List RoughEstimate.BandStage → List ℕ",
+      "deps": [
+        "RoughEstimate.Band",
+        "RoughEstimate.BandStage"
+      ]
+    },
+    {
+      "id": "RoughEstimate.initialBand",
+      "kind": "def",
+      "statement": "ℕ → RoughEstimate.Band",
+      "deps": [
+        "RoughEstimate.Band",
+        "RoughEstimate.Band.mk",
+        "RoughEstimate.clipLow"
+      ]
+    },
+    {
+      "id": "RoughEstimate.initial_holds",
+      "kind": "theorem",
+      "statement": "∀ (j : ℕ), RoughEstimate.Holds [7, 5] (RoughEstimate.initialBand j)",
+      "deps": [
+        "RoughEstimate.Band.la",
+        "RoughEstimate.Band.lb",
+        "RoughEstimate.Band.mk",
+        "RoughEstimate.Band.ua",
+        "RoughEstimate.Band.ub",
+        "RoughEstimate.Holds",
+        "RoughEstimate.clip_holds",
+        "RoughEstimate.cnt",
+        "RoughEstimate.initialBand",
+        "RoughEstimate.seed_bounds",
+        "RoughEstimate.units"
+      ]
+    },
+    {
+      "id": "RoughEstimate.instDecidableEqBand",
+      "kind": "def",
+      "statement": "DecidableEq RoughEstimate.Band",
+      "deps": [
+        "RoughEstimate.Band",
+        "RoughEstimate.instDecidableEqBand.decEq"
+      ]
+    },
+    {
+      "id": "RoughEstimate.instDecidableEqBand.decEq",
+      "kind": "def",
+      "statement": "(x x_1 : RoughEstimate.Band) → Decidable (x = x_1)",
+      "deps": [
+        "RoughEstimate.Band",
+        "RoughEstimate.Band.mk"
+      ]
+    },
+    {
+      "id": "RoughEstimate.instInhabitedBand",
+      "kind": "def",
+      "statement": "Inhabited RoughEstimate.Band",
+      "deps": [
+        "RoughEstimate.Band",
+        "RoughEstimate.instInhabitedBand.default"
+      ]
+    },
+    {
+      "id": "RoughEstimate.instInhabitedBand.default",
+      "kind": "def",
+      "statement": "RoughEstimate.Band",
+      "deps": [
+        "RoughEstimate.Band",
+        "RoughEstimate.Band.mk"
+      ]
+    },
+    {
+      "id": "RoughEstimate.large_no_hit",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), 16000000 ≤ m → OMA.S_oeis_a202277.countSigmaLe m + (OMA.A202277Images.values m).card < m",
+      "deps": [
+        "OMA.A202277Images.baseHoles",
+        "OMA.A202277Images.boundedCandidates",
+        "OMA.A202277Images.row_tail",
+        "OMA.A202277Images.values",
+        "OMA.A202277Images.values_bound_split",
+        "OMA.FiniteCore.primes",
+        "PreimageEstimate.upper_large",
+        "RoughEstimate.rate_bound",
+        "RoughEstimate.rates_checked",
+        "RoughEstimate.rowRate"
+      ]
+    },
+    {
+      "id": "RoughEstimate.lines_check",
+      "kind": "theorem",
+      "statement": "∀ (j : Fin 31),\n  (RoughEstimate.computedBands j).ua ≤ ↑(RoughEstimate.upperLine ↑j).1 ∧\n    (RoughEstimate.computedBands j).ub + 4200000000 ≤ ↑(RoughEstimate.upperLine ↑j).2",
+      "deps": [
+        "RoughEstimate.Band.ua",
+        "RoughEstimate.Band.ub",
+        "RoughEstimate.computedBands",
+        "RoughEstimate.upperLine"
+      ]
+    },
+    {
+      "id": "RoughEstimate.mem_sift",
+      "kind": "theorem",
+      "statement": "∀ {ps : List ℕ} {u x n : ℕ},\n  n ∈ RoughEstimate.sift ps u x ↔ (1 ≤ n ∧ n ≤ x) ∧ RoughEstimate.ok (u * n) ∧ ∀ p ∈ ps, ¬p ∣ n",
+      "deps": [
+        "RoughEstimate.ok",
+        "RoughEstimate.okDec",
+        "RoughEstimate.sift"
+      ]
+    },
+    {
+      "id": "RoughEstimate.ok",
+      "kind": "def",
+      "statement": "ℕ → Prop",
+      "deps": []
+    },
+    {
+      "id": "RoughEstimate.okDec",
+      "kind": "def",
+      "statement": "(n : ℕ) → Decidable (RoughEstimate.ok n)",
+      "deps": [
+        "RoughEstimate.ok"
+      ]
+    },
+    {
+      "id": "RoughEstimate.ok_mod",
+      "kind": "theorem",
+      "statement": "∀ (a b : ℕ), a % 24 = b % 24 → (RoughEstimate.ok a ↔ RoughEstimate.ok b)",
+      "deps": [
+        "RoughEstimate.ok"
+      ]
+    },
+    {
+      "id": "RoughEstimate.rate_bound",
+      "kind": "theorem",
+      "statement": "∀ (m t : ℕ),\n  16000000 ≤ m →\n    0 < t →\n      ↑(OMA.A202277Images.boundedCandidates OMA.FiniteCore.primes.toFinset\n              (m / (ArithmeticFunction.sigma 1) (t ^ 2))).card ≤\n        RoughEstimate.rowRate t * ↑m",
+      "deps": [
+        "OMA.A202277Images.boundedCandidates",
+        "OMA.A202277Images.self_le_sigma",
+        "OMA.A202277Images.sqDen",
+        "OMA.A202277Images.sqDen_eq",
+        "OMA.FiniteCore.primes",
+        "RoughEstimate.core_upper",
+        "RoughEstimate.rowRate",
+        "RoughEstimate.tailBand",
+        "RoughEstimate.upperLine"
+      ]
+    },
+    {
+      "id": "RoughEstimate.rates_checked",
+      "kind": "theorem",
+      "statement": "∑ t ∈ Finset.Icc 1 100, RoughEstimate.rowRate t ≤ 637 / 10000",
+      "deps": [
+        "RoughEstimate.rowRate"
+      ]
+    },
+    {
+      "id": "RoughEstimate.readBand",
+      "kind": "def",
+      "statement": "List RoughEstimate.Band → RoughEstimate.BandRow",
+      "deps": [
+        "RoughEstimate.Band",
+        "RoughEstimate.BandRow",
+        "RoughEstimate.instInhabitedBand"
+      ]
+    },
+    {
+      "id": "RoughEstimate.rough_count",
+      "kind": "theorem",
+      "statement": "∀ (x : ℕ), (OMA.A202277Images.rough OMA.FiniteCore.primes.toFinset x).card = RoughEstimate.cnt RoughEstimate.allPs 1 x",
+      "deps": [
+        "OMA.A202277Images.rough",
+        "OMA.FiniteCore.primes",
+        "RoughEstimate.allPs",
+        "RoughEstimate.cnt",
+        "RoughEstimate.mem_sift",
+        "RoughEstimate.ok",
+        "RoughEstimate.sieve_list",
+        "RoughEstimate.sift"
+      ]
+    },
+    {
+      "id": "RoughEstimate.rowRate",
+      "kind": "def",
+      "statement": "ℕ → ℚ",
+      "deps": [
+        "OMA.A202277Images.sqDen",
+        "RoughEstimate.tailBand",
+        "RoughEstimate.upperLine"
+      ]
+    },
+    {
+      "id": "RoughEstimate.rowTrue",
+      "kind": "def",
+      "statement": "List ℕ → RoughEstimate.BandRow → Prop",
+      "deps": [
+        "RoughEstimate.BandRow",
+        "RoughEstimate.Holds"
+      ]
+    },
+    {
+      "id": "RoughEstimate.seedCount",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": [
+        "RoughEstimate.seedTest"
+      ]
+    },
+    {
+      "id": "RoughEstimate.seedTest",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Bool",
+      "deps": [
+        "RoughEstimate.ok",
+        "RoughEstimate.okDec"
+      ]
+    },
+    {
+      "id": "RoughEstimate.seedTest_period",
+      "kind": "theorem",
+      "statement": "∀ (u k : ℕ), RoughEstimate.seedTest u (840 + k) = RoughEstimate.seedTest u k",
+      "deps": [
+        "RoughEstimate.ok",
+        "RoughEstimate.okDec",
+        "RoughEstimate.seedTest"
+      ]
+    },
+    {
+      "id": "RoughEstimate.seed_bounds",
+      "kind": "theorem",
+      "statement": "∀ u ∈ RoughEstimate.units,\n  ∀ (x : ℕ), 35 * RoughEstimate.cnt [7, 5] u x ≤ 3 * x + 61 ∧ 3 * (x + 1) ≤ 35 * RoughEstimate.cnt [7, 5] u x + 61",
+      "deps": [
+        "RoughEstimate.checkSeed_sound",
+        "RoughEstimate.checked_seeds",
+        "RoughEstimate.cnt",
+        "RoughEstimate.seedCount",
+        "RoughEstimate.seed_eq",
+        "RoughEstimate.seed_period",
+        "RoughEstimate.units"
+      ]
+    },
+    {
+      "id": "RoughEstimate.seed_eq",
+      "kind": "theorem",
+      "statement": "∀ (u x : ℕ), RoughEstimate.cnt [7, 5] u x = RoughEstimate.seedCount u x",
+      "deps": [
+        "RoughEstimate.cnt",
+        "RoughEstimate.mem_sift",
+        "RoughEstimate.ok",
+        "RoughEstimate.okDec",
+        "RoughEstimate.seedCount",
+        "RoughEstimate.seedTest",
+        "RoughEstimate.sift"
+      ]
+    },
+    {
+      "id": "RoughEstimate.seed_period",
+      "kind": "theorem",
+      "statement": "∀ (u x : ℕ), RoughEstimate.seedCount u (840 + x) = RoughEstimate.seedCount u 840 + RoughEstimate.seedCount u x",
+      "deps": [
+        "RoughEstimate.seedCount",
+        "RoughEstimate.seedTest",
+        "RoughEstimate.seedTest_period"
+      ]
+    },
+    {
+      "id": "RoughEstimate.sieve_list",
+      "kind": "theorem",
+      "statement": "RoughEstimate.allPs.reverse = OMA.FiniteCore.primes",
+      "deps": [
+        "OMA.FiniteCore.primes",
+        "RoughEstimate.allPs"
+      ]
+    },
+    {
+      "id": "RoughEstimate.sift",
+      "kind": "def",
+      "statement": "List ℕ → ℕ → ℕ → Finset ℕ",
+      "deps": [
+        "RoughEstimate.ok",
+        "RoughEstimate.okDec"
+      ]
+    },
+    {
+      "id": "RoughEstimate.tBand",
+      "kind": "def",
+      "statement": "ℤ → ℤ → ℤ → ℤ → RoughEstimate.Band",
+      "deps": [
+        "RoughEstimate.Band",
+        "RoughEstimate.Band.mk"
+      ]
+    },
+    {
+      "id": "RoughEstimate.tailBand",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "RoughEstimate.units",
+      "kind": "def",
+      "statement": "List ℕ",
+      "deps": []
+    },
+    {
+      "id": "RoughEstimate.upperLine",
+      "kind": "def",
+      "statement": "ℕ → ℕ × ℕ",
+      "deps": [
+        "RoughEstimate.upperLines"
+      ]
+    },
+    {
+      "id": "RoughEstimate.upperLines",
+      "kind": "def",
+      "statement": "List (ℕ × ℕ)",
+      "deps": []
+    }
+  ],
+  "premises": [
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCancelMonoid.toAddRightCancelMonoid",
+    "AddCommGroup.toAddGroup",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommGroupWithOne.toAddGroupWithOne",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddCommMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.toAddCancelMonoid",
+    "AddGroup.toSubNegMonoid",
+    "AddGroup.toSubtractionMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddGroupWithOne.toIntCast",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoid.toNSMul",
+    "AddMonoidWithOne",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddRightCancelMonoid.toAddRightCancelSemigroup",
+    "AddRightCancelSemigroup.toIsRightCancelAdd",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "ArithmeticFunction",
+    "ArithmeticFunction.IsMultiplicative.map_mul_of_coprime",
+    "ArithmeticFunction.instFunLikeNat",
+    "ArithmeticFunction.isMultiplicative_sigma",
+    "ArithmeticFunction.map_zero",
+    "ArithmeticFunction.sigma",
+    "ArithmeticFunction.sigma_eq_prod_primeFactors_sum_range_factorization_pow_mul",
+    "ArithmeticFunction.sigma_one",
+    "ArithmeticFunction.sigma_one_apply",
+    "ArithmeticFunction.sigma_one_apply_prime_pow",
+    "ArithmeticFunction.sigma_pos_iff",
+    "Bool",
+    "Bool.and",
+    "Bool.and_comm",
+    "Bool.and_eq_true",
+    "Bool.and_false",
+    "Bool.and_self",
+    "Bool.and_true",
+    "Bool.bne_false",
+    "Bool.casesOn",
+    "Bool.false",
+    "Bool.false_and",
+    "Bool.false_eq_true",
+    "Bool.not",
+    "Bool.not_eq_eq_eq_not._simp_1",
+    "Bool.not_eq_true",
+    "Bool.not_eq_true'",
+    "Bool.not_true",
+    "Bool.or",
+    "Bool.or_eq_true",
+    "Bool.true",
+    "Bool.xor",
+    "CanonicallyOrderedAdd.mul_pos._simp_1",
+    "CharP.cast_eq_zero",
+    "CharP.ofCharZero",
+    "Classical.byContradiction",
+    "Classical.not_forall._simp_1",
+    "Classical.not_imp._simp_1",
+    "Classical.not_imp._simp_2",
+    "Classical.not_not._simp_2",
+    "Classical.or_iff_not_imp_left",
+    "Classical.propDecidable",
+    "CommGroupWithZero",
+    "CommGroupWithZero.toDivisionCommMonoid",
+    "CommGroupWithZero.toGroupWithZero",
+    "CommMagma.toMul",
+    "CommRing.toNonAssocCommRing",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemiring.toNonUnitalCommSemiring",
+    "CommSemiring.toSemiring",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "DFunLike.coe",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.casesOn",
+    "Decidable.decide",
+    "Decidable.decide.congr_simp",
+    "Decidable.isFalse",
+    "Decidable.isTrue",
+    "Decidable.not_and_iff_not_or_not'",
+    "Decidable.not_not._simp_1",
+    "DecidableEq",
+    "DecidablePred",
+    "Disjoint",
+    "Distrib.leftDistribClass",
+    "Distrib.rightDistribClass",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DivInvMonoid.toDiv",
+    "DivInvMonoid.toInv",
+    "DivInvMonoid.toMonoid",
+    "DivInvOneMonoid.toInvOneClass",
+    "DivisionCommMonoid.toDivisionMonoid",
+    "DivisionMonoid.toDivInvMonoid",
+    "DivisionMonoid.toDivInvOneMonoid",
+    "DivisionRing.toDivInvMonoid",
+    "DivisionRing.toDivisionSemiring",
+    "DivisionRing.toRing",
+    "DivisionSemiring.toGroupWithZero",
+    "DivisionSemiring.toSemiring",
+    "Dvd.dvd",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.casesOn",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.ndrec_symm",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Even",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Field.toCommRing",
+    "Field.toDivisionRing",
+    "Field.toSemifield",
+    "Fin",
+    "Fin.isLt",
+    "Fin.mk",
+    "Fin.val",
+    "Finset",
+    "Finset.Icc",
+    "Finset.Icc_eq_empty_of_lt",
+    "Finset.biUnion",
+    "Finset.card",
+    "Finset.card_biUnion_le",
+    "Finset.card_eq_zero._simp_1",
+    "Finset.card_filter_add_card_filter_not",
+    "Finset.card_image_le",
+    "Finset.card_image_of_injective",
+    "Finset.card_insert_le",
+    "Finset.card_insert_of_notMem",
+    "Finset.card_le_card",
+    "Finset.card_product",
+    "Finset.card_range",
+    "Finset.card_sdiff_add_card_eq_card",
+    "Finset.card_singleton",
+    "Finset.card_union_le",
+    "Finset.card_union_of_disjoint",
+    "Finset.decidableDforallFinset",
+    "Finset.decidableMem",
+    "Finset.disjoint_left",
+    "Finset.ext",
+    "Finset.filter",
+    "Finset.filter.congr_simp",
+    "Finset.filter_congr",
+    "Finset.image",
+    "Finset.instEmptyCollection",
+    "Finset.instInsert",
+    "Finset.instInter",
+    "Finset.instOrderBot",
+    "Finset.instPartialOrder",
+    "Finset.instSDiff",
+    "Finset.instSProd",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.instUnion",
+    "Finset.inter_subset_left",
+    "Finset.inter_subset_right",
+    "Finset.mem_Icc",
+    "Finset.mem_Icc._simp_1",
+    "Finset.mem_biUnion",
+    "Finset.mem_filter",
+    "Finset.mem_filter._simp_1",
+    "Finset.mem_image",
+    "Finset.mem_insert",
+    "Finset.mem_insert._simp_1",
+    "Finset.mem_inter",
+    "Finset.mem_product",
+    "Finset.mem_range",
+    "Finset.mem_sdiff",
+    "Finset.mem_singleton",
+    "Finset.mem_singleton._simp_1",
+    "Finset.mem_union",
+    "Finset.mem_union_left",
+    "Finset.mem_union_right",
+    "Finset.mul_sum",
+    "Finset.prod",
+    "Finset.prod_congr",
+    "Finset.product",
+    "Finset.range",
+    "Finset.single_le_sum",
+    "Finset.singleton_ne_empty._simp_1",
+    "Finset.sum",
+    "Finset.sum_Icc_succ_top",
+    "Finset.sum_add_distrib",
+    "Finset.sum_congr",
+    "Finset.sum_const",
+    "Finset.sum_empty",
+    "Finset.sum_filter_add_sum_filter_not",
+    "Finset.sum_image",
+    "Finset.sum_ite_eq'",
+    "Finset.sum_le_sum",
+    "Finset.sum_le_sum_of_subset",
+    "Finset.sum_mul",
+    "Finset.sum_range_succ",
+    "Finset.sum_range_succ'",
+    "Finset.sum_singleton",
+    "Finset.sum_toFinset_bitIndices_two_pow",
+    "Finset.toFinset_bitIndices_sum_two_pow",
+    "Finset.union_subset",
+    "Finsupp",
+    "Finsupp.instFunLike",
+    "Finsupp.instNatSMul",
+    "FloorRing.toFloorSemiring",
+    "GT.gt",
+    "GetElem?.getElem?",
+    "GroupWithZero",
+    "GroupWithZero.toDivInvMonoid",
+    "GroupWithZero.toDivisionMonoid",
+    "GroupWithZero.toMonoidWithZero",
+    "GroupWithZero.toNontrivial",
+    "HAdd",
+    "HAdd.hAdd",
+    "HAnd.hAnd",
+    "HAppend.hAppend",
+    "HDiv.hDiv",
+    "HEq",
+    "HEq.refl",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HOr.hOr",
+    "HPow.hPow",
+    "HSMul.hSMul",
+    "HShiftLeft.hShiftLeft",
+    "HShiftRight.hShiftRight",
+    "HSub.hSub",
+    "HXor.hXor",
+    "HasDistribNeg.toInvolutiveNeg",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.of_eq",
+    "Iff.symm",
+    "Inhabited",
+    "Inhabited.default",
+    "Inhabited.mk",
+    "Insert.insert",
+    "Int",
+    "Int.Internal.Linear.Expr",
+    "Int.Internal.Linear.Expr.add",
+    "Int.Internal.Linear.Expr.neg",
+    "Int.Internal.Linear.Expr.num",
+    "Int.Internal.Linear.Expr.var",
+    "Int.Internal.Linear.Poly",
+    "Int.Internal.Linear.Poly.add",
+    "Int.Internal.Linear.Poly.num",
+    "Int.Internal.Linear.diseq_unsat",
+    "Int.Internal.Linear.ediv_emod",
+    "Int.Internal.Linear.emod_le",
+    "Int.Internal.Linear.eq_def",
+    "Int.Internal.Linear.eq_diseq_subst",
+    "Int.Internal.Linear.eq_eq_subst'",
+    "Int.Internal.Linear.eq_le_subst_nonneg",
+    "Int.Internal.Linear.eq_le_subst_nonpos",
+    "Int.Internal.Linear.eq_norm",
+    "Int.Internal.Linear.eq_norm_expr",
+    "Int.Internal.Linear.eq_of_core",
+    "Int.Internal.Linear.eq_of_le_ge",
+    "Int.Internal.Linear.le_coeff",
+    "Int.Internal.Linear.norm_le",
+    "Int.Internal.Linear.not_eq_norm_expr",
+    "Int.Nonneg.mod",
+    "Int.Nonneg.natCast",
+    "Int.Nonneg.toPoly",
+    "Int.add_one_le_iff",
+    "Int.add_one_le_of_lt",
+    "Int.cast",
+    "Int.cast_add",
+    "Int.cast_add._simp_1",
+    "Int.cast_le._simp_1",
+    "Int.cast_mul._simp_1",
+    "Int.cast_natCast",
+    "Int.cast_neg",
+    "Int.cast_ofNat",
+    "Int.cast_sub",
+    "Int.cast_zero",
+    "Int.decLe",
+    "Int.decLt",
+    "Int.ediv_mul_le",
+    "Int.emod_def",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddCommSemigroup",
+    "Int.instAddGroup",
+    "Int.instAddLeftMono",
+    "Int.instAddMonoid",
+    "Int.instCharZero",
+    "Int.instCommRing",
+    "Int.instCommSemiring",
+    "Int.instConditionallyCompleteLinearOrder",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instInhabited",
+    "Int.instIsOrderedAddMonoid",
+    "Int.instIsStrictOrderedRing",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instLinearOrder",
+    "Int.instMin",
+    "Int.instMod",
+    "Int.instMonoid",
+    "Int.instMul",
+    "Int.instNatPow",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSemiring",
+    "Int.instStarOrderedRing",
+    "Int.instStarRing",
+    "Int.instSub",
+    "Int.lt_mul_ediv_self_add",
+    "Int.min_def",
+    "Int.mul",
+    "Int.mul_ediv_self_le",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_emod",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.natCast_succ",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.ofNat_inj._simp_2",
+    "Int.ofNat_le._simp_2",
+    "Int.ofNat_lt._simp_2",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "IntCast.intCast",
+    "Inter.inter",
+    "Inv.inv",
+    "InvOneClass.toInv",
+    "InvOneClass.toOne",
+    "InvolutiveNeg.toNeg",
+    "IsCancelMulZero.toIsLeftCancelMulZero",
+    "IsEmpty.forall_iff._simp_1",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsLeftCancelAdd.addLeftStrictMono_of_addLeftMono",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsOrderedCancelAddMonoid.toAddLeftReflectLE",
+    "IsOrderedRing.toMulPosMono",
+    "IsOrderedRing.toPosMulMono",
+    "IsRightCancelAdd.addRightReflectLE_of_addRightReflectLT",
+    "IsStrictOrderedRing.noZeroDivisors",
+    "IsStrictOrderedRing.toMulPosStrictMono",
+    "IsStrictOrderedRing.toPosMulStrictMono",
+    "IsStrictOrderedRing.toZeroLEOneClass",
+    "LE",
+    "LE.le",
+    "LE.le.trans",
+    "LT.lt",
+    "LT.lt.le",
+    "LT.lt.ne'",
+    "LT.lt.trans_le",
+    "Lattice.toSemilatticeInf",
+    "Lean.Data.AC.Context.eq_of_norm",
+    "Lean.Data.AC.Context.mk",
+    "Lean.Data.AC.Expr.op",
+    "Lean.Data.AC.Expr.var",
+    "Lean.Data.AC.Variable",
+    "Lean.Data.AC.Variable.mk",
+    "Lean.Grind.CommRing.Expr.add",
+    "Lean.Grind.CommRing.Expr.intCast",
+    "Lean.Grind.CommRing.Expr.num",
+    "Lean.Grind.CommRing.Expr.var",
+    "Lean.Grind.CommRing.le_norm_expr",
+    "Lean.Grind.CommRing.toRing",
+    "Lean.Grind.Nat.lt_eq",
+    "Lean.Grind.Order.eq_mp",
+    "Lean.Grind.Order.eq_trans_false",
+    "Lean.Grind.Order.eq_trans_true'",
+    "Lean.Grind.Order.le_eq_false_of_le_k",
+    "Lean.Grind._simp_1",
+    "Lean.Grind.and_eq_of_eq_false_right",
+    "Lean.Grind.and_eq_of_eq_true_left",
+    "Lean.Grind.and_eq_of_eq_true_right",
+    "Lean.Grind.eq_congr'",
+    "Lean.Grind.eq_false_of_not_eq_true",
+    "Lean.Grind.eq_true_of_and_eq_true_right",
+    "Lean.Grind.iff_eq",
+    "Lean.Grind.instCommRingInt",
+    "Lean.Grind.instLawfulOrderLTInt",
+    "Lean.Grind.instOrderedRingInt",
+    "Lean.Grind.intro_with_eq",
+    "Lean.Grind.not_and",
+    "Lean.Grind.not_eq_of_eq_false",
+    "Lean.Grind.not_eq_of_eq_true",
+    "Lean.Grind.not_eq_prop",
+    "Lean.Grind.not_not",
+    "Lean.Grind.not_or",
+    "Lean.Grind.of_eq_eq_true",
+    "Lean.Grind.or_eq_of_eq_false_left",
+    "Lean.Grind.or_eq_of_eq_false_right",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.length",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.and_not_or_not_and_of_not_iff",
+    "Lean.Omega.Decidable.or_not_not_of_not_and",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_min",
+    "Lean.Omega.Int.ofNat_pow",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.and_not_not_of_not_or",
+    "Lean.Omega.bmod_div_term",
+    "Lean.Omega.bmod_sat",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.ite_disjunction",
+    "Lean.Omega.tidy_sat",
+    "Lean.RArray",
+    "Lean.RArray.branch",
+    "Lean.RArray.leaf",
+    "LinearOrder",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "LinearOrderedCommMonoidWithZero.toPosMulStrictMono",
+    "List",
+    "List.Nodup",
+    "List.Nodup.card_eq_countP",
+    "List.Nodup.filter",
+    "List.Perm",
+    "List.Perm.length_eq",
+    "List.all",
+    "List.all_eq_true",
+    "List.all_eq_true._simp_1",
+    "List.append_assoc",
+    "List.below",
+    "List.brecOn",
+    "List.casesOn",
+    "List.cons",
+    "List.count",
+    "List.countP",
+    "List.countP_eq_length_filter",
+    "List.decidableBAll",
+    "List.filter",
+    "List.filter_append_perm",
+    "List.filter_congr",
+    "List.filter_eq_self",
+    "List.filter_filter",
+    "List.filter_map",
+    "List.foldl",
+    "List.instAppend",
+    "List.instDecidableEqNil",
+    "List.instDecidableMemOfLawfulBEq",
+    "List.instGetElem?NatLtLength",
+    "List.instMembership",
+    "List.isEmpty",
+    "List.isEmpty_iff._simp_1",
+    "List.length",
+    "List.length_append",
+    "List.length_map",
+    "List.map",
+    "List.mem_append",
+    "List.mem_cons",
+    "List.mem_cons._simp_1",
+    "List.mem_filter",
+    "List.mem_map",
+    "List.mem_range",
+    "List.mem_singleton",
+    "List.mem_toFinset",
+    "List.mem_toFinset._simp_1",
+    "List.nil",
+    "List.nodup_range'",
+    "List.nodup_range'._auto_1",
+    "List.not_mem_nil",
+    "List.not_mem_nil._simp_1",
+    "List.range",
+    "List.range'",
+    "List.rec",
+    "List.replicate",
+    "List.reverse",
+    "List.reverse_cons",
+    "List.toFinset",
+    "List.toFinset_append",
+    "List.toFinset_card_of_nodup",
+    "List.toFinset_eq_of_perm",
+    "List.toFinset_range'_1_1",
+    "List.toFinset_reverse",
+    "LocallyFiniteOrder",
+    "Mathlib.Meta.NormNum.IsInt.neg_to_eq",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNNRat.den_nz",
+    "Mathlib.Meta.NormNum.IsNNRat.of_raw",
+    "Mathlib.Meta.NormNum.IsNNRat.to_eq",
+    "Mathlib.Meta.NormNum.IsNNRat.to_isNat",
+    "Mathlib.Meta.NormNum.IsNNRat.to_isRat",
+    "Mathlib.Meta.NormNum.IsNNRat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.raw_refl",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_isNNRat",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit0",
+    "Mathlib.Meta.NormNum.IsNatPowT.run",
+    "Mathlib.Meta.NormNum.IsRat.den_nz",
+    "Mathlib.Meta.NormNum.IsRat.of_raw",
+    "Mathlib.Meta.NormNum.IsRat.to_isInt",
+    "Mathlib.Meta.NormNum.IsRat.to_isNNRat",
+    "Mathlib.Meta.NormNum.IsRat.to_raw_eq",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne'",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isNNRat_div",
+    "Mathlib.Meta.NormNum.isNNRat_inv_pos",
+    "Mathlib.Meta.NormNum.isNNRat_mul",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_intCast",
+    "Mathlib.Meta.NormNum.isNat_le_true",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_natCast",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.NormNum.isNat_pow",
+    "Mathlib.Meta.NormNum.isRat_add",
+    "Mathlib.Meta.NormNum.isRat_mul",
+    "Mathlib.Meta.NormNum.isRat_neg",
+    "Mathlib.Meta.NormNum.isintCast",
+    "Mathlib.Meta.Positivity.div_nonneg_of_nonneg_of_pos",
+    "Mathlib.Meta.Positivity.pos_of_isNat",
+    "Mathlib.Tactic.CancelDenoms.add_subst",
+    "Mathlib.Tactic.CancelDenoms.derive_trans",
+    "Mathlib.Tactic.CancelDenoms.div_subst",
+    "Mathlib.Tactic.CancelDenoms.mul_subst",
+    "Mathlib.Tactic.CancelDenoms.neg_subst",
+    "Mathlib.Tactic.CancelDenoms.sub_subst",
+    "Mathlib.Tactic.FieldSimp.NF.atom_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.cons",
+    "Mathlib.Tactic.FieldSimp.NF.cons_eq_div_of_eq_div",
+    "Mathlib.Tactic.FieldSimp.NF.cons_pos",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval₁",
+    "Mathlib.Tactic.FieldSimp.NF.eval",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_mul_eval",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_mul_eval_cons_neg",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_of_pow_eq_zero",
+    "Mathlib.Tactic.FieldSimp.NF.eval_mul_eval_cons",
+    "Mathlib.Tactic.FieldSimp.NF.eval_mul_eval_cons_zero",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₂",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₃",
+    "Mathlib.Tactic.FieldSimp.NF.one_div_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.one_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.pow_eq_eval",
+    "Mathlib.Tactic.FieldSimp.eq_div_of_eq_one_of_subst",
+    "Mathlib.Tactic.FieldSimp.eq_eq_cancel_eq",
+    "Mathlib.Tactic.FieldSimp.eq_mul_of_eq_eq_eq_mul",
+    "Mathlib.Tactic.FieldSimp.le_eq_cancel_le",
+    "Mathlib.Tactic.FieldSimp.subst_add",
+    "Mathlib.Tactic.FieldSimp.subst_sub",
+    "Mathlib.Tactic.FieldSimp.zpow'",
+    "Mathlib.Tactic.FieldSimp.zpow'_one",
+    "Mathlib.Tactic.IntervalCases.of_le_right",
+    "Mathlib.Tactic.IntervalCases.of_lt_right",
+    "Mathlib.Tactic.IntervalCases.of_not_lt_left",
+    "Mathlib.Tactic.Linarith.add_lt_of_le_of_neg",
+    "Mathlib.Tactic.Linarith.add_lt_of_neg_of_le",
+    "Mathlib.Tactic.Linarith.add_neg",
+    "Mathlib.Tactic.Linarith.add_nonpos",
+    "Mathlib.Tactic.Linarith.eq_of_not_lt_of_not_gt",
+    "Mathlib.Tactic.Linarith.le_of_le_of_eq",
+    "Mathlib.Tactic.Linarith.lt_irrefl",
+    "Mathlib.Tactic.Linarith.lt_of_eq_of_lt",
+    "Mathlib.Tactic.Linarith.lt_of_lt_of_eq",
+    "Mathlib.Tactic.Linarith.mul_eq",
+    "Mathlib.Tactic.Linarith.mul_neg",
+    "Mathlib.Tactic.Linarith.mul_nonpos",
+    "Mathlib.Tactic.Linarith.natCast_nonneg",
+    "Mathlib.Tactic.Linarith.sub_neg_of_lt",
+    "Mathlib.Tactic.Linarith.sub_nonpos_of_le",
+    "Mathlib.Tactic.Linarith.without_one_mul",
+    "Mathlib.Tactic.Linarith.zero_lt_one",
+    "Mathlib.Tactic.Push.not_forall_eq",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.atom_pf'",
+    "Mathlib.Tactic.Ring.Common.coeff_one",
+    "Mathlib.Tactic.Ring.Common.div_congr",
+    "Mathlib.Tactic.Ring.Common.div_pf",
+    "Mathlib.Tactic.Ring.Common.inv_mul",
+    "Mathlib.Tactic.Ring.Common.inv_single",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_bit0",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_nat",
+    "Mathlib.Tactic.Ring.Common.pow_one",
+    "Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat",
+    "Mathlib.Tactic.Ring.Common.pow_prod_atom",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Membership.mem",
+    "Min.min",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "Monoid.toSemigroup",
+    "MonoidWithZero.toMonoid",
+    "MonoidWithZero.toMulZeroOneClass",
+    "Monotone",
+    "Mul",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulPosReflectLE.toMulPosReflectLT",
+    "MulPosStrictMono.toMulPosReflectLE",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toMul",
+    "MulZeroClass.toZero",
+    "MulZeroClass.zero_mul",
+    "MulZeroOneClass.toMulOneClass",
+    "MulZeroOneClass.toMulZeroClass",
+    "NNRat.rawCast",
+    "NPow.toPow",
+    "NSMul.toSMul",
+    "Nat",
+    "Nat.Coprime",
+    "Nat.Coprime.coprime_dvd_right",
+    "Nat.Coprime.dvd_of_dvd_mul_left",
+    "Nat.Coprime.mul_dvd_of_dvd_of_dvd",
+    "Nat.Coprime.pow_left",
+    "Nat.Coprime.symm",
+    "Nat.Internal.Linear.Expr.add",
+    "Nat.Internal.Linear.Expr.num",
+    "Nat.Internal.Linear.Expr.var",
+    "Nat.Internal.Linear.ExprCnstr.eq_of_toNormPoly_eq",
+    "Nat.Internal.Linear.ExprCnstr.mk",
+    "Nat.ModEq",
+    "Nat.ModEq.pow",
+    "Nat.ModEq.sum",
+    "Nat.Prime",
+    "Nat.Prime.coprime_iff_not_dvd",
+    "Nat.Prime.dvd_mul",
+    "Nat.Prime.minFac_eq",
+    "Nat.Prime.ne_one",
+    "Nat.Prime.not_dvd_one",
+    "Nat.Prime.odd_of_ne_two",
+    "Nat.Prime.one_lt",
+    "Nat.Prime.pos",
+    "Nat.Simproc.add_sub_add_le",
+    "Nat.ToInt.add_congr",
+    "Nat.ToInt.le_eq",
+    "Nat.ToInt.mod_congr",
+    "Nat.ToInt.natCast_ofNat",
+    "Nat.ToInt.of_diseq",
+    "Nat.ToInt.of_eq",
+    "Nat.add_assoc",
+    "Nat.add_comm",
+    "Nat.add_le_add",
+    "Nat.add_le_add_left",
+    "Nat.add_left_cancel_iff._simp_1",
+    "Nat.add_mod",
+    "Nat.add_mul",
+    "Nat.add_right_cancel",
+    "Nat.add_sub_cancel",
+    "Nat.below",
+    "Nat.bitIndices",
+    "Nat.ble",
+    "Nat.brecOn",
+    "Nat.card_Icc",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_add._simp_1",
+    "Nat.cast_div_le",
+    "Nat.cast_inj._simp_1",
+    "Nat.cast_le",
+    "Nat.cast_le._simp_1",
+    "Nat.cast_lt._simp_1",
+    "Nat.cast_mul",
+    "Nat.cast_mul._simp_1",
+    "Nat.cast_nonneg",
+    "Nat.cast_nonneg'",
+    "Nat.cast_nonneg._simp_1",
+    "Nat.cast_one",
+    "Nat.cast_pos'",
+    "Nat.cast_pow",
+    "Nat.cast_sum",
+    "Nat.cast_zero",
+    "Nat.coprime_factorial_iff",
+    "Nat.coprime_mul_iff_right",
+    "Nat.count",
+    "Nat.count.congr_simp",
+    "Nat.count_add",
+    "Nat.count_eq_card_filter_range",
+    "Nat.count_succ",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableForallFin",
+    "Nat.decidablePrime",
+    "Nat.decidable_dvd",
+    "Nat.div_add_mod",
+    "Nat.div_div_eq_div_mul",
+    "Nat.div_le_div_left",
+    "Nat.div_le_div_right",
+    "Nat.div_le_self",
+    "Nat.div_lt_iff_lt_mul",
+    "Nat.div_lt_self",
+    "Nat.div_mul_le_self",
+    "Nat.div_one",
+    "Nat.div_pos",
+    "Nat.divisors",
+    "Nat.dvd_iff_mod_eq_zero",
+    "Nat.dvd_of_mod_eq_zero",
+    "Nat.dvd_one",
+    "Nat.dvd_prime",
+    "Nat.emod_pos_of_not_dvd",
+    "Nat.eq_of_mul_eq_mul_left",
+    "Nat.eq_zero_or_pos",
+    "Nat.even_or_odd",
+    "Nat.exists_eq_add_of_le",
+    "Nat.exists_eq_succ_of_ne_zero",
+    "Nat.factorial",
+    "Nat.factorization",
+    "Nat.factorization_pow",
+    "Nat.floor",
+    "Nat.floor_div_natCast",
+    "Nat.floor_le",
+    "Nat.floor_natCast",
+    "Nat.gcd",
+    "Nat.ge_of_not_lt",
+    "Nat.instAddCancelCommMonoid",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAddSemigroup",
+    "Nat.instAndOp",
+    "Nat.instAssociativeHMul",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCanonicallyOrderedAdd",
+    "Nat.instCharZero",
+    "Nat.instCommMonoid",
+    "Nat.instCommSemigroup",
+    "Nat.instCommSemiring",
+    "Nat.instCommutativeHMul",
+    "Nat.instDecidableCoprime",
+    "Nat.instDecidableModEq",
+    "Nat.instDistrib",
+    "Nat.instDiv",
+    "Nat.instDvd",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instIsOrderedCancelAddMonoid",
+    "Nat.instIsStrictOrderedRing",
+    "Nat.instLawfulBEq",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instLocallyFiniteOrder",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMonoidWithZero",
+    "Nat.instMulLeftMono",
+    "Nat.instMulOneClass",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNoMaxOrder",
+    "Nat.instNonAssocSemiring",
+    "Nat.instNonUnitalNonAssocSemiring",
+    "Nat.instNonUnitalSemiring",
+    "Nat.instOne",
+    "Nat.instOrOp",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemigroup",
+    "Nat.instSemigroupWithZero",
+    "Nat.instSemiring",
+    "Nat.instShiftLeft",
+    "Nat.instShiftRight",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.instSuccAddOrder",
+    "Nat.instTransLe",
+    "Nat.instXorOp",
+    "Nat.instZeroLEOneClass",
+    "Nat.le_div_iff_mul_le",
+    "Nat.le_mul_of_pos_left",
+    "Nat.le_mul_of_pos_right",
+    "Nat.le_of_dvd",
+    "Nat.le_of_not_lt",
+    "Nat.le_sqrt",
+    "Nat.le_sqrt'",
+    "Nat.log2",
+    "Nat.lt_floor_add_one",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.lt_succ_of_le",
+    "Nat.lt_succ_self",
+    "Nat.mem_bitIndices",
+    "Nat.mem_divisors",
+    "Nat.mem_divisors_self",
+    "Nat.minFac",
+    "Nat.minFacAux",
+    "Nat.minFacAux.eq_1",
+    "Nat.minFac_dvd",
+    "Nat.minFac_one",
+    "Nat.minFac_prime",
+    "Nat.minFac_sq_le_self",
+    "Nat.mod_add_div",
+    "Nat.mod_eq_of_lt",
+    "Nat.mod_eq_zero_of_dvd",
+    "Nat.mod_lt",
+    "Nat.mod_mod",
+    "Nat.mod_mod_of_dvd",
+    "Nat.mod_mul_mod",
+    "Nat.mod_succ",
+    "Nat.mul",
+    "Nat.mul_add",
+    "Nat.mul_assoc",
+    "Nat.mul_comm",
+    "Nat.mul_div_assoc",
+    "Nat.mul_div_cancel",
+    "Nat.mul_div_cancel'",
+    "Nat.mul_div_cancel_left",
+    "Nat.mul_dvd_mul",
+    "Nat.mul_dvd_mul_left",
+    "Nat.mul_le_mul_left",
+    "Nat.mul_le_mul_right",
+    "Nat.mul_mod",
+    "Nat.mul_ne_zero",
+    "Nat.mul_pos",
+    "Nat.mul_self_le_mul_self",
+    "Nat.mul_two",
+    "Nat.not_le_eq",
+    "Nat.ofNat_pos._simp_1",
+    "Nat.one_lt_two_pow",
+    "Nat.one_mod",
+    "Nat.one_pos",
+    "Nat.primeFactors",
+    "Nat.primeFactorsList",
+    "Nat.primeFactorsList_count_eq",
+    "Nat.primeFactors_pow",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.recOnPrimeCoprime",
+    "Nat.shiftLeft_eq",
+    "Nat.sqrt",
+    "Nat.sqrt_le",
+    "Nat.sqrt_le_sqrt",
+    "Nat.strong_induction_on",
+    "Nat.sub_add_cancel",
+    "Nat.sub_le",
+    "Nat.succ",
+    "Nat.succ_ne_self._simp_1",
+    "Nat.succ_pos",
+    "Nat.testBit",
+    "Nat.testBit_and",
+    "Nat.testBit_mod_two_pow",
+    "Nat.testBit_or",
+    "Nat.testBit_shiftRight",
+    "Nat.testBit_two_pow",
+    "Nat.testBit_two_pow_sub_one",
+    "Nat.testBit_xor",
+    "Nat.zero_add",
+    "Nat.zero_le",
+    "Nat.zero_testBit",
+    "NatCast.natCast",
+    "Ne",
+    "NeZero.charZero_one",
+    "NeZero.one",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocCommRing.toNonAssocRing",
+    "NonAssocRing.toAddCommGroupWithOne",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalCommRing.toNonUnitalCommSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalCommSemiring.toNonUnitalNonAssocCommSemiring",
+    "NonUnitalCommSemiring.toNonUnitalSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocCommSemiring.toCommMagma",
+    "NonUnitalNonAssocRing.toHasDistribNeg",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toAddCommMonoid",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "Not",
+    "Not.intro",
+    "OMA.S_oeis_a202277.S",
+    "OMA.S_oeis_a202277.countNonSigma",
+    "OMA.S_oeis_a202277.countSigmaLe",
+    "Odd",
+    "Odd._proof_1",
+    "OfNat.ofNat",
+    "OfNat.ofNat_ne_one._simp_1",
+    "OfNat.ofNat_ne_zero._simp_1",
+    "OfNat.one_ne_ofNat._simp_1",
+    "OfNat.zero_ne_ofNat._simp_1",
+    "One.toOfNat1",
+    "Option.getD",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "Or.resolve_left",
+    "Order.lt_add_one_iff._simp_1",
+    "Order.lt_one_iff._simp_1",
+    "Order.lt_two_iff._simp_1",
+    "PLift",
+    "PLift.up",
+    "PartialOrder.toPreorder",
+    "PosMulReflectLE.toPosMulReflectLT",
+    "PosMulReflectLT",
+    "PosMulStrictMono.toPosMulMono",
+    "PosMulStrictMono.toPosMulReflectLE",
+    "Preorder",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.casesOn",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.snd",
+    "Rat",
+    "Rat.addCommGroup",
+    "Rat.addCommMonoid",
+    "Rat.addCommSemigroup",
+    "Rat.addGroup",
+    "Rat.addMonoid",
+    "Rat.addSemigroup",
+    "Rat.commGroupWithZero",
+    "Rat.commRing",
+    "Rat.commSemiring",
+    "Rat.instAdd",
+    "Rat.instAddLeftMono",
+    "Rat.instCharZero",
+    "Rat.instDecidableLe",
+    "Rat.instDiv",
+    "Rat.instDivisionRing",
+    "Rat.instField",
+    "Rat.instFloorRing",
+    "Rat.instIntCast",
+    "Rat.instIsOrderedAddMonoid",
+    "Rat.instIsStrictOrderedRing",
+    "Rat.instLE",
+    "Rat.instLT",
+    "Rat.instLattice",
+    "Rat.instMul",
+    "Rat.instNatCast",
+    "Rat.instOfNat",
+    "Rat.instPartialOrder",
+    "Rat.instPosMulMono",
+    "Rat.instPreorder",
+    "Rat.instStarOrderedRing",
+    "Rat.instStarRing",
+    "Rat.instSub",
+    "Rat.instZeroLEOneClass",
+    "Rat.linearOrder",
+    "Rat.monoid",
+    "Rat.nontrivial",
+    "Rat.rawCast",
+    "Rat.semigroup",
+    "Rat.semiring",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "SDiff.sdiff",
+    "SProd.sprod",
+    "Semifield.toCommGroupWithZero",
+    "Semifield.toDivisionSemiring",
+    "Semigroup.toMul",
+    "SemilatticeInf.toPartialOrder",
+    "Semiring",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toMonoid",
+    "Semiring.toMonoidWithZero",
+    "Semiring.toNonAssocSemiring",
+    "Set",
+    "Set.ext",
+    "Set.instInsert",
+    "Set.instMembership",
+    "Set.instSingletonSet",
+    "Set.mem_insert_iff",
+    "Set.mem_singleton_iff",
+    "SetLike.coe",
+    "SetLike.instMembership",
+    "Singleton.singleton",
+    "StarOrderedRing.toExistsAddOfLE",
+    "StarOrderedRing.toIsOrderedRing",
+    "Std.Commutative",
+    "Std.IdempotentOp",
+    "Std.LawfulIdentity",
+    "Std.le_refl._simp_1",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Trans.trans",
+    "True",
+    "True.intro",
+    "Union.union",
+    "Unit",
+    "Unit.unit",
+    "Zero.toOfNat0",
+    "abs",
+    "abs_add_le",
+    "abs_le",
+    "abs_sub",
+    "add_assoc",
+    "add_comm",
+    "add_le_add",
+    "add_le_add_left",
+    "add_mul",
+    "add_neg_le_iff_le_add._simp_1",
+    "add_pos'",
+    "add_pos_of_pos_of_nonneg",
+    "add_tsub_cancel_right",
+    "add_zero",
+    "and_congr_left_iff._simp_1",
+    "and_false",
+    "and_self",
+    "and_true",
+    "autoParam",
+    "bne_self_eq_false",
+    "cast",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "congr_arg",
+    "congr_arg₂",
+    "contravariant_lt_of_covariant_le",
+    "contravariant_swap_add_of_contravariant_add",
+    "covariant_swap_add_of_covariant_add",
+    "covariant_swap_mul_of_covariant_mul",
+    "decide_eq_decide",
+    "decide_eq_false_iff_not",
+    "decide_eq_false_iff_not._simp_1",
+    "decide_eq_true_eq",
+    "decide_false",
+    "decide_not",
+    "decide_true",
+    "dite",
+    "div_lt_iff₀",
+    "div_mul_eq_mul_div",
+    "div_one",
+    "div_pos",
+    "dvd_add",
+    "dvd_mul_left",
+    "dvd_mul_of_dvd_left",
+    "dvd_mul_of_dvd_right",
+    "dvd_mul_right",
+    "dvd_mul_right._simp_1",
+    "dvd_pow_self",
+    "dvd_refl._simp_1",
+    "dvd_trans",
+    "dvd_zero._simp_1",
+    "eagerReduce",
+    "eq_false",
+    "eq_false_of_decide",
+    "eq_of_heq",
+    "eq_or_lt_of_le",
+    "eq_self",
+    "eq_true",
+    "false_and",
+    "false_iff",
+    "forall_congr",
+    "forall_eq",
+    "forall_eq_or_imp",
+    "forall_eq_or_imp._simp_1",
+    "funext",
+    "geom_sum_mul_of_one_le",
+    "geom_sum_two",
+    "id",
+    "if_false",
+    "if_neg",
+    "if_pos",
+    "if_true",
+    "iff_false",
+    "iff_of_false",
+    "iff_or_self._simp_1",
+    "iff_self",
+    "imp_false._simp_1",
+    "implies_congr",
+    "implies_congr_ctx",
+    "implies_true",
+    "inferInstance",
+    "instAddNat",
+    "instBEqOfDecidableEq",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqList",
+    "instDecidableEqNat",
+    "instDecidableEqProd",
+    "instDecidableFalse",
+    "instDecidableIff",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDecidableTrue",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instHAdd",
+    "instHAndOfAndOp",
+    "instHAppendOfAppend",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHOrOfOrOp",
+    "instHPow",
+    "instHSMul",
+    "instHShiftLeftOfShiftLeft",
+    "instHShiftRightOfShiftRight",
+    "instHSub",
+    "instHXorOfXorOp",
+    "instIntCastInt",
+    "instIsCancelMulZero",
+    "instIsEmptyFalse",
+    "instIsLeftCancelAddOfAddLeftReflectLE",
+    "instIsPreorder_mathlib",
+    "instLENat",
+    "instLTNat",
+    "instLawfulBEqBool",
+    "instMinNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instNatPowNat",
+    "instNeZeroNatHAdd_1",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instPowNat",
+    "instReflLe",
+    "instSubNat",
+    "instTransEq",
+    "instTransEq_1",
+    "instTransLE",
+    "isReduced_of_noZeroDivisors",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "ite_eq_right_iff._simp_1",
+    "le_add_iff_nonneg_right._simp_1",
+    "le_antisymm",
+    "le_div_iff₀",
+    "le_of_le_of_eq",
+    "le_of_lt",
+    "le_of_not_gt",
+    "le_refl",
+    "le_rfl",
+    "le_trans",
+    "lt_add_iff_pos_right._simp_1",
+    "lt_of_le_of_lt",
+    "lt_of_not_ge",
+    "lt_self_iff_false._simp_1",
+    "mul_add",
+    "mul_assoc",
+    "mul_comm",
+    "mul_div_assoc'",
+    "mul_le_mul'",
+    "mul_le_mul_of_nonneg_left",
+    "mul_le_mul_of_nonneg_right",
+    "mul_nonneg_iff_of_pos_left._simp_1",
+    "mul_nonneg_of_nonpos_of_nonpos",
+    "mul_one",
+    "mul_one_add",
+    "mul_pos_iff_of_pos_left._simp_1",
+    "ne_of_gt",
+    "neg_div",
+    "neg_eq_zero",
+    "neg_mul",
+    "neg_neg_of_pos",
+    "nonpos_iff_eq_zero._simp_1",
+    "not_and",
+    "not_false_eq_true",
+    "not_le._simp_1",
+    "not_lt",
+    "not_lt._simp_1",
+    "not_or",
+    "not_true_eq_false",
+    "nsmul_eq_mul",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_div",
+    "one_lt_pow₀",
+    "one_mul",
+    "one_ne_zero",
+    "one_ne_zero._simp_1",
+    "one_pow",
+    "optParam",
+    "or_false",
+    "or_self",
+    "or_true",
+    "pow_dvd_pow",
+    "pow_mul",
+    "pow_ne_zero",
+    "pow_one",
+    "pow_pos",
+    "pow_succ",
+    "pow_succ'",
+    "pow_zero",
+    "propext",
+    "rfl",
+    "semigroupDvd",
+    "sub_eq_zero_of_eq",
+    "sub_le_self",
+    "sub_self",
+    "true_and",
+    "true_iff",
+    "true_or",
+    "tsub_le_iff_right._simp_1",
+    "two_mul",
+    "zero_add",
+    "zero_le._simp_1",
+    "zero_lt_one",
+    "zero_pow"
+  ]
+}
