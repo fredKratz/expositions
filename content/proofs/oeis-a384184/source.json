@@ -1,0 +1,27 @@
+{
+  "id": "oeis-a384184",
+  "upstream": {
+    "repo": "lefttosolve2/open-math-agents",
+    "commit": "6d09a972a3be3b845c89dfade1a5e37a79d844a7"
+  },
+  "proofPath": "proofs/oeis-a384184.lean",
+  "statementPath": "statements/oeis-a384184.lean",
+  "verdict": {
+    "status": "confirmed",
+    "pr": 36381,
+    "reviewed": "2026-12-15",
+    "evidence": [
+      "https://oeis.org/A384184",
+      "https://oeis.org/A384184/b384184.txt"
+    ],
+    "note": "A384184 (Mia Boudreau) is the order of the permutation of {0, ..., n-1} obtained by swapping the elements at positions i and 2i mod n for i = 0, ..., n-1 in turn; the entry conjectures a(2^n + 2^x) = 2^n (x - n) for x > n. The Lean statement builds the permutation as the left fold of the transpositions (i, 2i mod size) over Fin size, which is the inverse of the entry's array permutation and so has the same order, and states orderOf (shuffle (2^n + 2^x)) = 2^n (x - n) for all n < x, including n = 0. My own Python check of the Lean construction reproduces the b-file values and confirms the formula for all n <= 6, x <= 12 with 2^n + 2^x <= 6000. The proof (no sorry, axioms or native_decide) computes the final position of each token, shows that for even sizes the square of the shuffle on even positions is the half-size shuffle, and for size 2^d + 1 analyses the doubling orbit (doubling becomes negation after d steps) to get order exactly d, then lifts by repeated doubling. The entry and its program give no proof. No earlier proof found as of this review; corrections welcome."
+  },
+  "license": "Apache-2.0",
+  "fields": [
+    "Number Theory"
+  ],
+  "attention": {
+    "fame": 20,
+    "source": "OEIS conjectures (not formalized)"
+  }
+}

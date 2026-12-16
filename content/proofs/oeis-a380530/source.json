@@ -1,0 +1,28 @@
+{
+  "id": "oeis-a380530",
+  "upstream": {
+    "repo": "lefttosolve2/open-math-agents",
+    "commit": "6d09a972a3be3b845c89dfade1a5e37a79d844a7"
+  },
+  "proofPath": "proofs/oeis-a380530.lean",
+  "statementPath": "statements/oeis-a380530.lean",
+  "verdict": {
+    "status": "confirmed",
+    "pr": 36292,
+    "reviewed": "2026-12-15",
+    "evidence": [
+      "https://oeis.org/A380530",
+      "https://oeis.org/A380528",
+      "https://oeis.org/A380459"
+    ],
+    "note": "A380530 (Karttunen) lists the positions of records in A380528, where A380528(n) is the smallest prime p with p^p dividing A380459(n) = Product_{d|n} A276086(n/d)^A349394(d), or 1 if there is none. The entry asks several questions: are all terms squarefree after 4, do all terms end in digit 6 from the fifth term on, is the sequence infinite, and are there terms with more than four prime factors. The Lean statement takes the question 'Is the sequence infinite?'. It unfolds A380459 correctly: A349394(p^(e+1)) = p^e, and A276086 turns primorial-base digits into exponents, so the exponent of the j-th prime in A380459(n) is column(n,j) = Sum_{p|n} Sum_{e < v_p(n)} p^e * digit_j(n/p^(e+1)); value(n) is the j-th prime for the least j with column(n,j) >= prime(j), else 1. records is the set of strict record positions (n = 1 included vacuously, as a(1) = 1). The proof (no sorry, axioms or native_decide) uses Dirichlet's theorem to choose primes q1 < q2 in a suitable residue class modulo the primorial, and shows that n = 2*q1*q2 has value(n) = prime(k) for every k >= 3; so A380528 is unbounded and the record positions are infinite. The other questions (squarefreeness, final digit 6, number of prime factors) are not stated; the infinitude question is a genuine open question of the entry on its own. The entry and its cross-references list no proof. No earlier proof found as of this review; corrections welcome."
+  },
+  "license": "Apache-2.0",
+  "fields": [
+    "Number Theory"
+  ],
+  "attention": {
+    "fame": 20,
+    "source": "OEIS conjectures (not formalized)"
+  }
+}
