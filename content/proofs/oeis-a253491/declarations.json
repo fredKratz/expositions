@@ -1,0 +1,1775 @@
+{
+  "proofId": "oeis-a253491",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.Helpers_a253491.AV",
+      "kind": "def",
+      "statement": "List ℤ",
+      "deps": []
+    },
+    {
+      "id": "OMA.Helpers_a253491.C",
+      "kind": "def",
+      "statement": "ℕ → OMA.Helpers_a253491.Row → OMA.Helpers_a253491.Row → ℕ",
+      "deps": [
+        "OMA.Helpers_a253491.OK",
+        "OMA.Helpers_a253491.Row",
+        "OMA.Helpers_a253491.decOK"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.CT",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": [
+        "OMA.Helpers_a253491.CTT"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.CTT",
+      "kind": "def",
+      "statement": "List (List (List (List ℕ)))",
+      "deps": []
+    },
+    {
+      "id": "OMA.Helpers_a253491.CT_lt",
+      "kind": "theorem",
+      "statement": "∀ (i rc : ℕ), OMA.Helpers_a253491.CT i rc ≠ 0 → i < 112",
+      "deps": [
+        "OMA.Helpers_a253491.CT",
+        "OMA.Helpers_a253491.CTT"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.C_succ",
+      "kind": "theorem",
+      "statement": "∀ (t : ℕ) (p r : OMA.Helpers_a253491.Row),\n  OMA.Helpers_a253491.C (t + 1) p r =\n    ∑ y, if OMA.Helpers_a253491.Valid (OMA.Helpers_a253491.Dv p r) r y then OMA.Helpers_a253491.C t r y else 0",
+      "deps": [
+        "OMA.Helpers_a253491.C",
+        "OMA.Helpers_a253491.Dv",
+        "OMA.Helpers_a253491.OK",
+        "OMA.Helpers_a253491.Row",
+        "OMA.Helpers_a253491.Valid",
+        "OMA.Helpers_a253491.decOK",
+        "OMA.Helpers_a253491.fib",
+        "OMA.Helpers_a253491.instDecidableValid"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.C_zero",
+      "kind": "theorem",
+      "statement": "∀ (p r : OMA.Helpers_a253491.Row), OMA.Helpers_a253491.C 0 p r = 1",
+      "deps": [
+        "OMA.Helpers_a253491.C",
+        "OMA.Helpers_a253491.OK",
+        "OMA.Helpers_a253491.Row",
+        "OMA.Helpers_a253491.decOK"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.DI",
+      "kind": "def",
+      "statement": "List (List (List (List ℕ)))",
+      "deps": []
+    },
+    {
+      "id": "OMA.Helpers_a253491.DIT",
+      "kind": "def",
+      "statement": "List (List (List ℕ))",
+      "deps": []
+    },
+    {
+      "id": "OMA.Helpers_a253491.DLN2",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": [
+        "OMA.Helpers_a253491.DLNT"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.DLNT",
+      "kind": "def",
+      "statement": "List (List (List ℕ))",
+      "deps": []
+    },
+    {
+      "id": "OMA.Helpers_a253491.DLv",
+      "kind": "def",
+      "statement": "ℕ → Fin 4 → ℤ",
+      "deps": [
+        "OMA.Helpers_a253491.DLz"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.DLz",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℤ",
+      "deps": [
+        "OMA.Helpers_a253491.DLN2"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.Dv",
+      "kind": "def",
+      "statement": "OMA.Helpers_a253491.Row → OMA.Helpers_a253491.Row → Fin 4 → ℤ",
+      "deps": [
+        "OMA.Helpers_a253491.Row"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.Dv_dec",
+      "kind": "theorem",
+      "statement": "∀ (x y : Fin 243) (j : Fin 4),\n  OMA.Helpers_a253491.Dv (OMA.Helpers_a253491.dec x) (OMA.Helpers_a253491.dec y) j = OMA.Helpers_a253491.ev ↑x ↑y ↑j",
+      "deps": [
+        "OMA.Helpers_a253491.Dv",
+        "OMA.Helpers_a253491.dec",
+        "OMA.Helpers_a253491.dg",
+        "OMA.Helpers_a253491.ev"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.Gd",
+      "kind": "def",
+      "statement": "(n : ℕ) → (Fin (n + 1) → OMA.Helpers_a253491.Row) → Prop",
+      "deps": [
+        "OMA.Helpers_a253491.Dv",
+        "OMA.Helpers_a253491.Hor",
+        "OMA.Helpers_a253491.Okv",
+        "OMA.Helpers_a253491.Row"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.Gd_chain",
+      "kind": "theorem",
+      "statement": "∀ (t : ℕ) (A : Fin (t + 2) → OMA.Helpers_a253491.Row),\n  OMA.Helpers_a253491.Gd (t + 1) A ↔\n    OMA.Helpers_a253491.Hor (OMA.Helpers_a253491.Dv (A 0) (A 1)) ∧\n      OMA.Helpers_a253491.OK t (A 0) (A 1) (Fin.tail (Fin.tail A))",
+      "deps": [
+        "OMA.Helpers_a253491.Dv",
+        "OMA.Helpers_a253491.Gd",
+        "OMA.Helpers_a253491.Gd_succ",
+        "OMA.Helpers_a253491.Hor",
+        "OMA.Helpers_a253491.OK",
+        "OMA.Helpers_a253491.Okv",
+        "OMA.Helpers_a253491.Row",
+        "OMA.Helpers_a253491.Valid"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.Gd_succ",
+      "kind": "theorem",
+      "statement": "∀ (t : ℕ) (A : Fin (t + 3) → OMA.Helpers_a253491.Row),\n  OMA.Helpers_a253491.Gd (t + 2) A ↔\n    OMA.Helpers_a253491.Hor (OMA.Helpers_a253491.Dv (A 0) (A 1)) ∧\n      OMA.Helpers_a253491.Okv (OMA.Helpers_a253491.Dv (A 0) (A 1)) (OMA.Helpers_a253491.Dv (A 1) (A 2)) ∧\n        OMA.Helpers_a253491.Gd (t + 1) (Fin.tail A)",
+      "deps": [
+        "OMA.Helpers_a253491.Dv",
+        "OMA.Helpers_a253491.Gd",
+        "OMA.Helpers_a253491.Hor",
+        "OMA.Helpers_a253491.Okv",
+        "OMA.Helpers_a253491.Row"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.HLT",
+      "kind": "def",
+      "statement": "List (List (List ℕ))",
+      "deps": []
+    },
+    {
+      "id": "OMA.Helpers_a253491.Hor",
+      "kind": "def",
+      "statement": "(Fin 4 → ℤ) → Prop",
+      "deps": []
+    },
+    {
+      "id": "OMA.Helpers_a253491.INR",
+      "kind": "def",
+      "statement": "OMA.Helpers_a253491.Row → OMA.Helpers_a253491.Row → Prop",
+      "deps": [
+        "OMA.Helpers_a253491.DLv",
+        "OMA.Helpers_a253491.Dv",
+        "OMA.Helpers_a253491.Row",
+        "OMA.Helpers_a253491.cls",
+        "OMA.Helpers_a253491.didx"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.OK",
+      "kind": "def",
+      "statement": "(t : ℕ) → OMA.Helpers_a253491.Row → OMA.Helpers_a253491.Row → (Fin t → OMA.Helpers_a253491.Row) → Prop",
+      "deps": [
+        "OMA.Helpers_a253491.Dv",
+        "OMA.Helpers_a253491.Row",
+        "OMA.Helpers_a253491.Valid"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.Okv",
+      "kind": "def",
+      "statement": "(Fin 4 → ℤ) → (Fin 4 → ℤ) → Prop",
+      "deps": []
+    },
+    {
+      "id": "OMA.Helpers_a253491.RR",
+      "kind": "def",
+      "statement": "List (List ℕ)",
+      "deps": []
+    },
+    {
+      "id": "OMA.Helpers_a253491.Row",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "OMA.Helpers_a253491.SAT",
+      "kind": "def",
+      "statement": "List (List (List ℕ))",
+      "deps": []
+    },
+    {
+      "id": "OMA.Helpers_a253491.TT",
+      "kind": "def",
+      "statement": "List (List ℤ)",
+      "deps": []
+    },
+    {
+      "id": "OMA.Helpers_a253491.Tc",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℤ",
+      "deps": [
+        "OMA.Helpers_a253491.RR"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.Tc_tab",
+      "kind": "theorem",
+      "statement": "∀ t ≤ 6, ∀ k < 68, OMA.Helpers_a253491.Tc t k = (OMA.Helpers_a253491.TT.getD t []).getD k 0",
+      "deps": [
+        "OMA.Helpers_a253491.RR",
+        "OMA.Helpers_a253491.TT",
+        "OMA.Helpers_a253491.Tc",
+        "OMA.Helpers_a253491.rr_lt",
+        "OMA.Helpers_a253491.tab_step",
+        "OMA.Helpers_a253491.tab_zero"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.Valid",
+      "kind": "def",
+      "statement": "(Fin 4 → ℤ) → OMA.Helpers_a253491.Row → OMA.Helpers_a253491.Row → Prop",
+      "deps": [
+        "OMA.Helpers_a253491.Dv",
+        "OMA.Helpers_a253491.Hor",
+        "OMA.Helpers_a253491.Okv",
+        "OMA.Helpers_a253491.Row"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.aC",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.S_oeis_a253491.aCoeff n = if n = 0 then 0 else ↑(OMA.S_oeis_a253491.a n)",
+      "deps": []
+    },
+    {
+      "id": "OMA.Helpers_a253491.aT",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), ↑(OMA.S_oeis_a253491.a (n + 1)) = ∑ x, (List.map (OMA.Helpers_a253491.Tc n) (OMA.Helpers_a253491.sa ↑x)).sum",
+      "deps": [
+        "OMA.Helpers_a253491.C",
+        "OMA.Helpers_a253491.Dv",
+        "OMA.Helpers_a253491.Hor",
+        "OMA.Helpers_a253491.Row",
+        "OMA.Helpers_a253491.Tc",
+        "OMA.Helpers_a253491.a_eq",
+        "OMA.Helpers_a253491.cls",
+        "OMA.Helpers_a253491.clsB",
+        "OMA.Helpers_a253491.cls_dec",
+        "OMA.Helpers_a253491.dec",
+        "OMA.Helpers_a253491.fin_filter_map",
+        "OMA.Helpers_a253491.hl",
+        "OMA.Helpers_a253491.hl_eq",
+        "OMA.Helpers_a253491.hl_inr",
+        "OMA.Helpers_a253491.horB",
+        "OMA.Helpers_a253491.hor_B",
+        "OMA.Helpers_a253491.instDecidableHor",
+        "OMA.Helpers_a253491.main_tab",
+        "OMA.Helpers_a253491.sa",
+        "OMA.Helpers_a253491.sa_eq",
+        "OMA.Helpers_a253491.sum_list_ite",
+        "OMA.Helpers_a253491.sum_row"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.a_eq",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  OMA.S_oeis_a253491.a (n + 1) =\n    ∑ r0, ∑ r1, if OMA.Helpers_a253491.Hor (OMA.Helpers_a253491.Dv r0 r1) then OMA.Helpers_a253491.C n r0 r1 else 0",
+      "deps": [
+        "OMA.Helpers_a253491.C",
+        "OMA.Helpers_a253491.Dv",
+        "OMA.Helpers_a253491.Gd",
+        "OMA.Helpers_a253491.Gd_chain",
+        "OMA.Helpers_a253491.Hor",
+        "OMA.Helpers_a253491.OK",
+        "OMA.Helpers_a253491.Row",
+        "OMA.Helpers_a253491.decOK",
+        "OMA.Helpers_a253491.fib",
+        "OMA.Helpers_a253491.instDecidableHor",
+        "OMA.Helpers_a253491.valid_iff"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.a_val",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), 1 ≤ n → n ≤ 7 → ↑(OMA.S_oeis_a253491.a n) = OMA.Helpers_a253491.AV.getD n 0",
+      "deps": [
+        "OMA.Helpers_a253491.AV",
+        "OMA.Helpers_a253491.TT",
+        "OMA.Helpers_a253491.Tc",
+        "OMA.Helpers_a253491.Tc_tab",
+        "OMA.Helpers_a253491.aT",
+        "OMA.Helpers_a253491.av_tab",
+        "OMA.Helpers_a253491.sa",
+        "OMA.Helpers_a253491.sa_lt"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.arec",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ),\n  ↑(OMA.S_oeis_a253491.a (m + 7)) =\n    6 * ↑(OMA.S_oeis_a253491.a (m + 6)) - 11 * ↑(OMA.S_oeis_a253491.a (m + 5)) + 6 * ↑(OMA.S_oeis_a253491.a (m + 4))",
+      "deps": [
+        "OMA.Helpers_a253491.Tc",
+        "OMA.Helpers_a253491.aT",
+        "OMA.Helpers_a253491.crec",
+        "OMA.Helpers_a253491.lin_sum",
+        "OMA.Helpers_a253491.sa",
+        "OMA.Helpers_a253491.sa_lt"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.av_tab",
+      "kind": "theorem",
+      "statement": "∀ (n : Fin 7),\n  ∑ x, (List.map (fun k => (OMA.Helpers_a253491.TT.getD ↑n []).getD k 0) (OMA.Helpers_a253491.sa ↑x)).sum =\n    OMA.Helpers_a253491.AV.getD (↑n + 1) 0",
+      "deps": [
+        "OMA.Helpers_a253491.AV",
+        "OMA.Helpers_a253491.TT",
+        "OMA.Helpers_a253491.sa"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.chk0",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 112), ↑i / 16 = 0 → ∀ (rc : Fin 243), OMA.Helpers_a253491.chkB ↑i ↑rc = true",
+      "deps": [
+        "OMA.Helpers_a253491.chkB"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.chk1",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 112), ↑i / 16 = 1 → ∀ (rc : Fin 243), OMA.Helpers_a253491.chkB ↑i ↑rc = true",
+      "deps": [
+        "OMA.Helpers_a253491.chkB"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.chk2",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 112), ↑i / 16 = 2 → ∀ (rc : Fin 243), OMA.Helpers_a253491.chkB ↑i ↑rc = true",
+      "deps": [
+        "OMA.Helpers_a253491.chkB"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.chk3",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 112), ↑i / 16 = 3 → ∀ (rc : Fin 243), OMA.Helpers_a253491.chkB ↑i ↑rc = true",
+      "deps": [
+        "OMA.Helpers_a253491.chkB"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.chk4",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 112), ↑i / 16 = 4 → ∀ (rc : Fin 243), OMA.Helpers_a253491.chkB ↑i ↑rc = true",
+      "deps": [
+        "OMA.Helpers_a253491.chkB"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.chk5",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 112), ↑i / 16 = 5 → ∀ (rc : Fin 243), OMA.Helpers_a253491.chkB ↑i ↑rc = true",
+      "deps": [
+        "OMA.Helpers_a253491.chkB"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.chk6",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 112), ↑i / 16 = 6 → ∀ (rc : Fin 243), OMA.Helpers_a253491.chkB ↑i ↑rc = true",
+      "deps": [
+        "OMA.Helpers_a253491.chkB"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.chkB",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Bool",
+      "deps": [
+        "OMA.Helpers_a253491.CT",
+        "OMA.Helpers_a253491.RR",
+        "OMA.Helpers_a253491.filtc",
+        "OMA.Helpers_a253491.hl",
+        "OMA.Helpers_a253491.sa"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.chk_all",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 112) (rc : Fin 243), OMA.Helpers_a253491.chkB ↑i ↑rc = true",
+      "deps": [
+        "OMA.Helpers_a253491.chk0",
+        "OMA.Helpers_a253491.chk1",
+        "OMA.Helpers_a253491.chk2",
+        "OMA.Helpers_a253491.chk3",
+        "OMA.Helpers_a253491.chk4",
+        "OMA.Helpers_a253491.chk5",
+        "OMA.Helpers_a253491.chk6",
+        "OMA.Helpers_a253491.chkB"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.closed",
+      "kind": "theorem",
+      "statement": "∀ n > 3, OMA.S_oeis_a253491.a n = 2802 + 397 * 2 ^ n + 49 * 3 ^ (n - 1)",
+      "deps": [
+        "OMA.Helpers_a253491.AV",
+        "OMA.Helpers_a253491.a_val",
+        "OMA.Helpers_a253491.arec"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.cls",
+      "kind": "def",
+      "statement": "OMA.Helpers_a253491.Row → OMA.Helpers_a253491.Row → ℕ",
+      "deps": [
+        "OMA.Helpers_a253491.CT",
+        "OMA.Helpers_a253491.Dv",
+        "OMA.Helpers_a253491.Row",
+        "OMA.Helpers_a253491.code",
+        "OMA.Helpers_a253491.didx"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.clsB",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": [
+        "OMA.Helpers_a253491.CT",
+        "OMA.Helpers_a253491.didxE",
+        "OMA.Helpers_a253491.ev"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.cls_dec",
+      "kind": "theorem",
+      "statement": "∀ (x y : Fin 243),\n  OMA.Helpers_a253491.cls (OMA.Helpers_a253491.dec x) (OMA.Helpers_a253491.dec y) = OMA.Helpers_a253491.clsB ↑x ↑y",
+      "deps": [
+        "OMA.Helpers_a253491.CT",
+        "OMA.Helpers_a253491.Dv",
+        "OMA.Helpers_a253491.cls",
+        "OMA.Helpers_a253491.clsB",
+        "OMA.Helpers_a253491.code",
+        "OMA.Helpers_a253491.code_dec",
+        "OMA.Helpers_a253491.dec",
+        "OMA.Helpers_a253491.didx",
+        "OMA.Helpers_a253491.didxE",
+        "OMA.Helpers_a253491.didx_dec",
+        "OMA.Helpers_a253491.ev"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.code",
+      "kind": "def",
+      "statement": "OMA.Helpers_a253491.Row → Fin 243",
+      "deps": [
+        "OMA.Helpers_a253491.Row"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.code_dec",
+      "kind": "theorem",
+      "statement": "∀ (k : Fin 243), OMA.Helpers_a253491.code (OMA.Helpers_a253491.dec k) = k",
+      "deps": [
+        "OMA.Helpers_a253491.code",
+        "OMA.Helpers_a253491.dec"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.crec",
+      "kind": "theorem",
+      "statement": "∀ (t k : ℕ),\n  k < 68 →\n    OMA.Helpers_a253491.Tc (t + 6) k =\n      6 * OMA.Helpers_a253491.Tc (t + 5) k - 11 * OMA.Helpers_a253491.Tc (t + 4) k +\n        6 * OMA.Helpers_a253491.Tc (t + 3) k",
+      "deps": [
+        "OMA.Helpers_a253491.RR",
+        "OMA.Helpers_a253491.TT",
+        "OMA.Helpers_a253491.Tc",
+        "OMA.Helpers_a253491.Tc_tab",
+        "OMA.Helpers_a253491.lin_sum",
+        "OMA.Helpers_a253491.rec_base",
+        "OMA.Helpers_a253491.rr_lt"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.dec",
+      "kind": "def",
+      "statement": "Fin 243 → OMA.Helpers_a253491.Row",
+      "deps": [
+        "OMA.Helpers_a253491.Row"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.decOK",
+      "kind": "def",
+      "statement": "(t : ℕ) →\n  (p r : OMA.Helpers_a253491.Row) → (y : Fin t → OMA.Helpers_a253491.Row) → Decidable (OMA.Helpers_a253491.OK t p r y)",
+      "deps": [
+        "OMA.Helpers_a253491.Dv",
+        "OMA.Helpers_a253491.OK",
+        "OMA.Helpers_a253491.Row",
+        "OMA.Helpers_a253491.Valid",
+        "OMA.Helpers_a253491.instDecidableValid"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.dec_bij",
+      "kind": "theorem",
+      "statement": "Function.Bijective OMA.Helpers_a253491.dec",
+      "deps": [
+        "OMA.Helpers_a253491.Row",
+        "OMA.Helpers_a253491.code",
+        "OMA.Helpers_a253491.code_dec",
+        "OMA.Helpers_a253491.dec"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.dec_code",
+      "kind": "theorem",
+      "statement": "∀ (r : OMA.Helpers_a253491.Row), OMA.Helpers_a253491.dec (OMA.Helpers_a253491.code r) = r",
+      "deps": [
+        "OMA.Helpers_a253491.Row",
+        "OMA.Helpers_a253491.code",
+        "OMA.Helpers_a253491.dec"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.dg",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.Helpers_a253491.didx",
+      "kind": "def",
+      "statement": "(Fin 4 → ℤ) → ℕ",
+      "deps": [
+        "OMA.Helpers_a253491.DI"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.didxE",
+      "kind": "def",
+      "statement": "(ℕ → ℤ) → ℕ",
+      "deps": [
+        "OMA.Helpers_a253491.DI"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.didx_dec",
+      "kind": "theorem",
+      "statement": "∀ (x y : Fin 243),\n  OMA.Helpers_a253491.didx (OMA.Helpers_a253491.Dv (OMA.Helpers_a253491.dec x) (OMA.Helpers_a253491.dec y)) =\n    OMA.Helpers_a253491.didxE (OMA.Helpers_a253491.ev ↑x ↑y)",
+      "deps": [
+        "OMA.Helpers_a253491.DI",
+        "OMA.Helpers_a253491.Dv",
+        "OMA.Helpers_a253491.Dv_dec",
+        "OMA.Helpers_a253491.dec",
+        "OMA.Helpers_a253491.didx",
+        "OMA.Helpers_a253491.didxE",
+        "OMA.Helpers_a253491.ev"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.dih",
+      "kind": "def",
+      "statement": "ℕ → List ℕ",
+      "deps": [
+        "OMA.Helpers_a253491.DIT"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.ev",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℤ",
+      "deps": [
+        "OMA.Helpers_a253491.dg"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.fib",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} (R : OMA.Helpers_a253491.Row → (Fin m → OMA.Helpers_a253491.Row) → Prop)\n  [inst : (c : OMA.Helpers_a253491.Row) → (y : Fin m → OMA.Helpers_a253491.Row) → Decidable (R c y)],\n  {x | R (x 0) (Fin.tail x)}.card = ∑ c, {y | R c y}.card",
+      "deps": [
+        "OMA.Helpers_a253491.Row"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.filt_valid",
+      "kind": "theorem",
+      "statement": "∀ (i : ℕ) (x : Fin 243),\n  List.filter (fun y => OMA.Helpers_a253491.validB i (↑x) y) (List.range 243) =\n    List.filter (fun y => OMA.Helpers_a253491.validB i (↑x) y) (OMA.Helpers_a253491.hl ↑x)",
+      "deps": [
+        "OMA.Helpers_a253491.hl",
+        "OMA.Helpers_a253491.hl_eq",
+        "OMA.Helpers_a253491.horB",
+        "OMA.Helpers_a253491.okvB",
+        "OMA.Helpers_a253491.validB"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.filtc",
+      "kind": "def",
+      "statement": "ℕ → ℕ → List ℕ → List ℕ → List ℕ",
+      "deps": [
+        "OMA.Helpers_a253491.validB"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.filtc_eq",
+      "kind": "theorem",
+      "statement": "∀ (i rc : ℕ) (g : ℕ → ℕ) (Ls : List ℕ),\n  OMA.Helpers_a253491.filtc i rc Ls (List.map g Ls) =\n    List.map g (List.filter (fun y => OMA.Helpers_a253491.validB i rc y) Ls)",
+      "deps": [
+        "OMA.Helpers_a253491.filtc",
+        "OMA.Helpers_a253491.validB"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.fin_filter_map",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ → Bool) (g : ℕ → ℕ),\n  List.map (fun k => g ↑k) (List.filter (fun k => decide (p ↑k = true)) (List.finRange 243)) =\n    List.map g (List.filter p (List.range 243))",
+      "deps": []
+    },
+    {
+      "id": "OMA.Helpers_a253491.gf",
+      "kind": "theorem",
+      "statement": "(1 - PowerSeries.X) * (1 - 2 * PowerSeries.X) * (1 - 3 * PowerSeries.X) * PowerSeries.mk OMA.S_oeis_a253491.aCoeff =\n  PowerSeries.X *\n    (3639 - 16448 * PowerSeries.X + 14189 * PowerSeries.X ^ 2 + 9033 * PowerSeries.X ^ 3 - 4467 * PowerSeries.X ^ 4 -\n      342 * PowerSeries.X ^ 5)",
+      "deps": [
+        "OMA.Helpers_a253491.AV",
+        "OMA.Helpers_a253491.a_val",
+        "OMA.Helpers_a253491.recurrence"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.hl",
+      "kind": "def",
+      "statement": "ℕ → List ℕ",
+      "deps": [
+        "OMA.Helpers_a253491.HLT"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.hl_eq",
+      "kind": "theorem",
+      "statement": "∀ (x : Fin 243), OMA.Helpers_a253491.hl ↑x = List.filter (fun y => OMA.Helpers_a253491.horB (↑x) y) (List.range 243)",
+      "deps": [
+        "OMA.Helpers_a253491.dih",
+        "OMA.Helpers_a253491.hl",
+        "OMA.Helpers_a253491.horB",
+        "OMA.Helpers_a253491.pairsOK",
+        "OMA.Helpers_a253491.sa",
+        "OMA.Helpers_a253491.schkB",
+        "OMA.Helpers_a253491.schk_all"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.hl_inr",
+      "kind": "theorem",
+      "statement": "∀ (x y : Fin 243),\n  OMA.Helpers_a253491.horB ↑x ↑y = true →\n    OMA.Helpers_a253491.INR (OMA.Helpers_a253491.dec x) (OMA.Helpers_a253491.dec y)",
+      "deps": [
+        "OMA.Helpers_a253491.INR",
+        "OMA.Helpers_a253491.clsB",
+        "OMA.Helpers_a253491.dec",
+        "OMA.Helpers_a253491.dih",
+        "OMA.Helpers_a253491.hl",
+        "OMA.Helpers_a253491.hl_eq",
+        "OMA.Helpers_a253491.horB",
+        "OMA.Helpers_a253491.pairsOK",
+        "OMA.Helpers_a253491.pairs_ok",
+        "OMA.Helpers_a253491.sa",
+        "OMA.Helpers_a253491.schkB",
+        "OMA.Helpers_a253491.schk_all"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.hl_lt",
+      "kind": "theorem",
+      "statement": "∀ (x : Fin 243), ∀ y ∈ OMA.Helpers_a253491.hl ↑x, y < 243",
+      "deps": [
+        "OMA.Helpers_a253491.hl",
+        "OMA.Helpers_a253491.hl_eq",
+        "OMA.Helpers_a253491.horB"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.horB",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Bool",
+      "deps": [
+        "OMA.Helpers_a253491.dg"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.hor_B",
+      "kind": "theorem",
+      "statement": "∀ (x y : Fin 243),\n  OMA.Helpers_a253491.Hor (OMA.Helpers_a253491.Dv (OMA.Helpers_a253491.dec x) (OMA.Helpers_a253491.dec y)) ↔\n    OMA.Helpers_a253491.horB ↑x ↑y = true",
+      "deps": [
+        "OMA.Helpers_a253491.Dv",
+        "OMA.Helpers_a253491.Dv_dec",
+        "OMA.Helpers_a253491.Hor",
+        "OMA.Helpers_a253491.dec",
+        "OMA.Helpers_a253491.dg",
+        "OMA.Helpers_a253491.ev",
+        "OMA.Helpers_a253491.horB"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.instDecidableHor",
+      "kind": "def",
+      "statement": "(e : Fin 4 → ℤ) → Decidable (OMA.Helpers_a253491.Hor e)",
+      "deps": [
+        "OMA.Helpers_a253491.Hor"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.instDecidableOkv",
+      "kind": "def",
+      "statement": "(d e : Fin 4 → ℤ) → Decidable (OMA.Helpers_a253491.Okv d e)",
+      "deps": [
+        "OMA.Helpers_a253491.Okv"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.instDecidableValid",
+      "kind": "def",
+      "statement": "(d : Fin 4 → ℤ) → (r y : OMA.Helpers_a253491.Row) → Decidable (OMA.Helpers_a253491.Valid d r y)",
+      "deps": [
+        "OMA.Helpers_a253491.Dv",
+        "OMA.Helpers_a253491.Hor",
+        "OMA.Helpers_a253491.Okv",
+        "OMA.Helpers_a253491.Row",
+        "OMA.Helpers_a253491.Valid",
+        "OMA.Helpers_a253491.instDecidableHor",
+        "OMA.Helpers_a253491.instDecidableOkv"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.lin_sum",
+      "kind": "theorem",
+      "statement": "∀ (L : List ℕ) (f g h : ℕ → ℤ),\n  (List.map (fun k => 6 * f k - 11 * g k + 6 * h k) L).sum =\n    6 * (List.map f L).sum - 11 * (List.map g L).sum + 6 * (List.map h L).sum",
+      "deps": []
+    },
+    {
+      "id": "OMA.Helpers_a253491.main_tab",
+      "kind": "theorem",
+      "statement": "∀ (t : ℕ) (p r : OMA.Helpers_a253491.Row),\n  OMA.Helpers_a253491.INR p r → ↑(OMA.Helpers_a253491.C t p r) = OMA.Helpers_a253491.Tc t (OMA.Helpers_a253491.cls p r)",
+      "deps": [
+        "OMA.Helpers_a253491.C",
+        "OMA.Helpers_a253491.C_succ",
+        "OMA.Helpers_a253491.C_zero",
+        "OMA.Helpers_a253491.Dv",
+        "OMA.Helpers_a253491.INR",
+        "OMA.Helpers_a253491.RR",
+        "OMA.Helpers_a253491.Row",
+        "OMA.Helpers_a253491.Tc",
+        "OMA.Helpers_a253491.Valid",
+        "OMA.Helpers_a253491.cls",
+        "OMA.Helpers_a253491.dec",
+        "OMA.Helpers_a253491.instDecidableValid",
+        "OMA.Helpers_a253491.state",
+        "OMA.Helpers_a253491.sum_row"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.okvB",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → Bool",
+      "deps": [
+        "OMA.Helpers_a253491.DLN2",
+        "OMA.Helpers_a253491.dg"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.pairOK",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → Bool",
+      "deps": [
+        "OMA.Helpers_a253491.CT",
+        "OMA.Helpers_a253491.DLz",
+        "OMA.Helpers_a253491.didxE",
+        "OMA.Helpers_a253491.ev"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.pair_cls",
+      "kind": "theorem",
+      "statement": "∀ (x y c i : ℕ), OMA.Helpers_a253491.pairOK x y c i = true → OMA.Helpers_a253491.clsB x y = c",
+      "deps": [
+        "OMA.Helpers_a253491.CT",
+        "OMA.Helpers_a253491.DLz",
+        "OMA.Helpers_a253491.clsB",
+        "OMA.Helpers_a253491.didxE",
+        "OMA.Helpers_a253491.ev",
+        "OMA.Helpers_a253491.pairOK"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.pair_ok",
+      "kind": "theorem",
+      "statement": "∀ (x : Fin 243) (y c i : ℕ) (hy : y < 243),\n  OMA.Helpers_a253491.pairOK (↑x) y c i = true →\n    OMA.Helpers_a253491.INR (OMA.Helpers_a253491.dec x) (OMA.Helpers_a253491.dec ⟨y, hy⟩) ∧\n      OMA.Helpers_a253491.clsB (↑x) y = c",
+      "deps": [
+        "OMA.Helpers_a253491.CT",
+        "OMA.Helpers_a253491.DLv",
+        "OMA.Helpers_a253491.DLz",
+        "OMA.Helpers_a253491.Dv",
+        "OMA.Helpers_a253491.Dv_dec",
+        "OMA.Helpers_a253491.INR",
+        "OMA.Helpers_a253491.cls",
+        "OMA.Helpers_a253491.clsB",
+        "OMA.Helpers_a253491.cls_dec",
+        "OMA.Helpers_a253491.dec",
+        "OMA.Helpers_a253491.didx",
+        "OMA.Helpers_a253491.didxE",
+        "OMA.Helpers_a253491.didx_dec",
+        "OMA.Helpers_a253491.ev",
+        "OMA.Helpers_a253491.pairOK"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.pairsOK",
+      "kind": "def",
+      "statement": "ℕ → List ℕ → List ℕ → List ℕ → Bool",
+      "deps": [
+        "OMA.Helpers_a253491.pairOK"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.pairs_ok",
+      "kind": "theorem",
+      "statement": "∀ (x : Fin 243) (Ls Ms Ns : List ℕ),\n  OMA.Helpers_a253491.pairsOK (↑x) Ls Ms Ns = true →\n    List.map (fun y => OMA.Helpers_a253491.clsB (↑x) y) Ls = Ms ∧\n      ∀ y ∈ Ls, ∀ (hy : y < 243), OMA.Helpers_a253491.INR (OMA.Helpers_a253491.dec x) (OMA.Helpers_a253491.dec ⟨y, hy⟩)",
+      "deps": [
+        "OMA.Helpers_a253491.INR",
+        "OMA.Helpers_a253491.clsB",
+        "OMA.Helpers_a253491.dec",
+        "OMA.Helpers_a253491.pairOK",
+        "OMA.Helpers_a253491.pair_cls",
+        "OMA.Helpers_a253491.pair_ok",
+        "OMA.Helpers_a253491.pairsOK"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.rec_base",
+      "kind": "theorem",
+      "statement": "∀ (k : Fin 68),\n  (OMA.Helpers_a253491.TT.getD 6 []).getD (↑k) 0 =\n    6 * (OMA.Helpers_a253491.TT.getD 5 []).getD (↑k) 0 - 11 * (OMA.Helpers_a253491.TT.getD 4 []).getD (↑k) 0 +\n      6 * (OMA.Helpers_a253491.TT.getD 3 []).getD (↑k) 0",
+      "deps": [
+        "OMA.Helpers_a253491.TT"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.recurrence",
+      "kind": "theorem",
+      "statement": "∀ n > 6,\n  ↑(OMA.S_oeis_a253491.a n) =\n    6 * ↑(OMA.S_oeis_a253491.a (n - 1)) - 11 * ↑(OMA.S_oeis_a253491.a (n - 2)) + 6 * ↑(OMA.S_oeis_a253491.a (n - 3))",
+      "deps": [
+        "OMA.Helpers_a253491.arec"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.result",
+      "kind": "theorem",
+      "statement": "(∀ n > 6,\n    ↑(OMA.S_oeis_a253491.a n) =\n      6 * ↑(OMA.S_oeis_a253491.a (n - 1)) - 11 * ↑(OMA.S_oeis_a253491.a (n - 2)) +\n        6 * ↑(OMA.S_oeis_a253491.a (n - 3))) ∧\n  (∀ n > 3, OMA.S_oeis_a253491.a n = 2802 + 397 * 2 ^ n + 49 * 3 ^ (n - 1)) ∧\n    (1 - PowerSeries.X) * (1 - 2 * PowerSeries.X) * (1 - 3 * PowerSeries.X) * PowerSeries.mk OMA.S_oeis_a253491.aCoeff =\n      PowerSeries.X *\n        (3639 - 16448 * PowerSeries.X + 14189 * PowerSeries.X ^ 2 + 9033 * PowerSeries.X ^ 3 -\n            4467 * PowerSeries.X ^ 4 -\n          342 * PowerSeries.X ^ 5)",
+      "deps": [
+        "OMA.Helpers_a253491.closed",
+        "OMA.Helpers_a253491.gf",
+        "OMA.Helpers_a253491.recurrence"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.rr_lt",
+      "kind": "theorem",
+      "statement": "∀ (k : Fin 68), ∀ k' ∈ OMA.Helpers_a253491.RR.getD ↑k [], k' < 68",
+      "deps": [
+        "OMA.Helpers_a253491.RR"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.sa",
+      "kind": "def",
+      "statement": "ℕ → List ℕ",
+      "deps": [
+        "OMA.Helpers_a253491.SAT"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.sa_eq",
+      "kind": "theorem",
+      "statement": "∀ (x : Fin 243),\n  List.map (fun y => OMA.Helpers_a253491.clsB (↑x) y) (OMA.Helpers_a253491.hl ↑x) = OMA.Helpers_a253491.sa ↑x",
+      "deps": [
+        "OMA.Helpers_a253491.INR",
+        "OMA.Helpers_a253491.clsB",
+        "OMA.Helpers_a253491.dec",
+        "OMA.Helpers_a253491.dih",
+        "OMA.Helpers_a253491.hl",
+        "OMA.Helpers_a253491.horB",
+        "OMA.Helpers_a253491.pairsOK",
+        "OMA.Helpers_a253491.pairs_ok",
+        "OMA.Helpers_a253491.sa",
+        "OMA.Helpers_a253491.schkB",
+        "OMA.Helpers_a253491.schk_all"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.sa_lt",
+      "kind": "theorem",
+      "statement": "∀ (x : Fin 243), ∀ k ∈ OMA.Helpers_a253491.sa ↑x, k < 68",
+      "deps": [
+        "OMA.Helpers_a253491.sa"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.schk0",
+      "kind": "theorem",
+      "statement": "∀ (x : Fin 243), ↑x / 27 = 0 → OMA.Helpers_a253491.schkB ↑x = true",
+      "deps": [
+        "OMA.Helpers_a253491.schkB"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.schk1",
+      "kind": "theorem",
+      "statement": "∀ (x : Fin 243), ↑x / 27 = 1 → OMA.Helpers_a253491.schkB ↑x = true",
+      "deps": [
+        "OMA.Helpers_a253491.schkB"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.schk2",
+      "kind": "theorem",
+      "statement": "∀ (x : Fin 243), ↑x / 27 = 2 → OMA.Helpers_a253491.schkB ↑x = true",
+      "deps": [
+        "OMA.Helpers_a253491.schkB"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.schk3",
+      "kind": "theorem",
+      "statement": "∀ (x : Fin 243), ↑x / 27 = 3 → OMA.Helpers_a253491.schkB ↑x = true",
+      "deps": [
+        "OMA.Helpers_a253491.schkB"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.schk4",
+      "kind": "theorem",
+      "statement": "∀ (x : Fin 243), ↑x / 27 = 4 → OMA.Helpers_a253491.schkB ↑x = true",
+      "deps": [
+        "OMA.Helpers_a253491.schkB"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.schk5",
+      "kind": "theorem",
+      "statement": "∀ (x : Fin 243), ↑x / 27 = 5 → OMA.Helpers_a253491.schkB ↑x = true",
+      "deps": [
+        "OMA.Helpers_a253491.schkB"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.schk6",
+      "kind": "theorem",
+      "statement": "∀ (x : Fin 243), ↑x / 27 = 6 → OMA.Helpers_a253491.schkB ↑x = true",
+      "deps": [
+        "OMA.Helpers_a253491.schkB"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.schk7",
+      "kind": "theorem",
+      "statement": "∀ (x : Fin 243), ↑x / 27 = 7 → OMA.Helpers_a253491.schkB ↑x = true",
+      "deps": [
+        "OMA.Helpers_a253491.schkB"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.schk8",
+      "kind": "theorem",
+      "statement": "∀ (x : Fin 243), ↑x / 27 = 8 → OMA.Helpers_a253491.schkB ↑x = true",
+      "deps": [
+        "OMA.Helpers_a253491.schkB"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.schkB",
+      "kind": "def",
+      "statement": "ℕ → Bool",
+      "deps": [
+        "OMA.Helpers_a253491.dih",
+        "OMA.Helpers_a253491.hl",
+        "OMA.Helpers_a253491.horB",
+        "OMA.Helpers_a253491.pairsOK",
+        "OMA.Helpers_a253491.sa"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.schk_all",
+      "kind": "theorem",
+      "statement": "∀ (x : Fin 243), OMA.Helpers_a253491.schkB ↑x = true",
+      "deps": [
+        "OMA.Helpers_a253491.schk0",
+        "OMA.Helpers_a253491.schk1",
+        "OMA.Helpers_a253491.schk2",
+        "OMA.Helpers_a253491.schk3",
+        "OMA.Helpers_a253491.schk4",
+        "OMA.Helpers_a253491.schk5",
+        "OMA.Helpers_a253491.schk6",
+        "OMA.Helpers_a253491.schk7",
+        "OMA.Helpers_a253491.schk8",
+        "OMA.Helpers_a253491.schkB"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.state",
+      "kind": "theorem",
+      "statement": "∀ (p r : OMA.Helpers_a253491.Row),\n  OMA.Helpers_a253491.INR p r →\n    (∀ (k : Fin 243),\n        OMA.Helpers_a253491.Valid (OMA.Helpers_a253491.Dv p r) r (OMA.Helpers_a253491.dec k) →\n          OMA.Helpers_a253491.INR r (OMA.Helpers_a253491.dec k)) ∧\n      ∀ (f : ℕ → ℤ),\n        (∑ k,\n            if OMA.Helpers_a253491.Valid (OMA.Helpers_a253491.Dv p r) r (OMA.Helpers_a253491.dec k) then\n              f (OMA.Helpers_a253491.cls r (OMA.Helpers_a253491.dec k))\n            else 0) =\n          (List.map f (OMA.Helpers_a253491.RR.getD (OMA.Helpers_a253491.cls p r) [])).sum",
+      "deps": [
+        "OMA.Helpers_a253491.CT",
+        "OMA.Helpers_a253491.CT_lt",
+        "OMA.Helpers_a253491.DLv",
+        "OMA.Helpers_a253491.Dv",
+        "OMA.Helpers_a253491.INR",
+        "OMA.Helpers_a253491.RR",
+        "OMA.Helpers_a253491.Row",
+        "OMA.Helpers_a253491.Valid",
+        "OMA.Helpers_a253491.chkB",
+        "OMA.Helpers_a253491.chk_all",
+        "OMA.Helpers_a253491.cls",
+        "OMA.Helpers_a253491.clsB",
+        "OMA.Helpers_a253491.cls_dec",
+        "OMA.Helpers_a253491.code",
+        "OMA.Helpers_a253491.code_dec",
+        "OMA.Helpers_a253491.dec",
+        "OMA.Helpers_a253491.dec_code",
+        "OMA.Helpers_a253491.didx",
+        "OMA.Helpers_a253491.filt_valid",
+        "OMA.Helpers_a253491.filtc",
+        "OMA.Helpers_a253491.filtc_eq",
+        "OMA.Helpers_a253491.fin_filter_map",
+        "OMA.Helpers_a253491.hl",
+        "OMA.Helpers_a253491.hl_inr",
+        "OMA.Helpers_a253491.horB",
+        "OMA.Helpers_a253491.instDecidableValid",
+        "OMA.Helpers_a253491.okvB",
+        "OMA.Helpers_a253491.sa",
+        "OMA.Helpers_a253491.sa_eq",
+        "OMA.Helpers_a253491.sum_list_ite",
+        "OMA.Helpers_a253491.validB",
+        "OMA.Helpers_a253491.valid_B"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.sum_list_ite",
+      "kind": "theorem",
+      "statement": "∀ {L : List (Fin 243)} (p : Fin 243 → Prop) [inst : DecidablePred p] (g : Fin 243 → ℤ),\n  (List.map (fun k => if p k then g k else 0) L).sum = (List.map g (List.filter (fun k => decide (p k)) L)).sum",
+      "deps": []
+    },
+    {
+      "id": "OMA.Helpers_a253491.sum_row",
+      "kind": "theorem",
+      "statement": "∀ (f : OMA.Helpers_a253491.Row → ℤ), ∑ r, f r = ∑ k, f (OMA.Helpers_a253491.dec k)",
+      "deps": [
+        "OMA.Helpers_a253491.Row",
+        "OMA.Helpers_a253491.dec",
+        "OMA.Helpers_a253491.dec_bij"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.tab_step",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 6) (k : Fin 68),\n  (List.map (fun k' => (OMA.Helpers_a253491.TT.getD ↑t []).getD k' 0) (OMA.Helpers_a253491.RR.getD ↑k [])).sum =\n    (OMA.Helpers_a253491.TT.getD (↑t + 1) []).getD (↑k) 0",
+      "deps": [
+        "OMA.Helpers_a253491.RR",
+        "OMA.Helpers_a253491.TT"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.tab_zero",
+      "kind": "theorem",
+      "statement": "∀ (k : Fin 68), (OMA.Helpers_a253491.TT.getD 0 []).getD (↑k) 0 = 1",
+      "deps": [
+        "OMA.Helpers_a253491.TT"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.validB",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → Bool",
+      "deps": [
+        "OMA.Helpers_a253491.horB",
+        "OMA.Helpers_a253491.okvB"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.valid_B",
+      "kind": "theorem",
+      "statement": "∀ (i : ℕ) (x y : Fin 243),\n  OMA.Helpers_a253491.Valid (OMA.Helpers_a253491.DLv i) (OMA.Helpers_a253491.dec x) (OMA.Helpers_a253491.dec y) ↔\n    OMA.Helpers_a253491.validB i ↑x ↑y = true",
+      "deps": [
+        "OMA.Helpers_a253491.DLN2",
+        "OMA.Helpers_a253491.DLv",
+        "OMA.Helpers_a253491.Dv",
+        "OMA.Helpers_a253491.Dv_dec",
+        "OMA.Helpers_a253491.Hor",
+        "OMA.Helpers_a253491.Okv",
+        "OMA.Helpers_a253491.Valid",
+        "OMA.Helpers_a253491.dec",
+        "OMA.Helpers_a253491.dg",
+        "OMA.Helpers_a253491.ev",
+        "OMA.Helpers_a253491.horB",
+        "OMA.Helpers_a253491.hor_B",
+        "OMA.Helpers_a253491.okvB",
+        "OMA.Helpers_a253491.validB"
+      ]
+    },
+    {
+      "id": "OMA.Helpers_a253491.valid_iff",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (A : Fin (n + 1) → OMA.Helpers_a253491.Row), OMA.S_oeis_a253491.IsValid A ↔ OMA.Helpers_a253491.Gd n A",
+      "deps": [
+        "OMA.Helpers_a253491.Dv",
+        "OMA.Helpers_a253491.Gd",
+        "OMA.Helpers_a253491.Hor",
+        "OMA.Helpers_a253491.Okv",
+        "OMA.Helpers_a253491.Row"
+      ]
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "(∀ n > 6,\n    ↑(OMA.S_oeis_a253491.a n) =\n      6 * ↑(OMA.S_oeis_a253491.a (n - 1)) - 11 * ↑(OMA.S_oeis_a253491.a (n - 2)) +\n        6 * ↑(OMA.S_oeis_a253491.a (n - 3))) ∧\n  (∀ n > 3, OMA.S_oeis_a253491.a n = 2802 + 397 * 2 ^ n + 49 * 3 ^ (n - 1)) ∧\n    (1 - PowerSeries.X) * (1 - 2 * PowerSeries.X) * (1 - 3 * PowerSeries.X) * PowerSeries.mk OMA.S_oeis_a253491.aCoeff =\n      PowerSeries.X *\n        (3639 - 16448 * PowerSeries.X + 14189 * PowerSeries.X ^ 2 + 9033 * PowerSeries.X ^ 3 -\n            4467 * PowerSeries.X ^ 4 -\n          342 * PowerSeries.X ^ 5)",
+      "deps": [
+        "OMA.Helpers_a253491.result"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCommGroup.toAddCancelCommMonoid",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddCommMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.toSubNegMonoid",
+    "AddGroup.toSubtractionMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "BEq",
+    "BEq.beq",
+    "Bool",
+    "Bool.and",
+    "Bool.and_eq_true",
+    "Bool.and_self",
+    "Bool.and_true",
+    "Bool.casesOn",
+    "Bool.decide_eq_true",
+    "Bool.false",
+    "Bool.false_and",
+    "Bool.false_eq_true",
+    "Bool.or",
+    "Bool.or_eq_true",
+    "Bool.true",
+    "Bool.true_and",
+    "Classical.propDecidable",
+    "CommMonoid.toMonoid",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemiring.toSemiring",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "DFunLike.coe",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "Decidable.decide.congr_simp",
+    "DecidablePred",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribMulActionSemiHomClass.toAddMonoidHomClass",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Equiv.subtypeEquivRight",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Fin",
+    "Fin.castSucc",
+    "Fin.cons",
+    "Fin.cons_self_tail",
+    "Fin.cons_zero",
+    "Fin.ext",
+    "Fin.fintype",
+    "Fin.forall_fin_succ",
+    "Fin.instOfNat",
+    "Fin.isEmpty'",
+    "Fin.isLt",
+    "Fin.mk",
+    "Fin.mk.congr_simp",
+    "Fin.succ",
+    "Fin.sum_univ_def",
+    "Fin.tail",
+    "Fin.tail_cons",
+    "Fin.val",
+    "Finset",
+    "Finset.card",
+    "Finset.card_bij'",
+    "Finset.card_eq_sum_card_fiberwise",
+    "Finset.card_eq_zero",
+    "Finset.card_filter",
+    "Finset.coe_filter",
+    "Finset.coe_univ",
+    "Finset.ext",
+    "Finset.filter",
+    "Finset.filter_congr",
+    "Finset.filter_eq_empty_iff",
+    "Finset.filter_filter",
+    "Finset.instEmptyCollection",
+    "Finset.instSetLike",
+    "Finset.mem_filter",
+    "Finset.mem_filter._simp_1",
+    "Finset.mem_univ",
+    "Finset.mem_univ._simp_1",
+    "Finset.mul_sum",
+    "Finset.prod",
+    "Finset.prod_congr",
+    "Finset.prod_const",
+    "Finset.sum",
+    "Finset.sum_add_distrib",
+    "Finset.sum_congr",
+    "Finset.sum_sub_distrib",
+    "Finset.univ",
+    "Fintype",
+    "Fintype.bijective_iff_injective_and_card",
+    "Fintype.card",
+    "Fintype.card_congr",
+    "Fintype.card_fin",
+    "Fintype.card_pi",
+    "Fintype.card_subtype",
+    "Fintype.complete",
+    "Fintype.decidablePiFintype",
+    "Fintype.elems",
+    "Fintype.sum_bijective",
+    "Fintype.sum_unique",
+    "Function.Bijective",
+    "Function.Injective",
+    "Function.comp",
+    "GE.ge",
+    "GT.gt",
+    "GetElem?.getElem?",
+    "HAdd.hAdd",
+    "HDiv.hDiv",
+    "HEq",
+    "HEq.refl",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSub.hSub",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.of_eq",
+    "Iff.trans",
+    "Inhabited.default",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.decLe",
+    "Int.decLt",
+    "Int.emod_def",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddCommMonoid",
+    "Int.instAddCommSemigroup",
+    "Int.instAddGroup",
+    "Int.instAddLeftMono",
+    "Int.instAddMonoid",
+    "Int.instCharZero",
+    "Int.instCommRing",
+    "Int.instCommSemiring",
+    "Int.instConditionallyCompleteLinearOrder",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instLawfulBEq",
+    "Int.instLinearOrder",
+    "Int.instMod",
+    "Int.instMonoid",
+    "Int.instMul",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSemiring",
+    "Int.instSub",
+    "Int.lt_mul_ediv_self_add",
+    "Int.mul_ediv_self_le",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_emod",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "Int.toNat",
+    "IsEmpty",
+    "IsEmpty.forall_iff",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "LE.le",
+    "LT.lt",
+    "LawfulBEq",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.or_not_not_of_not_and",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.lt_of_not_le",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_mul_nonneg",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.and_not_not_of_not_or",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "LinearMap",
+    "LinearMap.instFunLike",
+    "LinearMap.semilinearMapClass",
+    "List",
+    "List.Mem",
+    "List.Mem.casesOn",
+    "List.Mem.head",
+    "List.Mem.tail",
+    "List.Perm",
+    "List.Perm.map",
+    "List.Perm.sum_eq",
+    "List.below",
+    "List.brecOn",
+    "List.brecOn.eq",
+    "List.brecOn.go",
+    "List.casesOn",
+    "List.cons",
+    "List.cons.noConfusion",
+    "List.ctorIdx",
+    "List.decidableBAll",
+    "List.filter",
+    "List.filter_cons_of_neg",
+    "List.filter_cons_of_pos",
+    "List.filter_filter",
+    "List.filter_map",
+    "List.finRange",
+    "List.getD",
+    "List.getD_eq_default",
+    "List.getD_eq_getElem?_getD",
+    "List.instDecidableNilEq",
+    "List.instGetElem?NatLtLength",
+    "List.instMembership",
+    "List.isPerm",
+    "List.isPerm_iff",
+    "List.length",
+    "List.map",
+    "List.map_coe_finRange_eq_range",
+    "List.map_congr_left",
+    "List.map_cons",
+    "List.map_map",
+    "List.map_nil",
+    "List.mem_cons",
+    "List.mem_filter",
+    "List.mem_range",
+    "List.nil",
+    "List.not_mem_nil",
+    "List.range",
+    "List.rec",
+    "List.sum",
+    "Mathlib.Meta.NormNum.IsInt.neg_to_eq",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.raw_refl",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit0",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit1",
+    "Mathlib.Meta.NormNum.IsNatPowT.run",
+    "Mathlib.Meta.NormNum.IsNatPowT.trans",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.instAtLeastTwo",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isInt_sub",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_eq_false",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_le_false",
+    "Mathlib.Meta.NormNum.isNat_le_true",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_natSub",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.NormNum.isNat_pow",
+    "Mathlib.Tactic.IntervalCases.of_lt_right",
+    "Mathlib.Tactic.LinearCombination.eq_of_eq",
+    "Mathlib.Tactic.LinearCombination.eq_rearrange",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat",
+    "Mathlib.Tactic.Ring.Common.pow_prod_atom",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Membership.mem",
+    "Module.toDistribMulAction",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toZero",
+    "MvPowerSeries.instAddCommMonoid",
+    "MvPowerSeries.instAddGroup",
+    "MvPowerSeries.instAddMonoidWithOne",
+    "MvPowerSeries.instCommRing",
+    "MvPowerSeries.instCommSemiring",
+    "MvPowerSeries.instModule",
+    "MvPowerSeries.instMul",
+    "MvPowerSeries.instOne",
+    "MvPowerSeries.instSemiring",
+    "NPow.toPow",
+    "Nat",
+    "Nat.below",
+    "Nat.ble",
+    "Nat.ble_eq",
+    "Nat.brecOn",
+    "Nat.casesAuxOn",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.cast_add._simp_1",
+    "Nat.cast_inj._simp_1",
+    "Nat.cast_ite",
+    "Nat.cast_mul._simp_1",
+    "Nat.cast_one",
+    "Nat.cast_pow",
+    "Nat.cast_pow._simp_1",
+    "Nat.cast_sum",
+    "Nat.cast_zero",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableForallFin",
+    "Nat.div_one",
+    "Nat.eq_of_beq_eq_true",
+    "Nat.ge_of_not_lt",
+    "Nat.hasNotBit",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCharZero",
+    "Nat.instCommMonoid",
+    "Nat.instCommSemiring",
+    "Nat.instDiv",
+    "Nat.instLawfulBEq",
+    "Nat.instLinearOrder",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instNeZeroSucc",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.land",
+    "Nat.le_of_lt",
+    "Nat.le_of_not_lt",
+    "Nat.le_refl",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_ge",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.mod_lt",
+    "Nat.mod_succ",
+    "Nat.ne_of_beq_eq_false",
+    "Nat.one_mod",
+    "Nat.pow",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.shiftRight",
+    "Nat.strong_induction_on",
+    "Nat.succ",
+    "Nat.zero",
+    "Nat.zero_le",
+    "Ne",
+    "NeZero",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toAddCommMonoid",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "Not",
+    "OMA.S_oeis_a253491.IsValid",
+    "OMA.S_oeis_a253491.IsValid._proof_3",
+    "OMA.S_oeis_a253491.IsValid._proof_4",
+    "OMA.S_oeis_a253491.a",
+    "OMA.S_oeis_a253491.aCoeff",
+    "OMA.S_oeis_a253491.subblockDiff",
+    "OfNat.ofNat",
+    "One.toOfNat1",
+    "Option.getD",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "PProd",
+    "PUnit",
+    "PartialOrder.toPreorder",
+    "Pi.instFintype",
+    "Pi.uniqueOfIsEmpty",
+    "PowerSeries",
+    "PowerSeries.C",
+    "PowerSeries.X",
+    "PowerSeries.coeff",
+    "PowerSeries.coeff_C",
+    "PowerSeries.coeff_C_mul",
+    "PowerSeries.coeff_mk",
+    "PowerSeries.coeff_mul_X_pow'",
+    "PowerSeries.ext",
+    "PowerSeries.mk",
+    "Preorder.toLE",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "RingHom",
+    "RingHom.id",
+    "RingHom.instFunLike",
+    "RingHom.instRingHomClass",
+    "SemilinearMapClass.distribMulActionSemiHomClass",
+    "SemilinearMapClass.toAddHomClass",
+    "Semiring",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toModule",
+    "Semiring.toMonoid",
+    "Semiring.toNonAssocSemiring",
+    "Set",
+    "Set.MapsTo",
+    "Set.mapsTo_univ._simp_1",
+    "Set.ofPred",
+    "Set.univ",
+    "SetLike.coe",
+    "SetLike.instMembership",
+    "StarOrderedRing.toIsOrderedRing",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubtractionCommMonoid.toAddCommMonoid",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Subtype",
+    "Subtype.fintype",
+    "True",
+    "True.intro",
+    "Unique.instInhabited",
+    "Unit",
+    "Unit.unit",
+    "Zero.ofOfNat0",
+    "Zero.toOfNat0",
+    "absurd",
+    "addRightReflectLE_of_addLeftReflectLE",
+    "add_zero",
+    "and_congr_right",
+    "and_true",
+    "beq_iff_eq",
+    "bne",
+    "bne_iff_ne",
+    "cast",
+    "congr",
+    "congrArg",
+    "congrFun",
+    "congrFun'",
+    "contravariant_lt_of_covariant_le",
+    "decide_eq_true_eq",
+    "decide_false",
+    "decide_true",
+    "dite",
+    "eq_false",
+    "eq_of_heq",
+    "eq_self",
+    "eq_true",
+    "forall_congr",
+    "forall_prop_decidable",
+    "funext",
+    "id",
+    "if_false",
+    "if_neg",
+    "if_pos",
+    "if_true",
+    "iff_self",
+    "inferInstance",
+    "instAddNat",
+    "instBEqOfDecidableEq",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqFin",
+    "instDecidableEqList",
+    "instDecidableEqNat",
+    "instDecidableFalse",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDecidableTrue",
+    "instDistribOfSemiring",
+    "instHAdd",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSub",
+    "instIsRightCancelAddOfAddRightReflectLE",
+    "instLENat",
+    "instLTNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instNatCastInt",
+    "instNeZeroNatHAdd_1",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instSubNat",
+    "ite",
+    "ite.congr_simp",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "le_antisymm",
+    "le_of_le_of_eq",
+    "le_rfl",
+    "map_add",
+    "map_ofNat",
+    "map_sub",
+    "noConfusion_of_Nat",
+    "not_false_eq_true",
+    "of_decide_eq_false",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "pow_one",
+    "pow_zero",
+    "propext",
+    "rfl",
+    "sub_self",
+    "trivial",
+    "true_and",
+    "zero_add"
+  ]
+}
