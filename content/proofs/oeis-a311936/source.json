@@ -1,0 +1,28 @@
+{
+  "id": "oeis-a311936",
+  "upstream": {
+    "repo": "lefttosolve2/open-math-agents",
+    "commit": "c4fdeb32684f9319d290ba5ad1c37abbd9051758"
+  },
+  "proofPath": "proofs/oeis-a311936.lean",
+  "statementPath": "statements/oeis-a311936.lean",
+  "verdict": {
+    "status": "confirmed",
+    "pr": 43100,
+    "reviewed": "2026-12-15",
+    "evidence": [
+      "https://oeis.org/A311936",
+      "https://oeis.org/A250120/a250120.html",
+      "https://github.com/zenorogue/tes-catalog"
+    ],
+    "note": "The open claim in A311936 is the pair of conjectures from Chai Wah Wu (Sep 24 2020): the stated rational g.f. and the linear recurrence for n > 23 for the coordination sequence Gal.6.300.2 (vertex type 2 of tiling 300 in Galebach's list of 6-uniform tilings). The Lean statement encodes the tiling as a periodic graph with 17 vertex classes per translation cell (taken from the Ctrnact-Kopczynski tes-catalog), defines a(n) as the number of vertices at SimpleGraph.dist n from v0 = (0, 0, 0), and states both conjectures exactly: the g.f. as a product identity of formal power series over Q with the entry's numerator and denominator, and the recurrence over Z with the same coefficients and the same range n > 23 (I checked both against the entry text with sympy). Checked against Galebach's table (A250120 link): BFS from every vertex class of the Lean graph reproduces exactly the six sequences Gal.6.300.1-6 listed for this tiling (each one occurs, 50 terms each, with the right vertex degrees), and v0 gives Gal.6.300.2 and all 50 listed terms of the entry; BFS to n = 300 also satisfies the g.f. and the recurrence. The proof certifies the graph distance from v0 on the whole infinite graph by a finite certificate (explicit periodic distance formula with local consistency checks) verified by kernel decide, then counts the spheres and derives the g.f.; no axioms or sorry. Coordination sequences of periodic graphs are known to be rational in general (Nakamura, Sakamoto, Mase, Nakagawa, Acta Cryst. A 77, 2021), but that does not give this g.f.; this is a finite-certificate argument, hence routine. Searched: the OEIS entry (still marked conjecture), LeanOpenProblems-results, OEIS Open (arXiv:2608.11941), GitHub code search (trureturing, formal-conjectures, thatnealpatel/proofs, blakestone-x/math and the other listed repositories) and this site's issues (only a community confirmation). No earlier proof found as of this review; corrections welcome."
+  },
+  "license": "Apache-2.0",
+  "fields": [
+    "Combinatorics"
+  ],
+  "attention": {
+    "fame": 8,
+    "source": "OEIS conjectures (not formalized)"
+  }
+}
