@@ -1,0 +1,89 @@
+{
+  "proofId": "oeis-a006351",
+  "declarationsSha": "2adec67fb1ecb10cff7cbae41e4c31c6a3aae2e9c7f7be16517debe7abd1ae15",
+  "nodes": [
+    {
+      "id": "main",
+      "kind": "theorem",
+      "title": "Two array columns count the same series-parallel networks",
+      "statement": "For every $n>1$, the number $a(n)$ of series-parallel networks with $n$ labeled edges equals both $A379459(n-2,0)$ and $A379460(n-1,0)$. The two shifts arise because the first array starts one iteration later than the second.",
+      "decls": [
+        "Kurkov.solution_body",
+        "OMA.solution"
+      ]
+    },
+    {
+      "id": "egf",
+      "kind": "lemma",
+      "title": "The counting recurrence becomes a differential equation",
+      "statement": "Work in rational formal power series. The exponential generating function $A$ has zero constant term and derivative with coefficient $a(n+1)/n!$ at degree $n$. Dividing the binomial recurrence by factorials converts the convolution into multiplication, giving $A'=1+A+AA'$.",
+      "decls": [
+        "Kurkov.PS",
+        "Kurkov.egf",
+        "Kurkov.egf_zero",
+        "Kurkov.coeff_egf_derivative",
+        "Kurkov.choose_scaled",
+        "Kurkov.egf_differential_equation"
+      ]
+    },
+    {
+      "id": "kernel",
+      "kind": "lemma",
+      "title": "Solve for the derivative using a geometric series",
+      "statement": "The initial difference series $(1-X)C_0$ equals one. The series $K$ satisfies $(1-X)K=1+X$. In terms of the initial row $C_0$ of A379460, this reads $K=1+2XC_0$. The counting equation becomes $A'=K(A)$.",
+      "decls": [
+        "Kurkov.rowsC",
+        "Kurkov.kernel",
+        "Kurkov.kernel_expanded",
+        "Kurkov.kernel_mul_one_sub_X",
+        "Kurkov.egf_ode",
+        "Kurkov.differences",
+        "Kurkov.differences_zero"
+      ]
+    },
+    {
+      "id": "iteration",
+      "kind": "lemma",
+      "title": "A single iteration computes all higher derivatives",
+      "statement": "Start with $T_0=1$ and put $T_{n+1}=(gT_n)'$. Whenever $A$ has zero constant term and $A'=g(A)$, the chain rule gives $A^{(n+1)}=(gT_n)(A)$.",
+      "decls": [
+        "Kurkov.transport",
+        "Kurkov.jets_eq"
+      ]
+    },
+    {
+      "id": "constant",
+      "kind": "lemma",
+      "title": "The constant term recovers the network count",
+      "statement": "Substitution of $A$ preserves constant terms because $A(0)=0$. Since $K(0)=1$, the derivative formula with $g=K$ gives $T_n(0)=a(n+1)$.",
+      "decls": [
+        "Kurkov.subst_constant",
+        "Kurkov.row_value"
+      ]
+    },
+    {
+      "id": "first-array",
+      "kind": "lemma",
+      "title": "The rows of A379459 start at the first iterate",
+      "statement": "For a row series $B_n$ of A379459, multiplying by $K$ adds twice the sum of all lower coefficients to each coefficient. The array recurrence then gives $B_{n+1}=(KB_n)'$. Since $B_0=T_1$, induction yields $B_n=T_{n+1}$.",
+      "decls": [
+        "Kurkov.rowsB",
+        "Kurkov.kernel_rowsB_coeff",
+        "Kurkov.rowsB_step",
+        "Kurkov.rowsB_zero",
+        "Kurkov.rowsB_transport"
+      ]
+    },
+    {
+      "id": "second-array",
+      "kind": "lemma",
+      "title": "Taking adjacent differences aligns A379460 with the iteration",
+      "statement": "For the row series $C_n$ of A379460 put $D_n=(1-X)C_n$. Then $D_0=1$, $KD_n=(1+X)C_n$, and the next difference series is the derivative of $(1+X)C_n$. Thus $D_n=T_n$, and taking differences leaves the first entry unchanged.",
+      "decls": [
+        "Kurkov.differences_step",
+        "Kurkov.kernel_mul_differences",
+        "Kurkov.differences_transport"
+      ]
+    }
+  ]
+}
