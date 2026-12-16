@@ -1,0 +1,5047 @@
+{
+  "proofId": "oeis-a076043",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "A76043.Accurate",
+      "kind": "def",
+      "statement": "ℝ → ℕ → ℕ → ℕ → Prop",
+      "deps": [
+        "A76043.degree",
+        "A76043.dens",
+        "A76043.ground"
+      ]
+    },
+    {
+      "id": "A76043.Accurate.compare",
+      "kind": "theorem",
+      "statement": "∀ {e : ℝ} {N H P : ℕ},\n  A76043.Accurate e N H P →\n    0 < e →\n      0 < N →\n        N ≤ H →\n          ∀ (a : ℕ → ℕ),\n            A76043.weight (A76043.seen a N) (A76043.lost a H) - A76043.weight (A76043.lost a N) (A76043.seen a H) ≤\n              (A76043.ratio a P N - A76043.ratio a P H + 2 * e) * (↑N ^ 2 * ↑H ^ 2)",
+      "deps": [
+        "A76043.Accurate",
+        "A76043.Accurate.sum_est",
+        "A76043.Hit",
+        "A76043.dens",
+        "A76043.ground",
+        "A76043.ground_mono",
+        "A76043.lost",
+        "A76043.ratio",
+        "A76043.ratio_mass",
+        "A76043.seen",
+        "A76043.weight",
+        "A76043.weight_split",
+        "A76043.weight_symm"
+      ]
+    },
+    {
+      "id": "A76043.Accurate.greedy_upper",
+      "kind": "theorem",
+      "statement": "∀ {a : ℕ → ℕ} {e : ℝ} {N H P : ℕ},\n  A76043.Accurate e N H P →\n    OMA.S_oeis_a076043.IsGreedy a →\n      e ≤ 1 → 0 < N → N ≤ H → A76043.weight (A76043.lost a N) (A76043.seen a H) ≤ 2 * ↑N ^ 4",
+      "deps": [
+        "A76043.Accurate",
+        "A76043.Hit",
+        "A76043.blocked",
+        "A76043.blocked_le",
+        "A76043.cnt",
+        "A76043.degree",
+        "A76043.dens",
+        "A76043.dens_le",
+        "A76043.edge",
+        "A76043.edge_nn",
+        "A76043.follow",
+        "A76043.greedy_cut",
+        "A76043.ground",
+        "A76043.lost",
+        "A76043.mem_seen",
+        "A76043.seen",
+        "A76043.seen_le",
+        "A76043.weight"
+      ]
+    },
+    {
+      "id": "A76043.Accurate.sum_est",
+      "kind": "theorem",
+      "statement": "∀ {e : ℝ} {N H P : ℕ},\n  A76043.Accurate e N H P →\n    0 < e →\n      ∀ {s : Finset ℕ},\n        s ⊆ A76043.ground H →\n          ∀ {r : ℕ},\n            0 < r →\n              r ≤ H → |A76043.weight s (A76043.ground r) - (∑ x ∈ s, A76043.dens P x) * ↑r ^ 2| ≤ e * (↑N ^ 2 * ↑H ^ 2)",
+      "deps": [
+        "A76043.Accurate",
+        "A76043.cnt",
+        "A76043.cnt_mono",
+        "A76043.degree",
+        "A76043.dens",
+        "A76043.ground",
+        "A76043.ground_size",
+        "A76043.weight"
+      ]
+    },
+    {
+      "id": "A76043.Arc",
+      "kind": "other",
+      "statement": "ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Prop",
+      "deps": [
+        "A76043.Arc.mk"
+      ]
+    },
+    {
+      "id": "A76043.Arc.lb",
+      "kind": "theorem",
+      "statement": "∀ {C N K P h a b r s : ℕ}, A76043.Arc C N K P h a b r s → 1 < A76043.frame a h r",
+      "deps": [
+        "A76043.Arc",
+        "A76043.frame"
+      ]
+    },
+    {
+      "id": "A76043.Arc.left",
+      "kind": "theorem",
+      "statement": "∀ {C N K P h a b r s : ℕ}, A76043.Arc C N K P h a b r s → A76043.Leg C (K * N) a r",
+      "deps": [
+        "A76043.Arc",
+        "A76043.Leg"
+      ]
+    },
+    {
+      "id": "A76043.Arc.mk",
+      "kind": "other",
+      "statement": "∀ {C N K P h a b r s : ℕ},\n  A76043.Leg C (K * N) a r →\n    A76043.Leg C (K * N) b s →\n      A76043.frame a h r = A76043.frame b (h + 1) s →\n        1 < A76043.frame a h r →\n          A76043.frame a h r ≤ N ^ 2 →\n            (∀ p ∈ P.primesLE, A76043.Smooth a b p r s (A76043.frame a h r)) → A76043.Arc C N K P h a b r s",
+      "deps": [
+        "A76043.Arc",
+        "A76043.Leg",
+        "A76043.Smooth",
+        "A76043.frame"
+      ]
+    },
+    {
+      "id": "A76043.Arc.right",
+      "kind": "theorem",
+      "statement": "∀ {C N K P h a b r s : ℕ}, A76043.Arc C N K P h a b r s → A76043.Leg C (K * N) b s",
+      "deps": [
+        "A76043.Arc",
+        "A76043.Leg"
+      ]
+    },
+    {
+      "id": "A76043.Arc.same",
+      "kind": "theorem",
+      "statement": "∀ {C N K P h a b r s : ℕ}, A76043.Arc C N K P h a b r s → A76043.frame a h r = A76043.frame b (h + 1) s",
+      "deps": [
+        "A76043.Arc",
+        "A76043.frame"
+      ]
+    },
+    {
+      "id": "A76043.Arc.small",
+      "kind": "theorem",
+      "statement": "∀ {C N K P h a b r s : ℕ}, A76043.Arc C N K P h a b r s → ∀ p ∈ P.primesLE, A76043.Smooth a b p r s (A76043.frame a h r)",
+      "deps": [
+        "A76043.Arc",
+        "A76043.Smooth",
+        "A76043.frame"
+      ]
+    },
+    {
+      "id": "A76043.Arc.ub",
+      "kind": "theorem",
+      "statement": "∀ {C N K P h a b r s : ℕ}, A76043.Arc C N K P h a b r s → A76043.frame a h r ≤ N ^ 2",
+      "deps": [
+        "A76043.Arc",
+        "A76043.frame"
+      ]
+    },
+    {
+      "id": "A76043.Balanced",
+      "kind": "def",
+      "statement": "A76043.Tile → Prop",
+      "deps": [
+        "A76043.Duo",
+        "A76043.Tile",
+        "A76043.gap"
+      ]
+    },
+    {
+      "id": "A76043.Duo",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "A76043.GoodTile",
+      "kind": "other",
+      "statement": "ℕ → ℕ → ℕ → A76043.Tile → Prop",
+      "deps": [
+        "A76043.GoodTile.mk",
+        "A76043.Tile"
+      ]
+    },
+    {
+      "id": "A76043.GoodTile.X",
+      "kind": "theorem",
+      "statement": "∀ {U V T : ℕ} {p : A76043.Tile}, A76043.GoodTile U V T p → 0 < A76043.tot p.1 ∧ A76043.tot p.1 ≤ 4 * U",
+      "deps": [
+        "A76043.Duo",
+        "A76043.GoodTile",
+        "A76043.Tile",
+        "A76043.tot"
+      ]
+    },
+    {
+      "id": "A76043.GoodTile.Z",
+      "kind": "theorem",
+      "statement": "∀ {U V T : ℕ} {p : A76043.Tile}, A76043.GoodTile U V T p → 0 < A76043.tot p.2.2 ∧ A76043.tot p.2.2 ≤ 4 * T",
+      "deps": [
+        "A76043.Duo",
+        "A76043.GoodTile",
+        "A76043.Tile",
+        "A76043.tot"
+      ]
+    },
+    {
+      "id": "A76043.GoodTile.bal",
+      "kind": "theorem",
+      "statement": "∀ {U V T : ℕ} {p : A76043.Tile}, A76043.GoodTile U V T p → A76043.Balanced p",
+      "deps": [
+        "A76043.Balanced",
+        "A76043.GoodTile",
+        "A76043.Tile"
+      ]
+    },
+    {
+      "id": "A76043.GoodTile.d",
+      "kind": "theorem",
+      "statement": "∀ {U V T : ℕ} {p : A76043.Tile},\n  A76043.GoodTile U V T p → 0 < A76043.dif p.2.2 ∧ T * A76043.dif p.2.2 ≤ 3 * V * A76043.dif p.2.1",
+      "deps": [
+        "A76043.Duo",
+        "A76043.GoodTile",
+        "A76043.Tile",
+        "A76043.dif"
+      ]
+    },
+    {
+      "id": "A76043.GoodTile.h",
+      "kind": "theorem",
+      "statement": "∀ {U V T : ℕ} {p : A76043.Tile}, A76043.GoodTile U V T p → A76043.dif p.1 ≤ U",
+      "deps": [
+        "A76043.Duo",
+        "A76043.GoodTile",
+        "A76043.Tile",
+        "A76043.dif"
+      ]
+    },
+    {
+      "id": "A76043.GoodTile.j",
+      "kind": "theorem",
+      "statement": "∀ {U V T : ℕ} {p : A76043.Tile}, A76043.GoodTile U V T p → 0 < A76043.dif p.2.1 ∧ A76043.dif p.2.1 ≤ V",
+      "deps": [
+        "A76043.Duo",
+        "A76043.GoodTile",
+        "A76043.Tile",
+        "A76043.dif"
+      ]
+    },
+    {
+      "id": "A76043.GoodTile.mk",
+      "kind": "other",
+      "statement": "∀ {U V T : ℕ} {p : A76043.Tile},\n  A76043.Balanced p →\n    0 < A76043.tot p.1 ∧ A76043.tot p.1 ≤ 4 * U →\n      0 < A76043.tot p.2.2 ∧ A76043.tot p.2.2 ≤ 4 * T →\n        A76043.dif p.1 ≤ U →\n          0 < A76043.dif p.2.1 ∧ A76043.dif p.2.1 ≤ V →\n            0 < A76043.dif p.2.2 ∧ T * A76043.dif p.2.2 ≤ 3 * V * A76043.dif p.2.1 → A76043.GoodTile U V T p",
+      "deps": [
+        "A76043.Balanced",
+        "A76043.Duo",
+        "A76043.GoodTile",
+        "A76043.Tile",
+        "A76043.dif",
+        "A76043.tot"
+      ]
+    },
+    {
+      "id": "A76043.Hit",
+      "kind": "def",
+      "statement": "(ℕ → ℕ) → ℕ → Prop",
+      "deps": []
+    },
+    {
+      "id": "A76043.InBox",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → A76043.Triple → Prop",
+      "deps": [
+        "A76043.Triple"
+      ]
+    },
+    {
+      "id": "A76043.Leg",
+      "kind": "other",
+      "statement": "ℕ → ℕ → ℕ → ℕ → Prop",
+      "deps": [
+        "A76043.Leg.mk"
+      ]
+    },
+    {
+      "id": "A76043.Leg.bound",
+      "kind": "theorem",
+      "statement": "∀ {C H a r : ℕ}, A76043.Leg C H a r → r ^ 2 - a ≤ H ^ 2",
+      "deps": [
+        "A76043.Leg",
+        "A76043.Leg.high"
+      ]
+    },
+    {
+      "id": "A76043.Leg.high",
+      "kind": "theorem",
+      "statement": "∀ {C H a r : ℕ}, A76043.Leg C H a r → r ≤ H",
+      "deps": [
+        "A76043.Leg"
+      ]
+    },
+    {
+      "id": "A76043.Leg.inner",
+      "kind": "theorem",
+      "statement": "∀ {C H a r : ℕ}, A76043.Leg C H a r → ∀ (d : ℕ), A76043.frame a d r + (r ^ 2 - a) = (r + d) ^ 2",
+      "deps": [
+        "A76043.Leg",
+        "A76043.Leg.outer",
+        "A76043.frame"
+      ]
+    },
+    {
+      "id": "A76043.Leg.low",
+      "kind": "theorem",
+      "statement": "∀ {C H a r : ℕ}, A76043.Leg C H a r → H ≤ 12 * C * r",
+      "deps": [
+        "A76043.Leg"
+      ]
+    },
+    {
+      "id": "A76043.Leg.mk",
+      "kind": "other",
+      "statement": "∀ {C H a r : ℕ}, 0 < r → H ≤ 12 * C * r → r ≤ H → 1 < r ^ 2 - a → A76043.Leg C H a r",
+      "deps": [
+        "A76043.Leg"
+      ]
+    },
+    {
+      "id": "A76043.Leg.outer",
+      "kind": "theorem",
+      "statement": "∀ {C H a r : ℕ}, A76043.Leg C H a r → a + (r ^ 2 - a) = r ^ 2",
+      "deps": [
+        "A76043.Leg",
+        "A76043.Leg.valid"
+      ]
+    },
+    {
+      "id": "A76043.Leg.pos",
+      "kind": "theorem",
+      "statement": "∀ {C H a r : ℕ}, A76043.Leg C H a r → 0 < r",
+      "deps": [
+        "A76043.Leg"
+      ]
+    },
+    {
+      "id": "A76043.Leg.valid",
+      "kind": "theorem",
+      "statement": "∀ {C H a r : ℕ}, A76043.Leg C H a r → 1 < r ^ 2 - a",
+      "deps": [
+        "A76043.Leg"
+      ]
+    },
+    {
+      "id": "A76043.Packed",
+      "kind": "def",
+      "statement": "{α : Type} → (ℕ → ℕ) → ℕ → ℕ → ℝ → Finset α → (α → ℕ) → Prop",
+      "deps": [
+        "A76043.cnt",
+        "A76043.ground",
+        "A76043.seen"
+      ]
+    },
+    {
+      "id": "A76043.Quad",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "A76043.Record",
+      "kind": "def",
+      "statement": "(ℕ → ℕ) → ℕ → Prop",
+      "deps": [
+        "A76043.cnt",
+        "A76043.seen"
+      ]
+    },
+    {
+      "id": "A76043.Rich",
+      "kind": "def",
+      "statement": "ℕ → Prop",
+      "deps": [
+        "A76043.choices",
+        "A76043.cnt"
+      ]
+    },
+    {
+      "id": "A76043.Route",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "A76043.Separated",
+      "kind": "other",
+      "statement": "(ℕ → ℕ) → ℕ → ℕ → Finset ℕ → Finset ℕ → Prop",
+      "deps": [
+        "A76043.Separated.mk"
+      ]
+    },
+    {
+      "id": "A76043.Separated.cs",
+      "kind": "theorem",
+      "statement": "∀ {a : ℕ → ℕ} {N C : ℕ} {s t : Finset ℕ}, A76043.Separated a N C s t → ↑N ^ 2 / ↑C ≤ A76043.cnt s",
+      "deps": [
+        "A76043.Separated",
+        "A76043.cnt"
+      ]
+    },
+    {
+      "id": "A76043.Separated.ct",
+      "kind": "theorem",
+      "statement": "∀ {a : ℕ → ℕ} {N C : ℕ} {s t : Finset ℕ}, A76043.Separated a N C s t → ↑N ^ 2 / ↑C ≤ A76043.cnt t",
+      "deps": [
+        "A76043.Separated",
+        "A76043.cnt"
+      ]
+    },
+    {
+      "id": "A76043.Separated.left",
+      "kind": "theorem",
+      "statement": "∀ {a : ℕ → ℕ} {N C : ℕ} {s t : Finset ℕ},\n  A76043.Separated a N C s t → ∀ x ∈ s, x ∈ A76043.ground N ∧ x % 2 = 1 ∧ C * x + 2 * N ^ 2 ≤ C * N ^ 2",
+      "deps": [
+        "A76043.Separated",
+        "A76043.ground"
+      ]
+    },
+    {
+      "id": "A76043.Separated.mk",
+      "kind": "other",
+      "statement": "∀ {a : ℕ → ℕ} {N C : ℕ} {s t : Finset ℕ},\n  ↑N ^ 2 / ↑C ≤ A76043.cnt s →\n    ↑N ^ 2 / ↑C ≤ A76043.cnt t →\n      (∀ x ∈ s, x ∈ A76043.ground N ∧ x % 2 = 1 ∧ C * x + 2 * N ^ 2 ≤ C * N ^ 2) →\n        (∀ y ∈ t, y ∈ A76043.ground N ∧ y % 2 = 0 ∧ C * y + 2 * N ^ 2 ≤ C * N ^ 2) →\n          (∀ x ∈ s, ∀ y ∈ t, A76043.Hit a x ↔ ¬A76043.Hit a y) → A76043.Separated a N C s t",
+      "deps": [
+        "A76043.Hit",
+        "A76043.Separated",
+        "A76043.cnt",
+        "A76043.ground"
+      ]
+    },
+    {
+      "id": "A76043.Separated.opp",
+      "kind": "theorem",
+      "statement": "∀ {a : ℕ → ℕ} {N C : ℕ} {s t : Finset ℕ},\n  A76043.Separated a N C s t → ∀ x ∈ s, ∀ y ∈ t, A76043.Hit a x ↔ ¬A76043.Hit a y",
+      "deps": [
+        "A76043.Hit",
+        "A76043.Separated"
+      ]
+    },
+    {
+      "id": "A76043.Separated.right",
+      "kind": "theorem",
+      "statement": "∀ {a : ℕ → ℕ} {N C : ℕ} {s t : Finset ℕ},\n  A76043.Separated a N C s t → ∀ y ∈ t, y ∈ A76043.ground N ∧ y % 2 = 0 ∧ C * y + 2 * N ^ 2 ≤ C * N ^ 2",
+      "deps": [
+        "A76043.Separated",
+        "A76043.ground"
+      ]
+    },
+    {
+      "id": "A76043.Setup",
+      "kind": "other",
+      "statement": "ℕ → ℕ → ℕ → ℕ → ℕ → Prop",
+      "deps": [
+        "A76043.Setup.mk"
+      ]
+    },
+    {
+      "id": "A76043.Setup.base",
+      "kind": "theorem",
+      "statement": "∀ {C N K P h a b : ℕ},\n  A76043.Setup C N K P h →\n    C * a + 2 * N ^ 2 ≤ C * N ^ 2 →\n      C * b + 2 * N ^ 2 ≤ C * N ^ 2 →\n        a % 2 = 1 →\n          b % 2 = 0 →\n            ∃ r s z,\n              z = A76043.frame a h r ∧\n                z = A76043.frame b (h + 1) s ∧\n                  z + (18 + 9 * A76043.runs C K) * A76043.stride h ≤ N ^ 2 ∧ C * N ^ 2 ≤ C * z + N ^ 2",
+      "deps": [
+        "A76043.Setup",
+        "A76043.Setup.c",
+        "A76043.Setup.hpos",
+        "A76043.Setup.hres",
+        "A76043.Setup.hsq",
+        "A76043.Setup.margin",
+        "A76043.Setup.p",
+        "A76043.aligned",
+        "A76043.frame",
+        "A76043.near_top",
+        "A76043.runs",
+        "A76043.stride"
+      ]
+    },
+    {
+      "id": "A76043.Setup.c",
+      "kind": "theorem",
+      "statement": "∀ {C N K P h : ℕ}, A76043.Setup C N K P h → 0 < C",
+      "deps": [
+        "A76043.Setup"
+      ]
+    },
+    {
+      "id": "A76043.Setup.hhigh",
+      "kind": "theorem",
+      "statement": "∀ {C N K P h : ℕ}, A76043.Setup C N K P h → K * (h + 1) ≤ 3 * N",
+      "deps": [
+        "A76043.Setup"
+      ]
+    },
+    {
+      "id": "A76043.Setup.hlow",
+      "kind": "theorem",
+      "statement": "∀ {C N K P h : ℕ}, A76043.Setup C N K P h → N ≤ K * h",
+      "deps": [
+        "A76043.Setup"
+      ]
+    },
+    {
+      "id": "A76043.Setup.hpos",
+      "kind": "theorem",
+      "statement": "∀ {C N K P h : ℕ}, A76043.Setup C N K P h → 0 < h",
+      "deps": [
+        "A76043.Setup"
+      ]
+    },
+    {
+      "id": "A76043.Setup.hres",
+      "kind": "theorem",
+      "statement": "∀ {C N K P h : ℕ}, A76043.Setup C N K P h → h ≡ 1 [MOD P.factorial]",
+      "deps": [
+        "A76043.Setup"
+      ]
+    },
+    {
+      "id": "A76043.Setup.hsq",
+      "kind": "theorem",
+      "statement": "∀ {C N K P h : ℕ}, A76043.Setup C N K P h → ∀ {u : ℕ}, u ≤ h + 1 → 2 * C * u ^ 2 ≤ N ^ 2",
+      "deps": [
+        "A76043.Setup",
+        "A76043.Setup.hpos",
+        "A76043.Setup.margin",
+        "A76043.runs",
+        "A76043.stride"
+      ]
+    },
+    {
+      "id": "A76043.Setup.k",
+      "kind": "theorem",
+      "statement": "∀ {C N K P h : ℕ}, A76043.Setup C N K P h → 100 * C ≤ K",
+      "deps": [
+        "A76043.Setup"
+      ]
+    },
+    {
+      "id": "A76043.Setup.leg",
+      "kind": "theorem",
+      "statement": "∀ {C N K P h a r z : ℕ},\n  A76043.Setup C N K P h →\n    ∀ {d : ℕ},\n      h ≤ d →\n        d ≤ h + 1 →\n          C * a + 2 * N ^ 2 ≤ C * N ^ 2 →\n            a ≤ N ^ 2 → C * N ^ 2 ≤ C * z + N ^ 2 → z ≤ N ^ 2 → z = A76043.frame a d r → A76043.Leg C (K * N) a r",
+      "deps": [
+        "A76043.Leg",
+        "A76043.Leg.mk",
+        "A76043.Setup",
+        "A76043.Setup.c",
+        "A76043.Setup.hhigh",
+        "A76043.Setup.hlow",
+        "A76043.Setup.hsq",
+        "A76043.Setup.k",
+        "A76043.Setup.n",
+        "A76043.frame"
+      ]
+    },
+    {
+      "id": "A76043.Setup.len",
+      "kind": "theorem",
+      "statement": "∀ {C N K P h : ℕ}, A76043.Setup C N K P h → 40 * (P + 1) ≤ A76043.runs C K",
+      "deps": [
+        "A76043.Setup",
+        "A76043.runs"
+      ]
+    },
+    {
+      "id": "A76043.Setup.margin",
+      "kind": "theorem",
+      "statement": "∀ {C N K P h : ℕ}, A76043.Setup C N K P h → C * ((20 + 9 * A76043.runs C K) * A76043.stride h) ≤ N ^ 2",
+      "deps": [
+        "A76043.Setup",
+        "A76043.Setup.c",
+        "A76043.Setup.hhigh",
+        "A76043.Setup.k",
+        "A76043.Setup.len",
+        "A76043.Setup.n",
+        "A76043.runs",
+        "A76043.stride"
+      ]
+    },
+    {
+      "id": "A76043.Setup.mk",
+      "kind": "other",
+      "statement": "∀ {C N K P h : ℕ},\n  0 < C →\n    0 < N →\n      100 * C ≤ K →\n        3 ≤ P →\n          0 < h →\n            N ≤ K * h →\n              K * (h + 1) ≤ 3 * N → h ≡ 1 [MOD P.factorial] → 40 * (P + 1) ≤ A76043.runs C K → A76043.Setup C N K P h",
+      "deps": [
+        "A76043.Setup",
+        "A76043.runs"
+      ]
+    },
+    {
+      "id": "A76043.Setup.n",
+      "kind": "theorem",
+      "statement": "∀ {C N K P h : ℕ}, A76043.Setup C N K P h → 0 < N",
+      "deps": [
+        "A76043.Setup"
+      ]
+    },
+    {
+      "id": "A76043.Setup.p",
+      "kind": "theorem",
+      "statement": "∀ {C N K P h : ℕ}, A76043.Setup C N K P h → 3 ≤ P",
+      "deps": [
+        "A76043.Setup"
+      ]
+    },
+    {
+      "id": "A76043.Setup.regular",
+      "kind": "theorem",
+      "statement": "∀ {C N K P h : ℕ},\n  A76043.Setup C N K P h →\n    ∀ {p : ℕ}, p ∈ P.primesLE → 3 ≤ p → (p ^ 2).Coprime (h + 1) ∧ (p ^ 2).Coprime h ∧ (p ^ 2).Coprime (A76043.stride h)",
+      "deps": [
+        "A76043.Setup",
+        "A76043.Setup.hres",
+        "A76043.stride"
+      ]
+    },
+    {
+      "id": "A76043.Side",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "A76043.Smooth",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Prop",
+      "deps": []
+    },
+    {
+      "id": "A76043.Steady",
+      "kind": "def",
+      "statement": "ℕ → (ℕ → ℕ) → Prop",
+      "deps": []
+    },
+    {
+      "id": "A76043.Tile",
+      "kind": "def",
+      "statement": "Type",
+      "deps": [
+        "A76043.Duo"
+      ]
+    },
+    {
+      "id": "A76043.Triple",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "A76043.Valid",
+      "kind": "def",
+      "statement": "ℕ → Prop",
+      "deps": []
+    },
+    {
+      "id": "A76043.Window",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → A76043.Triple → Prop",
+      "deps": [
+        "A76043.Triple"
+      ]
+    },
+    {
+      "id": "A76043.abs_gap",
+      "kind": "theorem",
+      "statement": "∀ (p : A76043.Duo), (A76043.gap p).natAbs = A76043.dif p * A76043.tot p",
+      "deps": [
+        "A76043.Duo",
+        "A76043.dif",
+        "A76043.eSign",
+        "A76043.gap",
+        "A76043.gap_prod",
+        "A76043.orient",
+        "A76043.tot"
+      ]
+    },
+    {
+      "id": "A76043.accurate_at",
+      "kind": "theorem",
+      "statement": "∀ {e : ℝ}, 0 < e → ∀ {K : ℕ}, 0 < K → ∃ P, ∀ᶠ (N : ℕ) in Filter.atTop, A76043.Accurate e N (K * N) P",
+      "deps": [
+        "A76043.Accurate",
+        "A76043.degree",
+        "A76043.degree_est",
+        "A76043.dens",
+        "A76043.ground"
+      ]
+    },
+    {
+      "id": "A76043.aligned",
+      "kind": "theorem",
+      "statement": "∀ {h A B : ℕ}, 0 < h → A % 2 = 0 → B % 2 = 0 → ∃ u < A76043.stride h, A ≡ u [MOD 2 * h] ∧ B ≡ u [MOD 2 * (h + 1)]",
+      "deps": [
+        "A76043.stride"
+      ]
+    },
+    {
+      "id": "A76043.ample_parity",
+      "kind": "theorem",
+      "statement": "∀ {N k : ℕ}, 100 ≤ N → k ≤ 1 → ↑N ^ 2 / 100 ≤ A76043.cnt (A76043.parity (A76043.ground N) k)",
+      "deps": [
+        "A76043.Valid",
+        "A76043.cnt",
+        "A76043.cnt_mono",
+        "A76043.cnt_sub",
+        "A76043.ground",
+        "A76043.mem_ground",
+        "A76043.odd_primes_sum",
+        "A76043.parity",
+        "A76043.square_bad_bound"
+      ]
+    },
+    {
+      "id": "A76043.arc_count",
+      "kind": "theorem",
+      "statement": "∀ {C N K P h a b : ℕ},\n  A76043.Setup C N K P h →\n    a ∈ A76043.ground N →\n      b ∈ A76043.ground N →\n        a % 2 = 1 →\n          b % 2 = 0 →\n            C * a + 2 * N ^ 2 ≤ C * N ^ 2 →\n              C * b + 2 * N ^ 2 ≤ C * N ^ 2 → ↑K ^ 2 / (4000 * ↑C) ≤ A76043.cnt (A76043.arcs C N K P h a b)",
+      "deps": [
+        "A76043.Arc",
+        "A76043.Arc.mk",
+        "A76043.Leg",
+        "A76043.Leg.high",
+        "A76043.Leg.pos",
+        "A76043.Setup",
+        "A76043.Setup.base",
+        "A76043.Setup.c",
+        "A76043.Setup.hres",
+        "A76043.Setup.leg",
+        "A76043.Setup.len",
+        "A76043.Setup.p",
+        "A76043.Setup.regular",
+        "A76043.Smooth",
+        "A76043.Steady",
+        "A76043.Valid",
+        "A76043.arcs",
+        "A76043.cnt",
+        "A76043.cnt_inj",
+        "A76043.frame",
+        "A76043.frame_shift",
+        "A76043.ground",
+        "A76043.mem_ground",
+        "A76043.runs",
+        "A76043.smooth_all",
+        "A76043.smooth_two",
+        "A76043.steady_linear",
+        "A76043.stride"
+      ]
+    },
+    {
+      "id": "A76043.arcs",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Finset (ℕ × ℕ)",
+      "deps": [
+        "A76043.Arc"
+      ]
+    },
+    {
+      "id": "A76043.badMid",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Finset ℕ",
+      "deps": []
+    },
+    {
+      "id": "A76043.badMid_le",
+      "kind": "theorem",
+      "statement": "∀ {P : ℕ}, 0 < P → ∀ (N : ℕ), A76043.cnt (A76043.badMid P N) ≤ ↑N ^ 2 * (1 / ↑P)",
+      "deps": [
+        "A76043.badMid",
+        "A76043.cnt",
+        "A76043.inv_tail",
+        "A76043.square_bad_bound"
+      ]
+    },
+    {
+      "id": "A76043.badRoot",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Finset ℕ → Finset (ℕ × ℕ)",
+      "deps": [
+        "A76043.bigBad",
+        "A76043.expand"
+      ]
+    },
+    {
+      "id": "A76043.badRoot_le",
+      "kind": "theorem",
+      "statement": "∀ {N P H : ℕ} {A : Finset ℕ},\n  0 < P →\n    A ⊆ A76043.ground N → ↑H.primeCounting ≤ 1 / ↑P * ↑H → A76043.cnt (A76043.badRoot P H A) ≤ ↑N ^ 2 * (4 * ↑H / ↑P)",
+      "deps": [
+        "A76043.Valid",
+        "A76043.badRoot",
+        "A76043.bigBad",
+        "A76043.bigBad_le",
+        "A76043.cnt",
+        "A76043.cnt_expand",
+        "A76043.cnt_mono",
+        "A76043.expand",
+        "A76043.ground",
+        "A76043.ground_size",
+        "A76043.mem_ground"
+      ]
+    },
+    {
+      "id": "A76043.bad_total",
+      "kind": "theorem",
+      "statement": "∀ {x : ℕ},\n  Squarefree x →\n    ∀ {s : Finset ℕ},\n      (∀ p ∈ s, Nat.Prime p) →\n        ∀ (a L : ℕ),\n          A76043.cnt ({r ∈ Finset.Ioc a (a + L) | ∃ p ∈ s, r ^ 2 ≡ x [MOD p ^ 2]}) ≤\n            2 * ↑L * ∑ p ∈ s, 1 / ↑p ^ 2 + 2 * A76043.cnt s",
+      "deps": [
+        "A76043.cnt",
+        "A76043.cnt_cover",
+        "A76043.count_bad"
+      ]
+    },
+    {
+      "id": "A76043.bigBad",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → Prop",
+      "deps": []
+    },
+    {
+      "id": "A76043.bigBad_le",
+      "kind": "theorem",
+      "statement": "∀ {x P : ℕ},\n  Squarefree x →\n    0 < P →\n      ∀ (H a L : ℕ),\n        A76043.cnt (Finset.filter (A76043.bigBad x P H) (Finset.Ioc a (a + L))) ≤\n          2 * ↑L * (1 / ↑P) + 2 * ↑H.primeCounting",
+      "deps": [
+        "A76043.bad_total",
+        "A76043.bigBad",
+        "A76043.cnt",
+        "A76043.cnt_mono",
+        "A76043.inv_tail"
+      ]
+    },
+    {
+      "id": "A76043.blocked",
+      "kind": "def",
+      "statement": "(ℕ → ℕ) → ℕ → ℕ → Finset ℕ",
+      "deps": [
+        "A76043.follow",
+        "A76043.seen"
+      ]
+    },
+    {
+      "id": "A76043.blocked_le",
+      "kind": "theorem",
+      "statement": "∀ {a : ℕ → ℕ},\n  OMA.S_oeis_a076043.IsGreedy a → ∀ (N M : ℕ), A76043.cnt (A76043.blocked a N M) ≤ A76043.cnt (A76043.seen a M)",
+      "deps": [
+        "A76043.Hit",
+        "A76043.blocked",
+        "A76043.cnt",
+        "A76043.follow",
+        "A76043.follow_bound",
+        "A76043.ground",
+        "A76043.mem_seen",
+        "A76043.seen"
+      ]
+    },
+    {
+      "id": "A76043.branch",
+      "kind": "def",
+      "statement": "ℕ → Fin 4 → A76043.Quad → A76043.Duo",
+      "deps": [
+        "A76043.Duo",
+        "A76043.Quad",
+        "A76043.highL",
+        "A76043.highR",
+        "A76043.mid"
+      ]
+    },
+    {
+      "id": "A76043.branch_count",
+      "kind": "theorem",
+      "statement": "∀ {C N K P h : ℕ} {A B : Finset ℕ} (k : Fin 4) {s : Finset A76043.Quad},\n  s ⊆ A76043.bundle C N K P h A B →\n    ∀ (t : Finset A76043.Duo), A76043.cnt ({p ∈ s | A76043.branch h k p ∈ t}) ≤ A76043.cnt t * ↑(K * N)",
+      "deps": [
+        "A76043.Arc",
+        "A76043.Arc.left",
+        "A76043.Arc.right",
+        "A76043.Duo",
+        "A76043.Leg.high",
+        "A76043.Leg.pos",
+        "A76043.Quad",
+        "A76043.branch",
+        "A76043.branch_inj",
+        "A76043.bundle",
+        "A76043.bundle_props",
+        "A76043.cnt",
+        "A76043.cnt_Ioc",
+        "A76043.cnt_inj",
+        "A76043.cnt_prod",
+        "A76043.spare"
+      ]
+    },
+    {
+      "id": "A76043.branch_inj",
+      "kind": "theorem",
+      "statement": "∀ {C N K P h : ℕ} {A B : Finset ℕ} {p q : A76043.Quad},\n  p ∈ A76043.bundle C N K P h A B →\n    q ∈ A76043.bundle C N K P h A B →\n      ∀ (k : Fin 4), A76043.branch h k p = A76043.branch h k q → A76043.spare k p = A76043.spare k q → p = q",
+      "deps": [
+        "A76043.Arc",
+        "A76043.Arc.left",
+        "A76043.Arc.right",
+        "A76043.Arc.same",
+        "A76043.Duo",
+        "A76043.Leg.inner",
+        "A76043.Leg.outer",
+        "A76043.Quad",
+        "A76043.branch",
+        "A76043.bundle",
+        "A76043.bundle_props",
+        "A76043.frame",
+        "A76043.highL",
+        "A76043.highR",
+        "A76043.mid",
+        "A76043.quad_ext",
+        "A76043.spare"
+      ]
+    },
+    {
+      "id": "A76043.bridge",
+      "kind": "def",
+      "statement": "(ℕ → ℕ) → ℕ → ℕ → ℕ → Finset (ℕ × ℕ)",
+      "deps": [
+        "A76043.cross",
+        "A76043.edge"
+      ]
+    },
+    {
+      "id": "A76043.bridge_of",
+      "kind": "theorem",
+      "statement": "∀ {a : ℕ → ℕ} {C N H x y r : ℕ},\n  x ∈ A76043.ground N →\n    y ∈ A76043.ground H →\n      x + y = r ^ 2 → H ≤ 12 * C * r → ¬(A76043.Hit a x ↔ A76043.Hit a y) → (x, y) ∈ A76043.bridge a N H C",
+      "deps": [
+        "A76043.Hit",
+        "A76043.bridge",
+        "A76043.cross",
+        "A76043.edge",
+        "A76043.edge_of",
+        "A76043.ground",
+        "A76043.lost",
+        "A76043.mem_lost",
+        "A76043.mem_seen",
+        "A76043.seen"
+      ]
+    },
+    {
+      "id": "A76043.bridge_weight",
+      "kind": "theorem",
+      "statement": "∀ (a : ℕ → ℕ) (N H C : ℕ),\n  A76043.cnt (A76043.bridge a N H C) * ↑H ≤\n    6 * ↑C * (A76043.weight (A76043.seen a N) (A76043.lost a H) + A76043.weight (A76043.lost a N) (A76043.seen a H))",
+      "deps": [
+        "A76043.bridge",
+        "A76043.cnt",
+        "A76043.cross",
+        "A76043.edge",
+        "A76043.edge_nn",
+        "A76043.lost",
+        "A76043.seen",
+        "A76043.weight",
+        "A76043.weight_cross"
+      ]
+    },
+    {
+      "id": "A76043.buildSeq",
+      "kind": "def",
+      "statement": "ℕ → List ℕ",
+      "deps": [
+        "A76043.nextTerm"
+      ]
+    },
+    {
+      "id": "A76043.buildSeq_getLastD",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), (A76043.buildSeq k).getLastD 2 = A76043.greedySeq (k + 1)",
+      "deps": [
+        "A76043.buildSeq",
+        "A76043.getLastD_append_singleton",
+        "A76043.greedySeq",
+        "A76043.greedySeq_succ",
+        "A76043.nextTerm"
+      ]
+    },
+    {
+      "id": "A76043.buildSeq_length",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), (A76043.buildSeq k).length = k + 1",
+      "deps": [
+        "A76043.buildSeq",
+        "A76043.nextTerm"
+      ]
+    },
+    {
+      "id": "A76043.buildSeq_toFinset",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), (A76043.buildSeq k).toFinset = Finset.image A76043.greedySeq (Finset.Icc 1 (k + 1))",
+      "deps": [
+        "A76043.buildSeq",
+        "A76043.greedySeq",
+        "A76043.greedySeq_succ",
+        "A76043.nextTerm"
+      ]
+    },
+    {
+      "id": "A76043.bundle",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → ℕ → Finset ℕ → Finset ℕ → Finset ((ℕ × ℕ) × ℕ × ℕ)",
+      "deps": [
+        "A76043.arcs",
+        "A76043.expand"
+      ]
+    },
+    {
+      "id": "A76043.bundle_ge",
+      "kind": "theorem",
+      "statement": "∀ {C N K P h : ℕ} {A B : Finset ℕ} {a : ℕ → ℕ},\n  A76043.Setup C N K P h →\n    A76043.Separated a N C A B → ↑N ^ 2 * (↑K * ↑N) ^ 2 / (4000 * ↑C ^ 3) ≤ A76043.cnt (A76043.bundle C N K P h A B)",
+      "deps": [
+        "A76043.Separated",
+        "A76043.Separated.cs",
+        "A76043.Separated.ct",
+        "A76043.Separated.left",
+        "A76043.Separated.right",
+        "A76043.Setup",
+        "A76043.Setup.c",
+        "A76043.arc_count",
+        "A76043.arcs",
+        "A76043.bundle",
+        "A76043.cnt",
+        "A76043.cnt_expand_ge",
+        "A76043.cnt_nonneg",
+        "A76043.cnt_prod",
+        "A76043.ground"
+      ]
+    },
+    {
+      "id": "A76043.bundle_props",
+      "kind": "theorem",
+      "statement": "∀ {C N K P h : ℕ} {A B : Finset ℕ} {p : A76043.Quad},\n  p ∈ A76043.bundle C N K P h A B → p.1.1 ∈ A ∧ p.1.2 ∈ B ∧ A76043.Arc C N K P h p.1.1 p.1.2 p.2.1 p.2.2",
+      "deps": [
+        "A76043.Arc",
+        "A76043.Quad",
+        "A76043.arcs",
+        "A76043.bundle",
+        "A76043.expand",
+        "A76043.mem_expand"
+      ]
+    },
+    {
+      "id": "A76043.chain_count",
+      "kind": "theorem",
+      "statement": "∀ {s : Finset A76043.Triple} {t : Finset ℕ} (x : ℕ),\n  (∀ p ∈ s, ∃ y ∈ t, A76043.value p = ↑x + ↑y) →\n    A76043.cnt s ^ 2 ≤ A76043.cnt t * A76043.cnt (A76043.colset s A76043.value)",
+      "deps": [
+        "A76043.Triple",
+        "A76043.cnt",
+        "A76043.cnt_nonneg",
+        "A76043.col_bound",
+        "A76043.colset",
+        "A76043.value"
+      ]
+    },
+    {
+      "id": "A76043.chain_value",
+      "kind": "theorem",
+      "statement": "∀ {x y z w u v t : ℕ}, x + y = u ^ 2 → y + z = v ^ 2 → z + w = t ^ 2 → A76043.value (u, v, t) = ↑x + ↑w",
+      "deps": [
+        "A76043.value"
+      ]
+    },
+    {
+      "id": "A76043.choice_valid",
+      "kind": "theorem",
+      "statement": "∀ {x L r : ℕ},\n  x < L ^ 2 → r ∈ A76043.choices x L → A76043.Valid (r ^ 2 - x) ∧ r ^ 2 - x ≤ (2 * L) ^ 2 ∧ x + (r ^ 2 - x) = r ^ 2",
+      "deps": [
+        "A76043.Valid",
+        "A76043.choices",
+        "A76043.sfroot"
+      ]
+    },
+    {
+      "id": "A76043.choices",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Finset ℕ",
+      "deps": [
+        "A76043.sfroot"
+      ]
+    },
+    {
+      "id": "A76043.cnt",
+      "kind": "def",
+      "statement": "{α : Type} → Finset α → ℝ",
+      "deps": []
+    },
+    {
+      "id": "A76043.cnt_Ioc",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), A76043.cnt (Finset.Ioc 0 n) = ↑n",
+      "deps": [
+        "A76043.cnt"
+      ]
+    },
+    {
+      "id": "A76043.cnt_Ioc_add",
+      "kind": "theorem",
+      "statement": "∀ (a n : ℕ), A76043.cnt (Finset.Ioc a (a + n)) = ↑n",
+      "deps": [
+        "A76043.cnt"
+      ]
+    },
+    {
+      "id": "A76043.cnt_cover",
+      "kind": "theorem",
+      "statement": "∀ {α β : Type} [DecidableEq α] {s : Finset α} (t : Finset β) (F : β → Finset α),\n  (∀ x ∈ s, ∃ y ∈ t, x ∈ F y) → A76043.cnt s ≤ ∑ y ∈ t, A76043.cnt (F y)",
+      "deps": [
+        "A76043.cnt"
+      ]
+    },
+    {
+      "id": "A76043.cnt_expand",
+      "kind": "theorem",
+      "statement": "∀ {α β : Type} [inst : DecidableEq α] [inst_1 : DecidableEq β] (s : Finset α) (F : α → Finset β),\n  A76043.cnt (A76043.expand s F) = ∑ x ∈ s, A76043.cnt (F x)",
+      "deps": [
+        "A76043.cnt",
+        "A76043.expand"
+      ]
+    },
+    {
+      "id": "A76043.cnt_expand_ge",
+      "kind": "theorem",
+      "statement": "∀ {α β : Type} [inst : DecidableEq α] [inst_1 : DecidableEq β] {s : Finset α} {F : α → Finset β} {C : ℝ},\n  (∀ x ∈ s, C ≤ A76043.cnt (F x)) → A76043.cnt s * C ≤ A76043.cnt (A76043.expand s F)",
+      "deps": [
+        "A76043.cnt",
+        "A76043.cnt_expand",
+        "A76043.expand"
+      ]
+    },
+    {
+      "id": "A76043.cnt_fib",
+      "kind": "theorem",
+      "statement": "∀ {α β : Type} [inst : DecidableEq β] {s : Finset α} (t : Finset β) (f : α → β),\n  (∀ x ∈ s, f x ∈ t) → A76043.cnt s = ∑ y ∈ t, A76043.cnt ({x ∈ s | f x = y})",
+      "deps": [
+        "A76043.cnt"
+      ]
+    },
+    {
+      "id": "A76043.cnt_fib_le",
+      "kind": "theorem",
+      "statement": "∀ {α β : Type} [inst : DecidableEq β] {s : Finset α} (t : Finset β) (f : α → β),\n  (∀ x ∈ s, f x ∈ t) → ∀ {C : ℝ}, (∀ y ∈ t, A76043.cnt ({x ∈ s | f x = y}) ≤ C) → A76043.cnt s ≤ A76043.cnt t * C",
+      "deps": [
+        "A76043.cnt",
+        "A76043.cnt_fib"
+      ]
+    },
+    {
+      "id": "A76043.cnt_filter_add",
+      "kind": "theorem",
+      "statement": "∀ {α : Type} (s : Finset α) (P : α → Prop) [inst : DecidablePred P],\n  A76043.cnt (Finset.filter P s) + A76043.cnt ({x ∈ s | ¬P x}) = A76043.cnt s",
+      "deps": [
+        "A76043.cnt"
+      ]
+    },
+    {
+      "id": "A76043.cnt_inj",
+      "kind": "theorem",
+      "statement": "∀ {α β : Type} {s : Finset α} {t : Finset β} (f : α → β),\n  (∀ x ∈ s, f x ∈ t) → (∀ x ∈ s, ∀ y ∈ s, f x = f y → x = y) → A76043.cnt s ≤ A76043.cnt t",
+      "deps": [
+        "A76043.cnt"
+      ]
+    },
+    {
+      "id": "A76043.cnt_mono",
+      "kind": "theorem",
+      "statement": "∀ {α : Type} {s t : Finset α}, s ⊆ t → A76043.cnt s ≤ A76043.cnt t",
+      "deps": [
+        "A76043.cnt"
+      ]
+    },
+    {
+      "id": "A76043.cnt_nonneg",
+      "kind": "theorem",
+      "statement": "∀ {α : Type} (s : Finset α), 0 ≤ A76043.cnt s",
+      "deps": [
+        "A76043.cnt"
+      ]
+    },
+    {
+      "id": "A76043.cnt_pos",
+      "kind": "theorem",
+      "statement": "∀ {α : Type} {s : Finset α}, 0 < A76043.cnt s ↔ s.Nonempty",
+      "deps": [
+        "A76043.cnt"
+      ]
+    },
+    {
+      "id": "A76043.cnt_prod",
+      "kind": "theorem",
+      "statement": "∀ {α β : Type} (s : Finset α) (t : Finset β), A76043.cnt (s ×ˢ t) = A76043.cnt s * A76043.cnt t",
+      "deps": [
+        "A76043.cnt"
+      ]
+    },
+    {
+      "id": "A76043.cnt_rng",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), A76043.cnt (Finset.range n) = ↑n",
+      "deps": [
+        "A76043.cnt"
+      ]
+    },
+    {
+      "id": "A76043.cnt_sub",
+      "kind": "theorem",
+      "statement": "∀ {α : Type} [inst : DecidableEq α] (s t : Finset α), A76043.cnt s - A76043.cnt t ≤ A76043.cnt (s \\ t)",
+      "deps": [
+        "A76043.cnt",
+        "A76043.cnt_mono",
+        "A76043.cnt_union"
+      ]
+    },
+    {
+      "id": "A76043.cnt_union",
+      "kind": "theorem",
+      "statement": "∀ {α : Type} [inst : DecidableEq α] (s t : Finset α), A76043.cnt (s ∪ t) ≤ A76043.cnt s + A76043.cnt t",
+      "deps": [
+        "A76043.cnt"
+      ]
+    },
+    {
+      "id": "A76043.col_bound",
+      "kind": "theorem",
+      "statement": "∀ {α β : Type} [inst : DecidableEq β] {s : Finset α} {t : Finset β} (f : α → β),\n  (∀ i ∈ s, f i ∈ t) → A76043.cnt s ^ 2 ≤ A76043.cnt t * A76043.cnt (A76043.colset s f)",
+      "deps": [
+        "A76043.cnt",
+        "A76043.cnt_fib",
+        "A76043.cnt_nonneg",
+        "A76043.cnt_prod",
+        "A76043.colset"
+      ]
+    },
+    {
+      "id": "A76043.collision_main",
+      "kind": "theorem",
+      "statement": "∀ {s : Finset A76043.Triple} {U V T : ℕ},\n  V ≤ T →\n    V ≤ 16 * U ^ 2 →\n      T ≤ U * V →\n        (∀ p ∈ s, A76043.InBox U V T p) →\n          (∀ p ∈ s,\n              ∀ q ∈ s,\n                A76043.value p = A76043.value q →\n                  p ≠ q → ∃ k, A76043.GoodTile U V T (A76043.shuf k (A76043.tile p q))) →\n            A76043.cnt (A76043.colset s A76043.value) ≤ 24000 * ↑U ^ 2 * ↑V ^ 2",
+      "deps": [
+        "A76043.Duo",
+        "A76043.GoodTile",
+        "A76043.InBox",
+        "A76043.Tile",
+        "A76043.Triple",
+        "A76043.cnt",
+        "A76043.cnt_Ioc",
+        "A76043.cnt_cover",
+        "A76043.cnt_inj",
+        "A76043.cnt_mono",
+        "A76043.cnt_prod",
+        "A76043.cnt_union",
+        "A76043.colset",
+        "A76043.shuf",
+        "A76043.shuf_tile_inj",
+        "A76043.tile",
+        "A76043.tile_bound",
+        "A76043.value"
+      ]
+    },
+    {
+      "id": "A76043.color_sum",
+      "kind": "theorem",
+      "statement": "∀ (a : ℕ → ℕ) (N k : ℕ),\n  A76043.cnt (A76043.parity (A76043.seen a N) k) + A76043.cnt (A76043.parity (A76043.lost a N) k) =\n    A76043.cnt (A76043.parity (A76043.ground N) k)",
+      "deps": [
+        "A76043.Hit",
+        "A76043.cnt",
+        "A76043.cnt_filter_add",
+        "A76043.ground",
+        "A76043.lost",
+        "A76043.mem_lost",
+        "A76043.mem_seen",
+        "A76043.parity",
+        "A76043.seen"
+      ]
+    },
+    {
+      "id": "A76043.colset",
+      "kind": "def",
+      "statement": "{α β : Type} → [DecidableEq β] → Finset α → (α → β) → Finset (α × α)",
+      "deps": []
+    },
+    {
+      "id": "A76043.colset.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {α β : Type} {inst : DecidableEq β} [inst_1 : DecidableEq β] (s s_1 : Finset α),\n  s = s_1 → ∀ (f f_1 : α → β), f = f_1 → A76043.colset s f = A76043.colset s_1 f_1",
+      "deps": [
+        "A76043.colset"
+      ]
+    },
+    {
+      "id": "A76043.common",
+      "kind": "def",
+      "statement": "A76043.Tile → ℕ",
+      "deps": [
+        "A76043.Duo",
+        "A76043.Tile",
+        "A76043.dif"
+      ]
+    },
+    {
+      "id": "A76043.common_prop",
+      "kind": "theorem",
+      "statement": "∀ {U V T : ℕ} {p : A76043.Tile},\n  A76043.GoodTile U V T p →\n    0 < A76043.common p ∧\n      A76043.common p ≤ V ∧\n        A76043.common p ∣ A76043.dif p.1 ∧ A76043.common p ∣ A76043.dif p.2.1 ∧ A76043.common p ∣ A76043.dif p.2.2",
+      "deps": [
+        "A76043.Duo",
+        "A76043.GoodTile",
+        "A76043.GoodTile.j",
+        "A76043.Tile",
+        "A76043.common",
+        "A76043.dif"
+      ]
+    },
+    {
+      "id": "A76043.congr_bound",
+      "kind": "theorem",
+      "statement": "∀ {s : Finset ℕ} {m D : ℕ},\n  0 < m → (∀ k ∈ s, 0 < k ∧ k ≤ D) → (∀ k ∈ s, ∀ l ∈ s, k ≡ l [MOD m]) → A76043.cnt s ≤ ↑D / ↑m + 1",
+      "deps": [
+        "A76043.cnt",
+        "A76043.mod_count"
+      ]
+    },
+    {
+      "id": "A76043.count_bad",
+      "kind": "theorem",
+      "statement": "∀ {x p a L : ℕ},\n  Squarefree x → Nat.Prime p → A76043.cnt ({r ∈ Finset.Ioc a (a + L) | r ^ 2 ≡ x [MOD p ^ 2]}) ≤ (↑L / ↑p ^ 2 + 1) * 2",
+      "deps": [
+        "A76043.cnt",
+        "A76043.mod_count",
+        "A76043.root_mem",
+        "A76043.roots",
+        "A76043.roots_le"
+      ]
+    },
+    {
+      "id": "A76043.cross",
+      "kind": "def",
+      "statement": "(ℕ → ℕ) → ℕ → ℕ → Finset (ℕ × ℕ)",
+      "deps": [
+        "A76043.lost",
+        "A76043.seen"
+      ]
+    },
+    {
+      "id": "A76043.crossing",
+      "kind": "theorem",
+      "statement": "∀ {a : ℕ → ℕ} {N K C h : ℕ} {A B : Finset ℕ},\n  A76043.Setup C N K (A76043.cut C) h →\n    A76043.Separated a N C A B →\n      ↑(K * N).primeCounting ≤ 1 / ↑(A76043.cut C) * ↑(K * N) →\n        A76043.gain C * (↑N ^ 2 * ↑(K * N) ^ 2) ≤\n          A76043.weight (A76043.seen a N) (A76043.lost a (K * N)) +\n            A76043.weight (A76043.lost a N) (A76043.seen a (K * N))",
+      "deps": [
+        "A76043.Quad",
+        "A76043.Separated",
+        "A76043.Setup",
+        "A76043.Setup.c",
+        "A76043.bridge",
+        "A76043.bridge_weight",
+        "A76043.bundle",
+        "A76043.cnt",
+        "A76043.cut",
+        "A76043.gain",
+        "A76043.lost",
+        "A76043.pure_to_bridge",
+        "A76043.purified",
+        "A76043.purified_ge",
+        "A76043.seen",
+        "A76043.weight"
+      ]
+    },
+    {
+      "id": "A76043.cut",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "A76043.degree",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℝ",
+      "deps": [
+        "A76043.edge",
+        "A76043.ground"
+      ]
+    },
+    {
+      "id": "A76043.degree_error",
+      "kind": "theorem",
+      "statement": "∀ {x H R P : ℕ},\n  Squarefree x →\n    x ≤ R ^ 2 →\n      0 < H →\n        H ≤ R → 0 < P → |A76043.degree x H - A76043.dens P x * ↑H ^ 2| ≤ 8 * ↑R * A76043.err P (2 * R) + 4 * ↑R + 3",
+      "deps": [
+        "A76043.degree",
+        "A76043.degree_roots",
+        "A76043.dens",
+        "A76043.dens_ge",
+        "A76043.dens_le",
+        "A76043.err",
+        "A76043.err_nn",
+        "A76043.sqrt_error",
+        "A76043.wroots",
+        "A76043.wroots_est"
+      ]
+    },
+    {
+      "id": "A76043.degree_est",
+      "kind": "theorem",
+      "statement": "∀ {e : ℝ},\n  0 < e →\n    ∃ P,\n      ∀ᶠ (R : ℕ) in Filter.atTop,\n        ∀ x ∈ A76043.ground R, ∀ (H : ℕ), 0 < H → H ≤ R → |A76043.degree x H - A76043.dens P x * ↑H ^ 2| ≤ e * ↑R ^ 2",
+      "deps": [
+        "A76043.Valid",
+        "A76043.degree",
+        "A76043.degree_error",
+        "A76043.dens",
+        "A76043.err",
+        "A76043.eventual_scale",
+        "A76043.ground",
+        "A76043.mem_ground",
+        "A76043.period",
+        "A76043.prime_few"
+      ]
+    },
+    {
+      "id": "A76043.degree_roots",
+      "kind": "theorem",
+      "statement": "∀ {x H : ℕ}, 0 < H → A76043.degree x H = A76043.wroots x (x + 1).sqrt ((x + H ^ 2).sqrt - (x + 1).sqrt)",
+      "deps": [
+        "A76043.Valid",
+        "A76043.degree",
+        "A76043.edge",
+        "A76043.ground",
+        "A76043.mem_ground",
+        "A76043.sfroot",
+        "A76043.wroots"
+      ]
+    },
+    {
+      "id": "A76043.degree_upper",
+      "kind": "theorem",
+      "statement": "∀ {x N m : ℕ}, x ∈ A76043.ground N → m ≤ N → A76043.degree x m ≤ A76043.cnt (A76043.nb x m) * (4 * ↑N)",
+      "deps": [
+        "A76043.Valid",
+        "A76043.cnt",
+        "A76043.degree",
+        "A76043.edge",
+        "A76043.edge_bound",
+        "A76043.ground",
+        "A76043.mem_ground",
+        "A76043.mem_nb",
+        "A76043.nb"
+      ]
+    },
+    {
+      "id": "A76043.dens",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℝ",
+      "deps": [
+        "A76043.cnt",
+        "A76043.period",
+        "A76043.res"
+      ]
+    },
+    {
+      "id": "A76043.dens_ge",
+      "kind": "theorem",
+      "statement": "∀ {x : ℕ}, Squarefree x → ∀ (P : ℕ), 1 / 40 ≤ A76043.dens P x",
+      "deps": [
+        "A76043.bad_total",
+        "A76043.cnt",
+        "A76043.cnt_Ioc",
+        "A76043.cnt_filter_add",
+        "A76043.cnt_mono",
+        "A76043.cnt_rng",
+        "A76043.dens",
+        "A76043.pass",
+        "A76043.period",
+        "A76043.period_ge",
+        "A76043.period_pos",
+        "A76043.prime_inv_sum",
+        "A76043.res"
+      ]
+    },
+    {
+      "id": "A76043.dens_le",
+      "kind": "theorem",
+      "statement": "∀ (P x : ℕ), A76043.dens P x ≤ 1",
+      "deps": [
+        "A76043.cnt",
+        "A76043.cnt_mono",
+        "A76043.dens",
+        "A76043.pass",
+        "A76043.period",
+        "A76043.period_pos",
+        "A76043.res"
+      ]
+    },
+    {
+      "id": "A76043.dense_collision",
+      "kind": "theorem",
+      "statement": "∀ {s : Finset A76043.Triple} {L : ℕ},\n  (∀ p ∈ s, p.1 ∈ Finset.Ioc 0 L ∧ p.2.1 ∈ Finset.Ioc 0 L ∧ p.2.2 ∈ Finset.Ioc 0 L) →\n    A76043.cnt (A76043.colset s A76043.value) ≤ 24000 * ↑L ^ 2 * ↑L ^ 2",
+      "deps": [
+        "A76043.InBox",
+        "A76043.Triple",
+        "A76043.cnt",
+        "A76043.collision_main",
+        "A76043.colset",
+        "A76043.dense_good",
+        "A76043.value"
+      ]
+    },
+    {
+      "id": "A76043.dense_good",
+      "kind": "theorem",
+      "statement": "∀ {p q : A76043.Triple} {L : ℕ},\n  p.1 ∈ Finset.Ioc 0 L ∧ p.2.1 ∈ Finset.Ioc 0 L ∧ p.2.2 ∈ Finset.Ioc 0 L →\n    q.1 ∈ Finset.Ioc 0 L ∧ q.2.1 ∈ Finset.Ioc 0 L ∧ q.2.2 ∈ Finset.Ioc 0 L →\n      A76043.value p = A76043.value q → p ≠ q → ∃ k, A76043.GoodTile L L L (A76043.shuf k (A76043.tile p q))",
+      "deps": [
+        "A76043.Balanced",
+        "A76043.Duo",
+        "A76043.GoodTile",
+        "A76043.GoodTile.mk",
+        "A76043.Tile",
+        "A76043.Triple",
+        "A76043.dif",
+        "A76043.dif_zero",
+        "A76043.gap",
+        "A76043.gap_zero",
+        "A76043.shuf",
+        "A76043.tile",
+        "A76043.tile_bal",
+        "A76043.tot",
+        "A76043.value"
+      ]
+    },
+    {
+      "id": "A76043.dif",
+      "kind": "def",
+      "statement": "A76043.Duo → ℕ",
+      "deps": [
+        "A76043.Duo"
+      ]
+    },
+    {
+      "id": "A76043.dif_zero",
+      "kind": "theorem",
+      "statement": "∀ (p : A76043.Duo), A76043.dif p = 0 ↔ p.1 = p.2",
+      "deps": [
+        "A76043.Duo",
+        "A76043.dif"
+      ]
+    },
+    {
+      "id": "A76043.duo_ext",
+      "kind": "theorem",
+      "statement": "∀ {p q : A76043.Duo},\n  A76043.dif p = A76043.dif q → A76043.tot p = A76043.tot q → A76043.orient p = A76043.orient q → p = q",
+      "deps": [
+        "A76043.Duo",
+        "A76043.dif",
+        "A76043.orient",
+        "A76043.tot"
+      ]
+    },
+    {
+      "id": "A76043.eSign",
+      "kind": "def",
+      "statement": "Bool → ℤ",
+      "deps": []
+    },
+    {
+      "id": "A76043.edge",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℝ",
+      "deps": []
+    },
+    {
+      "id": "A76043.edge_bound",
+      "kind": "theorem",
+      "statement": "∀ {x y N : ℕ}, x ≤ N ^ 2 → y ≤ N ^ 2 → A76043.edge x y ≤ 4 * ↑N",
+      "deps": [
+        "A76043.edge"
+      ]
+    },
+    {
+      "id": "A76043.edge_nn",
+      "kind": "theorem",
+      "statement": "∀ (x y : ℕ), 0 ≤ A76043.edge x y",
+      "deps": [
+        "A76043.edge"
+      ]
+    },
+    {
+      "id": "A76043.edge_of",
+      "kind": "theorem",
+      "statement": "∀ {x y k : ℕ}, x + y = k ^ 2 → A76043.edge x y = 2 * ↑k",
+      "deps": [
+        "A76043.edge"
+      ]
+    },
+    {
+      "id": "A76043.edge_symm",
+      "kind": "theorem",
+      "statement": "∀ (x y : ℕ), A76043.edge x y = A76043.edge y x",
+      "deps": [
+        "A76043.edge"
+      ]
+    },
+    {
+      "id": "A76043.encode",
+      "kind": "def",
+      "statement": "A76043.Route → A76043.Triple",
+      "deps": [
+        "A76043.Route",
+        "A76043.Triple"
+      ]
+    },
+    {
+      "id": "A76043.err",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℝ",
+      "deps": [
+        "A76043.period"
+      ]
+    },
+    {
+      "id": "A76043.err_nn",
+      "kind": "theorem",
+      "statement": "∀ (P H : ℕ), 0 ≤ A76043.err P H",
+      "deps": [
+        "A76043.err",
+        "A76043.period"
+      ]
+    },
+    {
+      "id": "A76043.eventual_scale",
+      "kind": "theorem",
+      "statement": "∀ {e : ℝ}, 0 < e → ∀ (B : ℝ), ∀ᶠ (N : ℕ) in Filter.atTop, B ≤ e * ↑N",
+      "deps": []
+    },
+    {
+      "id": "A76043.exists_eligible_next",
+      "kind": "theorem",
+      "statement": "∀ (a : ℕ) (used : Finset ℕ), 1 < a → Squarefree a → ∃ m, OMA.S_oeis_a076043.eligible used a m",
+      "deps": [
+        "A76043.Valid",
+        "A76043.choice_valid",
+        "A76043.choices",
+        "A76043.cnt",
+        "A76043.cnt_pos",
+        "A76043.many_choices",
+        "A76043.sfroot"
+      ]
+    },
+    {
+      "id": "A76043.exists_exit",
+      "kind": "theorem",
+      "statement": "∀ {a : ℕ → ℕ} {N : ℕ}, OMA.S_oeis_a076043.IsGreedy a → 2 ≤ N → ∃ x ∈ A76043.seen a N, N ^ 2 < A76043.follow a x",
+      "deps": [
+        "A76043.Hit",
+        "A76043.Valid",
+        "A76043.follow",
+        "A76043.follow_inj",
+        "A76043.ground",
+        "A76043.hit_follow",
+        "A76043.hit_valid",
+        "A76043.mem_ground",
+        "A76043.mem_seen",
+        "A76043.seen",
+        "A76043.seq_inj"
+      ]
+    },
+    {
+      "id": "A76043.expand",
+      "kind": "def",
+      "statement": "{α β : Type} → [DecidableEq α] → [DecidableEq β] → Finset α → (α → Finset β) → Finset (α × β)",
+      "deps": []
+    },
+    {
+      "id": "A76043.extendP",
+      "kind": "def",
+      "statement": "{α : Type} → [DecidableEq α] → (ℕ → ℕ) → ℕ → ℕ → Finset α → (α → ℕ) → Finset (α × ℕ)",
+      "deps": [
+        "A76043.expand",
+        "A76043.live",
+        "A76043.nb"
+      ]
+    },
+    {
+      "id": "A76043.follow",
+      "kind": "def",
+      "statement": "(ℕ → ℕ) → ℕ → ℕ",
+      "deps": [
+        "A76043.Hit"
+      ]
+    },
+    {
+      "id": "A76043.follow_adj",
+      "kind": "theorem",
+      "statement": "∀ {a : ℕ → ℕ} {x : ℕ}, OMA.S_oeis_a076043.IsGreedy a → A76043.Hit a x → IsSquare (x + A76043.follow a x)",
+      "deps": [
+        "A76043.Hit",
+        "A76043.follow"
+      ]
+    },
+    {
+      "id": "A76043.follow_bound",
+      "kind": "theorem",
+      "statement": "∀ {a : ℕ → ℕ},\n  OMA.S_oeis_a076043.IsGreedy a →\n    ∀ (s : Finset ℕ) (m : ℕ),\n      (∀ x ∈ s, A76043.Hit a x) → (∀ x ∈ s, A76043.follow a x ≤ m ^ 2) → A76043.cnt s ≤ A76043.cnt (A76043.seen a m)",
+      "deps": [
+        "A76043.Hit",
+        "A76043.Valid",
+        "A76043.cnt",
+        "A76043.cnt_inj",
+        "A76043.follow",
+        "A76043.follow_inj",
+        "A76043.ground",
+        "A76043.hit_follow",
+        "A76043.hit_valid",
+        "A76043.mem_ground",
+        "A76043.mem_seen",
+        "A76043.seen"
+      ]
+    },
+    {
+      "id": "A76043.follow_inj",
+      "kind": "theorem",
+      "statement": "∀ {a : ℕ → ℕ}, OMA.S_oeis_a076043.IsGreedy a → Set.InjOn (A76043.follow a) {x | A76043.Hit a x}",
+      "deps": [
+        "A76043.Hit",
+        "A76043.follow",
+        "A76043.seq_inj"
+      ]
+    },
+    {
+      "id": "A76043.follow_lt",
+      "kind": "theorem",
+      "statement": "∀ {a : ℕ → ℕ} {x y : ℕ},\n  OMA.S_oeis_a076043.IsGreedy a →\n    A76043.Hit a x → A76043.Valid y → ¬A76043.Hit a y → IsSquare (x + y) → A76043.follow a x < y",
+      "deps": [
+        "A76043.Hit",
+        "A76043.Valid",
+        "A76043.follow",
+        "A76043.hit_follow"
+      ]
+    },
+    {
+      "id": "A76043.forced_lost",
+      "kind": "theorem",
+      "statement": "∀ {a : ℕ → ℕ} {x y k : ℕ},\n  OMA.S_oeis_a076043.IsGreedy a →\n    A76043.Valid x → A76043.Valid y → ¬A76043.Hit a y → x + y = k ^ 2 → y + 1 < 2 * k → ¬A76043.Hit a x",
+      "deps": [
+        "A76043.Hit",
+        "A76043.Valid",
+        "A76043.follow",
+        "A76043.follow_adj",
+        "A76043.follow_lt"
+      ]
+    },
+    {
+      "id": "A76043.frame",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "A76043.frame_shift",
+      "kind": "theorem",
+      "statement": "∀ (x h r s i : ℕ), A76043.frame x h (r + s * i) = A76043.frame x h r + 2 * h * s * i",
+      "deps": [
+        "A76043.frame"
+      ]
+    },
+    {
+      "id": "A76043.gain",
+      "kind": "def",
+      "statement": "ℕ → ℝ",
+      "deps": []
+    },
+    {
+      "id": "A76043.gain_pos",
+      "kind": "theorem",
+      "statement": "∀ {C : ℕ}, 0 < C → 0 < A76043.gain C",
+      "deps": [
+        "A76043.gain"
+      ]
+    },
+    {
+      "id": "A76043.gap",
+      "kind": "def",
+      "statement": "A76043.Duo → ℤ",
+      "deps": [
+        "A76043.Duo"
+      ]
+    },
+    {
+      "id": "A76043.gap_dvd",
+      "kind": "theorem",
+      "statement": "∀ {p : A76043.Duo} {n : ℕ}, n ∣ A76043.dif p → ↑n ∣ A76043.gap p",
+      "deps": [
+        "A76043.Duo",
+        "A76043.abs_gap",
+        "A76043.dif",
+        "A76043.gap",
+        "A76043.tot"
+      ]
+    },
+    {
+      "id": "A76043.gap_eq_tot",
+      "kind": "theorem",
+      "statement": "∀ {p q : A76043.Duo},\n  A76043.dif p = A76043.dif q → 0 < A76043.dif p → A76043.gap p = A76043.gap q → A76043.tot p = A76043.tot q",
+      "deps": [
+        "A76043.Duo",
+        "A76043.abs_gap",
+        "A76043.dif",
+        "A76043.gap",
+        "A76043.tot"
+      ]
+    },
+    {
+      "id": "A76043.gap_mod",
+      "kind": "theorem",
+      "statement": "∀ {p q : A76043.Duo} {n : ℕ},\n  0 < n →\n    A76043.dif p = A76043.dif q →\n      A76043.orient p = A76043.orient q →\n        ↑n ∣ A76043.gap q - A76043.gap p → A76043.tot p ≡ A76043.tot q [MOD n / n.gcd (A76043.dif p)]",
+      "deps": [
+        "A76043.Duo",
+        "A76043.dif",
+        "A76043.eSign",
+        "A76043.gap",
+        "A76043.gap_prod",
+        "A76043.orient",
+        "A76043.tot"
+      ]
+    },
+    {
+      "id": "A76043.gap_prod",
+      "kind": "theorem",
+      "statement": "∀ (p : A76043.Duo), A76043.gap p = A76043.eSign (A76043.orient p) * ↑(A76043.dif p) * ↑(A76043.tot p)",
+      "deps": [
+        "A76043.Duo",
+        "A76043.dif",
+        "A76043.eSign",
+        "A76043.gap",
+        "A76043.orient",
+        "A76043.tot"
+      ]
+    },
+    {
+      "id": "A76043.gap_zero",
+      "kind": "theorem",
+      "statement": "∀ (p : A76043.Duo), A76043.gap p = 0 ↔ A76043.dif p = 0",
+      "deps": [
+        "A76043.Duo",
+        "A76043.abs_gap",
+        "A76043.dif",
+        "A76043.gap",
+        "A76043.tot"
+      ]
+    },
+    {
+      "id": "A76043.getLastD_append_singleton",
+      "kind": "theorem",
+      "statement": "∀ (L : List ℕ) (x d : ℕ), (L ++ [x]).getLastD d = x",
+      "deps": []
+    },
+    {
+      "id": "A76043.greedySeq",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "A76043.buildSeq"
+      ]
+    },
+    {
+      "id": "A76043.greedySeq_step",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ),\n  (1 < A76043.greedySeq (k + 1) ∧ Squarefree (A76043.greedySeq (k + 1))) ∧\n    OMA.S_oeis_a076043.eligible (Finset.image A76043.greedySeq (Finset.Icc 1 (k + 1))) (A76043.greedySeq (k + 1))\n        (A76043.greedySeq (k + 2)) ∧\n      ∀ (m : ℕ),\n        OMA.S_oeis_a076043.eligible (Finset.image A76043.greedySeq (Finset.Icc 1 (k + 1))) (A76043.greedySeq (k + 1))\n            m →\n          A76043.greedySeq (k + 2) ≤ m",
+      "deps": [
+        "A76043.buildSeq",
+        "A76043.buildSeq_getLastD",
+        "A76043.buildSeq_toFinset",
+        "A76043.exists_eligible_next",
+        "A76043.greedySeq",
+        "A76043.greedySeq_succ",
+        "A76043.nextTerm",
+        "A76043.nextTerm_spec"
+      ]
+    },
+    {
+      "id": "A76043.greedySeq_succ",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), A76043.greedySeq (k + 2) = A76043.nextTerm (A76043.buildSeq k)",
+      "deps": [
+        "A76043.buildSeq",
+        "A76043.buildSeq_length",
+        "A76043.greedySeq",
+        "A76043.nextTerm"
+      ]
+    },
+    {
+      "id": "A76043.greedy_cut",
+      "kind": "theorem",
+      "statement": "∀ {a : ℕ → ℕ},\n  OMA.S_oeis_a076043.IsGreedy a →\n    ∀ (H N : ℕ),\n      A76043.weight (A76043.lost a N) (A76043.seen a H) = A76043.weight (A76043.blocked a H N) (A76043.lost a N)",
+      "deps": [
+        "A76043.Hit",
+        "A76043.Valid",
+        "A76043.blocked",
+        "A76043.edge",
+        "A76043.follow",
+        "A76043.follow_lt",
+        "A76043.ground",
+        "A76043.lost",
+        "A76043.mem_ground",
+        "A76043.mem_lost",
+        "A76043.mem_seen",
+        "A76043.seen",
+        "A76043.weight",
+        "A76043.weight_symm"
+      ]
+    },
+    {
+      "id": "A76043.greedy_exists",
+      "kind": "theorem",
+      "statement": "∃ a, OMA.S_oeis_a076043.IsGreedy a",
+      "deps": [
+        "A76043.greedySeq",
+        "A76043.greedySeq_step"
+      ]
+    },
+    {
+      "id": "A76043.greedy_surjective",
+      "kind": "theorem",
+      "statement": "∀ {a : ℕ → ℕ}, OMA.S_oeis_a076043.IsGreedy a → ∀ (w : ℕ), A76043.Valid w → A76043.Hit a w",
+      "deps": [
+        "A76043.Hit",
+        "A76043.Valid",
+        "A76043.cnt",
+        "A76043.growth",
+        "A76043.no_growth",
+        "A76043.ratio",
+        "A76043.seen",
+        "A76043.seen_dense"
+      ]
+    },
+    {
+      "id": "A76043.ground",
+      "kind": "def",
+      "statement": "ℕ → Finset ℕ",
+      "deps": [
+        "A76043.Valid"
+      ]
+    },
+    {
+      "id": "A76043.ground_mono",
+      "kind": "theorem",
+      "statement": "∀ {m n : ℕ}, m ≤ n → A76043.ground m ⊆ A76043.ground n",
+      "deps": [
+        "A76043.Valid",
+        "A76043.ground",
+        "A76043.mem_ground"
+      ]
+    },
+    {
+      "id": "A76043.ground_size",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ), A76043.cnt (A76043.ground N) ≤ ↑N ^ 2",
+      "deps": [
+        "A76043.Valid",
+        "A76043.cnt",
+        "A76043.cnt_Ioc",
+        "A76043.cnt_mono",
+        "A76043.ground"
+      ]
+    },
+    {
+      "id": "A76043.growth",
+      "kind": "theorem",
+      "statement": "∀ {a : ℕ → ℕ} {δ : ℝ},\n  OMA.S_oeis_a076043.IsGreedy a →\n    ∀ {w : ℕ},\n      A76043.Valid w →\n        ¬A76043.Hit a w →\n          0 < δ →\n            ∃ K P,\n              0 < K ∧\n                ∃ e,\n                  0 < e ∧\n                    ∀ᶠ (N : ℕ) in Filter.atTop,\n                      δ ≤ A76043.ratio a P (K * N) → A76043.ratio a P (K * N) + e ≤ A76043.ratio a P N",
+      "deps": [
+        "A76043.Accurate",
+        "A76043.Hit",
+        "A76043.Valid",
+        "A76043.accurate_at",
+        "A76043.cnt",
+        "A76043.cut",
+        "A76043.eventual_scale",
+        "A76043.gain",
+        "A76043.gain_pos",
+        "A76043.increase",
+        "A76043.lost",
+        "A76043.lost_dense",
+        "A76043.mixing",
+        "A76043.ratio",
+        "A76043.seen",
+        "A76043.weight"
+      ]
+    },
+    {
+      "id": "A76043.highL",
+      "kind": "def",
+      "statement": "A76043.Quad → ℕ",
+      "deps": [
+        "A76043.Quad"
+      ]
+    },
+    {
+      "id": "A76043.highR",
+      "kind": "def",
+      "statement": "A76043.Quad → ℕ",
+      "deps": [
+        "A76043.Quad"
+      ]
+    },
+    {
+      "id": "A76043.hit_follow",
+      "kind": "theorem",
+      "statement": "∀ {a : ℕ → ℕ} {x : ℕ}, A76043.Hit a x → A76043.Hit a (A76043.follow a x)",
+      "deps": [
+        "A76043.Hit",
+        "A76043.follow"
+      ]
+    },
+    {
+      "id": "A76043.hit_valid",
+      "kind": "theorem",
+      "statement": "∀ {a : ℕ → ℕ} {x : ℕ}, OMA.S_oeis_a076043.IsGreedy a → A76043.Hit a x → A76043.Valid x",
+      "deps": [
+        "A76043.Hit",
+        "A76043.Valid"
+      ]
+    },
+    {
+      "id": "A76043.increase",
+      "kind": "theorem",
+      "statement": "∀ {a : ℕ → ℕ} {e δ : ℝ} {C N K P : ℕ},\n  OMA.S_oeis_a076043.IsGreedy a →\n    0 < N →\n      0 < K →\n        0 < e →\n          e ≤ 1 →\n            8 * e ≤ δ →\n              8 * e ≤ A76043.gain C →\n                8 / ↑C ≤ δ / 2 →\n                  8 / ↑C ≤ 1 / 10 ^ 21 →\n                    2 ≤ e * ↑K ^ 2 →\n                      A76043.Accurate e N (K * N) P →\n                        ↑N ^ 2 / 10 ^ 21 ≤ A76043.cnt (A76043.lost a N) →\n                          (8 * ↑N ^ 2 / ↑C ≤ A76043.cnt (A76043.seen a N) →\n                              8 * ↑N ^ 2 / ↑C ≤ A76043.cnt (A76043.lost a N) →\n                                A76043.gain C * (↑N ^ 2 * ↑(K * N) ^ 2) ≤\n                                  A76043.weight (A76043.seen a N) (A76043.lost a (K * N)) +\n                                    A76043.weight (A76043.lost a N) (A76043.seen a (K * N))) →\n                            δ ≤ A76043.ratio a P (K * N) → A76043.ratio a P (K * N) + e ≤ A76043.ratio a P N",
+      "deps": [
+        "A76043.Accurate",
+        "A76043.Accurate.compare",
+        "A76043.Accurate.greedy_upper",
+        "A76043.cnt",
+        "A76043.gain",
+        "A76043.lost",
+        "A76043.ratio",
+        "A76043.ratio_top",
+        "A76043.seen",
+        "A76043.weight",
+        "A76043.weight_nn"
+      ]
+    },
+    {
+      "id": "A76043.inv_odd",
+      "kind": "theorem",
+      "statement": "∀ {s : Finset ℕ} {m : ℕ}, 0 < m → (∀ n ∈ s, 2 * m + 1 ≤ n ∧ n % 2 = 1) → ∑ n ∈ s, 1 / ↑n ^ 2 ≤ 1 / (4 * ↑m)",
+      "deps": [
+        "A76043.inv_tel",
+        "A76043.sum_inj_le"
+      ]
+    },
+    {
+      "id": "A76043.inv_one",
+      "kind": "theorem",
+      "statement": "∀ {V U : ℕ}, V ≤ 16 * U ^ 2 → ∑ e ∈ Finset.Ioc 0 V, 1 / ↑e ≤ 6 * ↑U",
+      "deps": [
+        "A76043.inv_two"
+      ]
+    },
+    {
+      "id": "A76043.inv_tail",
+      "kind": "theorem",
+      "statement": "∀ {s : Finset ℕ} {P : ℕ}, 0 < P → (∀ n ∈ s, P < n) → ∑ n ∈ s, 1 / ↑n ^ 2 ≤ 1 / ↑P",
+      "deps": [
+        "A76043.inv_tel",
+        "A76043.sum_inj_le"
+      ]
+    },
+    {
+      "id": "A76043.inv_tel",
+      "kind": "theorem",
+      "statement": "∀ {m n : ℕ}, 0 < m → m ≤ n → ∑ i ∈ Finset.Icc m n, 1 / (↑i * (↑i + 1)) ≤ 1 / ↑m",
+      "deps": []
+    },
+    {
+      "id": "A76043.inv_two",
+      "kind": "theorem",
+      "statement": "∀ (V : ℕ), ∑ e ∈ Finset.Ioc 0 V, 1 / ↑e ^ 2 ≤ 2",
+      "deps": [
+        "A76043.inv_tail"
+      ]
+    },
+    {
+      "id": "A76043.large_fiber",
+      "kind": "theorem",
+      "statement": "∀ {α β : Type} [inst : DecidableEq β] {s : Finset α} {t : Finset β} (f : α → β),\n  (∀ x ∈ s, f x ∈ t) →\n    ∀ {C : ℝ}, 0 < A76043.cnt t → A76043.cnt t * C ≤ A76043.cnt s → ∃ y ∈ t, C ≤ A76043.cnt ({x ∈ s | f x = y})",
+      "deps": [
+        "A76043.cnt",
+        "A76043.cnt_fib",
+        "A76043.cnt_pos"
+      ]
+    },
+    {
+      "id": "A76043.linear_bad",
+      "kind": "theorem",
+      "statement": "∀ {f : ℕ → ℕ} {p : ℕ},\n  Nat.Prime p → A76043.Steady (p ^ 2) f → ∀ (L : ℕ), A76043.cnt ({i ∈ Finset.Ioc 0 L | p ^ 2 ∣ f i}) ≤ ↑L / ↑p ^ 2 + 1",
+      "deps": [
+        "A76043.Steady",
+        "A76043.cnt",
+        "A76043.congr_bound"
+      ]
+    },
+    {
+      "id": "A76043.linear_root_bad",
+      "kind": "theorem",
+      "statement": "∀ {f : ℕ → ℕ} {x p : ℕ},\n  Squarefree x →\n    Nat.Prime p →\n      A76043.Steady (p ^ 2) f →\n        ∀ (L : ℕ), A76043.cnt ({i ∈ Finset.Ioc 0 L | f i ^ 2 ≡ x [MOD p ^ 2]}) ≤ (↑L / ↑p ^ 2 + 1) * 2",
+      "deps": [
+        "A76043.Steady",
+        "A76043.cnt",
+        "A76043.mod_count",
+        "A76043.root_mem",
+        "A76043.roots",
+        "A76043.roots_le"
+      ]
+    },
+    {
+      "id": "A76043.live",
+      "kind": "def",
+      "statement": "{α : Type} → (ℕ → ℕ) → ℕ → ℕ → Finset α → (α → ℕ) → Finset α",
+      "deps": [
+        "A76043.follow"
+      ]
+    },
+    {
+      "id": "A76043.lost",
+      "kind": "def",
+      "statement": "(ℕ → ℕ) → ℕ → Finset ℕ",
+      "deps": [
+        "A76043.Hit",
+        "A76043.ground"
+      ]
+    },
+    {
+      "id": "A76043.lost_dense",
+      "kind": "theorem",
+      "statement": "∀ {a : ℕ → ℕ},\n  OMA.S_oeis_a076043.IsGreedy a →\n    ∀ {w : ℕ},\n      A76043.Valid w → ¬A76043.Hit a w → ∀ᶠ (N : ℕ) in Filter.atTop, ↑N ^ 2 / 10 ^ 21 ≤ A76043.cnt (A76043.lost a N)",
+      "deps": [
+        "A76043.Hit",
+        "A76043.Valid",
+        "A76043.choices",
+        "A76043.cnt",
+        "A76043.cnt_mono",
+        "A76043.ground",
+        "A76043.lost",
+        "A76043.lost_dense_stage",
+        "A76043.many_choices",
+        "A76043.mem_ground",
+        "A76043.mem_lost"
+      ]
+    },
+    {
+      "id": "A76043.lost_dense_stage",
+      "kind": "theorem",
+      "statement": "∀ {a : ℕ → ℕ},\n  OMA.S_oeis_a076043.IsGreedy a →\n    ∀ {w U V T : ℕ},\n      A76043.Valid w →\n        ¬A76043.Hit a w →\n          w < U →\n            4 * U ^ 2 < V →\n              V ≤ 16 * U ^ 2 →\n                100000000000 * V ≤ T →\n                  T ≤ U * V →\n                    A76043.Rich U →\n                      A76043.Rich V → A76043.Rich T → ↑T ^ 2 / 100000000000000000 ≤ A76043.cnt (A76043.lost a (2 * T))",
+      "deps": [
+        "A76043.Hit",
+        "A76043.Rich",
+        "A76043.Triple",
+        "A76043.Valid",
+        "A76043.blocked",
+        "A76043.blocked_le",
+        "A76043.chain_count",
+        "A76043.cnt",
+        "A76043.cnt_nonneg",
+        "A76043.cnt_union",
+        "A76043.colset",
+        "A76043.expand",
+        "A76043.lost",
+        "A76043.mem_expand",
+        "A76043.raw",
+        "A76043.raw_end",
+        "A76043.raw_many",
+        "A76043.seen",
+        "A76043.seen_le",
+        "A76043.sfroot",
+        "A76043.sparse_collision",
+        "A76043.value"
+      ]
+    },
+    {
+      "id": "A76043.many_choices",
+      "kind": "theorem",
+      "statement": "∀ᶠ (L : ℕ) in Filter.atTop, ∀ (x : ℕ), Squarefree x → x < L ^ 2 → ↑L / 100 ≤ A76043.cnt (A76043.choices x L)",
+      "deps": [
+        "A76043.choices",
+        "A76043.cnt",
+        "A76043.dens",
+        "A76043.dens_ge",
+        "A76043.err",
+        "A76043.eventual_scale",
+        "A76043.period",
+        "A76043.prefix_count",
+        "A76043.prime_few",
+        "A76043.sfroot",
+        "A76043.tendsto_double"
+      ]
+    },
+    {
+      "id": "A76043.mem_expand",
+      "kind": "theorem",
+      "statement": "∀ {α β : Type} [inst : DecidableEq α] [inst_1 : DecidableEq β] {p : α × β} {s : Finset α} {F : α → Finset β},\n  p ∈ A76043.expand s F ↔ p.1 ∈ s ∧ p.2 ∈ F p.1",
+      "deps": [
+        "A76043.expand"
+      ]
+    },
+    {
+      "id": "A76043.mem_extendP",
+      "kind": "theorem",
+      "statement": "∀ {α : Type} [inst : DecidableEq α] {a : ℕ → ℕ} {N D : ℕ} {s : Finset α} {f : α → ℕ} {p : α × ℕ},\n  p ∈ A76043.extendP a N D s f ↔\n    p.1 ∈ s ∧ (N / D) ^ 2 < A76043.follow a (f p.1) ∧ p.2 ∈ A76043.ground (N / D) ∧ IsSquare (f p.1 + p.2)",
+      "deps": [
+        "A76043.Valid",
+        "A76043.expand",
+        "A76043.extendP",
+        "A76043.follow",
+        "A76043.ground",
+        "A76043.mem_expand",
+        "A76043.mem_ground",
+        "A76043.mem_nb",
+        "A76043.nb"
+      ]
+    },
+    {
+      "id": "A76043.mem_ground",
+      "kind": "theorem",
+      "statement": "∀ {x N : ℕ}, x ∈ A76043.ground N ↔ A76043.Valid x ∧ x ≤ N ^ 2",
+      "deps": [
+        "A76043.Valid",
+        "A76043.ground"
+      ]
+    },
+    {
+      "id": "A76043.mem_lost",
+      "kind": "theorem",
+      "statement": "∀ {a : ℕ → ℕ} {x N : ℕ}, x ∈ A76043.lost a N ↔ x ∈ A76043.ground N ∧ ¬A76043.Hit a x",
+      "deps": [
+        "A76043.Hit",
+        "A76043.ground",
+        "A76043.lost"
+      ]
+    },
+    {
+      "id": "A76043.mem_nb",
+      "kind": "theorem",
+      "statement": "∀ {x y N : ℕ}, y ∈ A76043.nb x N ↔ y ∈ A76043.ground N ∧ IsSquare (x + y)",
+      "deps": [
+        "A76043.ground",
+        "A76043.nb"
+      ]
+    },
+    {
+      "id": "A76043.mem_seen",
+      "kind": "theorem",
+      "statement": "∀ {a : ℕ → ℕ} {x N : ℕ}, x ∈ A76043.seen a N ↔ x ∈ A76043.ground N ∧ A76043.Hit a x",
+      "deps": [
+        "A76043.Hit",
+        "A76043.ground",
+        "A76043.seen"
+      ]
+    },
+    {
+      "id": "A76043.mid",
+      "kind": "def",
+      "statement": "ℕ → A76043.Quad → ℕ",
+      "deps": [
+        "A76043.Quad",
+        "A76043.frame"
+      ]
+    },
+    {
+      "id": "A76043.mixing",
+      "kind": "theorem",
+      "statement": "∀ (a : ℕ → ℕ) {C K : ℕ},\n  1000 ≤ C →\n    20000 * C * (A76043.cut C + 1) ≤ K →\n      ∀ᶠ (N : ℕ) in Filter.atTop,\n        8 * ↑N ^ 2 / ↑C ≤ A76043.cnt (A76043.seen a N) →\n          8 * ↑N ^ 2 / ↑C ≤ A76043.cnt (A76043.lost a N) →\n            A76043.gain C * (↑N ^ 2 * ↑(K * N) ^ 2) ≤\n              A76043.weight (A76043.seen a N) (A76043.lost a (K * N)) +\n                A76043.weight (A76043.lost a N) (A76043.seen a (K * N))",
+      "deps": [
+        "A76043.Separated",
+        "A76043.Setup",
+        "A76043.cnt",
+        "A76043.crossing",
+        "A76043.cut",
+        "A76043.gain",
+        "A76043.lost",
+        "A76043.prime_few",
+        "A76043.seen",
+        "A76043.separate",
+        "A76043.setup_exists",
+        "A76043.weight"
+      ]
+    },
+    {
+      "id": "A76043.mod4_nsq",
+      "kind": "theorem",
+      "statement": "∀ {x : ℕ}, x % 4 = 2 → ∀ (k : ℕ), ¬k ^ 2 ≡ x [MOD 4]",
+      "deps": []
+    },
+    {
+      "id": "A76043.mod_count",
+      "kind": "theorem",
+      "statement": "∀ {a L q : ℕ},\n  0 < q →\n    ∀ {s R : Finset ℕ} (f : ℕ → ℕ),\n      (∀ i ∈ s, i ∈ Finset.Ioc a (a + L) ∧ f i ∈ R) →\n        (∀ i ∈ s, ∀ j ∈ s, f i = f j → i ≡ j [MOD q]) → A76043.cnt s ≤ (↑L / ↑q + 1) * A76043.cnt R",
+      "deps": [
+        "A76043.cnt",
+        "A76043.cnt_inj",
+        "A76043.cnt_prod",
+        "A76043.cnt_rng"
+      ]
+    },
+    {
+      "id": "A76043.mult_bound",
+      "kind": "theorem",
+      "statement": "∀ {s : Finset ℕ} {e : ℕ} {B : ℝ}, 0 < e → 0 ≤ B → (∀ k ∈ s, 0 < k ∧ e ∣ k ∧ ↑k ≤ B) → A76043.cnt s ≤ B / ↑e",
+      "deps": [
+        "A76043.cnt",
+        "A76043.cnt_Ioc",
+        "A76043.cnt_inj"
+      ]
+    },
+    {
+      "id": "A76043.mult_bound_zero",
+      "kind": "theorem",
+      "statement": "∀ {s : Finset ℕ} {e : ℕ} {B : ℝ}, 0 < e → 0 ≤ B → (∀ k ∈ s, e ∣ k ∧ ↑k ≤ B) → A76043.cnt s ≤ B / ↑e + 1",
+      "deps": [
+        "A76043.cnt",
+        "A76043.cnt_mono",
+        "A76043.cnt_union",
+        "A76043.mult_bound"
+      ]
+    },
+    {
+      "id": "A76043.nb",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Finset ℕ",
+      "deps": [
+        "A76043.ground"
+      ]
+    },
+    {
+      "id": "A76043.nb_lower",
+      "kind": "theorem",
+      "statement": "∀ {D : ℕ},\n  0 < D → ∃ c, 0 < c ∧ ∀ᶠ (N : ℕ) in Filter.atTop, ∀ x ∈ A76043.ground N, c * ↑N ≤ A76043.cnt (A76043.nb x (N / D))",
+      "deps": [
+        "A76043.Valid",
+        "A76043.cnt",
+        "A76043.degree",
+        "A76043.degree_est",
+        "A76043.degree_upper",
+        "A76043.dens",
+        "A76043.dens_ge",
+        "A76043.ground",
+        "A76043.mem_ground",
+        "A76043.nb"
+      ]
+    },
+    {
+      "id": "A76043.nb_upper",
+      "kind": "theorem",
+      "statement": "∀ {x N : ℕ}, x ∈ A76043.ground N → A76043.cnt (A76043.nb x N) ≤ 2 * ↑N",
+      "deps": [
+        "A76043.Valid",
+        "A76043.cnt",
+        "A76043.cnt_Ioc",
+        "A76043.cnt_inj",
+        "A76043.ground",
+        "A76043.mem_ground",
+        "A76043.mem_nb",
+        "A76043.nb"
+      ]
+    },
+    {
+      "id": "A76043.near_top",
+      "kind": "theorem",
+      "statement": "∀ {F M L u : ℕ}, 0 < F → u < F → (L + 2) * F ≤ M → ∃ z, u ≡ z [MOD F] ∧ z + L * F ≤ M ∧ M ≤ z + (L + 2) * F",
+      "deps": []
+    },
+    {
+      "id": "A76043.nextTerm",
+      "kind": "def",
+      "statement": "List ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "A76043.nextTerm_spec",
+      "kind": "theorem",
+      "statement": "∀ (L : List ℕ),\n  (∃ m, OMA.S_oeis_a076043.eligible L.toFinset (L.getLastD 2) m) →\n    OMA.S_oeis_a076043.eligible L.toFinset (L.getLastD 2) (A76043.nextTerm L) ∧\n      ∀ (m : ℕ), OMA.S_oeis_a076043.eligible L.toFinset (L.getLastD 2) m → A76043.nextTerm L ≤ m",
+      "deps": [
+        "A76043.nextTerm"
+      ]
+    },
+    {
+      "id": "A76043.no_growth",
+      "kind": "theorem",
+      "statement": "∀ {a : ℕ → ℕ} {e d : ℝ} {K P : ℕ},\n  0 < d →\n    (∀ (L : ℕ), ∃ M, L ≤ M ∧ d * ↑M ^ 2 ≤ A76043.cnt (A76043.seen a M)) →\n      0 < K →\n        0 < e →\n          (∀ᶠ (N : ℕ) in Filter.atTop,\n              d / 160 ≤ A76043.ratio a P (K * N) → A76043.ratio a P (K * N) + e ≤ A76043.ratio a P N) →\n            False",
+      "deps": [
+        "A76043.cnt",
+        "A76043.ratio",
+        "A76043.ratio_bound",
+        "A76043.ratio_large_multiple",
+        "A76043.seen"
+      ]
+    },
+    {
+      "id": "A76043.odd_primes_sum",
+      "kind": "theorem",
+      "statement": "∀ {P : ℕ}, 2 ≤ P → ∑ p ∈ P.primesLE.erase 2, 1 / ↑p ^ 2 ≤ 17 / 72",
+      "deps": [
+        "A76043.prime_inv_sum"
+      ]
+    },
+    {
+      "id": "A76043.orient",
+      "kind": "def",
+      "statement": "A76043.Duo → Bool",
+      "deps": [
+        "A76043.Duo"
+      ]
+    },
+    {
+      "id": "A76043.packed_live",
+      "kind": "theorem",
+      "statement": "∀ {α : Type} {a : ℕ → ℕ} {N D i : ℕ} {c : ℝ},\n  OMA.S_oeis_a076043.IsGreedy a →\n    ∀ {s : Finset α} {f : α → ℕ},\n      A76043.Packed a N i c s f →\n        A76043.cnt (A76043.seen a (N / D)) ≤ c / (2 * 2 ^ i) * A76043.cnt (A76043.seen a N) →\n          c / 2 * A76043.cnt (A76043.seen a N) * ↑N ^ i ≤ A76043.cnt (A76043.live a N D s f)",
+      "deps": [
+        "A76043.Hit",
+        "A76043.Packed",
+        "A76043.blocked",
+        "A76043.blocked_le",
+        "A76043.cnt",
+        "A76043.cnt_fib_le",
+        "A76043.cnt_filter_add",
+        "A76043.cnt_mono",
+        "A76043.follow",
+        "A76043.ground",
+        "A76043.live",
+        "A76043.mem_seen",
+        "A76043.seen"
+      ]
+    },
+    {
+      "id": "A76043.packed_new",
+      "kind": "theorem",
+      "statement": "∀ {α : Type} [inst : DecidableEq α] {a : ℕ → ℕ} {N D i : ℕ} {c : ℝ},\n  OMA.S_oeis_a076043.IsGreedy a →\n    ∀ {s : Finset α} {f : α → ℕ},\n      A76043.Packed a N i c s f →\n        ∀ {b : ℝ},\n          0 < b →\n            (∀ x ∈ A76043.ground N, b * ↑N ≤ A76043.cnt (A76043.nb x (N / D))) →\n              A76043.cnt (A76043.seen a (N / D)) ≤ c / (2 * 2 ^ i) * A76043.cnt (A76043.seen a N) →\n                A76043.Packed a N (i + 1) (c / 2 * b) (A76043.extendP a N D s f) Prod.snd",
+      "deps": [
+        "A76043.Hit",
+        "A76043.Packed",
+        "A76043.Valid",
+        "A76043.cnt",
+        "A76043.cnt_expand_ge",
+        "A76043.cnt_fib_le",
+        "A76043.cnt_inj",
+        "A76043.extendP",
+        "A76043.follow",
+        "A76043.follow_lt",
+        "A76043.ground",
+        "A76043.ground_mono",
+        "A76043.live",
+        "A76043.mem_extendP",
+        "A76043.mem_ground",
+        "A76043.mem_nb",
+        "A76043.mem_seen",
+        "A76043.nb",
+        "A76043.nb_upper",
+        "A76043.packed_live",
+        "A76043.seen"
+      ]
+    },
+    {
+      "id": "A76043.packed_step",
+      "kind": "theorem",
+      "statement": "∀ {a : ℕ → ℕ},\n  OMA.S_oeis_a076043.IsGreedy a →\n    ∀ (i : ℕ) {c : ℝ},\n      0 < c →\n        ∀ (α : Type) [inst : DecidableEq α],\n          ∃ D c',\n            0 < c' ∧\n              ∀ᶠ (N : ℕ) in Filter.atTop,\n                A76043.Record a N →\n                  ∀ (s : Finset α) (f : α → ℕ),\n                    A76043.Packed a N i c s f → A76043.Packed a N (i + 1) c' (A76043.extendP a N D s f) Prod.snd",
+      "deps": [
+        "A76043.Packed",
+        "A76043.Record",
+        "A76043.cnt",
+        "A76043.extendP",
+        "A76043.ground",
+        "A76043.nb",
+        "A76043.nb_lower",
+        "A76043.packed_new",
+        "A76043.record_small",
+        "A76043.seen"
+      ]
+    },
+    {
+      "id": "A76043.packed_zero",
+      "kind": "theorem",
+      "statement": "∀ (a : ℕ → ℕ) (N : ℕ), A76043.Packed a N 0 1 (A76043.seen a N) id",
+      "deps": [
+        "A76043.Packed",
+        "A76043.cnt",
+        "A76043.cnt_mono",
+        "A76043.ground",
+        "A76043.seen"
+      ]
+    },
+    {
+      "id": "A76043.parity",
+      "kind": "def",
+      "statement": "Finset ℕ → ℕ → Finset ℕ",
+      "deps": []
+    },
+    {
+      "id": "A76043.parity_sum",
+      "kind": "theorem",
+      "statement": "∀ (s : Finset ℕ), A76043.cnt (A76043.parity s 0) + A76043.cnt (A76043.parity s 1) = A76043.cnt s",
+      "deps": [
+        "A76043.cnt",
+        "A76043.cnt_filter_add",
+        "A76043.parity"
+      ]
+    },
+    {
+      "id": "A76043.pass",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → Prop",
+      "deps": []
+    },
+    {
+      "id": "A76043.pass_eq",
+      "kind": "theorem",
+      "statement": "∀ {x P r s : ℕ}, r ≡ s [MOD A76043.period P] → (A76043.pass x P r ↔ A76043.pass x P s)",
+      "deps": [
+        "A76043.pass",
+        "A76043.period"
+      ]
+    },
+    {
+      "id": "A76043.pass_of_sqfree",
+      "kind": "theorem",
+      "statement": "∀ {x P r : ℕ}, x ≤ r ^ 2 → Squarefree (r ^ 2 - x) → A76043.pass x P r",
+      "deps": [
+        "A76043.pass"
+      ]
+    },
+    {
+      "id": "A76043.path_cross",
+      "kind": "theorem",
+      "statement": "∀ {a : ℕ → ℕ} {C N K P h : ℕ} {A B : Finset ℕ} {p : A76043.Quad},\n  A76043.Separated a N C A B →\n    p ∈ A76043.purified N (K * N) h (A76043.bundle C N K P h A B) →\n      ∃ k, A76043.branch h k p ∈ A76043.bridge a N (K * N) C",
+      "deps": [
+        "A76043.Arc",
+        "A76043.Arc.left",
+        "A76043.Arc.right",
+        "A76043.Arc.same",
+        "A76043.Duo",
+        "A76043.Hit",
+        "A76043.Leg.inner",
+        "A76043.Leg.low",
+        "A76043.Leg.outer",
+        "A76043.Quad",
+        "A76043.Separated",
+        "A76043.Separated.left",
+        "A76043.Separated.opp",
+        "A76043.Separated.right",
+        "A76043.branch",
+        "A76043.bridge",
+        "A76043.bridge_of",
+        "A76043.bundle",
+        "A76043.bundle_props",
+        "A76043.frame",
+        "A76043.ground",
+        "A76043.highL",
+        "A76043.highR",
+        "A76043.mid",
+        "A76043.pureQuad",
+        "A76043.purified"
+      ]
+    },
+    {
+      "id": "A76043.period",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "A76043.period_count",
+      "kind": "theorem",
+      "statement": "∀ (a L M : ℕ),\n  0 < M →\n    ∀ (F : ℕ → Prop) [inst : DecidablePred F],\n      (∀ (i j : ℕ), i ≡ j [MOD M] → (F i ↔ F j)) →\n        A76043.cnt (Finset.filter F (Finset.Ioc a (a + L))) ≤\n          A76043.cnt (Finset.filter F (Finset.Ioc 0 M)) / ↑M * ↑L + ↑M",
+      "deps": [
+        "A76043.cnt",
+        "A76043.cnt_Ioc",
+        "A76043.cnt_mono",
+        "A76043.mod_count"
+      ]
+    },
+    {
+      "id": "A76043.period_ge",
+      "kind": "theorem",
+      "statement": "∀ (P : ℕ), 1000 * (P + 1) ≤ A76043.period P",
+      "deps": [
+        "A76043.period"
+      ]
+    },
+    {
+      "id": "A76043.period_pos",
+      "kind": "theorem",
+      "statement": "∀ (P : ℕ), 0 < A76043.period P",
+      "deps": [
+        "A76043.period",
+        "A76043.period_ge"
+      ]
+    },
+    {
+      "id": "A76043.pref",
+      "kind": "def",
+      "statement": "ℕ → ℕ → (ℕ → ℝ) → ℝ",
+      "deps": []
+    },
+    {
+      "id": "A76043.pref_succ",
+      "kind": "theorem",
+      "statement": "∀ (a L : ℕ) (f : ℕ → ℝ), A76043.pref a (L + 1) f = A76043.pref a L f + f (a + L + 1)",
+      "deps": [
+        "A76043.pref"
+      ]
+    },
+    {
+      "id": "A76043.prefix_count",
+      "kind": "theorem",
+      "statement": "∀ {x a L H P : ℕ},\n  Squarefree x →\n    0 < P →\n      L ≤ H →\n        (∀ r ∈ Finset.Ioc a (a + L), x < r ^ 2 ∧ r ^ 2 - x ≤ H ^ 2) →\n          |A76043.cnt (Finset.filter (A76043.sfroot x) (Finset.Ioc a (a + L))) - A76043.dens P x * ↑L| ≤ A76043.err P H",
+      "deps": [
+        "A76043.bigBad",
+        "A76043.bigBad_le",
+        "A76043.cnt",
+        "A76043.cnt_Ioc",
+        "A76043.cnt_Ioc_add",
+        "A76043.cnt_filter_add",
+        "A76043.cnt_mono",
+        "A76043.cnt_sub",
+        "A76043.dens",
+        "A76043.err",
+        "A76043.pass",
+        "A76043.pass_eq",
+        "A76043.pass_of_sqfree",
+        "A76043.period",
+        "A76043.period_count",
+        "A76043.period_pos",
+        "A76043.res",
+        "A76043.sfroot",
+        "A76043.sqfree_of_pass"
+      ]
+    },
+    {
+      "id": "A76043.prime_few",
+      "kind": "theorem",
+      "statement": "∀ {ε : ℝ}, 0 < ε → ∀ᶠ (n : ℕ) in Filter.atTop, ↑n.primeCounting ≤ ε * ↑n",
+      "deps": []
+    },
+    {
+      "id": "A76043.prime_inv_sum",
+      "kind": "theorem",
+      "statement": "∀ (P : ℕ), ∑ p ∈ P.primesLE, 1 / ↑p ^ 2 ≤ 35 / 72",
+      "deps": [
+        "A76043.inv_odd"
+      ]
+    },
+    {
+      "id": "A76043.prime_sq_or",
+      "kind": "theorem",
+      "statement": "∀ {p x y : ℤ}, Prime p → p * p ∣ x * y → ¬(p ∣ x ∧ p ∣ y) → p * p ∣ x ∨ p * p ∣ y",
+      "deps": []
+    },
+    {
+      "id": "A76043.pureQuad",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → A76043.Quad → Prop",
+      "deps": [
+        "A76043.Quad",
+        "A76043.ground",
+        "A76043.highL",
+        "A76043.highR",
+        "A76043.mid"
+      ]
+    },
+    {
+      "id": "A76043.pure_of_no_bad",
+      "kind": "theorem",
+      "statement": "∀ {C N K P h r s u v : ℕ},\n  A76043.Arc C N K P h u v r s →\n    ¬A76043.bigBad u P (K * N) r →\n      ¬A76043.bigBad v P (K * N) s → A76043.frame u h r ∉ A76043.badMid P N → A76043.pureQuad N (K * N) h ((u, v), r, s)",
+      "deps": [
+        "A76043.Arc",
+        "A76043.Arc.lb",
+        "A76043.Arc.left",
+        "A76043.Arc.right",
+        "A76043.Arc.small",
+        "A76043.Arc.ub",
+        "A76043.Leg.bound",
+        "A76043.Leg.valid",
+        "A76043.Valid",
+        "A76043.badMid",
+        "A76043.bigBad",
+        "A76043.frame",
+        "A76043.ground",
+        "A76043.highL",
+        "A76043.highR",
+        "A76043.mem_ground",
+        "A76043.mid",
+        "A76043.pureQuad",
+        "A76043.sqfree_of_pass"
+      ]
+    },
+    {
+      "id": "A76043.pure_to_bridge",
+      "kind": "theorem",
+      "statement": "∀ {a : ℕ → ℕ} {C N K P h : ℕ} {A B : Finset ℕ},\n  A76043.Separated a N C A B →\n    A76043.cnt (A76043.purified N (K * N) h (A76043.bundle C N K P h A B)) ≤\n      4 * (A76043.cnt (A76043.bridge a N (K * N) C) * ↑(K * N))",
+      "deps": [
+        "A76043.Duo",
+        "A76043.Quad",
+        "A76043.Separated",
+        "A76043.branch",
+        "A76043.branch_count",
+        "A76043.bridge",
+        "A76043.bundle",
+        "A76043.cnt",
+        "A76043.cnt_cover",
+        "A76043.path_cross",
+        "A76043.pureQuad",
+        "A76043.purified"
+      ]
+    },
+    {
+      "id": "A76043.purified",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → Finset A76043.Quad → Finset A76043.Quad",
+      "deps": [
+        "A76043.Quad",
+        "A76043.pureQuad"
+      ]
+    },
+    {
+      "id": "A76043.purified_ge",
+      "kind": "theorem",
+      "statement": "∀ {C N K h : ℕ} {A B : Finset ℕ} {a : ℕ → ℕ},\n  A76043.Setup C N K (A76043.cut C) h →\n    A76043.Separated a N C A B →\n      ↑(K * N).primeCounting ≤ 1 / ↑(A76043.cut C) * ↑(K * N) →\n        ↑N ^ 2 * (↑K * ↑N) ^ 2 / (8000 * ↑C ^ 3) ≤\n          A76043.cnt (A76043.purified N (K * N) h (A76043.bundle C N K (A76043.cut C) h A B))",
+      "deps": [
+        "A76043.Quad",
+        "A76043.Separated",
+        "A76043.Setup",
+        "A76043.Setup.c",
+        "A76043.Setup.p",
+        "A76043.bundle",
+        "A76043.bundle_ge",
+        "A76043.cnt",
+        "A76043.cut",
+        "A76043.purified",
+        "A76043.removal_bound"
+      ]
+    },
+    {
+      "id": "A76043.quad_ext",
+      "kind": "theorem",
+      "statement": "∀ {C N K P h : ℕ} {A B : Finset ℕ} {p q : A76043.Quad},\n  p ∈ A76043.bundle C N K P h A B →\n    q ∈ A76043.bundle C N K P h A B → A76043.mid h p = A76043.mid h q → p.2.1 = q.2.1 → p.2.2 = q.2.2 → p = q",
+      "deps": [
+        "A76043.Arc",
+        "A76043.Arc.same",
+        "A76043.Quad",
+        "A76043.bundle",
+        "A76043.bundle_props",
+        "A76043.frame",
+        "A76043.mid"
+      ]
+    },
+    {
+      "id": "A76043.ratio",
+      "kind": "def",
+      "statement": "(ℕ → ℕ) → ℕ → ℕ → ℝ",
+      "deps": [
+        "A76043.dens",
+        "A76043.seen"
+      ]
+    },
+    {
+      "id": "A76043.ratio_bottom",
+      "kind": "theorem",
+      "statement": "∀ (a : ℕ → ℕ) (P : ℕ) {N : ℕ}, 0 < N → A76043.cnt (A76043.seen a N) * (1 / 40) ≤ A76043.ratio a P N * ↑N ^ 2",
+      "deps": [
+        "A76043.Hit",
+        "A76043.Valid",
+        "A76043.cnt",
+        "A76043.dens",
+        "A76043.dens_ge",
+        "A76043.ground",
+        "A76043.mem_ground",
+        "A76043.mem_seen",
+        "A76043.ratio",
+        "A76043.ratio_mass",
+        "A76043.seen"
+      ]
+    },
+    {
+      "id": "A76043.ratio_bound",
+      "kind": "theorem",
+      "statement": "∀ (a : ℕ → ℕ) (P : ℕ) {N : ℕ}, 0 < N → A76043.ratio a P N ≤ 1",
+      "deps": [
+        "A76043.cnt",
+        "A76043.ratio",
+        "A76043.ratio_top",
+        "A76043.seen",
+        "A76043.seen_le"
+      ]
+    },
+    {
+      "id": "A76043.ratio_large_multiple",
+      "kind": "theorem",
+      "statement": "∀ {a : ℕ → ℕ} {d : ℝ},\n  0 < d →\n    (∀ (L : ℕ), ∃ M, L ≤ M ∧ d * ↑M ^ 2 ≤ A76043.cnt (A76043.seen a M)) →\n      ∀ {B : ℕ}, 0 < B → ∀ (P L : ℕ), ∃ N, L ≤ N ∧ 0 < N ∧ d / 160 ≤ A76043.ratio a P (B * N)",
+      "deps": [
+        "A76043.Hit",
+        "A76043.cnt",
+        "A76043.cnt_mono",
+        "A76043.ground",
+        "A76043.ground_mono",
+        "A76043.mem_seen",
+        "A76043.ratio",
+        "A76043.ratio_bottom",
+        "A76043.seen"
+      ]
+    },
+    {
+      "id": "A76043.ratio_mass",
+      "kind": "theorem",
+      "statement": "∀ (a : ℕ → ℕ) (P : ℕ) {N : ℕ}, 0 < N → A76043.ratio a P N * ↑N ^ 2 = ∑ x ∈ A76043.seen a N, A76043.dens P x",
+      "deps": [
+        "A76043.dens",
+        "A76043.ratio",
+        "A76043.seen"
+      ]
+    },
+    {
+      "id": "A76043.ratio_top",
+      "kind": "theorem",
+      "statement": "∀ (a : ℕ → ℕ) (P : ℕ) {N : ℕ}, 0 < N → A76043.ratio a P N * ↑N ^ 2 ≤ A76043.cnt (A76043.seen a N)",
+      "deps": [
+        "A76043.cnt",
+        "A76043.dens",
+        "A76043.dens_le",
+        "A76043.ratio",
+        "A76043.ratio_mass",
+        "A76043.seen"
+      ]
+    },
+    {
+      "id": "A76043.raw",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → Finset (ℕ × ℕ × ℕ)",
+      "deps": [
+        "A76043.choices",
+        "A76043.expand"
+      ]
+    },
+    {
+      "id": "A76043.raw_end",
+      "kind": "theorem",
+      "statement": "∀ {a : ℕ → ℕ},\n  OMA.S_oeis_a076043.IsGreedy a →\n    ∀ {w U V T : ℕ},\n      A76043.Valid w →\n        ¬A76043.Hit a w →\n          w < U →\n            4 * U ^ 2 < V →\n              2 * V < T →\n                ∀ p ∈ A76043.raw w U V T,\n                  ∃ y ∈ A76043.lost a (2 * T) ∪ A76043.blocked a (2 * T) (2 * V), A76043.value p = ↑w + ↑y",
+      "deps": [
+        "A76043.Hit",
+        "A76043.Triple",
+        "A76043.Valid",
+        "A76043.blocked",
+        "A76043.chain_value",
+        "A76043.choice_valid",
+        "A76043.choices",
+        "A76043.expand",
+        "A76043.follow",
+        "A76043.follow_lt",
+        "A76043.forced_lost",
+        "A76043.ground",
+        "A76043.lost",
+        "A76043.mem_expand",
+        "A76043.mem_ground",
+        "A76043.mem_lost",
+        "A76043.mem_seen",
+        "A76043.raw",
+        "A76043.seen",
+        "A76043.sfroot",
+        "A76043.value"
+      ]
+    },
+    {
+      "id": "A76043.raw_many",
+      "kind": "theorem",
+      "statement": "∀ {w U V T : ℕ},\n  A76043.Valid w →\n    w < U ^ 2 →\n      2 * U < V →\n        2 * V < T →\n          A76043.Rich U →\n            A76043.Rich V → A76043.Rich T → ↑U / 100 * (↑V / 100 * (↑T / 100)) ≤ A76043.cnt (A76043.raw w U V T)",
+      "deps": [
+        "A76043.Rich",
+        "A76043.Valid",
+        "A76043.choice_valid",
+        "A76043.choices",
+        "A76043.cnt",
+        "A76043.cnt_expand_ge",
+        "A76043.expand",
+        "A76043.raw"
+      ]
+    },
+    {
+      "id": "A76043.record_large",
+      "kind": "theorem",
+      "statement": "∀ {a : ℕ → ℕ},\n  OMA.S_oeis_a076043.IsGreedy a → ∀ (L : ℕ), ∃ N, L ≤ N ∧ A76043.Record a N ∧ 0 < A76043.cnt (A76043.seen a N)",
+      "deps": [
+        "A76043.Hit",
+        "A76043.Record",
+        "A76043.Valid",
+        "A76043.cnt",
+        "A76043.cnt_mono",
+        "A76043.cnt_nonneg",
+        "A76043.eventual_scale",
+        "A76043.exists_exit",
+        "A76043.follow",
+        "A76043.follow_lt",
+        "A76043.ground",
+        "A76043.mem_ground",
+        "A76043.mem_nb",
+        "A76043.mem_seen",
+        "A76043.nb",
+        "A76043.nb_lower",
+        "A76043.seen",
+        "A76043.seen_le"
+      ]
+    },
+    {
+      "id": "A76043.record_small",
+      "kind": "theorem",
+      "statement": "∀ {c : ℝ},\n  0 < c →\n    ∃ D,\n      0 < D ∧\n        ∀ (a : ℕ → ℕ) (N : ℕ),\n          0 < N → A76043.Record a N → A76043.cnt (A76043.seen a (N / D)) ≤ c * A76043.cnt (A76043.seen a N)",
+      "deps": [
+        "A76043.Record",
+        "A76043.cnt",
+        "A76043.cnt_nonneg",
+        "A76043.seen",
+        "A76043.seen_le"
+      ]
+    },
+    {
+      "id": "A76043.recover",
+      "kind": "theorem",
+      "statement": "∀ {x y : ℕ}, IsSquare (x + y) → x + y = (x + y).sqrt ^ 2",
+      "deps": []
+    },
+    {
+      "id": "A76043.removal_bound",
+      "kind": "theorem",
+      "statement": "∀ {C N K P h : ℕ} {A B : Finset ℕ} {a : ℕ → ℕ},\n  0 < P →\n    A76043.Separated a N C A B →\n      ↑(K * N).primeCounting ≤ 1 / ↑P * ↑(K * N) →\n        A76043.cnt (A76043.bundle C N K P h A B) ≤\n          A76043.cnt (A76043.purified N (K * N) h (A76043.bundle C N K P h A B)) + 9 * (↑N ^ 2 * (↑K * ↑N) ^ 2) / ↑P",
+      "deps": [
+        "A76043.Arc",
+        "A76043.Arc.left",
+        "A76043.Arc.right",
+        "A76043.Arc.same",
+        "A76043.Leg.high",
+        "A76043.Leg.pos",
+        "A76043.Quad",
+        "A76043.Separated",
+        "A76043.Separated.left",
+        "A76043.Separated.right",
+        "A76043.badMid",
+        "A76043.badMid_le",
+        "A76043.badRoot",
+        "A76043.badRoot_le",
+        "A76043.bigBad",
+        "A76043.bundle",
+        "A76043.bundle_props",
+        "A76043.cnt",
+        "A76043.cnt_Ioc",
+        "A76043.cnt_inj",
+        "A76043.cnt_mono",
+        "A76043.cnt_prod",
+        "A76043.cnt_union",
+        "A76043.expand",
+        "A76043.frame",
+        "A76043.ground",
+        "A76043.mem_expand",
+        "A76043.mid",
+        "A76043.pureQuad",
+        "A76043.pure_of_no_bad",
+        "A76043.purified",
+        "A76043.quad_ext"
+      ]
+    },
+    {
+      "id": "A76043.res",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Finset ℕ",
+      "deps": [
+        "A76043.pass",
+        "A76043.period"
+      ]
+    },
+    {
+      "id": "A76043.root_mem",
+      "kind": "theorem",
+      "statement": "∀ {x p r : ℕ}, 0 < p → r ^ 2 ≡ x [MOD p ^ 2] → r % p ^ 2 ∈ A76043.roots x p",
+      "deps": [
+        "A76043.roots"
+      ]
+    },
+    {
+      "id": "A76043.root_pair",
+      "kind": "theorem",
+      "statement": "∀ {x p r s : ℕ},\n  Squarefree x → Nat.Prime p → 2 < p → r ∈ A76043.roots x p → s ∈ A76043.roots x p → r = s ∨ p ^ 2 ∣ r + s",
+      "deps": [
+        "A76043.prime_sq_or",
+        "A76043.roots"
+      ]
+    },
+    {
+      "id": "A76043.roots",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Finset ℕ",
+      "deps": []
+    },
+    {
+      "id": "A76043.roots_le",
+      "kind": "theorem",
+      "statement": "∀ {x p : ℕ}, Squarefree x → Nat.Prime p → A76043.cnt (A76043.roots x p) ≤ 2",
+      "deps": [
+        "A76043.cnt",
+        "A76043.root_pair",
+        "A76043.roots"
+      ]
+    },
+    {
+      "id": "A76043.routeOK",
+      "kind": "def",
+      "statement": "(ℕ → ℕ) → ℕ → A76043.Route → Prop",
+      "deps": [
+        "A76043.Route",
+        "A76043.ground",
+        "A76043.seen"
+      ]
+    },
+    {
+      "id": "A76043.route_density",
+      "kind": "theorem",
+      "statement": "∀ {a : ℕ → ℕ} {N x : ℕ},\n  0 < N →\n    ∀ {s : Finset A76043.Route} {c : ℝ},\n      0 < c →\n        c * ↑N ^ 3 ≤ A76043.cnt s →\n          (∀ p ∈ s, A76043.routeOK a N p ∧ p.1.1.1 = x) → c ^ 2 / 384000 * ↑N ^ 2 ≤ A76043.cnt (A76043.seen a N)",
+      "deps": [
+        "A76043.Hit",
+        "A76043.Route",
+        "A76043.Triple",
+        "A76043.chain_count",
+        "A76043.chain_value",
+        "A76043.cnt",
+        "A76043.cnt_inj",
+        "A76043.cnt_nonneg",
+        "A76043.colset",
+        "A76043.dense_collision",
+        "A76043.encode",
+        "A76043.ground",
+        "A76043.mem_seen",
+        "A76043.recover",
+        "A76043.routeOK",
+        "A76043.route_inj",
+        "A76043.route_root",
+        "A76043.seen",
+        "A76043.value"
+      ]
+    },
+    {
+      "id": "A76043.route_inj",
+      "kind": "theorem",
+      "statement": "∀ {a : ℕ → ℕ} {N : ℕ} {p q : A76043.Route},\n  A76043.routeOK a N p → A76043.routeOK a N q → p.1.1.1 = q.1.1.1 → A76043.encode p = A76043.encode q → p = q",
+      "deps": [
+        "A76043.Route",
+        "A76043.Triple",
+        "A76043.encode",
+        "A76043.ground",
+        "A76043.recover",
+        "A76043.routeOK",
+        "A76043.seen"
+      ]
+    },
+    {
+      "id": "A76043.route_root",
+      "kind": "theorem",
+      "statement": "∀ {x y N : ℕ}, x ∈ A76043.ground N → y ∈ A76043.ground N → IsSquare (x + y) → (x + y).sqrt ∈ Finset.Ioc 0 (2 * N)",
+      "deps": [
+        "A76043.Valid",
+        "A76043.ground",
+        "A76043.mem_ground"
+      ]
+    },
+    {
+      "id": "A76043.runs",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "A76043.seen",
+      "kind": "def",
+      "statement": "(ℕ → ℕ) → ℕ → Finset ℕ",
+      "deps": [
+        "A76043.Hit",
+        "A76043.ground"
+      ]
+    },
+    {
+      "id": "A76043.seen_dense",
+      "kind": "theorem",
+      "statement": "∀ {a : ℕ → ℕ},\n  OMA.S_oeis_a076043.IsGreedy a → ∃ d, 0 < d ∧ ∀ (L : ℕ), ∃ N, L ≤ N ∧ d * ↑N ^ 2 ≤ A76043.cnt (A76043.seen a N)",
+      "deps": [
+        "A76043.Hit",
+        "A76043.Packed",
+        "A76043.Record",
+        "A76043.Route",
+        "A76043.cnt",
+        "A76043.extendP",
+        "A76043.follow",
+        "A76043.ground",
+        "A76043.large_fiber",
+        "A76043.mem_extendP",
+        "A76043.mem_seen",
+        "A76043.packed_step",
+        "A76043.packed_zero",
+        "A76043.record_large",
+        "A76043.routeOK",
+        "A76043.route_density",
+        "A76043.seen"
+      ]
+    },
+    {
+      "id": "A76043.seen_le",
+      "kind": "theorem",
+      "statement": "∀ (a : ℕ → ℕ) (N : ℕ), A76043.cnt (A76043.seen a N) ≤ ↑N ^ 2",
+      "deps": [
+        "A76043.Hit",
+        "A76043.cnt",
+        "A76043.cnt_mono",
+        "A76043.ground",
+        "A76043.ground_size",
+        "A76043.seen"
+      ]
+    },
+    {
+      "id": "A76043.separate",
+      "kind": "theorem",
+      "statement": "∀ {a : ℕ → ℕ} {N C : ℕ},\n  1000 ≤ C →\n    C ≤ N →\n      8 * ↑N ^ 2 / ↑C ≤ A76043.cnt (A76043.seen a N) →\n        8 * ↑N ^ 2 / ↑C ≤ A76043.cnt (A76043.lost a N) → ∃ s t, A76043.Separated a N C s t",
+      "deps": [
+        "A76043.Hit",
+        "A76043.Separated",
+        "A76043.Separated.mk",
+        "A76043.ample_parity",
+        "A76043.cnt",
+        "A76043.color_sum",
+        "A76043.ground",
+        "A76043.lost",
+        "A76043.mem_lost",
+        "A76043.mem_seen",
+        "A76043.parity",
+        "A76043.parity_sum",
+        "A76043.seen",
+        "A76043.trim",
+        "A76043.trim_large"
+      ]
+    },
+    {
+      "id": "A76043.seq_inj",
+      "kind": "theorem",
+      "statement": "∀ {a : ℕ → ℕ}, OMA.S_oeis_a076043.IsGreedy a → ∀ {m n : ℕ}, 1 ≤ m → 1 ≤ n → a m = a n → m = n",
+      "deps": []
+    },
+    {
+      "id": "A76043.setup_exists",
+      "kind": "theorem",
+      "statement": "∀ {C N K P : ℕ}, 0 < C → 3 ≤ P → 20000 * C * (P + 1) ≤ K → K * P.factorial ≤ N → ∃ h, A76043.Setup C N K P h",
+      "deps": [
+        "A76043.Setup",
+        "A76043.Setup.mk",
+        "A76043.runs"
+      ]
+    },
+    {
+      "id": "A76043.sfroot",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Prop",
+      "deps": []
+    },
+    {
+      "id": "A76043.shuf",
+      "kind": "def",
+      "statement": "Fin 6 → A76043.Tile → A76043.Tile",
+      "deps": [
+        "A76043.Duo",
+        "A76043.Tile"
+      ]
+    },
+    {
+      "id": "A76043.shuf_inj",
+      "kind": "theorem",
+      "statement": "∀ (k : Fin 6), Function.Injective (A76043.shuf k)",
+      "deps": [
+        "A76043.Duo",
+        "A76043.Tile",
+        "A76043.shuf"
+      ]
+    },
+    {
+      "id": "A76043.shuf_tile_inj",
+      "kind": "theorem",
+      "statement": "∀ (k : Fin 6), Function.Injective fun p => A76043.shuf k (A76043.tile p.1 p.2)",
+      "deps": [
+        "A76043.Duo",
+        "A76043.Tile",
+        "A76043.Triple",
+        "A76043.shuf",
+        "A76043.shuf_inj",
+        "A76043.tile"
+      ]
+    },
+    {
+      "id": "A76043.side",
+      "kind": "def",
+      "statement": "A76043.Tile → A76043.Side",
+      "deps": [
+        "A76043.Duo",
+        "A76043.Side",
+        "A76043.Tile",
+        "A76043.orient"
+      ]
+    },
+    {
+      "id": "A76043.smooth_all",
+      "kind": "theorem",
+      "statement": "∀ {r s z : ℕ → ℕ} {a b P L : ℕ},\n  Squarefree a →\n    Squarefree b →\n      3 ≤ P →\n        40 * (P + 1) ≤ L →\n          (∀ p ∈ P.primesLE, 3 ≤ p → A76043.Steady (p ^ 2) r ∧ A76043.Steady (p ^ 2) s ∧ A76043.Steady (p ^ 2) z) →\n            (∀ (i j : ℕ),\n                i ≡ j [MOD 9] → A76043.Smooth a b 3 (r i) (s i) (z i) → A76043.Smooth a b 3 (r j) (s j) (z j)) →\n              ↑L / 4 ≤\n                A76043.cnt\n                  ({i ∈ Finset.Ioc 0 (18 + 9 * L) | ∀ p ∈ P.primesLE, 3 ≤ p → A76043.Smooth a b p (r i) (s i) (z i)})",
+      "deps": [
+        "A76043.Smooth",
+        "A76043.Steady",
+        "A76043.cnt",
+        "A76043.cnt_Ioc",
+        "A76043.cnt_filter_add",
+        "A76043.cnt_inj",
+        "A76043.cnt_pos",
+        "A76043.smooth_bad",
+        "A76043.smooth_large",
+        "A76043.steady_shift"
+      ]
+    },
+    {
+      "id": "A76043.smooth_bad",
+      "kind": "theorem",
+      "statement": "∀ {r s z : ℕ → ℕ} {a b p : ℕ},\n  Squarefree a →\n    Squarefree b →\n      Nat.Prime p →\n        A76043.Steady (p ^ 2) r →\n          A76043.Steady (p ^ 2) s →\n            A76043.Steady (p ^ 2) z →\n              ∀ (L : ℕ),\n                A76043.cnt ({i ∈ Finset.Ioc 0 L | ¬A76043.Smooth a b p (r i) (s i) (z i)}) ≤ 5 * ↑L * (1 / ↑p ^ 2) + 5",
+      "deps": [
+        "A76043.Smooth",
+        "A76043.Steady",
+        "A76043.cnt",
+        "A76043.cnt_mono",
+        "A76043.cnt_union",
+        "A76043.linear_bad",
+        "A76043.linear_root_bad"
+      ]
+    },
+    {
+      "id": "A76043.smooth_large",
+      "kind": "theorem",
+      "statement": "∀ {r s z : ℕ → ℕ} {a b P L : ℕ},\n  Squarefree a →\n    Squarefree b →\n      40 * (P + 1) ≤ L →\n        (∀ p ∈ P.primesLE, 5 ≤ p → A76043.Steady (p ^ 2) r ∧ A76043.Steady (p ^ 2) s ∧ A76043.Steady (p ^ 2) z) →\n          ↑L / 4 ≤ A76043.cnt ({i ∈ Finset.Ioc 0 L | ∀ p ∈ P.primesLE, 5 ≤ p → A76043.Smooth a b p (r i) (s i) (z i)})",
+      "deps": [
+        "A76043.Smooth",
+        "A76043.Steady",
+        "A76043.cnt",
+        "A76043.cnt_Ioc",
+        "A76043.cnt_cover",
+        "A76043.cnt_filter_add",
+        "A76043.inv_odd",
+        "A76043.smooth_bad"
+      ]
+    },
+    {
+      "id": "A76043.smooth_two",
+      "kind": "theorem",
+      "statement": "∀ {h a b r s : ℕ},\n  h % 2 = 1 →\n    Squarefree b →\n      b % 2 = 0 → A76043.frame a h r = A76043.frame b (h + 1) s → A76043.Smooth a b 2 r s (A76043.frame a h r)",
+      "deps": [
+        "A76043.Smooth",
+        "A76043.frame",
+        "A76043.mod4_nsq"
+      ]
+    },
+    {
+      "id": "A76043.spare",
+      "kind": "def",
+      "statement": "Fin 4 → A76043.Quad → ℕ",
+      "deps": [
+        "A76043.Quad"
+      ]
+    },
+    {
+      "id": "A76043.sparse_collision",
+      "kind": "theorem",
+      "statement": "∀ {s : Finset A76043.Triple} {U V T : ℕ},\n  V ≤ T →\n    4 * U ^ 2 < V →\n      V ≤ 16 * U ^ 2 →\n        T ≤ U * V →\n          (∀ p ∈ s, A76043.Window U V T p) → A76043.cnt (A76043.colset s A76043.value) ≤ 24000 * ↑U ^ 2 * ↑V ^ 2",
+      "deps": [
+        "A76043.GoodTile",
+        "A76043.InBox",
+        "A76043.Triple",
+        "A76043.Window",
+        "A76043.cnt",
+        "A76043.collision_main",
+        "A76043.colset",
+        "A76043.shuf",
+        "A76043.sparse_good",
+        "A76043.tile",
+        "A76043.value"
+      ]
+    },
+    {
+      "id": "A76043.sparse_good",
+      "kind": "theorem",
+      "statement": "∀ {p q : A76043.Triple} {U V T : ℕ},\n  V ≤ T →\n    4 * U ^ 2 < V →\n      A76043.Window U V T p →\n        A76043.Window U V T q → A76043.value p = A76043.value q → p ≠ q → A76043.GoodTile U V T (A76043.tile p q)",
+      "deps": [
+        "A76043.Balanced",
+        "A76043.Duo",
+        "A76043.GoodTile",
+        "A76043.GoodTile.mk",
+        "A76043.Tile",
+        "A76043.Triple",
+        "A76043.Window",
+        "A76043.abs_gap",
+        "A76043.dif",
+        "A76043.dif_zero",
+        "A76043.gap",
+        "A76043.gap_zero",
+        "A76043.tile",
+        "A76043.tile_bal",
+        "A76043.tot",
+        "A76043.value"
+      ]
+    },
+    {
+      "id": "A76043.sqfree_of_pass",
+      "kind": "theorem",
+      "statement": "∀ {x P H r : ℕ}, x < r ^ 2 → r ^ 2 - x ≤ H ^ 2 → A76043.pass x P r → ¬A76043.bigBad x P H r → Squarefree (r ^ 2 - x)",
+      "deps": [
+        "A76043.bigBad",
+        "A76043.pass"
+      ]
+    },
+    {
+      "id": "A76043.sqrt_error",
+      "kind": "theorem",
+      "statement": "∀ (x : ℕ), |↑x.sqrt ^ 2 + ↑x.sqrt - ↑x| ≤ ↑x.sqrt + 1",
+      "deps": []
+    },
+    {
+      "id": "A76043.square_bad_bound",
+      "kind": "theorem",
+      "statement": "∀ {s : Finset ℕ},\n  (∀ p ∈ s, 0 < p) → ∀ (M : ℕ), A76043.cnt ({z ∈ Finset.Ioc 0 M | ∃ p ∈ s, p ^ 2 ∣ z}) ≤ ↑M * ∑ p ∈ s, 1 / ↑p ^ 2",
+      "deps": [
+        "A76043.cnt",
+        "A76043.cnt_cover",
+        "A76043.mult_bound"
+      ]
+    },
+    {
+      "id": "A76043.steady_linear",
+      "kind": "theorem",
+      "statement": "∀ {q u : ℕ}, q.Coprime u → ∀ (w : ℕ), A76043.Steady q fun i => w + u * i",
+      "deps": [
+        "A76043.Steady"
+      ]
+    },
+    {
+      "id": "A76043.steady_shift",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ},\n  Nat.Prime p → 5 ≤ p → ∀ {f : ℕ → ℕ}, A76043.Steady (p ^ 2) f → ∀ (w : ℕ), A76043.Steady (p ^ 2) fun i => f (w + 9 * i)",
+      "deps": [
+        "A76043.Steady",
+        "A76043.steady_linear"
+      ]
+    },
+    {
+      "id": "A76043.stride",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "A76043.sum_inj_le",
+      "kind": "theorem",
+      "statement": "∀ {α β : Type} {s : Finset α} {t : Finset β} {f : α → ℝ} {g : β → ℝ} (i : α → β),\n  (∀ x ∈ s, i x ∈ t) →\n    (∀ x ∈ s, ∀ y ∈ s, i x = i y → x = y) → (∀ x ∈ s, f x ≤ g (i x)) → (∀ y ∈ t, 0 ≤ g y) → ∑ x ∈ s, f x ≤ ∑ y ∈ t, g y",
+      "deps": []
+    },
+    {
+      "id": "A76043.tendsto_double",
+      "kind": "theorem",
+      "statement": "Filter.Tendsto (fun R => 2 * R) Filter.atTop Filter.atTop",
+      "deps": []
+    },
+    {
+      "id": "A76043.tile",
+      "kind": "def",
+      "statement": "A76043.Triple → A76043.Triple → A76043.Tile",
+      "deps": [
+        "A76043.Duo",
+        "A76043.Tile",
+        "A76043.Triple"
+      ]
+    },
+    {
+      "id": "A76043.tile_X",
+      "kind": "theorem",
+      "statement": "∀ {p : A76043.Tile},\n  A76043.Balanced p →\n    0 < A76043.dif p.2.1 → (A76043.dif p.2.1).gcd (A76043.dif p.2.2) / A76043.common p ∣ A76043.tot p.1",
+      "deps": [
+        "A76043.Balanced",
+        "A76043.Duo",
+        "A76043.Tile",
+        "A76043.abs_gap",
+        "A76043.common",
+        "A76043.dif",
+        "A76043.gap",
+        "A76043.gap_dvd",
+        "A76043.tot"
+      ]
+    },
+    {
+      "id": "A76043.tile_Z",
+      "kind": "theorem",
+      "statement": "∀ {p q : A76043.Tile},\n  A76043.Balanced p →\n    A76043.Balanced q →\n      0 < A76043.dif p.2.1 →\n        A76043.side p = A76043.side q →\n          A76043.dif p.1 = A76043.dif q.1 →\n            A76043.dif p.2.1 = A76043.dif q.2.1 →\n              A76043.dif p.2.2 = A76043.dif q.2.2 →\n                A76043.tot p.1 = A76043.tot q.1 →\n                  A76043.tot p.2.2 ≡ A76043.tot q.2.2 [MOD A76043.dif p.2.1 / (A76043.dif p.2.1).gcd (A76043.dif p.2.2)]",
+      "deps": [
+        "A76043.Balanced",
+        "A76043.Duo",
+        "A76043.Side",
+        "A76043.Tile",
+        "A76043.dif",
+        "A76043.duo_ext",
+        "A76043.gap",
+        "A76043.gap_dvd",
+        "A76043.gap_mod",
+        "A76043.orient",
+        "A76043.side",
+        "A76043.tot"
+      ]
+    },
+    {
+      "id": "A76043.tile_bal",
+      "kind": "theorem",
+      "statement": "∀ {p q : A76043.Triple}, A76043.value p = A76043.value q → A76043.Balanced (A76043.tile p q)",
+      "deps": [
+        "A76043.Balanced",
+        "A76043.Triple",
+        "A76043.tile",
+        "A76043.value"
+      ]
+    },
+    {
+      "id": "A76043.tile_bound",
+      "kind": "theorem",
+      "statement": "∀ {s : Finset A76043.Tile} {U V T : ℕ},\n  V ≤ T → V ≤ 16 * U ^ 2 → (∀ p ∈ s, A76043.GoodTile U V T p) → A76043.cnt s ≤ 3840 * ↑U ^ 2 * ↑V ^ 2",
+      "deps": [
+        "A76043.GoodTile",
+        "A76043.Side",
+        "A76043.Tile",
+        "A76043.cnt",
+        "A76043.cnt_fib_le",
+        "A76043.side",
+        "A76043.tile_sum_e"
+      ]
+    },
+    {
+      "id": "A76043.tile_column",
+      "kind": "theorem",
+      "statement": "∀ {s : Finset A76043.Tile} {U V T : ℕ},\n  V ≤ T →\n    (∀ p ∈ s, A76043.GoodTile U V T p) →\n      ∀ {o : A76043.Side} {h j d X : ℕ},\n        0 < j →\n          j ≤ V →\n            (∀ p ∈ s,\n                A76043.side p = o ∧\n                  A76043.dif p.1 = h ∧ A76043.dif p.2.1 = j ∧ A76043.dif p.2.2 = d ∧ A76043.tot p.1 = X) →\n              A76043.cnt s ≤ 5 * ↑T * ↑(j.gcd d) / ↑j",
+      "deps": [
+        "A76043.Duo",
+        "A76043.GoodTile",
+        "A76043.GoodTile.Z",
+        "A76043.GoodTile.bal",
+        "A76043.GoodTile.j",
+        "A76043.Side",
+        "A76043.Tile",
+        "A76043.cnt",
+        "A76043.cnt_inj",
+        "A76043.congr_bound",
+        "A76043.dif",
+        "A76043.side",
+        "A76043.tile_Z",
+        "A76043.tile_ext",
+        "A76043.tot"
+      ]
+    },
+    {
+      "id": "A76043.tile_ext",
+      "kind": "theorem",
+      "statement": "∀ {p q : A76043.Tile},\n  A76043.Balanced p →\n    A76043.Balanced q →\n      0 < A76043.dif p.2.1 →\n        A76043.side p = A76043.side q →\n          A76043.dif p.1 = A76043.dif q.1 →\n            A76043.dif p.2.1 = A76043.dif q.2.1 →\n              A76043.dif p.2.2 = A76043.dif q.2.2 →\n                A76043.tot p.1 = A76043.tot q.1 → A76043.tot p.2.2 = A76043.tot q.2.2 → p = q",
+      "deps": [
+        "A76043.Balanced",
+        "A76043.Duo",
+        "A76043.Side",
+        "A76043.Tile",
+        "A76043.dif",
+        "A76043.duo_ext",
+        "A76043.gap",
+        "A76043.gap_eq_tot",
+        "A76043.orient",
+        "A76043.side",
+        "A76043.tot"
+      ]
+    },
+    {
+      "id": "A76043.tile_fiber",
+      "kind": "theorem",
+      "statement": "∀ {s : Finset A76043.Tile} {U V T : ℕ},\n  V ≤ T →\n    (∀ p ∈ s, A76043.GoodTile U V T p) →\n      ∀ {o : A76043.Side} {h j d e : ℕ},\n        0 < j →\n          j ≤ V →\n            0 < e →\n              (∀ p ∈ s,\n                  A76043.side p = o ∧\n                    A76043.common p = e ∧ A76043.dif p.1 = h ∧ A76043.dif p.2.1 = j ∧ A76043.dif p.2.2 = d) →\n                A76043.cnt s ≤ 20 * ↑U * ↑T * ↑e / ↑j",
+      "deps": [
+        "A76043.Duo",
+        "A76043.GoodTile",
+        "A76043.GoodTile.X",
+        "A76043.GoodTile.bal",
+        "A76043.GoodTile.j",
+        "A76043.Side",
+        "A76043.Tile",
+        "A76043.cnt",
+        "A76043.cnt_fib_le",
+        "A76043.common",
+        "A76043.dif",
+        "A76043.mult_bound",
+        "A76043.side",
+        "A76043.tile_X",
+        "A76043.tile_column",
+        "A76043.tot"
+      ]
+    },
+    {
+      "id": "A76043.tile_sum_d",
+      "kind": "theorem",
+      "statement": "∀ {s : Finset A76043.Tile} {U V T : ℕ},\n  V ≤ T →\n    (∀ p ∈ s, A76043.GoodTile U V T p) →\n      ∀ {o : A76043.Side} {h j e : ℕ},\n        0 < j →\n          j ≤ V →\n            0 < e →\n              (∀ p ∈ s, A76043.side p = o ∧ A76043.common p = e ∧ A76043.dif p.1 = h ∧ A76043.dif p.2.1 = j) →\n                A76043.cnt s ≤ 60 * ↑U * ↑V",
+      "deps": [
+        "A76043.Duo",
+        "A76043.GoodTile",
+        "A76043.GoodTile.d",
+        "A76043.Side",
+        "A76043.Tile",
+        "A76043.cnt",
+        "A76043.cnt_fib_le",
+        "A76043.common",
+        "A76043.common_prop",
+        "A76043.dif",
+        "A76043.mult_bound",
+        "A76043.side",
+        "A76043.tile_fiber"
+      ]
+    },
+    {
+      "id": "A76043.tile_sum_e",
+      "kind": "theorem",
+      "statement": "∀ {s : Finset A76043.Tile} {U V T : ℕ},\n  V ≤ T →\n    V ≤ 16 * U ^ 2 →\n      (∀ p ∈ s, A76043.GoodTile U V T p) →\n        ∀ {o : A76043.Side}, (∀ p ∈ s, A76043.side p = o) → A76043.cnt s ≤ 480 * ↑U ^ 2 * ↑V ^ 2",
+      "deps": [
+        "A76043.Duo",
+        "A76043.GoodTile",
+        "A76043.Side",
+        "A76043.Tile",
+        "A76043.cnt",
+        "A76043.cnt_fib",
+        "A76043.common",
+        "A76043.common_prop",
+        "A76043.dif",
+        "A76043.inv_one",
+        "A76043.inv_two",
+        "A76043.side",
+        "A76043.tile_sum_h"
+      ]
+    },
+    {
+      "id": "A76043.tile_sum_h",
+      "kind": "theorem",
+      "statement": "∀ {s : Finset A76043.Tile} {U V T : ℕ},\n  V ≤ T →\n    (∀ p ∈ s, A76043.GoodTile U V T p) →\n      ∀ {o : A76043.Side} {e : ℕ},\n        0 < e →\n          (∀ p ∈ s, A76043.side p = o ∧ A76043.common p = e) →\n            A76043.cnt s ≤ 60 * ↑U * ↑V ^ 2 * (↑U * (1 / ↑e ^ 2) + 1 / ↑e)",
+      "deps": [
+        "A76043.Duo",
+        "A76043.GoodTile",
+        "A76043.GoodTile.h",
+        "A76043.Side",
+        "A76043.Tile",
+        "A76043.cnt",
+        "A76043.cnt_fib_le",
+        "A76043.common",
+        "A76043.common_prop",
+        "A76043.dif",
+        "A76043.mult_bound_zero",
+        "A76043.side",
+        "A76043.tile_sum_j"
+      ]
+    },
+    {
+      "id": "A76043.tile_sum_j",
+      "kind": "theorem",
+      "statement": "∀ {s : Finset A76043.Tile} {U V T : ℕ},\n  V ≤ T →\n    (∀ p ∈ s, A76043.GoodTile U V T p) →\n      ∀ {o : A76043.Side} {h e : ℕ},\n        0 < e →\n          (∀ p ∈ s, A76043.side p = o ∧ A76043.common p = e ∧ A76043.dif p.1 = h) → A76043.cnt s ≤ 60 * ↑U * ↑V ^ 2 / ↑e",
+      "deps": [
+        "A76043.Duo",
+        "A76043.GoodTile",
+        "A76043.GoodTile.j",
+        "A76043.Side",
+        "A76043.Tile",
+        "A76043.cnt",
+        "A76043.cnt_fib_le",
+        "A76043.common",
+        "A76043.common_prop",
+        "A76043.dif",
+        "A76043.mult_bound",
+        "A76043.side",
+        "A76043.tile_sum_d"
+      ]
+    },
+    {
+      "id": "A76043.tot",
+      "kind": "def",
+      "statement": "A76043.Duo → ℕ",
+      "deps": [
+        "A76043.Duo"
+      ]
+    },
+    {
+      "id": "A76043.trim",
+      "kind": "def",
+      "statement": "Finset ℕ → ℕ → ℕ → Finset ℕ",
+      "deps": []
+    },
+    {
+      "id": "A76043.trim_large",
+      "kind": "theorem",
+      "statement": "∀ {s : Finset ℕ} {N C : ℕ},\n  0 < C → C ≤ N → s ⊆ A76043.ground N → 4 * ↑N ^ 2 / ↑C ≤ A76043.cnt s → ↑N ^ 2 / ↑C ≤ A76043.cnt (A76043.trim s N C)",
+      "deps": [
+        "A76043.Valid",
+        "A76043.cnt",
+        "A76043.cnt_filter_add",
+        "A76043.cnt_inj",
+        "A76043.ground",
+        "A76043.mem_ground",
+        "A76043.mult_bound",
+        "A76043.trim"
+      ]
+    },
+    {
+      "id": "A76043.value",
+      "kind": "def",
+      "statement": "A76043.Triple → ℤ",
+      "deps": [
+        "A76043.Triple"
+      ]
+    },
+    {
+      "id": "A76043.weight",
+      "kind": "def",
+      "statement": "Finset ℕ → Finset ℕ → ℝ",
+      "deps": [
+        "A76043.edge"
+      ]
+    },
+    {
+      "id": "A76043.weight_box",
+      "kind": "theorem",
+      "statement": "∀ (X Y : Finset ℕ), A76043.weight X Y = ∑ p ∈ X ×ˢ Y, A76043.edge p.1 p.2",
+      "deps": [
+        "A76043.edge",
+        "A76043.weight"
+      ]
+    },
+    {
+      "id": "A76043.weight_cross",
+      "kind": "theorem",
+      "statement": "∀ (a : ℕ → ℕ) (N H : ℕ),\n  ∑ p ∈ A76043.cross a N H, A76043.edge p.1 p.2 =\n    A76043.weight (A76043.seen a N) (A76043.lost a H) + A76043.weight (A76043.lost a N) (A76043.seen a H)",
+      "deps": [
+        "A76043.Hit",
+        "A76043.cross",
+        "A76043.edge",
+        "A76043.ground",
+        "A76043.lost",
+        "A76043.mem_lost",
+        "A76043.mem_seen",
+        "A76043.seen",
+        "A76043.weight",
+        "A76043.weight_box"
+      ]
+    },
+    {
+      "id": "A76043.weight_iv",
+      "kind": "theorem",
+      "statement": "∀ (a L : ℕ), ∑ r ∈ Finset.Ioc a (a + L), 2 * ↑r = (↑a + ↑L) ^ 2 + (↑a + ↑L) - (↑a ^ 2 + ↑a)",
+      "deps": []
+    },
+    {
+      "id": "A76043.weight_nn",
+      "kind": "theorem",
+      "statement": "∀ (X Y : Finset ℕ), 0 ≤ A76043.weight X Y",
+      "deps": [
+        "A76043.edge",
+        "A76043.edge_nn",
+        "A76043.weight"
+      ]
+    },
+    {
+      "id": "A76043.weight_split",
+      "kind": "theorem",
+      "statement": "∀ (X : Finset ℕ) (a : ℕ → ℕ) (H : ℕ),\n  A76043.weight X (A76043.ground H) = A76043.weight X (A76043.seen a H) + A76043.weight X (A76043.lost a H)",
+      "deps": [
+        "A76043.Hit",
+        "A76043.edge",
+        "A76043.ground",
+        "A76043.lost",
+        "A76043.seen",
+        "A76043.weight"
+      ]
+    },
+    {
+      "id": "A76043.weight_symm",
+      "kind": "theorem",
+      "statement": "∀ (X Y : Finset ℕ), A76043.weight X Y = A76043.weight Y X",
+      "deps": [
+        "A76043.edge",
+        "A76043.edge_symm",
+        "A76043.weight"
+      ]
+    },
+    {
+      "id": "A76043.weighted_pref_le",
+      "kind": "theorem",
+      "statement": "∀ (a L : ℕ) (f : ℕ → ℝ) {E : ℝ},\n  0 ≤ E → (∀ i ≤ L, |A76043.pref a i f| ≤ E) → |A76043.pref a L fun r => 2 * ↑r * f r| ≤ 4 * (↑a + ↑L) * E",
+      "deps": [
+        "A76043.pref",
+        "A76043.wsum_pref"
+      ]
+    },
+    {
+      "id": "A76043.wroots",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℝ",
+      "deps": [
+        "A76043.sfroot"
+      ]
+    },
+    {
+      "id": "A76043.wroots_est",
+      "kind": "theorem",
+      "statement": "∀ {x a L H P : ℕ},\n  Squarefree x →\n    0 < P →\n      L ≤ H →\n        (∀ r ∈ Finset.Ioc a (a + L), x < r ^ 2 ∧ r ^ 2 - x ≤ H ^ 2) →\n          |A76043.wroots x a L - A76043.dens P x * ((↑a + ↑L) ^ 2 + (↑a + ↑L) - (↑a ^ 2 + ↑a))| ≤\n            4 * (↑a + ↑L) * A76043.err P H",
+      "deps": [
+        "A76043.cnt",
+        "A76043.dens",
+        "A76043.err",
+        "A76043.err_nn",
+        "A76043.pref",
+        "A76043.prefix_count",
+        "A76043.sfroot",
+        "A76043.weight_iv",
+        "A76043.weighted_pref_le",
+        "A76043.wroots"
+      ]
+    },
+    {
+      "id": "A76043.wsum_pref",
+      "kind": "theorem",
+      "statement": "∀ (a L : ℕ) (f : ℕ → ℝ),\n  (A76043.pref a L fun r => 2 * ↑r * f r) =\n    2 * (↑a + ↑L) * A76043.pref a L f - 2 * ∑ i ∈ Finset.range L, A76043.pref a i f",
+      "deps": [
+        "A76043.pref",
+        "A76043.pref_succ"
+      ]
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "∃ a, OMA.S_oeis_a076043.IsGreedy a ∧ ∀ (m : ℕ), 1 < m → Squarefree m → ∃ n, 1 ≤ n ∧ a n = m",
+      "deps": [
+        "A76043.greedy_exists",
+        "A76043.greedy_surjective"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCancelMonoid.toAddRightCancelMonoid",
+    "AddCommGroup.toAddCommMonoid",
+    "AddCommGroup.toAddGroup",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddCommMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.addLeftReflectLE_of_addLeftMono",
+    "AddGroup.existsAddOfLE",
+    "AddGroup.toAddCancelMonoid",
+    "AddGroup.toSubNegMonoid",
+    "AddGroup.toSubtractionMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoid.toNSMul",
+    "AddMonoidWithOne",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddRightCancelMonoid.toAddRightCancelSemigroup",
+    "AddRightCancelSemigroup.toIsRightCancelAdd",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.false",
+    "Bool.fintype",
+    "Bool.true",
+    "CharP.cast_eq_zero",
+    "CharP.ofCharZero",
+    "CharZero",
+    "Chebyshev.eventually_primeCounting_le",
+    "Classical.byContradiction",
+    "Classical.not_forall._simp_1",
+    "Classical.not_imp._simp_1",
+    "Classical.not_imp._simp_2",
+    "Classical.not_not",
+    "Classical.or_iff_not_imp_left",
+    "Classical.propDecidable",
+    "CommGroupWithZero",
+    "CommGroupWithZero.toDivisionCommMonoid",
+    "CommGroupWithZero.toGroupWithZero",
+    "CommMagma.toMul",
+    "CommMonoid.toMonoid",
+    "CommMonoidWithZero.toMonoidWithZero",
+    "CommRing.toCommSemiring",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemigroup.toCommMagma",
+    "CommSemiring.toCommMonoidWithZero",
+    "CommSemiring.toNonUnitalCommSemiring",
+    "CommSemiring.toSemiring",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.casesOn",
+    "Decidable.decide",
+    "Decidable.iff_iff_and_or_not_and_not",
+    "Decidable.not_and_iff_not_or_not'",
+    "Decidable.not_iff",
+    "Decidable.not_not._simp_1",
+    "Decidable.of_not_not",
+    "DecidableEq",
+    "DecidablePred",
+    "Disjoint",
+    "Distrib.leftDistribClass",
+    "Distrib.rightDistribClass",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DivInvMonoid.toDiv",
+    "DivInvMonoid.toInv",
+    "DivInvMonoid.toMonoid",
+    "DivInvOneMonoid.toDivInvMonoid",
+    "DivInvOneMonoid.toInvOneClass",
+    "DivisionCommMonoid.toDivisionMonoid",
+    "DivisionMonoid.toDivInvMonoid",
+    "DivisionMonoid.toDivInvOneMonoid",
+    "DivisionRing.toDivInvMonoid",
+    "DivisionRing.toDivisionSemiring",
+    "DivisionRing.toRing",
+    "DivisionSemiring.toGroupWithZero",
+    "DivisionSemiring.toSemiring",
+    "Dvd.dvd",
+    "Dvd.dvd.trans",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.casesOn",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.ndrec_symm",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Even.pow_nonneg",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Field.toCommRing",
+    "Field.toDivisionRing",
+    "Field.toSemifield",
+    "Filter.Eventually",
+    "Filter.Eventually.and",
+    "Filter.Eventually.exists",
+    "Filter.Tendsto",
+    "Filter.Tendsto.comp",
+    "Filter.Tendsto.eventually",
+    "Filter.atTop",
+    "Filter.atTop_neBot",
+    "Filter.eventually_atTop",
+    "Filter.eventually_ge_atTop",
+    "Filter.eventually_gt_atTop",
+    "Filter.mp_mem",
+    "Filter.tendsto_atTop_mono",
+    "Filter.tendsto_id",
+    "Filter.univ_mem'",
+    "Fin",
+    "Fin.fintype",
+    "Fin.instOfNat",
+    "Fin.mk",
+    "Fin.val",
+    "Finset",
+    "Finset.Icc",
+    "Finset.Icc_self",
+    "Finset.Ioc",
+    "Finset.Ioc_eq_empty_of_le",
+    "Finset.Ioc_subset_Ioc",
+    "Finset.Nonempty",
+    "Finset.abs_sum_le_sum_abs",
+    "Finset.add_sum_erase",
+    "Finset.biUnion",
+    "Finset.card",
+    "Finset.card_biUnion",
+    "Finset.card_biUnion_le",
+    "Finset.card_empty",
+    "Finset.card_eq_sum_card_fiberwise",
+    "Finset.card_erase_lt_of_mem",
+    "Finset.card_filter_add_card_filter_not",
+    "Finset.card_image_iff",
+    "Finset.card_image_le",
+    "Finset.card_le_card",
+    "Finset.card_le_card_of_injOn",
+    "Finset.card_le_two",
+    "Finset.card_pos",
+    "Finset.card_product",
+    "Finset.card_range",
+    "Finset.card_singleton",
+    "Finset.card_union_le",
+    "Finset.card_univ",
+    "Finset.decidableDforallFinset",
+    "Finset.decidableExistsAndFinsetCoe",
+    "Finset.decidableMem",
+    "Finset.disjoint_left",
+    "Finset.eq_empty_or_nonempty",
+    "Finset.erase",
+    "Finset.exists_max_image",
+    "Finset.ext",
+    "Finset.filter",
+    "Finset.filter.congr_simp",
+    "Finset.filter_congr",
+    "Finset.filter_subset",
+    "Finset.image",
+    "Finset.image_insert",
+    "Finset.image_singleton",
+    "Finset.image_subset_iff",
+    "Finset.instEmptyCollection",
+    "Finset.instInsert",
+    "Finset.instLawfulSingleton",
+    "Finset.instOrderBot",
+    "Finset.instPartialOrder",
+    "Finset.instSDiff",
+    "Finset.instSProd",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.instUnion",
+    "Finset.le_max'",
+    "Finset.le_sup",
+    "Finset.max'",
+    "Finset.max'_mem",
+    "Finset.mem_Icc",
+    "Finset.mem_Ioc",
+    "Finset.mem_Ioc._simp_1",
+    "Finset.mem_biUnion",
+    "Finset.mem_biUnion._simp_1",
+    "Finset.mem_erase",
+    "Finset.mem_erase._simp_1",
+    "Finset.mem_filter",
+    "Finset.mem_filter._simp_1",
+    "Finset.mem_image",
+    "Finset.mem_image._simp_1",
+    "Finset.mem_image_of_mem",
+    "Finset.mem_insert",
+    "Finset.mem_insert._simp_1",
+    "Finset.mem_of_mem_erase",
+    "Finset.mem_product",
+    "Finset.mem_range",
+    "Finset.mem_sdiff",
+    "Finset.mem_singleton",
+    "Finset.mem_singleton._simp_1",
+    "Finset.mem_union",
+    "Finset.mem_union._simp_1",
+    "Finset.mem_union_left",
+    "Finset.mem_union_right",
+    "Finset.mem_univ",
+    "Finset.mul_sum",
+    "Finset.ne_of_mem_erase",
+    "Finset.range",
+    "Finset.sdiff_union_self_eq_union",
+    "Finset.sum",
+    "Finset.sum_Icc_sub",
+    "Finset.sum_Ioc_succ_top",
+    "Finset.sum_add_distrib",
+    "Finset.sum_bij",
+    "Finset.sum_comm",
+    "Finset.sum_congr",
+    "Finset.sum_const",
+    "Finset.sum_eq_zero",
+    "Finset.sum_filter",
+    "Finset.sum_filter_add_sum_filter_not",
+    "Finset.sum_image",
+    "Finset.sum_insert",
+    "Finset.sum_le_sum",
+    "Finset.sum_le_sum_of_subset_of_nonneg",
+    "Finset.sum_lt_sum_of_nonempty",
+    "Finset.sum_mul",
+    "Finset.sum_mul_sq_le_sq_mul_sq",
+    "Finset.sum_nonneg",
+    "Finset.sum_product'",
+    "Finset.sum_range_succ",
+    "Finset.sum_singleton",
+    "Finset.sum_sub_distrib",
+    "Finset.sum_union",
+    "Finset.sup",
+    "Finset.union_singleton",
+    "Finset.univ",
+    "Fintype.card",
+    "Fintype.card_fin",
+    "Fintype.card_prod",
+    "Fintype.complete",
+    "Fintype.elems",
+    "FloorRing.toFloorSemiring",
+    "FloorSemiring.instCharZero",
+    "Function.Injective",
+    "Function.comp",
+    "GT.gt",
+    "GetElem?.getElem?",
+    "GroupWithZero",
+    "GroupWithZero.toDivInvMonoid",
+    "GroupWithZero.toDivisionMonoid",
+    "GroupWithZero.toMonoidWithZero",
+    "GroupWithZero.toNontrivial",
+    "HAdd",
+    "HAdd.hAdd",
+    "HAppend.hAppend",
+    "HDiv.hDiv",
+    "HEq",
+    "HEq.refl",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSMul.hSMul",
+    "HSub.hSub",
+    "HasDistribNeg.toInvolutiveNeg",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.of_eq",
+    "Iff.rfl",
+    "Iff.symm",
+    "Insert.insert",
+    "Int",
+    "Int.add_one_le_iff",
+    "Int.add_one_le_of_lt",
+    "Int.decLe",
+    "Int.decLt",
+    "Int.emod_def",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddCommSemigroup",
+    "Int.instAddGroup",
+    "Int.instAddLeftMono",
+    "Int.instAddMonoid",
+    "Int.instCharZero",
+    "Int.instCommRing",
+    "Int.instCommSemigroup",
+    "Int.instCommSemiring",
+    "Int.instConditionallyCompleteLinearOrder",
+    "Int.instDecidableEq",
+    "Int.instDistrib",
+    "Int.instDiv",
+    "Int.instDvd",
+    "Int.instIsCancelMulZero",
+    "Int.instIsOrderedAddMonoid",
+    "Int.instIsStrictOrderedRing",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instLinearOrder",
+    "Int.instMod",
+    "Int.instMonoid",
+    "Int.instMul",
+    "Int.instNatPow",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSemigroup",
+    "Int.instSemiring",
+    "Int.instStarOrderedRing",
+    "Int.instStarRing",
+    "Int.instSub",
+    "Int.lt_mul_ediv_self_add",
+    "Int.lt_or_gt_of_ne",
+    "Int.mul",
+    "Int.mul_ediv_self_le",
+    "Int.natAbs",
+    "Int.natAbs_eq_zero",
+    "Int.natAbs_mul",
+    "Int.natAbs_of_isUnit",
+    "Int.natCast_add",
+    "Int.natCast_dvd",
+    "Int.natCast_ediv",
+    "Int.natCast_emod",
+    "Int.natCast_mul",
+    "Int.natCast_natAbs",
+    "Int.natCast_nonneg",
+    "Int.natCast_succ",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.ofNat_dvd._simp_1",
+    "Int.ofNat_inj._simp_2",
+    "Int.ofNat_le._simp_2",
+    "Int.ofNat_lt._simp_2",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "IntCast.intCast",
+    "Inv.inv",
+    "InvOneClass.toInv",
+    "InvOneClass.toOne",
+    "InvolutiveNeg.toNeg",
+    "Irreducible.squarefree",
+    "IsCancelMulZero.toIsLeftCancelMulZero",
+    "IsCancelMulZero.toIsRightCancelMulZero",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsLeftCancelAdd.addLeftStrictMono_of_addLeftMono",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsOrderedRing.toMulPosMono",
+    "IsOrderedRing.toPosMulMono",
+    "IsOrderedRing.toZeroLEOneClass",
+    "IsRightCancelAdd.addRightReflectLE_of_addRightReflectLT",
+    "IsRightCancelAdd.addRightStrictMono_of_addRightMono",
+    "IsSquare",
+    "IsStrictOrderedRing.noZeroDivisors",
+    "IsStrictOrderedRing.toIsOrderedRing",
+    "IsStrictOrderedRing.toMulPosStrictMono",
+    "IsStrictOrderedRing.toPosMulStrictMono",
+    "IsStrictOrderedRing.toZeroLEOneClass",
+    "IsUnit",
+    "IsUnit.neg_iff._simp_1",
+    "LE",
+    "LE.le",
+    "LE.le.trans",
+    "LE.le.trans_lt",
+    "LT.lt",
+    "LT.lt.le",
+    "LT.lt.ne'",
+    "LT.lt.not_ge",
+    "LT.lt.trans",
+    "LT.lt.trans_le",
+    "Lattice.toSemilatticeInf",
+    "Lattice.toSemilatticeSup",
+    "LawfulSingleton.insert_empty_eq",
+    "Lean.Grind.CommRing.Expr.add",
+    "Lean.Grind.CommRing.Expr.intCast",
+    "Lean.Grind.CommRing.Expr.num",
+    "Lean.Grind.CommRing.Expr.pow",
+    "Lean.Grind.CommRing.Expr.var",
+    "Lean.Grind.CommRing.le_norm_expr",
+    "Lean.Grind.CommRing.toRing",
+    "Lean.Grind.Nat.lt_eq",
+    "Lean.Grind.Order.eq_mp",
+    "Lean.Grind.Order.eq_trans_false",
+    "Lean.Grind.Order.eq_trans_true",
+    "Lean.Grind.Order.eq_trans_true'",
+    "Lean.Grind.Order.le_eq_false_of_le_k",
+    "Lean.Grind.Order.le_eq_true_of_le_k",
+    "Lean.Grind.Order.le_trans_k",
+    "Lean.Grind.Order.le_unsat_k",
+    "Lean.Grind._simp_1",
+    "Lean.Grind.and_eq_of_eq_true_left",
+    "Lean.Grind.and_eq_of_eq_true_right",
+    "Lean.Grind.eq_congr",
+    "Lean.Grind.eq_congr'",
+    "Lean.Grind.eq_false_of_not_eq_true",
+    "Lean.Grind.eq_true_of_and_eq_true_right",
+    "Lean.Grind.false_of_not_eq_self",
+    "Lean.Grind.iff_eq",
+    "Lean.Grind.instCommRingInt",
+    "Lean.Grind.instLawfulOrderLTInt",
+    "Lean.Grind.instOrderedRingInt",
+    "Lean.Grind.intro_with_eq",
+    "Lean.Grind.not_and",
+    "Lean.Grind.not_eq_of_eq_true",
+    "Lean.Grind.not_eq_prop",
+    "Lean.Grind.not_not",
+    "Lean.Grind.not_or",
+    "Lean.Grind.of_eq_eq_true",
+    "Lean.Grind.or_eq_of_eq_false_left",
+    "Lean.Grind.or_eq_of_eq_false_right",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.and_not_or_not_and_of_not_iff",
+    "Lean.Omega.Decidable.and_or_not_and_not_of_iff",
+    "Lean.Omega.Decidable.or_not_not_of_not_and",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.lt_of_not_le",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.neg_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_mul_nonneg",
+    "Lean.Omega.Int.ofNat_natAbs",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instNeg",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.neg_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.and_not_not_of_not_or",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.ite_disjunction",
+    "Lean.Omega.tidy_sat",
+    "Lean.RArray.branch",
+    "Lean.RArray.leaf",
+    "LinearOrder",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "LinearOrderedCommMonoidWithZero.toPosMulStrictMono",
+    "List",
+    "List.Mem",
+    "List.Mem.casesOn",
+    "List.Mem.head",
+    "List.Mem.tail",
+    "List.casesOn",
+    "List.cons",
+    "List.cons.noConfusion",
+    "List.ctorIdx",
+    "List.decidableBAll",
+    "List.finRange",
+    "List.getD",
+    "List.getD_eq_getElem?_getD",
+    "List.getElem?_append_right",
+    "List.getLastD",
+    "List.instAppend",
+    "List.instGetElem?NatLtLength",
+    "List.instLawfulGetElemNatLtLength",
+    "List.length",
+    "List.length_append",
+    "List.nil",
+    "List.rec",
+    "List.toFinset",
+    "List.toFinset_append",
+    "List.toFinset_cons",
+    "LocallyFiniteOrder",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNNRat.den_nz",
+    "Mathlib.Meta.NormNum.IsNNRat.of_raw",
+    "Mathlib.Meta.NormNum.IsNNRat.to_eq",
+    "Mathlib.Meta.NormNum.IsNNRat.to_isNat",
+    "Mathlib.Meta.NormNum.IsNNRat.to_isRat",
+    "Mathlib.Meta.NormNum.IsNNRat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.raw_refl",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_isNNRat",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit0",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit1",
+    "Mathlib.Meta.NormNum.IsNatPowT.run",
+    "Mathlib.Meta.NormNum.IsNatPowT.trans",
+    "Mathlib.Meta.NormNum.IsRat.den_nz",
+    "Mathlib.Meta.NormNum.IsRat.of_raw",
+    "Mathlib.Meta.NormNum.IsRat.to_isInt",
+    "Mathlib.Meta.NormNum.IsRat.to_isNNRat",
+    "Mathlib.Meta.NormNum.IsRat.to_raw_eq",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne'",
+    "Mathlib.Meta.NormNum.instAtLeastTwo",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isNNRat_add",
+    "Mathlib.Meta.NormNum.isNNRat_div",
+    "Mathlib.Meta.NormNum.isNNRat_inv_pos",
+    "Mathlib.Meta.NormNum.isNNRat_lt_true",
+    "Mathlib.Meta.NormNum.isNNRat_mul",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_eq_false",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_le_true",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_natCast",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.NormNum.isNat_pow",
+    "Mathlib.Meta.NormNum.isRat_add",
+    "Mathlib.Meta.NormNum.isRat_le_true",
+    "Mathlib.Meta.NormNum.isRat_mul",
+    "Mathlib.Meta.NormNum.isRat_neg",
+    "Mathlib.Meta.NormNum.one_natPow",
+    "Mathlib.Meta.Positivity.div_nonneg_of_nonneg_of_pos",
+    "Mathlib.Meta.Positivity.div_nonneg_of_pos_of_nonneg",
+    "Mathlib.Meta.Positivity.nonneg_of_isNat",
+    "Mathlib.Meta.Positivity.pos_of_isNat",
+    "Mathlib.Tactic.CancelDenoms.add_subst",
+    "Mathlib.Tactic.CancelDenoms.derive_trans",
+    "Mathlib.Tactic.CancelDenoms.div_subst",
+    "Mathlib.Tactic.CancelDenoms.mul_subst",
+    "Mathlib.Tactic.CancelDenoms.neg_subst",
+    "Mathlib.Tactic.CancelDenoms.pow_subst",
+    "Mathlib.Tactic.CancelDenoms.sub_subst",
+    "Mathlib.Tactic.FieldSimp.NF.atom_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.cons",
+    "Mathlib.Tactic.FieldSimp.NF.cons_eq_div_of_eq_div",
+    "Mathlib.Tactic.FieldSimp.NF.cons_ne_zero",
+    "Mathlib.Tactic.FieldSimp.NF.cons_pos",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval₁",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval₃",
+    "Mathlib.Tactic.FieldSimp.NF.eval",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_mul_eval",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_mul_eval_cons_neg",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_of_pow_eq_zero",
+    "Mathlib.Tactic.FieldSimp.NF.eval_mul_eval_cons",
+    "Mathlib.Tactic.FieldSimp.NF.eval_mul_eval_cons_zero",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₁",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₂",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₃",
+    "Mathlib.Tactic.FieldSimp.NF.one_div_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.one_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.pow_eq_eval",
+    "Mathlib.Tactic.FieldSimp.eq_div_of_eq_one_of_subst",
+    "Mathlib.Tactic.FieldSimp.eq_eq_cancel_eq",
+    "Mathlib.Tactic.FieldSimp.eq_mul_of_eq_eq_eq_mul",
+    "Mathlib.Tactic.FieldSimp.le_eq_cancel_le",
+    "Mathlib.Tactic.FieldSimp.subst_add",
+    "Mathlib.Tactic.FieldSimp.subst_sub",
+    "Mathlib.Tactic.FieldSimp.zpow'",
+    "Mathlib.Tactic.FieldSimp.zpow'_ofNat",
+    "Mathlib.Tactic.FieldSimp.zpow'_one",
+    "Mathlib.Tactic.IntervalCases.of_lt_right",
+    "Mathlib.Tactic.Linarith.add_lt_of_le_of_neg",
+    "Mathlib.Tactic.Linarith.add_lt_of_neg_of_le",
+    "Mathlib.Tactic.Linarith.add_neg",
+    "Mathlib.Tactic.Linarith.add_nonpos",
+    "Mathlib.Tactic.Linarith.eq_of_not_lt_of_not_gt",
+    "Mathlib.Tactic.Linarith.le_of_le_of_eq",
+    "Mathlib.Tactic.Linarith.lt_irrefl",
+    "Mathlib.Tactic.Linarith.lt_of_lt_of_eq",
+    "Mathlib.Tactic.Linarith.mul_eq",
+    "Mathlib.Tactic.Linarith.mul_neg",
+    "Mathlib.Tactic.Linarith.mul_nonpos",
+    "Mathlib.Tactic.Linarith.mul_zero_eq",
+    "Mathlib.Tactic.Linarith.natCast_nonneg",
+    "Mathlib.Tactic.Linarith.sub_neg_of_lt",
+    "Mathlib.Tactic.Linarith.sub_nonpos_of_le",
+    "Mathlib.Tactic.Linarith.without_one_mul",
+    "Mathlib.Tactic.Linarith.zero_lt_one",
+    "Mathlib.Tactic.Push.not_and_eq",
+    "Mathlib.Tactic.Push.not_exists._simp_1",
+    "Mathlib.Tactic.Push.not_forall_eq",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.coeff_one",
+    "Mathlib.Tactic.Ring.Common.div_congr",
+    "Mathlib.Tactic.Ring.Common.div_pf",
+    "Mathlib.Tactic.Ring.Common.inv_mul",
+    "Mathlib.Tactic.Ring.Common.inv_single",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_bit0",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_nat",
+    "Mathlib.Tactic.Ring.Common.pow_one",
+    "Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Max.max",
+    "Membership.mem",
+    "Min.min",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MonoidWithZero.toMonoid",
+    "MonoidWithZero.toMulZeroOneClass",
+    "MonoidWithZero.toSemigroupWithZero",
+    "Mul",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulPosReflectLE.toMulPosReflectLT",
+    "MulPosStrictMono.toMulPosReflectLE",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toMul",
+    "MulZeroClass.toZero",
+    "MulZeroClass.zero_mul",
+    "MulZeroOneClass.toMulOneClass",
+    "MulZeroOneClass.toMulZeroClass",
+    "NNRat.rawCast",
+    "NPow.toPow",
+    "NSMul.toSMul",
+    "Nat",
+    "Nat.AtLeastTwo",
+    "Nat.Coprime",
+    "Nat.Coprime.mul_right",
+    "Nat.Coprime.pow_left",
+    "Nat.Coprime.pow_right",
+    "Nat.Internal.elimOffset",
+    "Nat.ModEq",
+    "Nat.ModEq.add_left",
+    "Nat.ModEq.add_left_cancel'",
+    "Nat.ModEq.add_right",
+    "Nat.ModEq.add_right_cancel'",
+    "Nat.ModEq.cancel_left_div_gcd",
+    "Nat.ModEq.cancel_left_of_coprime",
+    "Nat.ModEq.dvd_iff",
+    "Nat.ModEq.eq_of_lt_of_lt",
+    "Nat.ModEq.modulus_mul_add",
+    "Nat.ModEq.mul_left",
+    "Nat.ModEq.mul_left'",
+    "Nat.ModEq.of_dvd",
+    "Nat.ModEq.pow",
+    "Nat.ModEq.symm",
+    "Nat.ModEq.trans",
+    "Nat.Prime",
+    "Nat.Prime.coprime_iff_not_dvd",
+    "Nat.Prime.eq_two_or_odd",
+    "Nat.Prime.mod_two_eq_one_iff_ne_two",
+    "Nat.Prime.ne_one",
+    "Nat.Prime.pos",
+    "Nat.Prime.two_le",
+    "Nat.Simproc.add_le_add_le",
+    "Nat.Simproc.add_le_le",
+    "Nat.ToInt.add_congr",
+    "Nat.ToInt.le_eq",
+    "Nat.ToInt.natCast_ofNat",
+    "Nat.ToInt.pow_congr",
+    "Nat.add_assoc",
+    "Nat.add_comm",
+    "Nat.add_eq_zero_iff",
+    "Nat.add_le_add_left",
+    "Nat.add_le_add_right",
+    "Nat.add_left_cancel",
+    "Nat.add_left_cancel_iff._simp_1",
+    "Nat.add_mod",
+    "Nat.add_mul_mod_self_left",
+    "Nat.add_right_cancel",
+    "Nat.add_sub_cancel_left",
+    "Nat.add_sub_of_le",
+    "Nat.below",
+    "Nat.ble",
+    "Nat.brecOn",
+    "Nat.card_Ioc",
+    "Nat.casesAuxOn",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_add._simp_1",
+    "Nat.cast_div_charZero",
+    "Nat.cast_inj._simp_1",
+    "Nat.cast_le",
+    "Nat.cast_le._simp_1",
+    "Nat.cast_lt._simp_1",
+    "Nat.cast_mul",
+    "Nat.cast_mul._simp_1",
+    "Nat.cast_nonneg",
+    "Nat.cast_nonneg'",
+    "Nat.cast_ofNat",
+    "Nat.cast_one",
+    "Nat.cast_pos",
+    "Nat.cast_pos'",
+    "Nat.cast_pow",
+    "Nat.cast_pow._simp_1",
+    "Nat.cast_sub",
+    "Nat.cast_sum",
+    "Nat.cast_sum._simp_1",
+    "Nat.cast_zero",
+    "Nat.chineseRemainder",
+    "Nat.coprime_add_self_right",
+    "Nat.coprime_one_right_eq_true",
+    "Nat.ctorIdx",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableBallLT",
+    "Nat.decidable_dvd",
+    "Nat.div_add_mod",
+    "Nat.div_le_div_right",
+    "Nat.div_le_self",
+    "Nat.div_mul_cancel",
+    "Nat.div_mul_le_self",
+    "Nat.div_one",
+    "Nat.div_pos",
+    "Nat.dvd_factorial",
+    "Nat.emod_pos_of_not_dvd",
+    "Nat.eq_of_mul_eq_mul_left",
+    "Nat.eq_one_of_dvd_one",
+    "Nat.factorial",
+    "Nat.factorial_pos",
+    "Nat.find",
+    "Nat.find_min'",
+    "Nat.find_spec",
+    "Nat.floor",
+    "Nat.floor_natCast",
+    "Nat.gcd",
+    "Nat.gcd_dvd_left",
+    "Nat.gcd_dvd_right",
+    "Nat.gcd_pos_of_pos_left",
+    "Nat.ge_of_not_lt",
+    "Nat.instAddCancelCommMonoid",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCanonicallyOrderedAdd",
+    "Nat.instCharZero",
+    "Nat.instCommMonoid",
+    "Nat.instCommSemigroup",
+    "Nat.instCommSemiring",
+    "Nat.instDecidableModEq",
+    "Nat.instDecidablePredIsSquare",
+    "Nat.instDistrib",
+    "Nat.instDiv",
+    "Nat.instDvd",
+    "Nat.instIsCancelMulZero",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instIsStrictOrderedRing",
+    "Nat.instLattice",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instLocallyFiniteOrder",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMonoidWithZero",
+    "Nat.instMulOneClass",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNoMaxOrder",
+    "Nat.instNonUnitalSemiring",
+    "Nat.instNontrivial",
+    "Nat.instOne",
+    "Nat.instOrderBot",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemigroup",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.instSuccAddOrder",
+    "Nat.instZeroLEOneClass",
+    "Nat.le_add_right",
+    "Nat.le_div_iff_mul_le",
+    "Nat.le_mul_of_pos_left",
+    "Nat.le_mul_of_pos_right",
+    "Nat.le_nthRoot_iff",
+    "Nat.le_of_dvd",
+    "Nat.le_of_lt",
+    "Nat.le_of_mul_le_mul_left",
+    "Nat.le_of_mul_le_mul_right",
+    "Nat.le_of_not_lt",
+    "Nat.le_refl",
+    "Nat.le_self_pow",
+    "Nat.le_sqrt'",
+    "Nat.le_succ",
+    "Nat.le_zero_eq",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.lt_pow_nthRoot_add_one",
+    "Nat.lt_succ_iff",
+    "Nat.lt_succ_of_le",
+    "Nat.lt_succ_sqrt",
+    "Nat.mem_primesLE",
+    "Nat.modEq_iff_dvd",
+    "Nat.modEq_iff_dvd'",
+    "Nat.modEq_zero_iff_dvd",
+    "Nat.mod_add_div",
+    "Nat.mod_eq_zero_of_dvd",
+    "Nat.mod_lt",
+    "Nat.mod_modEq",
+    "Nat.mul",
+    "Nat.mul_div_le",
+    "Nat.mul_le_mul",
+    "Nat.mul_le_mul_left",
+    "Nat.mul_le_mul_right",
+    "Nat.mul_pos",
+    "Nat.not_le_eq",
+    "Nat.not_ofNat_le_one._simp_1",
+    "Nat.nthRoot",
+    "Nat.ofNat_nonneg._simp_1",
+    "Nat.one_le_pow",
+    "Nat.pos_of_ne_zero",
+    "Nat.pow",
+    "Nat.pow_le_pow_iff_left",
+    "Nat.pow_le_pow_left",
+    "Nat.pow_left_injective",
+    "Nat.pow_lt_pow_left",
+    "Nat.pow_mod",
+    "Nat.pow_nthRoot_le",
+    "Nat.primeCounting",
+    "Nat.prime_iff_prime_int",
+    "Nat.prime_three",
+    "Nat.prime_two",
+    "Nat.primesLE",
+    "Nat.primesLE_card_eq_primeCounting",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.sqrt",
+    "Nat.sqrt_eq",
+    "Nat.sqrt_le_sqrt",
+    "Nat.sqrt_lt",
+    "Nat.squarefree_iff_prime_squarefree",
+    "Nat.sub_add_cancel",
+    "Nat.sub_eq_zero_of_le",
+    "Nat.sub_le",
+    "Nat.sub_self",
+    "Nat.sub_zero",
+    "Nat.succ",
+    "Nat.succ.inj",
+    "Nat.succ_pos",
+    "Nat.zero_le",
+    "Nat.zero_lt_one",
+    "NatCast.natCast",
+    "Ne",
+    "NeZero.charZero_one",
+    "NeZero.one",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalCommRing.toNonUnitalCommSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalCommRing.toNonUnitalRing",
+    "NonUnitalCommSemiring.toNonUnitalNonAssocCommSemiring",
+    "NonUnitalCommSemiring.toNonUnitalSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocCommSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocCommSemiring.toCommMagma",
+    "NonUnitalNonAssocRing.toAddCommGroup",
+    "NonUnitalNonAssocRing.toHasDistribNeg",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toAddCommMonoid",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "Not",
+    "Not.intro",
+    "OMA.S_oeis_a076043.IsGreedy",
+    "OMA.S_oeis_a076043.eligible",
+    "OfNat.ofNat",
+    "OfNat.ofNat_ne_zero",
+    "One.toOfNat1",
+    "Option",
+    "Option.getD",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "Order.lt_one_iff._simp_1",
+    "Order.lt_two_iff._simp_1",
+    "PartialOrder",
+    "PartialOrder.toPreorder",
+    "Pi.instSubsingleton",
+    "PosMulReflectLE.toPosMulReflectLT",
+    "PosMulReflectLT",
+    "PosMulStrictMono.toPosMulMono",
+    "PosMulStrictMono.toPosMulReflectLE",
+    "Preorder",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prime",
+    "Prime.dvd_or_dvd",
+    "Prime.ne_zero",
+    "Prod",
+    "Prod.casesOn",
+    "Prod.ext",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.mk.inj",
+    "Prod.mk.injEq",
+    "Prod.snd",
+    "Rat.rawCast",
+    "Real",
+    "Real.commRing",
+    "Real.decidableLE",
+    "Real.decidableLT",
+    "Real.instAdd",
+    "Real.instAddCommGroup",
+    "Real.instAddCommMonoid",
+    "Real.instAddCommSemigroup",
+    "Real.instAddGroup",
+    "Real.instAddLeftCancelSemigroup",
+    "Real.instAddMonoid",
+    "Real.instAddSemigroup",
+    "Real.instArchimedean",
+    "Real.instCommMonoid",
+    "Real.instCommSemiring",
+    "Real.instDivInvMonoid",
+    "Real.instDivisionRing",
+    "Real.instField",
+    "Real.instFloorRing",
+    "Real.instIsOrderedAddMonoid",
+    "Real.instIsOrderedCancelAddMonoid",
+    "Real.instIsOrderedRing",
+    "Real.instIsStrictOrderedRing",
+    "Real.instLE",
+    "Real.instLT",
+    "Real.instMax",
+    "Real.instMin",
+    "Real.instMonoid",
+    "Real.instMonoidWithZero",
+    "Real.instMul",
+    "Real.instNatCast",
+    "Real.instNeg",
+    "Real.instNontrivial",
+    "Real.instOne",
+    "Real.instPreorder",
+    "Real.instRing",
+    "Real.instStarOrderedRing",
+    "Real.instSub",
+    "Real.instZero",
+    "Real.instZeroLEOneClass",
+    "Real.lattice",
+    "Real.linearOrder",
+    "Real.log",
+    "Real.log_pos",
+    "Real.partialOrder",
+    "Real.semiring",
+    "Real.tendsto_log_atTop",
+    "Right.add_pos_of_nonneg_of_pos",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "SDiff.sdiff",
+    "SProd.sprod",
+    "Semifield.toCommGroupWithZero",
+    "Semifield.toDivisionSemiring",
+    "Semigroup.toMul",
+    "SemigroupWithZero.toSemigroup",
+    "SemilatticeInf.toPartialOrder",
+    "SemilatticeSup.toMax",
+    "SemilatticeSup.toPartialOrder",
+    "Semiring",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toMonoid",
+    "Semiring.toMonoidWithZero",
+    "Semiring.toNonAssocSemiring",
+    "Set",
+    "Set.InjOn",
+    "Set.MapsTo",
+    "Set.instMembership",
+    "Set.ofPred",
+    "SetLike.coe",
+    "SetLike.instMembership",
+    "Singleton.singleton",
+    "Squarefree",
+    "StarOrderedRing.toExistsAddOfLE",
+    "StarOrderedRing.toIsOrderedRing",
+    "Std.le_refl._simp_1",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toNeg",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "Subsingleton.elim",
+    "SubtractionCommMonoid.toAddCommMonoid",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Subtype",
+    "Subtype.casesOn",
+    "Trans.trans",
+    "True",
+    "True.intro",
+    "Union.union",
+    "Unit",
+    "Unit.unit",
+    "Zero",
+    "Zero.toOfNat0",
+    "abs",
+    "abs_le",
+    "abs_mul",
+    "abs_nonneg",
+    "abs_of_nonneg",
+    "abs_sub",
+    "abs_sub_le",
+    "abs_sub_le_iff",
+    "absurd",
+    "addRightReflectLE_of_addLeftReflectLE",
+    "add_assoc",
+    "add_comm",
+    "add_div",
+    "add_le_add",
+    "add_le_add_left",
+    "add_le_add_right",
+    "add_mul",
+    "add_nonneg",
+    "add_pos'",
+    "add_pos_iff._simp_1",
+    "add_tsub_cancel_left",
+    "add_zero",
+    "and_assoc",
+    "and_congr_right",
+    "and_false",
+    "and_self",
+    "binderNameHint",
+    "by_contra",
+    "cast",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "congr_arg",
+    "congr_arg₂",
+    "contravariant_lt_of_covariant_le",
+    "contravariant_swap_add_of_contravariant_add",
+    "covariant_swap_add_of_covariant_add",
+    "decide_eq_decide",
+    "decide_eq_true_eq",
+    "dif_neg",
+    "dif_pos",
+    "dite",
+    "div_le_div_iff₀",
+    "div_le_div_of_nonneg_right",
+    "div_le_iff₀",
+    "div_le_iff₀'",
+    "div_lt_iff₀",
+    "div_mul_cancel₀",
+    "div_nonneg",
+    "div_one",
+    "div_pos",
+    "div_pow",
+    "div_self",
+    "dvd_add",
+    "dvd_mul_of_dvd_left",
+    "dvd_mul_of_dvd_right",
+    "dvd_mul_right",
+    "dvd_neg",
+    "dvd_of_eq",
+    "dvd_rfl",
+    "dvd_sub",
+    "dvd_trans",
+    "eagerReduce",
+    "eq_false",
+    "eq_of_heq",
+    "eq_or_lt_of_le",
+    "eq_self",
+    "eq_true",
+    "even_two_mul",
+    "exists_eq_right_right._simp_1",
+    "exists_nat_gt",
+    "false_and",
+    "forall_congr",
+    "forall_congr'",
+    "forall_prop_decidable",
+    "funext",
+    "ge_iff_le._simp_1",
+    "getElem?_pos",
+    "id",
+    "if_neg",
+    "if_pos",
+    "iff_of_false",
+    "iff_of_true",
+    "iff_self",
+    "implies_congr",
+    "inferInstance",
+    "instAddNat",
+    "instArchimedeanNat",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqNat",
+    "instDecidableEqProd",
+    "instDecidableIff",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instFintypeProd",
+    "instHAdd",
+    "instHAppendOfAppend",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSMul",
+    "instHSub",
+    "instInhabitedNat",
+    "instIntCastInt",
+    "instIsBotZeroClass",
+    "instIsCancelMulZero",
+    "instIsDirectedOrder",
+    "instIsLeftCancelAddOfAddLeftReflectLE",
+    "instIsPreorder_mathlib",
+    "instIsRightCancelAddOfAddRightReflectLE",
+    "instLENat",
+    "instLTNat",
+    "instLatticeInt",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instNatPowNat",
+    "instNeZeroNatHAdd_1",
+    "instNoTopOrderOfNoMaxOrder",
+    "instNonemptyOfInhabited",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instPowNat",
+    "instReflLe",
+    "instStarRingReal",
+    "instSubNat",
+    "instSubsingletonDecidable",
+    "instTransEq",
+    "instTransEq_1",
+    "instTransLE",
+    "isUnit_one._simp_2",
+    "ite",
+    "ite.congr_simp",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "le_antisymm",
+    "le_div_iff₀",
+    "le_div_iff₀'",
+    "le_of_add_le_add_right",
+    "le_of_eq",
+    "le_of_le_of_eq",
+    "le_of_lt",
+    "le_of_mul_le_mul_left",
+    "le_of_mul_le_mul_right",
+    "le_of_not_gt",
+    "le_of_sq_le_sq",
+    "le_refl",
+    "le_rfl",
+    "le_total",
+    "le_trans",
+    "lt_min",
+    "lt_of_le_of_ne",
+    "lt_of_lt_of_le",
+    "lt_of_not_ge",
+    "lt_self_iff_false._simp_1",
+    "lt_trans",
+    "max_lt_iff",
+    "min_le_left",
+    "min_le_right",
+    "mul_add",
+    "mul_assoc",
+    "mul_comm",
+    "mul_div_assoc",
+    "mul_div_right_comm",
+    "mul_dvd_mul_iff_left",
+    "mul_eq_mul_right_iff._simp_1",
+    "mul_eq_zero",
+    "mul_ite",
+    "mul_le_mul",
+    "mul_le_mul_of_nonneg_left",
+    "mul_le_mul_of_nonneg_right",
+    "mul_le_of_le_one_left",
+    "mul_left_comm",
+    "mul_neg",
+    "mul_nonneg",
+    "mul_nonneg_of_nonpos_of_nonpos",
+    "mul_one",
+    "mul_one_div",
+    "mul_pos",
+    "mul_pos_of_neg_of_neg",
+    "mul_pow",
+    "mul_right_comm",
+    "mul_self_nonneg",
+    "mul_sub",
+    "ne_of_gt",
+    "neg_add_rev",
+    "neg_eq_zero",
+    "neg_mul",
+    "neg_neg",
+    "neg_neg_of_pos",
+    "noConfusion_of_Nat",
+    "not_congr",
+    "not_false_eq_true",
+    "not_le",
+    "not_le._simp_1",
+    "not_lt._simp_1",
+    "not_or",
+    "not_true_eq_false",
+    "nsmul_eq_mul",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_div",
+    "one_div_le_one_div_of_le",
+    "one_dvd",
+    "one_mul",
+    "one_ne_zero",
+    "one_ne_zero._simp_1",
+    "one_pow",
+    "or_false",
+    "or_self",
+    "or_true",
+    "outParam",
+    "pow_dvd_pow_of_dvd",
+    "pow_le_pow_left₀",
+    "pow_lt_pow_left₀",
+    "pow_nonneg",
+    "pow_pos",
+    "pow_succ",
+    "pow_succ'",
+    "pow_zero",
+    "propext",
+    "rfl",
+    "semigroupDvd",
+    "sq",
+    "sq_nonneg",
+    "sq_pos_of_pos",
+    "sq_sub_sq",
+    "sub_eq_add_neg",
+    "sub_eq_zero_of_eq",
+    "sub_le_iff_le_add",
+    "sub_self",
+    "tendsto_natCast_atTop_atTop",
+    "true_or",
+    "tsub_self",
+    "tsub_zero",
+    "zero_add",
+    "zero_div",
+    "zero_le",
+    "zero_le._simp_1",
+    "zero_lt_one",
+    "zero_pow"
+  ]
+}

@@ -1,0 +1,861 @@
+{
+  "proofId": "oeis-a081692",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.A081692.L",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "OMA.A081692.pre"
+      ]
+    },
+    {
+      "id": "OMA.A081692.L_count",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), OMA.A081692.L m + 2 * Nat.count OMA.A081692.P (m + 1) = 4 * m",
+      "deps": [
+        "OMA.A081692.L",
+        "OMA.A081692.L_zero",
+        "OMA.A081692.P",
+        "OMA.A081692.P_succ",
+        "OMA.A081692.instDecidablePredNatP",
+        "OMA.A081692.not_P_zero",
+        "OMA.A081692.step_false",
+        "OMA.A081692.step_true"
+      ]
+    },
+    {
+      "id": "OMA.A081692.L_nth",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  OMA.A081692.L (Nat.nth OMA.A081692.P n) + 2 * (n + 1) = 4 * Nat.nth OMA.A081692.P n ∧\n    ¬OMA.A081692.P (OMA.A081692.L (Nat.nth OMA.A081692.P n))",
+      "deps": [
+        "OMA.A081692.L",
+        "OMA.A081692.L_count",
+        "OMA.A081692.P",
+        "OMA.A081692.P_inf",
+        "OMA.A081692.P_succ",
+        "OMA.A081692.instDecidablePredNatP",
+        "OMA.A081692.step_false"
+      ]
+    },
+    {
+      "id": "OMA.A081692.L_rec",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  OMA.A081692.L (OMA.A081692.z (n + 1)) =\n    OMA.A081692.L (OMA.A081692.z n) +\n      (OMA.A081692.z (n + 1) - OMA.A081692.z n) * (OMA.A081692.z (n + 1) - OMA.A081692.z n + 1)",
+      "deps": [
+        "OMA.A081692.L",
+        "OMA.A081692.L_z",
+        "OMA.A081692.z",
+        "OMA.A081692.z_le",
+        "OMA.A081692.z_lt"
+      ]
+    },
+    {
+      "id": "OMA.A081692.L_start",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), fixedWord (OMA.A081692.L m) = false",
+      "deps": [
+        "OMA.A081692.L",
+        "OMA.A081692.step_false",
+        "OMA.A081692.step_true"
+      ]
+    },
+    {
+      "id": "OMA.A081692.L_z",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.A081692.L (OMA.A081692.z n) + 2 * n = 4 * OMA.A081692.z n",
+      "deps": [
+        "OMA.A081692.L",
+        "OMA.A081692.L_nth",
+        "OMA.A081692.L_zero",
+        "OMA.A081692.P",
+        "OMA.A081692.z",
+        "OMA.A081692.z_succ",
+        "OMA.A081692.z_zero"
+      ]
+    },
+    {
+      "id": "OMA.A081692.L_zero",
+      "kind": "theorem",
+      "statement": "OMA.A081692.L 0 = 0",
+      "deps": [
+        "OMA.A081692.L",
+        "OMA.A081692.pre"
+      ]
+    },
+    {
+      "id": "OMA.A081692.P",
+      "kind": "def",
+      "statement": "ℕ → Prop",
+      "deps": []
+    },
+    {
+      "id": "OMA.A081692.P_inf",
+      "kind": "theorem",
+      "statement": "(Set.ofPred OMA.A081692.P).Infinite",
+      "deps": [
+        "OMA.A081692.P",
+        "OMA.A081692.P_succ",
+        "OMA.A081692.no11"
+      ]
+    },
+    {
+      "id": "OMA.A081692.P_one",
+      "kind": "theorem",
+      "statement": "OMA.A081692.P 1",
+      "deps": [
+        "OMA.A081692.L",
+        "OMA.A081692.L_start",
+        "OMA.A081692.L_zero",
+        "OMA.A081692.P",
+        "OMA.A081692.P_succ"
+      ]
+    },
+    {
+      "id": "OMA.A081692.P_succ",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), OMA.A081692.P (m + 1) ↔ fixedWord m = false",
+      "deps": [
+        "OMA.A081692.P"
+      ]
+    },
+    {
+      "id": "OMA.A081692.W",
+      "kind": "def",
+      "statement": "ℕ → List Bool",
+      "deps": []
+    },
+    {
+      "id": "OMA.A081692.W_eq_pre",
+      "kind": "theorem",
+      "statement": "∀ (j : ℕ), OMA.A081692.W j = OMA.A081692.pre (OMA.A081692.W j).length",
+      "deps": [
+        "OMA.A081692.W",
+        "OMA.A081692.W_getD",
+        "OMA.A081692.pre"
+      ]
+    },
+    {
+      "id": "OMA.A081692.W_getD",
+      "kind": "theorem",
+      "statement": "∀ (j k : ℕ), k < (OMA.A081692.W j).length → (OMA.A081692.W j).getD k false = fixedWord k",
+      "deps": [
+        "OMA.A081692.W",
+        "OMA.A081692.W_length",
+        "OMA.A081692.W_prefix",
+        "OMA.A081692.fixedWord_eq"
+      ]
+    },
+    {
+      "id": "OMA.A081692.W_length",
+      "kind": "theorem",
+      "statement": "∀ (j : ℕ), j + 1 ≤ (OMA.A081692.W j).length",
+      "deps": [
+        "OMA.A081692.W",
+        "OMA.A081692.W_succ",
+        "OMA.A081692.morphStep_length"
+      ]
+    },
+    {
+      "id": "OMA.A081692.W_prefix",
+      "kind": "theorem",
+      "statement": "∀ {i j : ℕ}, i ≤ j → OMA.A081692.W i <+: OMA.A081692.W j",
+      "deps": [
+        "OMA.A081692.W",
+        "OMA.A081692.W_prefix_succ"
+      ]
+    },
+    {
+      "id": "OMA.A081692.W_prefix_succ",
+      "kind": "theorem",
+      "statement": "∀ (j : ℕ), OMA.A081692.W j <+: OMA.A081692.W (j + 1)",
+      "deps": [
+        "OMA.A081692.W",
+        "OMA.A081692.W_succ",
+        "OMA.A081692.morphStep_append"
+      ]
+    },
+    {
+      "id": "OMA.A081692.W_succ",
+      "kind": "theorem",
+      "statement": "∀ (j : ℕ), OMA.A081692.W (j + 1) = morphStep (OMA.A081692.W j)",
+      "deps": [
+        "OMA.A081692.W"
+      ]
+    },
+    {
+      "id": "OMA.A081692.aSeq_eq",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), aSeq n = OMA.A081692.z n",
+      "deps": [
+        "OMA.A081692.L",
+        "OMA.A081692.abPrefix_eq",
+        "OMA.A081692.z"
+      ]
+    },
+    {
+      "id": "OMA.A081692.abPrefix_eq",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), abPrefix n = List.map (fun i => (OMA.A081692.z i, OMA.A081692.L (OMA.A081692.z i))) (List.range (n + 1))",
+      "deps": [
+        "OMA.A081692.L",
+        "OMA.A081692.L_rec",
+        "OMA.A081692.L_zero",
+        "OMA.A081692.mex_z",
+        "OMA.A081692.z",
+        "OMA.A081692.z_zero"
+      ]
+    },
+    {
+      "id": "OMA.A081692.block_eq",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ),\n  List.map (fun j => fixedWord (OMA.A081692.L m + j)) (List.range (morphStep [fixedWord m]).length) =\n      morphStep [fixedWord m] ∧\n    OMA.A081692.L (m + 1) = OMA.A081692.L m + (morphStep [fixedWord m]).length",
+      "deps": [
+        "OMA.A081692.L",
+        "OMA.A081692.morphStep_append",
+        "OMA.A081692.morph_pre",
+        "OMA.A081692.pre",
+        "OMA.A081692.pre_add",
+        "OMA.A081692.pre_length"
+      ]
+    },
+    {
+      "id": "OMA.A081692.fixedWord_eq",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), fixedWord k = (OMA.A081692.W (k + 1)).getD k false",
+      "deps": [
+        "OMA.A081692.W"
+      ]
+    },
+    {
+      "id": "OMA.A081692.instDecidablePredNatP",
+      "kind": "def",
+      "statement": "DecidablePred OMA.A081692.P",
+      "deps": [
+        "OMA.A081692.P"
+      ]
+    },
+    {
+      "id": "OMA.A081692.mex_lemma",
+      "kind": "theorem",
+      "statement": "∀ (S : Finset ℕ), ∀ v ∉ S, (∀ x < v, x ∈ S) → sInf {x | x ∉ S} = v",
+      "deps": []
+    },
+    {
+      "id": "OMA.A081692.mex_z",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  sInf\n      {x |\n        x ∉\n          (List.map Prod.fst\n                (List.map (fun i => (OMA.A081692.z i, OMA.A081692.L (OMA.A081692.z i))) (List.range (n + 1))) ++\n              List.map Prod.snd\n                (List.map (fun i => (OMA.A081692.z i, OMA.A081692.L (OMA.A081692.z i)))\n                  (List.range (n + 1)))).toFinset} =\n    OMA.A081692.z (n + 1)",
+      "deps": [
+        "OMA.A081692.L",
+        "OMA.A081692.L_nth",
+        "OMA.A081692.L_zero",
+        "OMA.A081692.P",
+        "OMA.A081692.P_inf",
+        "OMA.A081692.instDecidablePredNatP",
+        "OMA.A081692.mex_lemma",
+        "OMA.A081692.notP_form",
+        "OMA.A081692.used_mem",
+        "OMA.A081692.z",
+        "OMA.A081692.z_lt",
+        "OMA.A081692.z_mono",
+        "OMA.A081692.z_succ",
+        "OMA.A081692.z_zero"
+      ]
+    },
+    {
+      "id": "OMA.A081692.morphStep_append",
+      "kind": "theorem",
+      "statement": "∀ (u v : List Bool), morphStep (u ++ v) = morphStep u ++ morphStep v",
+      "deps": []
+    },
+    {
+      "id": "OMA.A081692.morphStep_length",
+      "kind": "theorem",
+      "statement": "∀ (w : List Bool), 2 * w.length ≤ (morphStep w).length",
+      "deps": [
+        "OMA.A081692.morphStep_append"
+      ]
+    },
+    {
+      "id": "OMA.A081692.morph_pre",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), morphStep (OMA.A081692.pre m) = OMA.A081692.pre (OMA.A081692.L m)",
+      "deps": [
+        "OMA.A081692.L",
+        "OMA.A081692.W",
+        "OMA.A081692.W_eq_pre",
+        "OMA.A081692.W_length",
+        "OMA.A081692.W_succ",
+        "OMA.A081692.morphStep_append",
+        "OMA.A081692.pre",
+        "OMA.A081692.pre_prefix",
+        "OMA.A081692.prefix_pre"
+      ]
+    },
+    {
+      "id": "OMA.A081692.no11",
+      "kind": "theorem",
+      "statement": "∀ {y : ℕ}, fixedWord y = true → fixedWord (y + 1) = false",
+      "deps": [
+        "OMA.A081692.L",
+        "OMA.A081692.L_start",
+        "OMA.A081692.ones",
+        "OMA.A081692.step_false"
+      ]
+    },
+    {
+      "id": "OMA.A081692.notP_form",
+      "kind": "theorem",
+      "statement": "∀ {y : ℕ}, 1 ≤ y → ¬OMA.A081692.P y → ∃ k, y = OMA.A081692.L (Nat.nth OMA.A081692.P k) ∧ Nat.nth OMA.A081692.P k < y",
+      "deps": [
+        "OMA.A081692.L",
+        "OMA.A081692.P",
+        "OMA.A081692.P_succ",
+        "OMA.A081692.instDecidablePredNatP",
+        "OMA.A081692.ones",
+        "OMA.A081692.step_false",
+        "OMA.A081692.two_mul_le_L"
+      ]
+    },
+    {
+      "id": "OMA.A081692.not_P_zero",
+      "kind": "theorem",
+      "statement": "¬OMA.A081692.P 0",
+      "deps": [
+        "OMA.A081692.P"
+      ]
+    },
+    {
+      "id": "OMA.A081692.nth_gap",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), Nat.nth OMA.A081692.P (n + 1) ≤ Nat.nth OMA.A081692.P n + 2",
+      "deps": [
+        "OMA.A081692.P",
+        "OMA.A081692.P_inf",
+        "OMA.A081692.P_succ",
+        "OMA.A081692.instDecidablePredNatP",
+        "OMA.A081692.no11"
+      ]
+    },
+    {
+      "id": "OMA.A081692.nth_pos",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), 1 ≤ Nat.nth OMA.A081692.P n",
+      "deps": [
+        "OMA.A081692.P",
+        "OMA.A081692.P_inf"
+      ]
+    },
+    {
+      "id": "OMA.A081692.nth_zero'",
+      "kind": "theorem",
+      "statement": "Nat.nth OMA.A081692.P 0 = 1",
+      "deps": [
+        "OMA.A081692.P",
+        "OMA.A081692.P_one",
+        "OMA.A081692.instDecidablePredNatP",
+        "OMA.A081692.not_P_zero"
+      ]
+    },
+    {
+      "id": "OMA.A081692.ones",
+      "kind": "theorem",
+      "statement": "∀ {y : ℕ}, fixedWord y = true → ∃ k, fixedWord k = false ∧ y = OMA.A081692.L k + 1",
+      "deps": [
+        "OMA.A081692.L",
+        "OMA.A081692.ones_lt",
+        "OMA.A081692.two_mul_le_L"
+      ]
+    },
+    {
+      "id": "OMA.A081692.ones_lt",
+      "kind": "theorem",
+      "statement": "∀ (m y : ℕ), y < OMA.A081692.L m → fixedWord y = true → ∃ k < m, fixedWord k = false ∧ y = OMA.A081692.L k + 1",
+      "deps": [
+        "OMA.A081692.L",
+        "OMA.A081692.L_zero",
+        "OMA.A081692.step_false",
+        "OMA.A081692.step_true"
+      ]
+    },
+    {
+      "id": "OMA.A081692.pre",
+      "kind": "def",
+      "statement": "ℕ → List Bool",
+      "deps": []
+    },
+    {
+      "id": "OMA.A081692.pre_add",
+      "kind": "theorem",
+      "statement": "∀ (a b : ℕ), OMA.A081692.pre (a + b) = OMA.A081692.pre a ++ List.map (fun j => fixedWord (a + j)) (List.range b)",
+      "deps": [
+        "OMA.A081692.pre"
+      ]
+    },
+    {
+      "id": "OMA.A081692.pre_length",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), (OMA.A081692.pre m).length = m",
+      "deps": [
+        "OMA.A081692.pre"
+      ]
+    },
+    {
+      "id": "OMA.A081692.pre_prefix",
+      "kind": "theorem",
+      "statement": "∀ {m N : ℕ}, m ≤ N → OMA.A081692.pre m <+: OMA.A081692.pre N",
+      "deps": [
+        "OMA.A081692.pre",
+        "OMA.A081692.pre_add"
+      ]
+    },
+    {
+      "id": "OMA.A081692.prefix_pre",
+      "kind": "theorem",
+      "statement": "∀ {u : List Bool} {N : ℕ}, u <+: OMA.A081692.pre N → u = OMA.A081692.pre u.length",
+      "deps": [
+        "OMA.A081692.pre"
+      ]
+    },
+    {
+      "id": "OMA.A081692.step_false",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ},\n  fixedWord m = false →\n    fixedWord (OMA.A081692.L m) = false ∧\n      fixedWord (OMA.A081692.L m + 1) = true ∧ OMA.A081692.L (m + 1) = OMA.A081692.L m + 2",
+      "deps": [
+        "OMA.A081692.L",
+        "OMA.A081692.block_eq"
+      ]
+    },
+    {
+      "id": "OMA.A081692.step_true",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ},\n  fixedWord m = true → (∀ j < 4, fixedWord (OMA.A081692.L m + j) = false) ∧ OMA.A081692.L (m + 1) = OMA.A081692.L m + 4",
+      "deps": [
+        "OMA.A081692.L",
+        "OMA.A081692.block_eq"
+      ]
+    },
+    {
+      "id": "OMA.A081692.two_mul_le_L",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), 2 * m ≤ OMA.A081692.L m",
+      "deps": [
+        "OMA.A081692.L",
+        "OMA.A081692.step_false",
+        "OMA.A081692.step_true"
+      ]
+    },
+    {
+      "id": "OMA.A081692.used_mem",
+      "kind": "theorem",
+      "statement": "∀ (n x : ℕ),\n  x ∈\n      (List.map Prod.fst\n            (List.map (fun i => (OMA.A081692.z i, OMA.A081692.L (OMA.A081692.z i))) (List.range (n + 1))) ++\n          List.map Prod.snd\n            (List.map (fun i => (OMA.A081692.z i, OMA.A081692.L (OMA.A081692.z i))) (List.range (n + 1)))).toFinset ↔\n    ∃ i ≤ n, OMA.A081692.z i = x ∨ OMA.A081692.L (OMA.A081692.z i) = x",
+      "deps": [
+        "OMA.A081692.L",
+        "OMA.A081692.z"
+      ]
+    },
+    {
+      "id": "OMA.A081692.z",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "OMA.A081692.P"
+      ]
+    },
+    {
+      "id": "OMA.A081692.z_le",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.A081692.z (n + 1) ≤ OMA.A081692.z n + 2",
+      "deps": [
+        "OMA.A081692.P",
+        "OMA.A081692.nth_gap",
+        "OMA.A081692.nth_zero'",
+        "OMA.A081692.z",
+        "OMA.A081692.z_succ",
+        "OMA.A081692.z_zero"
+      ]
+    },
+    {
+      "id": "OMA.A081692.z_lt",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.A081692.z n < OMA.A081692.z (n + 1)",
+      "deps": [
+        "OMA.A081692.P",
+        "OMA.A081692.P_inf",
+        "OMA.A081692.nth_pos",
+        "OMA.A081692.z",
+        "OMA.A081692.z_succ",
+        "OMA.A081692.z_zero"
+      ]
+    },
+    {
+      "id": "OMA.A081692.z_mono",
+      "kind": "theorem",
+      "statement": "StrictMono OMA.A081692.z",
+      "deps": [
+        "OMA.A081692.z",
+        "OMA.A081692.z_lt"
+      ]
+    },
+    {
+      "id": "OMA.A081692.z_succ",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.A081692.z (n + 1) = Nat.nth OMA.A081692.P n",
+      "deps": [
+        "OMA.A081692.P",
+        "OMA.A081692.z"
+      ]
+    },
+    {
+      "id": "OMA.A081692.z_zero",
+      "kind": "theorem",
+      "statement": "OMA.A081692.z 0 = 0",
+      "deps": [
+        "OMA.A081692.P",
+        "OMA.A081692.z"
+      ]
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), 1 ≤ n → aSeq n = Nat.nth (fun m => 1 ≤ m ∧ fixedWord (m - 1) = false) (n - 1)",
+      "deps": [
+        "OMA.A081692.P",
+        "OMA.A081692.aSeq_eq",
+        "OMA.A081692.z",
+        "OMA.A081692.z_succ"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddZeroClass",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.casesOn",
+    "Bool.ctorIdx",
+    "Bool.false",
+    "Bool.false_eq_true",
+    "Bool.not_eq_false",
+    "Bool.true",
+    "Bool.true_eq_false",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "DecidableEq",
+    "DecidablePred",
+    "Eq",
+    "Eq.casesOn",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Finset",
+    "Finset.instSetLike",
+    "Function.comp",
+    "Function.iterate_one",
+    "Function.iterate_succ_apply'",
+    "GT.gt",
+    "GetElem.getElem",
+    "HAdd.hAdd",
+    "HAppend.hAppend",
+    "HEq",
+    "HEq.refl",
+    "HMul.hMul",
+    "HSub.hSub",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "InfSet.sInf",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.instAdd",
+    "Int.instDecidableEq",
+    "Int.instLEInt",
+    "Int.instMul",
+    "Int.instNegInt",
+    "Int.instSub",
+    "Int.natCast_add",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsRightCancelAdd.addRightReflectLE_of_addRightReflectLT",
+    "LE.le",
+    "LT.lt",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_mul_nonneg",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.and_not_not_of_not_or",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "List",
+    "List.IsPrefix",
+    "List.IsPrefix.getElem",
+    "List.IsPrefix.length_le",
+    "List.IsPrefix.trans",
+    "List.append_cancel_left",
+    "List.append_nil",
+    "List.cons",
+    "List.cons.injEq",
+    "List.decidableBAll",
+    "List.ext_getElem",
+    "List.flatMap",
+    "List.flatMap_append",
+    "List.flatMap_cons",
+    "List.flatMap_nil",
+    "List.getD",
+    "List.getD_append",
+    "List.getD_eq_getElem",
+    "List.getElem_map",
+    "List.getElem_range",
+    "List.getLast?",
+    "List.getLast?_append",
+    "List.getLast?_map",
+    "List.getLastD",
+    "List.getLastD_eq_getLast?",
+    "List.instAppend",
+    "List.instGetElemNatLtLength",
+    "List.instMembership",
+    "List.length",
+    "List.length_append",
+    "List.length_cons",
+    "List.length_map",
+    "List.length_range",
+    "List.map",
+    "List.map_append",
+    "List.map_cons",
+    "List.map_map",
+    "List.map_nil",
+    "List.mem_append",
+    "List.mem_map",
+    "List.mem_range",
+    "List.mem_toFinset",
+    "List.nil",
+    "List.prefix_append",
+    "List.prefix_refl",
+    "List.range",
+    "List.range_add",
+    "List.range_succ",
+    "List.rec",
+    "List.toFinset",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Tactic.IntervalCases.of_lt_right",
+    "Membership.mem",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toZero",
+    "Nat",
+    "Nat.add_eq_zero_iff._simp_1",
+    "Nat.add_left_cancel_iff._simp_1",
+    "Nat.casesAuxOn",
+    "Nat.cast",
+    "Nat.count",
+    "Nat.count.congr_simp",
+    "Nat.count_monotone",
+    "Nat.count_nth_of_infinite",
+    "Nat.count_succ",
+    "Nat.count_zero",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.eq_zero_or_pos",
+    "Nat.exists_eq_add_of_le",
+    "Nat.ge_of_not_lt",
+    "Nat.instAddCancelCommMonoid",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instCanonicallyOrderedAdd",
+    "Nat.instInfSet",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instOne",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.iterate",
+    "Nat.le_induction",
+    "Nat.le_of_not_lt",
+    "Nat.le_trans",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.nth",
+    "Nat.nth_count",
+    "Nat.nth_mem_of_infinite",
+    "Nat.nth_monotone",
+    "Nat.nth_strictMono",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.sInf_le",
+    "Nat.sInf_mem",
+    "Nat.succ",
+    "Nat.zero_le",
+    "Neg.neg",
+    "Not",
+    "OMA.S_oeis_a081692.aSeq",
+    "OMA.S_oeis_a081692.abPrefix",
+    "OMA.S_oeis_a081692.fixedWord",
+    "OMA.S_oeis_a081692.morphStep",
+    "OfNat.ofNat",
+    "Option",
+    "Option.getD",
+    "Option.map",
+    "Option.none",
+    "Option.or",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "PartialOrder.toPreorder",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.snd",
+    "Set",
+    "Set.Infinite",
+    "Set.Nonempty",
+    "Set.infinite_of_forall_exists_gt",
+    "Set.instMembership",
+    "Set.ofPred",
+    "SetLike.instMembership",
+    "Std.le_refl._simp_1",
+    "StrictMono",
+    "StrictMono.lt_iff_lt",
+    "True",
+    "Zero.toOfNat0",
+    "addRightReflectLE_of_addLeftReflectLE",
+    "add_tsub_cancel_right",
+    "add_zero",
+    "and_false",
+    "and_true",
+    "congr",
+    "congrArg",
+    "congrFun",
+    "congrFun'",
+    "contravariant_lt_of_covariant_le",
+    "contravariant_swap_add_of_contravariant_add",
+    "covariant_swap_add_of_covariant_add",
+    "dite",
+    "eq_false",
+    "eq_self",
+    "eq_true",
+    "eq_true_of_decide",
+    "false_and",
+    "funext",
+    "id",
+    "if_false",
+    "if_true",
+    "iff_self",
+    "inferInstance",
+    "instAddNat",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqNat",
+    "instDecidableFalse",
+    "instDecidableOr",
+    "instDecidableTrue",
+    "instHAdd",
+    "instHAppendOfAppend",
+    "instHMul",
+    "instHSub",
+    "instInhabitedNat",
+    "instIsRightCancelAddOfAddRightReflectLE",
+    "instLENat",
+    "instLTNat",
+    "instMulNat",
+    "instNatCastInt",
+    "instNonemptyOfInhabited",
+    "instOfNat",
+    "instOfNatNat",
+    "instReflLe",
+    "instSubNat",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "le_add_iff_nonneg_left._simp_1",
+    "le_antisymm",
+    "le_of_le_of_eq",
+    "le_total",
+    "noConfusion_of_Nat",
+    "nonpos_iff_eq_zero._simp_1",
+    "not_false_eq_true",
+    "not_le",
+    "not_lt_zero._simp_1",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_ne_zero._simp_1",
+    "propext",
+    "rfl",
+    "strictMono_nat_of_lt_succ",
+    "true_and",
+    "zero_add",
+    "zero_le._simp_1",
+    "zero_tsub"
+  ]
+}
