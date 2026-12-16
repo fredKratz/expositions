@@ -1,0 +1,27 @@
+{
+  "id": "oeis-a190040",
+  "upstream": {
+    "repo": "lefttosolve2/open-math-agents",
+    "commit": "44b3074c9004bde33efb4b53135d6dd4cf4ffccf"
+  },
+  "proofPath": "proofs/oeis-a190040.lean",
+  "statementPath": "statements/oeis-a190040.lean",
+  "verdict": {
+    "status": "confirmed",
+    "pr": 36000,
+    "reviewed": "2026-12-15",
+    "evidence": [
+      "https://oeis.org/A190040",
+      "https://oeis.org/A190040/b190040.txt"
+    ],
+    "note": "A190040 (Hardin) counts nondecreasing arrangements of n+2 numbers in 0..8 ending in 8 in which each term after the second equals one of, or the sum of two of, the preceding three terms. The entry lists Hardin's empirical cubic formula for n > 6 and Barker's conjectured g.f. x*(13 - 28x + ... + 3x^9)/(1-x)^4 together with the recurrence a(n) = 4a(n-1) - 6a(n-2) + 4a(n-3) - a(n-4) 'for n>6'. The 'n>6' range is a misprint: my own enumeration (which reproduces the data 13, 24, 40, 65, 105, 164, 246, 349, 472, 617, ...) shows the recurrence fails at n = 8, 9, 10 (as the statement's docstring says) and holds for all 11 <= n < 40, and that Barker's g.f. matches the counts exactly. Since the g.f. numerator has degree 10 over (1-x)^4, the g.f. is equivalent to the recurrence for n >= 11 together with the first ten terms, and Hardin's cubic for n > 6 is equivalent to it given a(7..10). The Lean statement counts monotone maps Fin (n+2) -> Fin 9 with last value 8 under exactly this rule (window of the three previous positions, one term or a sum of two distinct positions) and states the recurrence for every n > 10, so it carries the actual content of the conjectures with the misprinted range corrected. The proof (no sorry, axioms or native_decide) uses a transfer matrix on the last three terms, shows by induction that all state counts are cubic polynomials from m = 8 on, and checks n = 11, 12 from computed values. This is a routine finite-state counting result. No earlier proof found as of this review; corrections welcome."
+  },
+  "license": "Apache-2.0",
+  "fields": [
+    "Number Theory"
+  ],
+  "attention": {
+    "fame": 8,
+    "source": "OEIS conjectures (not formalized)"
+  }
+}

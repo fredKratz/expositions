@@ -1,0 +1,27 @@
+{
+  "id": "oeis-a200770",
+  "upstream": {
+    "repo": "lefttosolve2/open-math-agents",
+    "commit": "44b3074c9004bde33efb4b53135d6dd4cf4ffccf"
+  },
+  "proofPath": "proofs/oeis-a200770.lean",
+  "statementPath": "statements/oeis-a200770.lean",
+  "verdict": {
+    "status": "confirmed",
+    "pr": 40724,
+    "reviewed": "2026-12-15",
+    "evidence": [
+      "https://oeis.org/A200770",
+      "https://oeis.org/A200770/b200770.txt"
+    ],
+    "note": "A200770 (Hardin) counts n X 1 arrays over 0..2 whose running averages are nondecreasing downwards and in which the numbers of 0s, 1s and 2s are within one of each other; the open claim is R. J. Mathar's 2011 recurrence as corrected by Jason Yuen in 2025: (n+2)(2770n-4893) a(n) + 3(1090n^2-4919n+1654) a(n-1) + 4686 a(n-2) + 2(-5540n^2+7016n+17127) a(n-3) - 6(1090n-2739)(2n-7) a(n-4) = 0. The Lean statement defines the arrays as words Fin n -> Fin 3, the running average in Q (consecutive rows compared), and the balance condition as numOcc u <= numOcc v + 1 for all values, and states the corrected recurrence for every n >= 5 (all terms in range). The row condition is vacuous for a single column. My brute force of this definition gives 3, 3, 2, 7, 9, 6, 22, 30, 20, 75, 105 for n = 1..11, and the recurrence holds on all 210 terms of Hardin's b-file. The proof is short: the running-average condition is local (each entry at least the average above it), the words with z zeros, o ones and t twos number C(o + min(z,t), o), so a(3m) = C(2m,m), a(3m+1) = 2C(2m,m) + C(2m+1,m+1) and a(3m+2) = 3C(2m+1,m+1), and the recurrence reduces to a polynomial identity in the ratios. No sorry, axiom or native_decide. The PR number is marked as inferred in the work list and could not be verified here (no GitHub access to lefttosolve2/open-math-agents). The entry gives no proof, the sequence has no run in epoch-research LeanOpenProblems-results and is not in Adamczewski's OEIS Open (arXiv:2608.11941), and I found no other proof. No earlier proof found as of this review; corrections welcome."
+  },
+  "license": "Apache-2.0",
+  "fields": [
+    "Number Theory"
+  ],
+  "attention": {
+    "fame": 20,
+    "source": "OEIS conjectures (not formalized)"
+  }
+}
