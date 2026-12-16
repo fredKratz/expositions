@@ -1,0 +1,793 @@
+{
+  "proofId": "oeis-a026201",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "(PowerSeries.mk fun n => if n = 0 then 0 else ↑(a n)) *\n      ((1 - PowerSeries.X) ^ 2 * (1 + PowerSeries.X) ^ 2 * (1 - PowerSeries.X + PowerSeries.X ^ 2) *\n        (1 + PowerSeries.X + PowerSeries.X ^ 2)) =\n    PowerSeries.X *\n      (1 + 2 * PowerSeries.X + 4 * PowerSeries.X ^ 2 + PowerSeries.X ^ 3 + 4 * PowerSeries.X ^ 4 + PowerSeries.X ^ 5 +\n        3 * PowerSeries.X ^ 6) ∧\n  ∀ (n : ℕ),\n    8 < n →\n      ↑(OMA.S_oeis_a026201.a n) =\n        ↑(OMA.S_oeis_a026201.a (n - 2)) + ↑(OMA.S_oeis_a026201.a (n - 6)) - ↑(OMA.S_oeis_a026201.a (n - 8))",
+      "deps": [
+        "Pa026201.gf",
+        "Pa026201.recur"
+      ]
+    },
+    {
+      "id": "Pa026201.A166_mod0",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), p % 3 = 0 → 1 ≤ p → A026166 p = 2 * p - 2",
+      "deps": [
+        "Pa026201.inv"
+      ]
+    },
+    {
+      "id": "Pa026201.A166_mod1",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), p % 3 = 1 → A026166 p = 2 * (p / 3) + 1",
+      "deps": [
+        "Pa026201.inv"
+      ]
+    },
+    {
+      "id": "Pa026201.A166_mod2",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), p % 3 = 2 → A026166 p % 3 ≠ 1",
+      "deps": [
+        "Pa026201.inv"
+      ]
+    },
+    {
+      "id": "Pa026201.A200_vals",
+      "kind": "theorem",
+      "statement": "∀ (q : ℕ),\n  A026200 (4 * q + 1) = 2 * q + 1 ∧\n    A026200 (4 * q + 2) = 6 * q + 2 ∧ A026200 (4 * q + 3) = 6 * q + 4 ∧ A026200 (4 * q + 4) = 6 * q + 6",
+      "deps": [
+        "Pa026201.A166_mod0",
+        "Pa026201.A166_mod1",
+        "Pa026201.Q",
+        "Pa026201.nthP",
+        "Pa026201.nth_Q"
+      ]
+    },
+    {
+      "id": "Pa026201.Inv",
+      "kind": "def",
+      "statement": "ℕ → Prop",
+      "deps": []
+    },
+    {
+      "id": "Pa026201.P_iff",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), 1 ≤ p ∧ A026166 p % 3 = 1 ↔ Pa026201.Q p",
+      "deps": [
+        "Pa026201.A166_mod0",
+        "Pa026201.A166_mod1",
+        "Pa026201.A166_mod2",
+        "Pa026201.Q"
+      ]
+    },
+    {
+      "id": "Pa026201.Q",
+      "kind": "def",
+      "statement": "ℕ → Prop",
+      "deps": []
+    },
+    {
+      "id": "Pa026201.a1",
+      "kind": "theorem",
+      "statement": "a 1 = 1",
+      "deps": [
+        "Pa026201.a_vals"
+      ]
+    },
+    {
+      "id": "Pa026201.a10",
+      "kind": "theorem",
+      "statement": "a 10 = 7",
+      "deps": [
+        "Pa026201.a_vals"
+      ]
+    },
+    {
+      "id": "Pa026201.a11",
+      "kind": "theorem",
+      "statement": "a 11 = 21",
+      "deps": [
+        "Pa026201.a_vals"
+      ]
+    },
+    {
+      "id": "Pa026201.a12",
+      "kind": "theorem",
+      "statement": "a 12 = 8",
+      "deps": [
+        "Pa026201.a_vals"
+      ]
+    },
+    {
+      "id": "Pa026201.a2",
+      "kind": "theorem",
+      "statement": "a 2 = 2",
+      "deps": [
+        "Pa026201.a_vals"
+      ]
+    },
+    {
+      "id": "Pa026201.a3",
+      "kind": "theorem",
+      "statement": "a 3 = 5",
+      "deps": [
+        "Pa026201.a_vals"
+      ]
+    },
+    {
+      "id": "Pa026201.a4",
+      "kind": "theorem",
+      "statement": "a 4 = 3",
+      "deps": [
+        "Pa026201.a_vals"
+      ]
+    },
+    {
+      "id": "Pa026201.a5",
+      "kind": "theorem",
+      "statement": "a 5 = 9",
+      "deps": [
+        "Pa026201.a_vals"
+      ]
+    },
+    {
+      "id": "Pa026201.a6",
+      "kind": "theorem",
+      "statement": "a 6 = 4",
+      "deps": [
+        "Pa026201.a_vals"
+      ]
+    },
+    {
+      "id": "Pa026201.a7",
+      "kind": "theorem",
+      "statement": "a 7 = 13",
+      "deps": [
+        "Pa026201.a_vals"
+      ]
+    },
+    {
+      "id": "Pa026201.a8",
+      "kind": "theorem",
+      "statement": "a 8 = 6",
+      "deps": [
+        "Pa026201.a_vals"
+      ]
+    },
+    {
+      "id": "Pa026201.a9",
+      "kind": "theorem",
+      "statement": "a 9 = 17",
+      "deps": [
+        "Pa026201.a_vals"
+      ]
+    },
+    {
+      "id": "Pa026201.a_closed",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  1 ≤ n →\n    (n % 2 = 1 → OMA.S_oeis_a026201.a n = 2 * n - 1) ∧\n      (n % 2 = 0 → OMA.S_oeis_a026201.a n = 4 * ((n / 2 - 1) / 3) + 2 + (n / 2 - 1) % 3)",
+      "deps": [
+        "Pa026201.a_vals"
+      ]
+    },
+    {
+      "id": "Pa026201.a_eq",
+      "kind": "theorem",
+      "statement": "∀ (n k0 : ℕ), 1 ≤ k0 → A026200 k0 = n → a n = k0",
+      "deps": [
+        "Pa026201.key"
+      ]
+    },
+    {
+      "id": "Pa026201.a_vals",
+      "kind": "theorem",
+      "statement": "∀ (q : ℕ), a (2 * q + 1) = 4 * q + 1 ∧ a (6 * q + 2) = 4 * q + 2 ∧ a (6 * q + 4) = 4 * q + 3 ∧ a (6 * q + 6) = 4 * q + 4",
+      "deps": [
+        "Pa026201.A200_vals",
+        "Pa026201.a_eq"
+      ]
+    },
+    {
+      "id": "Pa026201.cnt_neg",
+      "kind": "theorem",
+      "statement": "∀ {n c : ℕ}, Nat.count Pa026201.Q n = c → ¬Pa026201.Q n → Nat.count Pa026201.Q (n + 1) = c",
+      "deps": [
+        "Pa026201.Q",
+        "Pa026201.instDecidablePredNatQ"
+      ]
+    },
+    {
+      "id": "Pa026201.cnt_pos",
+      "kind": "theorem",
+      "statement": "∀ {n c : ℕ}, Nat.count Pa026201.Q n = c → Pa026201.Q n → Nat.count Pa026201.Q (n + 1) = c + 1",
+      "deps": [
+        "Pa026201.Q",
+        "Pa026201.instDecidablePredNatQ"
+      ]
+    },
+    {
+      "id": "Pa026201.count_Q",
+      "kind": "theorem",
+      "statement": "∀ (q : ℕ), Nat.count Pa026201.Q (9 * q + 1) = 4 * q",
+      "deps": [
+        "Pa026201.Q",
+        "Pa026201.cnt_neg",
+        "Pa026201.count_period",
+        "Pa026201.instDecidablePredNatQ"
+      ]
+    },
+    {
+      "id": "Pa026201.count_period",
+      "kind": "theorem",
+      "statement": "∀ (q : ℕ),\n  Nat.count Pa026201.Q (9 * q + 1) = 4 * q →\n    Nat.count Pa026201.Q (9 * q + 3) = 4 * q + 1 ∧\n      Nat.count Pa026201.Q (9 * q + 6) = 4 * q + 2 ∧\n        Nat.count Pa026201.Q (9 * q + 9) = 4 * q + 3 ∧ Nat.count Pa026201.Q (9 * q + 10) = 4 * q + 4",
+      "deps": [
+        "Pa026201.Q",
+        "Pa026201.cnt_neg",
+        "Pa026201.cnt_pos",
+        "Pa026201.instDecidablePredNatQ"
+      ]
+    },
+    {
+      "id": "Pa026201.fill",
+      "kind": "theorem",
+      "statement": "∀ (k p : ℕ), 2 ≤ p → 2 * p ≤ k + 3 → stage k p ≠ 0",
+      "deps": [
+        "Pa026201.place_apply",
+        "Pa026201.stage_ne_zero_succ",
+        "Pa026201.stage_succ"
+      ]
+    },
+    {
+      "id": "Pa026201.gf",
+      "kind": "theorem",
+      "statement": "(PowerSeries.mk fun n => if n = 0 then 0 else ↑(a n)) *\n    ((1 - PowerSeries.X) ^ 2 * (1 + PowerSeries.X) ^ 2 * (1 - PowerSeries.X + PowerSeries.X ^ 2) *\n      (1 + PowerSeries.X + PowerSeries.X ^ 2)) =\n  PowerSeries.X *\n    (1 + 2 * PowerSeries.X + 4 * PowerSeries.X ^ 2 + PowerSeries.X ^ 3 + 4 * PowerSeries.X ^ 4 + PowerSeries.X ^ 5 +\n      3 * PowerSeries.X ^ 6)",
+      "deps": [
+        "Pa026201.a1",
+        "Pa026201.a2",
+        "Pa026201.a3",
+        "Pa026201.a4",
+        "Pa026201.a5",
+        "Pa026201.a6",
+        "Pa026201.a7",
+        "Pa026201.a8",
+        "Pa026201.recur"
+      ]
+    },
+    {
+      "id": "Pa026201.hP",
+      "kind": "theorem",
+      "statement": "(fun p => 1 ≤ p ∧ A026166 p % 3 = 1) = Pa026201.Q",
+      "deps": [
+        "Pa026201.P_iff",
+        "Pa026201.Q"
+      ]
+    },
+    {
+      "id": "Pa026201.instDecidablePredNatQ",
+      "kind": "def",
+      "statement": "DecidablePred Pa026201.Q",
+      "deps": [
+        "Pa026201.Q"
+      ]
+    },
+    {
+      "id": "Pa026201.inv",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), Pa026201.Inv k",
+      "deps": [
+        "Pa026201.Inv",
+        "Pa026201.inv_even",
+        "Pa026201.inv_odd",
+        "Pa026201.inv_zero"
+      ]
+    },
+    {
+      "id": "Pa026201.inv_even",
+      "kind": "theorem",
+      "statement": "∀ (t : ℕ), Pa026201.Inv (2 * t) → Pa026201.Inv (2 * t + 1)",
+      "deps": [
+        "Pa026201.Inv",
+        "Pa026201.nz_imp",
+        "Pa026201.stage_even",
+        "Pa026201.zero_imp"
+      ]
+    },
+    {
+      "id": "Pa026201.inv_odd",
+      "kind": "theorem",
+      "statement": "∀ (t : ℕ), Pa026201.Inv (2 * t + 1) → Pa026201.Inv (2 * t + 2)",
+      "deps": [
+        "Pa026201.Inv",
+        "Pa026201.stage_odd"
+      ]
+    },
+    {
+      "id": "Pa026201.inv_zero",
+      "kind": "theorem",
+      "statement": "Pa026201.Inv 0",
+      "deps": [
+        "Pa026201.Inv"
+      ]
+    },
+    {
+      "id": "Pa026201.key",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ),\n  1 ≤ k →\n    ∃ v,\n      A026200 k = v ∧ 1 ≤ v ∧ (v % 2 = 1 ∧ k = 2 * v - 1 ∨ v % 2 = 0 ∧ k = 4 * ((v / 2 - 1) / 3) + 2 + (v / 2 - 1) % 3)",
+      "deps": [
+        "Pa026201.A200_vals"
+      ]
+    },
+    {
+      "id": "Pa026201.nthP",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), Nat.nth (fun p => 1 ≤ p ∧ A026166 p % 3 = 1) m = Nat.nth Pa026201.Q m",
+      "deps": [
+        "Pa026201.Q",
+        "Pa026201.hP"
+      ]
+    },
+    {
+      "id": "Pa026201.nth_Q",
+      "kind": "theorem",
+      "statement": "∀ (q : ℕ),\n  Nat.nth Pa026201.Q (4 * q) = 9 * q + 1 ∧\n    Nat.nth Pa026201.Q (4 * q + 1) = 9 * q + 3 ∧\n      Nat.nth Pa026201.Q (4 * q + 2) = 9 * q + 6 ∧ Nat.nth Pa026201.Q (4 * q + 3) = 9 * q + 9",
+      "deps": [
+        "Pa026201.Q",
+        "Pa026201.count_Q",
+        "Pa026201.count_period",
+        "Pa026201.instDecidablePredNatQ"
+      ]
+    },
+    {
+      "id": "Pa026201.nz_imp",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ}, Pa026201.Inv k → ∀ (q : ℕ), q % 3 = 0 → 1 ≤ q → stage k q ≠ 0 → 2 * q ≤ k + 3",
+      "deps": [
+        "Pa026201.Inv"
+      ]
+    },
+    {
+      "id": "Pa026201.place_apply",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (f : ℕ → ℕ) (q : ℕ),\n  place n f q =\n    if f (n - (n - 1) / 2) = 0 then if q = n - (n - 1) / 2 then n else f q else if q = n + (n - 1) / 2 then n else f q",
+      "deps": []
+    },
+    {
+      "id": "Pa026201.recur",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), 8 < n → ↑(a n) = ↑(a (n - 2)) + ↑(a (n - 6)) - ↑(a (n - 8))",
+      "deps": [
+        "Pa026201.a_closed"
+      ]
+    },
+    {
+      "id": "Pa026201.stage_even",
+      "kind": "theorem",
+      "statement": "∀ (t q : ℕ),\n  stage (2 * t + 1) q =\n    if stage (2 * t) (t + 2) = 0 then if q = t + 2 then 2 * t + 2 else stage (2 * t) q\n    else if q = 3 * t + 2 then 2 * t + 2 else stage (2 * t) q",
+      "deps": [
+        "Pa026201.place_apply"
+      ]
+    },
+    {
+      "id": "Pa026201.stage_ne_zero_succ",
+      "kind": "theorem",
+      "statement": "∀ (k q : ℕ), stage k q ≠ 0 → stage (k + 1) q ≠ 0",
+      "deps": [
+        "Pa026201.place_apply",
+        "Pa026201.stage_succ"
+      ]
+    },
+    {
+      "id": "Pa026201.stage_odd",
+      "kind": "theorem",
+      "statement": "∀ (t q : ℕ), stage (2 * t + 2) q = if q = 3 * t + 4 then 2 * t + 3 else stage (2 * t + 1) q",
+      "deps": [
+        "Pa026201.fill",
+        "Pa026201.place_apply"
+      ]
+    },
+    {
+      "id": "Pa026201.stage_succ",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), stage (k + 1) = place (k + 2) (stage k)",
+      "deps": []
+    },
+    {
+      "id": "Pa026201.zero_imp",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ}, Pa026201.Inv k → ∀ (q : ℕ), q % 3 = 1 → stage k q = 0 → k < 2 * (q / 3)",
+      "deps": [
+        "Pa026201.Inv"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCommGroup.toAddGroup",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddGroup.toSubNegMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddSemigroup.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.false",
+    "Bool.true",
+    "Classical.propDecidable",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemiring.toSemiring",
+    "ConditionallyCompleteLattice.toLattice",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompleteLinearOrderBot.toConditionallyCompleteLinearOrder",
+    "DFunLike.coe",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "DecidablePred",
+    "Distrib.leftDistribClass",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribMulActionSemiHomClass.toAddMonoidHomClass",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Function.update",
+    "Function.update_apply",
+    "GT.gt",
+    "HAdd.hAdd",
+    "HDiv.hDiv",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSub.hSub",
+    "Iff",
+    "Iff.intro",
+    "InfSet.sInf",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.decLt",
+    "Int.emod_def",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddCommMonoid",
+    "Int.instAddGroup",
+    "Int.instAddMonoid",
+    "Int.instCommRing",
+    "Int.instCommSemiring",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instMod",
+    "Int.instMul",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSemiring",
+    "Int.instSub",
+    "Int.lt_mul_ediv_self_add",
+    "Int.lt_or_gt_of_ne",
+    "Int.mul_ediv_self_le",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_emod",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "LE.le",
+    "LT.lt",
+    "Lattice.toSemilatticeSup",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.length",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.or_not_not_of_not_and",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_mul_nonneg",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.and_not_not_of_not_or",
+    "Lean.Omega.bmod_div_term",
+    "Lean.Omega.bmod_sat",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "LinearMap",
+    "LinearMap.instFunLike",
+    "LinearMap.semilinearMapClass",
+    "List.cons",
+    "List.decidableBAll",
+    "List.nil",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.instAtLeastTwo",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isInt_sub",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_eq_false",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_le_false",
+    "Mathlib.Meta.NormNum.isNat_le_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_natSub",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Tactic.IntervalCases.of_not_lt_left",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.coeff_one",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_bit0",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_nat",
+    "Mathlib.Tactic.Ring.Common.pow_one",
+    "Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Membership.mem",
+    "Module.toDistribMulAction",
+    "Monoid.toNPow",
+    "MulZeroClass.toZero",
+    "MulZeroOneClass.toMulOneClass",
+    "MvPowerSeries.instAddCommMonoid",
+    "MvPowerSeries.instAddGroup",
+    "MvPowerSeries.instAddMonoidWithOne",
+    "MvPowerSeries.instCommRing",
+    "MvPowerSeries.instCommSemiring",
+    "MvPowerSeries.instModule",
+    "MvPowerSeries.instMul",
+    "MvPowerSeries.instOne",
+    "MvPowerSeries.instSemiring",
+    "NPow.toPow",
+    "Nat",
+    "Nat.add_zero",
+    "Nat.cast",
+    "Nat.cast_one",
+    "Nat.count",
+    "Nat.count_succ",
+    "Nat.count_zero",
+    "Nat.ctorIdx",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.even_or_odd'",
+    "Nat.ge_of_not_lt",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCharZero",
+    "Nat.instCommSemiring",
+    "Nat.instConditionallyCompleteLinearOrderBot",
+    "Nat.instDiv",
+    "Nat.instInfSet",
+    "Nat.instLinearOrder",
+    "Nat.instMod",
+    "Nat.instNeZeroSucc",
+    "Nat.instPartialOrder",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.le_of_not_lt",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.mod_two_eq_zero_or_one",
+    "Nat.nth",
+    "Nat.nth_count",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.sInf_le",
+    "Nat.zero_le",
+    "Ne",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocRing.toAddCommGroup",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "Not",
+    "OMA.S_oeis_a026201.A026166",
+    "OMA.S_oeis_a026201.A026200",
+    "OMA.S_oeis_a026201.a",
+    "OMA.S_oeis_a026201.place",
+    "OMA.S_oeis_a026201.stage",
+    "OfNat.ofNat",
+    "One.toOfNat1",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "PartialOrder.toPreorder",
+    "PowerSeries",
+    "PowerSeries.X",
+    "PowerSeries.coeff",
+    "PowerSeries.coeff_X_pow",
+    "PowerSeries.coeff_mk",
+    "PowerSeries.coeff_mul_X_pow'",
+    "PowerSeries.ext",
+    "PowerSeries.mk",
+    "Preorder.toLE",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "RingHom",
+    "RingHom.id",
+    "RingHom.instFunLike",
+    "SemilatticeSup.toPartialOrder",
+    "SemilinearMapClass.distribMulActionSemiHomClass",
+    "SemilinearMapClass.toAddHomClass",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toModule",
+    "Semiring.toMonoid",
+    "Semiring.toNonAssocSemiring",
+    "Set",
+    "Set.Nonempty",
+    "Set.instMembership",
+    "Set.ofPred",
+    "StarOrderedRing.toIsOrderedRing",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "True",
+    "True.intro",
+    "Unit",
+    "Zero.toOfNat0",
+    "absurd",
+    "add_zero",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "dite",
+    "eq_false",
+    "eq_false'",
+    "eq_self",
+    "eq_true",
+    "funext",
+    "id",
+    "if_neg",
+    "if_pos",
+    "inferInstance",
+    "instAddNat",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqNat",
+    "instDecidableFalse",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDecidableTrue",
+    "instDistribOfSemiring",
+    "instHAdd",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSub",
+    "instLENat",
+    "instLTNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instSubNat",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "ite_self",
+    "le_antisymm",
+    "le_csInf",
+    "le_of_le_of_eq",
+    "map_add",
+    "map_sub",
+    "mul_add",
+    "mul_one",
+    "mul_sub",
+    "noConfusion_of_Nat",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "propext",
+    "rfl",
+    "sub_self",
+    "sub_zero",
+    "zero_add"
+  ]
+}
