@@ -1,0 +1,2068 @@
+{
+  "proofId": "oeis-a184547",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "A184547Transfer.F2",
+      "kind": "def",
+      "statement": "ℕ → R → R → ℕ",
+      "deps": [
+        "A184547Transfer.R",
+        "A184547Transfer.Walk2",
+        "A184547Transfer.compat",
+        "A184547Transfer.instDecidableTriFast",
+        "A184547Transfer.ok",
+        "A184547Transfer.tri"
+      ]
+    },
+    {
+      "id": "A184547Transfer.F2_eq",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (s t : R), F2 n s t = V n (clsN (rcode s * 1024 + rcode t))",
+      "deps": [
+        "A184547Transfer.F2",
+        "A184547Transfer.F2_succ",
+        "A184547Transfer.F2_zero",
+        "A184547Transfer.Mt",
+        "A184547Transfer.PL",
+        "A184547Transfer.Q",
+        "A184547Transfer.R",
+        "A184547Transfer.T1",
+        "A184547Transfer.TriFast",
+        "A184547Transfer.V",
+        "A184547Transfer.V_s0",
+        "A184547Transfer.V_succ",
+        "A184547Transfer.V_zero",
+        "A184547Transfer.clsN",
+        "A184547Transfer.compat",
+        "A184547Transfer.dec",
+        "A184547Transfer.dec_rcode",
+        "A184547Transfer.dflt",
+        "A184547Transfer.instDecidableTriFast",
+        "A184547Transfer.list_regroup",
+        "A184547Transfer.live",
+        "A184547Transfer.look",
+        "A184547Transfer.look_not_mem",
+        "A184547Transfer.ok",
+        "A184547Transfer.pc_div",
+        "A184547Transfer.pc_mod",
+        "A184547Transfer.rcode",
+        "A184547Transfer.succL",
+        "A184547Transfer.sumTo",
+        "A184547Transfer.sum_range_sumTo",
+        "A184547Transfer.sum_via_code",
+        "A184547Transfer.tri",
+        "A184547Transfer.triS"
+      ]
+    },
+    {
+      "id": "A184547Transfer.F2_succ",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (s t : R), F2 (n + 1) s t = ∑ u, if ok s ∧ compat s t ∧ tri s t u then F2 n t u else 0",
+      "deps": [
+        "A184547Transfer.F2",
+        "A184547Transfer.R",
+        "A184547Transfer.Walk2",
+        "A184547Transfer.compat",
+        "A184547Transfer.instDecidableTriFast",
+        "A184547Transfer.ok",
+        "A184547Transfer.tri",
+        "A184547Transfer.walk2_cons"
+      ]
+    },
+    {
+      "id": "A184547Transfer.F2_zero",
+      "kind": "theorem",
+      "statement": "∀ (s t : R), F2 0 s t = if (ok s ∧ ok t) ∧ compat s t then 1 else 0",
+      "deps": [
+        "A184547Transfer.F2",
+        "A184547Transfer.R",
+        "A184547Transfer.Walk2",
+        "A184547Transfer.compat",
+        "A184547Transfer.instDecidableTriFast",
+        "A184547Transfer.ok",
+        "A184547Transfer.tri",
+        "A184547Transfer.walk2_zero"
+      ]
+    },
+    {
+      "id": "A184547Transfer.Mt",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "A184547Transfer.PL",
+      "kind": "def",
+      "statement": "List ℕ",
+      "deps": [
+        "A184547Transfer.T1"
+      ]
+    },
+    {
+      "id": "A184547Transfer.PL_code",
+      "kind": "theorem",
+      "statement": "∀ p ∈ PL, rcode (dec (p / 1024)) * 1024 + rcode (dec (p % 1024)) = p ∧ clsN p < 28",
+      "deps": [
+        "A184547Transfer.PL",
+        "A184547Transfer.clsN",
+        "A184547Transfer.dec",
+        "A184547Transfer.rcode"
+      ]
+    },
+    {
+      "id": "A184547Transfer.PL_nodup",
+      "kind": "theorem",
+      "statement": "PL.Nodup",
+      "deps": [
+        "A184547Transfer.PL"
+      ]
+    },
+    {
+      "id": "A184547Transfer.Q",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → Prop",
+      "deps": [
+        "A184547Transfer.Mt",
+        "A184547Transfer.TriFast",
+        "A184547Transfer.clsN",
+        "A184547Transfer.dec",
+        "A184547Transfer.rcode",
+        "A184547Transfer.succL"
+      ]
+    },
+    {
+      "id": "A184547Transfer.R",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "A184547Transfer.T1",
+      "kind": "def",
+      "statement": "List (ℕ × ℕ × List ℕ)",
+      "deps": []
+    },
+    {
+      "id": "A184547Transfer.Tail0",
+      "kind": "def",
+      "statement": "Fin 2 → Fin 2 → Fin 2 → Fin 2 → Fin 2 → Fin 2 → ℕ → ℕ → ℕ → Prop",
+      "deps": [
+        "A184547Transfer.succL"
+      ]
+    },
+    {
+      "id": "A184547Transfer.TriFast",
+      "kind": "def",
+      "statement": "R → R → R → Prop",
+      "deps": [
+        "A184547Transfer.R"
+      ]
+    },
+    {
+      "id": "A184547Transfer.U",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "A184547Transfer.V",
+        "A184547Transfer.W",
+        "A184547Transfer.sumTo"
+      ]
+    },
+    {
+      "id": "A184547Transfer.V",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": [
+        "A184547Transfer.Mt",
+        "A184547Transfer.sumTo"
+      ]
+    },
+    {
+      "id": "A184547Transfer.V_s0",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), V (n + 1) 0 = 0",
+      "deps": [
+        "A184547Transfer.V"
+      ]
+    },
+    {
+      "id": "A184547Transfer.V_s1",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), V (n + 1) 1 = 2 * V n 0",
+      "deps": [
+        "A184547Transfer.V"
+      ]
+    },
+    {
+      "id": "A184547Transfer.V_s10",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), V (n + 1) 10 = 14 * V n 0",
+      "deps": [
+        "A184547Transfer.V"
+      ]
+    },
+    {
+      "id": "A184547Transfer.V_s11",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), V (n + 1) 11 = 15 * V n 0",
+      "deps": [
+        "A184547Transfer.V"
+      ]
+    },
+    {
+      "id": "A184547Transfer.V_s12",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), V (n + 1) 12 = 16 * V n 0",
+      "deps": [
+        "A184547Transfer.V"
+      ]
+    },
+    {
+      "id": "A184547Transfer.V_s13",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), V (n + 1) 13 = 18 * V n 0",
+      "deps": [
+        "A184547Transfer.V"
+      ]
+    },
+    {
+      "id": "A184547Transfer.V_s14",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), V (n + 1) 14 = 21 * V n 0",
+      "deps": [
+        "A184547Transfer.V"
+      ]
+    },
+    {
+      "id": "A184547Transfer.V_s15",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), V (n + 1) 15 = 24 * V n 0",
+      "deps": [
+        "A184547Transfer.V"
+      ]
+    },
+    {
+      "id": "A184547Transfer.V_s16",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), V (n + 1) 16 = 34 * V n 0",
+      "deps": [
+        "A184547Transfer.V"
+      ]
+    },
+    {
+      "id": "A184547Transfer.V_s17",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), V (n + 1) 17 = V n 17",
+      "deps": [
+        "A184547Transfer.V"
+      ]
+    },
+    {
+      "id": "A184547Transfer.V_s18",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), V (n + 1) 18 = V n 17 + V n 18",
+      "deps": [
+        "A184547Transfer.V"
+      ]
+    },
+    {
+      "id": "A184547Transfer.V_s19",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), V (n + 1) 19 = V n 17 + V n 18 + V n 19",
+      "deps": [
+        "A184547Transfer.V"
+      ]
+    },
+    {
+      "id": "A184547Transfer.V_s2",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), V (n + 1) 2 = 3 * V n 0",
+      "deps": [
+        "A184547Transfer.V"
+      ]
+    },
+    {
+      "id": "A184547Transfer.V_s20",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), V (n + 1) 20 = V n 17 + V n 18 + V n 19 + V n 20",
+      "deps": [
+        "A184547Transfer.V"
+      ]
+    },
+    {
+      "id": "A184547Transfer.V_s21",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), V (n + 1) 21 = V n 17 + V n 18 + V n 19 + V n 20 + V n 21",
+      "deps": [
+        "A184547Transfer.V"
+      ]
+    },
+    {
+      "id": "A184547Transfer.V_s22",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), V (n + 1) 22 = V n 17 + V n 18 + V n 19 + V n 20 + V n 21 + V n 22",
+      "deps": [
+        "A184547Transfer.V"
+      ]
+    },
+    {
+      "id": "A184547Transfer.V_s23",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), V (n + 1) 23 = V n 17 + V n 18 + V n 19 + V n 20 + V n 21 + V n 22 + V n 23",
+      "deps": [
+        "A184547Transfer.V"
+      ]
+    },
+    {
+      "id": "A184547Transfer.V_s24",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), V (n + 1) 24 = V n 17 + V n 18 + V n 19 + V n 20 + V n 21 + V n 22 + V n 23 + V n 24",
+      "deps": [
+        "A184547Transfer.V"
+      ]
+    },
+    {
+      "id": "A184547Transfer.V_s25",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  V (n + 1) 25 = V n 17 + V n 18 + V n 19 + V n 20 + V n 21 + V n 22 + V n 23 + V n 24 + V n 25 + V n 26 + V n 27",
+      "deps": [
+        "A184547Transfer.V"
+      ]
+    },
+    {
+      "id": "A184547Transfer.V_s26",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  V (n + 1) 26 =\n    V n 1 + V n 3 + V n 4 + V n 5 + V n 6 + V n 8 + V n 9 + V n 10 + V n 12 + V n 16 + V n 17 + V n 18 + V n 19 +\n                V n 20 +\n              V n 21 +\n            V n 22 +\n          V n 23 +\n        V n 24 +\n      V n 26",
+      "deps": [
+        "A184547Transfer.V"
+      ]
+    },
+    {
+      "id": "A184547Transfer.V_s27",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  V (n + 1) 27 =\n    2 * V n 2 + 2 * V n 4 + 2 * V n 7 + 2 * V n 9 + 2 * V n 11 + 2 * V n 13 + 2 * V n 14 + 2 * V n 15 + V n 17 +\n                    V n 18 +\n                  V n 19 +\n                V n 20 +\n              V n 21 +\n            V n 22 +\n          V n 23 +\n        V n 24 +\n      V n 27",
+      "deps": [
+        "A184547Transfer.V"
+      ]
+    },
+    {
+      "id": "A184547Transfer.V_s3",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), V (n + 1) 3 = 4 * V n 0",
+      "deps": [
+        "A184547Transfer.V"
+      ]
+    },
+    {
+      "id": "A184547Transfer.V_s4",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), V (n + 1) 4 = 6 * V n 0",
+      "deps": [
+        "A184547Transfer.V"
+      ]
+    },
+    {
+      "id": "A184547Transfer.V_s5",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), V (n + 1) 5 = 8 * V n 0",
+      "deps": [
+        "A184547Transfer.V"
+      ]
+    },
+    {
+      "id": "A184547Transfer.V_s6",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  V (n + 1) 6 =\n    8 * V n 0 + 2 * V n 2 + 2 * V n 4 + 2 * V n 7 + 2 * V n 9 + 2 * V n 11 + 2 * V n 13 + 2 * V n 14 + 2 * V n 15 +\n                      V n 17 +\n                    V n 18 +\n                  V n 19 +\n                V n 20 +\n              V n 21 +\n            V n 22 +\n          V n 23 +\n        V n 24 +\n      V n 27",
+      "deps": [
+        "A184547Transfer.V"
+      ]
+    },
+    {
+      "id": "A184547Transfer.V_s7",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), V (n + 1) 7 = 9 * V n 0",
+      "deps": [
+        "A184547Transfer.V"
+      ]
+    },
+    {
+      "id": "A184547Transfer.V_s8",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), V (n + 1) 8 = 10 * V n 0",
+      "deps": [
+        "A184547Transfer.V"
+      ]
+    },
+    {
+      "id": "A184547Transfer.V_s9",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), V (n + 1) 9 = 12 * V n 0",
+      "deps": [
+        "A184547Transfer.V"
+      ]
+    },
+    {
+      "id": "A184547Transfer.V_succ",
+      "kind": "theorem",
+      "statement": "∀ (n i : ℕ), V (n + 1) i = sumTo 28 fun c => Mt i c * V n c",
+      "deps": [
+        "A184547Transfer.Mt",
+        "A184547Transfer.V",
+        "A184547Transfer.sumTo"
+      ]
+    },
+    {
+      "id": "A184547Transfer.V_zero",
+      "kind": "theorem",
+      "statement": "∀ (c : ℕ), V 0 c = 1",
+      "deps": [
+        "A184547Transfer.V"
+      ]
+    },
+    {
+      "id": "A184547Transfer.W",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "A184547Transfer.Walk2",
+      "kind": "def",
+      "statement": "{n : ℕ} → (Fin (n + 2) → R) → Prop",
+      "deps": [
+        "A184547Transfer.R",
+        "A184547Transfer.compat",
+        "A184547Transfer.ok",
+        "A184547Transfer.tri"
+      ]
+    },
+    {
+      "id": "A184547Transfer.a_eq",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), 1 ≤ m → a m = U m",
+      "deps": [
+        "A184547Transfer.F2",
+        "A184547Transfer.F2_eq",
+        "A184547Transfer.PL",
+        "A184547Transfer.PL_code",
+        "A184547Transfer.PL_nodup",
+        "A184547Transfer.R",
+        "A184547Transfer.T1",
+        "A184547Transfer.U",
+        "A184547Transfer.V",
+        "A184547Transfer.V_s0",
+        "A184547Transfer.W",
+        "A184547Transfer.card_eq",
+        "A184547Transfer.clsN",
+        "A184547Transfer.dec",
+        "A184547Transfer.dec_rcode",
+        "A184547Transfer.dflt",
+        "A184547Transfer.ini",
+        "A184547Transfer.list_regroup",
+        "A184547Transfer.look",
+        "A184547Transfer.look_not_mem",
+        "A184547Transfer.pc_div",
+        "A184547Transfer.pc_mod",
+        "A184547Transfer.rcode",
+        "A184547Transfer.sumTo",
+        "A184547Transfer.sum_range_sumTo",
+        "A184547Transfer.sum_via_code",
+        "A184547Transfer.wcnt"
+      ]
+    },
+    {
+      "id": "A184547Transfer.a_rec",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ),\n  12 ≤ m →\n    ↑(OMA.S_oeis_a184547.a m) =\n      11 * ↑(OMA.S_oeis_a184547.a (m - 1)) - 55 * ↑(OMA.S_oeis_a184547.a (m - 2)) +\n                        165 * ↑(OMA.S_oeis_a184547.a (m - 3)) -\n                      330 * ↑(OMA.S_oeis_a184547.a (m - 4)) +\n                    462 * ↑(OMA.S_oeis_a184547.a (m - 5)) -\n                  462 * ↑(OMA.S_oeis_a184547.a (m - 6)) +\n                330 * ↑(OMA.S_oeis_a184547.a (m - 7)) -\n              165 * ↑(OMA.S_oeis_a184547.a (m - 8)) +\n            55 * ↑(OMA.S_oeis_a184547.a (m - 9)) -\n          11 * ↑(OMA.S_oeis_a184547.a (m - 10)) +\n        ↑(OMA.S_oeis_a184547.a (m - 11))",
+      "deps": [
+        "A184547Transfer.U",
+        "A184547Transfer.V",
+        "A184547Transfer.a_eq",
+        "A184547Transfer.up1",
+        "A184547Transfer.up10",
+        "A184547Transfer.up11",
+        "A184547Transfer.up12",
+        "A184547Transfer.up2",
+        "A184547Transfer.up3",
+        "A184547Transfer.up4",
+        "A184547Transfer.up5",
+        "A184547Transfer.up6",
+        "A184547Transfer.up7",
+        "A184547Transfer.up8",
+        "A184547Transfer.up9"
+      ]
+    },
+    {
+      "id": "A184547Transfer.a_v1",
+      "kind": "theorem",
+      "statement": "a 1 = 682",
+      "deps": [
+        "A184547Transfer.U",
+        "A184547Transfer.V",
+        "A184547Transfer.a_eq",
+        "A184547Transfer.up1"
+      ]
+    },
+    {
+      "id": "A184547Transfer.a_v10",
+      "kind": "theorem",
+      "statement": "a 10 = 660821",
+      "deps": [
+        "A184547Transfer.U",
+        "A184547Transfer.V",
+        "A184547Transfer.a_eq",
+        "A184547Transfer.up10"
+      ]
+    },
+    {
+      "id": "A184547Transfer.a_v11",
+      "kind": "theorem",
+      "statement": "a 11 = 1160932",
+      "deps": [
+        "A184547Transfer.U",
+        "A184547Transfer.V",
+        "A184547Transfer.a_eq",
+        "A184547Transfer.up11"
+      ]
+    },
+    {
+      "id": "A184547Transfer.a_v2",
+      "kind": "theorem",
+      "statement": "a 2 = 2000",
+      "deps": [
+        "A184547Transfer.U",
+        "A184547Transfer.V",
+        "A184547Transfer.a_eq",
+        "A184547Transfer.up2"
+      ]
+    },
+    {
+      "id": "A184547Transfer.a_v3",
+      "kind": "theorem",
+      "statement": "a 3 = 4837",
+      "deps": [
+        "A184547Transfer.U",
+        "A184547Transfer.V",
+        "A184547Transfer.a_eq",
+        "A184547Transfer.up3"
+      ]
+    },
+    {
+      "id": "A184547Transfer.a_v4",
+      "kind": "theorem",
+      "statement": "a 4 = 10909",
+      "deps": [
+        "A184547Transfer.U",
+        "A184547Transfer.V",
+        "A184547Transfer.a_eq",
+        "A184547Transfer.up4"
+      ]
+    },
+    {
+      "id": "A184547Transfer.a_v5",
+      "kind": "theorem",
+      "statement": "a 5 = 23648",
+      "deps": [
+        "A184547Transfer.U",
+        "A184547Transfer.V",
+        "A184547Transfer.a_eq",
+        "A184547Transfer.up5"
+      ]
+    },
+    {
+      "id": "A184547Transfer.a_v6",
+      "kind": "theorem",
+      "statement": "a 6 = 49489",
+      "deps": [
+        "A184547Transfer.U",
+        "A184547Transfer.V",
+        "A184547Transfer.a_eq",
+        "A184547Transfer.up6"
+      ]
+    },
+    {
+      "id": "A184547Transfer.a_v7",
+      "kind": "theorem",
+      "statement": "a 7 = 99872",
+      "deps": [
+        "A184547Transfer.U",
+        "A184547Transfer.V",
+        "A184547Transfer.a_eq",
+        "A184547Transfer.up7"
+      ]
+    },
+    {
+      "id": "A184547Transfer.a_v8",
+      "kind": "theorem",
+      "statement": "a 8 = 194245",
+      "deps": [
+        "A184547Transfer.U",
+        "A184547Transfer.V",
+        "A184547Transfer.a_eq",
+        "A184547Transfer.up8"
+      ]
+    },
+    {
+      "id": "A184547Transfer.a_v9",
+      "kind": "theorem",
+      "statement": "a 9 = 364432",
+      "deps": [
+        "A184547Transfer.U",
+        "A184547Transfer.V",
+        "A184547Transfer.a_eq",
+        "A184547Transfer.up9"
+      ]
+    },
+    {
+      "id": "A184547Transfer.card_eq",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), a n = ∑ s, ∑ t, if ini s then F2 n s t else 0",
+      "deps": [
+        "A184547Transfer.F2",
+        "A184547Transfer.R",
+        "A184547Transfer.Walk2",
+        "A184547Transfer.compat",
+        "A184547Transfer.good2_iff",
+        "A184547Transfer.ini",
+        "A184547Transfer.instDecidableTriFast",
+        "A184547Transfer.ok",
+        "A184547Transfer.tri"
+      ]
+    },
+    {
+      "id": "A184547Transfer.closed0",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  1 ≤ n →\n    ↑(OMA.S_oeis_a184547.a n) =\n      1 / 3628800 * ↑n ^ 10 + 1 / 48384 * ↑n ^ 9 + 83 / 120960 * ↑n ^ 8 + 107 / 8064 * ↑n ^ 7 +\n                    28573 / 172800 * ↑n ^ 6 +\n                  5323 / 3840 * ↑n ^ 5 +\n                1434973 / 181440 * ↑n ^ 4 +\n              366371 / 12096 * ↑n ^ 3 +\n            2399357 / 12600 * ↑n ^ 2 +\n          151541 / 420 * ↑n +\n        91",
+      "deps": [
+        "A184547Transfer.a_rec",
+        "A184547Transfer.a_v1",
+        "A184547Transfer.a_v10",
+        "A184547Transfer.a_v11",
+        "A184547Transfer.a_v2",
+        "A184547Transfer.a_v3",
+        "A184547Transfer.a_v4",
+        "A184547Transfer.a_v5",
+        "A184547Transfer.a_v6",
+        "A184547Transfer.a_v7",
+        "A184547Transfer.a_v8",
+        "A184547Transfer.a_v9"
+      ]
+    },
+    {
+      "id": "A184547Transfer.clsN",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "A184547Transfer.T1",
+        "A184547Transfer.dflt",
+        "A184547Transfer.look"
+      ]
+    },
+    {
+      "id": "A184547Transfer.colS",
+      "kind": "theorem",
+      "statement": "∀ (a0 b0 c0 a1 b1 c1 a2 b2 c2 : Fin 2),\n  Lex3 a0 a1 a2 b0 b1 b2 ∧ Lex3 b0 b1 b2 c0 c1 c2 ∧ Lex3 a0 b0 c0 a1 b1 c1 ∧ Lex3 a1 b1 c1 a2 b2 c2 →\n    ∀ (a3 b3 c3 : Fin 2),\n      Lex3 a1 a2 a3 b1 b2 b3 ∧ Lex3 b1 b2 b3 c1 c2 c3 ∧ Lex3 a1 b1 c1 a2 b2 c2 ∧ Lex3 a2 b2 c2 a3 b3 c3 →\n        ∀ (a4 b4 c4 : Fin 2),\n          Lex3 a2 a3 a4 b2 b3 b4 ∧ Lex3 b2 b3 b4 c2 c3 c4 ∧ Lex3 a2 b2 c2 a3 b3 c3 ∧ Lex3 a3 b3 c3 a4 b4 c4 →\n            ∀ (a5 b5 c5 : Fin 2),\n              Lex3 a3 a4 a5 b3 b4 b5 ∧ Lex3 b3 b4 b5 c3 c4 c5 ∧ Lex3 a3 b3 c3 a4 b4 c4 ∧ Lex3 a4 b4 c4 a5 b5 c5 →\n                ∀ (a6 b6 c6 : Fin 2),\n                  Lex3 a4 a5 a6 b4 b5 b6 ∧ Lex3 b4 b5 b6 c4 c5 c6 ∧ Lex3 a4 b4 c4 a5 b5 c5 ∧ Lex3 a5 b5 c5 a6 b6 c6 →\n                    Tail0 a5 b5 c5 a6 b6 c6 (↑a0 + 2 * ↑a1 + 4 * ↑a2 + 8 * ↑a3 + 16 * ↑a4 + 32 * ↑a5 + 64 * ↑a6)\n                      (↑b0 + 2 * ↑b1 + 4 * ↑b2 + 8 * ↑b3 + 16 * ↑b4 + 32 * ↑b5 + 64 * ↑b6)\n                      (↑c0 + 2 * ↑c1 + 4 * ↑c2 + 8 * ↑c3 + 16 * ↑c4 + 32 * ↑c5 + 64 * ↑c6)",
+      "deps": [
+        "A184547Transfer.Tail0",
+        "A184547Transfer.instDecidableLex3__stdin",
+        "A184547Transfer.instDecidableTail0"
+      ]
+    },
+    {
+      "id": "A184547Transfer.compat",
+      "kind": "def",
+      "statement": "R → R → Prop",
+      "deps": [
+        "A184547Transfer.R"
+      ]
+    },
+    {
+      "id": "A184547Transfer.dec",
+      "kind": "def",
+      "statement": "ℕ → R",
+      "deps": [
+        "A184547Transfer.R"
+      ]
+    },
+    {
+      "id": "A184547Transfer.dec_rcode",
+      "kind": "theorem",
+      "statement": "∀ (s : R), dec (rcode s) = s",
+      "deps": [
+        "A184547Transfer.R",
+        "A184547Transfer.dec",
+        "A184547Transfer.rcode"
+      ]
+    },
+    {
+      "id": "A184547Transfer.dflt",
+      "kind": "def",
+      "statement": "ℕ × List ℕ",
+      "deps": []
+    },
+    {
+      "id": "A184547Transfer.gf_eq",
+      "kind": "theorem",
+      "statement": "(PowerSeries.mk fun n => if n = 0 then 0 else ↑(a n)) = G",
+      "deps": [
+        "A184547Transfer.a_rec",
+        "A184547Transfer.a_v1",
+        "A184547Transfer.a_v10",
+        "A184547Transfer.a_v11",
+        "A184547Transfer.a_v2",
+        "A184547Transfer.a_v3",
+        "A184547Transfer.a_v4",
+        "A184547Transfer.a_v5",
+        "A184547Transfer.a_v6",
+        "A184547Transfer.a_v7",
+        "A184547Transfer.a_v8",
+        "A184547Transfer.a_v9"
+      ]
+    },
+    {
+      "id": "A184547Transfer.good2_iff",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (x : Fin (n + 2) → R), Good x ↔ Walk2 x ∧ ini (x 0)",
+      "deps": [
+        "A184547Transfer.R",
+        "A184547Transfer.TriFast",
+        "A184547Transfer.Walk2",
+        "A184547Transfer.compat",
+        "A184547Transfer.ini",
+        "A184547Transfer.ok",
+        "A184547Transfer.tri",
+        "A184547Transfer.tri_iff"
+      ]
+    },
+    {
+      "id": "A184547Transfer.ini",
+      "kind": "def",
+      "statement": "R → Prop",
+      "deps": [
+        "A184547Transfer.R"
+      ]
+    },
+    {
+      "id": "A184547Transfer.instDecidableLex3__stdin",
+      "kind": "def",
+      "statement": "(a b c a' b' c' : Fin 2) → Decidable (Lex3 a b c a' b' c')",
+      "deps": []
+    },
+    {
+      "id": "A184547Transfer.instDecidableQ",
+      "kind": "def",
+      "statement": "(a b p : ℕ) → Decidable (Q a b p)",
+      "deps": [
+        "A184547Transfer.Mt",
+        "A184547Transfer.Q",
+        "A184547Transfer.TriFast",
+        "A184547Transfer.clsN",
+        "A184547Transfer.dec",
+        "A184547Transfer.instDecidableTriFast",
+        "A184547Transfer.rcode",
+        "A184547Transfer.succL"
+      ]
+    },
+    {
+      "id": "A184547Transfer.instDecidableTail0",
+      "kind": "def",
+      "statement": "(a5 b5 c5 a6 b6 c6 : Fin 2) → (ra rb rc : ℕ) → Decidable (Tail0 a5 b5 c5 a6 b6 c6 ra rb rc)",
+      "deps": [
+        "A184547Transfer.Tail0",
+        "A184547Transfer.instDecidableLex3__stdin",
+        "A184547Transfer.succL"
+      ]
+    },
+    {
+      "id": "A184547Transfer.instDecidableTriFast",
+      "kind": "def",
+      "statement": "(u v w : R) → Decidable (TriFast u v w)",
+      "deps": [
+        "A184547Transfer.R",
+        "A184547Transfer.TriFast",
+        "A184547Transfer.instDecidableLex3__stdin"
+      ]
+    },
+    {
+      "id": "A184547Transfer.list_regroup",
+      "kind": "theorem",
+      "statement": "∀ (C : ℕ) (f g : ℕ → ℕ) (L : List ℕ),\n  (∀ x ∈ L, f x < C) →\n    (List.map (fun x => g (f x)) L).sum = ∑ c ∈ Finset.range C, List.countP (fun x => decide (f x = c)) L * g c",
+      "deps": []
+    },
+    {
+      "id": "A184547Transfer.live",
+      "kind": "theorem",
+      "statement": "∀ p ∈ PL, Q (p / 1024) (p % 1024) p",
+      "deps": [
+        "A184547Transfer.PL",
+        "A184547Transfer.Q",
+        "A184547Transfer.instDecidableQ"
+      ]
+    },
+    {
+      "id": "A184547Transfer.look",
+      "kind": "def",
+      "statement": "{β : Type} → β → List (ℕ × β) → ℕ → β",
+      "deps": []
+    },
+    {
+      "id": "A184547Transfer.look_not_mem",
+      "kind": "theorem",
+      "statement": "∀ {β : Type} (d : β) (l : List (ℕ × β)), ∀ p ∉ List.map Prod.fst l, look d l p = d",
+      "deps": [
+        "A184547Transfer.look"
+      ]
+    },
+    {
+      "id": "A184547Transfer.ok",
+      "kind": "def",
+      "statement": "R → Prop",
+      "deps": [
+        "A184547Transfer.R"
+      ]
+    },
+    {
+      "id": "A184547Transfer.pc_div",
+      "kind": "theorem",
+      "statement": "∀ (s t : R), (rcode s * 1024 + rcode t) / 1024 = rcode s",
+      "deps": [
+        "A184547Transfer.R",
+        "A184547Transfer.rcode",
+        "A184547Transfer.rcode_lt"
+      ]
+    },
+    {
+      "id": "A184547Transfer.pc_mod",
+      "kind": "theorem",
+      "statement": "∀ (s t : R), (rcode s * 1024 + rcode t) % 1024 = rcode t",
+      "deps": [
+        "A184547Transfer.R",
+        "A184547Transfer.rcode",
+        "A184547Transfer.rcode_lt"
+      ]
+    },
+    {
+      "id": "A184547Transfer.rcode",
+      "kind": "def",
+      "statement": "R → ℕ",
+      "deps": [
+        "A184547Transfer.R"
+      ]
+    },
+    {
+      "id": "A184547Transfer.rcode_lt",
+      "kind": "theorem",
+      "statement": "∀ (s : R), rcode s < 1024",
+      "deps": [
+        "A184547Transfer.R",
+        "A184547Transfer.rcode"
+      ]
+    },
+    {
+      "id": "A184547Transfer.succL",
+      "kind": "def",
+      "statement": "ℕ → List ℕ",
+      "deps": [
+        "A184547Transfer.T1",
+        "A184547Transfer.dflt",
+        "A184547Transfer.look"
+      ]
+    },
+    {
+      "id": "A184547Transfer.sumTo",
+      "kind": "def",
+      "statement": "ℕ → (ℕ → ℕ) → ℕ",
+      "deps": []
+    },
+    {
+      "id": "A184547Transfer.sum_range_sumTo",
+      "kind": "theorem",
+      "statement": "∀ (f : ℕ → ℕ) (k : ℕ), ∑ c ∈ Finset.range k, f c = sumTo k f",
+      "deps": [
+        "A184547Transfer.sumTo"
+      ]
+    },
+    {
+      "id": "A184547Transfer.sum_via_code",
+      "kind": "theorem",
+      "statement": "∀ {α : Type} [inst : Fintype α] [DecidableEq α] (code : α → ℕ) (dc : ℕ → α),\n  (∀ (u : α), dc (code u) = u) →\n    ∀ (P : α → Prop) [inst_2 : DecidablePred P] (L : List ℕ),\n      L.Nodup →\n        (∀ (u : α), P u → code u ∈ L) →\n          (∀ x ∈ L, P (dc x) ∧ code (dc x) = x) →\n            ∀ (g : ℕ → ℕ), (∑ u, if P u then g (code u) else 0) = (List.map g L).sum",
+      "deps": []
+    },
+    {
+      "id": "A184547Transfer.tri",
+      "kind": "def",
+      "statement": "R → R → R → Prop",
+      "deps": [
+        "A184547Transfer.R",
+        "A184547Transfer.TriFast"
+      ]
+    },
+    {
+      "id": "A184547Transfer.triS",
+      "kind": "theorem",
+      "statement": "∀ (s t u : R), TriFast s t u → rcode u ∈ succL (rcode s * 1024 + rcode t)",
+      "deps": [
+        "A184547Transfer.R",
+        "A184547Transfer.TriFast",
+        "A184547Transfer.colS",
+        "A184547Transfer.rcode",
+        "A184547Transfer.succL"
+      ]
+    },
+    {
+      "id": "A184547Transfer.tri_iff",
+      "kind": "theorem",
+      "statement": "∀ (u v w : R), TriOK u v w ↔ TriFast u v w",
+      "deps": [
+        "A184547Transfer.R",
+        "A184547Transfer.TriFast"
+      ]
+    },
+    {
+      "id": "A184547Transfer.up0",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  U n =\n    V n 1 + 2 * V n 2 + V n 3 + 3 * V n 4 + V n 5 + V n 6 + 2 * V n 7 + V n 8 + 3 * V n 9 + V n 10 + 2 * V n 11 +\n                                    V n 12 +\n                                  2 * V n 13 +\n                                2 * V n 14 +\n                              2 * V n 15 +\n                            V n 16 +\n                          11 * V n 17 +\n                        10 * V n 18 +\n                      9 * V n 19 +\n                    8 * V n 20 +\n                  7 * V n 21 +\n                6 * V n 22 +\n              5 * V n 23 +\n            4 * V n 24 +\n          V n 25 +\n        2 * V n 26 +\n      2 * V n 27",
+      "deps": [
+        "A184547Transfer.U",
+        "A184547Transfer.V"
+      ]
+    },
+    {
+      "id": "A184547Transfer.up1",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  U (n + 1) =\n    330 * V n 0 + 2 * V n 1 + 6 * V n 2 + 2 * V n 3 + 8 * V n 4 + 2 * V n 5 + 2 * V n 6 + 6 * V n 7 + 2 * V n 8 +\n                                          8 * V n 9 +\n                                        2 * V n 10 +\n                                      6 * V n 11 +\n                                    2 * V n 12 +\n                                  6 * V n 13 +\n                                6 * V n 14 +\n                              6 * V n 15 +\n                            2 * V n 16 +\n                          66 * V n 17 +\n                        55 * V n 18 +\n                      45 * V n 19 +\n                    36 * V n 20 +\n                  28 * V n 21 +\n                21 * V n 22 +\n              15 * V n 23 +\n            10 * V n 24 +\n          V n 25 +\n        3 * V n 26 +\n      4 * V n 27",
+      "deps": [
+        "A184547Transfer.U",
+        "A184547Transfer.V",
+        "A184547Transfer.V_s1",
+        "A184547Transfer.V_s10",
+        "A184547Transfer.V_s11",
+        "A184547Transfer.V_s12",
+        "A184547Transfer.V_s13",
+        "A184547Transfer.V_s14",
+        "A184547Transfer.V_s15",
+        "A184547Transfer.V_s16",
+        "A184547Transfer.V_s17",
+        "A184547Transfer.V_s18",
+        "A184547Transfer.V_s19",
+        "A184547Transfer.V_s2",
+        "A184547Transfer.V_s20",
+        "A184547Transfer.V_s21",
+        "A184547Transfer.V_s22",
+        "A184547Transfer.V_s23",
+        "A184547Transfer.V_s24",
+        "A184547Transfer.V_s25",
+        "A184547Transfer.V_s26",
+        "A184547Transfer.V_s27",
+        "A184547Transfer.V_s3",
+        "A184547Transfer.V_s4",
+        "A184547Transfer.V_s5",
+        "A184547Transfer.V_s6",
+        "A184547Transfer.V_s7",
+        "A184547Transfer.V_s8",
+        "A184547Transfer.V_s9",
+        "A184547Transfer.up0"
+      ]
+    },
+    {
+      "id": "A184547Transfer.up10",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  U (n + 10) =\n    13020 * V n 0 + 11 * V n 1 + 132 * V n 2 + 11 * V n 3 + 143 * V n 4 + 11 * V n 5 + 11 * V n 6 + 132 * V n 7 +\n                                            11 * V n 8 +\n                                          143 * V n 9 +\n                                        11 * V n 10 +\n                                      132 * V n 11 +\n                                    11 * V n 12 +\n                                  132 * V n 13 +\n                                132 * V n 14 +\n                              132 * V n 15 +\n                            11 * V n 16 +\n                          352716 * V n 17 +\n                        167960 * V n 18 +\n                      75582 * V n 19 +\n                    31824 * V n 20 +\n                  12376 * V n 21 +\n                4368 * V n 22 +\n              1365 * V n 23 +\n            364 * V n 24 +\n          V n 25 +\n        12 * V n 26 +\n      67 * V n 27",
+      "deps": [
+        "A184547Transfer.U",
+        "A184547Transfer.V",
+        "A184547Transfer.V_s0",
+        "A184547Transfer.V_s1",
+        "A184547Transfer.V_s10",
+        "A184547Transfer.V_s11",
+        "A184547Transfer.V_s12",
+        "A184547Transfer.V_s13",
+        "A184547Transfer.V_s14",
+        "A184547Transfer.V_s15",
+        "A184547Transfer.V_s16",
+        "A184547Transfer.V_s17",
+        "A184547Transfer.V_s18",
+        "A184547Transfer.V_s19",
+        "A184547Transfer.V_s2",
+        "A184547Transfer.V_s20",
+        "A184547Transfer.V_s21",
+        "A184547Transfer.V_s22",
+        "A184547Transfer.V_s23",
+        "A184547Transfer.V_s24",
+        "A184547Transfer.V_s25",
+        "A184547Transfer.V_s26",
+        "A184547Transfer.V_s27",
+        "A184547Transfer.V_s3",
+        "A184547Transfer.V_s4",
+        "A184547Transfer.V_s5",
+        "A184547Transfer.V_s6",
+        "A184547Transfer.V_s7",
+        "A184547Transfer.V_s8",
+        "A184547Transfer.V_s9",
+        "A184547Transfer.up9"
+      ]
+    },
+    {
+      "id": "A184547Transfer.up11",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  U (n + 11) =\n    15510 * V n 0 + 12 * V n 1 + 156 * V n 2 + 12 * V n 3 + 168 * V n 4 + 12 * V n 5 + 12 * V n 6 + 156 * V n 7 +\n                                            12 * V n 8 +\n                                          168 * V n 9 +\n                                        12 * V n 10 +\n                                      156 * V n 11 +\n                                    12 * V n 12 +\n                                  156 * V n 13 +\n                                156 * V n 14 +\n                              156 * V n 15 +\n                            12 * V n 16 +\n                          646646 * V n 17 +\n                        293930 * V n 18 +\n                      125970 * V n 19 +\n                    50388 * V n 20 +\n                  18564 * V n 21 +\n                6188 * V n 22 +\n              1820 * V n 23 +\n            455 * V n 24 +\n          V n 25 +\n        13 * V n 26 +\n      79 * V n 27",
+      "deps": [
+        "A184547Transfer.U",
+        "A184547Transfer.V",
+        "A184547Transfer.V_s0",
+        "A184547Transfer.V_s1",
+        "A184547Transfer.V_s10",
+        "A184547Transfer.V_s11",
+        "A184547Transfer.V_s12",
+        "A184547Transfer.V_s13",
+        "A184547Transfer.V_s14",
+        "A184547Transfer.V_s15",
+        "A184547Transfer.V_s16",
+        "A184547Transfer.V_s17",
+        "A184547Transfer.V_s18",
+        "A184547Transfer.V_s19",
+        "A184547Transfer.V_s2",
+        "A184547Transfer.V_s20",
+        "A184547Transfer.V_s21",
+        "A184547Transfer.V_s22",
+        "A184547Transfer.V_s23",
+        "A184547Transfer.V_s24",
+        "A184547Transfer.V_s25",
+        "A184547Transfer.V_s26",
+        "A184547Transfer.V_s27",
+        "A184547Transfer.V_s3",
+        "A184547Transfer.V_s4",
+        "A184547Transfer.V_s5",
+        "A184547Transfer.V_s6",
+        "A184547Transfer.V_s7",
+        "A184547Transfer.V_s8",
+        "A184547Transfer.V_s9",
+        "A184547Transfer.up10"
+      ]
+    },
+    {
+      "id": "A184547Transfer.up12",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  U (n + 12) =\n    18216 * V n 0 + 13 * V n 1 + 182 * V n 2 + 13 * V n 3 + 195 * V n 4 + 13 * V n 5 + 13 * V n 6 + 182 * V n 7 +\n                                            13 * V n 8 +\n                                          195 * V n 9 +\n                                        13 * V n 10 +\n                                      182 * V n 11 +\n                                    13 * V n 12 +\n                                  182 * V n 13 +\n                                182 * V n 14 +\n                              182 * V n 15 +\n                            13 * V n 16 +\n                          1144066 * V n 17 +\n                        497420 * V n 18 +\n                      203490 * V n 19 +\n                    77520 * V n 20 +\n                  27132 * V n 21 +\n                8568 * V n 22 +\n              2380 * V n 23 +\n            560 * V n 24 +\n          V n 25 +\n        14 * V n 26 +\n      92 * V n 27",
+      "deps": [
+        "A184547Transfer.U",
+        "A184547Transfer.V",
+        "A184547Transfer.V_s0",
+        "A184547Transfer.V_s1",
+        "A184547Transfer.V_s10",
+        "A184547Transfer.V_s11",
+        "A184547Transfer.V_s12",
+        "A184547Transfer.V_s13",
+        "A184547Transfer.V_s14",
+        "A184547Transfer.V_s15",
+        "A184547Transfer.V_s16",
+        "A184547Transfer.V_s17",
+        "A184547Transfer.V_s18",
+        "A184547Transfer.V_s19",
+        "A184547Transfer.V_s2",
+        "A184547Transfer.V_s20",
+        "A184547Transfer.V_s21",
+        "A184547Transfer.V_s22",
+        "A184547Transfer.V_s23",
+        "A184547Transfer.V_s24",
+        "A184547Transfer.V_s25",
+        "A184547Transfer.V_s26",
+        "A184547Transfer.V_s27",
+        "A184547Transfer.V_s3",
+        "A184547Transfer.V_s4",
+        "A184547Transfer.V_s5",
+        "A184547Transfer.V_s6",
+        "A184547Transfer.V_s7",
+        "A184547Transfer.V_s8",
+        "A184547Transfer.V_s9",
+        "A184547Transfer.up11"
+      ]
+    },
+    {
+      "id": "A184547Transfer.up2",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  U (n + 2) =\n    876 * V n 0 + 3 * V n 1 + 12 * V n 2 + 3 * V n 3 + 15 * V n 4 + 3 * V n 5 + 3 * V n 6 + 12 * V n 7 + 3 * V n 8 +\n                                          15 * V n 9 +\n                                        3 * V n 10 +\n                                      12 * V n 11 +\n                                    3 * V n 12 +\n                                  12 * V n 13 +\n                                12 * V n 14 +\n                              12 * V n 15 +\n                            3 * V n 16 +\n                          286 * V n 17 +\n                        220 * V n 18 +\n                      165 * V n 19 +\n                    120 * V n 20 +\n                  84 * V n 21 +\n                56 * V n 22 +\n              35 * V n 23 +\n            20 * V n 24 +\n          V n 25 +\n        4 * V n 26 +\n      7 * V n 27",
+      "deps": [
+        "A184547Transfer.U",
+        "A184547Transfer.V",
+        "A184547Transfer.V_s0",
+        "A184547Transfer.V_s1",
+        "A184547Transfer.V_s10",
+        "A184547Transfer.V_s11",
+        "A184547Transfer.V_s12",
+        "A184547Transfer.V_s13",
+        "A184547Transfer.V_s14",
+        "A184547Transfer.V_s15",
+        "A184547Transfer.V_s16",
+        "A184547Transfer.V_s17",
+        "A184547Transfer.V_s18",
+        "A184547Transfer.V_s19",
+        "A184547Transfer.V_s2",
+        "A184547Transfer.V_s20",
+        "A184547Transfer.V_s21",
+        "A184547Transfer.V_s22",
+        "A184547Transfer.V_s23",
+        "A184547Transfer.V_s24",
+        "A184547Transfer.V_s25",
+        "A184547Transfer.V_s26",
+        "A184547Transfer.V_s27",
+        "A184547Transfer.V_s3",
+        "A184547Transfer.V_s4",
+        "A184547Transfer.V_s5",
+        "A184547Transfer.V_s6",
+        "A184547Transfer.V_s7",
+        "A184547Transfer.V_s8",
+        "A184547Transfer.V_s9",
+        "A184547Transfer.up1"
+      ]
+    },
+    {
+      "id": "A184547Transfer.up3",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  U (n + 3) =\n    1638 * V n 0 + 4 * V n 1 + 20 * V n 2 + 4 * V n 3 + 24 * V n 4 + 4 * V n 5 + 4 * V n 6 + 20 * V n 7 + 4 * V n 8 +\n                                          24 * V n 9 +\n                                        4 * V n 10 +\n                                      20 * V n 11 +\n                                    4 * V n 12 +\n                                  20 * V n 13 +\n                                20 * V n 14 +\n                              20 * V n 15 +\n                            4 * V n 16 +\n                          1001 * V n 17 +\n                        715 * V n 18 +\n                      495 * V n 19 +\n                    330 * V n 20 +\n                  210 * V n 21 +\n                126 * V n 22 +\n              70 * V n 23 +\n            35 * V n 24 +\n          V n 25 +\n        5 * V n 26 +\n      11 * V n 27",
+      "deps": [
+        "A184547Transfer.U",
+        "A184547Transfer.V",
+        "A184547Transfer.V_s0",
+        "A184547Transfer.V_s1",
+        "A184547Transfer.V_s10",
+        "A184547Transfer.V_s11",
+        "A184547Transfer.V_s12",
+        "A184547Transfer.V_s13",
+        "A184547Transfer.V_s14",
+        "A184547Transfer.V_s15",
+        "A184547Transfer.V_s16",
+        "A184547Transfer.V_s17",
+        "A184547Transfer.V_s18",
+        "A184547Transfer.V_s19",
+        "A184547Transfer.V_s2",
+        "A184547Transfer.V_s20",
+        "A184547Transfer.V_s21",
+        "A184547Transfer.V_s22",
+        "A184547Transfer.V_s23",
+        "A184547Transfer.V_s24",
+        "A184547Transfer.V_s25",
+        "A184547Transfer.V_s26",
+        "A184547Transfer.V_s27",
+        "A184547Transfer.V_s3",
+        "A184547Transfer.V_s4",
+        "A184547Transfer.V_s5",
+        "A184547Transfer.V_s6",
+        "A184547Transfer.V_s7",
+        "A184547Transfer.V_s8",
+        "A184547Transfer.V_s9",
+        "A184547Transfer.up2"
+      ]
+    },
+    {
+      "id": "A184547Transfer.up4",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  U (n + 4) =\n    2616 * V n 0 + 5 * V n 1 + 30 * V n 2 + 5 * V n 3 + 35 * V n 4 + 5 * V n 5 + 5 * V n 6 + 30 * V n 7 + 5 * V n 8 +\n                                          35 * V n 9 +\n                                        5 * V n 10 +\n                                      30 * V n 11 +\n                                    5 * V n 12 +\n                                  30 * V n 13 +\n                                30 * V n 14 +\n                              30 * V n 15 +\n                            5 * V n 16 +\n                          3003 * V n 17 +\n                        2002 * V n 18 +\n                      1287 * V n 19 +\n                    792 * V n 20 +\n                  462 * V n 21 +\n                252 * V n 22 +\n              126 * V n 23 +\n            56 * V n 24 +\n          V n 25 +\n        6 * V n 26 +\n      16 * V n 27",
+      "deps": [
+        "A184547Transfer.U",
+        "A184547Transfer.V",
+        "A184547Transfer.V_s0",
+        "A184547Transfer.V_s1",
+        "A184547Transfer.V_s10",
+        "A184547Transfer.V_s11",
+        "A184547Transfer.V_s12",
+        "A184547Transfer.V_s13",
+        "A184547Transfer.V_s14",
+        "A184547Transfer.V_s15",
+        "A184547Transfer.V_s16",
+        "A184547Transfer.V_s17",
+        "A184547Transfer.V_s18",
+        "A184547Transfer.V_s19",
+        "A184547Transfer.V_s2",
+        "A184547Transfer.V_s20",
+        "A184547Transfer.V_s21",
+        "A184547Transfer.V_s22",
+        "A184547Transfer.V_s23",
+        "A184547Transfer.V_s24",
+        "A184547Transfer.V_s25",
+        "A184547Transfer.V_s26",
+        "A184547Transfer.V_s27",
+        "A184547Transfer.V_s3",
+        "A184547Transfer.V_s4",
+        "A184547Transfer.V_s5",
+        "A184547Transfer.V_s6",
+        "A184547Transfer.V_s7",
+        "A184547Transfer.V_s8",
+        "A184547Transfer.V_s9",
+        "A184547Transfer.up3"
+      ]
+    },
+    {
+      "id": "A184547Transfer.up5",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  U (n + 5) =\n    3810 * V n 0 + 6 * V n 1 + 42 * V n 2 + 6 * V n 3 + 48 * V n 4 + 6 * V n 5 + 6 * V n 6 + 42 * V n 7 + 6 * V n 8 +\n                                          48 * V n 9 +\n                                        6 * V n 10 +\n                                      42 * V n 11 +\n                                    6 * V n 12 +\n                                  42 * V n 13 +\n                                42 * V n 14 +\n                              42 * V n 15 +\n                            6 * V n 16 +\n                          8008 * V n 17 +\n                        5005 * V n 18 +\n                      3003 * V n 19 +\n                    1716 * V n 20 +\n                  924 * V n 21 +\n                462 * V n 22 +\n              210 * V n 23 +\n            84 * V n 24 +\n          V n 25 +\n        7 * V n 26 +\n      22 * V n 27",
+      "deps": [
+        "A184547Transfer.U",
+        "A184547Transfer.V",
+        "A184547Transfer.V_s0",
+        "A184547Transfer.V_s1",
+        "A184547Transfer.V_s10",
+        "A184547Transfer.V_s11",
+        "A184547Transfer.V_s12",
+        "A184547Transfer.V_s13",
+        "A184547Transfer.V_s14",
+        "A184547Transfer.V_s15",
+        "A184547Transfer.V_s16",
+        "A184547Transfer.V_s17",
+        "A184547Transfer.V_s18",
+        "A184547Transfer.V_s19",
+        "A184547Transfer.V_s2",
+        "A184547Transfer.V_s20",
+        "A184547Transfer.V_s21",
+        "A184547Transfer.V_s22",
+        "A184547Transfer.V_s23",
+        "A184547Transfer.V_s24",
+        "A184547Transfer.V_s25",
+        "A184547Transfer.V_s26",
+        "A184547Transfer.V_s27",
+        "A184547Transfer.V_s3",
+        "A184547Transfer.V_s4",
+        "A184547Transfer.V_s5",
+        "A184547Transfer.V_s6",
+        "A184547Transfer.V_s7",
+        "A184547Transfer.V_s8",
+        "A184547Transfer.V_s9",
+        "A184547Transfer.up4"
+      ]
+    },
+    {
+      "id": "A184547Transfer.up6",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  U (n + 6) =\n    5220 * V n 0 + 7 * V n 1 + 56 * V n 2 + 7 * V n 3 + 63 * V n 4 + 7 * V n 5 + 7 * V n 6 + 56 * V n 7 + 7 * V n 8 +\n                                          63 * V n 9 +\n                                        7 * V n 10 +\n                                      56 * V n 11 +\n                                    7 * V n 12 +\n                                  56 * V n 13 +\n                                56 * V n 14 +\n                              56 * V n 15 +\n                            7 * V n 16 +\n                          19448 * V n 17 +\n                        11440 * V n 18 +\n                      6435 * V n 19 +\n                    3432 * V n 20 +\n                  1716 * V n 21 +\n                792 * V n 22 +\n              330 * V n 23 +\n            120 * V n 24 +\n          V n 25 +\n        8 * V n 26 +\n      29 * V n 27",
+      "deps": [
+        "A184547Transfer.U",
+        "A184547Transfer.V",
+        "A184547Transfer.V_s0",
+        "A184547Transfer.V_s1",
+        "A184547Transfer.V_s10",
+        "A184547Transfer.V_s11",
+        "A184547Transfer.V_s12",
+        "A184547Transfer.V_s13",
+        "A184547Transfer.V_s14",
+        "A184547Transfer.V_s15",
+        "A184547Transfer.V_s16",
+        "A184547Transfer.V_s17",
+        "A184547Transfer.V_s18",
+        "A184547Transfer.V_s19",
+        "A184547Transfer.V_s2",
+        "A184547Transfer.V_s20",
+        "A184547Transfer.V_s21",
+        "A184547Transfer.V_s22",
+        "A184547Transfer.V_s23",
+        "A184547Transfer.V_s24",
+        "A184547Transfer.V_s25",
+        "A184547Transfer.V_s26",
+        "A184547Transfer.V_s27",
+        "A184547Transfer.V_s3",
+        "A184547Transfer.V_s4",
+        "A184547Transfer.V_s5",
+        "A184547Transfer.V_s6",
+        "A184547Transfer.V_s7",
+        "A184547Transfer.V_s8",
+        "A184547Transfer.V_s9",
+        "A184547Transfer.up5"
+      ]
+    },
+    {
+      "id": "A184547Transfer.up7",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  U (n + 7) =\n    6846 * V n 0 + 8 * V n 1 + 72 * V n 2 + 8 * V n 3 + 80 * V n 4 + 8 * V n 5 + 8 * V n 6 + 72 * V n 7 + 8 * V n 8 +\n                                          80 * V n 9 +\n                                        8 * V n 10 +\n                                      72 * V n 11 +\n                                    8 * V n 12 +\n                                  72 * V n 13 +\n                                72 * V n 14 +\n                              72 * V n 15 +\n                            8 * V n 16 +\n                          43758 * V n 17 +\n                        24310 * V n 18 +\n                      12870 * V n 19 +\n                    6435 * V n 20 +\n                  3003 * V n 21 +\n                1287 * V n 22 +\n              495 * V n 23 +\n            165 * V n 24 +\n          V n 25 +\n        9 * V n 26 +\n      37 * V n 27",
+      "deps": [
+        "A184547Transfer.U",
+        "A184547Transfer.V",
+        "A184547Transfer.V_s0",
+        "A184547Transfer.V_s1",
+        "A184547Transfer.V_s10",
+        "A184547Transfer.V_s11",
+        "A184547Transfer.V_s12",
+        "A184547Transfer.V_s13",
+        "A184547Transfer.V_s14",
+        "A184547Transfer.V_s15",
+        "A184547Transfer.V_s16",
+        "A184547Transfer.V_s17",
+        "A184547Transfer.V_s18",
+        "A184547Transfer.V_s19",
+        "A184547Transfer.V_s2",
+        "A184547Transfer.V_s20",
+        "A184547Transfer.V_s21",
+        "A184547Transfer.V_s22",
+        "A184547Transfer.V_s23",
+        "A184547Transfer.V_s24",
+        "A184547Transfer.V_s25",
+        "A184547Transfer.V_s26",
+        "A184547Transfer.V_s27",
+        "A184547Transfer.V_s3",
+        "A184547Transfer.V_s4",
+        "A184547Transfer.V_s5",
+        "A184547Transfer.V_s6",
+        "A184547Transfer.V_s7",
+        "A184547Transfer.V_s8",
+        "A184547Transfer.V_s9",
+        "A184547Transfer.up6"
+      ]
+    },
+    {
+      "id": "A184547Transfer.up8",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  U (n + 8) =\n    8688 * V n 0 + 9 * V n 1 + 90 * V n 2 + 9 * V n 3 + 99 * V n 4 + 9 * V n 5 + 9 * V n 6 + 90 * V n 7 + 9 * V n 8 +\n                                          99 * V n 9 +\n                                        9 * V n 10 +\n                                      90 * V n 11 +\n                                    9 * V n 12 +\n                                  90 * V n 13 +\n                                90 * V n 14 +\n                              90 * V n 15 +\n                            9 * V n 16 +\n                          92378 * V n 17 +\n                        48620 * V n 18 +\n                      24310 * V n 19 +\n                    11440 * V n 20 +\n                  5005 * V n 21 +\n                2002 * V n 22 +\n              715 * V n 23 +\n            220 * V n 24 +\n          V n 25 +\n        10 * V n 26 +\n      46 * V n 27",
+      "deps": [
+        "A184547Transfer.U",
+        "A184547Transfer.V",
+        "A184547Transfer.V_s0",
+        "A184547Transfer.V_s1",
+        "A184547Transfer.V_s10",
+        "A184547Transfer.V_s11",
+        "A184547Transfer.V_s12",
+        "A184547Transfer.V_s13",
+        "A184547Transfer.V_s14",
+        "A184547Transfer.V_s15",
+        "A184547Transfer.V_s16",
+        "A184547Transfer.V_s17",
+        "A184547Transfer.V_s18",
+        "A184547Transfer.V_s19",
+        "A184547Transfer.V_s2",
+        "A184547Transfer.V_s20",
+        "A184547Transfer.V_s21",
+        "A184547Transfer.V_s22",
+        "A184547Transfer.V_s23",
+        "A184547Transfer.V_s24",
+        "A184547Transfer.V_s25",
+        "A184547Transfer.V_s26",
+        "A184547Transfer.V_s27",
+        "A184547Transfer.V_s3",
+        "A184547Transfer.V_s4",
+        "A184547Transfer.V_s5",
+        "A184547Transfer.V_s6",
+        "A184547Transfer.V_s7",
+        "A184547Transfer.V_s8",
+        "A184547Transfer.V_s9",
+        "A184547Transfer.up7"
+      ]
+    },
+    {
+      "id": "A184547Transfer.up9",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  U (n + 9) =\n    10746 * V n 0 + 10 * V n 1 + 110 * V n 2 + 10 * V n 3 + 120 * V n 4 + 10 * V n 5 + 10 * V n 6 + 110 * V n 7 +\n                                            10 * V n 8 +\n                                          120 * V n 9 +\n                                        10 * V n 10 +\n                                      110 * V n 11 +\n                                    10 * V n 12 +\n                                  110 * V n 13 +\n                                110 * V n 14 +\n                              110 * V n 15 +\n                            10 * V n 16 +\n                          184756 * V n 17 +\n                        92378 * V n 18 +\n                      43758 * V n 19 +\n                    19448 * V n 20 +\n                  8008 * V n 21 +\n                3003 * V n 22 +\n              1001 * V n 23 +\n            286 * V n 24 +\n          V n 25 +\n        11 * V n 26 +\n      56 * V n 27",
+      "deps": [
+        "A184547Transfer.U",
+        "A184547Transfer.V",
+        "A184547Transfer.V_s0",
+        "A184547Transfer.V_s1",
+        "A184547Transfer.V_s10",
+        "A184547Transfer.V_s11",
+        "A184547Transfer.V_s12",
+        "A184547Transfer.V_s13",
+        "A184547Transfer.V_s14",
+        "A184547Transfer.V_s15",
+        "A184547Transfer.V_s16",
+        "A184547Transfer.V_s17",
+        "A184547Transfer.V_s18",
+        "A184547Transfer.V_s19",
+        "A184547Transfer.V_s2",
+        "A184547Transfer.V_s20",
+        "A184547Transfer.V_s21",
+        "A184547Transfer.V_s22",
+        "A184547Transfer.V_s23",
+        "A184547Transfer.V_s24",
+        "A184547Transfer.V_s25",
+        "A184547Transfer.V_s26",
+        "A184547Transfer.V_s27",
+        "A184547Transfer.V_s3",
+        "A184547Transfer.V_s4",
+        "A184547Transfer.V_s5",
+        "A184547Transfer.V_s6",
+        "A184547Transfer.V_s7",
+        "A184547Transfer.V_s8",
+        "A184547Transfer.V_s9",
+        "A184547Transfer.up8"
+      ]
+    },
+    {
+      "id": "A184547Transfer.walk2_cons",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (r : R) (y : Fin (n + 2) → R), Walk2 (Fin.cons r y) ↔ ok r ∧ compat r (y 0) ∧ tri r (y 0) (y 1) ∧ Walk2 y",
+      "deps": [
+        "A184547Transfer.R",
+        "A184547Transfer.Walk2",
+        "A184547Transfer.compat",
+        "A184547Transfer.ok",
+        "A184547Transfer.tri"
+      ]
+    },
+    {
+      "id": "A184547Transfer.walk2_zero",
+      "kind": "theorem",
+      "statement": "∀ (y : Fin 2 → R), Walk2 y ↔ (ok (y 0) ∧ ok (y 1)) ∧ compat (y 0) (y 1)",
+      "deps": [
+        "A184547Transfer.R",
+        "A184547Transfer.Walk2",
+        "A184547Transfer.compat",
+        "A184547Transfer.ok",
+        "A184547Transfer.tri"
+      ]
+    },
+    {
+      "id": "A184547Transfer.wcnt",
+      "kind": "theorem",
+      "statement": "∀ c < 28, List.countP (fun p => decide (clsN p = c)) PL = W c",
+      "deps": [
+        "A184547Transfer.PL",
+        "A184547Transfer.W",
+        "A184547Transfer.clsN"
+      ]
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "(∀ (n : ℕ),\n    12 ≤ n →\n      ↑(OMA.S_oeis_a184547.a n) =\n        11 * ↑(OMA.S_oeis_a184547.a (n - 1)) - 55 * ↑(OMA.S_oeis_a184547.a (n - 2)) +\n                          165 * ↑(OMA.S_oeis_a184547.a (n - 3)) -\n                        330 * ↑(OMA.S_oeis_a184547.a (n - 4)) +\n                      462 * ↑(OMA.S_oeis_a184547.a (n - 5)) -\n                    462 * ↑(OMA.S_oeis_a184547.a (n - 6)) +\n                  330 * ↑(OMA.S_oeis_a184547.a (n - 7)) -\n                165 * ↑(OMA.S_oeis_a184547.a (n - 8)) +\n              55 * ↑(OMA.S_oeis_a184547.a (n - 9)) -\n            11 * ↑(OMA.S_oeis_a184547.a (n - 10)) +\n          ↑(OMA.S_oeis_a184547.a (n - 11))) ∧\n  (PowerSeries.mk fun n => if n = 0 then 0 else ↑(a n)) = G ∧\n    ∀ (n : ℕ),\n      1 ≤ n →\n        ↑(OMA.S_oeis_a184547.a n) =\n          1 / 3628800 * ↑n ^ 10 + 1 / 48384 * ↑n ^ 9 + 83 / 120960 * ↑n ^ 8 + 107 / 8064 * ↑n ^ 7 +\n                        28573 / 172800 * ↑n ^ 6 +\n                      5323 / 3840 * ↑n ^ 5 +\n                    1434973 / 181440 * ↑n ^ 4 +\n                  366371 / 12096 * ↑n ^ 3 +\n                2399357 / 12600 * ↑n ^ 2 +\n              151541 / 420 * ↑n +\n            91",
+      "deps": [
+        "A184547Transfer.a_rec",
+        "A184547Transfer.closed0",
+        "A184547Transfer.gf_eq"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommGroupWithOne.toAddGroupWithOne",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.toSubNegMonoid",
+    "AddGroup.toSubtractionMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddGroupWithOne.toIntCast",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.false",
+    "Bool.true",
+    "CommRing.toNonAssocCommRing",
+    "CommRing.toRing",
+    "CommSemiring.toSemiring",
+    "DFunLike.coe",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "Decidable.decide.congr_simp",
+    "DecidableEq",
+    "DecidablePred",
+    "Distrib.rightDistribClass",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribMulActionSemiHomClass.toAddMonoidHomClass",
+    "DivInvOneMonoid.toInvOneClass",
+    "DivisionMonoid.toDivInvOneMonoid",
+    "DivisionRing.toDivisionSemiring",
+    "DivisionRing.toRing",
+    "DivisionSemiring.toGroupWithZero",
+    "DivisionSemiring.toSemiring",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Equiv",
+    "Equiv.instEquivLike",
+    "Equiv.subtypeEquivRight",
+    "Equiv.sum_comp",
+    "EquivLike.toFunLike",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Field.toSemifield",
+    "Fin",
+    "Fin.cases",
+    "Fin.casesOn",
+    "Fin.castSucc",
+    "Fin.cons",
+    "Fin.consEquiv",
+    "Fin.cons_succ",
+    "Fin.cons_zero",
+    "Fin.decLe",
+    "Fin.decLt",
+    "Fin.elim0",
+    "Fin.eq_zero",
+    "Fin.ext",
+    "Fin.fintype",
+    "Fin.forall_fin_two",
+    "Fin.instOfNat",
+    "Fin.isLt",
+    "Fin.mk",
+    "Fin.subsingleton_one",
+    "Fin.succ",
+    "Fin.succ_zero_eq_one",
+    "Fin.val",
+    "Finset",
+    "Finset.card",
+    "Finset.card_filter",
+    "Finset.decidableMem",
+    "Finset.filter",
+    "Finset.instSetLike",
+    "Finset.mem_filter",
+    "Finset.mem_range",
+    "Finset.mem_range._simp_1",
+    "Finset.mem_univ",
+    "Finset.mem_univ._simp_1",
+    "Finset.range",
+    "Finset.sum",
+    "Finset.sum_add_distrib",
+    "Finset.sum_comm",
+    "Finset.sum_congr",
+    "Finset.sum_const_zero",
+    "Finset.sum_eq_zero",
+    "Finset.sum_filter",
+    "Finset.sum_ite_eq",
+    "Finset.sum_ite_eq'",
+    "Finset.sum_nbij'",
+    "Finset.sum_range_succ",
+    "Finset.univ",
+    "Fintype",
+    "Fintype.card",
+    "Fintype.card_subtype",
+    "Fintype.decidableForallFintype",
+    "Fintype.decidablePiFintype",
+    "Fintype.sum_prod_type",
+    "GT.gt",
+    "GroupWithZero.toDivisionMonoid",
+    "HAdd.hAdd",
+    "HDiv.hDiv",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSub.hSub",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.cast",
+    "Int.cast_add._simp_1",
+    "Int.cast_inj._simp_1",
+    "Int.cast_mul",
+    "Int.cast_natCast",
+    "Int.cast_ofNat",
+    "Int.cast_sub._simp_1",
+    "Int.cast_subNatNat._simp_1",
+    "Int.decLt",
+    "Int.emod_def",
+    "Int.instAdd",
+    "Int.instCommRing",
+    "Int.instCommSemiring",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instMod",
+    "Int.instMul",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSemiring",
+    "Int.instSub",
+    "Int.lt_mul_ediv_self_add",
+    "Int.mul_ediv_self_le",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_emod",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.rawCast",
+    "Int.subNatNat",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "Inv.inv",
+    "InvOneClass.toInv",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsRightCancelAdd.addRightReflectLE_of_addRightReflectLT",
+    "LE.le",
+    "LT.lt",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "LinearMap",
+    "LinearMap.instFunLike",
+    "LinearMap.semilinearMapClass",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "List",
+    "List.Nodup",
+    "List.below",
+    "List.brecOn",
+    "List.casesOn",
+    "List.cons",
+    "List.countP",
+    "List.countP_cons",
+    "List.decidableBAll",
+    "List.getD",
+    "List.instDecidableMemOfLawfulBEq",
+    "List.instMembership",
+    "List.map",
+    "List.map_cons",
+    "List.map_nil",
+    "List.mem_cons",
+    "List.mem_cons._simp_1",
+    "List.mem_cons_of_mem",
+    "List.mem_toFinset",
+    "List.nil",
+    "List.nodupDecidable",
+    "List.not_mem_nil._simp_1",
+    "List.sum",
+    "List.sum_cons",
+    "List.sum_toFinset",
+    "List.toFinset",
+    "Mathlib.Meta.NormNum.IsInt.neg_to_eq",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNNRat.den_nz",
+    "Mathlib.Meta.NormNum.IsNNRat.of_raw",
+    "Mathlib.Meta.NormNum.IsNNRat.to_isNat",
+    "Mathlib.Meta.NormNum.IsNNRat.to_isRat",
+    "Mathlib.Meta.NormNum.IsNNRat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_isNNRat",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit0",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit1",
+    "Mathlib.Meta.NormNum.IsNatPowT.run",
+    "Mathlib.Meta.NormNum.IsNatPowT.trans",
+    "Mathlib.Meta.NormNum.IsRat.den_nz",
+    "Mathlib.Meta.NormNum.IsRat.of_raw",
+    "Mathlib.Meta.NormNum.IsRat.to_isInt",
+    "Mathlib.Meta.NormNum.IsRat.to_isNNRat",
+    "Mathlib.Meta.NormNum.IsRat.to_raw_eq",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne'",
+    "Mathlib.Meta.NormNum.instAtLeastTwo",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isInt_sub",
+    "Mathlib.Meta.NormNum.isNNRat_add",
+    "Mathlib.Meta.NormNum.isNNRat_div",
+    "Mathlib.Meta.NormNum.isNNRat_inv_pos",
+    "Mathlib.Meta.NormNum.isNNRat_mul",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_eq_false",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_le_false",
+    "Mathlib.Meta.NormNum.isNat_le_true",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_natCast",
+    "Mathlib.Meta.NormNum.isNat_natSub",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.NormNum.isNat_pow",
+    "Mathlib.Meta.NormNum.isRat_add",
+    "Mathlib.Meta.NormNum.isRat_neg",
+    "Mathlib.Meta.NormNum.one_natPow",
+    "Mathlib.Tactic.IntervalCases.of_le_left",
+    "Mathlib.Tactic.IntervalCases.of_le_right",
+    "Mathlib.Tactic.IntervalCases.of_lt_right",
+    "Mathlib.Tactic.LinearCombination.eq_of_eq",
+    "Mathlib.Tactic.LinearCombination.eq_rearrange",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.coeff_one",
+    "Mathlib.Tactic.Ring.Common.div_congr",
+    "Mathlib.Tactic.Ring.Common.div_pf",
+    "Mathlib.Tactic.Ring.Common.inv_single",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_bit0",
+    "Mathlib.Tactic.Ring.Common.pow_bit1",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_nat",
+    "Mathlib.Tactic.Ring.Common.pow_one",
+    "Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Matrix.vecCons",
+    "Matrix.vecEmpty",
+    "Membership.mem",
+    "Module.toDistribMulAction",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MonoidWithZeroHomClass.toMonoidHomClass",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toMul",
+    "MulZeroClass.toZero",
+    "MulZeroClass.zero_mul",
+    "MulZeroOneClass.toMulOneClass",
+    "MvPowerSeries.instAddCommMonoid",
+    "MvPowerSeries.instAddGroup",
+    "MvPowerSeries.instAddMonoidWithOne",
+    "MvPowerSeries.instCommRing",
+    "MvPowerSeries.instCommSemiring",
+    "MvPowerSeries.instInv",
+    "MvPowerSeries.instModule",
+    "MvPowerSeries.instMul",
+    "MvPowerSeries.instOne",
+    "MvPowerSeries.instSemiring",
+    "NNRat.rawCast",
+    "NPow.toPow",
+    "Nat",
+    "Nat.Simproc.add_eq_gt",
+    "Nat.add_eq_zero_iff._simp_1",
+    "Nat.add_left_cancel_iff._simp_1",
+    "Nat.add_sub_assoc",
+    "Nat.below",
+    "Nat.brecOn",
+    "Nat.card",
+    "Nat.card_congr",
+    "Nat.card_eq_fintype_card",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_mul",
+    "Nat.cast_mul._simp_1",
+    "Nat.cast_one",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableBallLT",
+    "Nat.decidableForallFin",
+    "Nat.ge_of_not_lt",
+    "Nat.instAddCancelCommMonoid",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCharZero",
+    "Nat.instCommSemiring",
+    "Nat.instDistrib",
+    "Nat.instDiv",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instLawfulBEq",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMulOneClass",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instOne",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.le_of_not_lt",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.mod_lt",
+    "Nat.mul",
+    "Nat.pow",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.strong_induction_on",
+    "Nat.succ",
+    "Nat.zero_le",
+    "Ne",
+    "NeZero",
+    "NeZero.charZero_one",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocCommRing.toNonAssocRing",
+    "NonAssocRing.toAddCommGroupWithOne",
+    "NonAssocRing.toNonUnitalNonAssocRing",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toMulZeroOneClass",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "Not",
+    "OMA.S_oeis_a184547.G",
+    "OMA.S_oeis_a184547.G._proof_1",
+    "OMA.S_oeis_a184547.G._proof_10",
+    "OMA.S_oeis_a184547.G._proof_11",
+    "OMA.S_oeis_a184547.G._proof_2",
+    "OMA.S_oeis_a184547.G._proof_3",
+    "OMA.S_oeis_a184547.G._proof_4",
+    "OMA.S_oeis_a184547.G._proof_5",
+    "OMA.S_oeis_a184547.G._proof_6",
+    "OMA.S_oeis_a184547.G._proof_7",
+    "OMA.S_oeis_a184547.G._proof_8",
+    "OMA.S_oeis_a184547.G._proof_9",
+    "OMA.S_oeis_a184547.Good",
+    "OMA.S_oeis_a184547.Lex3",
+    "OMA.S_oeis_a184547.TriOK",
+    "OMA.S_oeis_a184547.a",
+    "OfNat.ofNat",
+    "OfNat.ofNat_ne_zero._simp_1",
+    "One.toOfNat1",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.elim",
+    "PartialOrder.toPreorder",
+    "Pi.instFintype",
+    "PowerSeries",
+    "PowerSeries.C",
+    "PowerSeries.X",
+    "PowerSeries.coeff",
+    "PowerSeries.coeff_C_mul",
+    "PowerSeries.coeff_X_pow",
+    "PowerSeries.coeff_X_pow_mul'",
+    "PowerSeries.coeff_mk",
+    "PowerSeries.constantCoeff",
+    "PowerSeries.constantCoeff_X",
+    "PowerSeries.eq_mul_inv_iff_mul_eq",
+    "PowerSeries.ext",
+    "PowerSeries.mk",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.casesOn",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.snd",
+    "Rat",
+    "Rat.addCommGroup",
+    "Rat.addCommMonoid",
+    "Rat.addCommSemigroup",
+    "Rat.addGroup",
+    "Rat.addLeftCancelSemigroup",
+    "Rat.addMonoid",
+    "Rat.commRing",
+    "Rat.commSemiring",
+    "Rat.instAdd",
+    "Rat.instAddLeftMono",
+    "Rat.instCharZero",
+    "Rat.instDiv",
+    "Rat.instDivisionRing",
+    "Rat.instField",
+    "Rat.instIntCast",
+    "Rat.instMul",
+    "Rat.instNatCast",
+    "Rat.instOfNat",
+    "Rat.instPartialOrder",
+    "Rat.instSub",
+    "Rat.linearOrder",
+    "Rat.monoid",
+    "Rat.rawCast",
+    "Rat.semiring",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "RingHom",
+    "RingHom.id",
+    "RingHom.instFunLike",
+    "RingHom.instRingHomClass",
+    "RingHomClass.toAddMonoidHomClass",
+    "RingHomClass.toMonoidWithZeroHomClass",
+    "Semifield.toDivisionSemiring",
+    "SemilinearMapClass.distribMulActionSemiHomClass",
+    "SemilinearMapClass.toAddHomClass",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toModule",
+    "Semiring.toMonoid",
+    "Semiring.toNonAssocSemiring",
+    "SetLike.instMembership",
+    "StarOrderedRing.toIsOrderedRing",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toNeg",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "Subsingleton.elim",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Subtype",
+    "Subtype.fintype",
+    "True",
+    "True.intro",
+    "Unit",
+    "Zero.ofOfNat0",
+    "Zero.toOfNat0",
+    "addRightReflectLE_of_addLeftReflectLE",
+    "add_mul",
+    "add_zero",
+    "and_false",
+    "cast",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "contravariant_lt_of_covariant_le",
+    "contravariant_swap_add_of_contravariant_add",
+    "covariant_swap_add_of_covariant_add",
+    "decide_eq_true_eq",
+    "dite",
+    "eq_false",
+    "eq_self",
+    "eq_true",
+    "false_and",
+    "forall_congr",
+    "forall_prop_decidable",
+    "funext",
+    "id",
+    "if_congr",
+    "if_neg",
+    "if_pos",
+    "implies_congr",
+    "inferInstance",
+    "instAddNat",
+    "instBEqOfDecidableEq",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqFin",
+    "instDecidableEqNat",
+    "instDecidableEqProd",
+    "instDecidableFalse",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDecidableTrue",
+    "instDistribOfSemiring",
+    "instFintypeProd",
+    "instHAdd",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSub",
+    "instIsRightCancelAddOfAddRightReflectLE",
+    "instLEFin",
+    "instLENat",
+    "instLTFin",
+    "instLTNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instNeZeroNatHAdd_1",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instSubNat",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "ite_mul",
+    "ite_self",
+    "le_add_iff_nonneg_left._simp_1",
+    "le_antisymm",
+    "le_of_le_of_eq",
+    "map_add",
+    "map_ofNat",
+    "map_pow",
+    "map_sub",
+    "mul_one",
+    "not_false_eq_true",
+    "not_or",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_mul",
+    "one_ne_zero._simp_1",
+    "one_pow",
+    "propext",
+    "rfl",
+    "sub_self",
+    "sub_zero",
+    "trivial",
+    "true_and",
+    "true_or",
+    "zero_add",
+    "zero_le._simp_1",
+    "zero_sub"
+  ]
+}
