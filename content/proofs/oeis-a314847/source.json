@@ -1,0 +1,28 @@
+{
+  "id": "oeis-a314847",
+  "upstream": {
+    "repo": "lefttosolve2/open-math-agents",
+    "commit": "84f670a5fe826cd00d8273a9cb42c58d912b834c"
+  },
+  "proofPath": "proofs/oeis-a314847.lean",
+  "statementPath": "statements/oeis-a314847.lean",
+  "verdict": {
+    "status": "confirmed",
+    "pr": 41752,
+    "reviewed": "2026-12-15",
+    "evidence": [
+      "https://oeis.org/A314847",
+      "https://oeis.org/A250120/a250120.html",
+      "https://github.com/zenorogue/tes-catalog"
+    ],
+    "note": "A314847 is the coordination sequence Gal.6.193.3 (offset 0) of a vertex in tiling 193 of Galebach's list of 6-uniform tilings; the only open claim is Chai Wah Wu's conjecture (Jul 18 2025) giving the rational g.f. and the recurrence a(n) = a(n-1) + a(n-3) - a(n-4) - a(n-6) + a(n-7) + a(n-9) - a(n-10) for n > 10. The Lean statement encodes the tiling as an explicit doubly periodic graph on Z x Z x (vertex classes) built from the edge list of the Ctrnact-Kopczynski tes-catalog file named in the docstring, takes a(n) as the number of vertices at SimpleGraph.dist exactly n from the base vertex, and states both the g.f. (as A(x)*D(x) = N(x) in Q[[x]], D having constant term 1) and the recurrence with the entry's exact range; I checked symbolically that N/D equals the entry's g.f. The tiling itself cannot be referenced formally, so the identification is computational, and I re-checked it independently: by my own BFS on the encoded graph the base vertex reproduces all 50 listed terms, and every one of the 4 sibling entries Gal.6.193.v returned by an OEIS search matches the coordination sequence of a distinct vertex class of the same graph, with vertex degrees consistent with the stated vertex types; the g.f. and recurrence also hold on my BFS up to n = 300. The proof is a full Lean argument (a piecewise-linear potential/distance function on the periodic graph with packed tables and kernel decide, no sorry, axioms or native_decide) for all n, not a finite check. Searched: the OEIS entry (no proof or 'proved' comment), web search for the A-number, the epoch-research LeanOpenProblems-results repository and Adamczewski's OEIS Open benchmark list (arXiv:2608.11941, absent), and the literature on coordination sequences of k-uniform tilings (general rationality results, but no proof of this particular g.f.). No earlier proof found as of this review; corrections welcome."
+  },
+  "license": "Apache-2.0",
+  "fields": [
+    "Combinatorics"
+  ],
+  "attention": {
+    "fame": 8,
+    "source": "OEIS conjectures (not formalized)"
+  }
+}
