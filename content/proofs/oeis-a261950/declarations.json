@@ -1,0 +1,2325 @@
+{
+  "proofId": "oeis-a261950",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "A261950.CountKey",
+      "kind": "other",
+      "statement": "Type",
+      "deps": [
+        "A261950.CountKey.mk"
+      ]
+    },
+    {
+      "id": "A261950.CountKey.face",
+      "kind": "def",
+      "statement": "A261950.CountKey → Bool",
+      "deps": [
+        "A261950.CountKey"
+      ]
+    },
+    {
+      "id": "A261950.CountKey.mk",
+      "kind": "other",
+      "statement": "Fin 7 → Fin 3 → Fin 3 → Bool → Fin 7 → Fin 7 → A261950.CountKey",
+      "deps": [
+        "A261950.CountKey"
+      ]
+    },
+    {
+      "id": "A261950.CountKey.proxyType",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "A261950.CountKey.proxyTypeEquiv",
+      "kind": "def",
+      "statement": "(_ : Fin 7) × (_ : Fin 3) × (_ : Fin 3) × (_ : Bool) × (_ : Fin 7) × Fin 7 ≃ A261950.CountKey",
+      "deps": [
+        "A261950.CountKey",
+        "A261950.CountKey.mk"
+      ]
+    },
+    {
+      "id": "A261950.CountKey.rx",
+      "kind": "def",
+      "statement": "A261950.CountKey → Fin 7",
+      "deps": [
+        "A261950.CountKey"
+      ]
+    },
+    {
+      "id": "A261950.CountKey.ry",
+      "kind": "def",
+      "statement": "A261950.CountKey → Fin 7",
+      "deps": [
+        "A261950.CountKey"
+      ]
+    },
+    {
+      "id": "A261950.CountKey.sector",
+      "kind": "def",
+      "statement": "A261950.CountKey → Fin 7",
+      "deps": [
+        "A261950.CountKey"
+      ]
+    },
+    {
+      "id": "A261950.CountKey.uc",
+      "kind": "def",
+      "statement": "A261950.CountKey → Fin 3",
+      "deps": [
+        "A261950.CountKey"
+      ]
+    },
+    {
+      "id": "A261950.CountKey.vc",
+      "kind": "def",
+      "statement": "A261950.CountKey → Fin 3",
+      "deps": [
+        "A261950.CountKey"
+      ]
+    },
+    {
+      "id": "A261950.Window",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "A261950.absoluteWin",
+      "kind": "def",
+      "statement": "ℤ → ℤ → A261950.Window",
+      "deps": [
+        "A261950.Window",
+        "A261950.born"
+      ]
+    },
+    {
+      "id": "A261950.absolute_as_near",
+      "kind": "theorem",
+      "statement": "∀ (i j r s : ℤ),\n  A261950.absoluteWin (7 * i + r) (7 * j + s) = A261950.translate (A261950.nearWindow i j r s) (4 * A261950.rad i j)",
+      "deps": [
+        "A261950.Window",
+        "A261950.absoluteWin",
+        "A261950.born",
+        "A261950.cap",
+        "A261950.nearWindow",
+        "A261950.rad",
+        "A261950.tile",
+        "A261950.translate"
+      ]
+    },
+    {
+      "id": "A261950.addBirthRow",
+      "kind": "def",
+      "statement": "ℤ → List (ℤ × ℕ) → List (ℤ × ℕ)",
+      "deps": []
+    },
+    {
+      "id": "A261950.add_row_value",
+      "kind": "theorem",
+      "statement": "∀ (f : ℤ → ℕ) (t : ℤ) (rs : List (ℤ × ℕ)), A261950.rowValue f (A261950.addBirthRow t rs) = f t + A261950.rowValue f rs",
+      "deps": [
+        "A261950.addBirthRow",
+        "A261950.rowValue"
+      ]
+    },
+    {
+      "id": "A261950.at_center",
+      "kind": "theorem",
+      "statement": "∀ (p : Bool) (x y : ℤ), A261950.absoluteWin x y p 4 4 = A261950.born { up := p, x := x, y := y }",
+      "deps": [
+        "A261950.absoluteWin",
+        "A261950.born"
+      ]
+    },
+    {
+      "id": "A261950.barrier_map",
+      "kind": "theorem",
+      "statement": "∀ (t : OMA.S_oeis_a261950.Tri),\n  A261950.barriers (A261950.absoluteWin t.x t.y) t.up =\n    List.map A261950.born (A261950.barriers (A261950.point t.x t.y) t.up)",
+      "deps": [
+        "A261950.absoluteWin",
+        "A261950.barriers",
+        "A261950.born",
+        "A261950.point"
+      ]
+    },
+    {
+      "id": "A261950.barrier_point",
+      "kind": "theorem",
+      "statement": "∀ (t s : OMA.S_oeis_a261950.Tri), s ∈ A261950.barriers (A261950.point t.x t.y) t.up ↔ OMA.S_oeis_a261950.overlaps t s",
+      "deps": [
+        "A261950.barriers",
+        "A261950.meet",
+        "A261950.overlaps_iff_meet",
+        "A261950.point"
+      ]
+    },
+    {
+      "id": "A261950.barriers",
+      "kind": "def",
+      "statement": "{α : Type} → (Bool → Fin 9 → Fin 9 → α) → Bool → List α",
+      "deps": []
+    },
+    {
+      "id": "A261950.barriers_iff",
+      "kind": "theorem",
+      "statement": "∀ (l : List (Option ℤ)) (n : ℤ),\n  (l.all fun v => Option.all (fun k => decide (n ≤ k)) v) = true ↔ ∀ (k : ℤ), some k ∈ l → n ≤ k",
+      "deps": []
+    },
+    {
+      "id": "A261950.barriers_translate",
+      "kind": "theorem",
+      "statement": "∀ (w : A261950.Window) (d : ℤ) (p : Bool),\n  A261950.barriers (A261950.translate w d) p = List.map (Option.map fun x => x + d) (A261950.barriers w p)",
+      "deps": [
+        "A261950.Window",
+        "A261950.barriers",
+        "A261950.translate"
+      ]
+    },
+    {
+      "id": "A261950.birthTag",
+      "kind": "def",
+      "statement": "A261950.CountKey → ℤ",
+      "deps": [
+        "A261950.CountKey",
+        "A261950.CountKey.uc",
+        "A261950.CountKey.vc",
+        "A261950.keyStart"
+      ]
+    },
+    {
+      "id": "A261950.birth_rule",
+      "kind": "theorem",
+      "statement": "∀ (t : OMA.S_oeis_a261950.Tri),\n  (∀ (k : ℤ),\n      A261950.born t = some k ↔\n        t = { up := true, x := 0, y := 0 } ∧ k = 0 ∨ k ∈ A261950.events (A261950.absoluteWin t.x t.y) t.up) ∧\n    ∀ (k : ℤ), A261950.born t = some k → 0 ≤ k",
+      "deps": [
+        "A261950.Window",
+        "A261950.absoluteWin",
+        "A261950.absolute_as_near",
+        "A261950.at_center",
+        "A261950.born",
+        "A261950.events",
+        "A261950.events_translate",
+        "A261950.nearWindow",
+        "A261950.rad",
+        "A261950.results_of_test",
+        "A261950.seed",
+        "A261950.site_test",
+        "A261950.some_shift",
+        "A261950.testSite",
+        "A261950.translate"
+      ]
+    },
+    {
+      "id": "A261950.born",
+      "kind": "def",
+      "statement": "OMA.S_oeis_a261950.Tri → Option ℤ",
+      "deps": [
+        "A261950.cap",
+        "A261950.rad",
+        "A261950.tile"
+      ]
+    },
+    {
+      "id": "A261950.born_at",
+      "kind": "theorem",
+      "statement": "∀ (b : A261950.CountKey) (u v : ℕ),\n  A261950.countKeyValid b →\n    A261950.extrasValid b u v →\n      A261950.born (A261950.triangleAt b u v) =\n        Option.map (fun h => h + 4 * (↑u + ↑v)) (A261950.born (A261950.triangleAt b 0 0))",
+      "deps": [
+        "A261950.CountKey",
+        "A261950.CountKey.face",
+        "A261950.CountKey.rx",
+        "A261950.CountKey.ry",
+        "A261950.CountKey.sector",
+        "A261950.CountKey.uc",
+        "A261950.CountKey.vc",
+        "A261950.born",
+        "A261950.cap",
+        "A261950.countKeyValid",
+        "A261950.extrasValid",
+        "A261950.rad",
+        "A261950.sectorCoords",
+        "A261950.sector_growth",
+        "A261950.tile",
+        "A261950.triangleAt"
+      ]
+    },
+    {
+      "id": "A261950.bounded_test",
+      "kind": "theorem",
+      "statement": "∀ {i j r s : ℤ},\n  -8 ≤ i ∧ i ≤ 8 →\n    -8 ≤ j ∧ j ≤ 8 →\n      A261950.relevant i j → 0 ≤ r ∧ r < 7 → 0 ≤ s ∧ s < 7 → ∀ (p : Bool), A261950.testSite i j r s p = true",
+      "deps": [
+        "A261950.instDecidableRelevant",
+        "A261950.relevant",
+        "A261950.rows_checked",
+        "A261950.testBlock",
+        "A261950.testRow",
+        "A261950.testSite"
+      ]
+    },
+    {
+      "id": "A261950.candidate_iff",
+      "kind": "theorem",
+      "statement": "∀ (l : List (Option ℤ)) (p n : ℤ), n ∈ A261950.candidates l p ↔ some (n - 1) ∈ l ∧ (n - 1) % 2 = p",
+      "deps": [
+        "A261950.candidates"
+      ]
+    },
+    {
+      "id": "A261950.candidates",
+      "kind": "def",
+      "statement": "List (Option ℤ) → ℤ → List ℤ",
+      "deps": []
+    },
+    {
+      "id": "A261950.cap",
+      "kind": "def",
+      "statement": "ℤ → ℤ",
+      "deps": []
+    },
+    {
+      "id": "A261950.chopAxis",
+      "kind": "def",
+      "statement": "ℕ → Fin 3",
+      "deps": []
+    },
+    {
+      "id": "A261950.close",
+      "kind": "def",
+      "statement": "ℤ → ℤ → Prop",
+      "deps": []
+    },
+    {
+      "id": "A261950.close_pair",
+      "kind": "theorem",
+      "statement": "∀ (a b : ℤ),\n  0 ≤ a ∧ 0 ≤ b ∨ a ≤ 0 ∧ b ≤ 0 →\n    ∃ A B, -4 ≤ A ∧ A ≤ 4 ∧ -4 ≤ B ∧ B ≤ 4 ∧ A261950.close a A ∧ A261950.close b B ∧ A261950.close (-a - b) (-A - B)",
+      "deps": [
+        "A261950.close"
+      ]
+    },
+    {
+      "id": "A261950.close_shift",
+      "kind": "theorem",
+      "statement": "∀ {a b : ℤ},\n  A261950.close a b →\n    ∀ {d : ℤ},\n      -2 ≤ d ∧ d ≤ 2 →\n        A261950.cap (a + d) = A261950.cap (b + d) ∧\n          max 0 (a + d) - max 0 a = max 0 (b + d) - max 0 b ∧ max 0 b ≤ max 0 a",
+      "deps": [
+        "A261950.cap",
+        "A261950.close"
+      ]
+    },
+    {
+      "id": "A261950.close_small",
+      "kind": "theorem",
+      "statement": "∀ {a b A B : ℤ},\n  0 ≤ a ∧ 0 ≤ b ∨ a ≤ 0 ∧ b ≤ 0 →\n    -4 ≤ A → A ≤ 4 → -4 ≤ B → B ≤ 4 → A261950.close a A → A261950.close b B → A261950.smallPair A B",
+      "deps": [
+        "A261950.close",
+        "A261950.smallPair"
+      ]
+    },
+    {
+      "id": "A261950.close_zero",
+      "kind": "theorem",
+      "statement": "∀ {a b : ℤ}, A261950.close a b → (a = 0 ↔ b = 0)",
+      "deps": [
+        "A261950.close"
+      ]
+    },
+    {
+      "id": "A261950.coeff_succ_const",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (z : ℤ), (PowerSeries.coeff (n + 1)) (PowerSeries.C z) = 0",
+      "deps": []
+    },
+    {
+      "id": "A261950.coeff_zero_const",
+      "kind": "theorem",
+      "statement": "∀ (z : ℤ), (PowerSeries.coeff 0) (PowerSeries.C z) = z",
+      "deps": []
+    },
+    {
+      "id": "A261950.coeff_zero_shift",
+      "kind": "theorem",
+      "statement": "∀ (F : PowerSeries ℤ), (PowerSeries.coeff 0) (PowerSeries.X * F) = 0",
+      "deps": []
+    },
+    {
+      "id": "A261950.conclusions_of_birth",
+      "kind": "theorem",
+      "statement": "(∀ (n : ℕ) (t : OMA.S_oeis_a261950.Tri), t ∈ (OMA.S_oeis_a261950.state n).1 ↔ A261950.born t = some ↑n) →\n  (∀ (n : ℕ),\n      6 < n →\n        ↑(OMA.S_oeis_a261950.a n) =\n          ↑(OMA.S_oeis_a261950.a (n - 2)) + ↑(OMA.S_oeis_a261950.a (n - 4)) - ↑(OMA.S_oeis_a261950.a (n - 6))) ∧\n    (PowerSeries.mk fun n => ↑(OMA.S_oeis_a261950.a n)) *\n        ((PowerSeries.X - 1) ^ 2 * (PowerSeries.X + 1) ^ 2 * (PowerSeries.X ^ 2 + 1)) =\n      7 * PowerSeries.X ^ 6 + 3 * PowerSeries.X ^ 5 + 20 * PowerSeries.X ^ 4 + 9 * PowerSeries.X ^ 3 +\n            8 * PowerSeries.X ^ 2 +\n          3 * PowerSeries.X +\n        1",
+      "deps": [
+        "A261950.born",
+        "A261950.conclusions_of_counts",
+        "A261950.profileTotal",
+        "A261950.total_formulas",
+        "A261950.total_of_birth"
+      ]
+    },
+    {
+      "id": "A261950.conclusions_of_counts",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a261950.a 0 = 1 →\n  (∀ (k : ℕ), OMA.S_oeis_a261950.a (4 * k + 1) = 15 * k + 3) →\n    (∀ (k : ℕ), OMA.S_oeis_a261950.a (4 * k + 2) = 36 * k + 9) →\n      (∀ (k : ℕ), OMA.S_oeis_a261950.a (4 * k + 3) = 15 * k + 12) →\n        (∀ (k : ℕ), OMA.S_oeis_a261950.a (4 * k + 4) = 36 * k + 30) →\n          (∀ (n : ℕ),\n              6 < n →\n                ↑(OMA.S_oeis_a261950.a n) =\n                  ↑(OMA.S_oeis_a261950.a (n - 2)) + ↑(OMA.S_oeis_a261950.a (n - 4)) - ↑(OMA.S_oeis_a261950.a (n - 6))) ∧\n            (PowerSeries.mk fun n => ↑(OMA.S_oeis_a261950.a n)) *\n                ((PowerSeries.X - 1) ^ 2 * (PowerSeries.X + 1) ^ 2 * (PowerSeries.X ^ 2 + 1)) =\n              7 * PowerSeries.X ^ 6 + 3 * PowerSeries.X ^ 5 + 20 * PowerSeries.X ^ 4 + 9 * PowerSeries.X ^ 3 +\n                    8 * PowerSeries.X ^ 2 +\n                  3 * PowerSeries.X +\n                1",
+      "deps": [
+        "A261950.recurrence_of_counts",
+        "A261950.series_of_recurrence"
+      ]
+    },
+    {
+      "id": "A261950.countIndex",
+      "kind": "def",
+      "statement": "Fin 6174 ≃ A261950.CountKey",
+      "deps": [
+        "A261950.CountKey",
+        "A261950.CountKey.face",
+        "A261950.CountKey.mk",
+        "A261950.CountKey.rx",
+        "A261950.CountKey.ry",
+        "A261950.CountKey.sector",
+        "A261950.CountKey.uc",
+        "A261950.CountKey.vc",
+        "A261950.packCount",
+        "A261950.unpackCount"
+      ]
+    },
+    {
+      "id": "A261950.countKeyValid",
+      "kind": "def",
+      "statement": "A261950.CountKey → Prop",
+      "deps": [
+        "A261950.CountKey",
+        "A261950.CountKey.sector",
+        "A261950.CountKey.uc",
+        "A261950.CountKey.vc"
+      ]
+    },
+    {
+      "id": "A261950.countSlices",
+      "kind": "def",
+      "statement": "Fin 3 → Fin 3 → ℤ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "A261950.count_as_list",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), ∑ b, A261950.keySlices b n = (List.map (A261950.tagWeight n) A261950.tagList).sum",
+      "deps": [
+        "A261950.CountKey",
+        "A261950.birthTag",
+        "A261950.countIndex",
+        "A261950.instFintypeCountKey",
+        "A261950.keySlices",
+        "A261950.sum_on_list",
+        "A261950.tagList",
+        "A261950.tagWeight",
+        "A261950.tag_weight_eq",
+        "A261950.unpackCount"
+      ]
+    },
+    {
+      "id": "A261950.event_rule",
+      "kind": "theorem",
+      "statement": "∀ (t : OMA.S_oeis_a261950.Tri) (k : ℤ),\n  k ∈ A261950.events (A261950.absoluteWin t.x t.y) t.up ↔\n    (∃ s,\n        A261950.born s = some (k - 1) ∧\n          t ∈ (if (k - 1) % 2 = 0 then OMA.S_oeis_a261950.expandSV else OMA.S_oeis_a261950.expandVV) s) ∧\n      ∀ (s : OMA.S_oeis_a261950.Tri), OMA.S_oeis_a261950.overlaps t s → ∀ (b : ℤ), A261950.born s = some b → k ≤ b",
+      "deps": [
+        "A261950.absoluteWin",
+        "A261950.barrier_map",
+        "A261950.barrier_point",
+        "A261950.barriers",
+        "A261950.born",
+        "A261950.events",
+        "A261950.events_iff",
+        "A261950.point",
+        "A261950.svParents",
+        "A261950.sv_map",
+        "A261950.sv_point",
+        "A261950.vvParents",
+        "A261950.vv_map",
+        "A261950.vv_point"
+      ]
+    },
+    {
+      "id": "A261950.events",
+      "kind": "def",
+      "statement": "A261950.Window → Bool → List ℤ",
+      "deps": [
+        "A261950.Window",
+        "A261950.barriers",
+        "A261950.candidates",
+        "A261950.svParents",
+        "A261950.vvParents"
+      ]
+    },
+    {
+      "id": "A261950.events_iff",
+      "kind": "theorem",
+      "statement": "∀ (w : A261950.Window) (p : Bool) (n : ℤ),\n  n ∈ A261950.events w p ↔\n    (some (n - 1) ∈ A261950.svParents w p ∧ (n - 1) % 2 = 0 ∨ some (n - 1) ∈ A261950.vvParents w p ∧ (n - 1) % 2 = 1) ∧\n      ∀ (k : ℤ), some k ∈ A261950.barriers w p → n ≤ k",
+      "deps": [
+        "A261950.Window",
+        "A261950.barriers",
+        "A261950.barriers_iff",
+        "A261950.candidate_iff",
+        "A261950.candidates",
+        "A261950.events",
+        "A261950.svParents",
+        "A261950.vvParents"
+      ]
+    },
+    {
+      "id": "A261950.events_translate",
+      "kind": "theorem",
+      "statement": "∀ (w : A261950.Window) (p : Bool) (k d : ℤ),\n  d % 2 = 0 → (k ∈ A261950.events (A261950.translate w d) p ↔ k - d ∈ A261950.events w p)",
+      "deps": [
+        "A261950.Window",
+        "A261950.barriers",
+        "A261950.barriers_translate",
+        "A261950.events",
+        "A261950.events_iff",
+        "A261950.list_shift",
+        "A261950.svParents",
+        "A261950.sv_translate",
+        "A261950.translate",
+        "A261950.vvParents",
+        "A261950.vv_translate"
+      ]
+    },
+    {
+      "id": "A261950.extrasValid",
+      "kind": "def",
+      "statement": "A261950.CountKey → ℕ → ℕ → Prop",
+      "deps": [
+        "A261950.CountKey",
+        "A261950.CountKey.uc",
+        "A261950.CountKey.vc"
+      ]
+    },
+    {
+      "id": "A261950.generation_card_of_birth",
+      "kind": "theorem",
+      "statement": "(∀ (n : ℕ) (t : OMA.S_oeis_a261950.Tri), t ∈ (OMA.S_oeis_a261950.state n).1 ↔ A261950.born t = some ↑n) →\n  ∀ (n : ℕ), OMA.S_oeis_a261950.a n = ∑ b, A261950.keySlices b n",
+      "deps": [
+        "A261950.CountKey",
+        "A261950.CountKey.uc",
+        "A261950.CountKey.vc",
+        "A261950.born",
+        "A261950.instFintypeCountKey",
+        "A261950.keySlices",
+        "A261950.pick_spec",
+        "A261950.pick_surj",
+        "A261950.sliceRank",
+        "A261950.triangleCode",
+        "A261950.trianglePick"
+      ]
+    },
+    {
+      "id": "A261950.initial_birth",
+      "kind": "theorem",
+      "statement": "∀ (t : OMA.S_oeis_a261950.Tri), A261950.born t = some 0 ↔ t = { up := true, x := 0, y := 0 }",
+      "deps": [
+        "A261950.absoluteWin",
+        "A261950.birth_rule",
+        "A261950.born",
+        "A261950.event_rule",
+        "A261950.events"
+      ]
+    },
+    {
+      "id": "A261950.instDecidableCountKeyValid",
+      "kind": "def",
+      "statement": "(b : A261950.CountKey) → Decidable (A261950.countKeyValid b)",
+      "deps": [
+        "A261950.CountKey",
+        "A261950.CountKey.sector",
+        "A261950.CountKey.uc",
+        "A261950.CountKey.vc",
+        "A261950.countKeyValid"
+      ]
+    },
+    {
+      "id": "A261950.instDecidableEqCountKey",
+      "kind": "def",
+      "statement": "DecidableEq A261950.CountKey",
+      "deps": [
+        "A261950.CountKey",
+        "A261950.instDecidableEqCountKey.decEq"
+      ]
+    },
+    {
+      "id": "A261950.instDecidableEqCountKey.decEq",
+      "kind": "def",
+      "statement": "(x x_1 : A261950.CountKey) → Decidable (x = x_1)",
+      "deps": [
+        "A261950.CountKey",
+        "A261950.CountKey.mk"
+      ]
+    },
+    {
+      "id": "A261950.instDecidableRelevant",
+      "kind": "def",
+      "statement": "(i j : ℤ) → Decidable (A261950.relevant i j)",
+      "deps": [
+        "A261950.relevant",
+        "A261950.smallPair"
+      ]
+    },
+    {
+      "id": "A261950.instFintypeCountKey",
+      "kind": "def",
+      "statement": "Fintype A261950.CountKey",
+      "deps": [
+        "A261950.CountKey",
+        "A261950.CountKey.proxyTypeEquiv"
+      ]
+    },
+    {
+      "id": "A261950.keyOffsets",
+      "kind": "def",
+      "statement": "A261950.CountKey → ℕ → ℕ → ℕ × ℕ",
+      "deps": [
+        "A261950.CountKey",
+        "A261950.CountKey.uc",
+        "A261950.CountKey.vc",
+        "A261950.keyStart",
+        "A261950.sliceOffsets"
+      ]
+    },
+    {
+      "id": "A261950.keySlices",
+      "kind": "def",
+      "statement": "A261950.CountKey → ℕ → ℕ",
+      "deps": [
+        "A261950.CountKey",
+        "A261950.CountKey.uc",
+        "A261950.CountKey.vc",
+        "A261950.countSlices",
+        "A261950.keyStart"
+      ]
+    },
+    {
+      "id": "A261950.keyStart",
+      "kind": "def",
+      "statement": "A261950.CountKey → Option ℤ",
+      "deps": [
+        "A261950.CountKey",
+        "A261950.born",
+        "A261950.countKeyValid",
+        "A261950.instDecidableCountKeyValid",
+        "A261950.triangleAt"
+      ]
+    },
+    {
+      "id": "A261950.list_shift",
+      "kind": "theorem",
+      "statement": "∀ (l : List (Option ℤ)) (k d : ℤ), some k ∈ List.map (Option.map fun x => x + d) l ↔ some (k - d) ∈ l",
+      "deps": [
+        "A261950.some_shift"
+      ]
+    },
+    {
+      "id": "A261950.meet",
+      "kind": "def",
+      "statement": "OMA.S_oeis_a261950.Tri → OMA.S_oeis_a261950.Tri → Bool",
+      "deps": []
+    },
+    {
+      "id": "A261950.mem_succ_gen",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (t : OMA.S_oeis_a261950.Tri),\n  t ∈ (OMA.S_oeis_a261950.state (n + 1)).1 ↔\n    (∃ s ∈ (OMA.S_oeis_a261950.state n).1,\n        t ∈ (if n % 2 = 0 then OMA.S_oeis_a261950.expandSV else OMA.S_oeis_a261950.expandVV) s) ∧\n      ∀ s ∈ (OMA.S_oeis_a261950.state n).2, ¬OMA.S_oeis_a261950.overlaps t s",
+      "deps": []
+    },
+    {
+      "id": "A261950.mem_succ_occ",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (t : OMA.S_oeis_a261950.Tri),\n  t ∈ (OMA.S_oeis_a261950.state (n + 1)).2 ↔\n    t ∈ (OMA.S_oeis_a261950.state n).2 ∨ t ∈ (OMA.S_oeis_a261950.state (n + 1)).1",
+      "deps": []
+    },
+    {
+      "id": "A261950.nearWindow",
+      "kind": "def",
+      "statement": "ℤ → ℤ → ℤ → ℤ → A261950.Window",
+      "deps": [
+        "A261950.Window",
+        "A261950.cap",
+        "A261950.rad",
+        "A261950.tile"
+      ]
+    },
+    {
+      "id": "A261950.overlaps_iff_meet",
+      "kind": "theorem",
+      "statement": "∀ (t s : OMA.S_oeis_a261950.Tri), OMA.S_oeis_a261950.overlaps t s ↔ A261950.meet t s = true",
+      "deps": [
+        "A261950.meet"
+      ]
+    },
+    {
+      "id": "A261950.packCount",
+      "kind": "def",
+      "statement": "A261950.CountKey → Fin 6174",
+      "deps": [
+        "A261950.CountKey",
+        "A261950.CountKey.face",
+        "A261950.CountKey.rx",
+        "A261950.CountKey.ry",
+        "A261950.CountKey.sector",
+        "A261950.CountKey.uc",
+        "A261950.CountKey.vc"
+      ]
+    },
+    {
+      "id": "A261950.pick_spec",
+      "kind": "theorem",
+      "statement": "∀ (b : A261950.CountKey) (n k : ℕ),\n  k < A261950.keySlices b n →\n    have t := A261950.trianglePick b n k;\n    A261950.born t = some ↑n ∧\n      (A261950.triangleCode t).1 = b ∧ A261950.sliceRank b.uc b.vc (A261950.triangleCode t).2.1 = k",
+      "deps": [
+        "A261950.CountKey",
+        "A261950.CountKey.uc",
+        "A261950.CountKey.vc",
+        "A261950.born",
+        "A261950.born_at",
+        "A261950.countKeyValid",
+        "A261950.countSlices",
+        "A261950.extrasValid",
+        "A261950.instDecidableCountKeyValid",
+        "A261950.keyOffsets",
+        "A261950.keySlices",
+        "A261950.keyStart",
+        "A261950.sliceOffsets",
+        "A261950.sliceRank",
+        "A261950.slice_decode",
+        "A261950.triangleAt",
+        "A261950.triangleCode",
+        "A261950.trianglePick",
+        "A261950.triangle_code_at"
+      ]
+    },
+    {
+      "id": "A261950.pick_surj",
+      "kind": "theorem",
+      "statement": "∀ (t : OMA.S_oeis_a261950.Tri) (n : ℕ), A261950.born t = some ↑n → ∃ b k, A261950.trianglePick b n ↑k = t",
+      "deps": [
+        "A261950.CountKey",
+        "A261950.CountKey.uc",
+        "A261950.CountKey.vc",
+        "A261950.born",
+        "A261950.born_at",
+        "A261950.countKeyValid",
+        "A261950.countSlices",
+        "A261950.extrasValid",
+        "A261950.instDecidableCountKeyValid",
+        "A261950.keyOffsets",
+        "A261950.keySlices",
+        "A261950.keyStart",
+        "A261950.sliceOffsets",
+        "A261950.sliceRank",
+        "A261950.slice_encode",
+        "A261950.triangleAt",
+        "A261950.triangleCode",
+        "A261950.trianglePick",
+        "A261950.triangle_recovered"
+      ]
+    },
+    {
+      "id": "A261950.point",
+      "kind": "def",
+      "statement": "ℤ → ℤ → Bool → Fin 9 → Fin 9 → OMA.S_oeis_a261950.Tri",
+      "deps": []
+    },
+    {
+      "id": "A261950.profileSlope",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "A261950.tagRows",
+        "A261950.tagSlope"
+      ]
+    },
+    {
+      "id": "A261950.profileTotal",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "A261950.rowValue",
+        "A261950.tagRows",
+        "A261950.tagWeight"
+      ]
+    },
+    {
+      "id": "A261950.rad",
+      "kind": "def",
+      "statement": "ℤ → ℤ → ℤ",
+      "deps": []
+    },
+    {
+      "id": "A261950.recurrence_of_counts",
+      "kind": "theorem",
+      "statement": "(∀ (k : ℕ), OMA.S_oeis_a261950.a (4 * k + 1) = 15 * k + 3) →\n  (∀ (k : ℕ), OMA.S_oeis_a261950.a (4 * k + 2) = 36 * k + 9) →\n    (∀ (k : ℕ), OMA.S_oeis_a261950.a (4 * k + 3) = 15 * k + 12) →\n      (∀ (k : ℕ), OMA.S_oeis_a261950.a (4 * k + 4) = 36 * k + 30) →\n        ∀ (n : ℕ),\n          6 < n →\n            ↑(OMA.S_oeis_a261950.a n) =\n              ↑(OMA.S_oeis_a261950.a (n - 2)) + ↑(OMA.S_oeis_a261950.a (n - 4)) - ↑(OMA.S_oeis_a261950.a (n - 6))",
+      "deps": []
+    },
+    {
+      "id": "A261950.relevant",
+      "kind": "def",
+      "statement": "ℤ → ℤ → Prop",
+      "deps": [
+        "A261950.smallPair"
+      ]
+    },
+    {
+      "id": "A261950.representatives",
+      "kind": "theorem",
+      "statement": "∀ (i j : ℤ),\n  ∃ I J,\n    -8 ≤ I ∧\n      I ≤ 8 ∧\n        -8 ≤ J ∧ J ≤ 8 ∧ A261950.relevant I J ∧ A261950.close i I ∧ A261950.close j J ∧ A261950.close (-i - j) (-I - J)",
+      "deps": [
+        "A261950.close",
+        "A261950.close_pair",
+        "A261950.close_small",
+        "A261950.relevant",
+        "A261950.smallPair"
+      ]
+    },
+    {
+      "id": "A261950.residueSeven",
+      "kind": "def",
+      "statement": "ℤ → Fin 7",
+      "deps": []
+    },
+    {
+      "id": "A261950.results_of_test",
+      "kind": "theorem",
+      "statement": "∀ (v : Option ℤ) (ts : List ℤ) (d : ℤ),\n  ((ts.all fun k => v == some k) && Option.all (fun k => ts.contains k && decide (0 ≤ k + d)) v) = true →\n    (∀ (k : ℤ), v = some k ↔ k ∈ ts) ∧ ∀ (k : ℤ), v = some k → 0 ≤ k + d",
+      "deps": []
+    },
+    {
+      "id": "A261950.row0",
+      "kind": "theorem",
+      "statement": "A261950.testRow (0 - 8) = true",
+      "deps": [
+        "A261950.testRow"
+      ]
+    },
+    {
+      "id": "A261950.row1",
+      "kind": "theorem",
+      "statement": "A261950.testRow (1 - 8) = true",
+      "deps": [
+        "A261950.testRow"
+      ]
+    },
+    {
+      "id": "A261950.row10",
+      "kind": "theorem",
+      "statement": "A261950.testRow (10 - 8) = true",
+      "deps": [
+        "A261950.testRow"
+      ]
+    },
+    {
+      "id": "A261950.row11",
+      "kind": "theorem",
+      "statement": "A261950.testRow (11 - 8) = true",
+      "deps": [
+        "A261950.testRow"
+      ]
+    },
+    {
+      "id": "A261950.row12",
+      "kind": "theorem",
+      "statement": "A261950.testRow (12 - 8) = true",
+      "deps": [
+        "A261950.testRow"
+      ]
+    },
+    {
+      "id": "A261950.row13",
+      "kind": "theorem",
+      "statement": "A261950.testRow (13 - 8) = true",
+      "deps": [
+        "A261950.testRow"
+      ]
+    },
+    {
+      "id": "A261950.row14",
+      "kind": "theorem",
+      "statement": "A261950.testRow (14 - 8) = true",
+      "deps": [
+        "A261950.testRow"
+      ]
+    },
+    {
+      "id": "A261950.row15",
+      "kind": "theorem",
+      "statement": "A261950.testRow (15 - 8) = true",
+      "deps": [
+        "A261950.testRow"
+      ]
+    },
+    {
+      "id": "A261950.row16",
+      "kind": "theorem",
+      "statement": "A261950.testRow (16 - 8) = true",
+      "deps": [
+        "A261950.testRow"
+      ]
+    },
+    {
+      "id": "A261950.row2",
+      "kind": "theorem",
+      "statement": "A261950.testRow (2 - 8) = true",
+      "deps": [
+        "A261950.testRow"
+      ]
+    },
+    {
+      "id": "A261950.row3",
+      "kind": "theorem",
+      "statement": "A261950.testRow (3 - 8) = true",
+      "deps": [
+        "A261950.testRow"
+      ]
+    },
+    {
+      "id": "A261950.row4",
+      "kind": "theorem",
+      "statement": "A261950.testRow (4 - 8) = true",
+      "deps": [
+        "A261950.testRow"
+      ]
+    },
+    {
+      "id": "A261950.row5",
+      "kind": "theorem",
+      "statement": "A261950.testRow (5 - 8) = true",
+      "deps": [
+        "A261950.testRow"
+      ]
+    },
+    {
+      "id": "A261950.row6",
+      "kind": "theorem",
+      "statement": "A261950.testRow (6 - 8) = true",
+      "deps": [
+        "A261950.testRow"
+      ]
+    },
+    {
+      "id": "A261950.row7",
+      "kind": "theorem",
+      "statement": "A261950.testRow (7 - 8) = true",
+      "deps": [
+        "A261950.testRow"
+      ]
+    },
+    {
+      "id": "A261950.row8",
+      "kind": "theorem",
+      "statement": "A261950.testRow (8 - 8) = true",
+      "deps": [
+        "A261950.testRow"
+      ]
+    },
+    {
+      "id": "A261950.row9",
+      "kind": "theorem",
+      "statement": "A261950.testRow (9 - 8) = true",
+      "deps": [
+        "A261950.testRow"
+      ]
+    },
+    {
+      "id": "A261950.rowValue",
+      "kind": "def",
+      "statement": "(ℤ → ℕ) → List (ℤ × ℕ) → ℕ",
+      "deps": []
+    },
+    {
+      "id": "A261950.rows_checked",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 17), A261950.testRow (↑↑i - 8) = true",
+      "deps": [
+        "A261950.row0",
+        "A261950.row1",
+        "A261950.row10",
+        "A261950.row11",
+        "A261950.row12",
+        "A261950.row13",
+        "A261950.row14",
+        "A261950.row15",
+        "A261950.row16",
+        "A261950.row2",
+        "A261950.row3",
+        "A261950.row4",
+        "A261950.row5",
+        "A261950.row6",
+        "A261950.row7",
+        "A261950.row8",
+        "A261950.row9",
+        "A261950.testRow"
+      ]
+    },
+    {
+      "id": "A261950.same_window",
+      "kind": "theorem",
+      "statement": "∀ {i j I J r s : ℤ},\n  A261950.close i I →\n    A261950.close j J →\n      A261950.close (-i - j) (-I - J) →\n        0 ≤ r ∧ r < 7 → 0 ≤ s ∧ s < 7 → A261950.nearWindow i j r s = A261950.nearWindow I J r s",
+      "deps": [
+        "A261950.Window",
+        "A261950.cap",
+        "A261950.close",
+        "A261950.close_shift",
+        "A261950.nearWindow",
+        "A261950.rad",
+        "A261950.tile"
+      ]
+    },
+    {
+      "id": "A261950.sectorCoords",
+      "kind": "def",
+      "statement": "Fin 7 → ℕ → ℕ → ℤ × ℤ",
+      "deps": []
+    },
+    {
+      "id": "A261950.sectorFrom",
+      "kind": "def",
+      "statement": "ℤ → ℤ → Fin 7 × ℕ × ℕ",
+      "deps": []
+    },
+    {
+      "id": "A261950.sector_from_to",
+      "kind": "theorem",
+      "statement": "∀ (d : Fin 7) (u v : ℕ),\n  (d = 6 → u = 0 ∧ v = 0) →\n    have z := A261950.sectorCoords d u v;\n    A261950.sectorFrom z.1 z.2 = (d, u, v)",
+      "deps": [
+        "A261950.sectorCoords",
+        "A261950.sectorFrom"
+      ]
+    },
+    {
+      "id": "A261950.sector_growth",
+      "kind": "theorem",
+      "statement": "∀ (d : Fin 7) (i j : Fin 3) (u v : ℕ),\n  (i ≠ 2 → u = 0) ∧ (j ≠ 2 → v = 0) →\n    (d = 6 → u = 0 ∧ v = 0) →\n      have b := A261950.sectorCoords d ↑i ↑j;\n      have t := A261950.sectorCoords d (↑i + u) (↑j + v);\n      A261950.cap t.1 = A261950.cap b.1 ∧\n        A261950.cap t.2 = A261950.cap b.2 ∧\n          A261950.cap (-t.1 - t.2) = A261950.cap (-b.1 - b.2) ∧ A261950.rad t.1 t.2 = A261950.rad b.1 b.2 + ↑u + ↑v",
+      "deps": [
+        "A261950.cap",
+        "A261950.rad",
+        "A261950.sectorCoords"
+      ]
+    },
+    {
+      "id": "A261950.sector_to_from",
+      "kind": "theorem",
+      "statement": "∀ (x y : ℤ),\n  have s := A261950.sectorFrom x y;\n  A261950.sectorCoords s.1 s.2.1 s.2.2 = (x, y) ∧ (s.1 = 6 → s.2 = (0, 0))",
+      "deps": [
+        "A261950.sectorCoords",
+        "A261950.sectorFrom"
+      ]
+    },
+    {
+      "id": "A261950.seed",
+      "kind": "def",
+      "statement": "ℤ → ℤ → ℤ → ℤ → Bool → Bool",
+      "deps": []
+    },
+    {
+      "id": "A261950.series_of_recurrence",
+      "kind": "theorem",
+      "statement": "∀ (u : ℕ → ℤ),\n  (∀ (n : ℕ), 6 < n → u n = u (n - 2) + u (n - 4) - u (n - 6)) →\n    u 0 = 1 →\n      u 1 = 3 →\n        u 2 = 9 →\n          u 3 = 12 →\n            u 4 = 30 →\n              u 5 = 18 →\n                u 6 = 45 →\n                  PowerSeries.mk u * ((PowerSeries.X - 1) ^ 2 * (PowerSeries.X + 1) ^ 2 * (PowerSeries.X ^ 2 + 1)) =\n                    7 * PowerSeries.X ^ 6 + 3 * PowerSeries.X ^ 5 + 20 * PowerSeries.X ^ 4 + 9 * PowerSeries.X ^ 3 +\n                          8 * PowerSeries.X ^ 2 +\n                        3 * PowerSeries.X +\n                      1",
+      "deps": [
+        "A261950.coeff_succ_const",
+        "A261950.coeff_zero_const",
+        "A261950.coeff_zero_shift"
+      ]
+    },
+    {
+      "id": "A261950.site_test",
+      "kind": "theorem",
+      "statement": "∀ {i j r s : ℤ}, 0 ≤ r ∧ r < 7 → 0 ≤ s ∧ s < 7 → ∀ (p : Bool), A261950.testSite i j r s p = true",
+      "deps": [
+        "A261950.Window",
+        "A261950.bounded_test",
+        "A261950.cap",
+        "A261950.close",
+        "A261950.close_shift",
+        "A261950.close_zero",
+        "A261950.events",
+        "A261950.nearWindow",
+        "A261950.rad",
+        "A261950.relevant",
+        "A261950.representatives",
+        "A261950.same_window",
+        "A261950.seed",
+        "A261950.testSite"
+      ]
+    },
+    {
+      "id": "A261950.sliceOffsets",
+      "kind": "def",
+      "statement": "Fin 3 → Fin 3 → ℤ → ℕ → ℕ × ℕ",
+      "deps": []
+    },
+    {
+      "id": "A261950.sliceRank",
+      "kind": "def",
+      "statement": "Fin 3 → Fin 3 → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "A261950.slice_decode",
+      "kind": "theorem",
+      "statement": "∀ (i j : Fin 3) (d : ℤ),\n  ∀ k < A261950.countSlices i j d,\n    have e := A261950.sliceOffsets i j d k;\n    (i ≠ 2 → e.1 = 0) ∧ (j ≠ 2 → e.2 = 0) ∧ d = 4 * (↑e.1 + ↑e.2) ∧ A261950.sliceRank i j e.1 = k",
+      "deps": [
+        "A261950.countSlices",
+        "A261950.sliceOffsets",
+        "A261950.sliceRank"
+      ]
+    },
+    {
+      "id": "A261950.slice_encode",
+      "kind": "theorem",
+      "statement": "∀ (i j : Fin 3) (u v : ℕ) (d : ℤ),\n  (i ≠ 2 → u = 0) ∧ (j ≠ 2 → v = 0) →\n    d = 4 * (↑u + ↑v) →\n      A261950.sliceRank i j u < A261950.countSlices i j d ∧\n        A261950.sliceOffsets i j d (A261950.sliceRank i j u) = (u, v)",
+      "deps": [
+        "A261950.countSlices",
+        "A261950.sliceOffsets",
+        "A261950.sliceRank"
+      ]
+    },
+    {
+      "id": "A261950.smallPair",
+      "kind": "def",
+      "statement": "ℤ → ℤ → Prop",
+      "deps": []
+    },
+    {
+      "id": "A261950.some_shift",
+      "kind": "theorem",
+      "statement": "∀ (v : Option ℤ) (k d : ℤ), Option.map (fun x => x + d) v = some k ↔ v = some (k - d)",
+      "deps": []
+    },
+    {
+      "id": "A261950.state_birth",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  (∀ (t : OMA.S_oeis_a261950.Tri), t ∈ (OMA.S_oeis_a261950.state n).1 ↔ A261950.born t = some ↑n) ∧\n    ∀ (t : OMA.S_oeis_a261950.Tri), t ∈ (OMA.S_oeis_a261950.state n).2 ↔ ∃ k, A261950.born t = some k ∧ k ≤ ↑n",
+      "deps": [
+        "A261950.absoluteWin",
+        "A261950.birth_rule",
+        "A261950.born",
+        "A261950.event_rule",
+        "A261950.events",
+        "A261950.initial_birth",
+        "A261950.mem_succ_gen",
+        "A261950.mem_succ_occ"
+      ]
+    },
+    {
+      "id": "A261950.sum_on_list",
+      "kind": "theorem",
+      "statement": "∀ (g : ℕ → ℕ) (k : ℕ), ∑ i, g ↑i = (List.map g (List.range k)).sum",
+      "deps": []
+    },
+    {
+      "id": "A261950.svParents",
+      "kind": "def",
+      "statement": "{α : Type} → (Bool → Fin 9 → Fin 9 → α) → Bool → List α",
+      "deps": []
+    },
+    {
+      "id": "A261950.sv_map",
+      "kind": "theorem",
+      "statement": "∀ (t : OMA.S_oeis_a261950.Tri),\n  A261950.svParents (A261950.absoluteWin t.x t.y) t.up =\n    List.map A261950.born (A261950.svParents (A261950.point t.x t.y) t.up)",
+      "deps": [
+        "A261950.absoluteWin",
+        "A261950.born",
+        "A261950.point",
+        "A261950.svParents"
+      ]
+    },
+    {
+      "id": "A261950.sv_point",
+      "kind": "theorem",
+      "statement": "∀ (t s : OMA.S_oeis_a261950.Tri), s ∈ A261950.svParents (A261950.point t.x t.y) t.up ↔ t ∈ OMA.S_oeis_a261950.expandSV s",
+      "deps": [
+        "A261950.point",
+        "A261950.svParents"
+      ]
+    },
+    {
+      "id": "A261950.sv_translate",
+      "kind": "theorem",
+      "statement": "∀ (w : A261950.Window) (d : ℤ) (p : Bool),\n  A261950.svParents (A261950.translate w d) p = List.map (Option.map fun x => x + d) (A261950.svParents w p)",
+      "deps": [
+        "A261950.Window",
+        "A261950.svParents",
+        "A261950.translate"
+      ]
+    },
+    {
+      "id": "A261950.tagList",
+      "kind": "def",
+      "statement": "List ℤ",
+      "deps": [
+        "A261950.birthTag",
+        "A261950.unpackCount"
+      ]
+    },
+    {
+      "id": "A261950.tagRows",
+      "kind": "def",
+      "statement": "List (ℤ × ℕ)",
+      "deps": []
+    },
+    {
+      "id": "A261950.tagSlope",
+      "kind": "def",
+      "statement": "ℕ → ℤ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "A261950.tagWeight",
+      "kind": "def",
+      "statement": "ℕ → ℤ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "A261950.tag_weight_eq",
+      "kind": "theorem",
+      "statement": "∀ (b : A261950.CountKey) (n : ℕ), A261950.keySlices b n = A261950.tagWeight n (A261950.birthTag b)",
+      "deps": [
+        "A261950.CountKey",
+        "A261950.CountKey.uc",
+        "A261950.CountKey.vc",
+        "A261950.birthTag",
+        "A261950.countSlices",
+        "A261950.keySlices",
+        "A261950.keyStart",
+        "A261950.tagWeight"
+      ]
+    },
+    {
+      "id": "A261950.tallyBirthRows",
+      "kind": "def",
+      "statement": "List ℤ → List (ℤ × ℕ) → List (ℤ × ℕ)",
+      "deps": [
+        "A261950.addBirthRow"
+      ]
+    },
+    {
+      "id": "A261950.tally_rows_value",
+      "kind": "theorem",
+      "statement": "∀ (f : ℤ → ℕ) (ls : List ℤ) (rs : List (ℤ × ℕ)),\n  A261950.rowValue f (A261950.tallyBirthRows ls rs) = (List.map f ls).sum + A261950.rowValue f rs",
+      "deps": [
+        "A261950.addBirthRow",
+        "A261950.add_row_value",
+        "A261950.rowValue",
+        "A261950.tallyBirthRows"
+      ]
+    },
+    {
+      "id": "A261950.tally_tag_rows",
+      "kind": "theorem",
+      "statement": "A261950.tallyBirthRows A261950.tagList [] = A261950.tagRows",
+      "deps": [
+        "A261950.tagList",
+        "A261950.tagRows",
+        "A261950.tallyBirthRows"
+      ]
+    },
+    {
+      "id": "A261950.testBlock",
+      "kind": "def",
+      "statement": "ℤ → ℤ → Bool",
+      "deps": [
+        "A261950.testSite"
+      ]
+    },
+    {
+      "id": "A261950.testRow",
+      "kind": "def",
+      "statement": "ℤ → Bool",
+      "deps": [
+        "A261950.instDecidableRelevant",
+        "A261950.relevant",
+        "A261950.testBlock"
+      ]
+    },
+    {
+      "id": "A261950.testSite",
+      "kind": "def",
+      "statement": "ℤ → ℤ → ℤ → ℤ → Bool → Bool",
+      "deps": [
+        "A261950.Window",
+        "A261950.events",
+        "A261950.nearWindow",
+        "A261950.rad",
+        "A261950.seed"
+      ]
+    },
+    {
+      "id": "A261950.tile",
+      "kind": "def",
+      "statement": "ℤ → ℤ → ℤ → Bool → ℤ → ℤ → Option ℤ",
+      "deps": []
+    },
+    {
+      "id": "A261950.total_formulas",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ),\n  A261950.profileTotal (4 * m + 1) = 15 * m + 3 ∧\n    A261950.profileTotal (4 * m + 2) = 36 * m + 9 ∧\n      A261950.profileTotal (4 * m + 3) = 15 * m + 12 ∧ A261950.profileTotal (4 * m + 4) = 36 * m + 30",
+      "deps": [
+        "A261950.profileSlope",
+        "A261950.profileTotal",
+        "A261950.total_step"
+      ]
+    },
+    {
+      "id": "A261950.total_of_birth",
+      "kind": "theorem",
+      "statement": "(∀ (n : ℕ) (t : OMA.S_oeis_a261950.Tri), t ∈ (OMA.S_oeis_a261950.state n).1 ↔ A261950.born t = some ↑n) →\n  ∀ (n : ℕ), OMA.S_oeis_a261950.a n = A261950.profileTotal n",
+      "deps": [
+        "A261950.CountKey",
+        "A261950.born",
+        "A261950.count_as_list",
+        "A261950.generation_card_of_birth",
+        "A261950.instFintypeCountKey",
+        "A261950.keySlices",
+        "A261950.profileTotal",
+        "A261950.rowValue",
+        "A261950.tagList",
+        "A261950.tagRows",
+        "A261950.tagWeight",
+        "A261950.tallyBirthRows",
+        "A261950.tally_rows_value",
+        "A261950.tally_tag_rows"
+      ]
+    },
+    {
+      "id": "A261950.total_step",
+      "kind": "theorem",
+      "statement": "∀ (m r : ℕ),\n  28 < 4 * m + r → A261950.profileTotal (4 * (m + 1) + r) = A261950.profileTotal (4 * m + r) + A261950.profileSlope r",
+      "deps": [
+        "A261950.profileSlope",
+        "A261950.profileTotal",
+        "A261950.tagRows",
+        "A261950.tagSlope",
+        "A261950.tagWeight",
+        "A261950.weight_step"
+      ]
+    },
+    {
+      "id": "A261950.translate",
+      "kind": "def",
+      "statement": "A261950.Window → ℤ → A261950.Window",
+      "deps": [
+        "A261950.Window"
+      ]
+    },
+    {
+      "id": "A261950.triangleAt",
+      "kind": "def",
+      "statement": "A261950.CountKey → ℕ → ℕ → OMA.S_oeis_a261950.Tri",
+      "deps": [
+        "A261950.CountKey",
+        "A261950.CountKey.face",
+        "A261950.CountKey.rx",
+        "A261950.CountKey.ry",
+        "A261950.CountKey.sector",
+        "A261950.CountKey.uc",
+        "A261950.CountKey.vc",
+        "A261950.sectorCoords"
+      ]
+    },
+    {
+      "id": "A261950.triangleCode",
+      "kind": "def",
+      "statement": "OMA.S_oeis_a261950.Tri → A261950.CountKey × ℕ × ℕ",
+      "deps": [
+        "A261950.CountKey",
+        "A261950.CountKey.mk",
+        "A261950.chopAxis",
+        "A261950.residueSeven",
+        "A261950.sectorFrom"
+      ]
+    },
+    {
+      "id": "A261950.trianglePick",
+      "kind": "def",
+      "statement": "A261950.CountKey → ℕ → ℕ → OMA.S_oeis_a261950.Tri",
+      "deps": [
+        "A261950.CountKey",
+        "A261950.keyOffsets",
+        "A261950.triangleAt"
+      ]
+    },
+    {
+      "id": "A261950.triangle_code_at",
+      "kind": "theorem",
+      "statement": "∀ (b : A261950.CountKey) (u v : ℕ),\n  A261950.countKeyValid b → A261950.extrasValid b u v → A261950.triangleCode (A261950.triangleAt b u v) = (b, u, v)",
+      "deps": [
+        "A261950.CountKey",
+        "A261950.CountKey.mk",
+        "A261950.CountKey.uc",
+        "A261950.CountKey.vc",
+        "A261950.chopAxis",
+        "A261950.countKeyValid",
+        "A261950.extrasValid",
+        "A261950.residueSeven",
+        "A261950.sectorCoords",
+        "A261950.sectorFrom",
+        "A261950.sector_from_to",
+        "A261950.triangleAt",
+        "A261950.triangleCode"
+      ]
+    },
+    {
+      "id": "A261950.triangle_recovered",
+      "kind": "theorem",
+      "statement": "∀ (t : OMA.S_oeis_a261950.Tri),\n  have c := A261950.triangleCode t;\n  A261950.triangleAt c.1 c.2.1 c.2.2 = t ∧ A261950.countKeyValid c.1 ∧ A261950.extrasValid c.1 c.2.1 c.2.2",
+      "deps": [
+        "A261950.CountKey",
+        "A261950.countKeyValid",
+        "A261950.extrasValid",
+        "A261950.sectorCoords",
+        "A261950.sectorFrom",
+        "A261950.sector_to_from",
+        "A261950.triangleAt",
+        "A261950.triangleCode"
+      ]
+    },
+    {
+      "id": "A261950.unpackCount",
+      "kind": "def",
+      "statement": "ℕ → A261950.CountKey",
+      "deps": [
+        "A261950.CountKey",
+        "A261950.CountKey.mk"
+      ]
+    },
+    {
+      "id": "A261950.vvParents",
+      "kind": "def",
+      "statement": "{α : Type} → (Bool → Fin 9 → Fin 9 → α) → Bool → List α",
+      "deps": []
+    },
+    {
+      "id": "A261950.vv_map",
+      "kind": "theorem",
+      "statement": "∀ (t : OMA.S_oeis_a261950.Tri),\n  A261950.vvParents (A261950.absoluteWin t.x t.y) t.up =\n    List.map A261950.born (A261950.vvParents (A261950.point t.x t.y) t.up)",
+      "deps": [
+        "A261950.absoluteWin",
+        "A261950.born",
+        "A261950.point",
+        "A261950.vvParents"
+      ]
+    },
+    {
+      "id": "A261950.vv_point",
+      "kind": "theorem",
+      "statement": "∀ (t s : OMA.S_oeis_a261950.Tri), s ∈ A261950.vvParents (A261950.point t.x t.y) t.up ↔ t ∈ OMA.S_oeis_a261950.expandVV s",
+      "deps": [
+        "A261950.point",
+        "A261950.vvParents"
+      ]
+    },
+    {
+      "id": "A261950.vv_translate",
+      "kind": "theorem",
+      "statement": "∀ (w : A261950.Window) (d : ℤ) (p : Bool),\n  A261950.vvParents (A261950.translate w d) p = List.map (Option.map fun x => x + d) (A261950.vvParents w p)",
+      "deps": [
+        "A261950.Window",
+        "A261950.translate",
+        "A261950.vvParents"
+      ]
+    },
+    {
+      "id": "A261950.weight_step",
+      "kind": "theorem",
+      "statement": "∀ (m r : ℕ),\n  ∀ c ≤ 115,\n    28 < 4 * m + r → A261950.tagWeight (4 * (m + 1) + r) c = A261950.tagWeight (4 * m + r) c + A261950.tagSlope r c",
+      "deps": [
+        "A261950.tagSlope",
+        "A261950.tagWeight"
+      ]
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "(∀ (n : ℕ),\n    6 < n →\n      ↑(OMA.S_oeis_a261950.a n) =\n        ↑(OMA.S_oeis_a261950.a (n - 2)) + ↑(OMA.S_oeis_a261950.a (n - 4)) - ↑(OMA.S_oeis_a261950.a (n - 6))) ∧\n  (PowerSeries.mk fun n => ↑(OMA.S_oeis_a261950.a n)) *\n      ((PowerSeries.X - 1) ^ 2 * (PowerSeries.X + 1) ^ 2 * (PowerSeries.X ^ 2 + 1)) =\n    7 * PowerSeries.X ^ 6 + 3 * PowerSeries.X ^ 5 + 20 * PowerSeries.X ^ 4 + 9 * PowerSeries.X ^ 3 +\n          8 * PowerSeries.X ^ 2 +\n        3 * PowerSeries.X +\n      1",
+      "deps": [
+        "A261950.born",
+        "A261950.conclusions_of_birth",
+        "A261950.state_birth"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCommGroup.toAddCancelCommMonoid",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommGroupWithOne.toAddGroupWithOne",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.toOrderedSub",
+    "AddGroup.toSubNegMonoid",
+    "AddGroup.toSubtractionMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddGroupWithOne.toIntCast",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoidWithOne",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "BEq",
+    "BEq.beq",
+    "BEq.rfl",
+    "Bool",
+    "Bool.and",
+    "Bool.and_eq_true",
+    "Bool.casesOn",
+    "Bool.decide_and",
+    "Bool.eq_iff_iff",
+    "Bool.false",
+    "Bool.false_eq_true",
+    "Bool.fintype",
+    "Bool.instTransOrd",
+    "Bool.linearOrder",
+    "Bool.not",
+    "Bool.not_true",
+    "Bool.true",
+    "Bool.true_eq_false",
+    "CharP.cast_eq_zero",
+    "CharP.ofCharZero",
+    "Classical.propDecidable",
+    "CommMonoid.toMonoid",
+    "CommMonoidWithZero.toMonoidWithZero",
+    "CommRing.toCommSemiring",
+    "CommRing.toNonAssocCommRing",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemiring.toCommMonoidWithZero",
+    "CommSemiring.toSemiring",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "DFunLike.coe",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.casesOn",
+    "Decidable.decide",
+    "Decidable.decide.congr_simp",
+    "Decidable.iff_iff_and_or_not_and_not",
+    "Decidable.isFalse",
+    "Decidable.isTrue",
+    "Decidable.not_or_of_imp",
+    "Decidable.of_not_not",
+    "DecidableEq",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DistribMulActionSemiHomClass.toAddMonoidHomClass",
+    "DivInvMonoid.toDiv",
+    "DivInvOneMonoid.toInvOneClass",
+    "DivisionMonoid.toDivInvOneMonoid",
+    "DivisionRing.toDivInvMonoid",
+    "DivisionRing.toDivisionSemiring",
+    "DivisionRing.toRatCast",
+    "DivisionRing.toRing",
+    "DivisionSemiring.toGroupWithZero",
+    "DivisionSemiring.toSemiring",
+    "Dvd.dvd",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.casesOn",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.ndrec_symm",
+    "Eq.propIntro",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Equiv",
+    "Equiv.instEquivLike",
+    "Equiv.mk",
+    "Equiv.ofBijective",
+    "Equiv.sum_comp",
+    "EquivBEq.toReflBEq",
+    "EquivLike.toFunLike",
+    "EuclideanDomain.instMod",
+    "EuclideanDomain.mod_eq_zero._simp_1",
+    "EuclideanDomain.toCommRing",
+    "EuclideanDomain.zero_mod",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Field.toDivisionRing",
+    "Field.toSemifield",
+    "Fin",
+    "Fin.castSucc",
+    "Fin.ext",
+    "Fin.ext_iff",
+    "Fin.fintype",
+    "Fin.instCommMonoid",
+    "Fin.instNeZeroHAddNatOfNat_mathlib_1",
+    "Fin.instNonUnitalCommRing",
+    "Fin.instOfNat",
+    "Fin.isEmpty'",
+    "Fin.isLt",
+    "Fin.last",
+    "Fin.mk",
+    "Fin.mk.congr_simp",
+    "Fin.sum_univ_castSucc",
+    "Fin.val",
+    "Fin.val_add_one_le_of_lt",
+    "Fin.val_congr",
+    "Fin.val_eq_zero_iff._simp_1",
+    "Finset",
+    "Finset.Subtype.fintype",
+    "Finset.biUnion",
+    "Finset.card",
+    "Finset.decidableDforallFinset",
+    "Finset.filter",
+    "Finset.instEmptyCollection",
+    "Finset.instInsert",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.instUnion",
+    "Finset.mem_biUnion._simp_1",
+    "Finset.mem_filter._simp_1",
+    "Finset.mem_insert._simp_1",
+    "Finset.mem_singleton",
+    "Finset.mem_singleton._simp_1",
+    "Finset.mem_union",
+    "Finset.sum",
+    "Finset.sum_congr",
+    "Finset.univ",
+    "Finset.univ_eq_empty",
+    "Fintype",
+    "Fintype.card",
+    "Fintype.card_coe",
+    "Fintype.card_congr",
+    "Fintype.card_fin",
+    "Fintype.card_sigma",
+    "Fintype.complete",
+    "Fintype.elems",
+    "Fintype.ofEquiv",
+    "FloorRing.toFloorSemiring",
+    "FloorSemiring.instCharZero",
+    "Function.Bijective",
+    "Function.Injective",
+    "Function.Surjective",
+    "Function.comp",
+    "GT.gt",
+    "GroupWithZero.toDivInvMonoid",
+    "GroupWithZero.toDivisionMonoid",
+    "HAdd.hAdd",
+    "HAppend.hAppend",
+    "HDiv.hDiv",
+    "HEq",
+    "HEq.refl",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSub.hSub",
+    "HasDistribNeg.toInvolutiveNeg",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Insert.insert",
+    "Int",
+    "Int.add_ediv_of_dvd_left",
+    "Int.add_emod",
+    "Int.add_one_le_iff",
+    "Int.add_one_le_of_lt",
+    "Int.cast",
+    "Int.cast_add",
+    "Int.cast_ofNat",
+    "Int.cast_one",
+    "Int.decLe",
+    "Int.decLt",
+    "Int.decidableDvd",
+    "Int.emod_def",
+    "Int.emod_eq_zero_of_dvd",
+    "Int.emod_pos_of_not_dvd",
+    "Int.euclideanDomain",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddCommMonoid",
+    "Int.instAddCommSemigroup",
+    "Int.instAddGroup",
+    "Int.instAddLeftMono",
+    "Int.instAddMonoid",
+    "Int.instCharZero",
+    "Int.instCommRing",
+    "Int.instCommSemiring",
+    "Int.instConditionallyCompleteLinearOrder",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instIsOrderedAddMonoid",
+    "Int.instIsStrictOrderedRing",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instLawfulBEq",
+    "Int.instLinearOrder",
+    "Int.instMax",
+    "Int.instMin",
+    "Int.instMod",
+    "Int.instMul",
+    "Int.instMulDivCancelClass",
+    "Int.instNeZeroOfNatOfNat",
+    "Int.instNegInt",
+    "Int.instNontrivial",
+    "Int.instRing",
+    "Int.instSemigroup",
+    "Int.instSemiring",
+    "Int.instStarOrderedRing",
+    "Int.instStarRing",
+    "Int.instSub",
+    "Int.instSuccAddOrder",
+    "Int.lt_mul_ediv_self_add",
+    "Int.lt_or_gt_of_ne",
+    "Int.max_def",
+    "Int.min_def",
+    "Int.mul_add_emod_self_left",
+    "Int.mul_ediv_self_le",
+    "Int.mul_emod_right",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_emod",
+    "Int.natCast_le_zero._simp_1",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.natCast_pos._simp_1",
+    "Int.negOfNat",
+    "Int.neg_max_neg",
+    "Int.neg_natCast_le_natCast._simp_1",
+    "Int.neg_natCast_le_ofNat._simp_1",
+    "Int.neg_ofNat_le_natCast._simp_1",
+    "Int.ofNat",
+    "Int.ofNat_toNat",
+    "Int.pred_toNat",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg._simp_1",
+    "Int.sub_nonneg_of_le",
+    "Int.sub_pos._simp_1",
+    "Int.toNat",
+    "Int.toNat_eq_max",
+    "Int.toNat_eq_zero._simp_1",
+    "Int.toNat_neg_natCast",
+    "Int.toNat_sub'",
+    "Int.zero_le_neg_iff._simp_1",
+    "Int.zero_lt_neg_iff._simp_1",
+    "Inv.inv",
+    "InvOneClass.toInv",
+    "IsEmpty.forall_iff._simp_1",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsRightCancelAdd.addRightStrictMono_of_addRightMono",
+    "LE.le",
+    "LT.lt",
+    "Lattice.toSemilatticeInf",
+    "Lattice.toSemilatticeSup",
+    "LawfulBEq",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.and_not_of_not_imp",
+    "Lean.Omega.Decidable.and_not_or_not_and_of_not_iff",
+    "Lean.Omega.Decidable.or_not_not_of_not_and",
+    "Lean.Omega.Fin.lt_or_gt_of_ne",
+    "Lean.Omega.Fin.ofNat_val_natCast",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.le_of_not_lt",
+    "Lean.Omega.Int.lt_of_not_le",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.neg_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_min",
+    "Lean.Omega.Int.ofNat_mul_nonneg",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instNeg",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.neg_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.and_not_not_of_not_or",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.ite_disjunction",
+    "Lean.Omega.tidy_sat",
+    "Lean.injEq_helper",
+    "Left.neg_nonpos_iff._simp_1",
+    "LinearMap",
+    "LinearMap.instFunLike",
+    "LinearMap.semilinearMapClass",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "List",
+    "List.Mem",
+    "List.Mem.casesOn",
+    "List.Mem.head",
+    "List.Mem.tail",
+    "List.all",
+    "List.all_eq_true",
+    "List.below",
+    "List.brecOn",
+    "List.casesOn",
+    "List.cons",
+    "List.cons.noConfusion",
+    "List.contains",
+    "List.contains_eq_mem",
+    "List.ctorIdx",
+    "List.decidableBAll",
+    "List.filter",
+    "List.filterMap",
+    "List.filterMap_congr",
+    "List.finRange",
+    "List.instAppend",
+    "List.instDecidableMemOfLawfulBEq",
+    "List.instMembership",
+    "List.map",
+    "List.map_append",
+    "List.map_cons",
+    "List.map_map",
+    "List.map_nil",
+    "List.mem_append",
+    "List.mem_cons._simp_1",
+    "List.mem_filter",
+    "List.mem_filterMap",
+    "List.mem_map",
+    "List.mem_range",
+    "List.nil",
+    "List.not_mem_nil",
+    "List.not_mem_nil._simp_1",
+    "List.range",
+    "List.range_succ",
+    "List.rec",
+    "List.sum",
+    "List.sum_append",
+    "Mathlib.Meta.NormNum.IsInt.neg_to_eq",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNNRat.to_eq",
+    "Mathlib.Meta.NormNum.IsNNRat.to_isNat",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_isNNRat",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne'",
+    "Mathlib.Meta.NormNum.instAtLeastTwo",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_le_true",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isInt_sub",
+    "Mathlib.Meta.NormNum.isNNRat_div",
+    "Mathlib.Meta.NormNum.isNNRat_inv_pos",
+    "Mathlib.Meta.NormNum.isNNRat_mul",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_eq_false",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_intCast",
+    "Mathlib.Meta.NormNum.isNat_le_true",
+    "Mathlib.Meta.NormNum.isNat_lt_false",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_natMod",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Tactic.CancelDenoms.add_subst",
+    "Mathlib.Tactic.CancelDenoms.derive_trans",
+    "Mathlib.Tactic.CancelDenoms.div_subst",
+    "Mathlib.Tactic.CancelDenoms.sub_subst",
+    "Mathlib.Tactic.IntervalCases.of_le_right",
+    "Mathlib.Tactic.IntervalCases.of_lt_right",
+    "Mathlib.Tactic.Linarith.add_lt_of_neg_of_le",
+    "Mathlib.Tactic.Linarith.add_neg",
+    "Mathlib.Tactic.Linarith.eq_of_not_lt_of_not_gt",
+    "Mathlib.Tactic.Linarith.lt_irrefl",
+    "Mathlib.Tactic.Linarith.lt_of_lt_of_eq",
+    "Mathlib.Tactic.Linarith.mul_nonpos",
+    "Mathlib.Tactic.Linarith.sub_neg_of_lt",
+    "Mathlib.Tactic.Linarith.sub_nonpos_of_le",
+    "Mathlib.Tactic.Linarith.zero_lt_one",
+    "Mathlib.Tactic.Qify.intCast_le._simp_1",
+    "Mathlib.Tactic.Qify.intCast_lt._simp_1",
+    "Mathlib.Tactic.Rify.ratCast_le._simp_1",
+    "Mathlib.Tactic.Rify.ratCast_lt._simp_1",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.coeff_one",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_bit0",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_nat",
+    "Mathlib.Tactic.Ring.Common.pow_one",
+    "Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Max.max",
+    "Membership.mem",
+    "Min.min",
+    "Module.toDistribMulAction",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MonoidWithZero.toMulZeroOneClass",
+    "Mul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toZero",
+    "MulZeroClass.zero_mul",
+    "MulZeroOneClass.toMulZeroClass",
+    "MvPowerSeries.instAddCommMonoid",
+    "MvPowerSeries.instAddGroup",
+    "MvPowerSeries.instAddMonoidWithOne",
+    "MvPowerSeries.instCommRing",
+    "MvPowerSeries.instCommSemiring",
+    "MvPowerSeries.instModule",
+    "MvPowerSeries.instMul",
+    "MvPowerSeries.instOne",
+    "MvPowerSeries.instRing",
+    "MvPowerSeries.instSemiring",
+    "NPow.toPow",
+    "Nat",
+    "Nat.Internal.elimOffset",
+    "Nat.add_assoc",
+    "Nat.add_comm",
+    "Nat.add_eq_zero_iff._simp_1",
+    "Nat.add_left_cancel_iff._simp_1",
+    "Nat.add_left_comm",
+    "Nat.add_mul",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_inj._simp_1",
+    "Nat.cast_mul",
+    "Nat.cast_nonneg._simp_1",
+    "Nat.cast_one",
+    "Nat.cast_zero",
+    "Nat.ctorIdx",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.ge_of_not_lt",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAssociativeHAdd",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCanonicallyOrderedAdd",
+    "Nat.instCharZero",
+    "Nat.instCommSemiring",
+    "Nat.instDiv",
+    "Nat.instLawfulIdentityHAddOfNat",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMod",
+    "Nat.instMulOneClass",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instOne",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.le_of_lt",
+    "Nat.le_of_not_lt",
+    "Nat.le_refl",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.mod_succ",
+    "Nat.mod_two_not_eq_one._simp_1",
+    "Nat.mul",
+    "Nat.mul_add",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.succ_ne_self._simp_1",
+    "Nat.zero_le",
+    "Ne",
+    "NeZero",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocCommRing.toNonAssocRing",
+    "NonAssocRing.toAddCommGroupWithOne",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalCommRing.toNonUnitalCommSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalCommSemiring.toNonUnitalSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocRing.toHasDistribNeg",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "NonUnitalNonAssocSemiring.toMulZeroClass",
+    "NonUnitalRingHomClass.toMulHomClass",
+    "NonUnitalSemiring.toSemigroupWithZero",
+    "Not",
+    "Not.intro",
+    "OMA.S_oeis_a261950.Tri",
+    "OMA.S_oeis_a261950.Tri.casesOn",
+    "OMA.S_oeis_a261950.Tri.mk",
+    "OMA.S_oeis_a261950.Tri.mk.injEq",
+    "OMA.S_oeis_a261950.Tri.up",
+    "OMA.S_oeis_a261950.Tri.x",
+    "OMA.S_oeis_a261950.Tri.y",
+    "OMA.S_oeis_a261950.a",
+    "OMA.S_oeis_a261950.expandSV",
+    "OMA.S_oeis_a261950.expandVV",
+    "OMA.S_oeis_a261950.inOpen",
+    "OMA.S_oeis_a261950.inOpen._proof_1",
+    "OMA.S_oeis_a261950.instDecidableEqTri",
+    "OMA.S_oeis_a261950.overlaps",
+    "OMA.S_oeis_a261950.state",
+    "OfNat.ofNat",
+    "OfNat.ofNat_eq_ofNat._simp_1",
+    "OfNat.ofNat_ne_zero._simp_1",
+    "OfNat.one_ne_ofNat._simp_1",
+    "OfNat.zero_ne_ofNat._simp_1",
+    "One.toOfNat1",
+    "Option",
+    "Option.all",
+    "Option.casesOn",
+    "Option.ctorIdx",
+    "Option.getD",
+    "Option.instBEq",
+    "Option.instLawfulBEq",
+    "Option.map",
+    "Option.map_map",
+    "Option.none",
+    "Option.some",
+    "Option.some.injEq",
+    "Option.some.noConfusion",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "Ord.compare",
+    "Order.lt_add_one_iff._simp_1",
+    "PartialOrder.toPreorder",
+    "PowerSeries",
+    "PowerSeries.C",
+    "PowerSeries.X",
+    "PowerSeries.coeff",
+    "PowerSeries.coeff_C",
+    "PowerSeries.coeff_mk",
+    "PowerSeries.coeff_succ_X_mul",
+    "PowerSeries.coeff_zero_eq_constantCoeff",
+    "PowerSeries.coeff_zero_eq_constantCoeff_apply",
+    "PowerSeries.constantCoeff",
+    "PowerSeries.constantCoeff_X",
+    "PowerSeries.ext",
+    "PowerSeries.mk",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.casesOn",
+    "Prod.ext_iff",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.mk.injEq",
+    "Prod.snd",
+    "Rat",
+    "Rat.cast",
+    "Rat.cast_add",
+    "Rat.cast_intCast",
+    "Rat.cast_one",
+    "Rat.instAdd",
+    "Rat.instDivisionRing",
+    "Rat.instIntCast",
+    "Rat.instLE",
+    "Rat.instLT",
+    "Real",
+    "Real.commRing",
+    "Real.instAdd",
+    "Real.instAddCommGroup",
+    "Real.instAddMonoid",
+    "Real.instCommSemiring",
+    "Real.instDivInvMonoid",
+    "Real.instDivisionRing",
+    "Real.instField",
+    "Real.instFloorRing",
+    "Real.instIntCast",
+    "Real.instIsOrderedAddMonoid",
+    "Real.instIsOrderedRing",
+    "Real.instIsStrictOrderedRing",
+    "Real.instLE",
+    "Real.instLT",
+    "Real.instMul",
+    "Real.instNatCast",
+    "Real.instPreorder",
+    "Real.instRatCast",
+    "Real.instRing",
+    "Real.instSub",
+    "Real.instZero",
+    "Real.linearOrder",
+    "Real.partialOrder",
+    "Real.semiring",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "RingHom",
+    "RingHom.id",
+    "RingHom.instFunLike",
+    "RingHom.instRingHomClass",
+    "RingHomClass.toNonUnitalRingHomClass",
+    "Semifield.toDivisionSemiring",
+    "Semigroup.toMul",
+    "SemigroupWithZero.toSemigroup",
+    "SemilatticeInf.toPartialOrder",
+    "SemilatticeSup.toPartialOrder",
+    "SemilinearMapClass.distribMulActionSemiHomClass",
+    "SemilinearMapClass.toAddHomClass",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toModule",
+    "Semiring.toMonoid",
+    "Semiring.toNonAssocSemiring",
+    "SetLike.instMembership",
+    "Sigma",
+    "Sigma.casesOn",
+    "Sigma.fst",
+    "Sigma.instFintype",
+    "Sigma.mk",
+    "Sigma.snd",
+    "Singleton.singleton",
+    "StarOrderedRing.toIsOrderedRing",
+    "Std.LawfulBCmp.toLawfulBEqCmp",
+    "Std.LawfulBEqOrd.equivBEq",
+    "Std.LawfulIdentity.toLawfulLeftIdentity",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toNeg",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Subtype",
+    "Subtype.casesOn",
+    "Subtype.ext",
+    "Subtype.mk",
+    "Subtype.val",
+    "True",
+    "True.intro",
+    "Union.union",
+    "Unit",
+    "Unit.unit",
+    "Zero.ofOfNat0",
+    "Zero.toOfNat0",
+    "addRightReflectLE_of_addLeftReflectLE",
+    "add_neg_le_iff_le_add._simp_1",
+    "add_neg_lt_iff_lt_add._simp_1",
+    "add_sub_cancel",
+    "add_sub_cancel_right",
+    "add_zero",
+    "and_congr_right",
+    "and_false",
+    "and_imp._simp_1",
+    "and_self",
+    "and_true",
+    "beq_false",
+    "beq_iff_eq",
+    "beq_true",
+    "cast",
+    "congr",
+    "congrArg",
+    "congrFun",
+    "congrFun'",
+    "contravariant_lt_of_covariant_le",
+    "covariant_swap_add_of_covariant_add",
+    "decide_eq_false_iff_not._simp_1",
+    "decide_eq_true_eq",
+    "decide_false",
+    "decide_true",
+    "dif_neg",
+    "dite",
+    "dvd_mul_right._simp_1",
+    "eq_false",
+    "eq_false'",
+    "eq_false_of_decide",
+    "eq_intCast",
+    "eq_of_heq",
+    "eq_self",
+    "eq_true",
+    "false_and",
+    "false_or",
+    "forall_congr",
+    "forall_const._simp_1",
+    "forall_exists_index._simp_1",
+    "forall_prop_decidable",
+    "funext",
+    "id",
+    "if_neg",
+    "if_pos",
+    "iff_self",
+    "imp_self._simp_1",
+    "implies_congr",
+    "inf_of_le_right",
+    "inferInstance",
+    "instAddNat",
+    "instBEqOfDecidableEq",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqFin",
+    "instDecidableEqList",
+    "instDecidableEqNat",
+    "instDecidableEqProd",
+    "instDecidableFalse",
+    "instDecidableIff",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDecidableTrue",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instHAdd",
+    "instHAppendOfAppend",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSub",
+    "instInhabitedTrue",
+    "instIsEmptyFalse",
+    "instIsRightCancelAddOfAddRightReflectLE",
+    "instLENat",
+    "instLTFin",
+    "instLTNat",
+    "instLatticeInt",
+    "instLawfulBCmpCompare_mathlib",
+    "instMinNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instNatCastInt",
+    "instNeZeroNatHAdd_1",
+    "instNoMaxOrderOfNontrivial",
+    "instNonemptyOfInhabited",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instOrdBool",
+    "instSubNat",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "le_add_neg_iff_add_le._simp_1",
+    "le_antisymm",
+    "le_inf_iff._simp_1",
+    "le_of_le_of_eq",
+    "le_rfl",
+    "lt_add_neg_iff_add_lt._simp_1",
+    "lt_of_not_ge",
+    "map_add",
+    "map_intCast",
+    "map_mul",
+    "map_sub",
+    "max_self",
+    "mt",
+    "mul_div_cancel_left₀",
+    "mul_one",
+    "ne_of_gt",
+    "neg_add_cancel",
+    "neg_add_cancel_comm_assoc",
+    "neg_add_rev",
+    "neg_eq_zero",
+    "neg_neg",
+    "neg_neg_of_pos",
+    "neg_sub",
+    "neg_zero",
+    "noConfusion_of_Nat",
+    "not_and._simp_1",
+    "not_false",
+    "not_false_eq_true",
+    "not_le._simp_1",
+    "not_lt._simp_1",
+    "not_lt_zero._simp_1",
+    "not_true_eq_false",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_mul",
+    "one_ne_zero._simp_1",
+    "or_false",
+    "or_self",
+    "or_true",
+    "propext",
+    "rfl",
+    "semigroupDvd",
+    "sub_add_cancel_right",
+    "sub_eq_zero_of_eq",
+    "sub_neg_eq_add",
+    "sub_self",
+    "sub_zero",
+    "sup_eq_left._simp_2",
+    "sup_of_le_left",
+    "sup_of_le_right",
+    "true_and",
+    "true_or",
+    "tsub_le_iff_right._simp_1",
+    "zero_add",
+    "zero_ne_one._simp_1",
+    "zero_tsub"
+  ]
+}
