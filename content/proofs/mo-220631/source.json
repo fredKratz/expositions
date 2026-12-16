@@ -1,0 +1,31 @@
+{
+  "id": "mo-220631",
+  "upstream": {
+    "repo": "lefttosolve2/open-math-agents",
+    "commit": "6875b3e9280fde2362b0c43f52dd52f160fd7b21"
+  },
+  "proofPath": "proofs/mo-220631.lean",
+  "statementPath": "statements/mo-220631.lean",
+  "verdict": {
+    "status": "confirmed",
+    "pr": 41420,
+    "reviewed": "2026-12-15",
+    "evidence": [
+      "https://mathoverflow.net/questions/220631",
+      "https://mathoverflow.net/questions/220440",
+      "https://oeis.org/A234950"
+    ],
+    "note": "The question asks for a proof that the normalized minimizer q_n (a combination of the Legendre polynomials P_n, P_{n-2}, ... normalized so q_n(1)=1) has coefficients equal to 2^{-n} times the entries of Borel's triangle A234950 read diagonally with alternating signs. The displayed formula in the question (and in the linked answer 220489) has a typo in the weights, 2/(2k+1) instead of the inverse squared norms (2k+1)/2; the linked answer's own distance computation and all displayed examples q_0..q_6 use the inverse squared norms, and the Lean statement uses those weights with normalizing constant 2/((n+1)(n+2)), so this correction keeps the intended meaning (I checked by hand that the question's literal weights do not give q_2=(5x^2-1)/4, while the Lean weights do). The Lean borel(n,k) = C(2n+2,n-k)C(n+k,k)/(n+1) equals A234950 (I checked rows 0-4 against the OEIS data), and main states for every n the full coefficient identity q_n = sum_i (-1)^i T(n-i,i) x^{n-2i}/2^n over Q[X]; my sympy check confirms it for n<=13. The proof is a direct Lean argument with no sorry, axioms or native_decide. The MO question has no answers, only a 2015 comment saying it reduces to a hypergeometric identity and leaving the details as an exercise; mathematically it also follows from the classical identity sum (2k+1)P_k = P'_{n+1}, so this is a short identity. Searched the MO thread and the linked question, OEIS A234950 and A062991 and the web. No earlier proof found as of this review; corrections welcome."
+  },
+  "license": "Apache-2.0",
+  "attention": {
+    "fame": 34,
+    "source": "MathOverflow",
+    "mo": {
+      "score": 6,
+      "views": 448,
+      "answers": 0,
+      "asked": "2015-10-11"
+    }
+  }
+}
