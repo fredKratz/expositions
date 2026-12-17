@@ -1,0 +1,244 @@
+{
+  "proofId": "oeis-a348511",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.disproof",
+  "nodes": [
+    {
+      "id": "OMA.S_oeis_a348511.nextPrime_4651",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a348511.nextPrime 4651 = 4657",
+      "deps": [
+        "OMA.S_oeis_a348511.nextPrime_eq"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a348511.nextPrime_5",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a348511.nextPrime 5 = 7",
+      "deps": [
+        "OMA.S_oeis_a348511.nextPrime_eq"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a348511.nextPrime_541",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a348511.nextPrime 541 = 547",
+      "deps": [
+        "OMA.S_oeis_a348511.nextPrime_eq"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a348511.nextPrime_599",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a348511.nextPrime 599 = 601",
+      "deps": [
+        "OMA.S_oeis_a348511.nextPrime_eq"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a348511.nextPrime_877",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a348511.nextPrime 877 = 881",
+      "deps": [
+        "OMA.S_oeis_a348511.nextPrime_eq"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a348511.nextPrime_eq",
+      "kind": "theorem",
+      "statement": "∀ {p q : ℕ}, Nat.Prime q → p < q → (∀ (n : ℕ), p < n → n < q → ¬Nat.Prime n) → OMA.S_oeis_a348511.nextPrime p = q",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a348511.primeShift_counterexample",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a348511.primeShift 33045325117325 = 2 * 33045325117325 + 1",
+      "deps": [
+        "OMA.S_oeis_a348511.nextPrime_4651",
+        "OMA.S_oeis_a348511.nextPrime_5",
+        "OMA.S_oeis_a348511.nextPrime_541",
+        "OMA.S_oeis_a348511.nextPrime_599",
+        "OMA.S_oeis_a348511.nextPrime_877",
+        "OMA.S_oeis_a348511.primeShift_mul",
+        "OMA.S_oeis_a348511.primeShift_prime",
+        "OMA.S_oeis_a348511.primeShift_prime_pow"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a348511.primeShift_eq",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.S_oeis_a348511.primeShift n = n.factorization.prod fun p e => OMA.S_oeis_a348511.nextPrime p ^ e",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a348511.primeShift_mul",
+      "kind": "theorem",
+      "statement": "∀ {a b : ℕ},\n  a ≠ 0 →\n    b ≠ 0 → OMA.S_oeis_a348511.primeShift (a * b) = OMA.S_oeis_a348511.primeShift a * OMA.S_oeis_a348511.primeShift b",
+      "deps": [
+        "OMA.S_oeis_a348511.primeShift_eq"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a348511.primeShift_prime",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ}, Nat.Prime p → OMA.S_oeis_a348511.primeShift p = OMA.S_oeis_a348511.nextPrime p",
+      "deps": [
+        "OMA.S_oeis_a348511.primeShift_prime_pow"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a348511.primeShift_prime_pow",
+      "kind": "theorem",
+      "statement": "∀ {p e : ℕ}, Nat.Prime p → OMA.S_oeis_a348511.primeShift (p ^ e) = OMA.S_oeis_a348511.nextPrime p ^ e",
+      "deps": [
+        "OMA.S_oeis_a348511.primeShift_eq"
+      ]
+    },
+    {
+      "id": "OMA.disproof",
+      "kind": "theorem",
+      "statement": "¬∀ (k : ℕ), 0 < k → k ≠ 4 → (∃ r, OMA.S_oeis_a348511.primeShift^[r] k = 2 * k + 1) → Squarefree k",
+      "deps": [
+        "OMA.S_oeis_a348511.primeShift_counterexample"
+      ]
+    }
+  ],
+  "premises": [
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddSemigroup.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.false",
+    "Bool.true",
+    "CommMonoid.toMonoid",
+    "DFunLike.coe",
+    "Distrib.toMul",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Exists",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Finset",
+    "Finset.prod",
+    "Finsupp",
+    "Finsupp.instAdd",
+    "Finsupp.instFunLike",
+    "Finsupp.prod",
+    "Finsupp.prod.eq_1",
+    "Finsupp.prod_add_index'",
+    "Finsupp.prod_single_index",
+    "Finsupp.single",
+    "Finsupp.support",
+    "Function.iterate_one",
+    "HAdd.hAdd",
+    "HMul.hMul",
+    "HPow.hPow",
+    "IsUnit",
+    "LE.le",
+    "LT.lt",
+    "Mathlib.Meta.NormNum.IsNat.raw_refl",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit0",
+    "Mathlib.Meta.NormNum.IsNatPowT.run",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_dvd_true",
+    "Mathlib.Meta.NormNum.isNat_eq_false",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_minFac_4",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_not_prime",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.NormNum.isNat_pow",
+    "Mathlib.Meta.NormNum.isNat_prime_2",
+    "Mathlib.Meta.NormNum.minFacHelper_0",
+    "Mathlib.Meta.NormNum.minFacHelper_2",
+    "Mathlib.Meta.NormNum.minFacHelper_3",
+    "Mathlib.Meta.NormNum.not_prime_mul_of_ble",
+    "Mathlib.Tactic.IntervalCases.of_lt_left",
+    "Mathlib.Tactic.IntervalCases.of_lt_right",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.toZero",
+    "NPow.toPow",
+    "Nat",
+    "Nat.Prime",
+    "Nat.Prime.factorization_pow",
+    "Nat.decLe",
+    "Nat.decidablePrime",
+    "Nat.factorization",
+    "Nat.factorization_mul",
+    "Nat.find",
+    "Nat.find_eq_iff",
+    "Nat.ge_of_not_lt",
+    "Nat.gt_of_not_le",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instCharZero",
+    "Nat.instCommMonoid",
+    "Nat.instCommSemiring",
+    "Nat.instLinearOrder",
+    "Nat.instMonoid",
+    "Nat.instMulZeroClass",
+    "Nat.instPartialOrder",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.isUnit_iff",
+    "Nat.iterate",
+    "Nat.primeFactors",
+    "Nat.rawCast",
+    "Nat.support_factorization",
+    "Ne",
+    "Not",
+    "OMA.S_oeis_a348511.nextPrime",
+    "OMA.S_oeis_a348511.nextPrime._proof_1",
+    "OMA.S_oeis_a348511.primeShift",
+    "OfNat.ofNat",
+    "One.toOfNat1",
+    "Squarefree",
+    "StarOrderedRing.toIsOrderedRing",
+    "True",
+    "Zero.toOfNat0",
+    "congr",
+    "congrArg",
+    "congrFun",
+    "congrFun'",
+    "dite",
+    "eq_false",
+    "eq_self",
+    "id",
+    "instAddNat",
+    "instDecidableAnd",
+    "instDistribOfSemiring",
+    "instHAdd",
+    "instHMul",
+    "instHPow",
+    "instLENat",
+    "instLTNat",
+    "instMulNat",
+    "instOfNatNat",
+    "le_antisymm",
+    "of_eq_true",
+    "pow_add",
+    "pow_one",
+    "pow_zero",
+    "propext"
+  ]
+}
