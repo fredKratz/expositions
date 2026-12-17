@@ -1,0 +1,3464 @@
+{
+  "proofId": "oeis-a361889",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "A361889Discrete.Newton",
+      "kind": "other",
+      "statement": "ℕ → (ℕ → ℤ) → Prop",
+      "deps": [
+        "A361889Discrete.Newton.add",
+        "A361889Discrete.Newton.basis",
+        "A361889Discrete.Newton.scale"
+      ]
+    },
+    {
+      "id": "A361889Discrete.Newton.add",
+      "kind": "other",
+      "statement": "∀ {D : ℕ} {f g : ℕ → ℤ},\n  A361889Discrete.Newton D f → A361889Discrete.Newton D g → A361889Discrete.Newton D fun n => f n + g n",
+      "deps": [
+        "A361889Discrete.Newton"
+      ]
+    },
+    {
+      "id": "A361889Discrete.Newton.basis",
+      "kind": "other",
+      "statement": "∀ {D : ℕ}, ∀ k ≤ D, A361889Discrete.Newton D fun n => ↑(n.choose k)",
+      "deps": [
+        "A361889Discrete.Newton"
+      ]
+    },
+    {
+      "id": "A361889Discrete.Newton.scale",
+      "kind": "other",
+      "statement": "∀ {D : ℕ} (z : ℤ) {f : ℕ → ℤ}, A361889Discrete.Newton D f → A361889Discrete.Newton D fun n => z * f n",
+      "deps": [
+        "A361889Discrete.Newton"
+      ]
+    },
+    {
+      "id": "A361889Discrete.cons_step",
+      "kind": "theorem",
+      "statement": "∀ {p H : ℕ} (t : ℕ → ℤ) (s d : ℕ) (w : List ℕ) (n : ℕ),\n  A361889Discrete.layers p H t s (d :: w) (n + 1) =\n    A361889Discrete.layers p H t s (d :: w) n +\n      A361889Discrete.factorTerm p H t d n * A361889Discrete.layers p H t s w n",
+      "deps": [
+        "A361889Discrete.factorTerm",
+        "A361889Discrete.layers",
+        "A361889Discrete.nested",
+        "A361889Discrete.weight"
+      ]
+    },
+    {
+      "id": "A361889Discrete.factorTerm",
+      "kind": "def",
+      "statement": "(p H : ℕ) → (ℕ → ℤ) → ℕ → ℕ → ZMod (p ^ H)",
+      "deps": []
+    },
+    {
+      "id": "A361889Discrete.interpolation",
+      "kind": "theorem",
+      "statement": "∀ {D : ℕ} {f : ℕ → ℤ},\n  A361889Discrete.Newton D f → ∃ P, P.natDegree ≤ D ∧ ∀ (n : ℕ), Polynomial.eval (↑n) P = ↑D.factorial * f n",
+      "deps": [
+        "A361889Discrete.Newton",
+        "A361889Discrete.Newton.add",
+        "A361889Discrete.Newton.basis",
+        "A361889Discrete.Newton.scale"
+      ]
+    },
+    {
+      "id": "A361889Discrete.layer_at_zero",
+      "kind": "theorem",
+      "statement": "∀ {p H : ℕ} (t : ℕ → ℤ) (s : ℕ) (w : List ℕ), w ≠ [] ∨ s ≠ 0 → A361889Discrete.layers p H t s w 0 = 0",
+      "deps": [
+        "A361889Discrete.layers",
+        "A361889Discrete.nested",
+        "A361889Discrete.weight"
+      ]
+    },
+    {
+      "id": "A361889Discrete.layer_step",
+      "kind": "theorem",
+      "statement": "∀ {p H : ℕ} (t : ℕ → ℤ) (s n : ℕ),\n  A361889Discrete.layers p H t (s + 1) [] (n + 1) =\n    A361889Discrete.layers p H t (s + 1) [] n +\n      (∑ d ∈ Finset.Ico 1 p, A361889Discrete.factorTerm p H t d n) * A361889Discrete.layers p H t s [] n",
+      "deps": [
+        "A361889Discrete.cons_step",
+        "A361889Discrete.factorTerm",
+        "A361889Discrete.layers"
+      ]
+    },
+    {
+      "id": "A361889Discrete.layer_vanish",
+      "kind": "theorem",
+      "statement": "∀ {p H : ℕ} (t : ℕ → ℤ) (s : ℕ) (w : List ℕ) (n : ℕ), H ≤ s + w.length → A361889Discrete.layers p H t s w n = 0",
+      "deps": [
+        "A361889Discrete.layers",
+        "A361889Discrete.nested",
+        "A361889Discrete.weight",
+        "A361889Discrete.weight_length"
+      ]
+    },
+    {
+      "id": "A361889Discrete.layers",
+      "kind": "def",
+      "statement": "(p H : ℕ) → (ℕ → ℤ) → ℕ → List ℕ → ℕ → ZMod (p ^ H)",
+      "deps": [
+        "A361889Discrete.wordValue"
+      ]
+    },
+    {
+      "id": "A361889Discrete.layers_polynomial",
+      "kind": "theorem",
+      "statement": "∀ {p H : ℕ},\n  Nat.Prime p →\n    ∀ (t : ℕ → ℤ),\n      (∀ (w : List ℕ), w ≠ [] → padicValNat p (A361889Discrete.order w).factorial + 3 ≤ A361889Discrete.weight w) →\n        ∀ (s : ℕ) (w : List ℕ),\n          s ≠ 0 ∨ w ≠ [] → ∃ Q, ∀ (n : ℕ), A361889Discrete.layers p H t s w n = ↑p ^ 3 * ↑(Polynomial.eval (↑n) Q)",
+      "deps": [
+        "A361889Discrete.layers",
+        "A361889Discrete.order",
+        "A361889Discrete.weight",
+        "A361889Discrete.word_polynomial"
+      ]
+    },
+    {
+      "id": "A361889Discrete.nested",
+      "kind": "def",
+      "statement": "List ℕ → ℕ → ℤ",
+      "deps": []
+    },
+    {
+      "id": "A361889Discrete.nested_interpolation",
+      "kind": "theorem",
+      "statement": "∀ (ds : List ℕ),\n  ∃ P,\n    P.natDegree ≤ A361889Discrete.order ds ∧\n      ∀ (n : ℕ), Polynomial.eval (↑n) P = ↑(A361889Discrete.order ds).factorial * A361889Discrete.nested ds n",
+      "deps": [
+        "A361889Discrete.interpolation",
+        "A361889Discrete.nested",
+        "A361889Discrete.nested_newton",
+        "A361889Discrete.order"
+      ]
+    },
+    {
+      "id": "A361889Discrete.nested_newton",
+      "kind": "theorem",
+      "statement": "∀ (ds : List ℕ), A361889Discrete.Newton (A361889Discrete.order ds) (A361889Discrete.nested ds)",
+      "deps": [
+        "A361889Discrete.Newton",
+        "A361889Discrete.Newton.basis",
+        "A361889Discrete.nested",
+        "A361889Discrete.order",
+        "A361889Discrete.prefix_sum",
+        "A361889Discrete.times_power"
+      ]
+    },
+    {
+      "id": "A361889Discrete.order",
+      "kind": "def",
+      "statement": "List ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "A361889Discrete.order_eq",
+      "kind": "theorem",
+      "statement": "∀ (w : List ℕ), A361889Discrete.order w = w.sum + w.length",
+      "deps": [
+        "A361889Discrete.order"
+      ]
+    },
+    {
+      "id": "A361889Discrete.positive_product",
+      "kind": "theorem",
+      "statement": "∀ {p H : ℕ},\n  Nat.Prime p →\n    ∀ (t : ℕ → ℤ),\n      (∀ (w : List ℕ), w ≠ [] → padicValNat p (A361889Discrete.order w).factorial + 3 ≤ A361889Discrete.weight w) →\n        ∀ (B : ZMod (p ^ H) → ZMod (p ^ H)),\n          (∀ (n : ℕ), B ↑n = 1 + ∑ d ∈ Finset.Ico 1 p, A361889Discrete.factorTerm p H t d n) →\n            ∃ Q, ∀ (n : ℕ), 1 + ↑p ^ 3 * ↑(Polynomial.eval (↑n) Q) = ∏ i ∈ Finset.range n, B ↑i",
+      "deps": [
+        "A361889Discrete.factorTerm",
+        "A361889Discrete.layer_at_zero",
+        "A361889Discrete.layer_step",
+        "A361889Discrete.layer_vanish",
+        "A361889Discrete.layers",
+        "A361889Discrete.layers_polynomial",
+        "A361889Discrete.nested",
+        "A361889Discrete.order",
+        "A361889Discrete.weight",
+        "A361889Discrete.wordValue"
+      ]
+    },
+    {
+      "id": "A361889Discrete.prefix_sum",
+      "kind": "theorem",
+      "statement": "∀ {D : ℕ} {f : ℕ → ℤ}, A361889Discrete.Newton D f → A361889Discrete.Newton (D + 1) fun n => ∑ i ∈ Finset.range n, f i",
+      "deps": [
+        "A361889Discrete.Newton",
+        "A361889Discrete.Newton.add",
+        "A361889Discrete.Newton.basis",
+        "A361889Discrete.Newton.scale"
+      ]
+    },
+    {
+      "id": "A361889Discrete.reflected_product",
+      "kind": "theorem",
+      "statement": "∀ {p H : ℕ},\n  Nat.Prime p →\n    ∀ (t : ℕ → ℤ),\n      (∀ (w : List ℕ), w ≠ [] → padicValNat p (w.sum + w.length).factorial + 3 ≤ (List.map (max 3) w).sum) →\n        ∀ (B : ZMod (p ^ H) → ZMod (p ^ H)),\n          (∀ (n : ℕ), B ↑n = 1 + ∑ d ∈ Finset.Ico 1 p, ↑p ^ max 3 d * ↑(t d) * ↑n ^ d) →\n            (∀ (z : ZMod (p ^ H)), B (-1 - z) = B z) →\n              ∃ Q,\n                ∀ (a : ℕ),\n                  ↑(1 + ↑p ^ 3 * Polynomial.eval (↑a) Q) = ∏ i ∈ Finset.range a, B ↑i ∧\n                    ↑(1 + ↑p ^ 3 * Polynomial.eval (-↑a) Q) * ∏ i ∈ Finset.range a, B ↑i = 1",
+      "deps": [
+        "A361889Discrete.order",
+        "A361889Discrete.order_eq",
+        "A361889Discrete.positive_product",
+        "A361889Discrete.weight"
+      ]
+    },
+    {
+      "id": "A361889Discrete.times_one",
+      "kind": "theorem",
+      "statement": "∀ {D : ℕ} {f : ℕ → ℤ}, A361889Discrete.Newton D f → A361889Discrete.Newton (D + 1) fun n => ↑n * f n",
+      "deps": [
+        "A361889Discrete.Newton",
+        "A361889Discrete.Newton.add",
+        "A361889Discrete.Newton.basis",
+        "A361889Discrete.Newton.scale"
+      ]
+    },
+    {
+      "id": "A361889Discrete.times_power",
+      "kind": "theorem",
+      "statement": "∀ {D : ℕ} {f : ℕ → ℤ}, A361889Discrete.Newton D f → ∀ (d : ℕ), A361889Discrete.Newton (D + d) fun n => ↑n ^ d * f n",
+      "deps": [
+        "A361889Discrete.Newton",
+        "A361889Discrete.times_one"
+      ]
+    },
+    {
+      "id": "A361889Discrete.weight",
+      "kind": "def",
+      "statement": "List ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "A361889Discrete.weight_length",
+      "kind": "theorem",
+      "statement": "∀ (w : List ℕ), w.length ≤ A361889Discrete.weight w",
+      "deps": [
+        "A361889Discrete.weight"
+      ]
+    },
+    {
+      "id": "A361889Discrete.wordValue",
+      "kind": "def",
+      "statement": "(p H : ℕ) → (ℕ → ℤ) → List ℕ → ℕ → ZMod (p ^ H)",
+      "deps": [
+        "A361889Discrete.nested",
+        "A361889Discrete.weight"
+      ]
+    },
+    {
+      "id": "A361889Discrete.word_polynomial",
+      "kind": "theorem",
+      "statement": "∀ {p H : ℕ},\n  Nat.Prime p →\n    ∀ (t : ℕ → ℤ) (w : List ℕ),\n      padicValNat p (A361889Discrete.order w).factorial + 3 ≤ A361889Discrete.weight w →\n        ∃ Q, ∀ (n : ℕ), A361889Discrete.wordValue p H t w n = ↑p ^ 3 * ↑(Polynomial.eval (↑n) Q)",
+      "deps": [
+        "A361889Discrete.nested",
+        "A361889Discrete.nested_interpolation",
+        "A361889Discrete.order",
+        "A361889Discrete.weight",
+        "A361889Discrete.wordValue"
+      ]
+    },
+    {
+      "id": "B02R2EpochKazan.F3",
+      "kind": "theorem",
+      "statement": "∀ (p A B : ℕ),\n  0 < p →\n    B ≤ A →\n      (A * p).choose (B * p) * B02R2EpochKazan.gg p B * B02R2EpochKazan.gg p (A - B) =\n        A.choose B * B02R2EpochKazan.gg p A",
+      "deps": [
+        "B02R2EpochKazan.fac_split",
+        "B02R2EpochKazan.gg"
+      ]
+    },
+    {
+      "id": "B02R2EpochKazan.RED",
+      "kind": "theorem",
+      "statement": "∀ (p s N : ℕ) [inst : NeZero (p ^ s)],\n  Nat.Prime p →\n    1 ≤ s →\n      p ^ s ∣ N →\n        ∀ (g : ZMod (p ^ s) → ZMod (p ^ s)),\n          ∑ a ∈ Finset.range N with ¬p ∣ a, g ↑a = ↑(N / p ^ s) * ∑ x, if IsUnit x then g x else 0",
+      "deps": [
+        "B02R2EpochKazan.sum_block",
+        "B02R2EpochKazan.sum_zmod_eq_sum_range"
+      ]
+    },
+    {
+      "id": "B02R2EpochKazan.US_inv",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ) [inst : NeZero m], IsUnit 2 → (∑ x, if IsUnit x then x⁻¹ else 0) = 0",
+      "deps": [
+        "B02R2EpochKazan.US_zero",
+        "B02R2EpochKazan.zmod_mul_inv"
+      ]
+    },
+    {
+      "id": "B02R2EpochKazan.US_inv2",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ) [inst : NeZero m], IsUnit 2 → IsUnit 3 → (∑ x, if IsUnit x then x⁻¹ * x⁻¹ else 0) = 0",
+      "deps": [
+        "B02R2EpochKazan.US_zero",
+        "B02R2EpochKazan.zmod_mul_inv"
+      ]
+    },
+    {
+      "id": "B02R2EpochKazan.US_zero",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ) [inst : NeZero m] (u : (ZMod m)ˣ) (c : ZMod m) (g : ZMod m → ZMod m),\n  (∀ (x : ZMod m), IsUnit x → g (↑u * x) = c * g x) → IsUnit (c - 1) → (∑ x, if IsUnit x then g x else 0) = 0",
+      "deps": [
+        "B02R2EpochKazan.isUnit_unit_mul"
+      ]
+    },
+    {
+      "id": "B02R2EpochKazan.dvd_Delta",
+      "kind": "theorem",
+      "statement": "∀ (p L B : ℕ),\n  Nat.Prime p →\n    5 ≤ p →\n      ↑p ^ (3 + 3 * min (padicValNat p B) (padicValNat p L)) ∣\n        ∏ a ∈ Finset.range (L * p) with ¬p ∣ a, (↑B * ↑p + ↑a) - ∏ a ∈ Finset.range (L * p) with ¬p ∣ a, ↑a",
+      "deps": [
+        "B02R2EpochKazan.dvd_T1",
+        "B02R2EpochKazan.dvd_e2",
+        "B02R2EpochKazan.prod_const_add_expand"
+      ]
+    },
+    {
+      "id": "B02R2EpochKazan.dvd_T1",
+      "kind": "theorem",
+      "statement": "∀ (p s L : ℕ) [NeZero (p ^ s)],\n  Nat.Prime p →\n    5 ≤ p →\n      1 ≤ s →\n        p ^ s ∣ L * p →\n          ↑p ^ (2 * s) ∣ ∑ c ∈ Finset.range (L * p) with ¬p ∣ c, ∏ a ∈ {a ∈ Finset.range (L * p) | ¬p ∣ a}.erase c, ↑a",
+      "deps": [
+        "B02R2EpochKazan.neg_zmod_inv",
+        "B02R2EpochKazan.prod_compl_eq",
+        "B02R2EpochKazan.sumAinv2",
+        "B02R2EpochKazan.zmod_mul_inv'"
+      ]
+    },
+    {
+      "id": "B02R2EpochKazan.dvd_e2",
+      "kind": "theorem",
+      "statement": "∀ (p s L : ℕ) [NeZero (p ^ s)],\n  Nat.Prime p →\n    5 ≤ p →\n      1 ≤ s →\n        p ^ s ∣ L * p →\n          ↑p ^ s ∣\n            ∑ t ∈ Finset.powersetCard 2 ({a ∈ Finset.range (L * p) | ¬p ∣ a}),\n              ∏ a ∈ {a ∈ Finset.range (L * p) | ¬p ∣ a} \\ t, ↑a",
+      "deps": [
+        "B02R2EpochKazan.isUnit_two_zmod",
+        "B02R2EpochKazan.key2",
+        "B02R2EpochKazan.prod_compl_eq",
+        "B02R2EpochKazan.prod_zmod_inv",
+        "B02R2EpochKazan.sumAinv",
+        "B02R2EpochKazan.sumAinv2"
+      ]
+    },
+    {
+      "id": "B02R2EpochKazan.fac_split",
+      "kind": "theorem",
+      "statement": "∀ (p M : ℕ), 0 < p → (M * p).factorial = B02R2EpochKazan.gg p M * p ^ M * M.factorial",
+      "deps": [
+        "B02R2EpochKazan.gg",
+        "B02R2EpochKazan.prod_Icc_id_eq_fac"
+      ]
+    },
+    {
+      "id": "B02R2EpochKazan.gg",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "B02R2EpochKazan.gg_add",
+      "kind": "theorem",
+      "statement": "∀ (p B L : ℕ),\n  B02R2EpochKazan.gg p (B + L) = B02R2EpochKazan.gg p B * ∏ a ∈ Finset.Icc 1 (L * p) with ¬p ∣ a, (B * p + a)",
+      "deps": [
+        "B02R2EpochKazan.gg"
+      ]
+    },
+    {
+      "id": "B02R2EpochKazan.isUnit_three_zmod",
+      "kind": "theorem",
+      "statement": "∀ (p s : ℕ) [NeZero (p ^ s)], Nat.Prime p → 5 ≤ p → IsUnit 3",
+      "deps": []
+    },
+    {
+      "id": "B02R2EpochKazan.isUnit_two_zmod",
+      "kind": "theorem",
+      "statement": "∀ (p s : ℕ) [NeZero (p ^ s)], Nat.Prime p → 5 ≤ p → IsUnit 2",
+      "deps": []
+    },
+    {
+      "id": "B02R2EpochKazan.isUnit_unit_mul",
+      "kind": "theorem",
+      "statement": "∀ {M : Type u_1} [inst : CommMonoid M] (u : Mˣ) (x : M), IsUnit (↑u * x) ↔ IsUnit x",
+      "deps": []
+    },
+    {
+      "id": "B02R2EpochKazan.kazan",
+      "kind": "theorem",
+      "statement": "∀ (p A B : ℕ),\n  Nat.Prime p →\n    5 ≤ p →\n      B ≤ A →\n        ↑p ^ (padicValNat p (A.choose B) + (3 + 3 * min (padicValNat p B) (padicValNat p (A - B)))) ∣\n          ↑((A * p).choose (B * p)) - ↑(A.choose B)",
+      "deps": [
+        "B02R2EpochKazan.F3",
+        "B02R2EpochKazan.dvd_Delta",
+        "B02R2EpochKazan.gg",
+        "B02R2EpochKazan.gg_add"
+      ]
+    },
+    {
+      "id": "B02R2EpochKazan.key2",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] (s : Finset ℕ) (x : ℕ → R),\n  (∑ a ∈ s, x a) ^ 2 = ∑ a ∈ s, x a ^ 2 + 2 * ∑ t ∈ Finset.powersetCard 2 s, ∏ a ∈ t, x a",
+      "deps": []
+    },
+    {
+      "id": "B02R2EpochKazan.neg_zmod_inv",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ) (y : ZMod m), IsUnit y → (-y)⁻¹ = -y⁻¹",
+      "deps": [
+        "B02R2EpochKazan.zmod_unit_mul_inv"
+      ]
+    },
+    {
+      "id": "B02R2EpochKazan.prod_Icc_id_eq_fac",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), ∏ j ∈ Finset.Icc 1 n, j = n.factorial",
+      "deps": []
+    },
+    {
+      "id": "B02R2EpochKazan.prod_compl_eq",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ) (𝒜 t : Finset ℕ) (f : ℕ → ZMod m),\n  t ⊆ 𝒜 → (∀ a ∈ t, IsUnit (f a)) → ∏ a ∈ 𝒜 \\ t, f a = (∏ a ∈ 𝒜, f a) * (∏ a ∈ t, f a)⁻¹",
+      "deps": [
+        "B02R2EpochKazan.zmod_unit_mul_inv"
+      ]
+    },
+    {
+      "id": "B02R2EpochKazan.prod_const_add_expand",
+      "kind": "theorem",
+      "statement": "∀ (s : Finset ℕ) (y : ℤ),\n  ∏ a ∈ s, (y + ↑a) = ∑ k ∈ Finset.range (s.card + 1), y ^ k * ∑ t ∈ Finset.powersetCard k s, ∏ a ∈ s \\ t, ↑a",
+      "deps": []
+    },
+    {
+      "id": "B02R2EpochKazan.prod_zmod_inv",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ) (t : Finset ℕ) (f : ℕ → ZMod m), (∀ a ∈ t, IsUnit (f a)) → (∏ a ∈ t, f a)⁻¹ = ∏ a ∈ t, (f a)⁻¹",
+      "deps": [
+        "B02R2EpochKazan.zmod_mul_inv'"
+      ]
+    },
+    {
+      "id": "B02R2EpochKazan.sumAinv",
+      "kind": "theorem",
+      "statement": "∀ (p s N : ℕ) [NeZero (p ^ s)], Nat.Prime p → 5 ≤ p → 1 ≤ s → p ^ s ∣ N → ∑ a ∈ Finset.range N with ¬p ∣ a, (↑a)⁻¹ = 0",
+      "deps": [
+        "B02R2EpochKazan.RED",
+        "B02R2EpochKazan.US_inv",
+        "B02R2EpochKazan.isUnit_two_zmod"
+      ]
+    },
+    {
+      "id": "B02R2EpochKazan.sumAinv2",
+      "kind": "theorem",
+      "statement": "∀ (p s N : ℕ) [NeZero (p ^ s)],\n  Nat.Prime p → 5 ≤ p → 1 ≤ s → p ^ s ∣ N → ∑ a ∈ Finset.range N with ¬p ∣ a, (↑a)⁻¹ * (↑a)⁻¹ = 0",
+      "deps": [
+        "B02R2EpochKazan.RED",
+        "B02R2EpochKazan.US_inv2",
+        "B02R2EpochKazan.isUnit_three_zmod",
+        "B02R2EpochKazan.isUnit_two_zmod"
+      ]
+    },
+    {
+      "id": "B02R2EpochKazan.sum_block",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : AddCommMonoid R] (L n : ℕ) (F : ℕ → R),\n  ∑ a ∈ Finset.range (L * n), F a = ∑ c ∈ Finset.range L, ∑ r ∈ Finset.range n, F (c * n + r)",
+      "deps": []
+    },
+    {
+      "id": "B02R2EpochKazan.sum_zmod_eq_sum_range",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) [inst : NeZero n] (H : ZMod n → ZMod n), ∑ x, H x = ∑ r ∈ Finset.range n, H ↑r",
+      "deps": []
+    },
+    {
+      "id": "B02R2EpochKazan.zmod_mul_inv",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ) (u : (ZMod m)ˣ) (x : ZMod m), IsUnit x → (↑u * x)⁻¹ = (↑u)⁻¹ * x⁻¹",
+      "deps": []
+    },
+    {
+      "id": "B02R2EpochKazan.zmod_mul_inv'",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ) (a b : ZMod m), IsUnit a → IsUnit b → (a * b)⁻¹ = a⁻¹ * b⁻¹",
+      "deps": []
+    },
+    {
+      "id": "B02R2EpochKazan.zmod_unit_mul_inv",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ) (b : ZMod m), IsUnit b → b * b⁻¹ = 1",
+      "deps": []
+    },
+    {
+      "id": "BallotBlock.G",
+      "kind": "def",
+      "statement": "ℕ → Polynomial ℤ",
+      "deps": []
+    },
+    {
+      "id": "BallotBlock.G_degree",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ}, 0 < p → (BallotBlock.G p).natDegree < p",
+      "deps": [
+        "BallotBlock.G"
+      ]
+    },
+    {
+      "id": "BallotBlock.G_linear",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ}, Nat.Prime p → 5 ≤ p → ↑p ^ 2 ∣ (BallotBlock.G p).coeff 1",
+      "deps": [
+        "BallotBlock.G",
+        "BallotBlock.G_quadratic",
+        "BallotBlock.reflect_product",
+        "BallotBlock.taylor3"
+      ]
+    },
+    {
+      "id": "BallotBlock.G_quadratic",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ}, Nat.Prime p → 5 ≤ p → ↑p ∣ (BallotBlock.G p).coeff 2",
+      "deps": [
+        "BallotBlock.G"
+      ]
+    },
+    {
+      "id": "BallotBlock.G_scaled",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ}, Nat.Prime p → 5 ≤ p → ∀ (d : ℕ), 0 < d → ↑p ^ max 3 d ∣ ↑p ^ d * (BallotBlock.G p).coeff d",
+      "deps": [
+        "BallotBlock.G",
+        "BallotBlock.G_linear",
+        "BallotBlock.G_quadratic"
+      ]
+    },
+    {
+      "id": "BallotBlock.block",
+      "kind": "def",
+      "statement": "(p H : ℕ) → Polynomial (ZMod (p ^ H))",
+      "deps": []
+    },
+    {
+      "id": "BallotBlock.block_G",
+      "kind": "theorem",
+      "statement": "∀ {p H : ℕ},\n  Nat.Prime p → BallotBlock.block p H = Polynomial.C (BallotBlock.den p H) * (BallotBlock.scale p H) (BallotBlock.G p)",
+      "deps": [
+        "BallotBlock.G",
+        "BallotBlock.block",
+        "BallotBlock.den",
+        "BallotBlock.inv_mul",
+        "BallotBlock.scale",
+        "BallotBlock.scale_C",
+        "BallotBlock.scale_X"
+      ]
+    },
+    {
+      "id": "BallotBlock.block_expansion",
+      "kind": "theorem",
+      "statement": "∀ {p H : ℕ},\n  Nat.Prime p →\n    5 ≤ p →\n      0 < H →\n        ∃ t, BallotBlock.block p H = 1 + ∑ d ∈ Finset.Ico 1 p, Polynomial.C ↑(↑p ^ max 3 d * t d) * Polynomial.X ^ d",
+      "deps": [
+        "BallotBlock.G",
+        "BallotBlock.G_degree",
+        "BallotBlock.G_scaled",
+        "BallotBlock.block",
+        "BallotBlock.block_G",
+        "BallotBlock.den",
+        "BallotBlock.inv_mul",
+        "BallotBlock.scale",
+        "BallotBlock.scale_C",
+        "BallotBlock.scale_X"
+      ]
+    },
+    {
+      "id": "BallotBlock.block_reflect",
+      "kind": "theorem",
+      "statement": "∀ {p H : ℕ},\n  Nat.Prime p →\n    5 ≤ p →\n      ∀ (x : ZMod (p ^ H)), Polynomial.eval (-1 - x) (BallotBlock.block p H) = Polynomial.eval x (BallotBlock.block p H)",
+      "deps": [
+        "BallotBlock.G",
+        "BallotBlock.block",
+        "BallotBlock.block_G",
+        "BallotBlock.den",
+        "BallotBlock.reflect_product",
+        "BallotBlock.scale",
+        "BallotBlock.scale_X"
+      ]
+    },
+    {
+      "id": "BallotBlock.den",
+      "kind": "def",
+      "statement": "(p H : ℕ) → ZMod (p ^ H)",
+      "deps": []
+    },
+    {
+      "id": "BallotBlock.inv_mul",
+      "kind": "theorem",
+      "statement": "∀ {p H j : ℕ}, Nat.Prime p → j ∈ Finset.Ico 1 p → (↑j)⁻¹ * ↑j = 1",
+      "deps": []
+    },
+    {
+      "id": "BallotBlock.reflect_product",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] {p : ℕ},\n  Odd p → ∀ (x : R), ∏ j ∈ Finset.Ico 1 p, (-↑p - x + ↑j) = ∏ j ∈ Finset.Ico 1 p, (x + ↑j)",
+      "deps": []
+    },
+    {
+      "id": "BallotBlock.scale",
+      "kind": "def",
+      "statement": "(p H : ℕ) → Polynomial ℤ →+* Polynomial (ZMod (p ^ H))",
+      "deps": []
+    },
+    {
+      "id": "BallotBlock.scale_C",
+      "kind": "theorem",
+      "statement": "∀ (p H : ℕ) (a : ℤ), (BallotBlock.scale p H) (Polynomial.C a) = Polynomial.C ↑a",
+      "deps": [
+        "BallotBlock.scale"
+      ]
+    },
+    {
+      "id": "BallotBlock.scale_X",
+      "kind": "theorem",
+      "statement": "∀ (p H : ℕ), (BallotBlock.scale p H) Polynomial.X = Polynomial.C ↑p * Polynomial.X",
+      "deps": [
+        "BallotBlock.scale"
+      ]
+    },
+    {
+      "id": "BallotBlock.taylor3",
+      "kind": "theorem",
+      "statement": "∀ (f : Polynomial ℤ) (x : ℤ),\n  Polynomial.eval x f = f.coeff 0 + x * f.coeff 1 + x ^ 2 * f.coeff 2 + x ^ 3 * Polynomial.eval x f.divX.divX.divX",
+      "deps": []
+    },
+    {
+      "id": "BallotBlock.word_factorial",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ},\n  Nat.Prime p →\n    5 ≤ p →\n      ∀ (ds : List ℕ),\n        ds ≠ [] → padicValNat p (ds.sum + ds.length).factorial + max 3 (2 * ds.length) ≤ (List.map (max 3) ds).sum",
+      "deps": []
+    },
+    {
+      "id": "BallotFive.E",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℤ",
+      "deps": [
+        "BallotFive.addend",
+        "BallotFive.delta"
+      ]
+    },
+    {
+      "id": "BallotFive.Eblock",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℤ",
+      "deps": [
+        "BallotFive.E"
+      ]
+    },
+    {
+      "id": "BallotFive.NumeratorGain",
+      "kind": "def",
+      "statement": "Prop",
+      "deps": [
+        "BallotFive.full"
+      ]
+    },
+    {
+      "id": "BallotFive.S_one",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ), 0 < N → OMA.S_oeis_a361889.S 1 (2 * N - 1) = BallotFive.center N",
+      "deps": [
+        "BallotFive.center",
+        "BallotFive.telescopes",
+        "BallotFive.upper"
+      ]
+    },
+    {
+      "id": "BallotFive.ShellPolynomials",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → Prop",
+      "deps": [
+        "BallotFive.E",
+        "BallotFive.upper"
+      ]
+    },
+    {
+      "id": "BallotFive.addend",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℤ",
+      "deps": [
+        "BallotFive.lower",
+        "BallotFive.upper"
+      ]
+    },
+    {
+      "id": "BallotFive.addend_eq_choose",
+      "kind": "theorem",
+      "statement": "∀ (N k : ℕ), 0 < N → BallotFive.addend N k = ↑((2 * N).choose k)",
+      "deps": [
+        "BallotFive.addend",
+        "BallotFive.lower",
+        "BallotFive.upper"
+      ]
+    },
+    {
+      "id": "BallotFive.adjacent",
+      "kind": "theorem",
+      "statement": "∀ (p H M k j : ℕ),\n  Nat.Prime p →\n    0 < M →\n      j + 1 < p →\n        have a := ↑(BallotFive.upper (p * M) (p * k + (j + 1)));\n        have b := ↑(BallotFive.upper (p * M) (p * k + j));\n        have z := (BallotFive.unitEval p H k) (BallotFive.invPoly p H (j + 1));\n        a + b = 2 * ↑p * ↑M * z * b",
+      "deps": [
+        "BallotFive.invPoly",
+        "BallotFive.invPoly_spec",
+        "BallotFive.pair_sum_recurrence",
+        "BallotFive.unitEval",
+        "BallotFive.upper"
+      ]
+    },
+    {
+      "id": "BallotFive.allPieces",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → Polynomial ℤ",
+      "deps": [
+        "BallotFive.piecePoly"
+      ]
+    },
+    {
+      "id": "BallotFive.center",
+      "kind": "def",
+      "statement": "ℕ → ℤ",
+      "deps": [
+        "BallotFive.upper"
+      ]
+    },
+    {
+      "id": "BallotFive.center_pos",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ), 0 < N → 0 < BallotFive.center N",
+      "deps": [
+        "BallotFive.center"
+      ]
+    },
+    {
+      "id": "BallotFive.correction",
+      "kind": "def",
+      "statement": "ℕ → ℤ",
+      "deps": [
+        "BallotFive.addend",
+        "BallotFive.delta"
+      ]
+    },
+    {
+      "id": "BallotFive.correction_shell",
+      "kind": "theorem",
+      "statement": "∀ (p H M : ℕ),\n  Nat.Prime p →\n    5 ≤ p →\n      0 < M →\n        ↑p ^ H ∣ ↑p ^ 3 * (↑M ^ 3 * BallotFive.center M) →\n          BallotFive.ShellPolynomials p H M → ↑p ^ H ∣ BallotFive.correction (p * M) - BallotFive.correction M",
+      "deps": [
+        "BallotFive.E",
+        "BallotFive.ShellPolynomials",
+        "BallotFive.center",
+        "BallotFive.correction",
+        "BallotFive.group_blocks",
+        "BallotFive.multiple_poly",
+        "BallotFive.scaledKernel",
+        "BallotFive.units_poly",
+        "BallotFive.upper"
+      ]
+    },
+    {
+      "id": "BallotFive.delta",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℤ",
+      "deps": [
+        "BallotFive.lower",
+        "BallotFive.upper"
+      ]
+    },
+    {
+      "id": "BallotFive.exact_gain",
+      "kind": "theorem",
+      "statement": "(∀ (p n r : ℕ),\n    Nat.Prime p →\n      5 ≤ p →\n        0 < n →\n          0 < r → ∃ c, OMA.S_oeis_a361889.a (n * p ^ r) - OMA.S_oeis_a361889.a (n * p ^ (r - 1)) = ↑p ^ (3 * r) * ↑c) ↔\n  BallotFive.NumeratorGain",
+      "deps": [
+        "BallotFive.NumeratorGain",
+        "BallotFive.full",
+        "BallotFive.gain_step_iff"
+      ]
+    },
+    {
+      "id": "BallotFive.fifth_decomposition",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ), 0 < N → OMA.S_oeis_a361889.S 5 (2 * N - 1) = 16 * BallotFive.center N ^ 5 - BallotFive.correction N",
+      "deps": [
+        "BallotFive.addend",
+        "BallotFive.center",
+        "BallotFive.correction",
+        "BallotFive.delta",
+        "BallotFive.lower",
+        "BallotFive.telescopes",
+        "BallotFive.upper"
+      ]
+    },
+    {
+      "id": "BallotFive.full",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "BallotFive.full_twice_center",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ), 0 < N → ↑(BallotFive.full N) = 2 * BallotFive.center N",
+      "deps": [
+        "BallotFive.center",
+        "BallotFive.full",
+        "BallotFive.upper"
+      ]
+    },
+    {
+      "id": "BallotFive.gain_step_iff",
+      "kind": "theorem",
+      "statement": "∀ (p n r : ℕ),\n  Nat.Prime p →\n    5 ≤ p →\n      0 < n →\n        0 < r →\n          ((∃ z, OMA.S_oeis_a361889.a (n * p ^ r) - OMA.S_oeis_a361889.a (n * p ^ (r - 1)) = ↑p ^ (3 * r) * ↑z) ↔\n            ↑p ^ (3 * r + padicValNat p (BallotFive.full (n * p ^ (r - 1)))) ∣\n              2 * (OMA.S_oeis_a361889.S 5 (2 * (n * p ^ r) - 1) - OMA.S_oeis_a361889.S 5 (2 * (n * p ^ (r - 1)) - 1)))",
+      "deps": [
+        "BallotFive.full",
+        "BallotFive.integer_witness",
+        "BallotFive.peel",
+        "BallotFive.relative_central"
+      ]
+    },
+    {
+      "id": "BallotFive.general_block",
+      "kind": "theorem",
+      "statement": "∀ (p H M : ℕ),\n  Nat.Prime p →\n    5 ≤ p →\n      0 < M →\n        ∀ (J : Polynomial ℤ),\n          (∀ k < 2 * M, ↑(BallotFive.upper (p * M) (p * k)) = ↑(Polynomial.eval (↑k) J) * ↑(BallotFive.upper M k)) →\n            ∃ V,\n              ∀ k < 2 * M,\n                ↑(BallotFive.Eblock p M k) =\n                  ↑p ^ 3 * ↑M ^ 2 * ↑(BallotFive.upper M k) ^ 5 * (BallotFive.unitEval p H k) V",
+      "deps": [
+        "BallotFive.E",
+        "BallotFive.Eblock",
+        "BallotFive.allPieces",
+        "BallotFive.piecePoly",
+        "BallotFive.pieces_divisible",
+        "BallotFive.single_piece",
+        "BallotFive.unitEval",
+        "BallotFive.unitEval_C",
+        "BallotFive.upper"
+      ]
+    },
+    {
+      "id": "BallotFive.group_blocks",
+      "kind": "theorem",
+      "statement": "∀ (f : ℕ → ℤ) (p M : ℕ), ∑ v ∈ Finset.range (p * M), f v = ∑ k ∈ Finset.range M, ∑ i ∈ Finset.range p, f (p * k + i)",
+      "deps": []
+    },
+    {
+      "id": "BallotFive.intEval_cast",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] (q : Polynomial ℤ) (a : ℤ), ↑(Polynomial.eval a q) = BallotGamma.atZ q ↑a",
+      "deps": [
+        "BallotGamma.atZ",
+        "BallotGamma.atZ_int",
+        "BallotGamma.hom_atZ"
+      ]
+    },
+    {
+      "id": "BallotFive.integer_witness",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ), 0 < N → ∃ u, OMA.S_oeis_a361889.a N = ↑u ∧ 2 * OMA.S_oeis_a361889.S 5 (2 * N - 1) = ↑(BallotFive.full N) * u",
+      "deps": [
+        "BallotFive.S_one",
+        "BallotFive.center",
+        "BallotFive.center_pos",
+        "BallotFive.full",
+        "BallotFive.full_twice_center",
+        "OMA.S_oeis_a361889.denominator_divides_fifth"
+      ]
+    },
+    {
+      "id": "BallotFive.invPoly",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → Polynomial ℤ",
+      "deps": []
+    },
+    {
+      "id": "BallotFive.invPoly_spec",
+      "kind": "theorem",
+      "statement": "∀ (p H k i : ℕ),\n  Nat.Prime p → i ∈ Finset.Ico 1 p → ↑(p * k + i) * (BallotFive.unitEval p H k) (BallotFive.invPoly p H i) = 1",
+      "deps": [
+        "BallotFive.invPoly",
+        "BallotFive.unitEval",
+        "BallotFive.unitEval_C",
+        "BallotFive.unitEval_X"
+      ]
+    },
+    {
+      "id": "BallotFive.jump",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → Polynomial ℤ",
+      "deps": [
+        "BallotFive.invPoly"
+      ]
+    },
+    {
+      "id": "BallotFive.lower",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℤ",
+      "deps": []
+    },
+    {
+      "id": "BallotFive.modulus_supply",
+      "kind": "theorem",
+      "statement": "∀ (p n r : ℕ),\n  Nat.Prime p →\n    5 ≤ p →\n      0 < n →\n        0 < r →\n          have M := n * p ^ (r - 1);\n          ↑p ^ (3 * r + padicValNat p (BallotFive.full M)) ∣ ↑p ^ 3 * (↑M ^ 3 * BallotFive.center M)",
+      "deps": [
+        "BallotFive.center",
+        "BallotFive.full",
+        "BallotFive.full_twice_center",
+        "BallotFive.odd_two_coprime"
+      ]
+    },
+    {
+      "id": "BallotFive.multiple_poly",
+      "kind": "theorem",
+      "statement": "∀ (p H M : ℕ),\n  Nat.Prime p →\n    5 ≤ p →\n      0 < M →\n        ↑p ^ H ∣ ↑p ^ 3 * (↑M ^ 3 * BallotFive.center M) →\n          ∀ (P : Polynomial ℤ),\n            ↑p ^ H ∣ ∑ k ∈ Finset.range M, ↑p ^ 3 * BallotFive.scaledKernel M k * Polynomial.eval ((↑M - ↑k) ^ 2) P",
+      "deps": [
+        "BallotFive.center",
+        "BallotFive.odd_two_coprime",
+        "BallotFive.polynomial_moments",
+        "BallotFive.scaledKernel",
+        "BallotFive.scaled_monomial"
+      ]
+    },
+    {
+      "id": "BallotFive.multiple_shell",
+      "kind": "theorem",
+      "statement": "∀ {p H M : ℕ},\n  Nat.Prime p →\n    5 ≤ p →\n      ∀ (J W : Polynomial ℤ),\n        (∀ k < 2 * M, BallotFive.scales p H M J k) →\n          (∀ k ≤ 2 * M,\n              have z := ↑(Polynomial.eval (↑k) J);\n              z ^ 5 - 1 = ↑p ^ 3 * ↑(2 * M) * ↑k * ↑(2 * M - k) * ↑(Polynomial.eval (↑k) W) ∧\n                z = ↑(Polynomial.eval (↑(2 * M - k)) J)) →\n            ∃ P,\n              ∀ k < M,\n                BallotFive.E (p * M) (p * k) - BallotFive.E M k ≡\n                  ↑p ^ 3 * ↑M * ↑k * (2 * ↑M - ↑k) * Polynomial.eval ((↑M - ↑k) ^ 2) P * BallotFive.E M k [ZMOD ↑p ^ H]",
+      "deps": [
+        "BallotFive.E",
+        "BallotFive.scale_value",
+        "BallotFive.scales",
+        "BallotGamma.parity_parts"
+      ]
+    },
+    {
+      "id": "BallotFive.numeratorGain_of_shell",
+      "kind": "theorem",
+      "statement": "(∀ (p H M : ℕ), Nat.Prime p → 5 ≤ p → 0 < H → 0 < M → BallotFive.ShellPolynomials p H M) → BallotFive.NumeratorGain",
+      "deps": [
+        "BallotFive.NumeratorGain",
+        "BallotFive.ShellPolynomials",
+        "BallotFive.center",
+        "BallotFive.correction",
+        "BallotFive.correction_shell",
+        "BallotFive.fifth_decomposition",
+        "BallotFive.full",
+        "BallotFive.full_twice_center",
+        "BallotFive.modulus_supply",
+        "BallotFive.relative_central"
+      ]
+    },
+    {
+      "id": "BallotFive.odd_two_coprime",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Nat.Prime p → 5 ≤ p → IsCoprime (↑p) 2",
+      "deps": []
+    },
+    {
+      "id": "BallotFive.official_of_shell",
+      "kind": "theorem",
+      "statement": "(∀ (p H M : ℕ), Nat.Prime p → 5 ≤ p → 0 < H → 0 < M → BallotFive.ShellPolynomials p H M) →\n  ∀ (p n r : ℕ),\n    Nat.Prime p →\n      5 ≤ p →\n        0 < n →\n          0 < r → ∃ c, OMA.S_oeis_a361889.a (n * p ^ r) - OMA.S_oeis_a361889.a (n * p ^ (r - 1)) = ↑p ^ (3 * r) * ↑c",
+      "deps": [
+        "BallotFive.NumeratorGain",
+        "BallotFive.ShellPolynomials",
+        "BallotFive.exact_gain",
+        "BallotFive.numeratorGain_of_shell"
+      ]
+    },
+    {
+      "id": "BallotFive.pair_sum_recurrence",
+      "kind": "theorem",
+      "statement": "∀ (A j : ℕ), 0 < A → ↑(j + 1) * (BallotFive.upper A (j + 1) + BallotFive.upper A j) = 2 * ↑A * BallotFive.upper A j",
+      "deps": [
+        "BallotFive.upper"
+      ]
+    },
+    {
+      "id": "BallotFive.pathPoly",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → Polynomial ℤ",
+      "deps": [
+        "BallotFive.jump"
+      ]
+    },
+    {
+      "id": "BallotFive.path_spec",
+      "kind": "theorem",
+      "statement": "∀ (p H M k s : ℕ),\n  Nat.Prime p →\n    0 < M →\n      s < p →\n        ↑(BallotFive.upper (p * M) (p * k + s)) =\n          (BallotFive.unitEval p H k) (BallotFive.pathPoly p H M s) * ↑(BallotFive.upper (p * M) (p * k))",
+      "deps": [
+        "BallotFive.adjacent",
+        "BallotFive.invPoly",
+        "BallotFive.jump",
+        "BallotFive.pathPoly",
+        "BallotFive.unitEval",
+        "BallotFive.unitEval_C",
+        "BallotFive.upper"
+      ]
+    },
+    {
+      "id": "BallotFive.peel",
+      "kind": "theorem",
+      "statement": "∀ (p s n : ℕ), Nat.Prime p → 0 < n → ∀ (x : ℤ), ↑p ^ (s + padicValNat p n) ∣ ↑n * x ↔ ↑p ^ s ∣ x",
+      "deps": []
+    },
+    {
+      "id": "BallotFive.piecePoly",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → Polynomial ℤ",
+      "deps": [
+        "BallotFive.invPoly",
+        "BallotFive.pathPoly"
+      ]
+    },
+    {
+      "id": "BallotFive.pieces_divisible",
+      "kind": "theorem",
+      "statement": "∀ (p H M : ℕ), Nat.Prime p → 5 ≤ p → Polynomial.C ↑p ∣ BallotFive.allPieces p H M",
+      "deps": [
+        "BallotFive.allPieces",
+        "BallotFive.piecePoly",
+        "BallotFive.reducePoly",
+        "BallotFive.reduce_piece",
+        "BallotFive.sign_pair"
+      ]
+    },
+    {
+      "id": "BallotFive.polynomial_moments",
+      "kind": "theorem",
+      "statement": "∀ (D : ℤ) (N : ℕ) (f x : ℕ → ℤ),\n  (∀ (h : ℕ), D ∣ ∑ k ∈ Finset.range N, f k * x k ^ h) →\n    ∀ (P : Polynomial ℤ), D ∣ ∑ k ∈ Finset.range N, f k * Polynomial.eval (x k) P",
+      "deps": []
+    },
+    {
+      "id": "BallotFive.reducePoly",
+      "kind": "def",
+      "statement": "(p : ℕ) → Polynomial ℤ →+* Polynomial (ZMod p)",
+      "deps": []
+    },
+    {
+      "id": "BallotFive.reducePoly_C",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ) (z : ℤ), (BallotFive.reducePoly p) (Polynomial.C z) = Polynomial.C ↑z",
+      "deps": [
+        "BallotFive.reducePoly"
+      ]
+    },
+    {
+      "id": "BallotFive.reducePoly_X",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), (BallotFive.reducePoly p) Polynomial.X = Polynomial.X",
+      "deps": [
+        "BallotFive.reducePoly"
+      ]
+    },
+    {
+      "id": "BallotFive.reduce_inv",
+      "kind": "theorem",
+      "statement": "∀ (p H i : ℕ), (BallotFive.reducePoly p) (BallotFive.invPoly p H i) = Polynomial.C ↑i ^ ((p ^ H).totient - 1)",
+      "deps": [
+        "BallotFive.invPoly",
+        "BallotFive.reducePoly"
+      ]
+    },
+    {
+      "id": "BallotFive.reduce_path",
+      "kind": "theorem",
+      "statement": "∀ (p H M s : ℕ), (BallotFive.reducePoly p) (BallotFive.pathPoly p H M s) = (-1) ^ s",
+      "deps": [
+        "BallotFive.invPoly",
+        "BallotFive.jump",
+        "BallotFive.pathPoly",
+        "BallotFive.reducePoly"
+      ]
+    },
+    {
+      "id": "BallotFive.reduce_piece",
+      "kind": "theorem",
+      "statement": "∀ (p H M i : ℕ),\n  (BallotFive.reducePoly p) (BallotFive.piecePoly p H M i) =\n    -320 * (Polynomial.C ↑i ^ ((p ^ H).totient - 1)) ^ 2 * ((-1) ^ (i - 1)) ^ 5",
+      "deps": [
+        "BallotFive.invPoly",
+        "BallotFive.pathPoly",
+        "BallotFive.piecePoly",
+        "BallotFive.reducePoly",
+        "BallotFive.reducePoly_C",
+        "BallotFive.reduce_inv",
+        "BallotFive.reduce_path"
+      ]
+    },
+    {
+      "id": "BallotFive.reflect_E",
+      "kind": "theorem",
+      "statement": "∀ (N t : ℕ), 0 < t → t < 2 * N → BallotFive.E N (2 * N - t) = -BallotFive.E N t",
+      "deps": [
+        "BallotFive.E",
+        "BallotFive.addend",
+        "BallotFive.delta",
+        "BallotFive.lower",
+        "BallotFive.upper"
+      ]
+    },
+    {
+      "id": "BallotFive.reflect_block",
+      "kind": "theorem",
+      "statement": "∀ (p M k : ℕ), k < 2 * M → BallotFive.Eblock p M (2 * M - 1 - k) = -BallotFive.Eblock p M k",
+      "deps": [
+        "BallotFive.E",
+        "BallotFive.Eblock",
+        "BallotFive.reflect_E"
+      ]
+    },
+    {
+      "id": "BallotFive.relative_central",
+      "kind": "theorem",
+      "statement": "∀ (p n r : ℕ),\n  Nat.Prime p →\n    5 ≤ p →\n      0 < n →\n        0 < r →\n          ↑p ^ (3 * r + padicValNat p (BallotFive.full (n * p ^ (r - 1)))) ∣\n            ↑(BallotFive.full (n * p ^ r)) - ↑(BallotFive.full (n * p ^ (r - 1)))",
+      "deps": [
+        "B02R2EpochKazan.kazan",
+        "BallotFive.full"
+      ]
+    },
+    {
+      "id": "BallotFive.scale_value",
+      "kind": "theorem",
+      "statement": "∀ {p H M k : ℕ} {J : Polynomial ℤ},\n  BallotFive.scales p H M J k → ↑(BallotFive.E (p * M) (p * k)) = ↑(Polynomial.eval (↑k) J) ^ 5 * ↑(BallotFive.E M k)",
+      "deps": [
+        "BallotFive.E",
+        "BallotFive.addend",
+        "BallotFive.delta",
+        "BallotFive.lower",
+        "BallotFive.scales",
+        "BallotFive.upper"
+      ]
+    },
+    {
+      "id": "BallotFive.scaledKernel",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℤ",
+      "deps": [
+        "BallotFive.E"
+      ]
+    },
+    {
+      "id": "BallotFive.scaledKernel_identity",
+      "kind": "theorem",
+      "statement": "∀ (M k : ℕ),\n  0 < M →\n    ↑M ^ 2 * BallotFive.scaledKernel M k =\n      ↑((2 * M).choose k) ^ 5 * (5 * ↑M ^ 4 * (↑M - ↑k) + 5 * ↑M ^ 2 * (↑M - ↑k) ^ 3 - 10 * (↑M - ↑k) ^ 5)",
+      "deps": [
+        "BallotFive.E",
+        "BallotFive.addend",
+        "BallotFive.addend_eq_choose",
+        "BallotFive.delta",
+        "BallotFive.scaledKernel",
+        "BallotFiveMoments.displacement",
+        "BallotFiveMoments.drift",
+        "BallotFiveMoments.leftCoeff",
+        "BallotFiveMoments.rightCoeff"
+      ]
+    },
+    {
+      "id": "BallotFive.scaled_monomial",
+      "kind": "theorem",
+      "statement": "∀ (M h : ℕ),\n  0 < M →\n    BallotFive.center M * ↑M ^ 3 ∣ 2 ^ (2 * h) * ∑ k ∈ Finset.range M, BallotFive.scaledKernel M k * ((↑M - ↑k) ^ 2) ^ h",
+      "deps": [
+        "BallotFive.center",
+        "BallotFive.scaledKernel",
+        "BallotFive.scaledKernel_identity",
+        "BallotFive.supply_even",
+        "BallotFiveMoments.evenMoment"
+      ]
+    },
+    {
+      "id": "BallotFive.scales",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → Polynomial ℤ → ℕ → Prop",
+      "deps": [
+        "BallotFive.lower",
+        "BallotFive.upper"
+      ]
+    },
+    {
+      "id": "BallotFive.scales_from_unit",
+      "kind": "theorem",
+      "statement": "∀ {p H M : ℕ} (J : Polynomial ℤ),\n  BallotGamma.Approximation p H →\n    (∀ k ≤ 2 * M,\n        ↑(Polynomial.eval (↑k) J) * BallotGamma.unitFactorial p H k * BallotGamma.unitFactorial p H (2 * M - k) =\n          BallotGamma.unitFactorial p H (2 * M)) →\n      (∀ k < 2 * M,\n          ∀ (i j : ZMod (p ^ H)),\n            i * BallotGamma.unitFactorial p H k = 1 →\n              j * BallotGamma.unitFactorial p H (2 * M - k) = 1 →\n                ↑(BallotFive.upper (p * M) (p * k)) =\n                    BallotGamma.unitFactorial p H (2 * M) * i * j * ↑(BallotFive.upper M k) ∧\n                  ↑(BallotFive.lower (p * M) (p * k)) =\n                    BallotGamma.unitFactorial p H (2 * M) * i * j * ↑(BallotFive.lower M k)) →\n        ∀ k < 2 * M, BallotFive.scales p H M J k",
+      "deps": [
+        "BallotFive.lower",
+        "BallotFive.scales",
+        "BallotFive.upper",
+        "BallotGamma.Approximation",
+        "BallotGamma.unitFactorial"
+      ]
+    },
+    {
+      "id": "BallotFive.shell_polynomials",
+      "kind": "theorem",
+      "statement": "∀ (p H M : ℕ), Nat.Prime p → 5 ≤ p → 0 < H → 0 < M → BallotFive.ShellPolynomials p H M",
+      "deps": [
+        "BallotFive.E",
+        "BallotFive.ShellPolynomials",
+        "BallotFive.lower",
+        "BallotFive.multiple_shell",
+        "BallotFive.scales",
+        "BallotFive.scales_from_unit",
+        "BallotFive.unit_shell",
+        "BallotFive.upper",
+        "BallotGamma.Approximation",
+        "BallotGamma.approximation",
+        "BallotGamma.ratio_polynomials",
+        "BallotGamma.unitFactorial",
+        "BallotScale.upper_lower_scale"
+      ]
+    },
+    {
+      "id": "BallotFive.sign_pair",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] (p i : ℕ), Odd p → 1 ≤ i → i < p → (-1) ^ (p - i - 1) = -(-1) ^ (i - 1)",
+      "deps": []
+    },
+    {
+      "id": "BallotFive.single_piece",
+      "kind": "theorem",
+      "statement": "∀ (p H M k i : ℕ),\n  Nat.Prime p →\n    0 < M →\n      i ∈ Finset.Ico 1 p →\n        ↑(BallotFive.E (p * M) (p * k + i)) =\n          ↑p ^ 2 * ↑M ^ 2 * ↑(BallotFive.upper (p * M) (p * k)) ^ 5 *\n            (BallotFive.unitEval p H k) (BallotFive.piecePoly p H M i)",
+      "deps": [
+        "BallotFive.E",
+        "BallotFive.addend",
+        "BallotFive.adjacent",
+        "BallotFive.delta",
+        "BallotFive.invPoly",
+        "BallotFive.lower",
+        "BallotFive.pathPoly",
+        "BallotFive.path_spec",
+        "BallotFive.piecePoly",
+        "BallotFive.unitEval",
+        "BallotFive.unitEval_C",
+        "BallotFive.upper"
+      ]
+    },
+    {
+      "id": "BallotFive.supply_even",
+      "kind": "theorem",
+      "statement": "∀ (M j h : ℕ),\n  0 < M →\n    j = 1 ∨ j = 3 ∨ j = 5 →\n      BallotFive.center M * ↑M ^ 5 ∣ ↑M ^ (5 - j) * (2 ^ (2 * h) * BallotFiveMoments.evenMoment M (2 * h + j))",
+      "deps": [
+        "BallotFive.center",
+        "BallotFive.weightedInput",
+        "BallotFiveMoments.center",
+        "BallotFiveMoments.evenMoment",
+        "BallotFiveMoments.even_row_moment"
+      ]
+    },
+    {
+      "id": "BallotFive.telescopes",
+      "kind": "theorem",
+      "statement": "∀ (f : ℕ → ℤ) (e : ℕ),\n  0 < e → ∀ (m : ℕ), ∑ k ∈ Finset.range (m + 1), (f k ^ e - (if k = 0 then 0 else f (k - 1)) ^ e) = f m ^ e",
+      "deps": []
+    },
+    {
+      "id": "BallotFive.unitEval",
+      "kind": "def",
+      "statement": "(p H : ℕ) → ℕ → Polynomial ℤ →+* ZMod (p ^ H)",
+      "deps": []
+    },
+    {
+      "id": "BallotFive.unitEval_C",
+      "kind": "theorem",
+      "statement": "∀ (p H k : ℕ) (a : ℤ), (BallotFive.unitEval p H k) (Polynomial.C a) = ↑a",
+      "deps": [
+        "BallotFive.unitEval"
+      ]
+    },
+    {
+      "id": "BallotFive.unitEval_X",
+      "kind": "theorem",
+      "statement": "∀ (p H k : ℕ), (BallotFive.unitEval p H k) Polynomial.X = ↑k",
+      "deps": [
+        "BallotFive.unitEval"
+      ]
+    },
+    {
+      "id": "BallotFive.unit_shell",
+      "kind": "theorem",
+      "statement": "∀ (p H M : ℕ),\n  Nat.Prime p →\n    5 ≤ p →\n      0 < H →\n        0 < M →\n          ∀ (J : Polynomial ℤ),\n            (∀ k < 2 * M, ↑(BallotFive.upper (p * M) (p * k)) = ↑(Polynomial.eval (↑k) J) * ↑(BallotFive.upper M k)) →\n              ∃ Q,\n                ∀ k < M,\n                  have x := 2 * ↑M - 1 - 2 * ↑k;\n                  ∑ i ∈ Finset.Ico 1 p, BallotFive.E (p * M) (p * k + i) ≡\n                    ↑p ^ 3 * ↑M ^ 2 * BallotFive.upper M k ^ 5 * x * Polynomial.eval (x ^ 2) Q [ZMOD ↑p ^ H]",
+      "deps": [
+        "BallotFive.E",
+        "BallotFive.Eblock",
+        "BallotFive.general_block",
+        "BallotFive.intEval_cast",
+        "BallotFive.reflect_block",
+        "BallotFive.unitEval",
+        "BallotFive.upper",
+        "BallotGamma.atZ",
+        "BallotGamma.parity_parts"
+      ]
+    },
+    {
+      "id": "BallotFive.units_poly",
+      "kind": "theorem",
+      "statement": "∀ (p H M : ℕ),\n  0 < M →\n    ↑p ^ H ∣ ↑p ^ 3 * (↑M ^ 3 * BallotFive.center M) →\n      ∀ (Q : Polynomial ℤ),\n        ↑p ^ H ∣\n          ∑ k ∈ Finset.range M,\n            ↑p ^ 3 * ↑M ^ 2 * BallotFive.upper M k ^ 5 * (2 * ↑M - 1 - 2 * ↑k) *\n              Polynomial.eval ((2 * ↑M - 1 - 2 * ↑k) ^ 2) Q",
+      "deps": [
+        "BallotFive.center",
+        "BallotFive.polynomial_moments",
+        "BallotFive.upper",
+        "BallotFive.weightedInput",
+        "BallotFiveMoments.center",
+        "BallotFiveMoments.oddMoment",
+        "BallotFiveMoments.odd_row_moment"
+      ]
+    },
+    {
+      "id": "BallotFive.upper",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℤ",
+      "deps": []
+    },
+    {
+      "id": "BallotFive.weightedInput",
+      "kind": "theorem",
+      "statement": "BallotFiveMoments.WeightedDivisibility",
+      "deps": [
+        "BallotFiveMoments.WeightedDivisibility",
+        "BallotFiveWeighted.choose_dvd_weighted"
+      ]
+    },
+    {
+      "id": "BallotFiveMoments.WeightedDivisibility",
+      "kind": "def",
+      "statement": "Prop",
+      "deps": [
+        "BallotFiveMoments.displacement",
+        "BallotFiveMoments.leftCoeff",
+        "BallotFiveMoments.rightCoeff"
+      ]
+    },
+    {
+      "id": "BallotFiveMoments.center",
+      "kind": "def",
+      "statement": "ℕ → ℤ",
+      "deps": []
+    },
+    {
+      "id": "BallotFiveMoments.displacement",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℤ",
+      "deps": []
+    },
+    {
+      "id": "BallotFiveMoments.drift",
+      "kind": "theorem",
+      "statement": "∀ (n k : ℕ),\n  BallotFiveMoments.displacement n k * ↑((n + 1).choose k) =\n    (↑n + 1) * (BallotFiveMoments.leftCoeff n k - BallotFiveMoments.rightCoeff n k)",
+      "deps": [
+        "BallotFiveMoments.displacement",
+        "BallotFiveMoments.leftCoeff",
+        "BallotFiveMoments.pascal",
+        "BallotFiveMoments.rightCoeff"
+      ]
+    },
+    {
+      "id": "BallotFiveMoments.evenMoment",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℤ",
+      "deps": []
+    },
+    {
+      "id": "BallotFiveMoments.even_piece",
+      "kind": "theorem",
+      "statement": "BallotFiveMoments.WeightedDivisibility →\n  ∀ (M s h : ℕ),\n    0 < M →\n      s = 1 ∨ s = 3 ∨ s = 5 →\n        BallotFiveMoments.center M * ↑M ^ s ∣ 2 ^ (2 * h) * BallotFiveMoments.evenMoment M (2 * h + s)",
+      "deps": [
+        "BallotFiveMoments.WeightedDivisibility",
+        "BallotFiveMoments.center",
+        "BallotFiveMoments.displacement",
+        "BallotFiveMoments.drift",
+        "BallotFiveMoments.evenMoment",
+        "BallotFiveMoments.leftCoeff",
+        "BallotFiveMoments.move_powers",
+        "BallotFiveMoments.pascal",
+        "BallotFiveMoments.polynomial_fifth",
+        "BallotFiveMoments.rightCoeff"
+      ]
+    },
+    {
+      "id": "BallotFiveMoments.even_row_moment",
+      "kind": "theorem",
+      "statement": "BallotFiveMoments.WeightedDivisibility →\n  ∀ (M d : ℕ),\n    0 < M → Odd d → BallotFiveMoments.center M * ↑M ^ min d 5 ∣ 2 ^ (d - min d 5) * BallotFiveMoments.evenMoment M d",
+      "deps": [
+        "BallotFiveMoments.WeightedDivisibility",
+        "BallotFiveMoments.center",
+        "BallotFiveMoments.evenMoment",
+        "BallotFiveMoments.even_piece"
+      ]
+    },
+    {
+      "id": "BallotFiveMoments.leftCoeff",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℤ",
+      "deps": []
+    },
+    {
+      "id": "BallotFiveMoments.move_powers",
+      "kind": "theorem",
+      "statement": "∀ (x b l r u c : ℤ) (s h : ℕ),\n  s ≤ 5 →\n    b = l + r →\n      x * b = u * (l - r) →\n        c ^ (2 * h) * (x ^ (2 * h + s) * b ^ 5) = u ^ s * ((c * x) ^ (2 * h) * ((l - r) ^ s * (l + r) ^ (5 - s)))",
+      "deps": []
+    },
+    {
+      "id": "BallotFiveMoments.oddMoment",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℤ",
+      "deps": []
+    },
+    {
+      "id": "BallotFiveMoments.odd_row_moment",
+      "kind": "theorem",
+      "statement": "BallotFiveMoments.WeightedDivisibility →\n  ∀ (M d : ℕ), 0 < M → Odd d → ↑M * BallotFiveMoments.center M ∣ BallotFiveMoments.oddMoment M d",
+      "deps": [
+        "BallotFiveMoments.WeightedDivisibility",
+        "BallotFiveMoments.center",
+        "BallotFiveMoments.displacement",
+        "BallotFiveMoments.drift",
+        "BallotFiveMoments.leftCoeff",
+        "BallotFiveMoments.move_powers",
+        "BallotFiveMoments.oddMoment",
+        "BallotFiveMoments.pascal",
+        "BallotFiveMoments.polynomial_fifth",
+        "BallotFiveMoments.rightCoeff"
+      ]
+    },
+    {
+      "id": "BallotFiveMoments.pascal",
+      "kind": "theorem",
+      "statement": "∀ (n k : ℕ), ↑((n + 1).choose k) = BallotFiveMoments.leftCoeff n k + BallotFiveMoments.rightCoeff n k",
+      "deps": [
+        "BallotFiveMoments.leftCoeff",
+        "BallotFiveMoments.rightCoeff"
+      ]
+    },
+    {
+      "id": "BallotFiveMoments.polynomial_fifth",
+      "kind": "theorem",
+      "statement": "BallotFiveMoments.WeightedDivisibility →\n  ∀ (n m h s : ℕ),\n    m ≤ n →\n      s = 1 ∨ s = 3 ∨ s = 5 →\n        ↑(n.choose m) ∣\n          ∑ k ∈ Finset.range (m + 1),\n            BallotFiveMoments.displacement n k ^ (2 * h) *\n              ((BallotFiveMoments.leftCoeff n k - BallotFiveMoments.rightCoeff n k) ^ s *\n                (BallotFiveMoments.leftCoeff n k + BallotFiveMoments.rightCoeff n k) ^ (5 - s))",
+      "deps": [
+        "BallotFiveMoments.WeightedDivisibility",
+        "BallotFiveMoments.displacement",
+        "BallotFiveMoments.leftCoeff",
+        "BallotFiveMoments.rightCoeff"
+      ]
+    },
+    {
+      "id": "BallotFiveMoments.rightCoeff",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℤ",
+      "deps": []
+    },
+    {
+      "id": "BallotFiveWeighted.choose_dvd_weighted",
+      "kind": "theorem",
+      "statement": "∀ (n m h a b : ℕ),\n  m ≤ n →\n    ↑(n.choose m) ∣\n      ∑ k ∈ Finset.range (m + 1),\n        (↑n + 1 - 2 * ↑k) ^ (2 * h) *\n          (↑(n.choose k) ^ a * (if k = 0 then 0 else ↑(n.choose (k - 1))) ^ b -\n            ↑(n.choose k) ^ b * (if k = 0 then 0 else ↑(n.choose (k - 1))) ^ a)",
+      "deps": [
+        "BallotFiveWeighted.qWeighted",
+        "BallotFiveWeighted.weighted_zero",
+        "OMA.S_oeis_a361889.eval_one_qBinom",
+        "OMA.S_oeis_a361889.eval_one_qInt",
+        "OMA.S_oeis_a361889.monic_dvd_of_map_rat_dvd",
+        "OMA.S_oeis_a361889.qBinom",
+        "OMA.S_oeis_a361889.qBinom_eq_prod_cyclotomic",
+        "OMA.S_oeis_a361889.qBinom_monic",
+        "OMA.S_oeis_a361889.qInt"
+      ]
+    },
+    {
+      "id": "BallotFiveWeighted.qInt_blocks",
+      "kind": "theorem",
+      "statement": "∀ {ζ : ℂ} {d : ℕ},\n  2 ≤ d →\n    IsPrimitiveRoot ζ d →\n      ∀ (j r : ℕ),\n        Polynomial.eval₂ (Int.castRingHom ℂ) ζ (OMA.S_oeis_a361889.qInt (j * d + r)) =\n          Polynomial.eval₂ (Int.castRingHom ℂ) ζ (OMA.S_oeis_a361889.qInt r)",
+      "deps": [
+        "OMA.S_oeis_a361889.qInt"
+      ]
+    },
+    {
+      "id": "BallotFiveWeighted.qWeighted",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → ℕ → Polynomial ℤ",
+      "deps": [
+        "OMA.S_oeis_a361889.qBinom",
+        "OMA.S_oeis_a361889.qInt"
+      ]
+    },
+    {
+      "id": "BallotFiveWeighted.weighted_zero",
+      "kind": "theorem",
+      "statement": "∀ {ζ : ℂ} {d n m h a b : ℕ},\n  2 ≤ d →\n    IsPrimitiveRoot ζ d →\n      m ≤ n → n % d < m % d → Polynomial.eval₂ (Int.castRingHom ℂ) ζ (BallotFiveWeighted.qWeighted n m h a b) = 0",
+      "deps": [
+        "BallotFiveWeighted.qInt_blocks",
+        "BallotFiveWeighted.qWeighted",
+        "OMA.S_oeis_a361889.qBinom",
+        "OMA.S_oeis_a361889.qBinom_eq_zero_of_lt",
+        "OMA.S_oeis_a361889.qBinom_symm",
+        "OMA.S_oeis_a361889.qInt",
+        "OMA.S_oeis_a361889.qLucas"
+      ]
+    },
+    {
+      "id": "BallotGamma.Approximation",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Prop",
+      "deps": [
+        "BallotGamma.unitFactorial"
+      ]
+    },
+    {
+      "id": "BallotGamma.approximation",
+      "kind": "theorem",
+      "statement": "∀ {p H : ℕ}, Nat.Prime p → 5 ≤ p → 0 < H → BallotGamma.Approximation p H",
+      "deps": [
+        "A361889Discrete.reflected_product",
+        "BallotBlock.block",
+        "BallotBlock.block_expansion",
+        "BallotBlock.block_reflect",
+        "BallotBlock.word_factorial",
+        "BallotGamma.Approximation",
+        "BallotGamma.unitFactorial"
+      ]
+    },
+    {
+      "id": "BallotGamma.atZ",
+      "kind": "def",
+      "statement": "{R : Type u_1} → [CommRing R] → Polynomial ℤ → R → R",
+      "deps": []
+    },
+    {
+      "id": "BallotGamma.atZ_int",
+      "kind": "theorem",
+      "statement": "∀ (q : Polynomial ℤ) (x : ℤ), BallotGamma.atZ q x = Polynomial.eval x q",
+      "deps": [
+        "BallotGamma.atZ"
+      ]
+    },
+    {
+      "id": "BallotGamma.defect",
+      "kind": "def",
+      "statement": "{R : Type u_1} → [CommRing R] → ℤ → Polynomial ℤ → R → R → R",
+      "deps": [
+        "BallotGamma.atZ",
+        "BallotGamma.triple"
+      ]
+    },
+    {
+      "id": "BallotGamma.deviation",
+      "kind": "def",
+      "statement": "ℤ → Polynomial ℤ → Polynomial ℤ → Polynomial ℤ → Polynomial ℤ → Polynomial ℤ",
+      "deps": [
+        "BallotGamma.atZ",
+        "BallotGamma.triple"
+      ]
+    },
+    {
+      "id": "BallotGamma.eval_deviation",
+      "kind": "theorem",
+      "statement": "∀ (d : ℤ) (q a b c : Polynomial ℤ) (k : ℤ),\n  Polynomial.eval k (BallotGamma.deviation d q a b c) =\n    BallotGamma.triple d (Polynomial.eval (Polynomial.eval k a) q) (Polynomial.eval (Polynomial.eval k b) q)\n      (Polynomial.eval (Polynomial.eval k c) q)",
+      "deps": [
+        "BallotGamma.atZ",
+        "BallotGamma.atZ_int",
+        "BallotGamma.deviation",
+        "BallotGamma.hom_atZ",
+        "BallotGamma.triple"
+      ]
+    },
+    {
+      "id": "BallotGamma.halfInverse",
+      "kind": "def",
+      "statement": "ℕ → ℤ → Polynomial ℤ → Polynomial ℤ",
+      "deps": []
+    },
+    {
+      "id": "BallotGamma.half_inv",
+      "kind": "theorem",
+      "statement": "∀ {p H : ℕ} (s : ℤ),\n  2 * ↑s = 1 →\n    ∀ (J : Polynomial ℤ) (k : ℤ),\n      (↑(Polynomial.eval k J) - 1) ^ H = 0 →\n        (↑(Polynomial.eval k J) + 1) * ↑(Polynomial.eval k (BallotGamma.halfInverse H s J)) = 1",
+      "deps": [
+        "BallotGamma.halfInverse"
+      ]
+    },
+    {
+      "id": "BallotGamma.hom_atZ",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} {S : Type u_2} [inst : CommRing R] [inst_1 : CommRing S] (f : R →+* S) (q : Polynomial ℤ) (x : R),\n  f (BallotGamma.atZ q x) = BallotGamma.atZ q (f x)",
+      "deps": [
+        "BallotGamma.atZ"
+      ]
+    },
+    {
+      "id": "BallotGamma.hom_defect",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} {S : Type u_2} [inst : CommRing R] [inst_1 : CommRing S] (f : R →+* S) (d : ℤ) (q : Polynomial ℤ)\n  (a b : R), f (BallotGamma.defect d q a b) = BallotGamma.defect d q (f a) (f b)",
+      "deps": [
+        "BallotGamma.atZ",
+        "BallotGamma.defect",
+        "BallotGamma.hom_atZ"
+      ]
+    },
+    {
+      "id": "BallotGamma.integer_defect",
+      "kind": "theorem",
+      "statement": "∀ (d : ℤ) (q : Polynomial ℤ) (a : ℤ), ∃ W, ∀ (b : ℤ), BallotGamma.defect d q a b = a * b * (a - b) * Polynomial.eval b W",
+      "deps": [
+        "BallotGamma.atZ",
+        "BallotGamma.defect",
+        "BallotGamma.hom_defect",
+        "BallotGamma.three_roots",
+        "BallotGamma.triple"
+      ]
+    },
+    {
+      "id": "BallotGamma.integer_half",
+      "kind": "theorem",
+      "statement": "∀ {p H : ℕ}, Nat.Prime p → 5 ≤ p → 0 < H → ∃ s, 2 * ↑s = 1",
+      "deps": []
+    },
+    {
+      "id": "BallotGamma.parity_parts",
+      "kind": "theorem",
+      "statement": "∀ (Q : Polynomial ℤ),\n  ∃ E O,\n    ∀ (t : ℤ),\n      Polynomial.eval t Q + Polynomial.eval (-t) Q = 2 * Polynomial.eval (t ^ 2) E ∧\n        Polynomial.eval t Q - Polynomial.eval (-t) Q = 2 * t * Polynomial.eval (t ^ 2) O",
+      "deps": []
+    },
+    {
+      "id": "BallotGamma.ratio_polynomials",
+      "kind": "theorem",
+      "statement": "∀ {p H M : ℕ},\n  Nat.Prime p →\n    5 ≤ p →\n      0 < H →\n        BallotGamma.Approximation p H →\n          ∃ J W,\n            ∀ k ≤ 2 * M,\n              have z := ↑(Polynomial.eval (↑k) J);\n              z * BallotGamma.unitFactorial p H k * BallotGamma.unitFactorial p H (2 * M - k) =\n                  BallotGamma.unitFactorial p H (2 * M) ∧\n                z ^ 5 - 1 = ↑p ^ 3 * ↑(2 * M) * ↑k * ↑(2 * M - k) * ↑(Polynomial.eval (↑k) W) ∧\n                  z = ↑(Polynomial.eval (↑(2 * M - k)) J)",
+      "deps": [
+        "BallotGamma.Approximation",
+        "BallotGamma.atZ",
+        "BallotGamma.atZ_int",
+        "BallotGamma.defect",
+        "BallotGamma.deviation",
+        "BallotGamma.eval_deviation",
+        "BallotGamma.halfInverse",
+        "BallotGamma.half_inv",
+        "BallotGamma.integer_defect",
+        "BallotGamma.integer_half",
+        "BallotGamma.triple",
+        "BallotGamma.triple_eq",
+        "BallotGamma.unitFactorial"
+      ]
+    },
+    {
+      "id": "BallotGamma.three_roots",
+      "kind": "theorem",
+      "statement": "∀ (f : Polynomial (Polynomial ℤ)),\n  Polynomial.eval 0 f = 0 →\n    Polynomial.eval Polynomial.X f = 0 →\n      Polynomial.map (Polynomial.evalRingHom 0) f = 0 →\n        Polynomial.C Polynomial.X * Polynomial.X * (Polynomial.C Polynomial.X - Polynomial.X) ∣ f",
+      "deps": []
+    },
+    {
+      "id": "BallotGamma.triple",
+      "kind": "def",
+      "statement": "{R : Type u_1} → [CommRing R] → R → R → R → R → R",
+      "deps": []
+    },
+    {
+      "id": "BallotGamma.triple_eq",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] (d x y z : R),\n  (1 + d * x) * (1 + d * y) * (1 + d * z) = 1 + d * BallotGamma.triple d x y z",
+      "deps": [
+        "BallotGamma.triple"
+      ]
+    },
+    {
+      "id": "BallotGamma.unitFactorial",
+      "kind": "def",
+      "statement": "(p H : ℕ) → ℕ → ZMod (p ^ H)",
+      "deps": []
+    },
+    {
+      "id": "BallotScale.base",
+      "kind": "def",
+      "statement": "(p H : ℕ) → ZMod (p ^ H)",
+      "deps": []
+    },
+    {
+      "id": "BallotScale.base_unit",
+      "kind": "theorem",
+      "statement": "∀ {p H : ℕ}, Nat.Prime p → IsUnit (BallotScale.base p H)",
+      "deps": [
+        "BallotScale.base",
+        "BallotScale.prime_coprime"
+      ]
+    },
+    {
+      "id": "BallotScale.gg_cast",
+      "kind": "theorem",
+      "statement": "∀ {p H : ℕ},\n  Nat.Prime p → ∀ (a : ℕ), ↑(B02R2EpochKazan.gg p a) = BallotScale.base p H ^ a * BallotGamma.unitFactorial p H a",
+      "deps": [
+        "B02R2EpochKazan.gg",
+        "B02R2EpochKazan.gg_add",
+        "BallotGamma.unitFactorial",
+        "BallotScale.base",
+        "BallotScale.prime_coprime"
+      ]
+    },
+    {
+      "id": "BallotScale.natural_scaled",
+      "kind": "theorem",
+      "statement": "∀ {p A B x y t : ℕ},\n  0 < p →\n    0 < A →\n      B ≤ A →\n        p * A * x = p * t * (p * A).choose (p * B) →\n          A * y = t * A.choose B →\n            x * B02R2EpochKazan.gg p B * B02R2EpochKazan.gg p (A - B) = y * B02R2EpochKazan.gg p A",
+      "deps": [
+        "B02R2EpochKazan.F3",
+        "B02R2EpochKazan.gg"
+      ]
+    },
+    {
+      "id": "BallotScale.normalized",
+      "kind": "theorem",
+      "statement": "∀ {p H A B x y : ℕ},\n  Nat.Prime p →\n    B ≤ A →\n      x * B02R2EpochKazan.gg p B * B02R2EpochKazan.gg p (A - B) = y * B02R2EpochKazan.gg p A →\n        ↑x * BallotGamma.unitFactorial p H B * BallotGamma.unitFactorial p H (A - B) =\n          ↑y * BallotGamma.unitFactorial p H A",
+      "deps": [
+        "B02R2EpochKazan.gg",
+        "BallotGamma.unitFactorial",
+        "BallotScale.base",
+        "BallotScale.base_unit",
+        "BallotScale.gg_cast"
+      ]
+    },
+    {
+      "id": "BallotScale.prev",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "BallotScale.prev_mul",
+      "kind": "theorem",
+      "statement": "∀ {a : ℕ}, 0 < a → ∀ (b : ℕ), a * BallotScale.prev a b = b * a.choose b",
+      "deps": [
+        "BallotScale.prev"
+      ]
+    },
+    {
+      "id": "BallotScale.prime_coprime",
+      "kind": "theorem",
+      "statement": "∀ {p j : ℕ}, Nat.Prime p → j ∈ Finset.Ico 1 p → j.Coprime p",
+      "deps": []
+    },
+    {
+      "id": "BallotScale.upper_lower_scale",
+      "kind": "theorem",
+      "statement": "∀ {p H M k : ℕ},\n  Nat.Prime p →\n    k < 2 * M →\n      ∀ (ik ic : ZMod (p ^ H)),\n        ik * BallotGamma.unitFactorial p H k = 1 →\n          ic * BallotGamma.unitFactorial p H (2 * M - k) = 1 →\n            ↑(BallotFive.upper (p * M) (p * k)) =\n                BallotGamma.unitFactorial p H (2 * M) * ik * ic * ↑(BallotFive.upper M k) ∧\n              ↑(BallotFive.lower (p * M) (p * k)) =\n                BallotGamma.unitFactorial p H (2 * M) * ik * ic * ↑(BallotFive.lower M k)",
+      "deps": [
+        "BallotFive.lower",
+        "BallotFive.upper",
+        "BallotGamma.unitFactorial",
+        "BallotScale.natural_scaled",
+        "BallotScale.normalized",
+        "BallotScale.prev",
+        "BallotScale.prev_mul",
+        "BallotScale.upper_mul"
+      ]
+    },
+    {
+      "id": "BallotScale.upper_mul",
+      "kind": "theorem",
+      "statement": "∀ {a : ℕ}, 0 < a → ∀ (b : ℕ), a * (a - 1).choose b = (a - b) * a.choose b",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a361889.S_one_eq",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.S_oeis_a361889.S 1 n = ↑(n.choose (n / 2))",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a361889.choose_dvd_antiSum",
+      "kind": "theorem",
+      "statement": "∀ (n m a b : ℕ),\n  m ≤ n →\n    1 ≤ a →\n      1 ≤ b →\n        ↑(n.choose m) ∣\n          ∑ k ∈ Finset.Icc 1 m,\n            (↑(n.choose k) ^ a * ↑(n.choose (k - 1)) ^ b - ↑(n.choose k) ^ b * ↑(n.choose (k - 1)) ^ a)",
+      "deps": [
+        "OMA.S_oeis_a361889.eval_one_qBinom",
+        "OMA.S_oeis_a361889.eval_qAntiSum_eq_zero",
+        "OMA.S_oeis_a361889.monic_dvd_of_map_rat_dvd",
+        "OMA.S_oeis_a361889.qAntiSum",
+        "OMA.S_oeis_a361889.qBinom",
+        "OMA.S_oeis_a361889.qBinom_eq_prod_cyclotomic",
+        "OMA.S_oeis_a361889.qBinom_monic"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a361889.coeff_prod_qBinom",
+      "kind": "theorem",
+      "statement": "∀ (ζ : ℂ) (n k : ℕ),\n  (∏ i ∈ Finset.range n, (1 + Polynomial.C (ζ ^ i) * Polynomial.X)).coeff k =\n    ζ ^ (k * (k - 1) / 2) * Polynomial.eval₂ (Int.castRingHom ℂ) ζ (OMA.S_oeis_a361889.qBinom n k)",
+      "deps": [
+        "OMA.S_oeis_a361889.nat_tri_succ",
+        "OMA.S_oeis_a361889.qBinom",
+        "OMA.S_oeis_a361889.qBinom_eq_zero_of_lt"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a361889.denominator_divides_fifth",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.S_oeis_a361889.S 1 n ∣ OMA.S_oeis_a361889.S 5 n",
+      "deps": [
+        "OMA.S_oeis_a361889.S_one_eq",
+        "OMA.S_oeis_a361889.choose_dvd_antiSum",
+        "OMA.S_oeis_a361889.sum_pow_telescope"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a361889.div_sub_add_eq",
+      "kind": "theorem",
+      "statement": "∀ (n m d : ℕ), m ≤ n → 0 < d → n / d = m / d + (n - m) / d + if n % d < m % d then 1 else 0",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a361889.eval_one_qBinom",
+      "kind": "theorem",
+      "statement": "∀ (n k : ℕ), Polynomial.eval 1 (OMA.S_oeis_a361889.qBinom n k) = ↑(n.choose k)",
+      "deps": [
+        "OMA.S_oeis_a361889.qBinom"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a361889.eval_one_qInt",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), Polynomial.eval 1 (OMA.S_oeis_a361889.qInt n) = ↑n",
+      "deps": [
+        "OMA.S_oeis_a361889.qInt"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a361889.eval_qAntiSum_eq_zero",
+      "kind": "theorem",
+      "statement": "∀ {ζ : ℂ} {d n m a b : ℕ},\n  2 ≤ d →\n    IsPrimitiveRoot ζ d →\n      n % d < m % d → 1 ≤ a → 1 ≤ b → Polynomial.eval₂ (Int.castRingHom ℂ) ζ (OMA.S_oeis_a361889.qAntiSum n m a b) = 0",
+      "deps": [
+        "OMA.S_oeis_a361889.qAntiSum",
+        "OMA.S_oeis_a361889.qBinom",
+        "OMA.S_oeis_a361889.qBinom_eq_zero_of_lt",
+        "OMA.S_oeis_a361889.qBinom_symm",
+        "OMA.S_oeis_a361889.qLucas"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a361889.monic_dvd_of_map_rat_dvd",
+      "kind": "theorem",
+      "statement": "∀ {g f : Polynomial ℤ}, g.Monic → Polynomial.map (Int.castRingHom ℚ) g ∣ Polynomial.map (Int.castRingHom ℚ) f → g ∣ f",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a361889.nat_tri_succ",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), (k + 1) * k / 2 = k * (k - 1) / 2 + k",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a361889.pow_tri_div_mod",
+      "kind": "theorem",
+      "statement": "∀ {ζ : ℂ} {d : ℕ},\n  2 ≤ d →\n    IsPrimitiveRoot ζ d → ∀ (k : ℕ), ζ ^ (k * (k - 1) / 2) = (-1) ^ ((d - 1) * (k / d)) * ζ ^ (k % d * (k % d - 1) / 2)",
+      "deps": [
+        "OMA.S_oeis_a361889.tri_div_mod"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a361889.prod_blocks_eq",
+      "kind": "theorem",
+      "statement": "∀ {ζ : ℂ} {d : ℕ},\n  0 < d →\n    IsPrimitiveRoot ζ d →\n      ∀ (q : ℕ), ∏ i ∈ Finset.range (q * d), (1 + Polynomial.C (ζ ^ i) * Polynomial.X) = (1 - (-Polynomial.X) ^ d) ^ q",
+      "deps": [
+        "OMA.S_oeis_a361889.prod_one_add_pow_X"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a361889.prod_one_add_pow_X",
+      "kind": "theorem",
+      "statement": "∀ {ζ : ℂ} {d : ℕ},\n  0 < d →\n    IsPrimitiveRoot ζ d → ∏ i ∈ Finset.range d, (1 + Polynomial.C (ζ ^ i) * Polynomial.X) = 1 - (-Polynomial.X) ^ d",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a361889.qAntiSum",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → Polynomial ℤ",
+      "deps": [
+        "OMA.S_oeis_a361889.qBinom"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a361889.qBinom",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Polynomial ℤ",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a361889.qBinom_eq_prod_cyclotomic",
+      "kind": "theorem",
+      "statement": "∀ (n m : ℕ), m ≤ n → OMA.S_oeis_a361889.qBinom n m = ∏ d ∈ Finset.Icc 2 n with n % d < m % d, Polynomial.cyclotomic d ℤ",
+      "deps": [
+        "OMA.S_oeis_a361889.div_sub_add_eq",
+        "OMA.S_oeis_a361889.qBinom",
+        "OMA.S_oeis_a361889.qFact",
+        "OMA.S_oeis_a361889.qFact_eq_prod_cyclotomic",
+        "OMA.S_oeis_a361889.qFact_mul_qBinom",
+        "OMA.S_oeis_a361889.qFact_ne_zero"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a361889.qBinom_eq_zero_of_lt",
+      "kind": "theorem",
+      "statement": "∀ {n k : ℕ}, n < k → OMA.S_oeis_a361889.qBinom n k = 0",
+      "deps": [
+        "OMA.S_oeis_a361889.qBinom"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a361889.qBinom_monic",
+      "kind": "theorem",
+      "statement": "∀ (n m : ℕ), m ≤ n → (OMA.S_oeis_a361889.qBinom n m).Monic",
+      "deps": [
+        "OMA.S_oeis_a361889.qBinom",
+        "OMA.S_oeis_a361889.qBinom_eq_prod_cyclotomic"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a361889.qBinom_self",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.S_oeis_a361889.qBinom n n = 1",
+      "deps": [
+        "OMA.S_oeis_a361889.qBinom",
+        "OMA.S_oeis_a361889.qBinom_eq_zero_of_lt"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a361889.qBinom_symm",
+      "kind": "theorem",
+      "statement": "∀ (n k : ℕ), k ≤ n → OMA.S_oeis_a361889.qBinom n (n - k) = OMA.S_oeis_a361889.qBinom n k",
+      "deps": [
+        "OMA.S_oeis_a361889.qBinom",
+        "OMA.S_oeis_a361889.qFact",
+        "OMA.S_oeis_a361889.qFact_mul_qBinom",
+        "OMA.S_oeis_a361889.qFact_ne_zero"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a361889.qFact",
+      "kind": "def",
+      "statement": "ℕ → Polynomial ℤ",
+      "deps": [
+        "OMA.S_oeis_a361889.qInt"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a361889.qFact_eq_prod_cyclotomic",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ), OMA.S_oeis_a361889.qFact N = ∏ d ∈ Finset.Icc 2 N, Polynomial.cyclotomic d ℤ ^ (N / d)",
+      "deps": [
+        "OMA.S_oeis_a361889.qFact",
+        "OMA.S_oeis_a361889.qInt",
+        "OMA.S_oeis_a361889.qInt_eq_prod_cyclotomic"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a361889.qFact_mul_qBinom",
+      "kind": "theorem",
+      "statement": "∀ (n k : ℕ),\n  k ≤ n →\n    OMA.S_oeis_a361889.qFact k * OMA.S_oeis_a361889.qFact (n - k) * OMA.S_oeis_a361889.qBinom n k =\n      OMA.S_oeis_a361889.qFact n",
+      "deps": [
+        "OMA.S_oeis_a361889.qBinom",
+        "OMA.S_oeis_a361889.qBinom_self",
+        "OMA.S_oeis_a361889.qFact",
+        "OMA.S_oeis_a361889.qInt",
+        "OMA.S_oeis_a361889.qInt_add"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a361889.qFact_ne_zero",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.S_oeis_a361889.qFact n ≠ 0",
+      "deps": [
+        "OMA.S_oeis_a361889.eval_one_qInt",
+        "OMA.S_oeis_a361889.qFact",
+        "OMA.S_oeis_a361889.qInt"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a361889.qInt",
+      "kind": "def",
+      "statement": "ℕ → Polynomial ℤ",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a361889.qInt_add",
+      "kind": "theorem",
+      "statement": "∀ (a b : ℕ), OMA.S_oeis_a361889.qInt (a + b) = OMA.S_oeis_a361889.qInt a + Polynomial.X ^ a * OMA.S_oeis_a361889.qInt b",
+      "deps": [
+        "OMA.S_oeis_a361889.qInt"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a361889.qInt_eq_prod_cyclotomic",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), 0 < n → OMA.S_oeis_a361889.qInt n = ∏ d ∈ n.divisors.erase 1, Polynomial.cyclotomic d ℤ",
+      "deps": [
+        "OMA.S_oeis_a361889.qInt"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a361889.qLucas",
+      "kind": "theorem",
+      "statement": "∀ {ζ : ℂ} {d : ℕ},\n  2 ≤ d →\n    IsPrimitiveRoot ζ d →\n      ∀ (n k : ℕ),\n        Polynomial.eval₂ (Int.castRingHom ℂ) ζ (OMA.S_oeis_a361889.qBinom n k) =\n          ↑((n / d).choose (k / d)) * Polynomial.eval₂ (Int.castRingHom ℂ) ζ (OMA.S_oeis_a361889.qBinom (n % d) (k % d))",
+      "deps": [
+        "OMA.S_oeis_a361889.coeff_prod_qBinom",
+        "OMA.S_oeis_a361889.pow_tri_div_mod",
+        "OMA.S_oeis_a361889.prod_blocks_eq",
+        "OMA.S_oeis_a361889.qBinom",
+        "OMA.S_oeis_a361889.qBinom_eq_zero_of_lt"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a361889.sum_pow_telescope",
+      "kind": "theorem",
+      "statement": "∀ (n m r : ℕ),\n  1 ≤ r →\n    ∑ k ∈ Finset.range (m + 1), (↑(n.choose k) ^ r - (if k = 0 then 0 else ↑(n.choose (k - 1))) ^ r) = ↑(n.choose m) ^ r",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a361889.tri_add_eq",
+      "kind": "theorem",
+      "statement": "∀ (a b : ℕ), (a + b) * (a + b - 1) / 2 = a * (a - 1) / 2 + a * b + b * (b - 1) / 2",
+      "deps": [
+        "OMA.S_oeis_a361889.two_dvd_mul_pred"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a361889.tri_div_mod",
+      "kind": "theorem",
+      "statement": "∀ (k d : ℕ), k * (k - 1) / 2 = k / d * d * (k / d * d - 1) / 2 + k / d * d * (k % d) + k % d * (k % d - 1) / 2",
+      "deps": [
+        "OMA.S_oeis_a361889.tri_add_eq"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a361889.two_dvd_mul_pred",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), 2 ∣ m * (m - 1)",
+      "deps": []
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "∀ (p n r : ℕ),\n  Nat.Prime p →\n    5 ≤ p →\n      0 < n → 0 < r → ∃ c, OMA.S_oeis_a361889.a (n * p ^ r) - OMA.S_oeis_a361889.a (n * p ^ (r - 1)) = ↑p ^ (3 * r) * ↑c",
+      "deps": [
+        "BallotFive.official_of_shell",
+        "BallotFive.shell_polynomials"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCancelMonoid.toAddRightCancelMonoid",
+    "AddCommGroup.toAddCancelCommMonoid",
+    "AddCommGroup.toAddCommMonoid",
+    "AddCommGroup.toAddGroup",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommGroupWithOne.toAddCommMonoidWithOne",
+    "AddCommGroupWithOne.toAddGroupWithOne",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid",
+    "AddCommMonoid.toAddCommSemigroup",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddCommMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.instFGInt",
+    "AddGroup.toAddCancelMonoid",
+    "AddGroup.toSubNegMonoid",
+    "AddGroup.toSubtractionMonoid",
+    "AddGroupWithOne",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddGroupWithOne.toIntCast",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid",
+    "AddMonoid.fg_of_addGroup_fg",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoid.toNSMul",
+    "AddMonoidHomClass.toAddHomClass",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddRightCancelMonoid.toAddRightCancelSemigroup",
+    "AddRightCancelSemigroup.toIsRightCancelAdd",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "AlgHom",
+    "AlgHom.funLike",
+    "Algebra.algebraMap",
+    "Algebra.id",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.false",
+    "Bool.true",
+    "CStarAlgebra.toNormedRing",
+    "CharP.cast_eq_zero",
+    "CharP.ofCharZero",
+    "CharZero.neg_eq_self_iff",
+    "Classical.choose",
+    "Classical.choose_spec",
+    "Classical.not_not",
+    "Classical.propDecidable",
+    "CommCStarAlgebra.toCStarAlgebra",
+    "CommGroup.toDivisionCommMonoid",
+    "CommGroupWithZero.toCommMonoidWithZero",
+    "CommMagma.toMul",
+    "CommMonoid",
+    "CommMonoid.toMonoid",
+    "CommMonoidWithZero.toMonoidWithZero",
+    "CommRing",
+    "CommRing.toCommMonoid",
+    "CommRing.toCommSemiring",
+    "CommRing.toNonAssocCommRing",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemigroup.toCommMagma",
+    "CommSemigroup.toSemigroup",
+    "CommSemiring.toCommMonoid",
+    "CommSemiring.toCommMonoidWithZero",
+    "CommSemiring.toNonUnitalCommSemiring",
+    "CommSemiring.toSemiring",
+    "Complex",
+    "Complex.I",
+    "Complex.addCommGroup",
+    "Complex.addGroupWithOne",
+    "Complex.commRing",
+    "Complex.exp",
+    "Complex.instAdd",
+    "Complex.instAddCommMonoid",
+    "Complex.instCharZero",
+    "Complex.instCommSemiring",
+    "Complex.instDecidableEq",
+    "Complex.instDivInvMonoid",
+    "Complex.instField",
+    "Complex.instMul",
+    "Complex.instNatCast",
+    "Complex.instNeg",
+    "Complex.instNonUnitalCommRing",
+    "Complex.instNontrivial",
+    "Complex.instNormedField",
+    "Complex.instOne",
+    "Complex.instRing",
+    "Complex.instSemiring",
+    "Complex.instSub",
+    "Complex.instZero",
+    "Complex.isAlgClosed",
+    "Complex.isPrimitiveRoot_exp",
+    "Complex.ofReal",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "DFunLike.coe",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "DecidableEq",
+    "DecidablePred",
+    "Disjoint",
+    "Distrib.leftDistribClass",
+    "Distrib.rightDistribClass",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DivInvMonoid.toDiv",
+    "DivInvMonoid.toInv",
+    "DivInvMonoid.toMonoid",
+    "DivisionCommMonoid.toDivisionMonoid",
+    "DivisionMonoid.toDivInvMonoid",
+    "DivisionRing.isSimpleRing",
+    "DivisionRing.toDivisionSemiring",
+    "DivisionRing.toRatAlgebra",
+    "DivisionRing.toRing",
+    "DivisionSemiring.toSemiring",
+    "Dvd",
+    "Dvd.dvd",
+    "Dvd.dvd.add",
+    "Dvd.dvd.mul_left",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.casesOn",
+    "Eq.le",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Equiv",
+    "Equiv.Perm",
+    "Equiv.instEquivLike",
+    "Equiv.neg",
+    "Equiv.prod_comp",
+    "Equiv.sum_comp",
+    "EquivLike.toFunLike",
+    "EuclideanDomain.toMulDivCancelClass",
+    "Even",
+    "Even.neg_one_pow",
+    "Even.neg_pow",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "Fact",
+    "Fact.mk",
+    "False",
+    "False.elim",
+    "Field.toCommRing",
+    "Field.toDivisionRing",
+    "Field.toEuclideanDomain",
+    "Field.toSemifield",
+    "FiniteField.roots_X_pow_card_sub_X",
+    "Finset",
+    "Finset.Icc",
+    "Finset.Icc_eq_empty_of_lt",
+    "Finset.Icc_subset_Icc_right",
+    "Finset.Ico",
+    "Finset.Ioc",
+    "Finset.Ioc_union_Ioc_eq_Ioc",
+    "Finset.card",
+    "Finset.card_range",
+    "Finset.coe_filter",
+    "Finset.decidableEq",
+    "Finset.decidableMem",
+    "Finset.disjoint_filter_filter",
+    "Finset.disjoint_left",
+    "Finset.dvd_sum",
+    "Finset.erase",
+    "Finset.erase_eq",
+    "Finset.erase_insert",
+    "Finset.ext",
+    "Finset.filter",
+    "Finset.filter.congr_simp",
+    "Finset.filter_congr",
+    "Finset.filter_empty",
+    "Finset.filter_union",
+    "Finset.image",
+    "Finset.induction",
+    "Finset.instEmptyCollection",
+    "Finset.instInsert",
+    "Finset.instOrderBot",
+    "Finset.instPartialOrder",
+    "Finset.instSDiff",
+    "Finset.instSProd",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.instUnion",
+    "Finset.map",
+    "Finset.mem_Icc",
+    "Finset.mem_Icc._simp_1",
+    "Finset.mem_Ico",
+    "Finset.mem_Ioc",
+    "Finset.mem_coe",
+    "Finset.mem_erase",
+    "Finset.mem_filter",
+    "Finset.mem_image",
+    "Finset.mem_insert",
+    "Finset.mem_insert_of_mem",
+    "Finset.mem_insert_self",
+    "Finset.mem_powersetCard",
+    "Finset.mem_product",
+    "Finset.mem_range",
+    "Finset.mem_range._simp_1",
+    "Finset.mem_sdiff",
+    "Finset.mem_singleton",
+    "Finset.mem_univ",
+    "Finset.mem_univ._simp_1",
+    "Finset.mul_prod_erase",
+    "Finset.mul_sum",
+    "Finset.powerset",
+    "Finset.powersetCard",
+    "Finset.powersetCard_eq_empty",
+    "Finset.powersetCard_one",
+    "Finset.powersetCard_succ_insert",
+    "Finset.powersetCard_zero",
+    "Finset.prod",
+    "Finset.prod_Icc_succ_top",
+    "Finset.prod_Ico_reflect",
+    "Finset.prod_add",
+    "Finset.prod_comm",
+    "Finset.prod_congr",
+    "Finset.prod_const",
+    "Finset.prod_dvd_of_coprime",
+    "Finset.prod_eq_one",
+    "Finset.prod_eq_prod_Ico_succ_bot",
+    "Finset.prod_filter",
+    "Finset.prod_filter_mul_prod_filter_not",
+    "Finset.prod_image",
+    "Finset.prod_induction",
+    "Finset.prod_insert",
+    "Finset.prod_mul_distrib",
+    "Finset.prod_natCast",
+    "Finset.prod_natCast._simp_1",
+    "Finset.prod_nbij",
+    "Finset.prod_nbij'",
+    "Finset.prod_neg",
+    "Finset.prod_pair",
+    "Finset.prod_pos",
+    "Finset.prod_range_add",
+    "Finset.prod_range_succ",
+    "Finset.prod_range_zero",
+    "Finset.prod_sdiff",
+    "Finset.prod_singleton",
+    "Finset.prod_subset",
+    "Finset.prod_union",
+    "Finset.range",
+    "Finset.range_eq_Ico",
+    "Finset.sdiff_empty",
+    "Finset.singleton_injective",
+    "Finset.sum",
+    "Finset.sum_Ico_eq_sub",
+    "Finset.sum_Ico_reflect",
+    "Finset.sum_add_distrib",
+    "Finset.sum_congr",
+    "Finset.sum_const",
+    "Finset.sum_const_zero",
+    "Finset.sum_eq_sum_Ico_succ_bot",
+    "Finset.sum_eq_zero",
+    "Finset.sum_filter",
+    "Finset.sum_filter_add_sum_filter_not",
+    "Finset.sum_image",
+    "Finset.sum_insert",
+    "Finset.sum_ite_eq'",
+    "Finset.sum_le_sum",
+    "Finset.sum_map",
+    "Finset.sum_mul",
+    "Finset.sum_nbij",
+    "Finset.sum_nbij'",
+    "Finset.sum_neg_distrib",
+    "Finset.sum_powerset",
+    "Finset.sum_product",
+    "Finset.sum_product'",
+    "Finset.sum_range_add",
+    "Finset.sum_range_reflect",
+    "Finset.sum_range_succ",
+    "Finset.sum_range_succ'",
+    "Finset.sum_singleton",
+    "Finset.sum_sub_distrib",
+    "Finset.sum_union",
+    "Finset.univ",
+    "Finset.val",
+    "Finsupp",
+    "Finsupp.instFunLike",
+    "Fintype.card",
+    "Fintype.decidableExistsFintype",
+    "Function.Embedding",
+    "Function.Embedding.mk",
+    "Function.comp",
+    "Function.instFunLikeEmbedding",
+    "GT.gt",
+    "GaloisField.splits_zmod_X_pow_sub_X",
+    "Group.toDivInvMonoid",
+    "HAdd",
+    "HAdd.hAdd",
+    "HAppend.hAppend",
+    "HDiv.hDiv",
+    "HEq",
+    "HEq.refl",
+    "HMod.hMod",
+    "HMul",
+    "HMul.hMul",
+    "HPow",
+    "HPow.hPow",
+    "HSMul.hSMul",
+    "HSub.hSub",
+    "HasDistribNeg.toInvolutiveNeg",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.of_eq",
+    "Iff.rfl",
+    "Iff.symm",
+    "Insert.insert",
+    "Int",
+    "Int.ModEq",
+    "Int.ModEq.add",
+    "Int.ModEq.symm",
+    "Int.add_one_le_iff",
+    "Int.add_one_le_of_lt",
+    "Int.cast",
+    "Int.castRingHom",
+    "Int.castRingHom_int",
+    "Int.cast_add",
+    "Int.cast_inj._simp_1",
+    "Int.cast_injective",
+    "Int.cast_list_prod",
+    "Int.cast_mul",
+    "Int.cast_mul._simp_1",
+    "Int.cast_natCast",
+    "Int.cast_neg",
+    "Int.cast_ofNat",
+    "Int.cast_one",
+    "Int.cast_pow",
+    "Int.cast_prod",
+    "Int.cast_sub",
+    "Int.cast_sub._simp_1",
+    "Int.cast_sum",
+    "Int.cast_zero",
+    "Int.decLe",
+    "Int.decLt",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddCommMonoid",
+    "Int.instAddCommSemigroup",
+    "Int.instAddGroup",
+    "Int.instAddLeftMono",
+    "Int.instAddMonoid",
+    "Int.instCharZero",
+    "Int.instCommMonoid",
+    "Int.instCommRing",
+    "Int.instCommSemigroup",
+    "Int.instCommSemiring",
+    "Int.instConditionallyCompleteLinearOrder",
+    "Int.instDecidableEq",
+    "Int.instDistrib",
+    "Int.instDiv",
+    "Int.instDvd",
+    "Int.instIsAddTorsionFree",
+    "Int.instIsCancelMulZero",
+    "Int.instIsOrderedAddMonoid",
+    "Int.instIsStrictOrderedRing",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instLinearOrder",
+    "Int.instMax",
+    "Int.instMin",
+    "Int.instMod",
+    "Int.instMonoid",
+    "Int.instMul",
+    "Int.instNeZeroOfNatOfNat",
+    "Int.instNegInt",
+    "Int.instNontrivial",
+    "Int.instNormMulClass",
+    "Int.instNormedCommRing",
+    "Int.instRing",
+    "Int.instSemigroup",
+    "Int.instSemiring",
+    "Int.instStarOrderedRing",
+    "Int.instStarRing",
+    "Int.instSub",
+    "Int.instZeroLEOneClass",
+    "Int.lt_mul_ediv_self_add",
+    "Int.lt_or_gt_of_ne",
+    "Int.max_def",
+    "Int.min_def",
+    "Int.modEq_iff_dvd",
+    "Int.mul_ediv_self_le",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_emod",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.natCast_succ",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.ofNat_dvd._simp_1",
+    "Int.ofNat_inj._simp_2",
+    "Int.ofNat_le._simp_2",
+    "Int.ofNat_lt._simp_2",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "Inv.inv",
+    "InvolutiveNeg.toNeg",
+    "IsAffineAddMonoid.mk",
+    "IsAffineAddMonoid.toIsCancelAdd",
+    "IsAlgClosed.instInfinite",
+    "IsCancelMulZero.toIsLeftCancelMulZero",
+    "IsCancelMulZero.toIsRightCancelMulZero",
+    "IsCoprime",
+    "IsCoprime.dvd_of_dvd_mul_left",
+    "IsCoprime.dvd_of_dvd_mul_right",
+    "IsCoprime.pow_left",
+    "IsCoprime.pow_right",
+    "IsCoprime.prod_right",
+    "IsDomain.of_isSimpleRing",
+    "IsDomain.toIsCancelMulZero",
+    "IsDomain.to_noZeroDivisors",
+    "IsFormallyReal.instIsReduced",
+    "IsFormallyReal.instOfIsStrictOrderedRing",
+    "IsLeftCancelAdd",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsOrderedCancelAddMonoid.toIsCancelAdd",
+    "IsOrderedRing.toMulPosMono",
+    "IsPrimitiveRoot",
+    "IsPrimitiveRoot.eq_pow_of_pow_eq_one",
+    "IsPrimitiveRoot.injOn_pow",
+    "IsPrimitiveRoot.ne_one",
+    "IsPrimitiveRoot.ne_zero",
+    "IsPrimitiveRoot.pow_eq_one",
+    "IsPrimitiveRoot.pow_ne_one_of_pos_of_lt",
+    "IsPrimitiveRoot.pow_sub_pow_eq_prod_sub_mul",
+    "IsRightCancelAdd.addRightReflectLE_of_addRightReflectLT",
+    "IsStrictOrderedRing.noZeroDivisors",
+    "IsStrictOrderedRing.toIsOrderedCancelAddMonoid",
+    "IsStrictOrderedRing.toPosMulStrictMono",
+    "IsStrictOrderedRing.toZeroLEOneClass",
+    "IsUnit",
+    "IsUnit.instDecidableOfExistsUnitsEqVal",
+    "IsUnit.mul",
+    "IsUnit.mul_left_cancel",
+    "IsUnit.neg",
+    "IsUnit.pow",
+    "IsUnit.prod_iff",
+    "IsUnit.unit",
+    "IsUnit.unit_spec",
+    "LE.le",
+    "LE.le.trans",
+    "LT.lt",
+    "LT.lt.le",
+    "LT.lt.ne'",
+    "Lattice.toSemilatticeInf",
+    "Lattice.toSemilatticeSup",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.and_not_or_not_and_of_not_iff",
+    "Lean.Omega.Decidable.or_not_not_of_not_and",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.emod_ofNat_nonneg",
+    "Lean.Omega.Int.lt_of_not_le",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.neg_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_max",
+    "Lean.Omega.Int.ofNat_min",
+    "Lean.Omega.Int.ofNat_mul_nonneg",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.ofNat_sub_sub",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instNeg",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.neg_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.and_not_not_of_not_or",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.ite_disjunction",
+    "Lean.Omega.tidy_sat",
+    "LinearMap",
+    "LinearMap.instFunLike",
+    "LinearOrder.toDecidableEq",
+    "LinearOrder.toMax",
+    "LinearOrder.toMin",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "LinearOrderedCommMonoidWithZero.toPosMulStrictMono",
+    "List",
+    "List.append_eq_nil_iff._simp_1",
+    "List.below",
+    "List.brecOn",
+    "List.casesOn",
+    "List.cons",
+    "List.cons_ne_self._simp_1",
+    "List.decidableBAll",
+    "List.instAppend",
+    "List.length",
+    "List.length_append",
+    "List.length_pos_iff",
+    "List.map",
+    "List.map_cons",
+    "List.map_map",
+    "List.map_nil",
+    "List.nil",
+    "List.prod",
+    "List.rec",
+    "List.sum",
+    "LocallyFiniteOrder",
+    "Mathlib.Meta.NormNum.IsInt.neg_to_eq",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.raw_refl",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit0",
+    "Mathlib.Meta.NormNum.IsNatPowT.run",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.instAtLeastTwo",
+    "Mathlib.Meta.NormNum.intPow_negOfNat_bit0",
+    "Mathlib.Meta.NormNum.intPow_negOfNat_bit1",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_eq_false",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isInt_pow",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_eq_false",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_le_true",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_natCast",
+    "Mathlib.Meta.NormNum.isNat_natSub",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.NormNum.isNat_pow",
+    "Mathlib.Meta.NormNum.natPow_one",
+    "Mathlib.Meta.NormNum.one_natPow",
+    "Mathlib.Meta.Positivity.pos_of_isNat",
+    "Mathlib.Tactic.Linarith.add_lt_of_neg_of_le",
+    "Mathlib.Tactic.Linarith.eq_of_not_lt_of_not_gt",
+    "Mathlib.Tactic.Linarith.lt_irrefl",
+    "Mathlib.Tactic.Linarith.lt_of_lt_of_eq",
+    "Mathlib.Tactic.Linarith.mul_neg",
+    "Mathlib.Tactic.Linarith.mul_nonpos",
+    "Mathlib.Tactic.Linarith.mul_zero_eq",
+    "Mathlib.Tactic.Linarith.natCast_nonneg",
+    "Mathlib.Tactic.Linarith.sub_nonpos_of_le",
+    "Mathlib.Tactic.Linarith.zero_lt_one",
+    "Mathlib.Tactic.LinearCombination.add_eq_eq",
+    "Mathlib.Tactic.LinearCombination.eq_of_eq",
+    "Mathlib.Tactic.LinearCombination.eq_rearrange",
+    "Mathlib.Tactic.LinearCombination.mul_const_eq",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.coeff_mul",
+    "Mathlib.Tactic.Ring.Common.coeff_one",
+    "Mathlib.Tactic.Ring.Common.const_pos",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_atom",
+    "Mathlib.Tactic.Ring.Common.pow_bit0",
+    "Mathlib.Tactic.Ring.Common.pow_bit1",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_nat",
+    "Mathlib.Tactic.Ring.Common.pow_one",
+    "Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat",
+    "Mathlib.Tactic.Ring.Common.pow_prod_atom",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.Common.zero_pow",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Mathlib.Tactic.RingNF.add_assoc_rev",
+    "Mathlib.Tactic.RingNF.add_neg",
+    "Mathlib.Tactic.RingNF.int_rawCast_neg",
+    "Mathlib.Tactic.RingNF.mul_assoc_rev",
+    "Mathlib.Tactic.RingNF.mul_neg",
+    "Mathlib.Tactic.RingNF.nat_rawCast_1",
+    "Max.max",
+    "Membership.mem",
+    "Min.min",
+    "Monoid.toMulAction",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "Monoid.toSemigroup",
+    "MonoidHomClass.toOneHomClass",
+    "MonoidWithZero",
+    "MonoidWithZero.toMonoid",
+    "MonoidWithZero.toMulZeroOneClass",
+    "MonoidWithZero.toSemigroupWithZero",
+    "MonoidWithZeroHomClass.toMonoidHomClass",
+    "MonoidWithZeroHomClass.toZeroHomClass",
+    "MulAction.toPerm",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toMul",
+    "MulZeroClass.toZero",
+    "MulZeroClass.zero_mul",
+    "MulZeroOneClass.toMulOneClass",
+    "MulZeroOneClass.toMulZeroClass",
+    "Multiset",
+    "Multiset.map",
+    "Multiset.prod",
+    "NPow.toPow",
+    "NSMul.toSMul",
+    "Nat",
+    "Nat.AtLeastTwo",
+    "Nat.Coprime",
+    "Nat.Coprime.pow_left",
+    "Nat.Coprime.pow_right",
+    "Nat.Coprime.symm",
+    "Nat.ModEq",
+    "Nat.ModEq.pow_totient",
+    "Nat.Prime",
+    "Nat.Prime.coprime_iff_not_dvd",
+    "Nat.Prime.dvd_mul",
+    "Nat.Prime.ne_zero",
+    "Nat.Prime.odd_of_ne_two",
+    "Nat.Prime.one_lt",
+    "Nat.Prime.one_lt'",
+    "Nat.Prime.pos",
+    "Nat.add_comm",
+    "Nat.add_div",
+    "Nat.add_eq_zero_iff._simp_1",
+    "Nat.add_mod",
+    "Nat.add_mul",
+    "Nat.add_mul_div_left",
+    "Nat.add_mul_div_right",
+    "Nat.add_mul_mod_self_right",
+    "Nat.add_one_mul_choose_eq",
+    "Nat.add_sub_cancel",
+    "Nat.add_sub_of_le",
+    "Nat.below",
+    "Nat.ble",
+    "Nat.brecOn",
+    "Nat.brecOn.eq",
+    "Nat.brecOn.go",
+    "Nat.card_Icc",
+    "Nat.card_Ico",
+    "Nat.card_multiples",
+    "Nat.casesAuxOn",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_add._simp_1",
+    "Nat.cast_inj._simp_1",
+    "Nat.cast_lt._simp_1",
+    "Nat.cast_mul",
+    "Nat.cast_mul._simp_1",
+    "Nat.cast_ofNat",
+    "Nat.cast_one",
+    "Nat.cast_pos'",
+    "Nat.cast_pow",
+    "Nat.cast_pow._simp_1",
+    "Nat.cast_prod",
+    "Nat.cast_sub",
+    "Nat.cast_succ",
+    "Nat.cast_zero",
+    "Nat.choose",
+    "Nat.choose_eq_zero_of_lt",
+    "Nat.choose_mul_factorial_mul_factorial",
+    "Nat.choose_mul_succ_eq",
+    "Nat.choose_pos",
+    "Nat.choose_succ_succ",
+    "Nat.choose_symm",
+    "Nat.choose_symm_half",
+    "Nat.choose_symm_of_eq_add",
+    "Nat.choose_zero_right",
+    "Nat.coprime_add_mul_left_left",
+    "Nat.coprime_comm",
+    "Nat.coprime_of_lt_prime",
+    "Nat.coprime_ordCompl",
+    "Nat.coprime_pow_right_iff",
+    "Nat.coprime_primes",
+    "Nat.ctorIdx",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidable_dvd",
+    "Nat.descFactorial",
+    "Nat.descFactorial_eq_factorial_mul_choose",
+    "Nat.div_add_mod",
+    "Nat.div_add_mod'",
+    "Nat.div_eq_of_lt",
+    "Nat.div_le_div_right",
+    "Nat.div_le_self",
+    "Nat.div_lt_of_lt_mul",
+    "Nat.divisors",
+    "Nat.dvd_add_right",
+    "Nat.dvd_of_mod_eq_zero",
+    "Nat.dvd_sub",
+    "Nat.eq_of_mul_eq_mul_left",
+    "Nat.eq_zero_or_pos",
+    "Nat.even_mul",
+    "Nat.even_or_odd",
+    "Nat.even_or_odd'",
+    "Nat.exists_eq_add_of_le",
+    "Nat.exists_eq_succ_of_ne_zero",
+    "Nat.factorial",
+    "Nat.factorial_dvd_factorial",
+    "Nat.factorial_ne_zero",
+    "Nat.factorial_pos",
+    "Nat.factorial_succ",
+    "Nat.factorization",
+    "Nat.factorization_def",
+    "Nat.gcd",
+    "Nat.instAddCancelCommMonoid",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCanonicallyOrderedAdd",
+    "Nat.instCharZero",
+    "Nat.instCommMonoid",
+    "Nat.instCommMonoidWithZero",
+    "Nat.instCommSemigroup",
+    "Nat.instCommSemiring",
+    "Nat.instDecidablePredEven",
+    "Nat.instDistrib",
+    "Nat.instDiv",
+    "Nat.instDvd",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instIsStrictOrderedRing",
+    "Nat.instLattice",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instLocallyFiniteOrder",
+    "Nat.instMax",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMonoidWithZero",
+    "Nat.instMulOneClass",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNoMaxOrder",
+    "Nat.instNonAssocSemiring",
+    "Nat.instNonUnitalSemiring",
+    "Nat.instNontrivial",
+    "Nat.instOne",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemigroupWithZero",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.instSuccAddOrder",
+    "Nat.instTransLe",
+    "Nat.instTransLtLe",
+    "Nat.instZeroLEOneClass",
+    "Nat.isCoprime_iff_coprime",
+    "Nat.isCoprime_iff_coprime._simp_1",
+    "Nat.le",
+    "Nat.le.casesOn",
+    "Nat.le.refl",
+    "Nat.le.step",
+    "Nat.le_of_dvd",
+    "Nat.le_of_mul_le_mul_right",
+    "Nat.le_of_not_lt",
+    "Nat.le_succ",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.lt_succ_iff",
+    "Nat.lt_succ_of_le",
+    "Nat.lt_succ_self",
+    "Nat.mem_divisors",
+    "Nat.mod_eq_of_lt",
+    "Nat.mod_eq_sub_mod",
+    "Nat.mod_lt",
+    "Nat.mul_add",
+    "Nat.mul_add_div",
+    "Nat.mul_add_mod",
+    "Nat.mul_add_mod_self_left",
+    "Nat.mul_assoc",
+    "Nat.mul_comm",
+    "Nat.mul_div_cancel",
+    "Nat.mul_div_cancel_left",
+    "Nat.mul_le_mul_right",
+    "Nat.mul_ne_zero",
+    "Nat.mul_one",
+    "Nat.mul_pos",
+    "Nat.mul_sub",
+    "Nat.mul_succ",
+    "Nat.ne_of_gt",
+    "Nat.not_dvd_of_pos_of_lt",
+    "Nat.not_even_iff_odd",
+    "Nat.one_lt_cast._simp_1",
+    "Nat.ordProj_mul_ordCompl_eq_self",
+    "Nat.pos_of_dvd_of_pos",
+    "Nat.pos_of_ne_zero",
+    "Nat.prime_dvd_prime_iff_eq",
+    "Nat.prime_three",
+    "Nat.prime_two",
+    "Nat.rawCast",
+    "Nat.rec",
+    "Nat.recAux",
+    "Nat.sub_add_cancel",
+    "Nat.sub_le",
+    "Nat.sub_mul",
+    "Nat.sub_sub_self",
+    "Nat.succ",
+    "Nat.succ_ne_zero",
+    "Nat.succ_pos",
+    "Nat.succ_sub_one",
+    "Nat.totient",
+    "Nat.totient_pos",
+    "Nat.zero",
+    "Nat.zero_div",
+    "Nat.zero_le",
+    "NatCast",
+    "Ne",
+    "Ne.symm",
+    "NeZero",
+    "NeZero.mk",
+    "NeZero.ne",
+    "NeZero.of_gt'",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocCommRing.toNonAssocRing",
+    "NonAssocRing.toAddCommGroupWithOne",
+    "NonAssocRing.toNonAssocSemiring",
+    "NonAssocRing.toNonUnitalNonAssocRing",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toMulZeroOneClass",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalCommRing.toNonUnitalCommSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalCommRing.toNonUnitalRing",
+    "NonUnitalCommSemiring.toCommSemigroup",
+    "NonUnitalCommSemiring.toNonUnitalNonAssocCommSemiring",
+    "NonUnitalCommSemiring.toNonUnitalSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocCommSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocCommSemiring.toCommMagma",
+    "NonUnitalNonAssocRing.toAddCommGroup",
+    "NonUnitalNonAssocRing.toHasDistribNeg",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toAddCommMonoid",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "NonUnitalNonAssocSemiring.toMulZeroClass",
+    "NonUnitalRing.toNonUnitalNonAssocRing",
+    "NonUnitalRing.toNonUnitalSemiring",
+    "NonUnitalRingHomClass.toMulHomClass",
+    "NonUnitalSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalSemiring.toSemigroupWithZero",
+    "NormMulClass.toNoZeroDivisors",
+    "NormedCommRing.toNormedRing",
+    "NormedDivisionRing.toNormMulClass",
+    "NormedField.toNormedDivisionRing",
+    "Not",
+    "Not.intro",
+    "OMA.S_oeis_a361889.S",
+    "OMA.S_oeis_a361889.a",
+    "Odd",
+    "Odd._proof_1",
+    "Odd.coprime_two_left",
+    "Odd.mul",
+    "Odd.neg_one_pow",
+    "Odd.pow",
+    "OfNat.ofNat",
+    "OfNat.ofNat_ne_zero._simp_1",
+    "OfNat.one_ne_ofNat._simp_1",
+    "One.toOfNat1",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "Or.resolve_left",
+    "Order.lt_add_one_iff._simp_1",
+    "Order.lt_one_iff._simp_1",
+    "Order.lt_two_iff._simp_1",
+    "PProd",
+    "PUnit",
+    "PartialOrder",
+    "PartialOrder.toPreorder",
+    "Polynomial",
+    "Polynomial.C",
+    "Polynomial.C_0",
+    "Polynomial.C_dvd_iff_dvd_coeff",
+    "Polynomial.C_eq_natCast",
+    "Polynomial.C_pow",
+    "Polynomial.IsRoot",
+    "Polynomial.Monic",
+    "Polynomial.Monic.map",
+    "Polynomial.Splits.eq_prod_roots_of_monic",
+    "Polynomial.X",
+    "Polynomial.X_dvd_iff",
+    "Polynomial.X_ne_zero",
+    "Polynomial.aeval",
+    "Polynomial.aeval_def",
+    "Polynomial.algebraOfAlgebra",
+    "Polynomial.as_sum_range_C_mul_X_pow'",
+    "Polynomial.coeff",
+    "Polynomial.coeff_C_mul",
+    "Polynomial.coeff_X",
+    "Polynomial.coeff_X_mul",
+    "Polynomial.coeff_X_pow",
+    "Polynomial.coeff_X_pow_mul'",
+    "Polynomial.coeff_add",
+    "Polynomial.coeff_divX",
+    "Polynomial.coeff_map",
+    "Polynomial.coeff_mul_C",
+    "Polynomial.coeff_mul_X",
+    "Polynomial.coeff_mul_X_zero",
+    "Polynomial.coeff_one",
+    "Polynomial.coeff_one_zero",
+    "Polynomial.coeff_sub",
+    "Polynomial.coeff_zero_eq_eval_zero",
+    "Polynomial.commRing",
+    "Polynomial.commSemiring",
+    "Polynomial.comp",
+    "Polynomial.cyclotomic",
+    "Polynomial.cyclotomic.isCoprime_rat",
+    "Polynomial.cyclotomic.monic",
+    "Polynomial.cyclotomic_eq_minpoly_rat",
+    "Polynomial.degree",
+    "Polynomial.degree_X",
+    "Polynomial.divX",
+    "Polynomial.divX_mul_X_add",
+    "Polynomial.dvd_iff_isRoot",
+    "Polynomial.eval",
+    "Polynomial.evalRingHom",
+    "Polynomial.eval_C",
+    "Polynomial.eval_X",
+    "Polynomial.eval_add",
+    "Polynomial.eval_comp",
+    "Polynomial.eval_finsetSum",
+    "Polynomial.eval_geom_sum",
+    "Polynomial.eval_intCast",
+    "Polynomial.eval_map_apply",
+    "Polynomial.eval_monomial",
+    "Polynomial.eval_mul",
+    "Polynomial.eval_natCast",
+    "Polynomial.eval_neg",
+    "Polynomial.eval_ofNat",
+    "Polynomial.eval_one",
+    "Polynomial.eval_pow",
+    "Polynomial.eval_prod",
+    "Polynomial.eval_sub",
+    "Polynomial.eval_zero",
+    "Polynomial.eval₂",
+    "Polynomial.eval₂RingHom",
+    "Polynomial.eval₂_X",
+    "Polynomial.eval₂_X_pow",
+    "Polynomial.eval₂_add",
+    "Polynomial.eval₂_finsetSum",
+    "Polynomial.eval₂_map",
+    "Polynomial.eval₂_monomial",
+    "Polynomial.eval₂_mul",
+    "Polynomial.eval₂_one",
+    "Polynomial.eval₂_pow",
+    "Polynomial.eval₂_sub",
+    "Polynomial.eval₂_zero",
+    "Polynomial.finsetSum_coeff",
+    "Polynomial.funext",
+    "Polynomial.induction_on'",
+    "Polynomial.instAdd",
+    "Polynomial.instCharP",
+    "Polynomial.instDecidableEq",
+    "Polynomial.instIsLeftCancelMulZeroOfIsCancelAdd",
+    "Polynomial.instMul",
+    "Polynomial.instNatCast",
+    "Polynomial.instNeg",
+    "Polynomial.instNoZeroDivisors",
+    "Polynomial.instOne",
+    "Polynomial.instSub",
+    "Polynomial.instZero",
+    "Polynomial.map",
+    "Polynomial.mapRingHom",
+    "Polynomial.map_C",
+    "Polynomial.map_X",
+    "Polynomial.map_add",
+    "Polynomial.map_cyclotomic_int",
+    "Polynomial.map_injective",
+    "Polynomial.map_modByMonic",
+    "Polynomial.map_mul",
+    "Polynomial.map_natCast",
+    "Polynomial.map_ofNat",
+    "Polynomial.map_one",
+    "Polynomial.map_pow",
+    "Polynomial.map_prod",
+    "Polynomial.map_sub",
+    "Polynomial.map_zero",
+    "Polynomial.mem_nthRootsFinset",
+    "Polynomial.modByMonic",
+    "Polynomial.modByMonic_eq_zero_iff_dvd",
+    "Polynomial.module",
+    "Polynomial.monic_X_pow_sub",
+    "Polynomial.monic_prod_of_monic",
+    "Polynomial.monomial",
+    "Polynomial.natDegree",
+    "Polynomial.natDegree_X_add_C",
+    "Polynomial.natDegree_add_le",
+    "Polynomial.natDegree_intCast",
+    "Polynomial.natDegree_mul_le",
+    "Polynomial.natDegree_natCast",
+    "Polynomial.natDegree_prod_le",
+    "Polynomial.nthRootsFinset",
+    "Polynomial.prod_cyclotomic_eq_geom_sum",
+    "Polynomial.ring",
+    "Polynomial.roots",
+    "Polynomial.roots.congr_simp",
+    "Polynomial.semiring",
+    "Preorder",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.casesOn",
+    "Prod.ext",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.snd",
+    "Rat",
+    "Rat.commGroupWithZero",
+    "Rat.commRing",
+    "Rat.commSemiring",
+    "Rat.instCharZero",
+    "Rat.instDiv",
+    "Rat.instDivisionRing",
+    "Rat.instField",
+    "Rat.instIntCast",
+    "Rat.instMul",
+    "Rat.instNatCast",
+    "Rat.instOfNat",
+    "Rat.instPowNat",
+    "Rat.instSub",
+    "Rat.semiring",
+    "Real.pi",
+    "Right.add_pos_of_nonneg_of_pos",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "RingHom",
+    "RingHom.comp",
+    "RingHom.ext",
+    "RingHom.id",
+    "RingHom.instFunLike",
+    "RingHom.instRingHomClass",
+    "RingHomClass.toAddMonoidHomClass",
+    "RingHomClass.toMonoidWithZeroHomClass",
+    "RingHomClass.toNonUnitalRingHomClass",
+    "SDiff.sdiff",
+    "SProd.sprod",
+    "Semifield.toCommGroupWithZero",
+    "Semifield.toCommSemiring",
+    "Semifield.toDivisionSemiring",
+    "Semigroup",
+    "Semigroup.toMul",
+    "SemigroupWithZero.toSemigroup",
+    "SemilatticeInf.toPartialOrder",
+    "Semiring",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toModule",
+    "Semiring.toMonoid",
+    "Semiring.toMonoidWithZero",
+    "Semiring.toNonAssocSemiring",
+    "Semiring.toNonUnitalSemiring",
+    "Set",
+    "Set.image",
+    "Set.instMembership",
+    "Set.ofPred",
+    "SetLike.coe",
+    "SetLike.instMembership",
+    "Singleton.singleton",
+    "StarOrderedRing.toExistsAddOfLE",
+    "StarOrderedRing.toIsOrderedRing",
+    "Std.le_refl._simp_1",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toNeg",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubNegZeroMonoid.toSubNegMonoid",
+    "SubtractionCommMonoid",
+    "SubtractionCommMonoid.toAddCommMonoid",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Trans.trans",
+    "True",
+    "True.intro",
+    "Union.union",
+    "Unit",
+    "Unit.unit",
+    "Units",
+    "Units.instCommGroupUnits",
+    "Units.instGroup",
+    "Units.instInv",
+    "Units.instMul",
+    "Units.instMulAction",
+    "Units.inv_mul",
+    "Units.isUnit",
+    "Units.mul_inv",
+    "Units.val",
+    "Units.val_mul",
+    "WithBot",
+    "WithBot.addLeftMono",
+    "WithBot.addMonoidWithOne",
+    "WithBot.charZero",
+    "WithBot.instNatCast",
+    "WithBot.instPartialOrder",
+    "WithBot.instPreorder",
+    "WithBot.one",
+    "WithBot.zeroLEOneClass",
+    "ZMod",
+    "ZMod.card",
+    "ZMod.charP",
+    "ZMod.coe_mul_inv_eq_one",
+    "ZMod.commRing",
+    "ZMod.decidableEq",
+    "ZMod.fintype",
+    "ZMod.instField",
+    "ZMod.instInv",
+    "ZMod.instIsDomain",
+    "ZMod.intCast_eq_intCast_iff",
+    "ZMod.intCast_surjective",
+    "ZMod.intCast_zmod_eq_zero_iff_dvd",
+    "ZMod.inv_coe_unit",
+    "ZMod.inv_one",
+    "ZMod.isUnit_iff_coprime",
+    "ZMod.isUnit_natCast_iff_not_dvd_pow",
+    "ZMod.mul_inv_of_unit",
+    "ZMod.natCast_eq_natCast_iff",
+    "ZMod.natCast_eq_zero_iff",
+    "ZMod.natCast_self",
+    "ZMod.natCast_zmod_surjective",
+    "ZMod.natCast_zmod_val",
+    "ZMod.nontrivial",
+    "ZMod.val",
+    "ZMod.val_cast_of_lt",
+    "ZMod.val_lt",
+    "ZMod.val_natCast_of_lt",
+    "Zero",
+    "Zero.toOfNat0",
+    "absurd",
+    "addRightReflectLE_of_addLeftReflectLE",
+    "add_assoc",
+    "add_comm",
+    "add_eq_left",
+    "add_mul",
+    "add_neg_cancel",
+    "add_pow",
+    "add_sub_cancel",
+    "add_sub_cancel_right",
+    "add_tsub_cancel_left",
+    "add_tsub_cancel_right",
+    "add_zero",
+    "and_false",
+    "and_true",
+    "cast",
+    "congr",
+    "congrArg",
+    "congrArg₂",
+    "congrFun'",
+    "congr_arg",
+    "contravariant_lt_of_covariant_le",
+    "contravariant_swap_add_of_contravariant_add",
+    "covariant_swap_add_of_covariant_add",
+    "descPochhammer",
+    "descPochhammer_eval_eq_descFactorial",
+    "descPochhammer_natDegree",
+    "dite",
+    "dite_cond_eq_true",
+    "dvd_add",
+    "dvd_add_right",
+    "dvd_mul_left",
+    "dvd_mul_of_dvd_left",
+    "dvd_mul_of_dvd_right",
+    "dvd_mul_right",
+    "dvd_pow_self",
+    "dvd_refl",
+    "dvd_sub",
+    "dvd_trans",
+    "dvd_zero",
+    "dvd_zero._simp_1",
+    "eq_false",
+    "eq_intCast",
+    "eq_of_heq",
+    "eq_or_lt_of_le",
+    "eq_or_ne",
+    "eq_self",
+    "eq_true",
+    "even_two._simp_1",
+    "false_or",
+    "forall_congr",
+    "funext",
+    "geom_sum_mul",
+    "geom_sum_mul_neg",
+    "id",
+    "if_congr",
+    "if_neg",
+    "if_pos",
+    "iff_self",
+    "implies_congr",
+    "implies_true",
+    "inf_of_le_left",
+    "inferInstance",
+    "instAddNat",
+    "instCommCStarAlgebraComplex",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqNat",
+    "instDecidableFalse",
+    "instDecidableIff",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDecidableTrue",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instFintypeUnitsOfDecidableEq",
+    "instHAdd",
+    "instHAppendOfAppend",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSMul",
+    "instHSub",
+    "instIsBotZeroClass",
+    "instIsDomain",
+    "instIsRightCancelAddOfAddRightReflectLE",
+    "instLENat",
+    "instLTNat",
+    "instMinNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instNatCastNat",
+    "instNatPowNat",
+    "instNeZeroNatHAdd_1",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instPowNat",
+    "instReflLe",
+    "instSubNat",
+    "instTransEq",
+    "instTransEq_1",
+    "isReduced_of_noZeroDivisors",
+    "isUnit_one",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "ite_pow",
+    "le_add_iff_nonneg_left._simp_1",
+    "le_of_le_of_eq",
+    "le_of_not_gt",
+    "le_total",
+    "lt_of_le_of_lt",
+    "lt_of_le_of_ne",
+    "lt_of_not_ge",
+    "lt_or_eq_of_le",
+    "map_add",
+    "map_intCast",
+    "map_mul",
+    "map_natCast",
+    "map_neg",
+    "map_ofNat",
+    "map_one",
+    "map_pow",
+    "map_prod",
+    "map_sub",
+    "map_sum",
+    "map_zero",
+    "max_eq_left",
+    "max_eq_right",
+    "max_le",
+    "min_self",
+    "minpoly",
+    "minpoly.dvd",
+    "mt",
+    "mul_add",
+    "mul_assoc",
+    "mul_comm",
+    "mul_div_cancel_left₀",
+    "mul_dvd_mul",
+    "mul_dvd_mul_iff_left",
+    "mul_dvd_mul_left",
+    "mul_dvd_mul_right",
+    "mul_eq_zero",
+    "mul_eq_zero._simp_1",
+    "mul_inv_cancel",
+    "mul_inv_rev",
+    "mul_left_cancel₀",
+    "mul_left_comm",
+    "mul_ne_zero",
+    "mul_neg",
+    "mul_nonneg_of_nonpos_of_nonpos",
+    "mul_one",
+    "mul_pos",
+    "mul_pow",
+    "mul_right_cancel₀",
+    "mul_sub",
+    "ne_of_gt",
+    "neg_eq_neg_one_mul",
+    "neg_eq_zero",
+    "neg_mul",
+    "neg_mul_neg",
+    "neg_neg",
+    "neg_neg_of_pos",
+    "neg_sq",
+    "neg_sub",
+    "neg_zero",
+    "noConfusion_of_Nat",
+    "nonpos_iff_eq_zero._simp_1",
+    "not_congr",
+    "not_false_eq_true",
+    "not_lt_zero._simp_1",
+    "not_or",
+    "not_true_eq_false",
+    "nsmul_eq_mul",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_dvd",
+    "one_mul",
+    "one_ne_zero._simp_1",
+    "one_pow",
+    "or_false",
+    "or_self",
+    "padicValNat",
+    "padicValNat.mul",
+    "padicValNat.self",
+    "padicValNat_dvd_iff_le",
+    "padicValNat_zero_right",
+    "pow_add",
+    "pow_dvd_pow",
+    "pow_dvd_pow_of_dvd",
+    "pow_mul",
+    "pow_ne_zero",
+    "pow_one",
+    "pow_padicValNat_dvd",
+    "pow_pos",
+    "pow_succ",
+    "pow_succ'",
+    "pow_succ_padicValNat_not_dvd",
+    "pow_zero",
+    "propext",
+    "rfl",
+    "semigroupDvd",
+    "sq",
+    "sq_eq_one_iff",
+    "sub_add_cancel",
+    "sub_eq_add_neg",
+    "sub_eq_zero_of_eq",
+    "sub_ne_zero",
+    "sub_neg_eq_add",
+    "sub_one_mul_padicValNat_factorial_lt_of_ne_zero",
+    "sub_self",
+    "sub_zero",
+    "sup_of_le_left",
+    "true_and",
+    "tsub_self",
+    "tsub_zero",
+    "two_mul",
+    "zero_add",
+    "zero_le",
+    "zero_le._simp_1",
+    "zero_pow",
+    "zero_sub",
+    "zero_tsub"
+  ]
+}

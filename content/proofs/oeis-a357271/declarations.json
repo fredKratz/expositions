@@ -1,0 +1,664 @@
+{
+  "proofId": "oeis-a357271",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.disproof",
+  "nodes": [
+    {
+      "id": "A357271.MR",
+      "kind": "def",
+      "statement": "ℕ",
+      "deps": []
+    },
+    {
+      "id": "A357271.MRi",
+      "kind": "def",
+      "statement": "ℕ",
+      "deps": []
+    },
+    {
+      "id": "A357271.TA",
+      "kind": "def",
+      "statement": "ℕ",
+      "deps": []
+    },
+    {
+      "id": "A357271.TB",
+      "kind": "def",
+      "statement": "ℕ",
+      "deps": []
+    },
+    {
+      "id": "A357271.WR",
+      "kind": "def",
+      "statement": "ℕ",
+      "deps": []
+    },
+    {
+      "id": "A357271.WRi",
+      "kind": "def",
+      "statement": "ℕ",
+      "deps": []
+    },
+    {
+      "id": "A357271.big",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": [
+        "A357271.term"
+      ]
+    },
+    {
+      "id": "A357271.big_bit",
+      "kind": "theorem",
+      "statement": "∀ {T c k b : ℕ}, k < 10 → (A357271.term T c k).testBit b = true → (A357271.big T c).testBit b = true",
+      "deps": [
+        "A357271.big",
+        "A357271.term",
+        "A357271.testBit_lor"
+      ]
+    },
+    {
+      "id": "A357271.chk",
+      "kind": "def",
+      "statement": "ℕ → List (ℕ × ℕ) → Bool",
+      "deps": [
+        "A357271.good"
+      ]
+    },
+    {
+      "id": "A357271.chk_sound",
+      "kind": "theorem",
+      "statement": "∀ (l : List (ℕ × ℕ)) (a : ℕ),\n  A357271.chk a l = true → (∀ p ∈ l, a < p.1 ∧ A357271.good p.1 p.2 = true) ∧ List.Pairwise (fun p q => p.1 < q.1) l",
+      "deps": [
+        "A357271.chk",
+        "A357271.good"
+      ]
+    },
+    {
+      "id": "A357271.data",
+      "kind": "def",
+      "statement": "List (ℕ × ℕ)",
+      "deps": []
+    },
+    {
+      "id": "A357271.data_ok",
+      "kind": "theorem",
+      "statement": "(A357271.chk 0 A357271.data && A357271.data.length.beq 1008) = true",
+      "deps": [
+        "A357271.chk",
+        "A357271.data"
+      ]
+    },
+    {
+      "id": "A357271.dg",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "A357271.dg_eq",
+      "kind": "theorem",
+      "statement": "∀ (T i : ℕ), A357271.dg T i = T / 10 ^ i % 10",
+      "deps": [
+        "A357271.dg"
+      ]
+    },
+    {
+      "id": "A357271.dg_lt",
+      "kind": "theorem",
+      "statement": "∀ (T i : ℕ), A357271.dg T i < 10",
+      "deps": [
+        "A357271.dg"
+      ]
+    },
+    {
+      "id": "A357271.eq_of_dg",
+      "kind": "theorem",
+      "statement": "∀ (n c c' : ℕ), c < 10 ^ n → c' < 10 ^ n → (∀ k < n, A357271.dg c k = A357271.dg c' k) → c = c'",
+      "deps": [
+        "A357271.dg",
+        "A357271.dg_eq"
+      ]
+    },
+    {
+      "id": "A357271.fm",
+      "kind": "def",
+      "statement": "ℕ → Fin 10 → Fin 10",
+      "deps": [
+        "A357271.dg",
+        "A357271.dg_lt"
+      ]
+    },
+    {
+      "id": "A357271.fm_left",
+      "kind": "theorem",
+      "statement": "∀ {c ci : ℕ}, A357271.invOk c ci = true → ∀ (m : Fin 10), A357271.fm ci (A357271.fm c m) = m",
+      "deps": [
+        "A357271.fm",
+        "A357271.fm_right",
+        "A357271.invOk"
+      ]
+    },
+    {
+      "id": "A357271.fm_right",
+      "kind": "theorem",
+      "statement": "∀ {c ci : ℕ}, A357271.invOk c ci = true → ∀ (w : Fin 10), A357271.fm c (A357271.fm ci w) = w",
+      "deps": [
+        "A357271.fm",
+        "A357271.invOk",
+        "A357271.invOk_spec"
+      ]
+    },
+    {
+      "id": "A357271.good",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Bool",
+      "deps": [
+        "A357271.TA",
+        "A357271.TB",
+        "A357271.big",
+        "A357271.invOk"
+      ]
+    },
+    {
+      "id": "A357271.imp_of_or",
+      "kind": "theorem",
+      "statement": "∀ {a b : Bool}, (!a || b) = true → a = true → b = true",
+      "deps": []
+    },
+    {
+      "id": "A357271.inst",
+      "kind": "def",
+      "statement": "OMA.S_oeis_a357271.Instance 10",
+      "deps": [
+        "A357271.menRank",
+        "A357271.womenRank"
+      ]
+    },
+    {
+      "id": "A357271.invOk",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Bool",
+      "deps": [
+        "A357271.dg"
+      ]
+    },
+    {
+      "id": "A357271.invOk_spec",
+      "kind": "theorem",
+      "statement": "∀ {c ci : ℕ}, A357271.invOk c ci = true → ∀ w < 10, A357271.dg c (A357271.dg ci w) = w",
+      "deps": [
+        "A357271.dg",
+        "A357271.invOk"
+      ]
+    },
+    {
+      "id": "A357271.ix",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "A357271.lk",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "A357271.many",
+      "kind": "theorem",
+      "statement": "1008 ≤ OMA.S_oeis_a357271.numStable A357271.inst",
+      "deps": [
+        "A357271.TA",
+        "A357271.TB",
+        "A357271.big",
+        "A357271.chk",
+        "A357271.chk_sound",
+        "A357271.data",
+        "A357271.data_ok",
+        "A357271.eq_of_dg",
+        "A357271.good",
+        "A357271.inst",
+        "A357271.invOk",
+        "A357271.permOf",
+        "A357271.stable_of"
+      ]
+    },
+    {
+      "id": "A357271.menRank",
+      "kind": "def",
+      "statement": "Fin 10 → Equiv.Perm (Fin 10)",
+      "deps": [
+        "A357271.MR",
+        "A357271.MRi",
+        "A357271.dg",
+        "A357271.dg_lt",
+        "A357271.ix",
+        "A357271.mr_left",
+        "A357271.mr_right"
+      ]
+    },
+    {
+      "id": "A357271.mr_left",
+      "kind": "theorem",
+      "statement": "∀ m < 10, ∀ w < 10, A357271.dg A357271.MRi (A357271.ix m (A357271.dg A357271.MR (A357271.ix m w))) = w",
+      "deps": [
+        "A357271.MR",
+        "A357271.MRi",
+        "A357271.dg",
+        "A357271.ix"
+      ]
+    },
+    {
+      "id": "A357271.mr_right",
+      "kind": "theorem",
+      "statement": "∀ m < 10, ∀ r < 10, A357271.dg A357271.MR (A357271.ix m (A357271.dg A357271.MRi (A357271.ix m r))) = r",
+      "deps": [
+        "A357271.MR",
+        "A357271.MRi",
+        "A357271.dg",
+        "A357271.ix"
+      ]
+    },
+    {
+      "id": "A357271.not_main",
+      "kind": "theorem",
+      "statement": "¬(OMA.S_oeis_a357271.IsMaxStable 6 48 ∧\n    OMA.S_oeis_a357271.IsMaxStable 8 268 ∧\n      OMA.S_oeis_a357271.IsMaxStable 10 1000 ∧\n        OMA.S_oeis_a357271.IsMaxStable 12 6472 ∧ OMA.S_oeis_a357271.IsMaxStable 16 195472)",
+      "deps": [
+        "A357271.inst",
+        "A357271.many"
+      ]
+    },
+    {
+      "id": "A357271.permOf",
+      "kind": "def",
+      "statement": "(c ci : ℕ) → A357271.invOk c ci = true → Equiv.Perm (Fin 10)",
+      "deps": [
+        "A357271.fm",
+        "A357271.fm_left",
+        "A357271.fm_right",
+        "A357271.invOk"
+      ]
+    },
+    {
+      "id": "A357271.specA",
+      "kind": "theorem",
+      "statement": "∀ k < 10,\n  ∀ p < 10,\n    ∀ w < 10,\n      (!(A357271.dg A357271.MR (A357271.ix k w)).blt (A357271.dg A357271.MR (A357271.ix k p)) ||\n          (A357271.lk A357271.TA (A357271.ix k p)).testBit (A357271.ix k w)) =\n        true",
+      "deps": [
+        "A357271.MR",
+        "A357271.TA",
+        "A357271.dg",
+        "A357271.ix",
+        "A357271.lk"
+      ]
+    },
+    {
+      "id": "A357271.specB",
+      "kind": "theorem",
+      "statement": "∀ k < 10,\n  ∀ p < 10,\n    ∀ m < 10,\n      (!(A357271.dg A357271.WR (A357271.ix p m)).blt (A357271.dg A357271.WR (A357271.ix p k)) ||\n          (A357271.lk A357271.TB (A357271.ix k p)).testBit (A357271.ix m p)) =\n        true",
+      "deps": [
+        "A357271.TB",
+        "A357271.WR",
+        "A357271.dg",
+        "A357271.ix",
+        "A357271.lk"
+      ]
+    },
+    {
+      "id": "A357271.stable_of",
+      "kind": "theorem",
+      "statement": "∀ {c ci : ℕ} (hi : A357271.invOk c ci = true),\n  (A357271.big A357271.TA c).land (A357271.big A357271.TB c) = 0 →\n    OMA.S_oeis_a357271.IsStable A357271.inst (A357271.permOf c ci hi)",
+      "deps": [
+        "A357271.MR",
+        "A357271.TA",
+        "A357271.TB",
+        "A357271.WR",
+        "A357271.big",
+        "A357271.big_bit",
+        "A357271.dg",
+        "A357271.dg_lt",
+        "A357271.imp_of_or",
+        "A357271.inst",
+        "A357271.invOk",
+        "A357271.invOk_spec",
+        "A357271.ix",
+        "A357271.lk",
+        "A357271.permOf",
+        "A357271.specA",
+        "A357271.specB",
+        "A357271.term",
+        "A357271.testBit_land"
+      ]
+    },
+    {
+      "id": "A357271.term",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ",
+      "deps": [
+        "A357271.dg",
+        "A357271.ix",
+        "A357271.lk"
+      ]
+    },
+    {
+      "id": "A357271.testBit_land",
+      "kind": "theorem",
+      "statement": "∀ (a b i : ℕ), (a.land b).testBit i = (a.testBit i && b.testBit i)",
+      "deps": []
+    },
+    {
+      "id": "A357271.testBit_lor",
+      "kind": "theorem",
+      "statement": "∀ (a b i : ℕ), (a.lor b).testBit i = (a.testBit i || b.testBit i)",
+      "deps": []
+    },
+    {
+      "id": "A357271.womenRank",
+      "kind": "def",
+      "statement": "Fin 10 → Equiv.Perm (Fin 10)",
+      "deps": [
+        "A357271.WR",
+        "A357271.WRi",
+        "A357271.dg",
+        "A357271.dg_lt",
+        "A357271.ix",
+        "A357271.wr_left",
+        "A357271.wr_right"
+      ]
+    },
+    {
+      "id": "A357271.wr_left",
+      "kind": "theorem",
+      "statement": "∀ w < 10, ∀ m < 10, A357271.dg A357271.WRi (A357271.ix w (A357271.dg A357271.WR (A357271.ix w m))) = m",
+      "deps": [
+        "A357271.WR",
+        "A357271.WRi",
+        "A357271.dg",
+        "A357271.ix"
+      ]
+    },
+    {
+      "id": "A357271.wr_right",
+      "kind": "theorem",
+      "statement": "∀ w < 10, ∀ r < 10, A357271.dg A357271.WR (A357271.ix w (A357271.dg A357271.WRi (A357271.ix w r))) = r",
+      "deps": [
+        "A357271.WR",
+        "A357271.WRi",
+        "A357271.dg",
+        "A357271.ix"
+      ]
+    },
+    {
+      "id": "OMA.disproof",
+      "kind": "theorem",
+      "statement": "¬(OMA.S_oeis_a357271.IsMaxStable 6 48 ∧\n    OMA.S_oeis_a357271.IsMaxStable 8 268 ∧\n      OMA.S_oeis_a357271.IsMaxStable 10 1000 ∧\n        OMA.S_oeis_a357271.IsMaxStable 12 6472 ∧ OMA.S_oeis_a357271.IsMaxStable 16 195472)",
+      "deps": [
+        "A357271.not_main"
+      ]
+    }
+  ],
+  "premises": [
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.and",
+    "Bool.and_eq_true",
+    "Bool.casesOn",
+    "Bool.false",
+    "Bool.false_eq_true",
+    "Bool.false_or",
+    "Bool.noConfusion",
+    "Bool.not",
+    "Bool.not_true",
+    "Bool.or",
+    "Bool.or_true",
+    "Bool.true",
+    "Bool.true_or",
+    "DFunLike.coe",
+    "DFunLike.congr_fun",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Equiv",
+    "Equiv.Perm",
+    "Equiv.finite_left",
+    "Equiv.instEquivLike",
+    "Equiv.mk",
+    "Equiv.symm",
+    "EquivLike.toFunLike",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Fin",
+    "Fin.ext",
+    "Fin.fintype",
+    "Fin.isLt",
+    "Fin.mk",
+    "Fin.val",
+    "Finite.injective_iff_surjective",
+    "Finite.of_fintype",
+    "Fintype.card",
+    "Fintype.card_fin",
+    "Function.Injective",
+    "Function.Surjective",
+    "GT.gt",
+    "HAdd.hAdd",
+    "HDiv.hDiv",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSub.hSub",
+    "Iff.mp",
+    "Iff.mpr",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.decLt",
+    "Int.emod_def",
+    "Int.instAdd",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instMod",
+    "Int.instMul",
+    "Int.instNatPow",
+    "Int.instNegInt",
+    "Int.instSub",
+    "Int.lt_mul_ediv_self_add",
+    "Int.mul_ediv_self_le",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_emod",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "LE.le",
+    "LT.lt",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_pow",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "List",
+    "List.Pairwise",
+    "List.Pairwise.nil",
+    "List.below",
+    "List.brecOn",
+    "List.casesOn",
+    "List.cons",
+    "List.decidableBAll",
+    "List.get",
+    "List.get_mem",
+    "List.instMembership",
+    "List.length",
+    "List.mem_cons",
+    "List.nil",
+    "List.not_mem_nil",
+    "List.pairwise_cons",
+    "List.pairwise_iff_get",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit0",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit1",
+    "Mathlib.Meta.NormNum.IsNatPowT.run",
+    "Mathlib.Meta.NormNum.IsNatPowT.trans",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.NormNum.isNat_pow",
+    "Mathlib.Tactic.IntervalCases.of_lt_right",
+    "Membership.mem",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "NPow.toPow",
+    "Nat",
+    "Nat.add",
+    "Nat.below",
+    "Nat.beq",
+    "Nat.blt",
+    "Nat.blt_eq",
+    "Nat.brecOn",
+    "Nat.card",
+    "Nat.card_eq_fintype_card",
+    "Nat.card_le_card_of_injective",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableBallLT",
+    "Nat.div",
+    "Nat.div_div_eq_div_mul",
+    "Nat.div_one",
+    "Nat.eq_of_beq_eq_true",
+    "Nat.ge_of_not_lt",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instDiv",
+    "Nat.instLinearOrder",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instPartialOrder",
+    "Nat.instSemiring",
+    "Nat.land",
+    "Nat.le_of_not_lt",
+    "Nat.lor",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.lt_trans",
+    "Nat.lt_trichotomy",
+    "Nat.mod",
+    "Nat.mod_lt",
+    "Nat.mul",
+    "Nat.ne_of_lt",
+    "Nat.pow",
+    "Nat.rawCast",
+    "Nat.succ",
+    "Nat.succ_pos",
+    "Nat.testBit",
+    "Nat.testBit_and",
+    "Nat.testBit_or",
+    "Nat.zero",
+    "Nat.zero_le",
+    "Nat.zero_testBit",
+    "Ne",
+    "Neg.neg",
+    "Not",
+    "OMA.S_oeis_a357271.Instance",
+    "OMA.S_oeis_a357271.IsMaxStable",
+    "OMA.S_oeis_a357271.IsStable",
+    "OMA.S_oeis_a357271.numStable",
+    "OfNat.ofNat",
+    "One.toOfNat1",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Prod",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.snd",
+    "Set",
+    "Set.instMembership",
+    "Set.range",
+    "Subtype",
+    "Subtype.finite",
+    "Subtype.mk",
+    "Subtype.val",
+    "True",
+    "absurd",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "dite",
+    "eq_self",
+    "id",
+    "instAddNat",
+    "instDecidableEqBool",
+    "instDecidableEqNat",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instHAdd",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSub",
+    "instLENat",
+    "instLTFin",
+    "instLTNat",
+    "instMulNat",
+    "instNatCastInt",
+    "instNatPowNat",
+    "instOfNat",
+    "instOfNatNat",
+    "instPowNat",
+    "le_antisymm",
+    "le_of_le_of_eq",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "pow_succ",
+    "pow_succ'",
+    "pow_zero",
+    "rfl",
+    "upperBounds"
+  ]
+}
