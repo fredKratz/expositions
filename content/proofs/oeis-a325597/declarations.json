@@ -1,0 +1,731 @@
+{
+  "proofId": "oeis-a325597",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.disproof",
+  "nodes": [
+    {
+      "id": "A325597.A",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "A325597.A_eq_getD",
+      "kind": "theorem",
+      "statement": "∀ (k i : ℕ), i < k + 2 → A325597.A i = (OMA.S_oeis_a325597.pref k).getD i 0",
+      "deps": [
+        "A325597.A",
+        "A325597.pref_getD_mono"
+      ]
+    },
+    {
+      "id": "A325597.A_four",
+      "kind": "theorem",
+      "statement": "A325597.A 4 = 6",
+      "deps": [
+        "A325597.A",
+        "A325597.A_min",
+        "A325597.A_next_spec",
+        "A325597.A_one",
+        "A325597.A_three",
+        "A325597.A_two",
+        "A325597.A_zero",
+        "A325597.B"
+      ]
+    },
+    {
+      "id": "A325597.A_min",
+      "kind": "theorem",
+      "statement": "∀ (k x : ℕ), A325597.A (k + 1) < x → (∀ i < k + 1, x ≠ A325597.B i) → A325597.A (k + 2) ≤ x",
+      "deps": [
+        "A325597.A",
+        "A325597.A_eq_getD",
+        "A325597.A_next",
+        "A325597.B",
+        "A325597.next",
+        "A325597.next_min",
+        "A325597.pref_last",
+        "A325597.pref_length"
+      ]
+    },
+    {
+      "id": "A325597.A_next",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), A325597.A (k + 2) = A325597.next (OMA.S_oeis_a325597.pref k)",
+      "deps": [
+        "A325597.A",
+        "A325597.A_eq_getD",
+        "A325597.next",
+        "A325597.pref_length"
+      ]
+    },
+    {
+      "id": "A325597.A_next_spec",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), A325597.A (k + 1) < A325597.A (k + 2) ∧ ∀ i < k + 1, A325597.A (k + 2) ≠ A325597.B i",
+      "deps": [
+        "A325597.A",
+        "A325597.A_eq_getD",
+        "A325597.A_next",
+        "A325597.B",
+        "A325597.next",
+        "A325597.next_spec",
+        "A325597.pref_last",
+        "A325597.pref_length"
+      ]
+    },
+    {
+      "id": "A325597.A_one",
+      "kind": "theorem",
+      "statement": "A325597.A 1 = 2",
+      "deps": [
+        "A325597.A",
+        "A325597.A_eq_getD"
+      ]
+    },
+    {
+      "id": "A325597.A_pos",
+      "kind": "theorem",
+      "statement": "∀ (i : ℕ), 0 < A325597.A i",
+      "deps": [
+        "A325597.A",
+        "A325597.A_strictMono",
+        "A325597.A_zero"
+      ]
+    },
+    {
+      "id": "A325597.A_strictMono",
+      "kind": "theorem",
+      "statement": "StrictMono A325597.A",
+      "deps": [
+        "A325597.A",
+        "A325597.A_next_spec",
+        "A325597.A_one",
+        "A325597.A_zero",
+        "A325597.B"
+      ]
+    },
+    {
+      "id": "A325597.A_three",
+      "kind": "theorem",
+      "statement": "A325597.A 3 = 4",
+      "deps": [
+        "A325597.A",
+        "A325597.A_min",
+        "A325597.A_next_spec",
+        "A325597.A_one",
+        "A325597.A_two",
+        "A325597.A_zero",
+        "A325597.B"
+      ]
+    },
+    {
+      "id": "A325597.A_two",
+      "kind": "theorem",
+      "statement": "A325597.A 2 = 3",
+      "deps": [
+        "A325597.A",
+        "A325597.A_min",
+        "A325597.A_next_spec",
+        "A325597.A_one",
+        "A325597.A_zero",
+        "A325597.B"
+      ]
+    },
+    {
+      "id": "A325597.A_zero",
+      "kind": "theorem",
+      "statement": "A325597.A 0 = 1",
+      "deps": [
+        "A325597.A",
+        "A325597.A_eq_getD"
+      ]
+    },
+    {
+      "id": "A325597.B",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "A325597.A"
+      ]
+    },
+    {
+      "id": "A325597.complement",
+      "kind": "theorem",
+      "statement": "∀ (x : ℕ), 0 < x → (∃ i, A325597.A i = x) ∨ ∃ i, A325597.B i = x",
+      "deps": [
+        "A325597.A",
+        "A325597.A_min",
+        "A325597.A_one",
+        "A325597.A_zero",
+        "A325597.B",
+        "A325597.index_lt_A"
+      ]
+    },
+    {
+      "id": "A325597.disjoint",
+      "kind": "theorem",
+      "statement": "∀ (i j : ℕ), A325597.A i ≠ A325597.B j",
+      "deps": [
+        "A325597.A",
+        "A325597.A_next_spec",
+        "A325597.A_pos",
+        "A325597.A_strictMono",
+        "A325597.B"
+      ]
+    },
+    {
+      "id": "A325597.getD_le_sum",
+      "kind": "theorem",
+      "statement": "∀ (l : List ℕ) (i : ℕ), l.getD i 0 ≤ l.sum",
+      "deps": []
+    },
+    {
+      "id": "A325597.index_lt_A",
+      "kind": "theorem",
+      "statement": "∀ (i : ℕ), i < A325597.A i",
+      "deps": [
+        "A325597.A",
+        "A325597.A_strictMono",
+        "A325597.A_zero"
+      ]
+    },
+    {
+      "id": "A325597.next",
+      "kind": "def",
+      "statement": "List ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "A325597.next_min",
+      "kind": "theorem",
+      "statement": "∀ (l : List ℕ) (x : ℕ),\n  l.getLastD 0 < x → (∀ (i : ℕ), i + 1 < l.length → x ≠ 2 * l.getD (i + 1) 0 + l.getD i 0) → A325597.next l ≤ x",
+      "deps": [
+        "A325597.next"
+      ]
+    },
+    {
+      "id": "A325597.next_nonempty",
+      "kind": "theorem",
+      "statement": "∀ (l : List ℕ), {x | l.getLastD 0 < x ∧ ∀ (i : ℕ), i + 1 < l.length → x ≠ 2 * l.getD (i + 1) 0 + l.getD i 0}.Nonempty",
+      "deps": [
+        "A325597.getD_le_sum"
+      ]
+    },
+    {
+      "id": "A325597.next_spec",
+      "kind": "theorem",
+      "statement": "∀ (l : List ℕ),\n  l.getLastD 0 < A325597.next l ∧ ∀ (i : ℕ), i + 1 < l.length → A325597.next l ≠ 2 * l.getD (i + 1) 0 + l.getD i 0",
+      "deps": [
+        "A325597.next",
+        "A325597.next_nonempty"
+      ]
+    },
+    {
+      "id": "A325597.pref_getD_mono",
+      "kind": "theorem",
+      "statement": "∀ (k m i : ℕ), k ≤ m → i < k + 2 → (OMA.S_oeis_a325597.pref m).getD i 0 = (OMA.S_oeis_a325597.pref k).getD i 0",
+      "deps": [
+        "A325597.pref_getD_succ"
+      ]
+    },
+    {
+      "id": "A325597.pref_getD_succ",
+      "kind": "theorem",
+      "statement": "∀ (k i : ℕ), i < k + 2 → (OMA.S_oeis_a325597.pref (k + 1)).getD i 0 = (OMA.S_oeis_a325597.pref k).getD i 0",
+      "deps": [
+        "A325597.pref_length"
+      ]
+    },
+    {
+      "id": "A325597.pref_last",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), (OMA.S_oeis_a325597.pref k).getLastD 0 = A325597.A (k + 1)",
+      "deps": [
+        "A325597.A",
+        "A325597.A_eq_getD",
+        "A325597.pref_length"
+      ]
+    },
+    {
+      "id": "A325597.pref_length",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), (OMA.S_oeis_a325597.pref k).length = k + 2",
+      "deps": []
+    },
+    {
+      "id": "A325597Complete.disproof",
+      "kind": "theorem",
+      "statement": "¬((∃ C, ∀ (n : ℕ), 1 ≤ n → |OMA.S_oeis_a325597.d n| ≤ C) ∧ {n | 1 ≤ n ∧ OMA.S_oeis_a325597.d n = 0}.Infinite)",
+      "deps": [
+        "A325597Final.disproof"
+      ]
+    },
+    {
+      "id": "A325597Final.canonical_unbounded",
+      "kind": "theorem",
+      "statement": "¬∃ C, ∀ (n : ℕ), 1 ≤ n → |OMA.S_oeis_a325597.d n| ≤ C",
+      "deps": [
+        "A325597.A",
+        "A325597.A_four",
+        "A325597.A_strictMono",
+        "A325597.A_three",
+        "A325597.A_two",
+        "A325597.A_zero",
+        "A325597Final.growth_rank",
+        "A325597Growth.unbounded"
+      ]
+    },
+    {
+      "id": "A325597Final.disproof",
+      "kind": "theorem",
+      "statement": "¬((∃ C, ∀ (n : ℕ), 1 ≤ n → |OMA.S_oeis_a325597.d n| ≤ C) ∧ {n | 1 ≤ n ∧ OMA.S_oeis_a325597.d n = 0}.Infinite)",
+      "deps": [
+        "A325597Final.canonical_unbounded"
+      ]
+    },
+    {
+      "id": "A325597Final.growth_rank",
+      "kind": "theorem",
+      "statement": "∀ (i x : ℕ),\n  A325597Growth.excluded A325597.A i < x → x < A325597Growth.excluded A325597.A (i + 1) → A325597.A (x - i - 2) = x",
+      "deps": [
+        "A325597.A",
+        "A325597Final.rank",
+        "A325597Growth.excluded"
+      ]
+    },
+    {
+      "id": "A325597Final.rank",
+      "kind": "theorem",
+      "statement": "∀ {i x : ℕ}, A325597.B i < x → x < A325597.B (i + 1) → A325597.A (x - i - 2) = x",
+      "deps": [
+        "A325597.A",
+        "A325597.A_strictMono",
+        "A325597.A_zero",
+        "A325597.B",
+        "A325597.complement",
+        "A325597.disjoint",
+        "A325597Rank.rank_between"
+      ]
+    },
+    {
+      "id": "A325597Growth.excluded",
+      "kind": "def",
+      "statement": "(ℕ → ℕ) → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "A325597Growth.growth_witness",
+      "kind": "theorem",
+      "statement": "∀ (a : ℕ → ℕ),\n  StrictMono a →\n    a 0 = 1 →\n      (∀ (i x : ℕ), A325597Growth.excluded a i < x → x < A325597Growth.excluded a (i + 1) → a (x - i - 2) = x) →\n        a 2 = 3 →\n          a 3 = 4 → a 4 = 6 → ∀ (m : ℕ), ∃ i, m ≤ i ∧ A325597Growth.state a i ∧ 3 * ↑(a i) - 4 * (↑i + 1) = ↑m - 3",
+      "deps": [
+        "A325597Growth.excluded",
+        "A325597Growth.index_lower",
+        "A325597Growth.state",
+        "A325597Growth.state_return"
+      ]
+    },
+    {
+      "id": "A325597Growth.index_lower",
+      "kind": "theorem",
+      "statement": "∀ (a : ℕ → ℕ), StrictMono a → a 0 = 1 → ∀ (i : ℕ), i + 1 ≤ a i",
+      "deps": []
+    },
+    {
+      "id": "A325597Growth.state",
+      "kind": "def",
+      "statement": "(ℕ → ℕ) → ℕ → Prop",
+      "deps": []
+    },
+    {
+      "id": "A325597Growth.state_return",
+      "kind": "theorem",
+      "statement": "∀ (a : ℕ → ℕ),\n  (∀ (i : ℕ), i + 1 ≤ a i) →\n    (∀ (i : ℕ), A325597Growth.excluded a i + 2 < A325597Growth.excluded a (i + 1)) →\n      (∀ (i x : ℕ), A325597Growth.excluded a i < x → x < A325597Growth.excluded a (i + 1) → a (x - i - 2) = x) →\n        ∀ {i : ℕ},\n          A325597Growth.state a i → A325597Growth.state a (i + 6 * a i + 11) ∧ a (i + 6 * a i + 11) = 9 * a i + 15",
+      "deps": [
+        "A325597Growth.excluded",
+        "A325597Growth.state"
+      ]
+    },
+    {
+      "id": "A325597Growth.unbounded",
+      "kind": "theorem",
+      "statement": "∀ (a : ℕ → ℕ),\n  StrictMono a →\n    a 0 = 1 →\n      (∀ (i x : ℕ), A325597Growth.excluded a i < x → x < A325597Growth.excluded a (i + 1) → a (x - i - 2) = x) →\n        a 2 = 3 → a 3 = 4 → a 4 = 6 → ¬∃ C, ∀ (n : ℕ), |3 * ↑(a n) - 4 * (↑n + 1)| ≤ C",
+      "deps": [
+        "A325597Growth.excluded",
+        "A325597Growth.growth_witness",
+        "A325597Growth.state"
+      ]
+    },
+    {
+      "id": "A325597Rank.auxiliary_strictMono",
+      "kind": "theorem",
+      "statement": "∀ {A B : ℕ → ℕ}, StrictMono A → (∀ (i : ℕ), B i = 2 * A (i + 1) + A i) → StrictMono B",
+      "deps": []
+    },
+    {
+      "id": "A325597Rank.rank_between",
+      "kind": "theorem",
+      "statement": "∀ {A B : ℕ → ℕ},\n  StrictMono A →\n    A 0 = 1 →\n      (∀ (i : ℕ), B i = 2 * A (i + 1) + A i) →\n        (∀ (i j : ℕ), A i ≠ B j) →\n          (∀ (x : ℕ), 0 < x → (∃ i, A i = x) ∨ ∃ i, B i = x) → ∀ {i x : ℕ}, B i < x → x < B (i + 1) → A (x - i - 2) = x",
+      "deps": [
+        "A325597Rank.auxiliary_strictMono"
+      ]
+    },
+    {
+      "id": "OMA.disproof",
+      "kind": "theorem",
+      "statement": "¬((∃ C, ∀ (n : ℕ), 1 ≤ n → |OMA.S_oeis_a325597.d n| ≤ C) ∧ {n | 1 ≤ n ∧ OMA.S_oeis_a325597.d n = 0}.Infinite)",
+      "deps": [
+        "A325597Complete.disproof"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.toSubNegMonoid",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddSemigroup.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.false",
+    "Bool.true",
+    "CharP.cast_eq_zero",
+    "CharP.ofCharZero",
+    "Classical.propDecidable",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompleteLinearOrderBot.toConditionallyCompleteLinearOrder",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "Disjoint",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.choose",
+    "Exists.intro",
+    "False",
+    "Finset",
+    "Finset.Icc",
+    "Finset.card",
+    "Finset.card_image_of_injective",
+    "Finset.card_range",
+    "Finset.card_union_of_disjoint",
+    "Finset.disjoint_left",
+    "Finset.ext",
+    "Finset.image",
+    "Finset.instOrderBot",
+    "Finset.instPartialOrder",
+    "Finset.instSetLike",
+    "Finset.instUnion",
+    "Finset.mem_Icc",
+    "Finset.mem_image",
+    "Finset.mem_range",
+    "Finset.mem_union",
+    "Finset.mem_union_left",
+    "Finset.mem_union_right",
+    "Finset.range",
+    "GT.gt",
+    "GetElem.getElem",
+    "GetElem?.getElem?",
+    "GetElem?.toGetElem",
+    "HAdd.hAdd",
+    "HAppend.hAppend",
+    "HMul.hMul",
+    "HSub.hSub",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "InfSet.sInf",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.decLe",
+    "Int.instAdd",
+    "Int.instAddGroup",
+    "Int.instCharZero",
+    "Int.instDecidableEq",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instMul",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSemiring",
+    "Int.instSub",
+    "Int.le_natAbs",
+    "Int.lt_or_gt_of_ne",
+    "Int.natAbs",
+    "Int.natCast_add",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsLeftCancelAdd.addLeftStrictMono_of_addLeftMono",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsOrderedCancelAddMonoid.toAddLeftReflectLE",
+    "IsRightCancelAdd.addRightStrictMono_of_addRightMono",
+    "LE.le",
+    "LT.lt",
+    "Lattice.toSemilatticeInf",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_mul_nonneg",
+    "Lean.Omega.Int.ofNat_natAbs",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.ofNat_sub_sub",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.and_not_not_of_not_or",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "List",
+    "List.cons",
+    "List.decidableBAll",
+    "List.getD",
+    "List.getD_append",
+    "List.getD_append_right",
+    "List.getD_eq_default",
+    "List.getD_eq_getElem",
+    "List.getD_eq_getElem?_getD",
+    "List.getElem_mem",
+    "List.getLast?",
+    "List.getLast?_eq_getElem?",
+    "List.getLastD",
+    "List.getLastD_eq_getLast?",
+    "List.instAppend",
+    "List.instGetElem?NatLtLength",
+    "List.instGetElemNatLtLength",
+    "List.instLawfulGetElemNatLtLength",
+    "List.instMembership",
+    "List.length",
+    "List.length_append",
+    "List.nil",
+    "List.single_le_sum",
+    "List.sum",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_eq_false",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Tactic.IntervalCases.of_lt_right",
+    "Membership.mem",
+    "MulZeroClass.toZero",
+    "Nat",
+    "Nat.add_assoc",
+    "Nat.add_left_cancel_iff._simp_1",
+    "Nat.add_sub_cancel",
+    "Nat.card_Icc",
+    "Nat.casesAuxOn",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_mul",
+    "Nat.cast_one",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.find",
+    "Nat.find_min",
+    "Nat.find_spec",
+    "Nat.ge_of_not_lt",
+    "Nat.instAddCancelCommMonoid",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCanonicallyOrderedAdd",
+    "Nat.instCharZero",
+    "Nat.instConditionallyCompleteLinearOrderBot",
+    "Nat.instInfSet",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instIsOrderedCancelAddMonoid",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instLocallyFiniteOrder",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNoMaxOrder",
+    "Nat.instOne",
+    "Nat.instOrderBot",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemiring",
+    "Nat.instSuccAddOrder",
+    "Nat.le_antisymm",
+    "Nat.le_induction",
+    "Nat.le_of_lt",
+    "Nat.le_of_not_lt",
+    "Nat.lt_add_one._simp_1",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.lt_succ_iff",
+    "Nat.lt_succ_self",
+    "Nat.not_lt",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.succ",
+    "Nat.zero_le",
+    "Ne",
+    "Neg.neg",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "Not",
+    "OMA.S_oeis_a325597.a",
+    "OMA.S_oeis_a325597.d",
+    "OMA.S_oeis_a325597.pref",
+    "OfNat.ofNat",
+    "One.toOfNat1",
+    "Option",
+    "Option.getD",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "Or.resolve_right",
+    "Order.lt_add_one_iff._simp_1",
+    "Order.lt_one_iff._simp_1",
+    "Order.lt_two_iff._simp_1",
+    "OrderBot.bddBelow",
+    "PartialOrder.toPreorder",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Ring.toAddGroupWithOne",
+    "SemilatticeInf.toPartialOrder",
+    "Semiring.toNonAssocSemiring",
+    "Set",
+    "Set.Infinite",
+    "Set.Nonempty",
+    "Set.instMembership",
+    "Set.ofPred",
+    "SetLike.instMembership",
+    "Std.le_refl._simp_1",
+    "StrictMono",
+    "StrictMono.injective",
+    "StrictMono.monotone",
+    "SubNegMonoid.toNeg",
+    "True",
+    "True.intro",
+    "Union.union",
+    "Zero.toOfNat0",
+    "abs",
+    "addRightReflectLE_of_addLeftReflectLE",
+    "add_lt_add_iff_left._simp_1",
+    "add_lt_add_iff_right._simp_1",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "contravariant_lt_of_covariant_le",
+    "contravariant_swap_add_of_contravariant_add",
+    "covariant_swap_add_of_covariant_add",
+    "csInf_le",
+    "csInf_mem",
+    "dite",
+    "eq_self",
+    "eq_true",
+    "eq_true_of_decide",
+    "forall_congr",
+    "funext",
+    "getElem?_pos",
+    "id",
+    "implies_congr",
+    "instAddNat",
+    "instDecidableEqBool",
+    "instDecidableEqNat",
+    "instDecidableOr",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instHAdd",
+    "instHAppendOfAppend",
+    "instHMul",
+    "instHSub",
+    "instIsLeftCancelAddOfAddLeftReflectLE",
+    "instIsRightCancelAddOfAddRightReflectLE",
+    "instLENat",
+    "instLTNat",
+    "instLatticeInt",
+    "instMulNat",
+    "instNatCastInt",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instReflLe",
+    "instSubNat",
+    "instWellFoundedLTNat",
+    "ite",
+    "le_abs_self",
+    "le_antisymm",
+    "le_of_le_of_eq",
+    "le_total",
+    "le_trans",
+    "lt_of_le_of_ne",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "propext",
+    "rfl",
+    "strictMono_nat_of_lt_succ",
+    "tsub_self",
+    "zero_add",
+    "zero_sub"
+  ]
+}
