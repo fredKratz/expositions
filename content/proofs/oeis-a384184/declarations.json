@@ -1,0 +1,1164 @@
+{
+  "proofId": "oeis-a384184",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "∀ (n x : ℕ), n < x → orderOf (OMA.S_oeis_a384184.shuffle (2 ^ n + 2 ^ x)) = 2 ^ n * (x - n)",
+      "deps": [
+        "ShuffleProof.complete"
+      ]
+    },
+    {
+      "id": "ShuffleProof.complete",
+      "kind": "theorem",
+      "statement": "∀ (n x : ℕ), n < x → orderOf (ShuffleProof.shuffle (2 ^ n + 2 ^ x)) = 2 ^ n * (x - n)",
+      "deps": [
+        "ShuffleProof.scaled_order",
+        "ShuffleProof.shuffle"
+      ]
+    },
+    {
+      "id": "ShuffleProof.double_pos",
+      "kind": "theorem",
+      "statement": "∀ (N x : ℕ), N % 2 = 1 → 0 < x → x < N → 0 < (x + x) % N",
+      "deps": [
+        "ShuffleProof.mod_double_cases"
+      ]
+    },
+    {
+      "id": "ShuffleProof.even_iterate",
+      "kind": "theorem",
+      "statement": "∀ (M j t : ℕ) (hj : j < M),\n  ↑((ShuffleProof.shuffle (M + M) ^ (t + t)) ⟨j + j, ⋯⟩) =\n    ↑((ShuffleProof.shuffle M ^ t) ⟨j, hj⟩) + ↑((ShuffleProof.shuffle M ^ t) ⟨j, hj⟩)",
+      "deps": [
+        "ShuffleProof.shuffle",
+        "ShuffleProof.shuffle_twice_even"
+      ]
+    },
+    {
+      "id": "ShuffleProof.even_order",
+      "kind": "theorem",
+      "statement": "∀ (M : ℕ), 0 < M → orderOf (ShuffleProof.shuffle (M + M)) = 2 * orderOf (ShuffleProof.shuffle M)",
+      "deps": [
+        "ShuffleProof.even_pow_eq_iff",
+        "ShuffleProof.even_power_parity",
+        "ShuffleProof.shuffle"
+      ]
+    },
+    {
+      "id": "ShuffleProof.even_pow_eq_iff",
+      "kind": "theorem",
+      "statement": "∀ (M t : ℕ), ShuffleProof.shuffle (M + M) ^ (t + t) = 1 ↔ ShuffleProof.shuffle M ^ t = 1",
+      "deps": [
+        "ShuffleProof.even_iterate",
+        "ShuffleProof.power_commute_apply",
+        "ShuffleProof.shuffle",
+        "ShuffleProof.shuffle_parity"
+      ]
+    },
+    {
+      "id": "ShuffleProof.even_power_parity",
+      "kind": "theorem",
+      "statement": "∀ (M t : ℕ) (hM : 0 < M), ↑((ShuffleProof.shuffle (M + M) ^ t) ⟨0, ⋯⟩) % 2 = t % 2",
+      "deps": [
+        "ShuffleProof.shuffle",
+        "ShuffleProof.shuffle_parity"
+      ]
+    },
+    {
+      "id": "ShuffleProof.even_token",
+      "kind": "theorem",
+      "statement": "∀ (N j : ℕ), j + j < N → ShuffleProof.run N 0 N (j + j) = N - ShuffleProof.strip (N - j)",
+      "deps": [
+        "ShuffleProof.run",
+        "ShuffleProof.run_down",
+        "ShuffleProof.run_skip",
+        "ShuffleProof.run_succ",
+        "ShuffleProof.step",
+        "ShuffleProof.step_fixed",
+        "ShuffleProof.strip"
+      ]
+    },
+    {
+      "id": "ShuffleProof.finRange_vals",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ), List.map Fin.val (List.finRange N) = List.range N",
+      "deps": []
+    },
+    {
+      "id": "ShuffleProof.flip",
+      "kind": "def",
+      "statement": "(N : ℕ) → Fin N → Fin N",
+      "deps": []
+    },
+    {
+      "id": "ShuffleProof.flip_flip",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ) (x : Fin N), ShuffleProof.flip N (ShuffleProof.flip N x) = x",
+      "deps": [
+        "ShuffleProof.flip"
+      ]
+    },
+    {
+      "id": "ShuffleProof.flip_val",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ) (x : Fin N), 0 < ↑x → ↑(ShuffleProof.flip N x) = N - ↑x",
+      "deps": [
+        "ShuffleProof.flip"
+      ]
+    },
+    {
+      "id": "ShuffleProof.fold_apply",
+      "kind": "theorem",
+      "statement": "∀ {N : ℕ} (l : List (Fin N)) (p : Equiv.Perm (Fin N)) (x : Fin N),\n  (List.foldl (fun p i => Equiv.trans p (Equiv.swap i (i + i))) p l) x =\n    List.foldl (fun x i => (Equiv.swap i (i + i)) x) (p x) l",
+      "deps": []
+    },
+    {
+      "id": "ShuffleProof.fold_val",
+      "kind": "theorem",
+      "statement": "∀ {N : ℕ} (l : List (Fin N)) (x : Fin N),\n  ↑(List.foldl (fun x i => (Equiv.swap i (i + i)) x) x l) =\n    List.foldl (fun x i => ShuffleProof.step N i x) (↑x) (List.map Fin.val l)",
+      "deps": [
+        "ShuffleProof.step",
+        "ShuffleProof.swap_val"
+      ]
+    },
+    {
+      "id": "ShuffleProof.full_odd_power",
+      "kind": "theorem",
+      "statement": "∀ (d : ℕ), 0 < d → ShuffleProof.shuffle (2 ^ d + 1) ^ d = 1",
+      "deps": [
+        "ShuffleProof.flip",
+        "ShuffleProof.flip_flip",
+        "ShuffleProof.flip_val",
+        "ShuffleProof.odd_power",
+        "ShuffleProof.shuffle",
+        "ShuffleProof.shuffle_neg_iterate",
+        "ShuffleProof.shuffle_zero"
+      ]
+    },
+    {
+      "id": "ShuffleProof.mod_double_cases",
+      "kind": "theorem",
+      "statement": "∀ (N i : ℕ), i < N → (i + i) % N = if i + i < N then i + i else i + i - N",
+      "deps": []
+    },
+    {
+      "id": "ShuffleProof.odd_order",
+      "kind": "theorem",
+      "statement": "∀ (d : ℕ), 0 < d → orderOf (ShuffleProof.shuffle (2 ^ d + 1)) = d",
+      "deps": [
+        "ShuffleProof.full_odd_power",
+        "ShuffleProof.one_iterate",
+        "ShuffleProof.shuffle"
+      ]
+    },
+    {
+      "id": "ShuffleProof.odd_power",
+      "kind": "theorem",
+      "statement": "∀ (d : ℕ), 0 < d → ∀ (z : Fin (2 ^ d + 1)), ↑z % 2 = 1 → (ShuffleProof.shuffle (2 ^ d + 1) ^ d) z = z",
+      "deps": [
+        "ShuffleProof.shuffle",
+        "ShuffleProof.shuffle_odd_val",
+        "ShuffleProof.trace",
+        "ShuffleProof.trace_full",
+        "ShuffleProof.trace_pos",
+        "ShuffleProof.up",
+        "ShuffleProof.up_lt",
+        "ShuffleProof.visits",
+        "ShuffleProof.visits_apply",
+        "ShuffleProof.visits_full"
+      ]
+    },
+    {
+      "id": "ShuffleProof.odd_token",
+      "kind": "theorem",
+      "statement": "∀ (N x : ℕ), x < N → x % 2 = 1 → ShuffleProof.run N 0 N x = ShuffleProof.up N x",
+      "deps": [
+        "ShuffleProof.mod_double_cases",
+        "ShuffleProof.run",
+        "ShuffleProof.run_skip",
+        "ShuffleProof.run_up",
+        "ShuffleProof.step_fixed",
+        "ShuffleProof.up"
+      ]
+    },
+    {
+      "id": "ShuffleProof.one_iterate",
+      "kind": "theorem",
+      "statement": "∀ (d k : ℕ), 0 < d → 0 < k → k ≤ d → ↑((ShuffleProof.shuffle (2 ^ d + 1) ^ k) ⟨1, ⋯⟩) = 2 ^ d + 1 - 2 ^ k",
+      "deps": [
+        "ShuffleProof.shuffle",
+        "ShuffleProof.shuffle_odd_val",
+        "ShuffleProof.shuffle_pow_odd_parity",
+        "ShuffleProof.up",
+        "ShuffleProof.up_pow"
+      ]
+    },
+    {
+      "id": "ShuffleProof.power_commute_apply",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} (p : Equiv.Perm α) (t : ℕ) (x : α), (p ^ t) (p x) = p ((p ^ t) x)",
+      "deps": []
+    },
+    {
+      "id": "ShuffleProof.prefix_odd",
+      "kind": "theorem",
+      "statement": "∀ (N x : ℕ), x < N → x % 2 = 1 → ShuffleProof.run N 0 x x = x",
+      "deps": [
+        "ShuffleProof.mod_double_cases",
+        "ShuffleProof.run",
+        "ShuffleProof.run_fixed",
+        "ShuffleProof.step_fixed"
+      ]
+    },
+    {
+      "id": "ShuffleProof.run",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → ℕ",
+      "deps": [
+        "ShuffleProof.step"
+      ]
+    },
+    {
+      "id": "ShuffleProof.run_add",
+      "kind": "theorem",
+      "statement": "∀ (N k a b x : ℕ), ShuffleProof.run N k (a + b) x = ShuffleProof.run N (k + a) b (ShuffleProof.run N k a x)",
+      "deps": [
+        "ShuffleProof.run",
+        "ShuffleProof.step"
+      ]
+    },
+    {
+      "id": "ShuffleProof.run_down",
+      "kind": "theorem",
+      "statement": "∀ (N t : ℕ), 0 < t → t ≤ N → ShuffleProof.run N (N - t + 1) (N - (N - t + 1)) (N - t) = N - ShuffleProof.strip t",
+      "deps": [
+        "ShuffleProof.mod_double_cases",
+        "ShuffleProof.run",
+        "ShuffleProof.run_fixed",
+        "ShuffleProof.run_skip",
+        "ShuffleProof.run_succ",
+        "ShuffleProof.step",
+        "ShuffleProof.step_fixed",
+        "ShuffleProof.strip"
+      ]
+    },
+    {
+      "id": "ShuffleProof.run_fixed",
+      "kind": "theorem",
+      "statement": "∀ (N k l x : ℕ), (∀ (i : ℕ), k ≤ i → i < k + l → ShuffleProof.step N i x = x) → ShuffleProof.run N k l x = x",
+      "deps": [
+        "ShuffleProof.run",
+        "ShuffleProof.run_succ",
+        "ShuffleProof.step"
+      ]
+    },
+    {
+      "id": "ShuffleProof.run_skip",
+      "kind": "theorem",
+      "statement": "∀ (N k j x : ℕ),\n  k ≤ j →\n    j ≤ N →\n      (∀ (i : ℕ), k ≤ i → i < j → ShuffleProof.step N i x = x) →\n        ShuffleProof.run N k (N - k) x = ShuffleProof.run N j (N - j) x",
+      "deps": [
+        "ShuffleProof.run",
+        "ShuffleProof.run_add",
+        "ShuffleProof.run_fixed",
+        "ShuffleProof.step"
+      ]
+    },
+    {
+      "id": "ShuffleProof.run_succ",
+      "kind": "theorem",
+      "statement": "∀ (N k l x : ℕ), ShuffleProof.run N k (l + 1) x = ShuffleProof.run N (k + 1) l (ShuffleProof.step N k x)",
+      "deps": [
+        "ShuffleProof.run",
+        "ShuffleProof.step"
+      ]
+    },
+    {
+      "id": "ShuffleProof.run_up",
+      "kind": "theorem",
+      "statement": "∀ (N x : ℕ), 0 < x → x < N → ShuffleProof.run N x (N - x) x = ShuffleProof.up N x",
+      "deps": [
+        "ShuffleProof.mod_double_cases",
+        "ShuffleProof.run",
+        "ShuffleProof.run_fixed",
+        "ShuffleProof.run_skip",
+        "ShuffleProof.run_succ",
+        "ShuffleProof.step",
+        "ShuffleProof.step_fixed",
+        "ShuffleProof.up"
+      ]
+    },
+    {
+      "id": "ShuffleProof.run_zero",
+      "kind": "theorem",
+      "statement": "∀ (N k x : ℕ), ShuffleProof.run N k 0 x = x",
+      "deps": [
+        "ShuffleProof.run"
+      ]
+    },
+    {
+      "id": "ShuffleProof.scaled_order",
+      "kind": "theorem",
+      "statement": "∀ (n d : ℕ), 0 < d → orderOf (ShuffleProof.shuffle (2 ^ n * (2 ^ d + 1))) = 2 ^ n * d",
+      "deps": [
+        "ShuffleProof.even_order",
+        "ShuffleProof.odd_order",
+        "ShuffleProof.shuffle"
+      ]
+    },
+    {
+      "id": "ShuffleProof.shuffle",
+      "kind": "def",
+      "statement": "(size : ℕ) → Equiv.Perm (Fin size)",
+      "deps": []
+    },
+    {
+      "id": "ShuffleProof.shuffle_even_val",
+      "kind": "theorem",
+      "statement": "∀ (N j : ℕ) (hj : j + j < N), ↑((ShuffleProof.shuffle N) ⟨j + j, hj⟩) = N - ShuffleProof.strip (N - j)",
+      "deps": [
+        "ShuffleProof.even_token",
+        "ShuffleProof.run",
+        "ShuffleProof.shuffle",
+        "ShuffleProof.shuffle_val",
+        "ShuffleProof.strip"
+      ]
+    },
+    {
+      "id": "ShuffleProof.shuffle_neg_iterate",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ),\n  N % 2 = 1 →\n    ∀ (x : Fin N),\n      ↑x % 2 = 1 →\n        ∀ (k : ℕ),\n          (ShuffleProof.shuffle N ^ k) (ShuffleProof.flip N ((ShuffleProof.shuffle N ^ k) x)) = ShuffleProof.flip N x",
+      "deps": [
+        "ShuffleProof.flip",
+        "ShuffleProof.shuffle",
+        "ShuffleProof.shuffle_neg_pair",
+        "ShuffleProof.shuffle_pow_odd_parity"
+      ]
+    },
+    {
+      "id": "ShuffleProof.shuffle_neg_pair",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ),\n  N % 2 = 1 →\n    ∀ (x : Fin N),\n      ↑x % 2 = 1 → (ShuffleProof.shuffle N) (ShuffleProof.flip N ((ShuffleProof.shuffle N) x)) = ShuffleProof.flip N x",
+      "deps": [
+        "ShuffleProof.flip",
+        "ShuffleProof.flip_val",
+        "ShuffleProof.shuffle",
+        "ShuffleProof.shuffle_even_val",
+        "ShuffleProof.shuffle_odd_parity",
+        "ShuffleProof.shuffle_odd_val",
+        "ShuffleProof.strip",
+        "ShuffleProof.strip_of_odd",
+        "ShuffleProof.strip_up",
+        "ShuffleProof.up"
+      ]
+    },
+    {
+      "id": "ShuffleProof.shuffle_odd_parity",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ), N % 2 = 1 → ∀ (x : Fin N), ↑x % 2 = 1 → ↑((ShuffleProof.shuffle N) x) % 2 = 1",
+      "deps": [
+        "ShuffleProof.shuffle",
+        "ShuffleProof.shuffle_odd_val",
+        "ShuffleProof.up",
+        "ShuffleProof.up_parity"
+      ]
+    },
+    {
+      "id": "ShuffleProof.shuffle_odd_val",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ) (x : Fin N), ↑x % 2 = 1 → ↑((ShuffleProof.shuffle N) x) = ShuffleProof.up N ↑x",
+      "deps": [
+        "ShuffleProof.odd_token",
+        "ShuffleProof.run",
+        "ShuffleProof.shuffle",
+        "ShuffleProof.shuffle_val",
+        "ShuffleProof.up"
+      ]
+    },
+    {
+      "id": "ShuffleProof.shuffle_parity",
+      "kind": "theorem",
+      "statement": "∀ (M : ℕ) (x : Fin (M + M)), ↑((ShuffleProof.shuffle (M + M)) x) % 2 = 1 - ↑x % 2",
+      "deps": [
+        "ShuffleProof.shuffle",
+        "ShuffleProof.shuffle_even_val",
+        "ShuffleProof.shuffle_odd_val",
+        "ShuffleProof.strip",
+        "ShuffleProof.strip_le",
+        "ShuffleProof.strip_odd",
+        "ShuffleProof.up",
+        "ShuffleProof.up_parity"
+      ]
+    },
+    {
+      "id": "ShuffleProof.shuffle_pow_odd_parity",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ), N % 2 = 1 → ∀ (x : Fin N), ↑x % 2 = 1 → ∀ (k : ℕ), ↑((ShuffleProof.shuffle N ^ k) x) % 2 = 1",
+      "deps": [
+        "ShuffleProof.shuffle",
+        "ShuffleProof.shuffle_odd_parity"
+      ]
+    },
+    {
+      "id": "ShuffleProof.shuffle_twice_even",
+      "kind": "theorem",
+      "statement": "∀ (M j : ℕ) (hj : j < M),\n  ↑((ShuffleProof.shuffle (M + M)) ((ShuffleProof.shuffle (M + M)) ⟨j + j, ⋯⟩)) =\n    ↑((ShuffleProof.shuffle M) ⟨j, hj⟩) + ↑((ShuffleProof.shuffle M) ⟨j, hj⟩)",
+      "deps": [
+        "ShuffleProof.shuffle",
+        "ShuffleProof.shuffle_even_val",
+        "ShuffleProof.shuffle_odd_val",
+        "ShuffleProof.strip",
+        "ShuffleProof.strip_le",
+        "ShuffleProof.strip_odd",
+        "ShuffleProof.strip_of_odd",
+        "ShuffleProof.strip_pos",
+        "ShuffleProof.strip_twice",
+        "ShuffleProof.up",
+        "ShuffleProof.up_half_start"
+      ]
+    },
+    {
+      "id": "ShuffleProof.shuffle_val",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ) (x : Fin N), ↑((ShuffleProof.shuffle N) x) = ShuffleProof.run N 0 N ↑x",
+      "deps": [
+        "ShuffleProof.finRange_vals",
+        "ShuffleProof.fold_apply",
+        "ShuffleProof.fold_val",
+        "ShuffleProof.run",
+        "ShuffleProof.shuffle",
+        "ShuffleProof.step"
+      ]
+    },
+    {
+      "id": "ShuffleProof.shuffle_zero",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ) (hN : N % 2 = 1), (ShuffleProof.shuffle N) ⟨0, ⋯⟩ = ⟨0, ⋯⟩",
+      "deps": [
+        "ShuffleProof.shuffle",
+        "ShuffleProof.shuffle_even_val",
+        "ShuffleProof.strip",
+        "ShuffleProof.strip_of_odd"
+      ]
+    },
+    {
+      "id": "ShuffleProof.step",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "ShuffleProof.step_fixed",
+      "kind": "theorem",
+      "statement": "∀ (N i x : ℕ), x ≠ i → x ≠ (i + i) % N → ShuffleProof.step N i x = x",
+      "deps": [
+        "ShuffleProof.step"
+      ]
+    },
+    {
+      "id": "ShuffleProof.strip",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "ShuffleProof.strip_le",
+      "kind": "theorem",
+      "statement": "∀ (t : ℕ), ShuffleProof.strip t ≤ t",
+      "deps": [
+        "ShuffleProof.strip"
+      ]
+    },
+    {
+      "id": "ShuffleProof.strip_odd",
+      "kind": "theorem",
+      "statement": "∀ (t : ℕ), 0 < t → ShuffleProof.strip t % 2 = 1",
+      "deps": [
+        "ShuffleProof.strip"
+      ]
+    },
+    {
+      "id": "ShuffleProof.strip_of_odd",
+      "kind": "theorem",
+      "statement": "∀ (t : ℕ), t % 2 = 1 → ShuffleProof.strip t = t",
+      "deps": [
+        "ShuffleProof.strip"
+      ]
+    },
+    {
+      "id": "ShuffleProof.strip_pos",
+      "kind": "theorem",
+      "statement": "∀ (t : ℕ), 0 < t → 0 < ShuffleProof.strip t",
+      "deps": [
+        "ShuffleProof.strip"
+      ]
+    },
+    {
+      "id": "ShuffleProof.strip_twice",
+      "kind": "theorem",
+      "statement": "∀ (t : ℕ), 0 < t → ShuffleProof.strip (t + t) = ShuffleProof.strip t",
+      "deps": [
+        "ShuffleProof.strip"
+      ]
+    },
+    {
+      "id": "ShuffleProof.strip_up",
+      "kind": "theorem",
+      "statement": "∀ (N x : ℕ), 0 < x → x < N → ShuffleProof.strip ((N + ShuffleProof.up N x) / 2) = ShuffleProof.strip x",
+      "deps": [
+        "ShuffleProof.strip",
+        "ShuffleProof.strip_twice",
+        "ShuffleProof.up"
+      ]
+    },
+    {
+      "id": "ShuffleProof.swap_val",
+      "kind": "theorem",
+      "statement": "∀ {N : ℕ} (i x : Fin N), ↑((Equiv.swap i (i + i)) x) = ShuffleProof.step N ↑i ↑x",
+      "deps": [
+        "ShuffleProof.step"
+      ]
+    },
+    {
+      "id": "ShuffleProof.trace",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "ShuffleProof.trace_full",
+      "kind": "theorem",
+      "statement": "∀ (d x : ℕ), 0 < d → 0 < x → x < 2 ^ d + 1 → ShuffleProof.trace (2 ^ d + 1) x (d + d) = x",
+      "deps": [
+        "ShuffleProof.trace",
+        "ShuffleProof.trace_half",
+        "ShuffleProof.trace_zero"
+      ]
+    },
+    {
+      "id": "ShuffleProof.trace_half",
+      "kind": "theorem",
+      "statement": "∀ (d x t : ℕ),\n  0 < d →\n    0 < x → x < 2 ^ d + 1 → ShuffleProof.trace (2 ^ d + 1) x (d + t) = 2 ^ d + 1 - ShuffleProof.trace (2 ^ d + 1) x t",
+      "deps": [
+        "ShuffleProof.trace",
+        "ShuffleProof.trace_pos"
+      ]
+    },
+    {
+      "id": "ShuffleProof.trace_next",
+      "kind": "theorem",
+      "statement": "∀ (N x t : ℕ), ShuffleProof.trace N x (t + 1) = (ShuffleProof.trace N x t + ShuffleProof.trace N x t) % N",
+      "deps": [
+        "ShuffleProof.trace"
+      ]
+    },
+    {
+      "id": "ShuffleProof.trace_pos",
+      "kind": "theorem",
+      "statement": "∀ (N x t : ℕ), N % 2 = 1 → 0 < x → x < N → 0 < ShuffleProof.trace N x t ∧ ShuffleProof.trace N x t < N",
+      "deps": [
+        "ShuffleProof.double_pos",
+        "ShuffleProof.trace",
+        "ShuffleProof.trace_next",
+        "ShuffleProof.trace_zero"
+      ]
+    },
+    {
+      "id": "ShuffleProof.trace_zero",
+      "kind": "theorem",
+      "statement": "∀ (N x : ℕ), x < N → ShuffleProof.trace N x 0 = x",
+      "deps": [
+        "ShuffleProof.trace"
+      ]
+    },
+    {
+      "id": "ShuffleProof.up",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "ShuffleProof.up_half_start",
+      "kind": "theorem",
+      "statement": "∀ (N x : ℕ), 0 < x → x < N → ShuffleProof.up (N + N) x = ShuffleProof.up N x + ShuffleProof.up N x",
+      "deps": [
+        "ShuffleProof.up",
+        "ShuffleProof.up_scale"
+      ]
+    },
+    {
+      "id": "ShuffleProof.up_lt",
+      "kind": "theorem",
+      "statement": "∀ (N x : ℕ), 0 < x → x < N → ShuffleProof.up N x < N",
+      "deps": [
+        "ShuffleProof.up"
+      ]
+    },
+    {
+      "id": "ShuffleProof.up_parity",
+      "kind": "theorem",
+      "statement": "∀ (N x : ℕ), 0 < x → x < N → ShuffleProof.up N x % 2 = N % 2",
+      "deps": [
+        "ShuffleProof.up"
+      ]
+    },
+    {
+      "id": "ShuffleProof.up_pow",
+      "kind": "theorem",
+      "statement": "∀ (d k : ℕ), k ≤ d → ShuffleProof.up (2 ^ d + 1) (2 ^ k) = 2 ^ d - 1",
+      "deps": [
+        "ShuffleProof.up"
+      ]
+    },
+    {
+      "id": "ShuffleProof.up_scale",
+      "kind": "theorem",
+      "statement": "∀ (N x : ℕ), 0 < x → x < N → ShuffleProof.up (N + N) (x + x) = ShuffleProof.up N x + ShuffleProof.up N x",
+      "deps": [
+        "ShuffleProof.up"
+      ]
+    },
+    {
+      "id": "ShuffleProof.up_step",
+      "kind": "theorem",
+      "statement": "∀ (N x : ℕ),\n  N % 2 = 1 →\n    0 < x →\n      x < N →\n        ShuffleProof.up N ((x + x) % N) =\n          if (x + x) % N % 2 = 1 then ShuffleProof.run N 0 N (ShuffleProof.up N x) else ShuffleProof.up N x",
+      "deps": [
+        "ShuffleProof.mod_double_cases",
+        "ShuffleProof.odd_token",
+        "ShuffleProof.run",
+        "ShuffleProof.up"
+      ]
+    },
+    {
+      "id": "ShuffleProof.visits",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ",
+      "deps": [
+        "ShuffleProof.trace"
+      ]
+    },
+    {
+      "id": "ShuffleProof.visits_apply",
+      "kind": "theorem",
+      "statement": "∀ (N x t : ℕ) (hN : N % 2 = 1) (hx : 0 < x) (hlt : x < N),\n  (ShuffleProof.shuffle N ^ ShuffleProof.visits N x t) ⟨ShuffleProof.up N x, ⋯⟩ =\n    ⟨ShuffleProof.up N (ShuffleProof.trace N x t), ⋯⟩",
+      "deps": [
+        "ShuffleProof.run",
+        "ShuffleProof.shuffle",
+        "ShuffleProof.shuffle_val",
+        "ShuffleProof.trace",
+        "ShuffleProof.trace_next",
+        "ShuffleProof.trace_pos",
+        "ShuffleProof.trace_zero",
+        "ShuffleProof.up",
+        "ShuffleProof.up_lt",
+        "ShuffleProof.up_step",
+        "ShuffleProof.visits",
+        "ShuffleProof.visits_succ"
+      ]
+    },
+    {
+      "id": "ShuffleProof.visits_full",
+      "kind": "theorem",
+      "statement": "∀ (d x : ℕ), 0 < d → 0 < x → x < 2 ^ d + 1 → ShuffleProof.visits (2 ^ d + 1) x (d + d) = d",
+      "deps": [
+        "ShuffleProof.trace",
+        "ShuffleProof.trace_half",
+        "ShuffleProof.trace_pos",
+        "ShuffleProof.visits"
+      ]
+    },
+    {
+      "id": "ShuffleProof.visits_succ",
+      "kind": "theorem",
+      "statement": "∀ (N x t : ℕ),\n  ShuffleProof.visits N x (t + 1) = ShuffleProof.visits N x t + if ShuffleProof.trace N x (t + 1) % 2 = 1 then 1 else 0",
+      "deps": [
+        "ShuffleProof.trace",
+        "ShuffleProof.visits"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddCommMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddGroup.toSubNegMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoid.toNSMul",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.true",
+    "CancelMonoid.toLeftCancelMonoid",
+    "CharP.cast_eq_zero",
+    "CharP.ofCharZero",
+    "CommRing.toRing",
+    "CommSemiring.toSemiring",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "DFunLike.coe",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DivInvMonoid.toMonoid",
+    "Dvd.dvd",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Equiv",
+    "Equiv.Perm",
+    "Equiv.Perm.ext",
+    "Equiv.Perm.instMul",
+    "Equiv.Perm.instOne",
+    "Equiv.Perm.instPowNat",
+    "Equiv.Perm.mul_apply",
+    "Equiv.Perm.permGroup",
+    "Equiv.finite_left",
+    "Equiv.injective",
+    "Equiv.instEquivLike",
+    "Equiv.refl",
+    "Equiv.swap",
+    "Equiv.trans",
+    "EquivLike.toFunLike",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "Fin",
+    "Fin.ext",
+    "Fin.ext_iff",
+    "Fin.fintype",
+    "Fin.instAdd",
+    "Fin.isLt",
+    "Fin.mk",
+    "Fin.mk.congr_simp",
+    "Fin.val",
+    "Fin.val_congr",
+    "Finite.of_fintype",
+    "Finset",
+    "Finset.card",
+    "Finset.card_range",
+    "Finset.filter",
+    "Finset.filter_empty",
+    "Finset.instEmptyCollection",
+    "Finset.instSetLike",
+    "Finset.range",
+    "Finset.sum",
+    "Finset.sum_add_distrib",
+    "Finset.sum_boole",
+    "Finset.sum_congr",
+    "Finset.sum_const",
+    "Finset.sum_range_add",
+    "Finset.sum_range_succ",
+    "GE.ge",
+    "GT.gt",
+    "GetElem?.getElem?",
+    "Group.toCancelMonoid",
+    "Group.toDivInvMonoid",
+    "HAdd.hAdd",
+    "HAppend.hAppend",
+    "HDiv.hDiv",
+    "HMod",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSMul.hSMul",
+    "HSub.hSub",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Int",
+    "Int.add_one_le_iff",
+    "Int.add_one_le_of_lt",
+    "Int.decLt",
+    "Int.emod_def",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddGroup",
+    "Int.instAddMonoid",
+    "Int.instCommRing",
+    "Int.instCommSemiring",
+    "Int.instConditionallyCompleteLinearOrder",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instIsOrderedAddMonoid",
+    "Int.instIsStrictOrderedRing",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instMod",
+    "Int.instMul",
+    "Int.instNatPow",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSemiring",
+    "Int.instStarOrderedRing",
+    "Int.instStarRing",
+    "Int.instSub",
+    "Int.lt_mul_ediv_self_add",
+    "Int.mul_ediv_self_le",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_emod",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.natCast_succ",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.ofNat_inj._simp_2",
+    "Int.ofNat_lt._simp_2",
+    "Int.pow_succ",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "InvImage",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsStrictOrderedRing.toPosMulStrictMono",
+    "IsStrictOrderedRing.toZeroLEOneClass",
+    "LE.le",
+    "LE.le.trans",
+    "LT.lt",
+    "Lattice.toSemilatticeInf",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_pow",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "LeftCancelMonoid.toMonoid",
+    "LinearOrderedCommMonoidWithZero.toPosMulStrictMono",
+    "List",
+    "List.cons",
+    "List.decidableBAll",
+    "List.ext_getElem?",
+    "List.finRange",
+    "List.foldl",
+    "List.foldl_append",
+    "List.instAppend",
+    "List.instGetElem?NatLtLength",
+    "List.length",
+    "List.map",
+    "List.map_coe_finRange_eq_range",
+    "List.map_cons",
+    "List.nil",
+    "List.range",
+    "List.range'",
+    "List.range'_append",
+    "List.range'_succ",
+    "List.range_eq_range'",
+    "List.rec",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.Positivity.pos_of_isNat",
+    "Mathlib.Tactic.Linarith.add_lt_of_neg_of_le",
+    "Mathlib.Tactic.Linarith.eq_of_not_lt_of_not_gt",
+    "Mathlib.Tactic.Linarith.lt_irrefl",
+    "Mathlib.Tactic.Linarith.lt_of_lt_of_eq",
+    "Mathlib.Tactic.Linarith.mul_zero_eq",
+    "Mathlib.Tactic.Linarith.natCast_nonneg",
+    "Mathlib.Tactic.Linarith.sub_nonpos_of_le",
+    "Mathlib.Tactic.Linarith.zero_lt_one",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_prod_atom",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Membership.mem",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.toZero",
+    "NPow.toPow",
+    "NSMul.toSMul",
+    "Nat",
+    "Nat.Simproc.add_sub_le",
+    "Nat.add_eq_left._simp_1",
+    "Nat.add_eq_zero_iff._simp_1",
+    "Nat.add_left_cancel_iff._simp_1",
+    "Nat.add_mod",
+    "Nat.add_zero",
+    "Nat.ble",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_mul",
+    "Nat.cast_one",
+    "Nat.cast_pow",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.div_le_self",
+    "Nat.exists_eq_succ_of_ne_zero",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommMonoidWithOne",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCanonicallyOrderedAdd",
+    "Nat.instCharZero",
+    "Nat.instCommSemiring",
+    "Nat.instDiv",
+    "Nat.instDvd",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instIsStrictOrderedRing",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMulOneClass",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNonAssocSemiring",
+    "Nat.instNontrivial",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.le_of_dvd",
+    "Nat.le_of_lt",
+    "Nat.le_of_not_lt",
+    "Nat.le_self_pow",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.mod_eq_of_lt",
+    "Nat.mod_eq_sub_mod",
+    "Nat.mod_eq_zero_of_dvd",
+    "Nat.mod_lt",
+    "Nat.mul_assoc",
+    "Nat.mul_mod_mod",
+    "Nat.mul_mod_right",
+    "Nat.ne_of_gt",
+    "Nat.pow_le_pow_right",
+    "Nat.pow_lt_pow_right",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.sub_add_cancel",
+    "Nat.succ",
+    "Ne",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "Not",
+    "Not.intro",
+    "OMA.S_oeis_a384184.shuffle",
+    "OfNat.ofNat",
+    "One.toOfNat1",
+    "Option",
+    "Option.ext",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.elim",
+    "PSigma",
+    "PSigma.casesOn",
+    "PSigma.mk",
+    "PartialOrder.toPreorder",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "SemilatticeInf.toPartialOrder",
+    "Semiring.toMonoid",
+    "Semiring.toMonoidWithZero",
+    "Semiring.toNonAssocSemiring",
+    "SetLike.instMembership",
+    "StarOrderedRing.toIsOrderedRing",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Trans.trans",
+    "True",
+    "WellFounded.Nat.fix",
+    "WellFounded.Nat.fix_eq",
+    "Zero.toOfNat0",
+    "add_pos'",
+    "add_zero",
+    "and_self",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "dif_neg",
+    "dif_pos",
+    "dite",
+    "dite_cond_eq_false",
+    "dite_cond_eq_true",
+    "dvd_pow_self",
+    "eq_false",
+    "eq_self",
+    "eq_true",
+    "id",
+    "if_neg",
+    "if_pos",
+    "iff_self",
+    "imp_self._simp_1",
+    "implies_congr",
+    "inferInstance",
+    "instAddNat",
+    "instDecidableEqBool",
+    "instDecidableEqFin",
+    "instDecidableEqNat",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instHAdd",
+    "instHAppendOfAppend",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSMul",
+    "instHSub",
+    "instLENat",
+    "instLTNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instNatCastInt",
+    "instNatPowNat",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instPowNat",
+    "instSubNat",
+    "instTransEq",
+    "ite",
+    "ite.congr_simp",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "ite_eq_right_iff._simp_1",
+    "le_of_le_of_eq",
+    "le_rfl",
+    "mul_one",
+    "mul_pos",
+    "neg_eq_zero",
+    "neg_neg_of_pos",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_mul",
+    "optParam",
+    "orderOf",
+    "orderOf_dvd_of_pow_eq_one",
+    "orderOf_eq_iff",
+    "orderOf_pos",
+    "pow_add",
+    "pow_one",
+    "pow_orderOf_eq_one",
+    "pow_pos",
+    "pow_succ",
+    "pow_succ'",
+    "pow_two",
+    "pow_zero",
+    "propext",
+    "rfl",
+    "sub_eq_zero_of_eq",
+    "tsub_self",
+    "tsub_zero",
+    "two_mul",
+    "zero_add"
+  ]
+}

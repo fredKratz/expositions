@@ -1,0 +1,2547 @@
+{
+  "proofId": "oeis-a390791",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a390791.a 0 = 6 ∧\n  OMA.S_oeis_a390791.a 1 = 100 ∧\n    OMA.S_oeis_a390791.a 2 = 1940 ∧\n      OMA.S_oeis_a390791.a 3 = 38404 ∧\n        ∀ (n : ℕ),\n          ↑(OMA.S_oeis_a390791.a (n + 4)) =\n            21 * ↑(OMA.S_oeis_a390791.a (n + 3)) - 26 * ↑(OMA.S_oeis_a390791.a (n + 2)) +\n                44 * ↑(OMA.S_oeis_a390791.a (n + 1)) -\n              8 * ↑(OMA.S_oeis_a390791.a n)",
+      "deps": [
+        "OeisA390791Proof.State.one",
+        "OeisA390791Proof.a_eq_vecNat",
+        "OeisA390791Proof.uInt_rec",
+        "OeisA390791Proof.val0",
+        "OeisA390791Proof.val1",
+        "OeisA390791Proof.val2",
+        "OeisA390791Proof.val3",
+        "OeisA390791Proof.vecNat"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.IsValidTrans",
+      "kind": "def",
+      "statement": "OeisA390791Proof.State → OeisA390791Proof.State → OeisA390791Proof.Trans → Prop",
+      "deps": [
+        "OeisA390791Proof.State",
+        "OeisA390791Proof.State.one",
+        "OeisA390791Proof.State.two",
+        "OeisA390791Proof.Trans",
+        "OeisA390791Proof.Trans.oneToOne",
+        "OeisA390791Proof.Trans.oneToTwo",
+        "OeisA390791Proof.Trans.twoToOne",
+        "OeisA390791Proof.Trans.twoToTwo",
+        "OeisA390791Proof.isC4Path",
+        "OeisA390791Proof.listDisj"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.PartialConfig",
+      "kind": "def",
+      "statement": "(k : ℕ) → OeisA390791Proof.State → Set (List (OeisA390791Proof.V k) × List (OeisA390791Proof.V k))",
+      "deps": [
+        "OeisA390791Proof.State",
+        "OeisA390791Proof.State.one",
+        "OeisA390791Proof.State.two",
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.adj"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.State",
+      "kind": "other",
+      "statement": "Type",
+      "deps": [
+        "OeisA390791Proof.State.one",
+        "OeisA390791Proof.State.two"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.State.ctorElimType",
+      "kind": "def",
+      "statement": "{motive : OeisA390791Proof.State → Sort u} → ℕ → Sort (max 1 u)",
+      "deps": [
+        "OeisA390791Proof.State",
+        "OeisA390791Proof.State.one",
+        "OeisA390791Proof.State.two"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.State.one",
+      "kind": "other",
+      "statement": "Fin 4 → OeisA390791Proof.State",
+      "deps": [
+        "OeisA390791Proof.State"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.State.two",
+      "kind": "other",
+      "statement": "(a b c : Fin 4) → b < c → a ≠ b → a ≠ c → OeisA390791Proof.State",
+      "deps": [
+        "OeisA390791Proof.State"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.State.two.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ (a a_1 : Fin 4) (e_a : a = a_1) (b b_1 : Fin 4) (e_b : b = b_1) (c c_1 : Fin 4) (e_c : c = c_1) (hbc : b < c)\n  (hab : a ≠ b) (hac : a ≠ c),\n  OeisA390791Proof.State.two a b c hbc hab hac = OeisA390791Proof.State.two a_1 b_1 c_1 ⋯ ⋯ ⋯",
+      "deps": [
+        "OeisA390791Proof.State",
+        "OeisA390791Proof.State.two"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.Trans",
+      "kind": "other",
+      "statement": "Type",
+      "deps": [
+        "OeisA390791Proof.Trans.oneToOne",
+        "OeisA390791Proof.Trans.oneToTwo",
+        "OeisA390791Proof.Trans.twoToOne",
+        "OeisA390791Proof.Trans.twoToTwo"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.Trans.ctorElimType",
+      "kind": "def",
+      "statement": "{motive : OeisA390791Proof.Trans → Sort u} → ℕ → Sort (max 1 u)",
+      "deps": [
+        "OeisA390791Proof.Trans",
+        "OeisA390791Proof.Trans.oneToOne",
+        "OeisA390791Proof.Trans.oneToTwo",
+        "OeisA390791Proof.Trans.twoToOne",
+        "OeisA390791Proof.Trans.twoToTwo"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.Trans.oneToOne",
+      "kind": "other",
+      "statement": "List (Fin 4) → OeisA390791Proof.Trans",
+      "deps": [
+        "OeisA390791Proof.Trans"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.Trans.oneToTwo",
+      "kind": "other",
+      "statement": "List (Fin 4) → List (Fin 4) → OeisA390791Proof.Trans",
+      "deps": [
+        "OeisA390791Proof.Trans"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.Trans.twoToOne",
+      "kind": "other",
+      "statement": "Bool → List (Fin 4) → List (Fin 4) → OeisA390791Proof.Trans",
+      "deps": [
+        "OeisA390791Proof.Trans"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.Trans.twoToTwo",
+      "kind": "other",
+      "statement": "Bool → List (Fin 4) → List (Fin 4) → List (Fin 4) → OeisA390791Proof.Trans",
+      "deps": [
+        "OeisA390791Proof.Trans"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.V",
+      "kind": "def",
+      "statement": "ℕ → Type",
+      "deps": []
+    },
+    {
+      "id": "OeisA390791Proof.a_eq_ncard",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.S_oeis_a390791.a n = (OeisA390791Proof.PartialConfig (2 * n + 1) (OeisA390791Proof.State.one 2)).ncard",
+      "deps": [
+        "OeisA390791Proof.PartialConfig",
+        "OeisA390791Proof.State.one",
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.adj"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.a_eq_vecNat",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.S_oeis_a390791.a n = OeisA390791Proof.vecNat (2 * n + 1) (OeisA390791Proof.State.one 2)",
+      "deps": [
+        "OeisA390791Proof.PartialConfig",
+        "OeisA390791Proof.State.one",
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.a_eq_ncard",
+        "OeisA390791Proof.ncard_eq_vecNat",
+        "OeisA390791Proof.vecNat"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.adj",
+      "kind": "def",
+      "statement": "{k : ℕ} → OeisA390791Proof.V k → OeisA390791Proof.V k → Prop",
+      "deps": [
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.c4Adj"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.adj0_iff",
+      "kind": "theorem",
+      "statement": "∀ (r1 r2 : Fin 4), OeisA390791Proof.adj (r1, 0) (r2, 0) ↔ OeisA390791Proof.c4Adj r1 r2",
+      "deps": [
+        "OeisA390791Proof.adj",
+        "OeisA390791Proof.c4Adj"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.adj_castV_castV",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} (u v : OeisA390791Proof.V k),\n  OeisA390791Proof.adj (OeisA390791Proof.castV u) (OeisA390791Proof.castV v) ↔ OeisA390791Proof.adj u v",
+      "deps": [
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.adj",
+        "OeisA390791Proof.c4Adj",
+        "OeisA390791Proof.castV"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.adj_castV_lastV",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} (u : OeisA390791Proof.V k) (r : Fin 4),\n  OeisA390791Proof.adj (OeisA390791Proof.castV u) (OeisA390791Proof.lastV r) ↔ u = (r, Fin.last k)",
+      "deps": [
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.adj",
+        "OeisA390791Proof.c4Adj",
+        "OeisA390791Proof.castV",
+        "OeisA390791Proof.lastV"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.adj_lastV_castV",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} (r : Fin 4) (u : OeisA390791Proof.V k),\n  OeisA390791Proof.adj (OeisA390791Proof.lastV r) (OeisA390791Proof.castV u) ↔ u = (r, Fin.last k)",
+      "deps": [
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.adj",
+        "OeisA390791Proof.adj_castV_lastV",
+        "OeisA390791Proof.adj_symm",
+        "OeisA390791Proof.castV",
+        "OeisA390791Proof.lastV"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.adj_lastV_lastV",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} (r1 r2 : Fin 4),\n  OeisA390791Proof.adj (OeisA390791Proof.lastV r1) (OeisA390791Proof.lastV r2) ↔ OeisA390791Proof.c4Adj r1 r2",
+      "deps": [
+        "OeisA390791Proof.adj",
+        "OeisA390791Proof.c4Adj",
+        "OeisA390791Proof.instDecidableC4Adj",
+        "OeisA390791Proof.lastV"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.adj_symm",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} {u v : OeisA390791Proof.V k}, OeisA390791Proof.adj u v → OeisA390791Proof.adj v u",
+      "deps": [
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.adj",
+        "OeisA390791Proof.c4Adj"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.allC4Paths",
+      "kind": "def",
+      "statement": "List (List (Fin 4))",
+      "deps": []
+    },
+    {
+      "id": "OeisA390791Proof.allC4Paths_complete1",
+      "kind": "theorem",
+      "statement": "∀ (x : Fin 4), OeisA390791Proof.isC4Path [x] → [x] ∈ OeisA390791Proof.allC4Paths",
+      "deps": [
+        "OeisA390791Proof.allC4Paths",
+        "OeisA390791Proof.instDecidableIsC4Path",
+        "OeisA390791Proof.isC4Path"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.allC4Paths_complete2",
+      "kind": "theorem",
+      "statement": "∀ (x y : Fin 4), OeisA390791Proof.isC4Path [x, y] → [x, y] ∈ OeisA390791Proof.allC4Paths",
+      "deps": [
+        "OeisA390791Proof.allC4Paths",
+        "OeisA390791Proof.instDecidableIsC4Path",
+        "OeisA390791Proof.isC4Path"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.allC4Paths_complete3",
+      "kind": "theorem",
+      "statement": "∀ (x y z : Fin 4), OeisA390791Proof.isC4Path [x, y, z] → [x, y, z] ∈ OeisA390791Proof.allC4Paths",
+      "deps": [
+        "OeisA390791Proof.allC4Paths",
+        "OeisA390791Proof.instDecidableIsC4Path",
+        "OeisA390791Proof.isC4Path"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.allC4Paths_complete4",
+      "kind": "theorem",
+      "statement": "∀ (x y z w : Fin 4), OeisA390791Proof.isC4Path [x, y, z, w] → [x, y, z, w] ∈ OeisA390791Proof.allC4Paths",
+      "deps": [
+        "OeisA390791Proof.allC4Paths",
+        "OeisA390791Proof.instDecidableIsC4Path",
+        "OeisA390791Proof.isC4Path"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.allC4Paths_sound",
+      "kind": "theorem",
+      "statement": "(OeisA390791Proof.allC4Paths.all fun p => decide (OeisA390791Proof.isC4Path p)) = true",
+      "deps": [
+        "OeisA390791Proof.allC4Paths",
+        "OeisA390791Proof.instDecidableIsC4Path",
+        "OeisA390791Proof.isC4Path"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.allStates",
+      "kind": "def",
+      "statement": "List OeisA390791Proof.State",
+      "deps": [
+        "OeisA390791Proof.State",
+        "OeisA390791Proof.State.one",
+        "OeisA390791Proof.State.two"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.allStates_getElem_stateIdx",
+      "kind": "theorem",
+      "statement": "∀ (st : OeisA390791Proof.State), OeisA390791Proof.allStates[OeisA390791Proof.stateIdx st] = st",
+      "deps": [
+        "OeisA390791Proof.State",
+        "OeisA390791Proof.allStates",
+        "OeisA390791Proof.instDecidableEqState",
+        "OeisA390791Proof.stateIdx",
+        "OeisA390791Proof.stateIdx_lt"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.allStates_nodup",
+      "kind": "theorem",
+      "statement": "OeisA390791Proof.allStates.Nodup",
+      "deps": [
+        "OeisA390791Proof.State",
+        "OeisA390791Proof.allStates",
+        "OeisA390791Proof.instDecidableEqState"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.allTrans",
+      "kind": "def",
+      "statement": "OeisA390791Proof.State → OeisA390791Proof.State → List OeisA390791Proof.Trans",
+      "deps": [
+        "OeisA390791Proof.IsValidTrans",
+        "OeisA390791Proof.State",
+        "OeisA390791Proof.State.one",
+        "OeisA390791Proof.State.two",
+        "OeisA390791Proof.Trans",
+        "OeisA390791Proof.Trans.oneToOne",
+        "OeisA390791Proof.Trans.oneToTwo",
+        "OeisA390791Proof.Trans.twoToOne",
+        "OeisA390791Proof.Trans.twoToTwo",
+        "OeisA390791Proof.allC4Paths",
+        "OeisA390791Proof.instDecidableIsValidTrans",
+        "OeisA390791Proof.shortC4Paths"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.allTrans_nodup",
+      "kind": "theorem",
+      "statement": "∀ (st st' : OeisA390791Proof.State), (OeisA390791Proof.allTrans st st').Nodup",
+      "deps": [
+        "OeisA390791Proof.State",
+        "OeisA390791Proof.Trans",
+        "OeisA390791Proof.allStates",
+        "OeisA390791Proof.allTrans",
+        "OeisA390791Proof.allTrans_nodup_all",
+        "OeisA390791Proof.instDecidableEqTrans",
+        "OeisA390791Proof.mem_allStates"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.allTrans_nodup_all",
+      "kind": "theorem",
+      "statement": "(OeisA390791Proof.allStates.all fun st =>\n    OeisA390791Proof.allStates.all fun st' => decide (OeisA390791Proof.allTrans st st').Nodup) =\n  true",
+      "deps": [
+        "OeisA390791Proof.State",
+        "OeisA390791Proof.Trans",
+        "OeisA390791Proof.allStates",
+        "OeisA390791Proof.allTrans",
+        "OeisA390791Proof.instDecidableEqTrans"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.c4Adj",
+      "kind": "def",
+      "statement": "Fin 4 → Fin 4 → Prop",
+      "deps": []
+    },
+    {
+      "id": "OeisA390791Proof.c4Adj_symm",
+      "kind": "theorem",
+      "statement": "∀ {u v : Fin 4}, OeisA390791Proof.c4Adj u v → OeisA390791Proof.c4Adj v u",
+      "deps": [
+        "OeisA390791Proof.c4Adj"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.castV",
+      "kind": "def",
+      "statement": "{k : ℕ} → OeisA390791Proof.V k → OeisA390791Proof.V (k + 1)",
+      "deps": [
+        "OeisA390791Proof.V"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.castV_inj",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ}, Function.Injective OeisA390791Proof.castV",
+      "deps": [
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.castV"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.checkRec",
+      "kind": "def",
+      "statement": "Bool",
+      "deps": [
+        "OeisA390791Proof.vecList"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.checkRec_eq_true",
+      "kind": "theorem",
+      "statement": "OeisA390791Proof.checkRec = true",
+      "deps": [
+        "OeisA390791Proof.checkRec"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.col",
+      "kind": "def",
+      "statement": "{k : ℕ} → List (Fin 4) → List (OeisA390791Proof.V (k + 1))",
+      "deps": [
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.lastV"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.col0",
+      "kind": "def",
+      "statement": "List (Fin 4) → List (OeisA390791Proof.V 0)",
+      "deps": [
+        "OeisA390791Proof.V"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.col0_inj",
+      "kind": "theorem",
+      "statement": "Function.Injective OeisA390791Proof.col0",
+      "deps": [
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.col0"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.col0_proj0",
+      "kind": "theorem",
+      "statement": "∀ (l : List (OeisA390791Proof.V 0)), OeisA390791Proof.col0 (OeisA390791Proof.proj0 l) = l",
+      "deps": [
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.col0",
+        "OeisA390791Proof.proj0"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.col_inj",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ}, Function.Injective OeisA390791Proof.col",
+      "deps": [
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.col",
+        "OeisA390791Proof.lastV",
+        "OeisA390791Proof.lastV_inj"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.col_projNew",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} {l : List (OeisA390791Proof.V (k + 1))},\n  (∀ v ∈ l, OeisA390791Proof.isNew v = true) → OeisA390791Proof.col (OeisA390791Proof.projNew l) = l",
+      "deps": [
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.col",
+        "OeisA390791Proof.eq_lastV_of_isNew_true",
+        "OeisA390791Proof.isNew",
+        "OeisA390791Proof.lastV",
+        "OeisA390791Proof.projNew"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.disj_col_col",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} {p1 p2 : List (Fin 4)},\n  OeisA390791Proof.listDisj p1 p2 → (OeisA390791Proof.col p1).Disjoint (OeisA390791Proof.col p2)",
+      "deps": [
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.col",
+        "OeisA390791Proof.lastV",
+        "OeisA390791Proof.lastV_inj",
+        "OeisA390791Proof.listDisj"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.disj_col_lift",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} (p : List (Fin 4)) (l : List (OeisA390791Proof.V k)),\n  (OeisA390791Proof.col p).Disjoint (OeisA390791Proof.lift l)",
+      "deps": [
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.col",
+        "OeisA390791Proof.disj_lift_col",
+        "OeisA390791Proof.lift"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.disj_lift_col",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} (l : List (OeisA390791Proof.V k)) (p : List (Fin 4)),\n  (OeisA390791Proof.lift l).Disjoint (OeisA390791Proof.col p)",
+      "deps": [
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.castV",
+        "OeisA390791Proof.col",
+        "OeisA390791Proof.isNew",
+        "OeisA390791Proof.isNew_castV",
+        "OeisA390791Proof.isNew_lastV",
+        "OeisA390791Proof.lastV",
+        "OeisA390791Proof.lift"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.disj_lift_lift",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} {l1 l2 : List (OeisA390791Proof.V k)},\n  l1.Disjoint l2 → (OeisA390791Proof.lift l1).Disjoint (OeisA390791Proof.lift l2)",
+      "deps": [
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.castV",
+        "OeisA390791Proof.castV_inj",
+        "OeisA390791Proof.lift"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.dropWhile_append_eq",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} (p : α → Bool) (l1 l2 : List α),\n  (∀ x ∈ l1, p x = true) → (∀ (x : α), l2.head? = some x → p x = false) → List.dropWhile p (l1 ++ l2) = l2",
+      "deps": []
+    },
+    {
+      "id": "OeisA390791Proof.eq_castV_of_isNew_false",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} {v : OeisA390791Proof.V (k + 1)}, OeisA390791Proof.isNew v = false → ∃ w, v = OeisA390791Proof.castV w",
+      "deps": [
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.castV",
+        "OeisA390791Proof.isNew"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.eq_lastV_of_isNew_true",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} {v : OeisA390791Proof.V (k + 1)}, OeisA390791Proof.isNew v = true → v = OeisA390791Proof.lastV v.1",
+      "deps": [
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.isNew",
+        "OeisA390791Proof.lastV"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.exists_getLast?_of_ne_nil",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} {l : List α}, l ≠ [] → ∃ x, l.getLast? = some x",
+      "deps": []
+    },
+    {
+      "id": "OeisA390791Proof.exists_head?_of_ne_nil",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} {l : List α}, l ≠ [] → ∃ x, l.head? = some x",
+      "deps": []
+    },
+    {
+      "id": "OeisA390791Proof.extract_interior_old",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} {pre rest : List (OeisA390791Proof.V (k + 1))} {rPre rEnd : Fin 4},\n  (pre ++ rest).Nodup →\n    List.IsChain OeisA390791Proof.adj (pre ++ rest) →\n      pre.getLast? = some (OeisA390791Proof.lastV rPre) →\n        rest ≠ [] →\n          (∀ (x : OeisA390791Proof.V (k + 1)), rest.head? = some x → OeisA390791Proof.isNew x = false) →\n            rest.getLast? = some (OeisA390791Proof.lastV rEnd) →\n              have mid := (List.span (fun v => !OeisA390791Proof.isNew v) rest).1;\n              have suf := (List.span (fun v => !OeisA390791Proof.isNew v) rest).2;\n              rest = mid ++ suf ∧\n                mid ≠ [] ∧\n                  suf ≠ [] ∧\n                    (∀ v ∈ mid, OeisA390791Proof.isNew v = false) ∧\n                      mid.head? = some (OeisA390791Proof.castV (rPre, Fin.last k)) ∧\n                        suf.getLast? = some (OeisA390791Proof.lastV rEnd) ∧\n                          ∃ rSuf,\n                            mid.getLast? = some (OeisA390791Proof.castV (rSuf, Fin.last k)) ∧\n                              suf.head? = some (OeisA390791Proof.lastV rSuf) ∧ rPre ≠ rSuf",
+      "deps": [
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.adj",
+        "OeisA390791Proof.adj_castV_lastV",
+        "OeisA390791Proof.adj_lastV_castV",
+        "OeisA390791Proof.castV",
+        "OeisA390791Proof.eq_castV_of_isNew_false",
+        "OeisA390791Proof.eq_lastV_of_isNew_true",
+        "OeisA390791Proof.exists_getLast?_of_ne_nil",
+        "OeisA390791Proof.exists_head?_of_ne_nil",
+        "OeisA390791Proof.isNew",
+        "OeisA390791Proof.isNew_lastV",
+        "OeisA390791Proof.lastV",
+        "OeisA390791Proof.span_eq_append",
+        "OeisA390791Proof.span_fst_mem",
+        "OeisA390791Proof.span_snd_head"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.extract_new_then_old",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} {l : List (OeisA390791Proof.V (k + 1))} {rHead rEnd : Fin 4},\n  l.Nodup →\n    List.IsChain OeisA390791Proof.adj l →\n      l.head? = some (OeisA390791Proof.lastV rHead) →\n        l.getLast? = some (OeisA390791Proof.lastV rEnd) →\n          have new1 := (List.span OeisA390791Proof.isNew l).1;\n          have rest := (List.span OeisA390791Proof.isNew l).2;\n          l = new1 ++ rest ∧\n            new1 ≠ [] ∧\n              (∀ v ∈ new1, OeisA390791Proof.isNew v = true) ∧\n                new1.head? = some (OeisA390791Proof.lastV rHead) ∧\n                  (rest = [] → new1 = l) ∧\n                    (rest ≠ [] →\n                      ∃ rMid,\n                        new1.getLast? = some (OeisA390791Proof.lastV rMid) ∧\n                          (∀ (x : OeisA390791Proof.V (k + 1)), rest.head? = some x → OeisA390791Proof.isNew x = false) ∧\n                            rest.getLast? = some (OeisA390791Proof.lastV rEnd))",
+      "deps": [
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.adj",
+        "OeisA390791Proof.eq_lastV_of_isNew_true",
+        "OeisA390791Proof.exists_getLast?_of_ne_nil",
+        "OeisA390791Proof.isNew",
+        "OeisA390791Proof.isNew_lastV",
+        "OeisA390791Proof.lastV",
+        "OeisA390791Proof.span_eq_append",
+        "OeisA390791Proof.span_fst_mem",
+        "OeisA390791Proof.span_snd_head"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.extract_old_to_new",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} {l : List (OeisA390791Proof.V (k + 1))} {r0 rEnd : Fin 4},\n  List.IsChain OeisA390791Proof.adj l →\n    l.head? = some (OeisA390791Proof.castV (r0, 0)) →\n      l.getLast? = some (OeisA390791Proof.lastV rEnd) →\n        have old1 := (List.span (fun v => !OeisA390791Proof.isNew v) l).1;\n        have rest1 := (List.span (fun v => !OeisA390791Proof.isNew v) l).2;\n        l = old1 ++ rest1 ∧\n          old1 ≠ [] ∧\n            rest1 ≠ [] ∧\n              (∀ v ∈ old1, OeisA390791Proof.isNew v = false) ∧\n                old1.head? = some (OeisA390791Proof.castV (r0, 0)) ∧\n                  rest1.getLast? = some (OeisA390791Proof.lastV rEnd) ∧\n                    ∃ a,\n                      old1.getLast? = some (OeisA390791Proof.castV (a, Fin.last k)) ∧\n                        rest1.head? = some (OeisA390791Proof.lastV a)",
+      "deps": [
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.adj",
+        "OeisA390791Proof.adj_castV_lastV",
+        "OeisA390791Proof.castV",
+        "OeisA390791Proof.eq_castV_of_isNew_false",
+        "OeisA390791Proof.eq_lastV_of_isNew_true",
+        "OeisA390791Proof.exists_getLast?_of_ne_nil",
+        "OeisA390791Proof.exists_head?_of_ne_nil",
+        "OeisA390791Proof.isNew",
+        "OeisA390791Proof.isNew_castV",
+        "OeisA390791Proof.isNew_lastV",
+        "OeisA390791Proof.lastV",
+        "OeisA390791Proof.span_eq_append",
+        "OeisA390791Proof.span_fst_mem",
+        "OeisA390791Proof.span_snd_head"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.finite_lists_le_length",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} [Finite α] (N : ℕ), {l | l.length ≤ N}.Finite",
+      "deps": []
+    },
+    {
+      "id": "OeisA390791Proof.finite_nodup_lists",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} [Fintype α], {l | l.Nodup}.Finite",
+      "deps": [
+        "OeisA390791Proof.finite_lists_le_length"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.getLast?_col",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} (p : List (Fin 4)), (OeisA390791Proof.col p).getLast? = Option.map OeisA390791Proof.lastV p.getLast?",
+      "deps": [
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.col",
+        "OeisA390791Proof.lastV"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.getLast?_lift",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} (l : List (OeisA390791Proof.V k)),\n  (OeisA390791Proof.lift l).getLast? = Option.map OeisA390791Proof.castV l.getLast?",
+      "deps": [
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.castV",
+        "OeisA390791Proof.lift"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.getLast?_orient",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} (rev : Bool) (l : List α),\n  (OeisA390791Proof.orient rev l).getLast? = if rev = true then l.head? else l.getLast?",
+      "deps": [
+        "OeisA390791Proof.orient"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.glue",
+      "kind": "def",
+      "statement": "{k : ℕ} →\n  OeisA390791Proof.Trans →\n    List (OeisA390791Proof.V k) × List (OeisA390791Proof.V k) →\n      List (OeisA390791Proof.V (k + 1)) × List (OeisA390791Proof.V (k + 1))",
+      "deps": [
+        "OeisA390791Proof.Trans",
+        "OeisA390791Proof.Trans.oneToOne",
+        "OeisA390791Proof.Trans.oneToTwo",
+        "OeisA390791Proof.Trans.twoToOne",
+        "OeisA390791Proof.Trans.twoToTwo",
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.col",
+        "OeisA390791Proof.lift",
+        "OeisA390791Proof.orient"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.glueFun",
+      "kind": "def",
+      "statement": "(k : ℕ) →\n  (st' : OeisA390791Proof.State) →\n    (st : OeisA390791Proof.State) ×\n        { t // t ∈ OeisA390791Proof.allTrans st st' } × { cfg // cfg ∈ OeisA390791Proof.PartialConfig k st } →\n      { cfg' // cfg' ∈ OeisA390791Proof.PartialConfig (k + 1) st' }",
+      "deps": [
+        "OeisA390791Proof.IsValidTrans",
+        "OeisA390791Proof.PartialConfig",
+        "OeisA390791Proof.State",
+        "OeisA390791Proof.Trans",
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.allTrans",
+        "OeisA390791Proof.glue",
+        "OeisA390791Proof.glue_mem",
+        "OeisA390791Proof.mem_allTrans_iff"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.glueFun_injective",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (st' : OeisA390791Proof.State), Function.Injective (OeisA390791Proof.glueFun k st')",
+      "deps": [
+        "OeisA390791Proof.IsValidTrans",
+        "OeisA390791Proof.PartialConfig",
+        "OeisA390791Proof.State",
+        "OeisA390791Proof.State.one",
+        "OeisA390791Proof.State.two",
+        "OeisA390791Proof.Trans",
+        "OeisA390791Proof.Trans.oneToOne",
+        "OeisA390791Proof.Trans.oneToTwo",
+        "OeisA390791Proof.Trans.twoToOne",
+        "OeisA390791Proof.Trans.twoToTwo",
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.adj",
+        "OeisA390791Proof.allTrans",
+        "OeisA390791Proof.castV",
+        "OeisA390791Proof.col",
+        "OeisA390791Proof.col_inj",
+        "OeisA390791Proof.glue",
+        "OeisA390791Proof.glueFun",
+        "OeisA390791Proof.head?_col_isNew",
+        "OeisA390791Proof.head?_orient_lift_isOld",
+        "OeisA390791Proof.isC4Path",
+        "OeisA390791Proof.isNew",
+        "OeisA390791Proof.lift",
+        "OeisA390791Proof.lift_inj",
+        "OeisA390791Proof.listDisj",
+        "OeisA390791Proof.mem_allTrans_iff",
+        "OeisA390791Proof.ne_nil_of_head?_some",
+        "OeisA390791Proof.orient",
+        "OeisA390791Proof.orient_lift_eq",
+        "OeisA390791Proof.span_isNew_col_append",
+        "OeisA390791Proof.span_notNew_lift_append",
+        "OeisA390791Proof.span_notNew_orient_lift_append"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.glueFun_surjective",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (st' : OeisA390791Proof.State), Function.Surjective (OeisA390791Proof.glueFun k st')",
+      "deps": [
+        "OeisA390791Proof.IsValidTrans",
+        "OeisA390791Proof.PartialConfig",
+        "OeisA390791Proof.State",
+        "OeisA390791Proof.State.one",
+        "OeisA390791Proof.State.two",
+        "OeisA390791Proof.Trans",
+        "OeisA390791Proof.Trans.oneToOne",
+        "OeisA390791Proof.Trans.oneToTwo",
+        "OeisA390791Proof.Trans.twoToOne",
+        "OeisA390791Proof.Trans.twoToTwo",
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.adj",
+        "OeisA390791Proof.adj_symm",
+        "OeisA390791Proof.allTrans",
+        "OeisA390791Proof.castV",
+        "OeisA390791Proof.col",
+        "OeisA390791Proof.col_projNew",
+        "OeisA390791Proof.extract_interior_old",
+        "OeisA390791Proof.extract_new_then_old",
+        "OeisA390791Proof.extract_old_to_new",
+        "OeisA390791Proof.glue",
+        "OeisA390791Proof.glueFun",
+        "OeisA390791Proof.isC4Path",
+        "OeisA390791Proof.isNew",
+        "OeisA390791Proof.isNew_castV",
+        "OeisA390791Proof.isNew_lastV",
+        "OeisA390791Proof.lastV",
+        "OeisA390791Proof.lastV_inj",
+        "OeisA390791Proof.length_ge_two_of_head_ne_last",
+        "OeisA390791Proof.lift",
+        "OeisA390791Proof.lift_projOld",
+        "OeisA390791Proof.listDisj",
+        "OeisA390791Proof.mem_allTrans_iff",
+        "OeisA390791Proof.mem_projNew_of_lastV",
+        "OeisA390791Proof.mem_projOld_of_castV",
+        "OeisA390791Proof.no_three_new_ge_five",
+        "OeisA390791Proof.no_two_interior_olds",
+        "OeisA390791Proof.orient",
+        "OeisA390791Proof.projNew",
+        "OeisA390791Proof.projNew_disj",
+        "OeisA390791Proof.projNew_getLast?",
+        "OeisA390791Proof.projNew_head?",
+        "OeisA390791Proof.projNew_isC4Path",
+        "OeisA390791Proof.projOld",
+        "OeisA390791Proof.projOld_disj",
+        "OeisA390791Proof.projOld_getLast?",
+        "OeisA390791Proof.projOld_head?",
+        "OeisA390791Proof.projOld_isChain",
+        "OeisA390791Proof.projOld_nodup"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.glue_mem",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} {st st' : OeisA390791Proof.State} {t : OeisA390791Proof.Trans}\n  {cfg : List (OeisA390791Proof.V k) × List (OeisA390791Proof.V k)},\n  OeisA390791Proof.IsValidTrans st st' t →\n    cfg ∈ OeisA390791Proof.PartialConfig k st → OeisA390791Proof.glue t cfg ∈ OeisA390791Proof.PartialConfig (k + 1) st'",
+      "deps": [
+        "OeisA390791Proof.IsValidTrans",
+        "OeisA390791Proof.PartialConfig",
+        "OeisA390791Proof.State",
+        "OeisA390791Proof.State.one",
+        "OeisA390791Proof.State.two",
+        "OeisA390791Proof.Trans",
+        "OeisA390791Proof.Trans.oneToOne",
+        "OeisA390791Proof.Trans.oneToTwo",
+        "OeisA390791Proof.Trans.twoToOne",
+        "OeisA390791Proof.Trans.twoToTwo",
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.adj",
+        "OeisA390791Proof.adj_castV_castV",
+        "OeisA390791Proof.adj_castV_lastV",
+        "OeisA390791Proof.adj_lastV_castV",
+        "OeisA390791Proof.adj_lastV_lastV",
+        "OeisA390791Proof.c4Adj",
+        "OeisA390791Proof.castV",
+        "OeisA390791Proof.castV_inj",
+        "OeisA390791Proof.col",
+        "OeisA390791Proof.disj_col_col",
+        "OeisA390791Proof.disj_col_lift",
+        "OeisA390791Proof.disj_lift_col",
+        "OeisA390791Proof.disj_lift_lift",
+        "OeisA390791Proof.eq_castV_of_isNew_false",
+        "OeisA390791Proof.eq_lastV_of_isNew_true",
+        "OeisA390791Proof.getLast?_col",
+        "OeisA390791Proof.getLast?_lift",
+        "OeisA390791Proof.getLast?_orient",
+        "OeisA390791Proof.glue",
+        "OeisA390791Proof.head?_col",
+        "OeisA390791Proof.head?_lift",
+        "OeisA390791Proof.head?_orient",
+        "OeisA390791Proof.isC4Path",
+        "OeisA390791Proof.isChain_map_iff",
+        "OeisA390791Proof.isChain_orient_iff",
+        "OeisA390791Proof.isNew",
+        "OeisA390791Proof.lastV",
+        "OeisA390791Proof.lastV_inj",
+        "OeisA390791Proof.lift",
+        "OeisA390791Proof.listDisj",
+        "OeisA390791Proof.mem_orient",
+        "OeisA390791Proof.ne_nil_of_head?_some",
+        "OeisA390791Proof.nodup_orient",
+        "OeisA390791Proof.orient"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.head?_col",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} (p : List (Fin 4)), (OeisA390791Proof.col p).head? = Option.map OeisA390791Proof.lastV p.head?",
+      "deps": [
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.col",
+        "OeisA390791Proof.lastV"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.head?_col_isNew",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} {p : List (Fin 4)} {rest : List (OeisA390791Proof.V (k + 1))} {r : Fin 4},\n  p.head? = some r →\n    ∀ (x : OeisA390791Proof.V (k + 1)),\n      (OeisA390791Proof.col p ++ rest).head? = some x → OeisA390791Proof.isNew x = true",
+      "deps": [
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.col",
+        "OeisA390791Proof.head?_col",
+        "OeisA390791Proof.isNew",
+        "OeisA390791Proof.isNew_lastV",
+        "OeisA390791Proof.lastV",
+        "OeisA390791Proof.ne_nil_of_head?_some"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.head?_lift",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} (l : List (OeisA390791Proof.V k)), (OeisA390791Proof.lift l).head? = Option.map OeisA390791Proof.castV l.head?",
+      "deps": [
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.castV",
+        "OeisA390791Proof.lift"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.head?_orient",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} (rev : Bool) (l : List α),\n  (OeisA390791Proof.orient rev l).head? = if rev = true then l.getLast? else l.head?",
+      "deps": [
+        "OeisA390791Proof.orient"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.head?_orient_lift_isOld",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} {rev : Bool} {l : List (OeisA390791Proof.V k)} {rest : List (OeisA390791Proof.V (k + 1))},\n  l ≠ [] →\n    ∀ (x : OeisA390791Proof.V (k + 1)),\n      (OeisA390791Proof.orient rev (OeisA390791Proof.lift l) ++ rest).head? = some x → OeisA390791Proof.isNew x = false",
+      "deps": [
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.castV",
+        "OeisA390791Proof.isNew",
+        "OeisA390791Proof.isNew_castV",
+        "OeisA390791Proof.lift",
+        "OeisA390791Proof.mem_orient",
+        "OeisA390791Proof.orient"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.initCount",
+      "kind": "def",
+      "statement": "OeisA390791Proof.State → ℕ",
+      "deps": [
+        "OeisA390791Proof.State",
+        "OeisA390791Proof.State.one",
+        "OeisA390791Proof.transCount"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.initVecList",
+      "kind": "def",
+      "statement": "List ℕ",
+      "deps": [
+        "OeisA390791Proof.State",
+        "OeisA390791Proof.allStates",
+        "OeisA390791Proof.initCount"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.instDecidableC4Adj",
+      "kind": "def",
+      "statement": "(u v : Fin 4) → Decidable (OeisA390791Proof.c4Adj u v)",
+      "deps": [
+        "OeisA390791Proof.c4Adj"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.instDecidableEqState",
+      "kind": "def",
+      "statement": "DecidableEq OeisA390791Proof.State",
+      "deps": [
+        "OeisA390791Proof.State",
+        "OeisA390791Proof.instDecidableEqState.decEq"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.instDecidableEqState.decEq",
+      "kind": "def",
+      "statement": "(x x_1 : OeisA390791Proof.State) → Decidable (x = x_1)",
+      "deps": [
+        "OeisA390791Proof.State",
+        "OeisA390791Proof.State.one",
+        "OeisA390791Proof.State.two"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.instDecidableEqTrans",
+      "kind": "def",
+      "statement": "DecidableEq OeisA390791Proof.Trans",
+      "deps": [
+        "OeisA390791Proof.Trans",
+        "OeisA390791Proof.instDecidableEqTrans.decEq"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.instDecidableEqTrans.decEq",
+      "kind": "def",
+      "statement": "(x x_1 : OeisA390791Proof.Trans) → Decidable (x = x_1)",
+      "deps": [
+        "OeisA390791Proof.Trans",
+        "OeisA390791Proof.Trans.ctorElimType",
+        "OeisA390791Proof.Trans.oneToOne",
+        "OeisA390791Proof.Trans.oneToTwo",
+        "OeisA390791Proof.Trans.twoToOne",
+        "OeisA390791Proof.Trans.twoToTwo"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.instDecidableIsC4Path",
+      "kind": "def",
+      "statement": "(p : List (Fin 4)) → Decidable (OeisA390791Proof.isC4Path p)",
+      "deps": [
+        "OeisA390791Proof.c4Adj",
+        "OeisA390791Proof.instDecidableC4Adj",
+        "OeisA390791Proof.isC4Path"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.instDecidableIsValidTrans",
+      "kind": "def",
+      "statement": "(st st' : OeisA390791Proof.State) → (t : OeisA390791Proof.Trans) → Decidable (OeisA390791Proof.IsValidTrans st st' t)",
+      "deps": [
+        "OeisA390791Proof.IsValidTrans",
+        "OeisA390791Proof.State",
+        "OeisA390791Proof.State.one",
+        "OeisA390791Proof.State.two",
+        "OeisA390791Proof.Trans",
+        "OeisA390791Proof.Trans.oneToOne",
+        "OeisA390791Proof.Trans.oneToTwo",
+        "OeisA390791Proof.Trans.twoToOne",
+        "OeisA390791Proof.Trans.twoToTwo",
+        "OeisA390791Proof.instDecidableIsC4Path",
+        "OeisA390791Proof.instDecidableListDisj",
+        "OeisA390791Proof.isC4Path",
+        "OeisA390791Proof.listDisj"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.instDecidableListDisj",
+      "kind": "def",
+      "statement": "(l1 l2 : List (Fin 4)) → Decidable (OeisA390791Proof.listDisj l1 l2)",
+      "deps": [
+        "OeisA390791Proof.listDisj"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.instFintypeState",
+      "kind": "def",
+      "statement": "Fintype OeisA390791Proof.State",
+      "deps": [
+        "OeisA390791Proof.State",
+        "OeisA390791Proof.allStates",
+        "OeisA390791Proof.instDecidableEqState",
+        "OeisA390791Proof.mem_allStates"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.isC4Path",
+      "kind": "def",
+      "statement": "List (Fin 4) → Prop",
+      "deps": [
+        "OeisA390791Proof.c4Adj"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.isChain_map_iff",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} {β : Type u_2} {R : α → α → Prop} {S : β → β → Prop} {f : α → β},\n  (∀ (x y : α), S (f x) (f y) ↔ R x y) → ∀ (l : List α), List.IsChain S (List.map f l) ↔ List.IsChain R l",
+      "deps": []
+    },
+    {
+      "id": "OeisA390791Proof.isChain_orient_iff",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} (rev : Bool) (l : List (OeisA390791Proof.V (k + 1))),\n  List.IsChain OeisA390791Proof.adj (OeisA390791Proof.orient rev l) ↔ List.IsChain OeisA390791Proof.adj l",
+      "deps": [
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.adj",
+        "OeisA390791Proof.adj_symm",
+        "OeisA390791Proof.orient"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.isNew",
+      "kind": "def",
+      "statement": "{k : ℕ} → OeisA390791Proof.V (k + 1) → Bool",
+      "deps": [
+        "OeisA390791Proof.V"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.isNew_castV",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} (v : OeisA390791Proof.V k), OeisA390791Proof.isNew (OeisA390791Proof.castV v) = false",
+      "deps": [
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.castV",
+        "OeisA390791Proof.isNew"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.isNew_lastV",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} (r : Fin 4), OeisA390791Proof.isNew (OeisA390791Proof.lastV r) = true",
+      "deps": [
+        "OeisA390791Proof.isNew",
+        "OeisA390791Proof.lastV"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.lastV",
+      "kind": "def",
+      "statement": "{k : ℕ} → Fin 4 → OeisA390791Proof.V (k + 1)",
+      "deps": [
+        "OeisA390791Proof.V"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.lastV_inj",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ}, Function.Injective OeisA390791Proof.lastV",
+      "deps": [
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.lastV"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.length_ge_two_of_head_ne_last",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} {l : List α} {x y : α}, l.head? = some x → l.getLast? = some y → x ≠ y → 2 ≤ l.length",
+      "deps": []
+    },
+    {
+      "id": "OeisA390791Proof.lift",
+      "kind": "def",
+      "statement": "{k : ℕ} → List (OeisA390791Proof.V k) → List (OeisA390791Proof.V (k + 1))",
+      "deps": [
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.castV"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.lift_inj",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ}, Function.Injective OeisA390791Proof.lift",
+      "deps": [
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.castV",
+        "OeisA390791Proof.castV_inj",
+        "OeisA390791Proof.lift"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.lift_projOld",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} {l : List (OeisA390791Proof.V (k + 1))},\n  (∀ v ∈ l, OeisA390791Proof.isNew v = false) → OeisA390791Proof.lift (OeisA390791Proof.projOld l) = l",
+      "deps": [
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.castV",
+        "OeisA390791Proof.eq_castV_of_isNew_false",
+        "OeisA390791Proof.isNew",
+        "OeisA390791Proof.lift",
+        "OeisA390791Proof.projOld"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.listDisj",
+      "kind": "def",
+      "statement": "List (Fin 4) → List (Fin 4) → Prop",
+      "deps": []
+    },
+    {
+      "id": "OeisA390791Proof.mem_allC4Paths_iff",
+      "kind": "theorem",
+      "statement": "∀ (p : List (Fin 4)), p ∈ OeisA390791Proof.allC4Paths ↔ OeisA390791Proof.isC4Path p",
+      "deps": [
+        "OeisA390791Proof.allC4Paths",
+        "OeisA390791Proof.allC4Paths_complete1",
+        "OeisA390791Proof.allC4Paths_complete2",
+        "OeisA390791Proof.allC4Paths_complete3",
+        "OeisA390791Proof.allC4Paths_complete4",
+        "OeisA390791Proof.allC4Paths_sound",
+        "OeisA390791Proof.c4Adj",
+        "OeisA390791Proof.instDecidableIsC4Path",
+        "OeisA390791Proof.isC4Path"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.mem_allStates",
+      "kind": "theorem",
+      "statement": "∀ (st : OeisA390791Proof.State), st ∈ OeisA390791Proof.allStates",
+      "deps": [
+        "OeisA390791Proof.State",
+        "OeisA390791Proof.State.one",
+        "OeisA390791Proof.State.two",
+        "OeisA390791Proof.allStates"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.mem_allTrans_iff",
+      "kind": "theorem",
+      "statement": "∀ (st st' : OeisA390791Proof.State) (t : OeisA390791Proof.Trans),\n  t ∈ OeisA390791Proof.allTrans st st' ↔ OeisA390791Proof.IsValidTrans st st' t",
+      "deps": [
+        "OeisA390791Proof.IsValidTrans",
+        "OeisA390791Proof.State",
+        "OeisA390791Proof.State.one",
+        "OeisA390791Proof.State.two",
+        "OeisA390791Proof.Trans",
+        "OeisA390791Proof.Trans.ctorElimType",
+        "OeisA390791Proof.Trans.oneToOne",
+        "OeisA390791Proof.Trans.oneToTwo",
+        "OeisA390791Proof.Trans.twoToOne",
+        "OeisA390791Proof.Trans.twoToTwo",
+        "OeisA390791Proof.allC4Paths",
+        "OeisA390791Proof.allTrans",
+        "OeisA390791Proof.instDecidableIsValidTrans",
+        "OeisA390791Proof.isC4Path",
+        "OeisA390791Proof.listDisj",
+        "OeisA390791Proof.mem_allC4Paths_iff",
+        "OeisA390791Proof.mem_shortC4Paths_iff",
+        "OeisA390791Proof.shortC4Paths",
+        "OeisA390791Proof.three_disj_len_le_two"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.mem_orient",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} (rev : Bool) (l : List α) (x : α), x ∈ OeisA390791Proof.orient rev l ↔ x ∈ l",
+      "deps": [
+        "OeisA390791Proof.orient"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.mem_projNew_of_lastV",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} {l : List (OeisA390791Proof.V (k + 1))} {r : Fin 4},\n  (∀ v ∈ l, OeisA390791Proof.isNew v = true) → OeisA390791Proof.lastV r ∈ l → r ∈ OeisA390791Proof.projNew l",
+      "deps": [
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.col",
+        "OeisA390791Proof.col_projNew",
+        "OeisA390791Proof.isNew",
+        "OeisA390791Proof.lastV",
+        "OeisA390791Proof.lastV_inj",
+        "OeisA390791Proof.projNew"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.mem_projOld_of_castV",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} {l : List (OeisA390791Proof.V (k + 1))} {w : OeisA390791Proof.V k},\n  (∀ v ∈ l, OeisA390791Proof.isNew v = false) → OeisA390791Proof.castV w ∈ l → w ∈ OeisA390791Proof.projOld l",
+      "deps": [
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.castV",
+        "OeisA390791Proof.castV_inj",
+        "OeisA390791Proof.isNew",
+        "OeisA390791Proof.lift",
+        "OeisA390791Proof.lift_projOld",
+        "OeisA390791Proof.projOld"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.mem_shortC4Paths_iff",
+      "kind": "theorem",
+      "statement": "∀ (p : List (Fin 4)), p ∈ OeisA390791Proof.shortC4Paths ↔ OeisA390791Proof.isC4Path p ∧ p.length ≤ 2",
+      "deps": [
+        "OeisA390791Proof.allC4Paths",
+        "OeisA390791Proof.isC4Path",
+        "OeisA390791Proof.mem_allC4Paths_iff",
+        "OeisA390791Proof.shortC4Paths",
+        "OeisA390791Proof.shortC4Paths_eq"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.mem_takeWhile_prop",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} (p : α → Bool) (l : List α), ∀ x ∈ List.takeWhile p l, p x = true",
+      "deps": []
+    },
+    {
+      "id": "OeisA390791Proof.nat_card_subtype_mem_nodup",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} [DecidableEq α] (l : List α), l.Nodup → Nat.card { x // x ∈ l } = l.length",
+      "deps": []
+    },
+    {
+      "id": "OeisA390791Proof.ncard_eq_vecNat",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (st : OeisA390791Proof.State), (OeisA390791Proof.PartialConfig k st).ncard = OeisA390791Proof.vecNat k st",
+      "deps": [
+        "OeisA390791Proof.PartialConfig",
+        "OeisA390791Proof.State",
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.allStates",
+        "OeisA390791Proof.initCount",
+        "OeisA390791Proof.ncard_succ",
+        "OeisA390791Proof.ncard_zero",
+        "OeisA390791Proof.stepNat",
+        "OeisA390791Proof.transCount",
+        "OeisA390791Proof.vecNat",
+        "OeisA390791Proof.vecNat_succ",
+        "OeisA390791Proof.vecNat_zero"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.ncard_succ",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (st' : OeisA390791Proof.State),\n  (OeisA390791Proof.PartialConfig (k + 1) st').ncard =\n    OeisA390791Proof.stepNat (fun st => (OeisA390791Proof.PartialConfig k st).ncard) st'",
+      "deps": [
+        "OeisA390791Proof.PartialConfig",
+        "OeisA390791Proof.State",
+        "OeisA390791Proof.Trans",
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.allStates",
+        "OeisA390791Proof.allStates_nodup",
+        "OeisA390791Proof.allTrans",
+        "OeisA390791Proof.allTrans_nodup",
+        "OeisA390791Proof.glueFun",
+        "OeisA390791Proof.glueFun_injective",
+        "OeisA390791Proof.glueFun_surjective",
+        "OeisA390791Proof.instDecidableEqState",
+        "OeisA390791Proof.instDecidableEqTrans",
+        "OeisA390791Proof.instFintypeState",
+        "OeisA390791Proof.nat_card_subtype_mem_nodup",
+        "OeisA390791Proof.partialConfig_finite",
+        "OeisA390791Proof.stepNat",
+        "OeisA390791Proof.transCount"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.ncard_zero",
+      "kind": "theorem",
+      "statement": "∀ (st : OeisA390791Proof.State), (OeisA390791Proof.PartialConfig 0 st).ncard = OeisA390791Proof.initCount st",
+      "deps": [
+        "OeisA390791Proof.IsValidTrans",
+        "OeisA390791Proof.PartialConfig",
+        "OeisA390791Proof.State",
+        "OeisA390791Proof.State.one",
+        "OeisA390791Proof.State.two",
+        "OeisA390791Proof.Trans",
+        "OeisA390791Proof.Trans.ctorElimType",
+        "OeisA390791Proof.Trans.oneToOne",
+        "OeisA390791Proof.Trans.oneToTwo",
+        "OeisA390791Proof.Trans.twoToOne",
+        "OeisA390791Proof.Trans.twoToTwo",
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.adj",
+        "OeisA390791Proof.adj0_iff",
+        "OeisA390791Proof.allTrans",
+        "OeisA390791Proof.allTrans_nodup",
+        "OeisA390791Proof.c4Adj",
+        "OeisA390791Proof.col0",
+        "OeisA390791Proof.col0_proj0",
+        "OeisA390791Proof.initCount",
+        "OeisA390791Proof.instDecidableEqTrans",
+        "OeisA390791Proof.isC4Path",
+        "OeisA390791Proof.isChain_map_iff",
+        "OeisA390791Proof.listDisj",
+        "OeisA390791Proof.mem_allTrans_iff",
+        "OeisA390791Proof.nat_card_subtype_mem_nodup",
+        "OeisA390791Proof.ne_nil_of_head?_some",
+        "OeisA390791Proof.proj0",
+        "OeisA390791Proof.proj0_col0",
+        "OeisA390791Proof.transCount"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.ne_nil_of_getLast?_some",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} {l : List α} {x : α}, l.getLast? = some x → l ≠ []",
+      "deps": []
+    },
+    {
+      "id": "OeisA390791Proof.ne_nil_of_head?_some",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} {l : List α} {x : α}, l.head? = some x → l ≠ []",
+      "deps": []
+    },
+    {
+      "id": "OeisA390791Proof.no_three_new_ge_five",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} {n1 n2 n3 : List (OeisA390791Proof.V (k + 1))},\n  n1.Nodup →\n    n2.Nodup →\n      n3.Nodup →\n        n1.Disjoint n2 →\n          n1.Disjoint n3 →\n            n2.Disjoint n3 →\n              (∀ v ∈ n1, OeisA390791Proof.isNew v = true) →\n                (∀ v ∈ n2, OeisA390791Proof.isNew v = true) →\n                  (∀ v ∈ n3, OeisA390791Proof.isNew v = true) → 2 ≤ n1.length → 1 ≤ n2.length → 2 ≤ n3.length → False",
+      "deps": [
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.col",
+        "OeisA390791Proof.col_projNew",
+        "OeisA390791Proof.isNew",
+        "OeisA390791Proof.lastV",
+        "OeisA390791Proof.projNew"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.no_two_interior_olds",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} {o1 o2 o3 : List (OeisA390791Proof.V (k + 1))} {a u2 v2 u3 v3 : Fin 4},\n  o1.Disjoint o2 →\n    o1.Disjoint o3 →\n      o2.Disjoint o3 →\n        OeisA390791Proof.castV (a, Fin.last k) ∈ o1 →\n          OeisA390791Proof.castV (u2, Fin.last k) ∈ o2 →\n            OeisA390791Proof.castV (v2, Fin.last k) ∈ o2 →\n              u2 ≠ v2 →\n                OeisA390791Proof.castV (u3, Fin.last k) ∈ o3 →\n                  OeisA390791Proof.castV (v3, Fin.last k) ∈ o3 → u3 ≠ v3 → False",
+      "deps": [
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.castV",
+        "OeisA390791Proof.not_five_distinct_fin4"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.nodup_orient",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} (rev : Bool) (l : List α), (OeisA390791Proof.orient rev l).Nodup ↔ l.Nodup",
+      "deps": [
+        "OeisA390791Proof.orient"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.not_five_distinct_fin4",
+      "kind": "theorem",
+      "statement": "∀ {r1 r2 r3 r4 r5 : Fin 4},\n  r1 ≠ r2 → r1 ≠ r3 → r1 ≠ r4 → r1 ≠ r5 → r2 ≠ r3 → r2 ≠ r4 → r2 ≠ r5 → r3 ≠ r4 → r3 ≠ r5 → r4 ≠ r5 → False",
+      "deps": []
+    },
+    {
+      "id": "OeisA390791Proof.orient",
+      "kind": "def",
+      "statement": "{α : Type u_1} → Bool → List α → List α",
+      "deps": []
+    },
+    {
+      "id": "OeisA390791Proof.orient_lift_eq",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} {b1 c1 b2 c2 : Fin 4} {rev1 rev2 : Bool} {l1 l2 : List (OeisA390791Proof.V k)},\n  b1 < c1 →\n    b2 < c2 →\n      l1.head? = some (b1, Fin.last k) →\n        l1.getLast? = some (c1, Fin.last k) →\n          l2.head? = some (b2, Fin.last k) →\n            l2.getLast? = some (c2, Fin.last k) →\n              OeisA390791Proof.orient rev1 (OeisA390791Proof.lift l1) =\n                  OeisA390791Proof.orient rev2 (OeisA390791Proof.lift l2) →\n                rev1 = rev2 ∧ b1 = b2 ∧ c1 = c2 ∧ l1 = l2",
+      "deps": [
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.castV",
+        "OeisA390791Proof.castV_inj",
+        "OeisA390791Proof.getLast?_lift",
+        "OeisA390791Proof.getLast?_orient",
+        "OeisA390791Proof.head?_lift",
+        "OeisA390791Proof.head?_orient",
+        "OeisA390791Proof.lift",
+        "OeisA390791Proof.lift_inj",
+        "OeisA390791Proof.orient"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.partialConfig_finite",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (st : OeisA390791Proof.State), (OeisA390791Proof.PartialConfig k st).Finite",
+      "deps": [
+        "OeisA390791Proof.PartialConfig",
+        "OeisA390791Proof.State",
+        "OeisA390791Proof.State.one",
+        "OeisA390791Proof.State.two",
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.adj",
+        "OeisA390791Proof.finite_nodup_lists"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.proj0",
+      "kind": "def",
+      "statement": "List (OeisA390791Proof.V 0) → List (Fin 4)",
+      "deps": [
+        "OeisA390791Proof.V"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.proj0_col0",
+      "kind": "theorem",
+      "statement": "∀ (p : List (Fin 4)), OeisA390791Proof.proj0 (OeisA390791Proof.col0 p) = p",
+      "deps": [
+        "OeisA390791Proof.col0",
+        "OeisA390791Proof.proj0"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.projNew",
+      "kind": "def",
+      "statement": "{k : ℕ} → List (OeisA390791Proof.V (k + 1)) → List (Fin 4)",
+      "deps": [
+        "OeisA390791Proof.V"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.projNew_col",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} (p : List (Fin 4)), OeisA390791Proof.projNew (OeisA390791Proof.col p) = p",
+      "deps": [
+        "OeisA390791Proof.col",
+        "OeisA390791Proof.lastV",
+        "OeisA390791Proof.projNew"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.projNew_disj",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} {l1 l2 : List (OeisA390791Proof.V (k + 1))},\n  l1.Disjoint l2 →\n    (∀ v ∈ l1, OeisA390791Proof.isNew v = true) →\n      (∀ v ∈ l2, OeisA390791Proof.isNew v = true) →\n        OeisA390791Proof.listDisj (OeisA390791Proof.projNew l1) (OeisA390791Proof.projNew l2)",
+      "deps": [
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.col",
+        "OeisA390791Proof.col_projNew",
+        "OeisA390791Proof.isNew",
+        "OeisA390791Proof.lastV",
+        "OeisA390791Proof.listDisj",
+        "OeisA390791Proof.projNew"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.projNew_getLast?",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} {l : List (OeisA390791Proof.V (k + 1))} {r : Fin 4},\n  l.getLast? = some (OeisA390791Proof.lastV r) → (OeisA390791Proof.projNew l).getLast? = some r",
+      "deps": [
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.lastV",
+        "OeisA390791Proof.projNew"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.projNew_head?",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} {l : List (OeisA390791Proof.V (k + 1))} {r : Fin 4},\n  l.head? = some (OeisA390791Proof.lastV r) → (OeisA390791Proof.projNew l).head? = some r",
+      "deps": [
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.lastV",
+        "OeisA390791Proof.projNew"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.projNew_isC4Path",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} {l : List (OeisA390791Proof.V (k + 1))},\n  l ≠ [] →\n    l.Nodup →\n      List.IsChain OeisA390791Proof.adj l →\n        (∀ v ∈ l, OeisA390791Proof.isNew v = true) → OeisA390791Proof.isC4Path (OeisA390791Proof.projNew l)",
+      "deps": [
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.adj",
+        "OeisA390791Proof.adj_lastV_lastV",
+        "OeisA390791Proof.c4Adj",
+        "OeisA390791Proof.col",
+        "OeisA390791Proof.col_projNew",
+        "OeisA390791Proof.isC4Path",
+        "OeisA390791Proof.isChain_map_iff",
+        "OeisA390791Proof.isNew",
+        "OeisA390791Proof.lastV",
+        "OeisA390791Proof.projNew"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.projOld",
+      "kind": "def",
+      "statement": "{k : ℕ} → List (OeisA390791Proof.V (k + 1)) → List (OeisA390791Proof.V k)",
+      "deps": [
+        "OeisA390791Proof.V"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.projOld_disj",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} {l1 l2 : List (OeisA390791Proof.V (k + 1))},\n  l1.Disjoint l2 →\n    (∀ v ∈ l1, OeisA390791Proof.isNew v = false) →\n      (∀ v ∈ l2, OeisA390791Proof.isNew v = false) →\n        (OeisA390791Proof.projOld l1).Disjoint (OeisA390791Proof.projOld l2)",
+      "deps": [
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.castV",
+        "OeisA390791Proof.isNew",
+        "OeisA390791Proof.lift",
+        "OeisA390791Proof.lift_projOld",
+        "OeisA390791Proof.projOld"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.projOld_getLast?",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} {l : List (OeisA390791Proof.V (k + 1))} {w : OeisA390791Proof.V k},\n  (∀ v ∈ l, OeisA390791Proof.isNew v = false) →\n    l.getLast? = some (OeisA390791Proof.castV w) → (OeisA390791Proof.projOld l).getLast? = some w",
+      "deps": [
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.castV",
+        "OeisA390791Proof.castV_inj",
+        "OeisA390791Proof.getLast?_lift",
+        "OeisA390791Proof.isNew",
+        "OeisA390791Proof.lift",
+        "OeisA390791Proof.lift_projOld",
+        "OeisA390791Proof.projOld"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.projOld_head?",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} {l : List (OeisA390791Proof.V (k + 1))} {w : OeisA390791Proof.V k},\n  (∀ v ∈ l, OeisA390791Proof.isNew v = false) →\n    l.head? = some (OeisA390791Proof.castV w) → (OeisA390791Proof.projOld l).head? = some w",
+      "deps": [
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.castV",
+        "OeisA390791Proof.castV_inj",
+        "OeisA390791Proof.head?_lift",
+        "OeisA390791Proof.isNew",
+        "OeisA390791Proof.lift",
+        "OeisA390791Proof.lift_projOld",
+        "OeisA390791Proof.projOld"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.projOld_isChain",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} {l : List (OeisA390791Proof.V (k + 1))},\n  List.IsChain OeisA390791Proof.adj l →\n    (∀ v ∈ l, OeisA390791Proof.isNew v = false) → List.IsChain OeisA390791Proof.adj (OeisA390791Proof.projOld l)",
+      "deps": [
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.adj",
+        "OeisA390791Proof.adj_castV_castV",
+        "OeisA390791Proof.castV",
+        "OeisA390791Proof.isChain_map_iff",
+        "OeisA390791Proof.isNew",
+        "OeisA390791Proof.lift",
+        "OeisA390791Proof.lift_projOld",
+        "OeisA390791Proof.projOld"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.projOld_lift",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} (l : List (OeisA390791Proof.V k)), OeisA390791Proof.projOld (OeisA390791Proof.lift l) = l",
+      "deps": [
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.castV",
+        "OeisA390791Proof.lift",
+        "OeisA390791Proof.projOld"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.projOld_nodup",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} {l : List (OeisA390791Proof.V (k + 1))},\n  l.Nodup → (∀ v ∈ l, OeisA390791Proof.isNew v = false) → (OeisA390791Proof.projOld l).Nodup",
+      "deps": [
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.castV",
+        "OeisA390791Proof.isNew",
+        "OeisA390791Proof.lift",
+        "OeisA390791Proof.lift_projOld",
+        "OeisA390791Proof.projOld"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.shortC4Paths",
+      "kind": "def",
+      "statement": "List (List (Fin 4))",
+      "deps": []
+    },
+    {
+      "id": "OeisA390791Proof.shortC4Paths_eq",
+      "kind": "theorem",
+      "statement": "OeisA390791Proof.shortC4Paths = List.filter (fun p => decide (p.length ≤ 2)) OeisA390791Proof.allC4Paths",
+      "deps": [
+        "OeisA390791Proof.allC4Paths",
+        "OeisA390791Proof.shortC4Paths"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.span_append_eq",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} (p : α → Bool) (l1 l2 : List α),\n  (∀ x ∈ l1, p x = true) → (∀ (x : α), l2.head? = some x → p x = false) → List.span p (l1 ++ l2) = (l1, l2)",
+      "deps": [
+        "OeisA390791Proof.dropWhile_append_eq",
+        "OeisA390791Proof.takeWhile_append_eq"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.span_eq_append",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} (p : α → Bool) (l : List α), l = (List.span p l).1 ++ (List.span p l).2",
+      "deps": []
+    },
+    {
+      "id": "OeisA390791Proof.span_fst_mem",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} (p : α → Bool) (l : List α), ∀ x ∈ (List.span p l).1, p x = true",
+      "deps": [
+        "OeisA390791Proof.mem_takeWhile_prop"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.span_isNew_col_append",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} (p : List (Fin 4)) (rest : List (OeisA390791Proof.V (k + 1))),\n  (∀ (x : OeisA390791Proof.V (k + 1)), rest.head? = some x → OeisA390791Proof.isNew x = false) →\n    List.span OeisA390791Proof.isNew (OeisA390791Proof.col p ++ rest) = (OeisA390791Proof.col p, rest)",
+      "deps": [
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.col",
+        "OeisA390791Proof.isNew",
+        "OeisA390791Proof.isNew_lastV",
+        "OeisA390791Proof.lastV",
+        "OeisA390791Proof.span_append_eq"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.span_notNew_lift_append",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} (l : List (OeisA390791Proof.V k)) (rest : List (OeisA390791Proof.V (k + 1))),\n  (∀ (x : OeisA390791Proof.V (k + 1)), rest.head? = some x → OeisA390791Proof.isNew x = true) →\n    List.span (fun v => !OeisA390791Proof.isNew v) (OeisA390791Proof.lift l ++ rest) = (OeisA390791Proof.lift l, rest)",
+      "deps": [
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.castV",
+        "OeisA390791Proof.isNew",
+        "OeisA390791Proof.isNew_castV",
+        "OeisA390791Proof.lift",
+        "OeisA390791Proof.span_append_eq"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.span_notNew_orient_lift_append",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} (rev : Bool) (l : List (OeisA390791Proof.V k)) (rest : List (OeisA390791Proof.V (k + 1))),\n  (∀ (x : OeisA390791Proof.V (k + 1)), rest.head? = some x → OeisA390791Proof.isNew x = true) →\n    List.span (fun v => !OeisA390791Proof.isNew v) (OeisA390791Proof.orient rev (OeisA390791Proof.lift l) ++ rest) =\n      (OeisA390791Proof.orient rev (OeisA390791Proof.lift l), rest)",
+      "deps": [
+        "OeisA390791Proof.V",
+        "OeisA390791Proof.castV",
+        "OeisA390791Proof.isNew",
+        "OeisA390791Proof.isNew_castV",
+        "OeisA390791Proof.lift",
+        "OeisA390791Proof.mem_orient",
+        "OeisA390791Proof.orient",
+        "OeisA390791Proof.span_append_eq"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.span_snd_head",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} (p : α → Bool) (l : List α) (x : α), (List.span p l).2.head? = some x → p x = false",
+      "deps": []
+    },
+    {
+      "id": "OeisA390791Proof.stateIdx",
+      "kind": "def",
+      "statement": "OeisA390791Proof.State → ℕ",
+      "deps": [
+        "OeisA390791Proof.State",
+        "OeisA390791Proof.allStates",
+        "OeisA390791Proof.instDecidableEqState"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.stateIdx_lt",
+      "kind": "theorem",
+      "statement": "∀ (st : OeisA390791Proof.State), OeisA390791Proof.stateIdx st < OeisA390791Proof.allStates.length",
+      "deps": [
+        "OeisA390791Proof.State",
+        "OeisA390791Proof.allStates",
+        "OeisA390791Proof.instDecidableEqState",
+        "OeisA390791Proof.mem_allStates",
+        "OeisA390791Proof.stateIdx"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.step2Int",
+      "kind": "def",
+      "statement": "(OeisA390791Proof.State → ℤ) → OeisA390791Proof.State → ℤ",
+      "deps": [
+        "OeisA390791Proof.State",
+        "OeisA390791Proof.stepInt"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.step2Int_linear",
+      "kind": "theorem",
+      "statement": "∀ (c3 c2 c1 c0 : ℤ) (v0 v1 v2 v3 v4 : OeisA390791Proof.State → ℤ),\n  (∀ (st : OeisA390791Proof.State), v4 st = c3 * v3 st + c2 * v2 st + c1 * v1 st + c0 * v0 st) →\n    ∀ (st' : OeisA390791Proof.State),\n      OeisA390791Proof.step2Int v4 st' =\n        c3 * OeisA390791Proof.step2Int v3 st' + c2 * OeisA390791Proof.step2Int v2 st' +\n            c1 * OeisA390791Proof.step2Int v1 st' +\n          c0 * OeisA390791Proof.step2Int v0 st'",
+      "deps": [
+        "OeisA390791Proof.State",
+        "OeisA390791Proof.step2Int",
+        "OeisA390791Proof.stepInt",
+        "OeisA390791Proof.stepInt_linear"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.stepInt",
+      "kind": "def",
+      "statement": "(OeisA390791Proof.State → ℤ) → OeisA390791Proof.State → ℤ",
+      "deps": [
+        "OeisA390791Proof.State",
+        "OeisA390791Proof.allStates",
+        "OeisA390791Proof.transCount"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.stepInt_coe",
+      "kind": "theorem",
+      "statement": "∀ (v : OeisA390791Proof.State → ℕ) (st' : OeisA390791Proof.State),\n  ↑(OeisA390791Proof.stepNat v st') = OeisA390791Proof.stepInt (fun st => ↑(v st)) st'",
+      "deps": [
+        "OeisA390791Proof.State",
+        "OeisA390791Proof.allStates",
+        "OeisA390791Proof.stepInt",
+        "OeisA390791Proof.stepNat",
+        "OeisA390791Proof.transCount"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.stepInt_linear",
+      "kind": "theorem",
+      "statement": "∀ (c3 c2 c1 c0 : ℤ) (v0 v1 v2 v3 v4 : OeisA390791Proof.State → ℤ),\n  (∀ (st : OeisA390791Proof.State), v4 st = c3 * v3 st + c2 * v2 st + c1 * v1 st + c0 * v0 st) →\n    ∀ (st' : OeisA390791Proof.State),\n      OeisA390791Proof.stepInt v4 st' =\n        c3 * OeisA390791Proof.stepInt v3 st' + c2 * OeisA390791Proof.stepInt v2 st' +\n            c1 * OeisA390791Proof.stepInt v1 st' +\n          c0 * OeisA390791Proof.stepInt v0 st'",
+      "deps": [
+        "OeisA390791Proof.State",
+        "OeisA390791Proof.allStates",
+        "OeisA390791Proof.stepInt",
+        "OeisA390791Proof.transCount"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.stepNat",
+      "kind": "def",
+      "statement": "(OeisA390791Proof.State → ℕ) → OeisA390791Proof.State → ℕ",
+      "deps": [
+        "OeisA390791Proof.State",
+        "OeisA390791Proof.allStates",
+        "OeisA390791Proof.transCount"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.stepVecList",
+      "kind": "def",
+      "statement": "List ℕ → List ℕ",
+      "deps": [
+        "OeisA390791Proof.transMat"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.takeWhile_append_eq",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} (p : α → Bool) (l1 l2 : List α),\n  (∀ x ∈ l1, p x = true) → (∀ (x : α), l2.head? = some x → p x = false) → List.takeWhile p (l1 ++ l2) = l1",
+      "deps": []
+    },
+    {
+      "id": "OeisA390791Proof.three_disj_len_le_two",
+      "kind": "theorem",
+      "statement": "∀ {p1 p2 p3 : List (Fin 4)},\n  OeisA390791Proof.isC4Path p1 →\n    OeisA390791Proof.isC4Path p2 →\n      OeisA390791Proof.isC4Path p3 →\n        OeisA390791Proof.listDisj p1 p2 →\n          OeisA390791Proof.listDisj p1 p3 →\n            OeisA390791Proof.listDisj p2 p3 → p1.length ≤ 2 ∧ p2.length ≤ 2 ∧ p3.length ≤ 2",
+      "deps": [
+        "OeisA390791Proof.c4Adj",
+        "OeisA390791Proof.isC4Path",
+        "OeisA390791Proof.listDisj"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.transCount",
+      "kind": "def",
+      "statement": "OeisA390791Proof.State → OeisA390791Proof.State → ℕ",
+      "deps": [
+        "OeisA390791Proof.State",
+        "OeisA390791Proof.Trans",
+        "OeisA390791Proof.allTrans"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.transMat",
+      "kind": "def",
+      "statement": "List (List ℕ)",
+      "deps": [
+        "OeisA390791Proof.State",
+        "OeisA390791Proof.allStates",
+        "OeisA390791Proof.transCount"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.uInt",
+      "kind": "def",
+      "statement": "ℕ → OeisA390791Proof.State → ℤ",
+      "deps": [
+        "OeisA390791Proof.State",
+        "OeisA390791Proof.vecNat"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.uInt_base",
+      "kind": "theorem",
+      "statement": "∀ (st : OeisA390791Proof.State),\n  OeisA390791Proof.uInt 4 st =\n    21 * OeisA390791Proof.uInt 3 st + -26 * OeisA390791Proof.uInt 2 st + 44 * OeisA390791Proof.uInt 1 st +\n      -8 * OeisA390791Proof.uInt 0 st",
+      "deps": [
+        "OeisA390791Proof.State",
+        "OeisA390791Proof.allStates",
+        "OeisA390791Proof.checkRec",
+        "OeisA390791Proof.checkRec_eq_true",
+        "OeisA390791Proof.stateIdx",
+        "OeisA390791Proof.stateIdx_lt",
+        "OeisA390791Proof.uInt",
+        "OeisA390791Proof.vecList"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.uInt_rec",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (st : OeisA390791Proof.State),\n  OeisA390791Proof.uInt (n + 4) st =\n    21 * OeisA390791Proof.uInt (n + 3) st - 26 * OeisA390791Proof.uInt (n + 2) st +\n        44 * OeisA390791Proof.uInt (n + 1) st -\n      8 * OeisA390791Proof.uInt n st",
+      "deps": [
+        "OeisA390791Proof.State",
+        "OeisA390791Proof.step2Int",
+        "OeisA390791Proof.step2Int_linear",
+        "OeisA390791Proof.uInt",
+        "OeisA390791Proof.uInt_base",
+        "OeisA390791Proof.uInt_succ"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.uInt_succ",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OeisA390791Proof.uInt (n + 1) = OeisA390791Proof.step2Int (OeisA390791Proof.uInt n)",
+      "deps": [
+        "OeisA390791Proof.State",
+        "OeisA390791Proof.step2Int",
+        "OeisA390791Proof.stepInt",
+        "OeisA390791Proof.stepInt_coe",
+        "OeisA390791Proof.stepNat",
+        "OeisA390791Proof.uInt",
+        "OeisA390791Proof.vecNat",
+        "OeisA390791Proof.vecNat_succ"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.val0",
+      "kind": "theorem",
+      "statement": "OeisA390791Proof.vecNat 1 (OeisA390791Proof.State.one 2) = 6",
+      "deps": [
+        "OeisA390791Proof.State.one",
+        "OeisA390791Proof.vecNat"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.val1",
+      "kind": "theorem",
+      "statement": "OeisA390791Proof.vecNat 3 (OeisA390791Proof.State.one 2) = 100",
+      "deps": [
+        "OeisA390791Proof.State.one",
+        "OeisA390791Proof.vecNat"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.val2",
+      "kind": "theorem",
+      "statement": "OeisA390791Proof.vecNat 5 (OeisA390791Proof.State.one 2) = 1940",
+      "deps": [
+        "OeisA390791Proof.State.one",
+        "OeisA390791Proof.vecNat"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.val3",
+      "kind": "theorem",
+      "statement": "OeisA390791Proof.vecNat 7 (OeisA390791Proof.State.one 2) = 38404",
+      "deps": [
+        "OeisA390791Proof.State.one",
+        "OeisA390791Proof.vecNat"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.vecList",
+      "kind": "def",
+      "statement": "ℕ → List ℕ",
+      "deps": [
+        "OeisA390791Proof.initVecList",
+        "OeisA390791Proof.stepVecList"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.vecList_length",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), (OeisA390791Proof.vecList k).length = OeisA390791Proof.allStates.length",
+      "deps": [
+        "OeisA390791Proof.State",
+        "OeisA390791Proof.allStates",
+        "OeisA390791Proof.initCount",
+        "OeisA390791Proof.transCount",
+        "OeisA390791Proof.vecList"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.vecNat",
+      "kind": "def",
+      "statement": "ℕ → OeisA390791Proof.State → ℕ",
+      "deps": [
+        "OeisA390791Proof.State",
+        "OeisA390791Proof.stateIdx",
+        "OeisA390791Proof.vecList"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.vecNat_succ",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (st' : OeisA390791Proof.State),\n  OeisA390791Proof.vecNat (k + 1) st' = OeisA390791Proof.stepNat (OeisA390791Proof.vecNat k) st'",
+      "deps": [
+        "OeisA390791Proof.State",
+        "OeisA390791Proof.allStates",
+        "OeisA390791Proof.allStates_getElem_stateIdx",
+        "OeisA390791Proof.stateIdx",
+        "OeisA390791Proof.stateIdx_lt",
+        "OeisA390791Proof.stepNat",
+        "OeisA390791Proof.stepVecList",
+        "OeisA390791Proof.transCount",
+        "OeisA390791Proof.transMat",
+        "OeisA390791Proof.vecList",
+        "OeisA390791Proof.vecList_length",
+        "OeisA390791Proof.vecNat",
+        "OeisA390791Proof.zipWith_sum_eq"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.vecNat_zero",
+      "kind": "theorem",
+      "statement": "∀ (st : OeisA390791Proof.State), OeisA390791Proof.vecNat 0 st = OeisA390791Proof.initCount st",
+      "deps": [
+        "OeisA390791Proof.State",
+        "OeisA390791Proof.allStates",
+        "OeisA390791Proof.allStates_getElem_stateIdx",
+        "OeisA390791Proof.initCount",
+        "OeisA390791Proof.initVecList",
+        "OeisA390791Proof.stateIdx",
+        "OeisA390791Proof.stateIdx_lt",
+        "OeisA390791Proof.stepVecList",
+        "OeisA390791Proof.vecList",
+        "OeisA390791Proof.vecNat"
+      ]
+    },
+    {
+      "id": "OeisA390791Proof.zipWith_sum_eq",
+      "kind": "theorem",
+      "statement": "∀ (f : OeisA390791Proof.State → ℕ) (v : List ℕ),\n  v.length = OeisA390791Proof.allStates.length →\n    (List.zipWith (fun x1 x2 => x1 * x2) (List.map f OeisA390791Proof.allStates) v).sum =\n      (List.map (fun st => f st * v.getD (OeisA390791Proof.stateIdx st) 0) OeisA390791Proof.allStates).sum",
+      "deps": [
+        "OeisA390791Proof.State",
+        "OeisA390791Proof.allStates",
+        "OeisA390791Proof.allStates_nodup",
+        "OeisA390791Proof.instDecidableEqState",
+        "OeisA390791Proof.stateIdx"
+      ]
+    }
+  ],
+  "premises": [
+    "Add",
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCommMagma.toAdd",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "BEq",
+    "BEq.beq",
+    "Bool",
+    "Bool.and",
+    "Bool.and_eq_true",
+    "Bool.casesOn",
+    "Bool.ctorIdx",
+    "Bool.eq_false_iff",
+    "Bool.false",
+    "Bool.false_eq_true",
+    "Bool.not",
+    "Bool.not_eq_eq_eq_not._simp_1",
+    "Bool.not_false",
+    "Bool.not_true",
+    "Bool.true",
+    "Bool.true_eq_false",
+    "Classical.propDecidable",
+    "CommMagma.toMul",
+    "CommSemigroup.toCommMagma",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "Decidable.decide.congr_simp",
+    "Decidable.isFalse",
+    "Decidable.isTrue",
+    "DecidableEq",
+    "Distrib.leftDistribClass",
+    "Distrib.toMul",
+    "Eq",
+    "Eq.casesOn",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.propIntro",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Equiv",
+    "Equiv.ofBijective",
+    "Equiv.subtypeEquivRight",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.casesOn",
+    "False.elim",
+    "Fin",
+    "Fin.castSucc",
+    "Fin.castSucc_inj",
+    "Fin.decLt",
+    "Fin.eq_zero",
+    "Fin.ext",
+    "Fin.fintype",
+    "Fin.instLawfulEqOrd",
+    "Fin.instLinearOrder",
+    "Fin.instOfNat",
+    "Fin.instPartialOrder",
+    "Fin.isLt",
+    "Fin.last",
+    "Fin.mk",
+    "Fin.val",
+    "Fin.val_eq_zero",
+    "Finite",
+    "Finite.instProd",
+    "Finite.of_fintype",
+    "Finset",
+    "Finset.Subtype.fintype",
+    "Finset.card",
+    "Finset.instSetLike",
+    "Finset.sum",
+    "Finset.sum_congr",
+    "Finset.univ",
+    "Fintype",
+    "Fintype.card",
+    "Fintype.card_coe",
+    "Fintype.card_fin",
+    "Fintype.mk",
+    "Function.Injective",
+    "Function.Surjective",
+    "Function.comp",
+    "GT.gt",
+    "GetElem.getElem",
+    "GetElem?.getElem?",
+    "HAdd.hAdd",
+    "HAppend.hAppend",
+    "HEq",
+    "HEq.refl",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HSub.hSub",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.rfl",
+    "Iff.symm",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.instAdd",
+    "Int.instAddMonoid",
+    "Int.instCommSemigroup",
+    "Int.instDecidableEq",
+    "Int.instDistrib",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instLawfulBEq",
+    "Int.instMul",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSemiring",
+    "Int.instSub",
+    "Int.lt_or_gt_of_ne",
+    "Int.natCast_add",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsRightCancelAdd.addRightReflectLE_of_addRightReflectLT",
+    "LE.le",
+    "LT.lt",
+    "LawfulBEq",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.or_not_not_of_not_and",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "Lean.injEq_helper",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "List",
+    "List.Disjoint",
+    "List.Disjoint.symm",
+    "List.IsChain",
+    "List.IsChain.nil._simp_1",
+    "List.IsChain.singleton._simp_1",
+    "List.Mem",
+    "List.Mem.casesOn",
+    "List.Mem.head",
+    "List.Mem.tail",
+    "List.Nodup",
+    "List.Nodup.idxOf_getElem",
+    "List.Nodup.length_le_card",
+    "List.Nodup.map",
+    "List.Nodup.of_map",
+    "List.all",
+    "List.all_eq_true",
+    "List.append_assoc",
+    "List.append_eq_nil_iff",
+    "List.append_nil",
+    "List.casesOn",
+    "List.cons",
+    "List.ctorIdx",
+    "List.decidableBAll",
+    "List.dropWhile",
+    "List.dropWhile_cons_of_neg",
+    "List.dropWhile_cons_of_pos",
+    "List.ext_getElem",
+    "List.filter",
+    "List.filter.match_1",
+    "List.filterMap",
+    "List.filterMap.match_1",
+    "List.finRange",
+    "List.finite_toSet",
+    "List.flatMap",
+    "List.getD",
+    "List.getD_eq_getElem?_getD",
+    "List.getElem?_eq_getElem",
+    "List.getElem_idxOf",
+    "List.getElem_map",
+    "List.getElem_zipWith",
+    "List.getLast",
+    "List.getLast?",
+    "List.getLast?_append_of_ne_nil",
+    "List.getLast?_eq_some_getLast",
+    "List.getLast?_map",
+    "List.getLast?_reverse",
+    "List.head?",
+    "List.head?_append_of_ne_nil",
+    "List.head?_map",
+    "List.head?_reverse",
+    "List.idxOf",
+    "List.idxOf_lt_length_of_mem",
+    "List.instAppend",
+    "List.instBEq",
+    "List.instDecidableEqNil",
+    "List.instDecidableIsChainOfDecidableRel",
+    "List.instDecidableMemOfLawfulBEq",
+    "List.instGetElem?NatLtLength",
+    "List.instGetElemNatLtLength",
+    "List.instLawfulBEq",
+    "List.instMembership",
+    "List.isChain_append",
+    "List.isChain_cons_cons",
+    "List.isChain_reverse",
+    "List.length",
+    "List.length_append",
+    "List.length_eq_zero_iff._simp_1",
+    "List.length_map",
+    "List.length_pos_of_ne_nil",
+    "List.length_zipWith",
+    "List.lt_length_left_of_zipWith",
+    "List.lt_length_right_of_zipWith",
+    "List.map",
+    "List.map_congr_left",
+    "List.map_cons",
+    "List.map_eq_nil_iff._simp_1",
+    "List.map_id_fun'",
+    "List.map_injective_iff",
+    "List.map_map",
+    "List.map_nil",
+    "List.map_reverse",
+    "List.mem_append",
+    "List.mem_append_left",
+    "List.mem_append_right",
+    "List.mem_cons",
+    "List.mem_cons._simp_1",
+    "List.mem_cons_of_mem",
+    "List.mem_cons_self",
+    "List.mem_filter",
+    "List.mem_filter._simp_1",
+    "List.mem_filterMap",
+    "List.mem_finRange",
+    "List.mem_flatMap",
+    "List.mem_map",
+    "List.mem_map_of_mem",
+    "List.mem_of_getLast?",
+    "List.mem_of_head?",
+    "List.mem_range",
+    "List.mem_reverse",
+    "List.mem_reverse._simp_1",
+    "List.mem_toFinset",
+    "List.nil",
+    "List.nil_append",
+    "List.nodupDecidable",
+    "List.nodup_append",
+    "List.nodup_nil._simp_1",
+    "List.nodup_reverse",
+    "List.nodup_reverse._simp_1",
+    "List.not_mem_nil._simp_1",
+    "List.range",
+    "List.rec",
+    "List.reverse",
+    "List.reverse_eq_nil_iff._simp_1",
+    "List.reverse_injective",
+    "List.reverse_reverse",
+    "List.span",
+    "List.span_eq_takeWhile_dropWhile",
+    "List.sum",
+    "List.sum_toFinset",
+    "List.takeWhile",
+    "List.takeWhile_append_dropWhile",
+    "List.takeWhile_cons_of_neg",
+    "List.takeWhile_cons_of_pos",
+    "List.toFinset",
+    "List.toFinset_card_of_nodup",
+    "List.zipWith",
+    "Membership.mem",
+    "Min.min",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toZero",
+    "Nat",
+    "Nat.add_left_cancel_iff._simp_1",
+    "Nat.below",
+    "Nat.ble",
+    "Nat.brecOn",
+    "Nat.brecOn.eq",
+    "Nat.brecOn.go",
+    "Nat.card",
+    "Nat.card_coe_set_eq",
+    "Nat.card_congr",
+    "Nat.card_eq_fintype_card",
+    "Nat.card_prod",
+    "Nat.card_sigma",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_mul",
+    "Nat.cast_zero",
+    "Nat.decEq",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableForallFin",
+    "Nat.hasNotBit",
+    "Nat.instAddCancelCommMonoid",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAddMonoid",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMod",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instOne",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.land",
+    "Nat.le_of_not_lt",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.ne_of_beq_eq_false",
+    "Nat.rec",
+    "Nat.recAux",
+    "Nat.shiftRight",
+    "Nat.succ",
+    "Ne",
+    "NeZero",
+    "Neg.neg",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "Not",
+    "OMA.S_oeis_a390791.Vertex",
+    "OMA.S_oeis_a390791.a",
+    "OMA.S_oeis_a390791.adjacent",
+    "OfNat.ofNat",
+    "Option",
+    "Option.casesOn",
+    "Option.ctorIdx",
+    "Option.getD",
+    "Option.instBEq",
+    "Option.instDecidableEq",
+    "Option.instLawfulBEq",
+    "Option.instMembership",
+    "Option.map",
+    "Option.mem_def",
+    "Option.none",
+    "Option.some",
+    "Option.some.inj",
+    "Option.some.injEq",
+    "Option.some.noConfusion",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.imp_right",
+    "Or.inl",
+    "Or.inr",
+    "Or.symm",
+    "Ord.compare",
+    "PProd",
+    "PULift",
+    "PULift.down",
+    "PULift.up",
+    "PUnit",
+    "PartialOrder.toPreorder",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.casesOn",
+    "Prod.ext",
+    "Prod.forall._simp_1",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.mk.inj",
+    "Prod.mk.injEq",
+    "Prod.snd",
+    "Ring.toAddGroupWithOne",
+    "SProd.sprod",
+    "Semiring.toNonAssocSemiring",
+    "Set",
+    "Set.Elem",
+    "Set.Finite",
+    "Set.Finite.image",
+    "Set.Finite.prod",
+    "Set.Finite.subset",
+    "Set.Finite.to_subtype",
+    "Set.Finite.union",
+    "Set.ext",
+    "Set.finite_singleton",
+    "Set.finite_univ",
+    "Set.image",
+    "Set.instLE",
+    "Set.instMembership",
+    "Set.instSProd",
+    "Set.instSingletonSet",
+    "Set.instUnion",
+    "Set.mem_image",
+    "Set.mem_singleton_iff._simp_1",
+    "Set.ncard",
+    "Set.ncard_image_of_injective",
+    "Set.ofPred",
+    "Set.univ",
+    "SetLike.instMembership",
+    "Sigma",
+    "Sigma.casesOn",
+    "Sigma.mk",
+    "Singleton.singleton",
+    "Std.LawfulBCmp.toLawfulBEqCmp",
+    "Std.LawfulBEqOrd.lawfulBEq",
+    "Subtype",
+    "Subtype.casesOn",
+    "Subtype.ext",
+    "Subtype.mk",
+    "Subtype.val",
+    "True",
+    "Union.union",
+    "Unit",
+    "Unit.unit",
+    "Zero",
+    "Zero.ofOfNat0",
+    "Zero.toOfNat0",
+    "absurd",
+    "addRightReflectLE_of_addLeftReflectLE",
+    "add_le_add_iff_right._simp_1",
+    "add_zero",
+    "and_self",
+    "and_true",
+    "beq_iff_eq",
+    "cond",
+    "congr",
+    "congrArg",
+    "congrFun",
+    "congrFun'",
+    "contravariant_lt_of_covariant_le",
+    "contravariant_swap_add_of_contravariant_add",
+    "covariant_swap_add_of_covariant_add",
+    "decide_eq_false_iff_not",
+    "decide_eq_true_eq",
+    "decide_true",
+    "dite",
+    "dite_cond_eq_true",
+    "eq_false",
+    "eq_false'",
+    "eq_of_heq",
+    "eq_self",
+    "eq_true",
+    "forall_congr",
+    "forall_prop_decidable",
+    "funext",
+    "id",
+    "if_neg",
+    "if_pos",
+    "iff_false",
+    "iff_self",
+    "implies_congr",
+    "inferInstance",
+    "instAddNat",
+    "instBEqOfDecidableEq",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqFin",
+    "instDecidableEqList",
+    "instDecidableEqNat",
+    "instDecidableEqProd",
+    "instDecidableFalse",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDecidableTrue",
+    "instEquivBEqOfLawfulBEq",
+    "instFintypeProd",
+    "instHAdd",
+    "instHAppendOfAppend",
+    "instHMod",
+    "instHMul",
+    "instHSub",
+    "instIsRightCancelAddOfAddRightReflectLE",
+    "instLENat",
+    "instLTFin",
+    "instLTNat",
+    "instLawfulBCmpCompare_mathlib",
+    "instLawfulBEq",
+    "instMinNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instNatCastInt",
+    "instNeZeroNatHAdd_1",
+    "instOfNat",
+    "instOfNatNat",
+    "instOrdFin",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "le_add_iff_nonneg_left._simp_1",
+    "le_of_le_of_eq",
+    "lt_irrefl",
+    "lt_or_gt_of_ne",
+    "lt_trans",
+    "min_self",
+    "mul_add",
+    "mul_left_comm",
+    "ne_of_lt",
+    "noConfusion_of_Nat",
+    "nonpos_iff_eq_zero._simp_1",
+    "not_and",
+    "not_exists",
+    "not_false_eq_true",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_ne_zero._simp_1",
+    "or_false",
+    "or_self",
+    "or_true",
+    "propext",
+    "rfl",
+    "trivial",
+    "true_and",
+    "zero_add",
+    "zero_le._simp_1"
+  ]
+}
