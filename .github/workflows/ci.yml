@@ -17,6 +17,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
+      - run: python3 -m unittest discover -s research/enrichment -p 'test_*.py'
   extractor-fixture:
     runs-on: ubuntu-latest
     steps:
@@ -27,3 +28,4 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - run: bash tools/extract/test.sh
       - run: bash tools/extract/test-pin.sh
+      - run: bash tools/extract/test-enrich.sh

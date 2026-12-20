@@ -1,0 +1,238 @@
+# One-off enrichment backfill (research data; see research/enrichment/README.md). Manual dispatch only.
+#
+# Separate from extract.yml: it never pushes to the repository, never calls the desk or Cloudflare, and
+# its results go to the GitHub Release `enrichment-v0.1.0` (assets: shards, reports, manifest.json), not
+# to content/. No workflow in this repository runs on release, tag or create events, and the release is made
+# with the default token, whose events start no workflow.
+#
+# Trust: the `extract` jobs compile proofs, and Lean can run arbitrary code while it elaborates. They hold a
+# read-only token, use no GitHub cache, and run each proof as an unprivileged user in a private workspace
+# that is deleted afterwards. The `collect` job holds the only write permission (releases), reads the
+# artifacts as data, checks them against the frozen plan, and never runs Lean.
+name: enrich
+on:
+  workflow_dispatch:
+    inputs:
+      batch_size:
+        description: Target proofs per job
+        type: number
+        default: 20
+      max_parallel:
+        description: Maximum simultaneous extraction jobs (1-20; leave room for production jobs)
+        type: number
+        default: 20
+      limit:
+        description: Maximum proofs, picked across the cost range; zero for all eligible proofs
+        type: number
+        default: 0
+      force:
+        description: Regenerate valid enrichment
+        type: boolean
+        default: false
+      proof_id:
+        description: Optional single proof ID
+        type: string
+        required: false
+        default: ''
+      dry_run:
+        description: Plan only, skip Lean setup and extraction
+        type: boolean
+        default: true
+      collect_run_id:
+        description: Recovery only - collect the artifacts of this earlier enrich run instead of planning
+        type: string
+        required: false
+        default: ''
+permissions:
+  contents: read
+concurrency:
+  group: enrich
+  cancel-in-progress: false
+env:
+  TAG: enrichment-v0.1.0
+  UPSTREAM: https://github.com/lefttosolve2/open-math-agents
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      batches: ${{ steps.plan.outputs.batches }}
+      plan_sha: ${{ steps.plan.outputs.plan_sha }}
+      collect: ${{ steps.plan.outputs.collect }}
+      source_run: ${{ steps.plan.outputs.source_run }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Durable state (the release's manifest; none before the first collect)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          mkdir -p state
+          gh release download "$TAG" --repo "$REPO" --pattern manifest.json --dir state 2>/dev/null || echo "no manifest yet"
+      - id: plan
+        env:
+          BATCH_SIZE: ${{ inputs.batch_size }}
+          MAX_PARALLEL: ${{ inputs.max_parallel }}
+          LIMIT: ${{ inputs.limit }}
+          FORCE: ${{ inputs.force }}
+          PROOF_ID: ${{ inputs.proof_id }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          COLLECT_RUN_ID: ${{ inputs.collect_run_id }}
+          RUN_ID: ${{ github.run_id }}
+          REV: ${{ github.sha }}
+        run: |
+          for v in "$BATCH_SIZE" "$MAX_PARALLEL" "$LIMIT"; do [[ "$v" =~ ^[0-9]+$ ]] || { echo "numeric inputs must be whole numbers"; exit 1; }; done
+          [[ "$PROOF_ID" =~ ^[A-Za-z0-9._-]*$ ]] || { echo "bad proof_id"; exit 1; }
+          if [ -n "$COLLECT_RUN_ID" ]; then
+            [[ "$COLLECT_RUN_ID" =~ ^[0-9]{1,20}$ ]] || { echo "bad collect_run_id"; exit 1; }
+            [ "$DRY_RUN" = false ] || { echo "collect_run_id needs dry_run off"; exit 1; }
+            [ -z "$PROOF_ID" ] && [ "$LIMIT" = 0 ] && [ "$FORCE" = false ] || { echo "collect_run_id takes no other selection"; exit 1; }
+            { echo "batches=[]"; echo "plan_sha="; echo "collect=true"; echo "source_run=$COLLECT_RUN_ID"; } >> "$GITHUB_OUTPUT"
+            echo "Recovery: collecting run $COLLECT_RUN_ID" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          HEAD="$(git ls-remote "$UPSTREAM" refs/heads/main | cut -f1)"
+          ARGS=(--content content --upstream-head "$HEAD" --repo-revision "$REV" --batch-size "$BATCH_SIZE"
+                --max-parallel "$MAX_PARALLEL" --limit "$LIMIT" --out plan.json)
+          [ -f state/manifest.json ] && ARGS+=(--manifest state/manifest.json)
+          [ "$FORCE" = true ] && ARGS+=(--force)
+          [ -n "$PROOF_ID" ] && ARGS+=(--proof-id "$PROOF_ID")
+          python3 -I research/enrichment/plan.py "${ARGS[@]}" | tee summary.txt
+          { echo '```'; cat summary.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$DRY_RUN" = true ]; then BATCHES='[]'; COLLECT=false; echo "Dry run: stopping after the plan." >> "$GITHUB_STEP_SUMMARY"
+          else BATCHES="$(jq -c '[.batches[].index]' plan.json)"; COLLECT="$([ "$BATCHES" = '[]' ] && echo false || echo true)"; fi
+          { echo "batches=$BATCHES"; echo "plan_sha=$(sha256sum plan.json | cut -d' ' -f1)"; echo "collect=$COLLECT"; echo "source_run=$RUN_ID"; } >> "$GITHUB_OUTPUT"
+      - if: inputs.collect_run_id == ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: enrich-plan
+          path: plan.json
+          retention-days: 1
+
+  extract:
+    needs: plan
+    if: needs.plan.outputs.batches != '[]' && needs.plan.outputs.batches != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ inputs.max_parallel }}
+      matrix:
+        batch: ${{ fromJSON(needs.plan.outputs.batches) }}
+    steps:
+      - name: Deadline (the runner starts no proof after it, so results upload before the job limit)
+        run: echo "DEADLINE=$(( $(date +%s) + 170 * 60 ))" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: enrich-plan
+      - name: Set up toolchain, upstream snapshot and formal-conjectures template (read-only to the sandbox user)
+        env:
+          BATCH: ${{ matrix.batch }}
+        run: |
+          START=$(date +%s)
+          [[ "$BATCH" =~ ^[0-9]+$ ]] || { echo "bad batch"; exit 1; }
+          sudo useradd --system --no-create-home --shell /usr/sbin/nologin enrich
+          sudo mkdir -p /opt/enrich && sudo chown "$(id -u):$(id -g)" /opt/enrich
+          export ELAN_HOME=/opt/enrich/elan
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --no-modify-path --default-toolchain none
+          export PATH="$ELAN_HOME/bin:$PATH"
+          SNAP="$(jq -r '.snapshot.upstreamRevision' plan.json)"
+          [[ "$SNAP" =~ ^[0-9a-f]{40}$ ]] || { echo "bad snapshot"; exit 1; }
+          git init -q /opt/enrich/up && git -C /opt/enrich/up fetch -q --depth 1 "$UPSTREAM" "$SNAP" && git -C /opt/enrich/up checkout -q FETCH_HEAD
+          PIN="$(jq -r '.meta.upstreamCommit' /opt/enrich/up/data/catalog.json)"
+          [[ "$PIN" =~ ^[0-9a-f]{40}$ ]] || { echo "bad pinned commit: $PIN"; exit 1; }
+          git init -q /opt/enrich/fc && git -C /opt/enrich/fc fetch -q --depth 1 https://github.com/google-deepmind/formal-conjectures "$PIN" && git -C /opt/enrich/fc checkout -q FETCH_HEAD
+          (cd /opt/enrich/fc && lake exe cache get && lake env true)
+          # The sandbox user runs the pinned toolchain's binaries directly, never elan (which may write its home).
+          TC_BIN="$(dirname "$(cd /opt/enrich/fc && elan which lean)")"
+          [ -x "$TC_BIN/lake" ] || { echo "no toolchain bin"; exit 1; }
+          echo "TC_BIN=$TC_BIN" >> "$GITHUB_ENV"
+          mkdir -p /opt/enrich/tools /opt/enrich/decl
+          cp tools/extract/Enrich.lean tools/extract/enrich.sh /opt/enrich/tools/
+          for id in $(jq -r --argjson b "$BATCH" '.batches[] | select(.index == $b) | .ids[]' plan.json); do
+            [[ "$id" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "bad id in plan"; exit 1; }
+            cp "content/proofs/$id/declarations.json" "/opt/enrich/decl/$id.json"
+          done
+          command -v /usr/bin/time >/dev/null || sudo apt-get install -y -qq time >/dev/null || true
+          chmod -R go-w,a+rX /opt/enrich
+          echo "SETUP_SECONDS=$(( $(date +%s) - START ))" >> "$GITHUB_ENV"
+          df -h / | tail -1
+      - name: Enrich the batch
+        env:
+          BATCH: ${{ matrix.batch }}
+          REV: ${{ github.sha }}
+        run: |
+          python3 -I research/enrichment/run_batch.py --plan plan.json --batch "$BATCH" \
+            --up /opt/enrich/up --fc-template /opt/enrich/fc --tools /opt/enrich/tools --decl-dir /opt/enrich/decl \
+            --content content --out out --sandbox-user enrich --elan-home /opt/enrich/elan \
+            --path "$TC_BIN:/usr/local/bin:/usr/bin:/bin" --extractor-revision "$REV" \
+            --setup-seconds "$SETUP_SECONDS" --deadline "$DEADLINE" --proof-timeout 2400 --measure-rss
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: enrich-batch-${{ matrix.batch }}
+          path: out/
+          retention-days: 1
+          if-no-files-found: ignore
+
+  collect:
+    needs: [plan, extract]
+    if: always() && needs.plan.result == 'success' && needs.plan.outputs.collect == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write   # release assets only; this job never pushes
+      actions: read     # artifacts of an earlier run (recovery)
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: enrich-plan
+          run-id: ${{ needs.plan.outputs.source_run }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: enrich-batch-*
+          path: artifacts
+          run-id: ${{ needs.plan.outputs.source_run }}
+          github-token: ${{ github.token }}
+      - name: Validate and assemble
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PLAN_SHA: ${{ needs.plan.outputs.plan_sha }}
+          SOURCE_RUN: ${{ needs.plan.outputs.source_run }}
+        run: |
+          REV="$(jq -r '.repoRevision' plan.json)"
+          [[ "$REV" =~ ^[0-9a-f]{40}$ ]] || { echo "bad plan revision"; exit 1; }
+          git worktree add -q --detach snap "$REV"
+          mkdir -p state
+          gh release download "$TAG" --repo "$REPO" --pattern manifest.json --dir state 2>/dev/null || echo "no manifest yet"
+          ARGS=(--plan plan.json --artifacts artifacts --content snap/content --run-id "$SOURCE_RUN" --out publish)
+          [ -n "$PLAN_SHA" ] && ARGS+=(--plan-sha "$PLAN_SHA")
+          [ -f state/manifest.json ] && ARGS+=(--manifest state/manifest.json)
+          python3 -I research/enrichment/collect.py "${ARGS[@]}" | tee summary.txt
+          { echo '```'; cat summary.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish to the release (manifest last; it is the commit point)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          REV: ${{ github.sha }}
+        run: |
+          gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1 || gh release create "$TAG" --repo "$REPO" --target "$REV" \
+            --prerelease --title "Enrichment data v0.1.0 (research)" \
+            --notes "Research data from the one-off enrichment backfill (enrich.yml). Not used by the site. See research/enrichment/README.md."
+          shopt -s nullglob
+          FILES=(publish/shard-*.jsonl.gz publish/report-*.json)
+          [ ${#FILES[@]} -eq 0 ] || gh release upload "$TAG" "${FILES[@]}" --repo "$REPO" --clobber
+          gh release upload "$TAG" publish/manifest.json --repo "$REPO" --clobber
